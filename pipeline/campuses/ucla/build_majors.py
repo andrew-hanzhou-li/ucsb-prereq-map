@@ -287,6 +287,7 @@ class Converter:
         parts = one_of_kind(parts, line)
         parts = with_preceding(parts)
         parts = repeated(parts, line)
+        parts = applied_together(parts, line)
         node = None
         units = UNITS_RULE.match(line)
         choose = CHOOSE_RULE.match(line)
@@ -326,6 +327,10 @@ class Converter:
             # "Select one series in elementary Greek, and one course in intermediate Greek":
             # one from each of the parts.
             node = {"type": "all", "items": parts}
+        elif (re.search(r"\S\s+or\s+\S", title) and len(parts) == 2 and all(p["type"] not in ("course", "text") for p in parts)
+              and not COUNT_ONLY.match(line) and not CHOOSE_RULE.match(line) and not ALL_RULE.match(line)):
+            # "Instrumental or Vocal Studio" over Instrumentalists and Vocalists: one of them.
+            node = {"type": "choose", "count": 1, "items": parts}
         elif (TRACKS.search(line) or (not line and re.search(r"\b(?:tracks|plans|options|concentrations|pathways)$", title, re.IGNORECASE))) \
                 and len(parts) > 1 and all(p["type"] != "course" and (not p.get("_plain") or not line) for p in parts):
             node = {"type": "choose", "count": 1, "items": parts}
@@ -646,6 +651,22 @@ def with_preceding(parts):
                        for c in courses_in(q) if c["type"] == "course" and c.get("code") not in named]
             part = dict(part, items=part["items"] + earlier)
         out.append(part)
+    return out
+
+
+def applied_together(parts, line):
+    """"Atmospheric and Oceanic Sciences M192A and 192B may be applied together
+    as a single course": the two become one option ("all" of both)."""
+    found = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+and\s+([A-Z]{0,2}\d+[A-Z]*)\s+may be (?:applied|taken) together as (?:a single|one) course",
+                      line)
+    if not found:
+        return parts
+    by_number = {p["code"].rsplit(" ", 1)[-1]: p for p in parts if p["type"] == "course"}
+    a, b = by_number.get(found.group(1)), by_number.get(found.group(2))
+    if a is None or b is None:
+        return parts
+    out = [p for p in parts if p is not b]
+    out[out.index(a)] = {"type": "all", "items": [a, b], "label": a["code"] + " and " + b["code"].rsplit(" ", 1)[-1]}
     return out
 
 
