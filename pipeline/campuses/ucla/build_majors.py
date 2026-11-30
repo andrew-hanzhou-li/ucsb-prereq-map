@@ -68,7 +68,7 @@ EACH_RULE = re.compile(r"\bfrom (?:each of\s+(?:(?P<areas>\d+|" + "|".join(NUMBE
 # petitions and recommendations.
 OPTIONAL_TITLE = re.compile(r"honors|departmental scholar|specialization$|optional|substitut|petition|"
                             r"biology quarter|recommended", re.IGNORECASE)
-OPTIONAL_LINE = re.compile(r"\bmay also be required\b|\bmay participate\b|\bmay be substituted\b|\bmay substitute\b|\bby petition\b|\boptional\b|"
+OPTIONAL_LINE = re.compile(r"\bmay also be selected\b|\bmay also be required\b|\bmay participate\b|\bmay be substituted\b|\bmay substitute\b|\bby petition\b|\boptional\b|"
                            r"\bhonors (?:students|program)\b|\bfor honors\b|"
                            r"\bmay not be applied toward the major\b", re.IGNORECASE)
 # (A line that says what to complete is a requirement, whatever else it says:
@@ -266,11 +266,19 @@ class Converter:
 
     def text_range(self, text):
         """"Select from Mathematics 106 through 199." -> a range item, or None."""
-        found = RANGE_TEXT.match(text.strip())
+        text = text.strip()
+        # ("Select from Statistics C151 through 199 (except 182, 186, 189)")
+        left_out = re.search(r"\s*\(except ([^)]*)\)\.?$", text)
+        if left_out:
+            text = text[:left_out.start()]
+        found = RANGE_TEXT.match(text)
         if not found or not self.subject_code(found.group(1)):
             return None
-        return {"type": "range", "subject": self.subject_code(found.group(1)),
-                "from": int(found.group(2)), "to": int(found.group(3))}
+        subject = self.subject_code(found.group(1))
+        item = {"type": "range", "subject": subject, "from": int(found.group(2)), "to": int(found.group(3))}
+        if left_out:
+            item["except"] = [subject + " " + n for n in re.findall(r"\b[A-Z]{0,2}\d+[A-Z]*\b", left_out.group(1))]
+        return item
 
     def subject_code(self, words):
         """"Latin" -> "LATIN" (a subject's name, any case), or None."""
@@ -322,10 +330,14 @@ class Converter:
         node = None
         units = UNITS_RULE.match(line)
         choose = CHOOSE_RULE.match(line)
+        if not parts and not line and re.match(r"(?:Select|Complete)\b", title):
+            # (Some rules are written only in the title: "Select from Statistics
+            # C151 through 199 (except Statistics 182, 186, or 189).")
+            line = title
         if not parts:
             if line:
                 self.prose.append({"major": major, "rule_id": rule_id, "title": title, "text": line})
-                node = open_list(line) or {"type": "text", "text": line}
+                node = self.text_range(line) or open_list(line) or {"type": "text", "text": line}
         elif units and re.search(r"\bfrom\b|\bof the following\b", line, re.IGNORECASE):
             node = {"type": "units", "units": float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1)),
                     "items": lists_joined(parts)}
@@ -406,8 +418,16 @@ class Converter:
             # ("Select four … courses, one from each of the following four periods":
             # four in all, one from each.)
             per = re.search(COUNT + r"\s+(?:courses?\s+)?(?:from|in)\s+(?:each\b|" + COUNT + r"\s+of\b)", line, re.IGNORECASE)
-            each_count = count_of(per.group(1)) if per else count_of(choose.group(1))
-            each = [{"type": "choose", "count": each_count, "items": lists_joined(unwrapped(p)),
+            areas_named = EACH_RULE.search(line).group("areas") or EACH_RULE.search(line).group("some")
+            if per:
+                each_count = count_of(per.group(1))
+            elif areas_named and count_of(choose.group(1)) % count_of(areas_named) == 0:
+                # ("Select two two-term sequences from two of the following categories": one each.)
+                each_count = count_of(choose.group(1)) // count_of(areas_named)
+            else:
+                each_count = count_of(choose.group(1))
+            sequences = re.search(r"\b(?:sequences?|series)\b", choose.group("what"), re.IGNORECASE)
+            each = [{"type": "choose", "count": each_count, "items": unwrapped(p) if sequences else lists_joined(unwrapped(p)),
                      **({"label": p["label"]} if p.get("label") else {})} for p in parts]
             # ("one course from three of the following four areas": three areas, one course each)
             areas = EACH_RULE.search(line).group("areas") or EACH_RULE.search(line).group("some")
@@ -589,6 +609,10 @@ def with_limits(node):
     if node is None or node["type"] not in ("all", "choose", "units"):
         return node
     node = dict(node, items=[with_limits(i) for i in node["items"]])
+    together = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+and\s+([A-Z]{0,2}\d+[A-Z]*)\s+may be (?:applied|taken) together as (?:a single|one) course",
+                         node.get("notes") or "")
+    if together and node["type"] in ("choose", "units"):
+        node["items"] = applied_together(node["items"], together.group(0))
     if node["type"] in ("choose", "units") and node.get("notes"):
         codes = {c.get("code") for c in courses_in(node) if c.get("code")}
         # (Numbers with no subject, "from 197, 198A, or 199", are in the list's own subject.)
@@ -868,6 +892,30 @@ def with_preceding(parts):
     out = []
     for at, part in enumerate(parts):
         own = part.get("_line") or ""
+        groups = re.search(r"\bfrom either group (\d) or group (\d)\b", own, re.I)
+        if groups and part["type"] == "choose":
+            # "Select one additional course from either group 1 or group 2": the
+            # courses of the lists called "… Group 1" and "… Group 2".
+            wanted = re.compile(r"\bgroup\s*(?:%s|%s)\b" % (groups.group(1), groups.group(2)), re.I)
+            found = []
+
+            def gather(node):
+                if wanted.search(node.get("label") or ""):
+                    found.extend(c for c in courses_in(node) if c["type"] == "course")
+                    return
+                for child in node.get("items") or []:
+                    gather(child)
+            for other in parts:
+                if other is not part:
+                    gather(other)
+            if found:
+                seen, items = set(), []
+                for c in found:
+                    if c.get("code") not in seen:
+                        seen.add(c.get("code"))
+                        items.append(dict(c))
+                part = {k: v for k, v in part.items() if k != "open"}
+                part["items"] = items
         named = re.search(r"\bfrom the ([a-z][a-z ]+?) list\b", own)
         if named and part["type"] in ("units", "choose") and "preceding" not in named.group(1) and "following" not in named.group(1):
             # "Select one additional course from the focus electives list or from
