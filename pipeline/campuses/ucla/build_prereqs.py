@@ -76,6 +76,10 @@ class Names:
             if short in subjects and name not in self.names:
                 self.names[name] = alias(short)
         self.codes = set(self.real)
+        # Each subject's course numbers, for ranges ("course 20 through 31").
+        self.by_subject = {}
+        for course in courses:
+            self.by_subject.setdefault(course["subject"], []).append(course["code"].rsplit(" ", 1)[1])
         self.comma_names = sorted(((n, a) for n, a in self.names.items() if "," in n), key=lambda x: -len(x[0]))
 
     def to_parser(self, text, own_subject):
@@ -115,7 +119,7 @@ def marked_concurrent(node, numbers):
     """Courses whose numbers are in `numbers` may be taken at the same time."""
     if node is None:
         return None
-    if node.get("type") == "course" and node.get("code", "").rsplit(" ", 1)[-1] in numbers:
+    if node.get("type") == "course" and (numbers is None or node.get("code", "").rsplit(" ", 1)[-1] in numbers):
         return dict(node, concurrent=True)
     if node.get("items"):
         return dict(node, items=[marked_concurrent(i, numbers) for i in node["items"]])
@@ -152,6 +156,25 @@ def split_words(text, word):
             start = match.end()
     parts.append(text[start:])
     return [p.strip() for p in parts if p.strip()]
+
+
+def wrap_whole(text):
+    """A requirement with no commas: "A and B or C and D or E" -> "(A and B) or (C and D) or E"."""
+    if not re.search(r"\bor\b", text) or not re.search(r"\band\b", text) or "(" in text:
+        return text
+    options = split_words(text, "or")
+    if len(options) < 2:
+        return text
+    number = r"[A-Z]{0,2}\d+[A-Z]*"
+    # (A bare number takes the subject named last: "or Mathematics 170A or 170E".)
+    carry = ""
+    for i in range(len(options)):
+        named = re.match(r"^((?:(?:[A-Z][A-Za-z&]*|courses?)\s+)*)(?=" + number + r"\b)", options[i])
+        if named and named.group(1):
+            carry = named.group(1)
+        elif carry and re.match(number + r"\b", options[i]):
+            options[i] = carry + options[i]
+    return " or ".join("(" + o + ")" if re.search(r"\band\b", o) else o for o in options)
 
 
 def regroup(text):
@@ -192,23 +215,47 @@ def regroup(text):
     # "one course from Mathematics 2, Statistics 10, or one term of calculus" is one choice
     # ("one statistics course from Statistics 10, 12, 13, one programming course
     # from …": each list ends where the next "one … course from" starts.)
-    text = re.sub(r"\bone\s+[a-z]+\s+course\s+from\s+(.+?)(?=,\s*(?:and\s+)?one\s+[a-z]+\s+course\s+from\b|;|$)",
+    text = re.sub(r"\bone\s+(?:[a-z]+\s+)?course\s+from\s+(?!the\b)(?![^;]*\bthrough\b)(.+?)(?=,\s*(?:and\s+)?one\s+(?:[a-z]+\s+)?course\s+from\b|;|$)",
                   lambda m: "( " + re.sub(r"^(?=(?:CM|MC|C|M)?\d)", "course ", re.sub(r",\s*(?:or\s+)?", " or ", m.group(1))) + " )",
                   text)
     text = re.sub(r"\b(?:one|any one)\s+(?:course\s+)?(?:from|of)\s+([^;]*?,[^;]*?\bor\b[^;,]*)",
                   lambda m: "( " + re.sub(r"^(?=(?:CM|MC|C|M)?\d)", "course ", re.sub(r",\s*(?:or\s+)?", " or ", m.group(1))) + " )",
                   text)
+    # "Mathematics 3A, 3B, and 3C (or 31A and 31B)", "Physics 1A and 1B (or 6A and 6B)":
+    # the series, or the one in brackets (the brackets may name another subject).
+    series_words = r"(?:,?\s*(?:and\s+)?" + number + r")+"
+    def as_and(part, carry=""):
+        """"Mathematics 3A, 3B, and 3C" -> "Mathematics 3A and 3B and 3C"."""
+        words = lead(part)
+        own = words.group(1) if words and words.group(1) else carry
+        return own + " and ".join(re.findall(number, part[len(words.group(1)) if words else 0:]))
+
+    def series_alternative(match):
+        left, right = match.group(1), match.group(2)
+        words = lead(left)
+        carry = words.group(1) if words and words.group(1) else ""
+        return "( ( " + as_and(left) + " ) or ( " + as_and(right, carry) + " ) )"
+    text = re.sub(r"((?:(?:[A-Z][A-Za-z&]*|courses?)\s+)*" + number + series_words + r")\s*\(or\s+((?:[A-Z][A-Za-z&]*\s+)*" + number +
+                  series_words + r")\)", series_alternative, text)
     text = re.sub(r"((?:[A-Za-z&]+\s+)*" + number + r"(?:,\s*" + number + r")+)\s*\(or\s+(" + number +
                   r"(?:,\s*" + number + r")+)\)", series, text)
+    # A grade for the whole list ("…, or 7A, 7B, and 23L with grades of C– or
+    # better") is put back after the grouping, for all of it.
+    grade = re.search(r",?\s*(with grades? of [^,;()]*?\bor\s+better)\s*$", text)
+    if grade and re.search(r",\s*or\b", text[:grade.start()]):
+        inner = regroup(text[:grade.start()])
+        return "( " + inner + " ) " + grade.group(1)
+    text = re.sub(r"\bor\s+better\b", "ORBETTER", text)      # (not an "or" between courses)
     parts = split_outside(text)
     if len(parts) < 2:
-        return text
+        # "M101A and M101B or 111A and 111B or consent": "or" binds loosest here too.
+        return wrap_whole(text).replace("ORBETTER", "or better")
     # "courses 1, 2, or equivalent": the list, or something equivalent to it
     # (not "1 or 2 or equivalent").
     if len(parts) > 2 and re.match(r"or\s+(?:equivalent|consent|approval)\b", parts[-1]):
-        return "(" + regroup(", ".join(parts[:-1])) + ") " + parts[-1]
+        return ("(" + regroup(", ".join(parts[:-1])) + ") " + parts[-1]).replace("ORBETTER", "or better")
     if not any(re.search(r"\band\b", p) for p in parts) and re.match(r"or\b", parts[-1]):
-        return " or ".join(re.sub(r"^or\s+", "", p) for p in parts)
+        return " or ".join(re.sub(r"^or\s+", "", p) for p in parts).replace("ORBETTER", "or better")
     # Where an "or" reaches back to: "Physics 1A, 1B, and 1C, or 6A, 6B, and
     # 6C" is a series against a series; "Chemistry 14B and 14BL, or 20B and
     # 30AL, 153A, …" is one pair against another, and 153A is required
@@ -282,8 +329,9 @@ def regroup(text):
         joined = [" and ".join(wrap(p) for p in alt) for alt in alts]
         return " or ".join("(" + j + ")" for j in joined)
     if len(items) == 1 and isinstance(items[0], list):
-        return alternatives(items[0])
-    return " and ".join("(" + alternatives(item) + ")" if isinstance(item, list) else wrap(item) for item in items)
+        return alternatives(items[0]).replace("ORBETTER", "or better")
+    return " and ".join("(" + alternatives(item) + ")" if isinstance(item, list) else wrap(item)
+                        for item in items).replace("ORBETTER", "or better")
 
 
 def parse(parser, names, text, code):
@@ -296,6 +344,29 @@ def parse(parser, names, text, code):
     # is in the course's own subject, not the subject named last before it.
     # "3C (3C may be taken concurrently)": the note is taken out (its brackets
     # confuse the grouping) and 3C is marked afterwards.
+    # "one course from course 20 through 31": the subject's courses in that range.
+    def own_range(match):
+        low, high = int(re.sub(r"\D", "", match.group(1))), int(re.sub(r"\D", "", match.group(3)))
+        numbers = sorted((n for n in names.by_subject.get(subject, [])
+                          if re.search(r"\d+", n) and low <= int(re.search(r"\d+", n).group(0)) <= high),
+                         key=lambda n: (int(re.search(r"\d+", n).group(0)), n))
+        if low == high:
+            # ("133A through 133I": the letters after the number limit it too.)
+            first, last = match.group(2) or "", match.group(4) or ""
+            numbers = [n for n in numbers if (first or "A") <= re.sub(r"^[A-Z]*\d+", "", n) <= (last or "Z")]
+        if not numbers or len(numbers) > 40:
+            return match.group(0)
+        return "( course " + " or ".join(numbers) + " )"
+    text = re.sub(r"\b(?:one\s+course\s+from\s+(?:courses?\s+)?|courses?\s+)([A-Z]{0,2}\d+)([A-Z]*)\s+through\s+([A-Z]{0,2}\d+)([A-Z]*)\b",
+                  own_range, text)
+    # Notes that aren't requirements: "(8 units)", "(enforced)", "GE Clusters",
+    # "three quarters of course 135F".
+    text = re.sub(r"\s*\((?:\d+\s+units|enforced)\)", "", text)
+    text = re.sub(r"\bGE Clusters?\b", "CLUSTER", text)
+    text = re.sub(r"\b(?:two|three|four)\s+(?:quarters|terms)\s+of\s+", "", text)
+    # "(each may be taken concurrently)": every course named may be.
+    each_concurrent = bool(re.search(r"\(each may be taken concurrently\)", text))
+    text = re.sub(r"\s*\(each may be taken concurrently\)", "", text)
     concurrent = re.findall(r"\((?:courses?\s+)?([A-Z]{0,2}\d+[A-Z]*)\s+may be taken concurrently\)", text)
     text = re.sub(r"\s*\((?:courses?\s+)?[A-Z]{0,2}\d+[A-Z]*\s+may be taken concurrently\)", "", text)
     # "Physics 1A, 1B, and 1C (may be taken concurrently), or 1AH, …": the note
@@ -327,6 +398,8 @@ def parse(parser, names, text, code):
     parsed["requires"] = without_course(names.from_parser(parsed["requires"]), code)
     if concurrent:
         parsed["requires"] = marked_concurrent(parsed["requires"], set(concurrent))
+    if each_concurrent:
+        parsed["requires"] = marked_concurrent(parsed["requires"], None)
     return parsed
 
 

@@ -905,38 +905,48 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 1C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PHYSICS 5B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 5C",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -1014,44 +1024,54 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 3A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 3B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "MATH 3C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 3A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 3B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 3C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MATH 31A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 31A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 31B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -1084,9 +1104,39 @@
    "code": "A&O SCI C182",
    "prereq_text": "one course from 101 through M105",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from 101 through 105QQM"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "A&O SCI 101",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "A&O SCI 102",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "A&O SCI 103",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "A&O SCI 104",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "A&O SCI M105",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -8800,9 +8850,81 @@
    "code": "ART HIS C127A",
    "prereq_text": "one course from course 20 through 31",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from ART HIS 20 through 31"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ART HIS 20",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 21",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 22",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 23",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 24",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 25",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 26",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 27",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 28",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 29",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 30",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ART HIS 31",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -9880,7 +10002,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Limited to juniors/seniors in Visual and Performing Arts Education minor and/or arts education teaching sequence"
+    "text": "Limited to juniors/seniors in Visual and Performing Arts Education minor and/) or arts education teaching sequence"
    },
    "source": "parser",
    "ambiguous": false,
@@ -10991,116 +11113,106 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "ASIA AM 10",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 10W",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 20",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 20W",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 30",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 30W",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 40",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 40W",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 50",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 50W",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 123",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM 133",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ASIA AM M171D",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "HIST M144C",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "FILIPNO 130A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "FILIPNO 152",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "FILIPNO 155",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "ASIA AM 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 10W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 20",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 20W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 30",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 30W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 40",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 40W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 50",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 50W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 123",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM 133",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ASIA AM M171D",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "HIST M144C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "FILIPNO 130A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "FILIPNO 152",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "FILIPNO 155",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -11511,37 +11623,9 @@
     "type": "and",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "ASIA AM 10",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ASIA AM 10W",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ASIA AM 20",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "comparable knowledge in Asian American studies"
-       }
-      ]
-     },
-     {
       "type": "condition",
       "kind": "other",
-      "text": "3.0 grade-point average or better"
+      "text": "ASIA AM 10 or 10W or 20 or comparable knowledge in Asian American studies and 3.0 grade-point average or better"
      },
      {
       "type": "condition",
@@ -11576,6 +11660,35 @@
        },
        {
         "type": "course",
+        "code": "ASIA AM 104B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ASIA AM 105",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ASIA AM 107",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ASIA AM M108",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
         "code": "ASIA AM 187A",
         "concurrent": false,
         "min_grade": null
@@ -11591,10 +11704,8 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
-   "unparsed": [
-    "ASIA AM 104A through 108QQM"
-   ]
+   "ambiguous": true,
+   "unparsed": []
   },
   {
    "code": "ASIA AM 198B",
@@ -14798,41 +14909,41 @@
    "code": "BIOSTAT 125",
    "prereq_text": "course 100 or 120 or Statistics 100A and 100B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
+      "type": "course",
+      "code": "BIOSTAT 100",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIOSTAT 120",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "and",
       "items": [
-       {
-        "type": "course",
-        "code": "BIOSTAT 100",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "BIOSTAT 120",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "STATS 100A",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 100B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "STATS 100B",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -15853,7 +15964,7 @@
      },
      {
       "type": "course",
-      "code": "MECH&AE 166A",
+      "code": "C&EE 166A",
       "concurrent": false,
       "min_grade": null
      }
@@ -16527,9 +16638,39 @@
    "code": "C&EE 190",
    "prereq_text": "one course from 121, 141, 142, 151, 155 (may be taken concurrently)",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from 121"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "C&EE 121",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "C&EE 141",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "C&EE 142",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "C&EE 151",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "C&EE 155",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -20431,30 +20572,30 @@
    "code": "CH ENGR C111",
    "prereq_text": "courses 102A, 102B (or Materials Science 130)",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "CH ENGR 102A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "CH ENGR 102B",
+        "code": "CH ENGR 102A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MAT SCI 130",
+        "code": "CH ENGR 102B",
         "concurrent": false,
         "min_grade": null
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "MAT SCI 130",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -20523,11 +20664,16 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "other",
+      "text": "(Mechanical"
+     },
+     {
       "type": "or",
       "items": [
        {
         "type": "course",
-        "code": "MECH&AE 105A",
+        "code": "ENGR 105A",
         "concurrent": false,
         "min_grade": null
        },
@@ -20542,8 +20688,10 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
-   "unparsed": []
+   "ambiguous": true,
+   "unparsed": [
+    "( ( Aerospace ENGR 105A )"
+   ]
   },
   {
    "code": "CH ENGR C115",
@@ -20799,7 +20947,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -24408,9 +24556,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "CHEM 196A (8 units)"
-   ]
+   "unparsed": []
   },
   {
    "code": "CHEM 199",
@@ -24433,9 +24579,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "CHEM 196A (8 units)"
-   ]
+   "unparsed": []
   },
   {
    "code": "CHIN 1",
@@ -25686,15 +25830,49 @@
    "code": "CHIN 151",
    "prereq_text": "English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGCOMP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGCOMP 3H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1D",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "CHIN 152",
@@ -25902,7 +26080,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Limited to juniors/seniors and graduate students who desire more advanced or specialized instruction in Chinese"
+    "text": "Limited to juniors/seniors and graduate students who desire more advanced) or specialized instruction in Chinese"
    },
    "source": "parser",
    "ambiguous": false,
@@ -27020,9 +27198,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "GE CLUSTER 30A"
-   ]
+   "unparsed": []
   },
   {
    "code": "CLASSIC 169",
@@ -30168,42 +30344,45 @@
       ]
      },
      {
-      "type": "course",
-      "code": "C&EE 110",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "EC ENGR 131A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 170A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 170E",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 100A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "C&EE 110",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EC ENGR 131A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 170A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 170E",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 100A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from CQEE 110"
-   ]
+   "unparsed": []
   },
   {
    "code": "COM SCI C121",
@@ -32167,41 +32346,44 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "COM SCI 31",
-      "concurrent": false,
-      "min_grade": "C"
-     },
-     {
-      "type": "course",
-      "code": "COM SCI 32",
-      "concurrent": false,
-      "min_grade": "C"
-     },
-     {
-      "type": "course",
-      "code": "COMPTNG 10A",
-      "concurrent": false,
-      "min_grade": "C"
-     },
-     {
-      "type": "course",
-      "code": "COMPTNG 10B",
-      "concurrent": false,
-      "min_grade": "C"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COM SCI 31",
+        "concurrent": false,
+        "min_grade": "C"
+       },
+       {
+        "type": "course",
+        "code": "COM SCI 32",
+        "concurrent": false,
+        "min_grade": "C"
+       },
+       {
+        "type": "course",
+        "code": "COMPTNG 10A",
+        "concurrent": false,
+        "min_grade": "C"
+       },
+       {
+        "type": "course",
+        "code": "COMPTNG 10B",
+        "concurrent": false,
+        "min_grade": "C"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "plus)"
+      "text": "plus ))"
      }
     ]
    },
    "source": "parser",
    "ambiguous": true,
-   "unparsed": [
-    "((one course from COM SCI 31"
-   ]
+   "unparsed": []
   },
   {
    "code": "COMM 155",
@@ -32851,12 +33033,12 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "(equivalent"
+      "text": "equivalent"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -36951,9 +37133,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "(EC ENGR 11L (enforced)"
-   ]
+   "unparsed": []
   },
   {
    "code": "EC ENGR 10H",
@@ -37703,34 +37883,39 @@
       ]
      },
      {
-      "type": "course",
-      "code": "EC ENGR 131A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "C&EE 110",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 170A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 170E",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 100A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "EC ENGR 131A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "C&EE 110",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 170A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 170E",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 100A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -37742,9 +37927,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from EC ENGR 131A"
-   ]
+   "unparsed": []
   },
   {
    "code": "EC ENGR 121B",
@@ -38204,7 +38387,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -47597,9 +47780,39 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "one course from 198A through 198D or 199"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "EE BIOL 198A",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EE BIOL 198B",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EE BIOL 198C",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EE BIOL 198D",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EE BIOL 199",
+        "concurrent": true,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -47624,9 +47837,39 @@
    "code": "EE BIOL 194B",
    "prereq_text": "(one course from 198A through 198D or 199) (may be taken concurrently)",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from 198A through 198D or 199"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "EE BIOL 198A",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "EE BIOL 198B",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "EE BIOL 198C",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "EE BIOL 198D",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "EE BIOL 199",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -48936,23 +49179,33 @@
    "code": "ENGCOMP 134A",
    "prereq_text": "course 3 and three upper-division courses in the life or physical sciences or engineering",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "ENGCOMP 3",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENGCOMP 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "three upper-division courses in the life"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "three upper-division courses in the life"
+      "text": "physical sciences"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -54402,7 +54655,7 @@
      {
       "type": "condition",
       "kind": "restriction",
-      "text": "Limited to senior English or American Literature and Culture majors"
+      "text": "Limited to senior English or (American Literature and Culture majors)"
      }
     ]
    },
@@ -54549,9 +54802,63 @@
    "code": "ENGL 191H",
    "prereq_text": "one course from 120 through 128",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from 120 through 128"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGL 120",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 121",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 122",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 123",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 124",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 125",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL M126",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 127",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGL 128",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -55867,7 +56174,7 @@
    "code": "ENVIRON M103",
    "prereq_text": "one course from course 10, Geography 1, 2, Life Sciences 7B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "course",
@@ -55897,9 +56204,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from ENVIRON 10"
-   ]
+   "unparsed": []
   },
   {
    "code": "ENVIRON M111",
@@ -56057,67 +56362,87 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MATH 3A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 3A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 3B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 31A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 31B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "MATH 3B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MATH 31A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 6A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 6B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYSICS 1B",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 6A",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 6B",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -56153,21 +56478,21 @@
         "min_grade": null
        },
        {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "MATH 3B",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "MATH 31A",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "MATH 3B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 31A",
+        "concurrent": false,
+        "min_grade": null
        },
        {
         "type": "course",
@@ -56180,7 +56505,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -57083,7 +57408,7 @@
      },
      {
       "type": "course",
-      "code": "EE BIOL 117",
+      "code": "EPS SCI 117",
       "concurrent": false,
       "min_grade": null
      }
@@ -57557,21 +57882,55 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      }
     ]
    },
@@ -57765,21 +58124,55 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      }
     ]
    },
@@ -57877,44 +58270,54 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 3A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 3B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "MATH 3C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 3A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 3B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 3C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MATH 31A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 31A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 31B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -64298,7 +64701,7 @@
    "code": "GEOG M103",
    "prereq_text": "one course from course 1, 2, Environment 10, Life Sciences 7B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "course",
@@ -64328,9 +64731,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from GEOG 1"
-   ]
+   "unparsed": []
   },
   {
    "code": "GEOG 106",
@@ -65139,7 +65540,7 @@
    "code": "GEOG M186",
    "prereq_text": "one course from Statistics 10, 12, 13",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "course",
@@ -65163,9 +65564,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from STATS 10"
-   ]
+   "unparsed": []
   },
   {
    "code": "GEOG 187",
@@ -68219,9 +68618,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "GE CLUSTER 80A"
-   ]
+   "unparsed": []
   },
   {
    "code": "HEBREW 1A",
@@ -77763,29 +78160,97 @@
    "code": "JAPAN 151",
    "prereq_text": "English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGCOMP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGCOMP 3H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1D",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "JAPAN 154",
    "prereq_text": "English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGCOMP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGCOMP 3H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1D",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "JAPAN 155",
@@ -78066,7 +78531,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Limited to juniors/seniors and graduate students who desire more advanced or specialized instruction in Japanese"
+    "text": "Limited to juniors/seniors and graduate students who desire more advanced) or specialized instruction in Japanese"
    },
    "source": "parser",
    "ambiguous": false,
@@ -79456,29 +79921,139 @@
    "code": "KOREA 130A",
    "prereq_text": "course 100C or Korean placement test, English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "KOREA 100C or §a§ and ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "and",
+    "items": [
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "KOREA 100C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "Korean placement test"
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENGCOMP 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ENGCOMP 3H",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1D",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "KOREA 130B",
    "prereq_text": "course 100C or Korean placement test, English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "KOREA 100C or §a§ and ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "and",
+    "items": [
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "KOREA 100C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "Korean placement test"
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENGCOMP 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ENGCOMP 3H",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COM LIT 1D",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "KOREA 148A",
@@ -79523,15 +80098,49 @@
    "code": "KOREA C151",
    "prereq_text": "English Composition 3 or 3H or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "ENGCOMP 3 or 3H or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGCOMP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ENGCOMP 3H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1D",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "KOREA C152",
@@ -79553,15 +80162,43 @@
    "code": "KOREA 154",
    "prereq_text": "English Composition 3 or one course from Comparative Literature 1A, 1B, 1C, 1D",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "ENGCOMP 3 or one course from COM LIT 1A and 1B and 1C and 1D"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENGCOMP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COM LIT 1D",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "one course from COM LIT 1A"
-   ]
+   "unparsed": []
   },
   {
    "code": "KOREA 155",
@@ -79832,7 +80469,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Limited to juniors/seniors and graduate students who desire more advanced or specialized instruction in Korean"
+    "text": "Limited to juniors/seniors and graduate students who desire more advanced) or specialized instruction in Korean"
    },
    "source": "parser",
    "ambiguous": false,
@@ -82310,9 +82947,87 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "one course from 1 and 2 and 3 and 4 and 7A and 7B and 7C and 20 and 23L and 30A and 30B and 107 and 110"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "LIFESCI 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 2",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 4",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 7C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 20",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 23L",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 30A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 30B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 107",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 110",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -83258,9 +83973,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "LING 20 (enforced)"
-   ]
+   "unparsed": []
   },
   {
    "code": "LING 165A",
@@ -83469,10 +84182,9 @@
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "COMPTNG 10C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "condition",
+        "kind": "other",
+        "text": "(Program in ( ( Computing 10C )"
        },
        {
         "type": "course",
@@ -83485,7 +84197,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -84317,30 +85029,30 @@
    "code": "MAT SCI 120",
    "prereq_text": "courses 104, 110 (or Chemistry 113A)",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "MAT SCI 104",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MAT SCI 110",
+        "code": "MAT SCI 104",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "CHEM 113A",
+        "code": "MAT SCI 110",
         "concurrent": false,
         "min_grade": null
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "CHEM 113A",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -88374,9 +89086,33 @@
    "code": "MCD BIO 145",
    "prereq_text": "(one course from 198B, 198C, 199B, 199C) (may be taken concurrently)",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "(one course from 198B"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MCD BIO 198B",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MCD BIO 198C",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MCD BIO 199B",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MCD BIO 199C",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -93145,24 +93881,29 @@
         ]
        },
        {
-        "type": "course",
-        "code": "LIFESCI 7A",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "LIFESCI 7A",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "LIFESCI 7B",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "LIFESCI 23L",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 7B",
-      "concurrent": false,
-      "min_grade": "C-"
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 23L",
-      "concurrent": false,
-      "min_grade": "C-"
      },
      {
       "type": "condition",
@@ -93172,7 +93913,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -93231,41 +93972,41 @@
    "code": "MIMG 102",
    "prereq_text": "Life Sciences 3, or 7A, 7B, and 23L with grades of C– or better",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
+      "type": "course",
+      "code": "LIFESCI 3",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "and",
       "items": [
-       {
-        "type": "course",
-        "code": "LIFESCI 3",
-        "concurrent": false,
-        "min_grade": "C-"
-       },
        {
         "type": "course",
         "code": "LIFESCI 7A",
         "concurrent": false,
         "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 7B",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "LIFESCI 23L",
+        "concurrent": false,
+        "min_grade": "C-"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 7B",
-      "concurrent": false,
-      "min_grade": "C-"
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 23L",
-      "concurrent": false,
-      "min_grade": "C-"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -97778,9 +98519,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "MUSC 66 (6 units)"
-   ]
+   "unparsed": []
   },
   {
    "code": "MUSC 167A",
@@ -98083,9 +98822,45 @@
    "code": "MUSC C171",
    "prereq_text": "(one course from 60S, 60T, 60U, 160S, 160T, 160U) (may be taken concurrently)",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "(one course from 60S"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSC 60S",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MUSC 60T",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MUSC 60U",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MUSC 160S",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MUSC 160T",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MUSC 160U",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -100096,51 +100871,51 @@
    "code": "NEUROSC CM123",
    "prereq_text": "courses M101A and M101B or Physiological Science 111A and 111B or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "NEUROSC M101A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
+       {
+        "type": "course",
+        "code": "NEUROSC M101A",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "NEUROSC M101B",
         "concurrent": false,
         "min_grade": null
-       },
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
        {
         "type": "course",
         "code": "PHYSCI 111A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSCI 111B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYSCI 111B",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -103144,9 +103919,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "PHILOS 31 (enforced)"
-   ]
+   "unparsed": []
   },
   {
    "code": "PHILOS 137",
@@ -104278,51 +105051,51 @@
    "code": "PHYSCI CM123",
    "prereq_text": "courses M101A and M101B or 111A and 111B or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSCI M101A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
+       {
+        "type": "course",
+        "code": "PHYSCI M101A",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "PHYSCI M101B",
         "concurrent": false,
         "min_grade": null
-       },
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
        {
         "type": "course",
         "code": "PHYSCI 111A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSCI 111B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYSCI 111B",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -105604,41 +106377,46 @@
    "code": "PHYSCI 187A",
    "prereq_text": "courses 111A and 111B (or Neuroscience M101A and M101B)",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSCI 111A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "PHYSCI 111B",
+        "code": "PHYSCI 111A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "NEUROSC M101A",
+        "code": "PHYSCI 111B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "course",
-      "code": "NEUROSC M101B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "NEUROSC M101A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "NEUROSC M101B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -106544,21 +107322,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -107152,21 +107964,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -107205,21 +108051,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -107258,21 +108138,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -107377,21 +108291,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -107608,21 +108556,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "1C or 1AH, 1BH, and 1CH"
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 1AH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1BH",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 1CH",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -108324,14 +109306,14 @@
         "code": "PHYSICS 131",
         "concurrent": true,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 192S",
+        "concurrent": true,
+        "min_grade": null
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 192S",
-      "concurrent": true,
-      "min_grade": null
      },
      {
       "type": "condition",
@@ -108341,7 +109323,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -112644,9 +113626,63 @@
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "130 or one course from 133A through 133I"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "PSYCH 130",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133D",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133E",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133F",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133G",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 133I",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -119937,7 +120973,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Limited to juniors/seniors and graduate students who desire more advanced or specialized treatment of one language offered in program beyond introductory and intermediate courses currently offered"
+    "text": "Limited to juniors/seniors and graduate students who desire more advanced) or (specialized treatment of one language offered in program beyond introductory and intermediate courses currently offered)"
    },
    "source": "parser",
    "ambiguous": false,
@@ -120713,9 +121749,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "(LIFESCI 7C (each ))"
-   ]
+   "unparsed": []
   },
   {
    "code": "SOC GEN 108",
@@ -125003,9 +126037,50 @@
    "code": "STATS 20",
    "prereq_text": "one course from course 10, 12, 13, 15, Economics 41, or Psychology 100A, or score of 4 or higher on Advanced Placement Statistics Examination",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "STATS 10 or 12 or 13 or 15 or ECON 41 or PSYCH 100A or score of 4 or higher on Advanced Placement Statistics Examination"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "STATS 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STATS 12",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STATS 13",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STATS 15",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ECON 41",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PSYCH 100A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "score of 4"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -125198,64 +126273,64 @@
    "code": "STATS 101A",
    "prereq_text": "one course from course 10, 12, 13, 15, Economics 41, or Psychology 100A, or score of 4 or higher on Advanced Placement Statistics Examination, and course 20",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "STATS 10",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 12",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 13",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 15",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ECON 41",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PSYCH 100A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "and",
+      "type": "or",
       "items": [
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "score of 4 or higher on Advanced Placement Statistics Examination"
+        "type": "course",
+        "code": "STATS 10",
+        "concurrent": false,
+        "min_grade": null
        },
        {
         "type": "course",
-        "code": "STATS 20",
+        "code": "STATS 12",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 13",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 15",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ECON 41",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 100A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "score of 4"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "STATS 20",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -125288,70 +126363,65 @@
    "code": "STATS 102A",
    "prereq_text": "course 20, Mathematics 33A, and one course from course 10, 12, 13, 15, Economics 41, or Psychology 100A, or score of 4 or higher on Advanced Placement Statistics Examination",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "and",
+      "type": "course",
+      "code": "STATS 20",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 33A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "or",
       "items": [
        {
         "type": "course",
-        "code": "STATS 20",
+        "code": "STATS 10",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MATH 33A",
+        "code": "STATS 12",
         "concurrent": false,
         "min_grade": null
        },
        {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "STATS 10",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "STATS 12",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "STATS 13",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "STATS 15",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "ECON 41",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "PSYCH 100A",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "STATS 13",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 15",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ECON 41",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 100A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "score of 4"
        }
       ]
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "score of 4 or higher on Advanced Placement Statistics Examination"
      }
     ]
    },
@@ -125472,9 +126542,50 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "STATS 10 or 12 or 13 or ECON 11 or 41 or PSYCH 100A or score of 4 or higher on Advanced Placement Statistics Examination"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "STATS 10",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 12",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 13",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ECON 11",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ECON 41",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PSYCH 100A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "score of 4"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -126263,9 +127374,27 @@
    "code": "STATS M171",
    "prereq_text": "one course from 10, 12, 13",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "one course from 10"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "STATS 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STATS 12",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STATS 13",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -128381,65 +129510,75 @@
    "code": "THEATER 126A",
    "prereq_text": "courses 24A, 24B, 25, and 116A, or 28A, 28B, 28C, and 116B, all with grades of C or better",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "and",
+      "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "THEATER 24A",
-        "concurrent": false,
-        "min_grade": "C"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "THEATER 24A",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 24B",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 25",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 116A",
+          "concurrent": false,
+          "min_grade": "C"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "THEATER 24B",
-        "concurrent": false,
-        "min_grade": "C"
-       },
-       {
-        "type": "course",
-        "code": "THEATER 25",
-        "concurrent": false,
-        "min_grade": "C"
-       },
-       {
-        "type": "course",
-        "code": "THEATER 116A",
-        "concurrent": false,
-        "min_grade": "C"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "THEATER 28A",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 28B",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 28C",
+          "concurrent": false,
+          "min_grade": "C"
+         },
+         {
+          "type": "course",
+          "code": "THEATER 116B",
+          "concurrent": false,
+          "min_grade": "C"
+         }
+        ]
        }
       ]
      },
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "THEATER 28A",
-        "concurrent": false,
-        "min_grade": "C"
-       },
-       {
-        "type": "course",
-        "code": "THEATER 28B",
-        "concurrent": false,
-        "min_grade": "C"
-       },
-       {
-        "type": "course",
-        "code": "THEATER 28C",
-        "concurrent": false,
-        "min_grade": "C"
-       },
-       {
-        "type": "course",
-        "code": "THEATER 116B",
-        "concurrent": false,
-        "min_grade": "C"
-       }
-      ]
+      "type": "condition",
+      "kind": "other",
+      "text": "all"
      }
     ]
    },
@@ -129882,9 +131021,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "three quarters of THEATER 135F"
-   ]
+   "unparsed": []
   },
   {
    "code": "THEATER 170",
