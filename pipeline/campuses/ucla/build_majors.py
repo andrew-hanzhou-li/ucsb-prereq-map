@@ -549,6 +549,10 @@ def with_limits(node):
                 if not count or re.search(r"\bunits?\b", found.group(0), re.I):
                     continue
                 named = named_courses(found.group("what"), codes, own)
+                # (An "at least" as large as the list's own count, "one additional course
+                # from 101 through 119" on a list of one, just restates the list.)
+                if kind == "least" and node["type"] == "choose" and count >= node["count"]:
+                    continue
                 if named and len(named) < len(codes):
                     limits.append({kind: count, "codes": named})
         if limits:
