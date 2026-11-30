@@ -540,6 +540,7 @@ class Converter:
 
 
 SUBJECT_NAMES = set()     # "Mathematics", "Economics", … (filled in main)
+CATALOG = {}              # code -> course record (filled in main)
 SUBJECT_CODES = {}        # code -> name
 TWINS = {}     # cross-listed course -> the codes it's also listed as (filled in main)
 
@@ -609,6 +610,26 @@ def with_limits(node):
     if node is None or node["type"] not in ("all", "choose", "units"):
         return node
     node = dict(node, items=[with_limits(i) for i in node["items"]])
+    # "Linguistics 100 through 199, minimum 4 graded units": the list keeps only
+    # courses that can be taken for 4 units, and (if graded) not those graded
+    # only pass/no pass (LING 110G is 2 units, S/U; LING 195 is P/NP).
+    minimum = re.search(r"\bminimum (?:of )?(\d+) (graded )?units\b", node.get("notes") or "", re.I)
+    if minimum and node["type"] in ("choose", "units"):
+        floor = int(minimum.group(1))
+
+        def counts(item):
+            if item["type"] != "course" or item.get("code") not in CATALOG:
+                return True
+            info = CATALOG[item["code"]]
+            most = max((float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(info.get("units") or ""))), default=floor)
+            if most < floor:
+                return False
+            if minimum.group(2) and re.search(r"\b(?:P/NP|S/U) grading\.", info.get("description") or ""):
+                return False
+            return True
+        kept = [i for i in node["items"] if counts(i)]
+        if kept:
+            node["items"] = kept
     together = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+and\s+([A-Z]{0,2}\d+[A-Z]*)\s+may be (?:applied|taken) together as (?:a single|one) course",
                          node.get("notes") or "")
     if together and node["type"] in ("choose", "units"):
@@ -1043,6 +1064,7 @@ def main():
             TWINS[code] = codes - {code}
     for code, info in catalog.items():
         TWINS.setdefault(code, set()).update(info.get("cross_listed") or [])
+    CATALOG.update(catalog)
     with open(os.path.join("data", "ucla", "subjects.json"), encoding="utf-8") as f:
         SUBJECT_CODES.update(json.load(f))
         SUBJECT_NAMES.update(SUBJECT_CODES.values())
