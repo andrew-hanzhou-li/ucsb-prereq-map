@@ -40,6 +40,7 @@ OUTPUT = os.path.join("data", "ucla", "prereqs.json")
 EXTRA_RULES = [
     # (up to three words before it, none of them "or"/"and": "or Japanese placement test")
     ("exam", r"\b(?:(?!(?:or|and)\b)[A-Za-z]+\s+){0,3}(?:placement|diagnostic)\s+(?:exam|test)(?:ination)?\b"),
+    ("exam", r"\bscore of \d or higher on (?:the )?Advanced Placement [A-Za-z ]+?Exam(?:ination)?\b"),
     ("restriction", r"\b(?:enrollment\s+)?(?:restricted|limited)\s+(?:to|for)\s+(?:[^;.§]|\.(?=\d))*"),
     ("other", r"\battendance,?\s+but\s+not\s+enrollment,?\s+in\s+[^;§]*"),
 ]
@@ -369,13 +370,25 @@ def parse(parser, names, text, code):
     text = re.sub(r"\s*\(each may be taken concurrently\)", "", text)
     concurrent = re.findall(r"\((?:courses?\s+)?([A-Z]{0,2}\d+[A-Z]*)\s+may be taken concurrently\)", text)
     text = re.sub(r"\s*\((?:courses?\s+)?[A-Z]{0,2}\d+[A-Z]*\s+may be taken concurrently\)", "", text)
-    # "Physics 1A, 1B, and 1C (may be taken concurrently), or 1AH, …": the note
-    # is for the series before it; its courses are marked afterwards.
+    # A class-size cap ("Limited to 20 students") isn't a requirement.
+    text = re.sub(r"(?:;\s*and\s+)?\bLimited to \d+ students\b[^;]*", "", text).strip()
+    # "(may be taken concurrently)" is for the course just before it, or for
+    # all the courses in brackets just before it ("(courses 115, 150B) (may be
+    # taken concurrently)"); "(either may be taken concurrently)" for both of
+    # the pair before it ("Mathematics 33B or MECH&AE 82").
     def series_note(match):
-        before = re.split(r";|,\s*or\b|\bor\b|\(", match.group(1))[-1]
-        concurrent.extend(re.findall(r"\b([A-Z]{0,2}\d+[A-Z]*)\b", before))
-        return match.group(1)
-    text = re.sub(r"([^;]*?\d[A-Z]*)\s*\(may be taken concurrently\)(?=\s*(?:,\s*or\b|;|$))", series_note, text)
+        before = match.group(1)
+        if before.rstrip().endswith(")"):
+            inside = before[before.rfind("("):]
+            concurrent.extend(re.findall(r"\b([A-Z]{0,2}\d+[A-Z]*)\b", inside))
+        elif match.group(2) == "either ":
+            pair = re.split(r";|,", before)[-1]
+            concurrent.extend(re.findall(r"\b([A-Z]{0,2}\d+[A-Z]*)\b", pair))
+        else:
+            last = re.findall(r"\b([A-Z]{0,2}\d+[A-Z]*)\b", before)
+            concurrent.extend(last[-1:])
+        return before
+    text = re.sub(r"([^;]*?\d[A-Z]*\)?)\s*\((either |each )?may be taken concurrently\)(?=\s*(?:,\s*or\b|;|$))", series_note, text)
     # "(for life sciences majors)" says who an option is for; it isn't a requirement.
     text = re.sub(r"\s*\(for [^()]*\)", "", text)
     def grouped(chunk):
