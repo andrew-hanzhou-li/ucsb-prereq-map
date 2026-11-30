@@ -1167,10 +1167,11 @@
  "fad8173993a147905a9cb25a7bba10fe": {
   "major": "General Chemistry BS",
   "title": "Chemistry Electives",
+  "checked": "hand translation from the catalog text (wave-2 audit); laboratory courses are those with laboratory hours or 'Laboratory' in the title",
   "node": {
-   "label": "Chemistry Electives",
    "type": "choose",
    "count": 3,
+   "label": "Chemistry Electives",
    "items": [
     {
      "type": "any",
@@ -1178,9 +1179,33 @@
      "level": "upper"
     }
    ],
-   "notes": "at least one must be a laboratory course"
-  },
-  "checked": "two independent translations; agreed"
+   "limits": [
+    {
+     "least": 1,
+     "codes": [
+      "CHEM 114",
+      "CHEM 114H",
+      "CHEM 118",
+      "CHEM 136",
+      "CHEM 144",
+      "CHEM 153L",
+      "CHEM 154",
+      "CHEM 184",
+      "CHEM C108",
+      "CHEM C115A",
+      "CHEM C115B",
+      "CHEM C123A",
+      "CHEM C123B",
+      "CHEM C126A",
+      "CHEM C174",
+      "CHEM C185",
+      "CHEM M117",
+      "CHEM M120"
+     ]
+    }
+   ],
+   "notes": "Complete three additional upper-division courses in the department (at least one must be a laboratory course)."
+  }
  },
  "1411e3e793990b505a9cb25a7bba1067": {
   "major": "Geography BA",
@@ -5355,5 +5380,309 @@
    "notes": "Complete 20 units of advanced film coursework selected from any one of the following programs of study:"
   },
   "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "b1aaff8297e90b905ee373f0f053afcd": {
+  "major": "Environmental Science BS",
+  "title": "Earth and Environmental Science Minor",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 1,
+     "label": "Option 1 or Option 2",
+     "items": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "all",
+         "items": [
+          {
+           "type": "course",
+           "code": "EPS SCI 1"
+          },
+          {
+           "type": "all",
+           "items": [
+            {
+             "type": "course",
+             "code": "CLUSTER 70A"
+            },
+            {
+             "type": "all",
+             "items": [
+              {
+               "type": "range",
+               "subject": "EPS SCI",
+               "from": 3,
+               "to": 17
+              }
+             ],
+             "label": "Earth, Planetary, and Space Sciences"
+            }
+           ],
+           "optional": true,
+           "label": "Substitution",
+           "notes": "Earth, Planetary, and Space Sciences 1 may be substituted with a course from the following range or listed course:"
+          }
+         ],
+         "label": "Earth, Planetary, and Space Sciences 1"
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "items": [
+          {
+           "type": "course",
+           "code": "EPS SCI 51"
+          },
+          {
+           "type": "course",
+           "code": "EPS SCI 61"
+          },
+          {
+           "type": "course",
+           "code": "EPS SCI M71"
+          }
+         ],
+         "label": "Earth, Planetary, and Space Sciences 51, 61, or M71",
+         "notes": "Select one course from:"
+        }
+       ],
+       "label": "Option 1"
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "items": [
+        {
+         "type": "course",
+         "code": "EPS SCI 51"
+        },
+        {
+         "type": "course",
+         "code": "EPS SCI 61"
+        },
+        {
+         "type": "course",
+         "code": "EPS SCI M71"
+        }
+       ],
+       "label": "Option 2",
+       "notes": "Select two courses from:"
+      }
+     ]
+    },
+    {
+     "type": "choose",
+     "count": 1,
+     "items": [
+      {
+       "type": "course",
+       "code": "CHEM 14C"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 30A"
+      },
+      {
+       "type": "course",
+       "code": "MATH 3C"
+      },
+      {
+       "type": "course",
+       "code": "MATH 32A"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 1C"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 5B"
+      }
+     ],
+     "label": "Additional Course"
+    }
+   ],
+   "label": "Earth and Environmental Science Minor",
+   "notes": "For the Earth and Environmental Science minor, complete one of the following two options and one additional course."
+  },
+  "checked": "hand translation from the catalog text (wave-2 audit)"
+ },
+ "b5aaff8297e90b905ee373f0f053afcd": {
+  "major": "Environmental Science BS",
+  "title": "Environmental Health Science Minor",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 1,
+     "items": [
+      {
+       "type": "course",
+       "code": "PUB HLT 50A"
+      },
+      {
+       "type": "course",
+       "code": "PUB HLT C150"
+      }
+     ],
+     "label": "Public Health 50A or C150"
+    },
+    {
+     "type": "choose",
+     "count": 1,
+     "items": [
+      {
+       "type": "course",
+       "code": "CHEM 14C"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 30A"
+      },
+      {
+       "type": "all",
+       "label": "Life Sciences 7C and 7L",
+       "items": [
+        {
+         "type": "course",
+         "code": "LIFESCI 7C"
+        },
+        {
+         "type": "course",
+         "code": "LIFESCI 7L"
+        }
+       ]
+      },
+      {
+       "type": "course",
+       "code": "MATH 3C"
+      },
+      {
+       "type": "course",
+       "code": "MATH 32A"
+      }
+     ],
+     "label": "Additional Course"
+    }
+   ],
+   "label": "Environmental Health Science Minor",
+   "notes": "Select one course from the following and complete one additional course."
+  },
+  "checked": "hand translation from the catalog text (wave-2 audit)"
+ },
+ "39aaff8297e90b905ee373f0f053afcd": {
+  "major": "Environmental Science BS",
+  "title": "Required for the Environmental Systems and Society Minor",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "items": [
+    {
+     "type": "course",
+     "code": "CHEM 14C"
+    },
+    {
+     "type": "course",
+     "code": "CHEM 30A"
+    },
+    {
+     "type": "course",
+     "code": "EPS SCI 1"
+    },
+    {
+     "type": "all",
+     "label": "Life Sciences 7C and 7L",
+     "items": [
+      {
+       "type": "course",
+       "code": "LIFESCI 7C"
+      },
+      {
+       "type": "course",
+       "code": "LIFESCI 7L"
+      }
+     ]
+    },
+    {
+     "type": "course",
+     "code": "MATH 3C"
+    },
+    {
+     "type": "course",
+     "code": "MATH 32A"
+    },
+    {
+     "type": "course",
+     "code": "PHYSICS 1C"
+    },
+    {
+     "type": "course",
+     "code": "PHYSICS 5B"
+    }
+   ],
+   "label": "Required for the Environmental Systems and Society Minor",
+   "notes": "For the Environmental Systems and Society minor, one course from the following is also required. Students selecting Life Sciences 7C must also complete 23L."
+  },
+  "checked": "hand translation from the catalog text (wave-2 audit)"
+ },
+ "79aaff8297e90b905ee373f0f053afd3": {
+  "major": "Environmental Science BS",
+  "title": "Additional Course",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "items": [
+    {
+     "type": "course",
+     "code": "CHEM 14C"
+    },
+    {
+     "type": "course",
+     "code": "CHEM 30A"
+    },
+    {
+     "type": "course",
+     "code": "EPS SCI 1"
+    },
+    {
+     "type": "all",
+     "label": "Life Sciences 7C and 7L",
+     "items": [
+      {
+       "type": "course",
+       "code": "LIFESCI 7C"
+      },
+      {
+       "type": "course",
+       "code": "LIFESCI 7L"
+      }
+     ]
+    },
+    {
+     "type": "course",
+     "code": "MATH 3C"
+    },
+    {
+     "type": "course",
+     "code": "MATH 32A"
+    },
+    {
+     "type": "course",
+     "code": "PHYSICS 1C"
+    },
+    {
+     "type": "course",
+     "code": "PHYSICS 5B"
+    }
+   ],
+   "label": "Additional Course",
+   "notes": "Students selecting Life Sciences 7C must also complete 23L."
+  },
+  "checked": "hand translation from the catalog text (wave-2 audit)"
  }
 }

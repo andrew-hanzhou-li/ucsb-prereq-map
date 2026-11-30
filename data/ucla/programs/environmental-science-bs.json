@@ -314,92 +314,121 @@
         "notes": "For the Conservation Biology minor, one or two courses from one of the following options is also required:"
        },
        {
-        "type": "choose",
+        "type": "all",
         "items": [
          {
-          "type": "all",
+          "type": "choose",
           "items": [
            {
             "type": "all",
             "items": [
              {
-              "type": "course",
-              "code": "EPS SCI 1",
-              "status": "active"
-             },
-             {
               "type": "all",
               "items": [
                {
                 "type": "course",
-                "code": "CLUSTER 70A",
+                "code": "EPS SCI 1",
                 "status": "active"
                },
                {
-                "type": "choose",
-                "count": 1,
+                "type": "all",
                 "items": [
                  {
                   "type": "course",
-                  "code": "EPS SCI 3",
+                  "code": "CLUSTER 70A",
                   "status": "active"
                  },
                  {
-                  "type": "course",
-                  "code": "EPS SCI 5",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI M7",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 8",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 9",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 10",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 13",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 15",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 16",
-                  "status": "active"
-                 },
-                 {
-                  "type": "course",
-                  "code": "EPS SCI 17",
-                  "status": "active"
+                  "type": "choose",
+                  "count": 1,
+                  "items": [
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 3",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 5",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI M7",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 8",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 9",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 10",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 13",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 15",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 16",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "EPS SCI 17",
+                    "status": "active"
+                   }
+                  ],
+                  "label": "EPS SCI 3–17",
+                  "expanded_from": "range"
                  }
                 ],
-                "label": "EPS SCI 3–17",
-                "expanded_from": "range"
+                "label": "Substitution",
+                "notes": "Earth, Planetary, and Space Sciences 1 may be substituted with a course from the following range or listed course:",
+                "optional": true
                }
               ],
-              "label": "Substitution",
-              "notes": "Earth, Planetary, and Space Sciences 1 may be substituted with a course from the following range or listed course:",
-              "optional": true
+              "label": "Earth, Planetary, and Space Sciences 1"
+             },
+             {
+              "type": "choose",
+              "items": [
+               {
+                "type": "course",
+                "code": "EPS SCI 51",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "EPS SCI 61",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "EPS SCI M71",
+                "status": "active"
+               }
+              ],
+              "count": 1,
+              "label": "Earth, Planetary, and Space Sciences 51, 61, or M71",
+              "notes": "Select one course from:"
              }
             ],
-            "label": "Earth, Planetary, and Space Sciences 1"
+            "label": "Option 1"
            },
            {
             "type": "choose",
@@ -420,35 +449,13 @@
               "status": "active"
              }
             ],
-            "count": 1,
-            "label": "Earth, Planetary, and Space Sciences 51, 61, or M71",
-            "notes": "Select one course from:"
+            "count": 2,
+            "label": "Option 2",
+            "notes": "Select two courses from:"
            }
           ],
-          "label": "Option 1"
-         },
-         {
-          "type": "choose",
-          "items": [
-           {
-            "type": "course",
-            "code": "EPS SCI 51",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS SCI 61",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS SCI M71",
-            "status": "active"
-           }
-          ],
-          "count": 2,
-          "label": "Option 2",
-          "notes": "Select two courses from:"
+          "count": 1,
+          "label": "Option 1 or Option 2"
          },
          {
           "type": "choose",
@@ -485,11 +492,9 @@
            }
           ],
           "count": 1,
-          "label": "Additional Course",
-          "notes": "Select one course from:"
+          "label": "Additional Course"
          }
         ],
-        "count": 1,
         "label": "Earth and Environmental Science Minor",
         "notes": "For the Earth and Environmental Science minor, complete one of the following two options and one additional course."
        },
@@ -512,17 +517,24 @@
         "notes": "For the Environmental Engineering minor, one additional course from the following is also required:"
        },
        {
-        "type": "choose",
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "PUB HLT 50A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PUB HLT C150",
-          "status": "active"
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "PUB HLT 50A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PUB HLT C150",
+            "status": "active"
+           }
+          ],
+          "count": 1,
+          "label": "Public Health 50A or C150"
          },
          {
           "type": "choose",
@@ -538,14 +550,20 @@
             "status": "active"
            },
            {
-            "type": "course",
-            "code": "LIFESCI 7C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "LIFESCI 7L",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "LIFESCI 7C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LIFESCI 7L",
+              "status": "active"
+             }
+            ],
+            "label": "Life Sciences 7C and 7L"
            },
            {
             "type": "course",
@@ -559,11 +577,9 @@
            }
           ],
           "count": 1,
-          "label": "Additional Course",
-          "notes": "For the Environmental Health Science minor, one additional course from the following is also required. Students selecting Life Sciences 7C must also complete 7L."
+          "label": "Additional Course"
          }
         ],
-        "count": 1,
         "label": "Environmental Health Science Minor",
         "notes": "Select one course from the following and complete one additional course."
        },
@@ -586,14 +602,20 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "LIFESCI 7C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIFESCI 7L",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "LIFESCI 7C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIFESCI 7L",
+            "status": "active"
+           }
+          ],
+          "label": "Life Sciences 7C and 7L"
          },
          {
           "type": "course",
@@ -662,7 +684,7 @@
           "notes": "Select one course from:"
          },
          {
-          "type": "all",
+          "type": "choose",
           "items": [
            {
             "type": "course",
@@ -680,14 +702,20 @@
             "status": "active"
            },
            {
-            "type": "course",
-            "code": "LIFESCI 7C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "LIFESCI 7L",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "LIFESCI 7C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LIFESCI 7L",
+              "status": "active"
+             }
+            ],
+            "label": "Life Sciences 7C and 7L"
            },
            {
             "type": "course",
@@ -710,6 +738,7 @@
             "status": "active"
            }
           ],
+          "count": 1,
           "label": "Additional Course",
           "notes": "Students selecting Life Sciences 7C must also complete 23L."
          }

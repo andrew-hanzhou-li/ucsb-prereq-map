@@ -539,6 +539,19 @@ class Converter:
                 "type": "choose", "count": count_of(total.group(1)), "may_share": True,
                 "label": "%s upper-division %s courses in all" % (total.group(1), total.group(2)),
                 "items": [{"type": "any", "subject": self.subject_code(total.group(2)), "level": "upper"}]}]
+        petition = [c["code"] for p in parts if p.get("optional") and re.search(r"\bonly (?:by|be) petition\b", p.get("notes") or p.get("_line") or "", re.I)
+                    for c in courses_in(p) if c["type"] == "course"]
+        if petition and node is not None:
+            # "Greek 197 and 199 may be applied only by petition": not counted
+            # from the ranges beside it (the petition group shows them).
+            def leave_out(item):
+                if item["type"] in ("range", "any"):
+                    mine = [c for c in petition if c.rsplit(" ", 1)[0] == item["subject"]]
+                    if mine:
+                        item["except"] = sorted(set(item.get("except", [])) | set(mine))
+                for sub in item.get("items", []) if not item.get("optional") else []:
+                    leave_out(sub)
+            leave_out(node)
         for part in parts:
             part.pop("_plain", None)
             part.pop("_line", None)
