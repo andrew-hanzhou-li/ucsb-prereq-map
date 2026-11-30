@@ -756,7 +756,7 @@ function mapSettings() {
 // is treated as met (not "AP", which is credit and is entered as such).
 function hasPlacementOption(node) {
   return !!node && node.type === "or" &&
-    node.items.some(item => item.type === "condition" && /(?<!advanced )placement/i.test(item.text || ""));
+    node.items.some(item => item.type === "condition" && /(?<!advanced )placement|diagnostic (?:test|exam)/i.test(item.text || ""));
 }
 
 function chooseShown(settings) {

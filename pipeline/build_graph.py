@@ -297,7 +297,7 @@ class ColumnFinder:
         #    qualifying score, or MATH 4C or MATH 10A"), so the course needs
         #    no earlier quarter. Otherwise UCSD's MATH 20A would sit behind
         #    the precalculus chain MATH 3B, 3C, 4C on every map.
-        if any(item["type"] == "condition" and re.search(r"(?<!advanced )placement", item.get("text") or "", re.IGNORECASE)
+        if any(item["type"] == "condition" and re.search(r"(?<!advanced )placement|diagnostic (?:test|exam)", item.get("text") or "", re.IGNORECASE)
                for item in node["items"]):
             return 0
         options = [item for item in node["items"] if all_courses(item)] or node["items"]

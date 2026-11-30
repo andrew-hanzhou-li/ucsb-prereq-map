@@ -190,6 +190,11 @@ def regroup(text):
     text = re.sub(r"((?:(?:[A-Z][A-Za-z&]*|courses?)\s+)*)(" + number + r")\s*\(or\s+([^()]*?\s" + number + r")\),\s*(?=(" + number + r")\b)",
                   lambda m: after_alternative(m)[:-len(m.group(4))], text)
     # "one course from Mathematics 2, Statistics 10, or one term of calculus" is one choice
+    # ("one statistics course from Statistics 10, 12, 13, one programming course
+    # from …": each list ends where the next "one … course from" starts.)
+    text = re.sub(r"\bone\s+[a-z]+\s+course\s+from\s+(.+?)(?=,\s*(?:and\s+)?one\s+[a-z]+\s+course\s+from\b|;|$)",
+                  lambda m: "( " + re.sub(r"^(?=(?:CM|MC|C|M)?\d)", "course ", re.sub(r",\s*(?:or\s+)?", " or ", m.group(1))) + " )",
+                  text)
     text = re.sub(r"\b(?:one|any one)\s+(?:course\s+)?(?:from|of)\s+([^;]*?,[^;]*?\bor\b[^;,]*)",
                   lambda m: "( " + re.sub(r"^(?=(?:CM|MC|C|M)?\d)", "course ", re.sub(r",\s*(?:or\s+)?", " or ", m.group(1))) + " )",
                   text)
@@ -302,9 +307,22 @@ def parse(parser, names, text, code):
     text = re.sub(r"([^;]*?\d[A-Z]*)\s*\(may be taken concurrently\)(?=\s*(?:,\s*or\b|;|$))", series_note, text)
     # "(for life sciences majors)" says who an option is for; it isn't a requirement.
     text = re.sub(r"\s*\(for [^()]*\)", "", text)
-    pieces = re.split(r"(;\s*(?:and\s+)?)", text)
-    text = "".join(piece if i % 2 else regroup(re.sub(r"^(\(?)(?=(?:CM|MC|C|M)?\d)", r"\1course ", piece) if i else piece)
-                   for i, piece in enumerate(pieces))
+    def grouped(chunk):
+        pieces = re.split(r"(;\s*(?:and\s+)?)", chunk)
+        return "".join(piece if i % 2 else regroup(re.sub(r"^(\(?)(?=(?:CM|MC|C|M)?\d)", r"\1course ", piece) if i else piece)
+                       for i, piece in enumerate(pieces))
+    # "courses 14B or 14BE, and 14BL; or 20B or 20BH, and 20L; and 14C": the
+    # parts split by "; or" are alternatives, and "; and" joins what follows.
+    chunks = re.split(r";\s*and\s+", text)
+    out = []
+    for at, chunk in enumerate(chunks):
+        alternatives = re.split(r";\s*or\s+", chunk)
+        if len(alternatives) > 1:
+            alternatives = [alternatives[0]] + [re.sub(r"^(?=(?:CM|MC|C|M)?\d)", "course ", a) for a in alternatives[1:]]
+            out.append("(" + " or ".join("(" + grouped(a) + ")" for a in alternatives) + ")")
+        else:
+            out.append(grouped(re.sub(r"^(\(?)(?=(?:CM|MC|C|M)?\d)", r"\1course ", chunk) if at else chunk))
+    text = "; and ".join(out)
     parsed = parser.parse(names.to_parser(text, subject))
     parsed["requires"] = without_course(names.from_parser(parsed["requires"]), code)
     if concurrent:

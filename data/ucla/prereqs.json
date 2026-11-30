@@ -804,33 +804,23 @@
    "code": "A&O SCI C144",
    "prereq_text": "course 101 with grade of B&plus; or better",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "A&O SCI 101",
-        "concurrent": false,
-        "min_grade": "B"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "plus"
-       }
-      ]
+      "type": "course",
+      "code": "A&O SCI 101",
+      "concurrent": false,
+      "min_grade": "B"
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "better"
+      "text": "plus)"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -14221,60 +14211,99 @@
    "code": "BIOENGR CM186",
    "prereq_text": "Life Sciences 30A, 30B, Mathematics 32A or M32T, 33A, and 33B; or Mathematics 31A, 31B, 32A or M32T, 33A, and 33B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "LIFESCI 30A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 30B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MATH 32A",
+        "code": "LIFESCI 30A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MATH M32T",
+        "code": "LIFESCI 30B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 33A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 33B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 31A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 31B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -17291,60 +17320,99 @@
    "code": "C&S BIO M186",
    "prereq_text": "Life Sciences 30A, 30B, Mathematics 32A or M32T, 33A, and 33B; or Mathematics 31A, 31B, 32A or M32T, 33A, and 33B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "LIFESCI 30A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 30B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MATH 32A",
+        "code": "LIFESCI 30A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MATH M32T",
+        "code": "LIFESCI 30B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 33A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 33B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 31A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 31B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -21294,35 +21362,62 @@
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "CHEM 14B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 14B",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "CHEM 14BE",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 14BL",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "CHEM 14BE",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 20B",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "CHEM 20BH",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 20L",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "CHEM 14BL",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "20B"
-     },
-     {
-      "type": "course",
-      "code": "CHEM 20L",
-      "concurrent": false,
-      "min_grade": null
      },
      {
       "type": "course",
@@ -21458,61 +21553,46 @@
    "code": "CHEM 20BH",
    "prereq_text": "course 20A and Mathematics 31A with grades of B&plus; or better or 20AH with grade of B or better; and (Mathematics 31B) (may be taken concurrently)",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "and",
+      "type": "course",
+      "code": "CHEM 20A",
+      "concurrent": false,
+      "min_grade": "B"
+     },
+     {
+      "type": "course",
+      "code": "MATH 31A",
+      "concurrent": false,
+      "min_grade": "B"
+     },
+     {
+      "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "CHEM 20A",
-        "concurrent": false,
-        "min_grade": "B"
-       },
-       {
-        "type": "course",
-        "code": "MATH 31A",
-        "concurrent": false,
-        "min_grade": "B"
-       },
        {
         "type": "condition",
         "kind": "other",
-        "text": "plus"
+        "text": "plus)"
+       },
+       {
+        "type": "course",
+        "code": "MATH 20AH",
+        "concurrent": false,
+        "min_grade": "B"
        }
       ]
      },
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "condition",
-          "kind": "other",
-          "text": "better"
-         },
-         {
-          "type": "course",
-          "code": "MATH 20AH",
-          "concurrent": false,
-          "min_grade": "B"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "MATH 31B",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 31B",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -31238,60 +31318,99 @@
    "code": "COM SCI CM186",
    "prereq_text": "Life Sciences 30A, 30B, Mathematics 32A or M32T, 33A, and 33B; or Mathematics 31A, 31B, 32A or M32T, 33A, and 33B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "LIFESCI 30A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 30B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MATH 32A",
+        "code": "LIFESCI 30A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MATH M32T",
+        "code": "LIFESCI 30B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 33A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 33B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 31A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 31B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -32074,65 +32193,55 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "plus"
+      "text": "plus)"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": [
-    "one course from COM SCI 31"
+    "((one course from COM SCI 31"
    ]
   },
   {
    "code": "COMM 155",
    "prereq_text": "Computer Science 31 or 32 or Program in Computing 10A or 10B with grade of C&plus; or better",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "and",
+      "type": "or",
       "items": [
        {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "COM SCI 31",
-          "concurrent": false,
-          "min_grade": "C"
-         },
-         {
-          "type": "course",
-          "code": "COM SCI 32",
-          "concurrent": false,
-          "min_grade": "C"
-         },
-         {
-          "type": "course",
-          "code": "COMPTNG 10A",
-          "concurrent": false,
-          "min_grade": "C"
-         },
-         {
-          "type": "course",
-          "code": "COMPTNG 10B",
-          "concurrent": false,
-          "min_grade": "C"
-         }
-        ]
+        "type": "course",
+        "code": "COM SCI 31",
+        "concurrent": false,
+        "min_grade": "C"
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "plus"
+        "type": "course",
+        "code": "COM SCI 32",
+        "concurrent": false,
+        "min_grade": "C"
+       },
+       {
+        "type": "course",
+        "code": "COMPTNG 10A",
+        "concurrent": false,
+        "min_grade": "C"
+       },
+       {
+        "type": "course",
+        "code": "COMPTNG 10B",
+        "concurrent": false,
+        "min_grade": "C"
        }
       ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "better"
+      "text": "plus)"
      }
     ]
    },
@@ -47060,60 +47169,99 @@
    "code": "EE BIOL M178",
    "prereq_text": "Life Sciences 30A, 30B, Mathematics 32A or M32T, 33A, and 33B; or Mathematics 31A, 31B, 32A or M32T, 33A, and 33B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "LIFESCI 30A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "LIFESCI 30B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MATH 32A",
+        "code": "LIFESCI 30A",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "MATH M32T",
+        "code": "LIFESCI 30B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
         "concurrent": false,
         "min_grade": null
        }
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 33A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 33B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 31B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 31A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 31B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 32A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH M32T",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 33A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 33B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -85011,33 +85159,50 @@
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "one statistics course from STATS 10"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "STATS 10",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 12",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 13",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "STATS 12",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 13",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "COMPTNG 10A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "STATS 20",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COM SCI 31",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COMPTNG 10A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "STATS 20",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },

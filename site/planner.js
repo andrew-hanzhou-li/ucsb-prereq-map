@@ -1194,7 +1194,11 @@ function autoFill(quiet) {
       const quarters = (nodesById[code] || {}).offered || [];
       return !quarters.length || quarters.some(q => q !== "Summer");
     });
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (honors(a) - honors(b)) ||
+    // (And one whose courses' prerequisites are already wanted: LIFESCI 40
+    // needs LIFESCI 30A, which a plan on the Mathematics series won't have.)
+    const unready = option => option.reduce((n, code) => n + andCourses(nodesById[code] && nodesById[code].requires)
+      .filter(c => !inPlanOrDone(c) && !needed.has(c) && !option.includes(c) && !retired(c)).length, 0);
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (unready(a) - unready(b)) || (honors(a) - honors(b)) ||
                                                   (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
     choices.set(set, ranked.find(offered) || ranked[0]);
@@ -1321,6 +1325,41 @@ function autoFill(quiet) {
       }
     })(section.requirement, "s" + i, false);
   });
+  // Courses placed for a list (DESMA 28 from a "choose" list) bring the
+  // prerequisites they need (DESMA 25), a few rounds deep.
+  for (let round = 0; round < 3; round++) {
+    const missing = new Set();
+    const want = function walk(node) {
+      if (!node) return;
+      if (node.type === "course") {
+        const info = nodesById[node.code];
+        // (Not a course of a "one of" option Auto-fill decided against: the
+        // Mathematics 31 series when it took Life Sciences 30. That stays
+        // flagged for the student to choose.)
+        if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) && !skip.has(node.code)) {
+          missing.add(node.code);
+        }
+      } else if (node.type === "and") {
+        node.items.forEach(walk);
+      } else if (node.type === "or") {
+        if (hasPlacementOption(node)) return;
+        const options = node.items.filter(hasCourses);
+        if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
+        const pick = options.find(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        if (pick) walk(pick);
+      }
+    };
+    // (A course already passed needs nothing more: CMPSC 16 passed means no CMPSC 8.)
+    Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => want(nodesById[code] && nodesById[code].requires));
+    if (!missing.size) break;
+    for (const code of prerequisiteOrder(Array.from(missing))) {
+      if (placeCourse(code)) {
+        plan.auto[code] = true;
+        placed += 1;
+      }
+    }
+    repairOrder();
+  }
   if (placed) repairOrder();
   if (!quiet) say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course.");
   planChanged();
