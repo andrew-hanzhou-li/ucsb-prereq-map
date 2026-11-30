@@ -103,6 +103,8 @@ UNITS_MINIMUM = re.compile(r"\((\d+)\s+units\s+minimum\)", re.IGNORECASE)
 FIELD_SPLIT = re.compile(COUNT + r"\s+courses?\s+in\s+the\s+([^.]*?)\s+field\s+and\s+" + COUNT +
                          r"\s+in\s+each\s+of\s+the\s+other\b", re.IGNORECASE)
 SOME_FROM = re.compile(r"\b" + COUNT + r"\s+(?:additional\s+)?courses?\s+(?:selected\s+)?from\s+the\s+following\b", re.IGNORECASE)
+IN_ALL = re.compile(r"^At least\s+(\d+|" + "|".join(NUMBER_WORDS) + r")\s+upper-division\s+([A-Za-z ,&]+?)\s+courses?,?\s+including\b",
+                    re.IGNORECASE)
 ONLY_ONE = re.compile(r"^Only one (?:course|of these courses) may (?:apply|be applied)\.?$", re.IGNORECASE)
 SPLIT_RULE = re.compile(r"^Select\b[^:]*?\b" + COUNT + r"\s+courses?\b[^:]*?\band\s+" + COUNT + r"\s+courses?\b", re.IGNORECASE)
 ALL_RULE = re.compile(r"^(?:Complete|Take)\b[^:]*\b(?:as follows|the following|all)\b", re.IGNORECASE)
@@ -454,6 +456,14 @@ class Converter:
             node = {"type": "all", "items": or_pairs(parts, line)}
         if node is not None and node["type"] == "choose":
             node = counted_across(node)
+        if node is not None and node["type"] == "all" and (total := IN_ALL.match(line)) and self.subject_code(total.group(2)):
+            # "At least 10 upper-division history courses, including:" the parts
+            # below, and 10 in all: a count over every upper-division course in the
+            # subject that also counts the courses the parts take (may_share).
+            node["items"] = node["items"] + [{
+                "type": "choose", "count": count_of(total.group(1)), "may_share": True,
+                "label": "%s upper-division %s courses in all" % (total.group(1), total.group(2)),
+                "items": [{"type": "any", "subject": self.subject_code(total.group(2)), "level": "upper"}]}]
         for part in parts:
             part.pop("_plain", None)
             part.pop("_line", None)
