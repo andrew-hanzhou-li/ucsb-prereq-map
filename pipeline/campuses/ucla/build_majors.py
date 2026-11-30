@@ -605,9 +605,16 @@ def one_concentration(sections):
         return sections
     choice = {"type": "choose", "count": 1, "label": "One concentration",
               "items": [dict(s["requirement"], label=s["name"]) for s in picks]}
+    section = {"name": "Concentration", "requirement": choice}
+    if all(re.search(r"\bplan$", s["name"], re.IGNORECASE) for s in picks):
+        # (Named plans beside the major's own general plan, as in Mathematics/
+        # Applied Science, are ways a student may choose, not something extra.)
+        choice["label"] = "One plan (or the general plan)"
+        choice["optional"] = True
+        section = {"name": "Plans", "requirement": choice, "optional": True}
     at = sections.index(picks[0])
     rest = [s for s in sections if s not in picks]
-    return rest[:at] + [{"name": "Concentration", "requirement": choice}] + rest[at:]
+    return rest[:at] + [section] + rest[at:]
 
 
 def whole(number):
@@ -721,6 +728,16 @@ def with_preceding(parts):
     out = []
     for at, part in enumerate(parts):
         own = part.get("_line") or ""
+        named = re.search(r"\bfrom the ([a-z][a-z ]+?) list\b", own)
+        if named and part["type"] in ("units", "choose") and "preceding" not in named.group(1) and "following" not in named.group(1):
+            # "Select one additional course from the focus electives list or from
+            # the following list": the list called "Focus Electives" counts too.
+            words = named.group(1).lower()
+            source = [q for q in parts[:at] if words in (q.get("label") or "").lower()]
+            if source:
+                have = {c.get("code") for c in courses_in(part)}
+                extra = [dict(c) for q in source for c in courses_in(q) if c["type"] == "course" and c.get("code") not in have]
+                part = dict(part, items=part["items"] + extra)
         if part["type"] in ("units", "choose") and re.search(r"\bpreceding\b(?:\s+\w+){0,2}\s+lists?\b", own):
             named = {c.get("code") for c in courses_in(part)}
             earlier = [dict(c) for q in parts[:at] if q["type"] in ("units", "choose")
@@ -750,6 +767,11 @@ def repeated(parts, line):
     """"Complete Music Industry 1 three times and the following six courses":
     that course three times (a "choose 3" of the one course, filled by repeats)."""
     found = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+(two|three|four|five|six)\s+times\b", line)
+    quarters = re.search(r"\b(two|three|four)\s+(?:quarters|terms)\s+of\s+(?:[A-Z][a-z]+\s+)*([A-Z]{0,2}\d+[A-Z]*)\b", line)
+    if quarters:
+        # "Complete two quarters of Disability Studies 195CE" (the same: the course twice)
+        found = re.match(r"(.*)", quarters.group(2) + " " + quarters.group(1))
+        found = re.match(r"(\S+) (\S+)", found.group(1))
     if not found:
         return parts
     out = []
