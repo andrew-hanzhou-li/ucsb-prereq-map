@@ -77,7 +77,7 @@ IMPERATIVE = re.compile(r"^(?:Complete|Select|Choose|Take|Students must)\b", re.
 # "Mathematics 33B is highly recommended" (but not "Complete four courses. It is
 # strongly recommended that they be taken early").
 RECOMMENDED_LINE = re.compile(r"^(?!(?:Complete|Select|Choose|Take)\b).*\brecommended\b", re.IGNORECASE)
-UNITS_RULE = re.compile(r"^(?:Select|Complete|Take)\s+(?:at least\s+|a minimum of\s+|a total of\s+)?(\d+(?:\.\d+)?|" + "|".join(NUMBER_WORDS) +
+UNITS_RULE = re.compile(r"^(?:Select|Complete|Take)\s+(?:at least\s+|a minimum of\s+|a total of\s+|up to\s+)?(\d+(?:\.\d+)?|" + "|".join(NUMBER_WORDS) +
                         r")\s+(?:additional\s+|[a-z]+\s+)?units?\b", re.IGNORECASE)
 COUNT_ONLY = re.compile(r"^(?:Select|Complete|Choose|Take)\s+(?:at least\s+|a minimum of\s+|any\s+|a total of\s+)?" + COUNT +
                         r"\s+(?!units?\b)(?:[\w-]+\s+){0,4}?(?:courses?|sequences?|series|options?|concentrations?)\b", re.IGNORECASE)
@@ -295,7 +295,7 @@ class Converter:
             if line:
                 self.prose.append({"major": major, "rule_id": rule_id, "title": title, "text": line})
                 node = {"type": "text", "text": line}
-        elif units and re.search(r"\bfrom\b", line, re.IGNORECASE):
+        elif units and re.search(r"\bfrom\b|\bof the following\b", line, re.IGNORECASE):
             node = {"type": "units", "units": float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1)),
                     "items": lists_joined(parts)}
         elif (fields := FIELD_SPLIT.search(line)) and len(parts) > 1 and all(p["type"] != "course" for p in parts):
@@ -348,8 +348,20 @@ class Converter:
             by_subject = {}
             for part in parts:
                 by_subject.setdefault(subject_of(part), []).append(part)
+            def one_language(subject, courses):
+                # A sequence's courses share a number (CZCH 101A, 101B, 101C): all of
+                # them. Different numbers in one language (CHIN 6, or the intensive
+                # CHIN 10) are ways to finish it: one of them.
+                numbers = {code_parts(c["code"])[1] for c in courses}
+                if len(numbers) <= 1:
+                    return {"type": "all", "label": subject, "items": courses}
+                ways = {}
+                for c in courses:
+                    ways.setdefault(code_parts(c["code"])[1], []).append(c)
+                options = [w[0] if len(w) == 1 else {"type": "all", "items": w} for w in ways.values()]
+                return {"type": "choose", "count": 1, "label": subject, "items": options}
             node = {"type": "choose", "count": 1,
-                    "items": [{"type": "all", "label": subject, "items": courses} for subject, courses in by_subject.items()]}
+                    "items": [one_language(subject, courses) for subject, courses in by_subject.items()]}
             if re.search(r"\bexamples?\b", line):
                 # ("… such as the following examples": each listed course ends one sequence.)
                 node["items"] = parts
@@ -428,7 +440,7 @@ class Converter:
             # "Students may take Labor Studies 10 and two lower-division courses from
             # the following list or Labor Studies M1A, M1B, M1CW": two ways, one taken.
             node = {"type": "choose", "count": 1, "items": parts}
-            if re.search(r"\bor one\b[^:.]*\bcourse\b", line):
+            if re.search(r"\bone\b[^:.]*\bcourse\b", line):
                 # ("Select Asian 30 or one civilization, religions, or culture course": one course.)
                 node["items"] = lists_joined(parts, keep_series=False)
         elif (minimum := UNITS_MINIMUM.search(line)) and not ALL_RULE.match(line) and len(parts) > 1 \
