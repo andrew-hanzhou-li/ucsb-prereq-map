@@ -1206,9 +1206,16 @@ function autoFill(quiet) {
   // Choices that agree: if the chosen Physics 1 series needs MATH 31A-32A,
   // the math choice takes the option with them (not Life Sciences 30A-B).
   const requiredBefore = code => andCourses(nodesById[code] && nodesById[code].requires);
+  // (Required courses count too: DESMA 28 needs DESMA 25, so the "one of"
+  // studio list takes DESMA 25.)
+  const inSets = new Set(sets.flatMap(set => set.options.flat()));
+  const requiredNeeds = new Set();
+  needed.forEach(code => {
+    if (!inSets.has(code) && nodesById[code] && nodesById[code].role === "required") requiredBefore(code).forEach(c => requiredNeeds.add(c));
+  });
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
-      const needs = new Set();
+      const needs = new Set(requiredNeeds);
       for (const [other, option] of choices) {
         if (other !== set) option.forEach(code => requiredBefore(code).forEach(c => needs.add(c)));
       }
