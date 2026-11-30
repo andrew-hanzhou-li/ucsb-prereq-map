@@ -461,7 +461,7 @@ class Converter:
             node = {"type": "choose", "count": count_of(choose.group(1)), "items": parts}
             # (Unless the parts have rules of their own that share the count out.)
             # ("Select one group of courses from:" chooses a group, not a course.)
-            if (re.search(r"\b(?:courses?|electives?)\b", choose.group("what"), re.IGNORECASE) and counted_across(node)["type"] == "choose"
+            if (re.search(r"\b(?:courses?|electives?|seminars?)\b", choose.group("what"), re.IGNORECASE) and counted_across(node)["type"] == "choose"
                     and not re.search(r"\b(?:groups?|series|sets?|sequences?|pairs?)\b", choose.group("what"), re.IGNORECASE)):
                 # ("Select two courses from" the 1, 2 and 4 series: courses, from any of them.)
                 node["items"] = lists_joined(parts, keep_series=False)
@@ -516,7 +516,10 @@ class Converter:
             # "Students may take Labor Studies 10 and two lower-division courses from
             # the following list or Labor Studies M1A, M1B, M1CW": two ways, one taken.
             node = {"type": "choose", "count": 1, "items": parts}
-            if re.search(r"\bone\b[^:.]*\bcourse\b", line):
+            # ("Select one … course", "One seminar from course 180 through 184, or M191A
+            # through M191E", "Select from English 160A through 165C, 166B through 168, or
+            # …": one course, from any of the lists.)
+            if re.search(r"\bone\b[^:.]*\b(?:course|seminar)\b", line, re.I) or re.match(r"(?:Select|Choose)\s+(?:courses?\s+)?from\b", line):
                 # ("Select Asian 30 or one civilization, religions, or culture course": one course.)
                 node["items"] = lists_joined(parts, keep_series=False)
         elif (minimum := UNITS_MINIMUM.search(line)) and not ALL_RULE.match(line) and len(parts) > 1 \
@@ -663,6 +666,22 @@ def named_courses(words, codes, own_subject=None):
     return sorted(found)
 
 
+def without_siblings(node, number, letter, requirement):
+    """Lists for the named requirement ("upper-division classical civilization")
+    without the other courses of the pair: 198A, when only 198B may be applied."""
+    if node.get("type") not in ("all", "choose", "units") or node.get("optional"):
+        return node
+    named = requirement.lower() in ((node.get("label") or "") + " " + (node.get("notes") or "")).lower()
+    items = []
+    for item in node["items"]:
+        code = item.get("code") or ""
+        if named and item["type"] == "course" and re.fullmatch(r"[A-Z&]+(?: [A-Z&]+)* " + number + r"[A-Z]", code) \
+                and not code.endswith(number + letter):
+            continue
+        items.append(without_siblings(item, number, letter, requirement))
+    return dict(node, items=items)
+
+
 def with_limits(node):
     """The node with "limits" read from its notes, on lists the planner counts."""
     if node is None or node["type"] not in ("all", "choose", "units"):
@@ -722,8 +741,22 @@ def with_limits(node):
                 # from 101 through 119" on a list of one, just restates the list.)
                 if kind == "least" and node["type"] == "choose" and count >= node["count"]:
                     continue
+                # (Not one that can't be met: "at least four … including Greek 110 or Latin 110"
+                # names two courses for a count of four.)
+                if kind == "least" and count > len(named):
+                    continue
                 if named and len(named) < len(codes):
                     limits.append({kind: count, "codes": named})
+        per_department = re.search(r"\bno more than (\w+) courses? (?:may be )?(?:from|in) any one (?:department|subject)", node["notes"], re.I)
+        if per_department and (per_department.group(1).lower() in NUMBER_WORDS or per_department.group(1).isdigit()):
+            # "No more than two courses may be from any one department": a cap per subject.
+            cap = count_of(per_department.group(1))
+            by_subject = {}
+            for c in sorted(codes):
+                by_subject.setdefault(c.rsplit(" ", 1)[0], []).append(c)
+            for subject_codes in by_subject.values():
+                if len(subject_codes) > cap:
+                    limits.append({"most": cap, "codes": subject_codes})
         tutorial = re.search(r"\b(?:no more than|only|at most) (one|two) (?:upper-division )?tutorials?\b", node["notes"], re.I)
         if tutorial:
             tutors = sorted(c for c in codes if re.fullmatch(r"[A-Z]{0,2}19[5-9][A-Z]*", c.rsplit(" ", 1)[-1]))
@@ -1048,7 +1081,8 @@ def with_preceding(parts):
                         have.add(json.dumps(c, sort_keys=True))
                         extra.append(dict(c))
             part = dict(part, items=part["items"] + extra)
-        if part["type"] in ("units", "choose") and re.search(r"\bpreceding\b(?:\s+\w+){0,2}\s+lists?\b", own):
+        if part["type"] in ("units", "choose") and re.search(r"\bpreceding\b(?:\s+\w+){0,2}\s+lists?\b", own) \
+                and not re.search(r"\bexcept\b[^.;]*\bpreceding\b", own):
             named = {json.dumps(c, sort_keys=True) for c in courses_in(part)}
             earlier = []
             for q in parts[:at]:
@@ -1192,6 +1226,10 @@ def main():
         name = re.sub(r"\s+(BA|BS|BFA|BM|BMus|BArch)$", r" - \1", record["title"].strip())
         department = (record.get("academic_org") or {}).get("value", "") if isinstance(record.get("academic_org"), dict) else ""
         sections = []
+        # "Only course 198B may be applied toward the upper-division classical
+        # civilization requirement" (of the honors pair 198A-198B): 198A isn't counted.
+        whole_text = plain(json.dumps(record.get("curriculumStructure") or {}))
+        only = re.search(r"Only course (\d+)([A-Z]) may be applied toward the ([\w -]+?) requirement", whole_text)
         for top in (record.get("curriculumStructure") or {}).get("container") or []:
             node = converter.group(top, name)
             if node is None:
@@ -1199,6 +1237,8 @@ def main():
             here = []
             node = converter.subject_texts(node)
             requirement = with_limits(pruned(expand(node, catalog, here, name + " / " + (top.get("title") or ""))))
+            if only and requirement is not None:
+                requirement = without_siblings(requirement, only.group(1), only.group(2), only.group(3))
             problems.extend(here)
             if requirement is None:
                 continue

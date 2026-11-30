@@ -1070,12 +1070,13 @@
      "subject": "ENGL",
      "except": [
       "ENGL 195CE"
-     ]
+     ],
+     "level": "upper"
     }
    ],
-   "notes": "level not stated; English 195CE is not applicable"
+   "notes": "Two upper-division English electives (the major is 10 upper-division courses); English 195CE is not applicable."
   },
-  "checked": "two independent translations; agreed"
+  "checked": "two independent translations; agreed; upper-division per the major's total (verification audit)"
  },
  "560123e793990b505a9cb25a7bba100d": {
   "major": "English BA",
@@ -1090,21 +1091,49 @@
  "c2aaff8297e90b905ee373f0f053aff7": {
   "major": "Environmental Science BS",
   "title": "Additional Geography Courses",
+  "checked": "hand translation from the catalog text (verification audit)",
   "node": {
-   "label": "Additional Geography Courses",
    "type": "choose",
    "count": 2,
+   "label": "Additional Geography Courses",
    "items": [
     {
-     "type": "range",
+     "type": "any",
      "subject": "GEOG",
-     "from": 100,
-     "to": 193
+     "level": "upper",
+     "except": [
+      "GEOG 101",
+      "GEOG 106",
+      "GEOG 107",
+      "GEOG 108",
+      "GEOG 109",
+      "GEOG 116",
+      "GEOG 117",
+      "GEOG 120",
+      "GEOG 130",
+      "GEOG 133",
+      "GEOG 135",
+      "GEOG 136",
+      "GEOG 138",
+      "GEOG 139B",
+      "GEOG 139C",
+      "GEOG 195",
+      "GEOG 198A",
+      "GEOG 198B",
+      "GEOG 199",
+      "GEOG M102",
+      "GEOG M103",
+      "GEOG M110",
+      "GEOG M118",
+      "GEOG M125",
+      "GEOG M126",
+      "GEOG M127",
+      "GEOG M131"
+     ]
     }
    ],
-   "notes": "except courses from the preceding list and courses 194 through 199"
-  },
-  "checked": "two independent translations; agreed"
+   "notes": "Complete any two additional upper-division geography courses (except those from the preceding list and courses 194 through 199)."
+  }
  },
  "ff4e3b4a97e90b905ee373f0f053af20": {
   "major": "European Studies BA",
@@ -4639,7 +4668,175 @@
        "code": "SCAND 157"
       }
      ],
-     "notes": "Select nine courses from the five tracks, with at least one course in four of the tracks."
+     "notes": "Select nine courses from the five tracks, with at least one course in four of the tracks.",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 150",
+        "ELTS 151",
+        "SCAND 134",
+        "SCAND 138",
+        "SCAND 141C",
+        "SCAND 142A",
+        "SCAND 143C",
+        "SCAND 147A",
+        "SCAND C131",
+        "SCAND C133A",
+        "SCAND C137",
+        "SCAND C141A",
+        "SCAND C145A",
+        "SCAND C145B",
+        "SCAND C146A",
+        "SCAND C147B"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 167",
+        "SCAND 141C",
+        "SCAND 142A",
+        "SCAND 143C",
+        "SCAND 147A",
+        "SCAND 173A",
+        "SCAND 174B",
+        "SCAND C141A",
+        "SCAND C145A",
+        "SCAND C145B",
+        "SCAND C146A",
+        "SCAND C147B",
+        "SCAND C171",
+        "SCAND C174A",
+        "SCAND C180"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "SCAND 141C",
+        "SCAND 142A",
+        "SCAND 143C",
+        "SCAND 147A",
+        "SCAND 161",
+        "SCAND C141A",
+        "SCAND C145A",
+        "SCAND C145B",
+        "SCAND C146A",
+        "SCAND C147B",
+        "SCAND C163A",
+        "SCAND C166A",
+        "SCAND C166C"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "SCAND 141C",
+        "SCAND 142A",
+        "SCAND 143C",
+        "SCAND 147A",
+        "SCAND 156",
+        "SCAND 157",
+        "SCAND C141A",
+        "SCAND C145A",
+        "SCAND C145B",
+        "SCAND C146A",
+        "SCAND C147B",
+        "SCAND C155"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 150",
+        "ELTS 151",
+        "ELTS 167",
+        "SCAND 134",
+        "SCAND 138",
+        "SCAND 173A",
+        "SCAND 174B",
+        "SCAND C131",
+        "SCAND C133A",
+        "SCAND C137",
+        "SCAND C171",
+        "SCAND C174A",
+        "SCAND C180"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 150",
+        "ELTS 151",
+        "SCAND 134",
+        "SCAND 138",
+        "SCAND 161",
+        "SCAND C131",
+        "SCAND C133A",
+        "SCAND C137",
+        "SCAND C163A",
+        "SCAND C166A",
+        "SCAND C166C"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 150",
+        "ELTS 151",
+        "SCAND 134",
+        "SCAND 138",
+        "SCAND 156",
+        "SCAND 157",
+        "SCAND C131",
+        "SCAND C133A",
+        "SCAND C137",
+        "SCAND C155"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 167",
+        "SCAND 161",
+        "SCAND 173A",
+        "SCAND 174B",
+        "SCAND C163A",
+        "SCAND C166A",
+        "SCAND C166C",
+        "SCAND C171",
+        "SCAND C174A",
+        "SCAND C180"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ELTS 167",
+        "SCAND 156",
+        "SCAND 157",
+        "SCAND 173A",
+        "SCAND 174B",
+        "SCAND C155",
+        "SCAND C171",
+        "SCAND C174A",
+        "SCAND C180"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "SCAND 156",
+        "SCAND 157",
+        "SCAND 161",
+        "SCAND C155",
+        "SCAND C163A",
+        "SCAND C166A",
+        "SCAND C166C"
+       ]
+      }
+     ]
     },
     {
      "type": "all",
@@ -5794,6 +5991,1787 @@
     }
    ],
    "notes": "Select five language courses from either modern Chinese or from premodern Chinese. At least two language courses must be in the premodern language or texts."
+  }
+ },
+ "af77ddf8833f72503b817200feaad380": {
+  "major": "Computational Biology BS",
+  "title": "Tracks",
+  "checked": "hand translation from the catalog text (verification audit)",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "label": "Tracks",
+   "items": [
+    {
+     "type": "all",
+     "items": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "COM SCI C121"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C122"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C124"
+        }
+       ],
+       "label": "Computer Science",
+       "notes": "Select one course from:"
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "items": [
+        {
+         "type": "course",
+         "code": "C&S BIO M130"
+        },
+        {
+         "type": "course",
+         "code": "C&S BIO M178"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C121"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C122"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C124"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C135"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO CM156"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 187AL"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 125"
+        },
+        {
+         "type": "course",
+         "code": "STATS M254"
+        }
+       ],
+       "label": "Additional Courses",
+       "notes": "Select two courses from:"
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Life Science Courses",
+       "items": [
+        {
+         "type": "course",
+         "code": "CHEM 153A"
+        },
+        {
+         "type": "course",
+         "code": "CHEM 153B"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 100"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 116"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 120"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 129"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 161"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C172"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C174"
+        },
+        {
+         "type": "course",
+         "code": "EPIDEM 100"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 101"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 102"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 168"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 185A"
+        },
+        {
+         "type": "course",
+         "code": "LIFESCI 107"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 100"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 165A"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 138"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO M140"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 144"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101A"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 115"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101B"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC 102"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 205"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 260"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI C144"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS C186"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 119M"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C102"
+        },
+        {
+         "type": "course",
+         "code": "BIOMATH 206"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 170"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 166"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 149"
+        }
+       ],
+       "notes": "Two courses from the life sciences course list. Only one course from Molecular, Cell, and Developmental Biology 100 or 165A may be applied. Only one course from Neuroscience M101A or Psychology 115 may be applied. Only one course from Ecology and Evolutionary Biology 170 or Physiological Sciences 166 may be applied."
+      }
+     ],
+     "label": "Bioinformatics (at least 20 units)",
+     "notes": "Note: Computer Science 32 or Program in Computing 10B and 10C, and Computational and Systems Biology M32 (same as Life Sciences M32 or Mathematics M32T) or Mathematics 32A are completed in the pre-major."
+    },
+    {
+     "type": "all",
+     "items": [
+      {
+       "type": "choose",
+       "count": 3,
+       "items": [
+        {
+         "type": "course",
+         "code": "C&S BIO M130"
+        },
+        {
+         "type": "course",
+         "code": "C&S BIO M178"
+        },
+        {
+         "type": "course",
+         "code": "C&S BIO M186"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI M182"
+        },
+        {
+         "type": "course",
+         "code": "EC ENGR 102"
+        },
+        {
+         "type": "course",
+         "code": "EC ENGR 113"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C119A"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C119B"
+        },
+        {
+         "type": "course",
+         "code": "MATH 134"
+        },
+        {
+         "type": "course",
+         "code": "MATH 135"
+        },
+        {
+         "type": "course",
+         "code": "MATH 136"
+        },
+        {
+         "type": "course",
+         "code": "MATH 142"
+        },
+        {
+         "type": "course",
+         "code": "MATH 146"
+        },
+        {
+         "type": "course",
+         "code": "MATH 168"
+        },
+        {
+         "type": "course",
+         "code": "MATH 171"
+        }
+       ],
+       "label": "Additional Courses",
+       "notes": "Select three courses from the following list. Only one course from Computational and Systems Biology M186 or Computer Science M182 may be applied. Only one course from Mathematics 134 or 135 may be applied."
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Life Science Courses",
+       "items": [
+        {
+         "type": "course",
+         "code": "CHEM 153A"
+        },
+        {
+         "type": "course",
+         "code": "CHEM 153B"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 100"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 116"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 120"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 129"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 161"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C172"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C174"
+        },
+        {
+         "type": "course",
+         "code": "EPIDEM 100"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 101"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 102"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 168"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 185A"
+        },
+        {
+         "type": "course",
+         "code": "LIFESCI 107"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 100"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 165A"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 138"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO M140"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 144"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101A"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 115"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101B"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC 102"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 205"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 260"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI C144"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS C186"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 119M"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C102"
+        },
+        {
+         "type": "course",
+         "code": "BIOMATH 206"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 170"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 166"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 149"
+        }
+       ],
+       "notes": "Two courses from the life sciences course list. Only one course from Molecular, Cell, and Developmental Biology 100 or 165A may be applied. Only one course from Neuroscience M101A or Psychology 115 may be applied. Only one course from Ecology and Evolutionary Biology 170 or Physiological Sciences 166 may be applied."
+      }
+     ],
+     "label": "Dynamical Modeling (at least 20 units)",
+     "notes": "A maximum of two courses may be from mathematics."
+    },
+    {
+     "type": "all",
+     "items": [
+      {
+       "type": "choose",
+       "count": 3,
+       "items": [
+        {
+         "type": "course",
+         "code": "C&S BIO M130"
+        },
+        {
+         "type": "course",
+         "code": "C&S BIO M178"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C121"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C122"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI C124"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI M146"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI 161"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI 168"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI 180"
+        },
+        {
+         "type": "course",
+         "code": "COM SCI 226"
+        },
+        {
+         "type": "course",
+         "code": "EC ENGR C143A"
+        },
+        {
+         "type": "course",
+         "code": "EC ENGR C147A"
+        },
+        {
+         "type": "course",
+         "code": "MATH 155"
+        },
+        {
+         "type": "course",
+         "code": "MATH 156"
+        },
+        {
+         "type": "course",
+         "code": "MATH 164"
+        },
+        {
+         "type": "course",
+         "code": "MATH 182"
+        },
+        {
+         "type": "course",
+         "code": "STATS 101A"
+        },
+        {
+         "type": "course",
+         "code": "STATS 101C"
+        },
+        {
+         "type": "course",
+         "code": "STATS C161"
+        }
+       ],
+       "label": "Additional Courses",
+       "notes": "Select three courses (at least 20 units) from the following. Only one course from Computer Science CM124 or M226 may be applied. Only one course from Computer Science M146, Mathematics 156, or Statistics C161 may be applied. Only one course from Computer Science 180 or Mathematics 182 may be applied."
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Life Science Courses",
+       "items": [
+        {
+         "type": "course",
+         "code": "CHEM 153A"
+        },
+        {
+         "type": "course",
+         "code": "CHEM 153B"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 100"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 116"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 120"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 129"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 161"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C172"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL C174"
+        },
+        {
+         "type": "course",
+         "code": "EPIDEM 100"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 101"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 102"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 168"
+        },
+        {
+         "type": "course",
+         "code": "MIMG 185A"
+        },
+        {
+         "type": "course",
+         "code": "LIFESCI 107"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 100"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 165A"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 138"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO M140"
+        },
+        {
+         "type": "course",
+         "code": "MCD BIO 144"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101A"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 115"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC M101B"
+        },
+        {
+         "type": "course",
+         "code": "NEUROSC 102"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 205"
+        },
+        {
+         "type": "course",
+         "code": "NEURO 260"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI C144"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS C186"
+        },
+        {
+         "type": "course",
+         "code": "PSYCH 119M"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C102"
+        },
+        {
+         "type": "course",
+         "code": "BIOMATH 206"
+        },
+        {
+         "type": "course",
+         "code": "EE BIOL 170"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 166"
+        },
+        {
+         "type": "course",
+         "code": "PHYSCI 149"
+        }
+       ],
+       "notes": "Two courses from the life sciences course list. Only one course from Molecular, Cell, and Developmental Biology 100 or 165A may be applied. Only one course from Neuroscience M101A or Psychology 115 may be applied. Only one course from Ecology and Evolutionary Biology 170 or Physiological Sciences 166 may be applied."
+      }
+     ],
+     "label": "Biological Data Sciences (at least 20 units)",
+     "notes": "Note: Computer Science 32 is completed in the pre-major. A maximum of two courses may be from mathematics."
+    }
+   ],
+   "notes": "Complete a minimum of five courses (20 units minimum) from the following tracks. No 199 course may be applied toward any track. The life sciences course list serves all three tracks."
+  }
+ },
+ "ceaaff8297e90b905ee373f0f053aff3": {
+  "major": "Environmental Science BS",
+  "title": "Electives",
+  "checked": "hand translation from the catalog text (verification audit)",
+  "node": {
+   "type": "choose",
+   "count": 5,
+   "label": "Electives",
+   "items": [
+    {
+     "type": "course",
+     "code": "BIOSTAT 121"
+    },
+    {
+     "type": "course",
+     "code": "BIOSTAT 125"
+    },
+    {
+     "type": "course",
+     "code": "CHEM 153A"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT 112"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT C140"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT C152D"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT C157"
+    },
+    {
+     "type": "course",
+     "code": "EPIDEM 100"
+    },
+    {
+     "type": "course",
+     "code": "EPIDEM 120"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 181A"
+    },
+    {
+     "type": "course",
+     "code": "A&O SCI 104"
+    },
+    {
+     "type": "course",
+     "code": "COM HLT 131"
+    },
+    {
+     "type": "course",
+     "code": "COM HLT CM170"
+    },
+    {
+     "type": "course",
+     "code": "ENVIRON 140"
+    },
+    {
+     "type": "course",
+     "code": "ENVIRON M167"
+    },
+    {
+     "type": "course",
+     "code": "ENVIRON 168"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT 110"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT C125"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT 151"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT 170"
+    },
+    {
+     "type": "course",
+     "code": "ENV HLT M171"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 136"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 146"
+    },
+    {
+     "type": "course",
+     "code": "PUB AFF 158XP"
+    }
+   ],
+   "limits": [
+    {
+     "least": 2,
+     "codes": [
+      "BIOSTAT 121",
+      "BIOSTAT 125",
+      "CHEM 153A",
+      "ENV HLT 112",
+      "ENV HLT C140",
+      "ENV HLT C152D",
+      "ENV HLT C157",
+      "EPIDEM 100",
+      "EPIDEM 120",
+      "GEOG 181A"
+     ]
+    },
+    {
+     "least": 2,
+     "codes": [
+      "A&O SCI 104",
+      "COM HLT 131",
+      "COM HLT CM170",
+      "ENVIRON 140",
+      "ENVIRON M167",
+      "ENVIRON 168",
+      "ENV HLT 110",
+      "ENV HLT C125",
+      "ENV HLT 151",
+      "ENV HLT 170",
+      "ENV HLT M171",
+      "GEOG 136",
+      "GEOG 146",
+      "PUB AFF 158XP"
+     ]
+    },
+    {
+     "most": 2,
+     "codes": [
+      "BIOSTAT 121",
+      "BIOSTAT 125",
+      "CHEM 153A",
+      "EPIDEM 100",
+      "EPIDEM 120",
+      "GEOG 181A",
+      "A&O SCI 104",
+      "COM HLT 131",
+      "COM HLT CM170",
+      "ENVIRON 140",
+      "ENVIRON M167",
+      "ENVIRON 168",
+      "GEOG 136",
+      "GEOG 146",
+      "PUB AFF 158XP"
+     ]
+    }
+   ],
+   "notes": "Complete five elective courses with at least two from Methods and two from Topical. No more than two courses may be from outside of environmental health sciences."
+  }
+ },
+ "a790f9a093eeb2945a9cb25a7bba100f": {
+  "major": "Public Health BS",
+  "title": "Communication Fundamentals",
+  "checked": "hand translation from the catalog text (verification audit); Writing II courses are those whose description says 'Satisfies Writing II requirement'",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "label": "Communication Fundamentals",
+   "items": [
+    {
+     "type": "course",
+     "code": "COMM 1"
+    },
+    {
+     "type": "course",
+     "code": "AF AMER 96W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 10W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 14W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 15W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA M60W"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO M67W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 10W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 20W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 30W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 40W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 50W"
+    },
+    {
+     "type": "course",
+     "code": "ASIAN M60W"
+    },
+    {
+     "type": "course",
+     "code": "BIOENGR 109W"
+    },
+    {
+     "type": "course",
+     "code": "C&EE 109W"
+    },
+    {
+     "type": "course",
+     "code": "CHIN 50W"
+    },
+    {
+     "type": "course",
+     "code": "CHIN M60W"
+    },
+    {
+     "type": "course",
+     "code": "CLASSIC 40W"
+    },
+    {
+     "type": "course",
+     "code": "CLASSIC 41W"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M1CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 2CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 10CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 10WX"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 20CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 21CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 22CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 23CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M24CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 25CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 26CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M27CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 30CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 40CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 48CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 55CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 60CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 66CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 70CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M71CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M72CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 73CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 79CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 80CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2AW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2BW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2DW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4AW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4BW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4DW"
+    },
+    {
+     "type": "course",
+     "code": "COMM M72CW"
+    },
+    {
+     "type": "course",
+     "code": "DIS STD 101W"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 113DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 115DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 121DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 180DW"
+    },
+    {
+     "type": "course",
+     "code": "EDUC 180W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 5W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 5WD"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 6W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 7W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 7W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 98TW"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100WD"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100WX"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4HW"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4W"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4WX"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 20W"
+    },
+    {
+     "type": "course",
+     "code": "ENGR 181W"
+    },
+    {
+     "type": "course",
+     "code": "ENGR 186W"
+    },
+    {
+     "type": "course",
+     "code": "ENVIRON M1CW"
+    },
+    {
+     "type": "course",
+     "code": "ETHNMUS 46W"
+    },
+    {
+     "type": "course",
+     "code": "FOOD ST 133W"
+    },
+    {
+     "type": "course",
+     "code": "FRNCH 14W"
+    },
+    {
+     "type": "course",
+     "code": "GENDER 101W"
+    },
+    {
+     "type": "course",
+     "code": "HIST M60W"
+    },
+    {
+     "type": "course",
+     "code": "HIST 96W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 21W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 37W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 40W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 43W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 59W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 63W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 65W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 83W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 87W"
+    },
+    {
+     "type": "course",
+     "code": "IRANIAN M60W"
+    },
+    {
+     "type": "course",
+     "code": "ISLM ST M27CW"
+    },
+    {
+     "type": "course",
+     "code": "KOREA 40W"
+    },
+    {
+     "type": "course",
+     "code": "LBR STD M1CW"
+    },
+    {
+     "type": "course",
+     "code": "LBR STD 96W"
+    },
+    {
+     "type": "course",
+     "code": "LING 9W"
+    },
+    {
+     "type": "course",
+     "code": "LING 40W"
+    },
+    {
+     "type": "course",
+     "code": "M E STD M50CW"
+    },
+    {
+     "type": "course",
+     "code": "MECH&AE 157W"
+    },
+    {
+     "type": "course",
+     "code": "MUSCLG 12W"
+    },
+    {
+     "type": "course",
+     "code": "NURSING 173W"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 22W"
+    },
+    {
+     "type": "course",
+     "code": "PUB AFF 70W"
+    },
+    {
+     "type": "course",
+     "code": "RELIGN M60W"
+    },
+    {
+     "type": "course",
+     "code": "RELIGN M61W"
+    },
+    {
+     "type": "course",
+     "code": "RUSSN 25W"
+    },
+    {
+     "type": "course",
+     "code": "RUSSN 90BW"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 40W"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 50W"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 60W"
+    },
+    {
+     "type": "course",
+     "code": "SOC GEN M71CW"
+    },
+    {
+     "type": "course",
+     "code": "SOC GEN M72CW"
+    },
+    {
+     "type": "course",
+     "code": "SOCIOL M72CW"
+    },
+    {
+     "type": "course",
+     "code": "WL ARTS 51W"
+    }
+   ],
+   "notes": "Complete Communication 1 or any approved Writing II course."
+  }
+ },
+ "8b7f612093eeb2945a9cb25a7bba1012": {
+  "major": "Public Health BA",
+  "title": "Communication Fundamentals",
+  "checked": "hand translation from the catalog text (verification audit); Writing II courses are those whose description says 'Satisfies Writing II requirement'",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "label": "Communication Fundamentals",
+   "items": [
+    {
+     "type": "course",
+     "code": "COMM 1"
+    },
+    {
+     "type": "course",
+     "code": "AF AMER 96W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 10W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 14W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA 15W"
+    },
+    {
+     "type": "course",
+     "code": "AN N EA M60W"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO M67W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 10W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 20W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 30W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 40W"
+    },
+    {
+     "type": "course",
+     "code": "ASIA AM 50W"
+    },
+    {
+     "type": "course",
+     "code": "ASIAN M60W"
+    },
+    {
+     "type": "course",
+     "code": "BIOENGR 109W"
+    },
+    {
+     "type": "course",
+     "code": "C&EE 109W"
+    },
+    {
+     "type": "course",
+     "code": "CHIN 50W"
+    },
+    {
+     "type": "course",
+     "code": "CHIN M60W"
+    },
+    {
+     "type": "course",
+     "code": "CLASSIC 40W"
+    },
+    {
+     "type": "course",
+     "code": "CLASSIC 41W"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M1CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 2CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 10CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 10WX"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 20CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 21CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 22CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 23CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M24CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 25CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 26CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M27CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 30CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 40CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 48CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 55CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 60CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 66CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 70CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M71CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER M72CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 73CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 79CW"
+    },
+    {
+     "type": "course",
+     "code": "CLUSTER 80CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2AW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2BW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 2DW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4AW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4BW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4CW"
+    },
+    {
+     "type": "course",
+     "code": "COM LIT 4DW"
+    },
+    {
+     "type": "course",
+     "code": "COMM M72CW"
+    },
+    {
+     "type": "course",
+     "code": "DIS STD 101W"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 113DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 115DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 121DW"
+    },
+    {
+     "type": "course",
+     "code": "EC ENGR 180DW"
+    },
+    {
+     "type": "course",
+     "code": "EDUC 180W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 5W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 5WD"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 6W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 7W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 7W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 98TW"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100W"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100WD"
+    },
+    {
+     "type": "course",
+     "code": "ENGCOMP 100WX"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4HW"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4W"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 4WX"
+    },
+    {
+     "type": "course",
+     "code": "ENGL 20W"
+    },
+    {
+     "type": "course",
+     "code": "ENGR 181W"
+    },
+    {
+     "type": "course",
+     "code": "ENGR 186W"
+    },
+    {
+     "type": "course",
+     "code": "ENVIRON M1CW"
+    },
+    {
+     "type": "course",
+     "code": "ETHNMUS 46W"
+    },
+    {
+     "type": "course",
+     "code": "FOOD ST 133W"
+    },
+    {
+     "type": "course",
+     "code": "FRNCH 14W"
+    },
+    {
+     "type": "course",
+     "code": "GENDER 101W"
+    },
+    {
+     "type": "course",
+     "code": "HIST M60W"
+    },
+    {
+     "type": "course",
+     "code": "HIST 96W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 21W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 37W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 40W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 43W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 59W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 63W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 65W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 83W"
+    },
+    {
+     "type": "course",
+     "code": "HNRS 87W"
+    },
+    {
+     "type": "course",
+     "code": "IRANIAN M60W"
+    },
+    {
+     "type": "course",
+     "code": "ISLM ST M27CW"
+    },
+    {
+     "type": "course",
+     "code": "KOREA 40W"
+    },
+    {
+     "type": "course",
+     "code": "LBR STD M1CW"
+    },
+    {
+     "type": "course",
+     "code": "LBR STD 96W"
+    },
+    {
+     "type": "course",
+     "code": "LING 9W"
+    },
+    {
+     "type": "course",
+     "code": "LING 40W"
+    },
+    {
+     "type": "course",
+     "code": "M E STD M50CW"
+    },
+    {
+     "type": "course",
+     "code": "MECH&AE 157W"
+    },
+    {
+     "type": "course",
+     "code": "MUSCLG 12W"
+    },
+    {
+     "type": "course",
+     "code": "NURSING 173W"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 22W"
+    },
+    {
+     "type": "course",
+     "code": "PUB AFF 70W"
+    },
+    {
+     "type": "course",
+     "code": "RELIGN M60W"
+    },
+    {
+     "type": "course",
+     "code": "RELIGN M61W"
+    },
+    {
+     "type": "course",
+     "code": "RUSSN 25W"
+    },
+    {
+     "type": "course",
+     "code": "RUSSN 90BW"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 40W"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 50W"
+    },
+    {
+     "type": "course",
+     "code": "SCAND 60W"
+    },
+    {
+     "type": "course",
+     "code": "SOC GEN M71CW"
+    },
+    {
+     "type": "course",
+     "code": "SOC GEN M72CW"
+    },
+    {
+     "type": "course",
+     "code": "SOCIOL M72CW"
+    },
+    {
+     "type": "course",
+     "code": "WL ARTS 51W"
+    }
+   ],
+   "notes": "Complete Communication 1 or any approved Writing II course."
   }
  }
 }

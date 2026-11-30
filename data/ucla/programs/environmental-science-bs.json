@@ -1018,7 +1018,86 @@
         ],
         "count": 4,
         "label": "Additional Physical and Life Sciences Courses",
-        "notes": "Select four courses from the following physical and life sciences areas. No more than two courses may be from any one department."
+        "notes": "Select four courses from the following physical and life sciences areas. No more than two courses may be from any one department.",
+        "limits": [
+         {
+          "most": 2,
+          "codes": [
+           "A&O SCI 101",
+           "A&O SCI 102",
+           "A&O SCI 103",
+           "A&O SCI 104",
+           "A&O SCI 107",
+           "A&O SCI 112",
+           "A&O SCI 121",
+           "A&O SCI 123",
+           "A&O SCI 130",
+           "A&O SCI 135",
+           "A&O SCI 141",
+           "A&O SCI 155",
+           "A&O SCI M105"
+          ]
+         },
+         {
+          "most": 2,
+          "codes": [
+           "C&EE 153",
+           "C&EE 154",
+           "C&EE M166"
+          ]
+         },
+         {
+          "most": 2,
+          "codes": [
+           "EE BIOL 100",
+           "EE BIOL 109",
+           "EE BIOL 116",
+           "EE BIOL 136",
+           "EE BIOL 151A",
+           "EE BIOL 154",
+           "EE BIOL 168",
+           "EE BIOL CM173"
+          ]
+         },
+         {
+          "most": 2,
+          "codes": [
+           "ENV HLT 100",
+           "ENV HLT C125",
+           "ENV HLT C152D"
+          ]
+         },
+         {
+          "most": 2,
+          "codes": [
+           "EPS SCI 101",
+           "EPS SCI 119",
+           "EPS SCI 139",
+           "EPS SCI 150",
+           "EPS SCI 153",
+           "EPS SCI C113"
+          ]
+         },
+         {
+          "most": 2,
+          "codes": [
+           "GEOG 101",
+           "GEOG 107",
+           "GEOG 115",
+           "GEOG 116",
+           "GEOG 117",
+           "GEOG 119",
+           "GEOG 120",
+           "GEOG 133",
+           "GEOG 137",
+           "GEOG M102",
+           "GEOG M103",
+           "GEOG M110",
+           "GEOG M118",
+           "GEOG M126"
+          ]
+         }
+        ]
        }
       ],
       "label": "Physical and Life Sciences Requirements"
@@ -2464,144 +2543,188 @@
           "notes": "Select one course from:"
          },
          {
-          "type": "all",
+          "type": "choose",
           "items": [
            {
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "BIOSTAT 121",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "BIOSTAT 125",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHEM 153A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT 112",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT C140",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT C152D",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT C157",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPIDEM 100",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPIDEM 120",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "GEOG 181A",
-              "status": "active"
-             }
-            ],
-            "count": 2,
-            "label": "Methods"
+            "type": "course",
+            "code": "BIOSTAT 121",
+            "status": "active"
            },
            {
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "A&O SCI 104",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "COM HLT 131",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "COM HLT CM170",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENVIRON 140",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENVIRON M167",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENVIRON 168",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT 110",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT C125",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT 151",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT 170",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENV HLT M171",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "GEOG 136",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "GEOG 146",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PUB AFF 158XP",
-              "status": "active"
-             }
-            ],
-            "count": 2,
-            "label": "Topical"
+            "type": "course",
+            "code": "BIOSTAT 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 153A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT C140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT C152D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT C157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPIDEM 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPIDEM 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GEOG 181A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "A&O SCI 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "COM HLT 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "COM HLT CM170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENVIRON 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENVIRON M167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENVIRON 168",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT 110",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT C125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENV HLT M171",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GEOG 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GEOG 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PUB AFF 158XP",
+            "status": "active"
            }
           ],
-          "label": "Electives"
+          "count": 5,
+          "label": "Electives",
+          "notes": "Complete five elective courses with at least two from Methods and two from Topical. No more than two courses may be from outside of environmental health sciences.",
+          "limits": [
+           {
+            "least": 2,
+            "codes": [
+             "BIOSTAT 121",
+             "BIOSTAT 125",
+             "CHEM 153A",
+             "ENV HLT 112",
+             "ENV HLT C140",
+             "ENV HLT C152D",
+             "ENV HLT C157",
+             "EPIDEM 100",
+             "EPIDEM 120",
+             "GEOG 181A"
+            ]
+           },
+           {
+            "least": 2,
+            "codes": [
+             "A&O SCI 104",
+             "COM HLT 131",
+             "COM HLT CM170",
+             "ENVIRON 140",
+             "ENVIRON M167",
+             "ENVIRON 168",
+             "ENV HLT 110",
+             "ENV HLT C125",
+             "ENV HLT 151",
+             "ENV HLT 170",
+             "ENV HLT M171",
+             "GEOG 136",
+             "GEOG 146",
+             "PUB AFF 158XP"
+            ]
+           },
+           {
+            "most": 2,
+            "codes": [
+             "BIOSTAT 121",
+             "BIOSTAT 125",
+             "CHEM 153A",
+             "EPIDEM 100",
+             "EPIDEM 120",
+             "GEOG 181A",
+             "A&O SCI 104",
+             "COM HLT 131",
+             "COM HLT CM170",
+             "ENVIRON 140",
+             "ENVIRON M167",
+             "ENVIRON 168",
+             "GEOG 136",
+             "GEOG 146",
+             "PUB AFF 158XP"
+            ]
+           }
+          ]
          }
         ],
         "label": "Environmental Health Sciences Minor",
@@ -2866,47 +2989,7 @@
           "items": [
            {
             "type": "course",
-            "code": "GEOG 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M102",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "GEOG M102L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M103",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 106",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 108",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 109",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M110",
             "status": "active"
            },
            {
@@ -2916,87 +2999,12 @@
            },
            {
             "type": "course",
-            "code": "GEOG 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 117",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M118",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "GEOG 119",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "GEOG 120",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M125",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M126",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M127",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 130",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M131",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 135",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 136",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "GEOG 137",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 138",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 139B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 139C",
             "status": "active"
            },
            {
@@ -3238,126 +3246,11 @@
             "type": "course",
             "code": "GEOG 191",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M102",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M103",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 106",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 108",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 109",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M110",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 117",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M118",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 120",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M125",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M126",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M127",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 130",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG M131",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 135",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 136",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 138",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 139B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEOG 139C",
-            "status": "active"
            }
           ],
           "count": 2,
           "label": "Additional Geography Courses",
-          "notes": "except courses from the preceding list and courses 194 through 199"
+          "notes": "Complete any two additional upper-division geography courses (except those from the preceding list and courses 194 through 199)."
          }
         ],
         "label": "Geography/Environmental Studies  Minor",
