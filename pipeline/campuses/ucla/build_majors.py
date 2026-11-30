@@ -675,6 +675,20 @@ def one_concentration(sections):
     "Concentration", that's a "one of"."""
     named = re.compile(r"\b(?:concentration|option|track|plan)$", re.IGNORECASE)
     picks = [s for s in sections if named.search(s["name"]) and not s.get("optional")]
+    # One concentration that is a whole program of its own (its own Preparation
+    # and Major, like Chemistry/Materials Science's Organic Materials
+    # Concentration) is the other way through: the major's own Preparation and
+    # Major, or the concentration.
+    if len(picks) == 1:
+        inner = [(i.get("label") or "") for i in picks[0]["requirement"].get("items", [])]
+        standard = [s for s in sections if s["name"] in ("Preparation for the Major", "The Major")]
+        if any("Preparation" in l for l in inner) and any("Major" in l for l in inner) and len(standard) == 2:
+            choice = {"type": "choose", "count": 1, "label": "One way through the major", "items": [
+                {"type": "all", "label": "The major's own program",
+                 "items": [dict(s["requirement"], label=s["name"]) for s in standard]},
+                dict(picks[0]["requirement"], label=picks[0]["name"])]}
+            rest = [s for s in sections if s not in picks and s not in standard]
+            return [{"name": "Program", "requirement": choice}] + rest
     if len(picks) < 2:
         return sections
     choice = {"type": "choose", "count": 1, "label": "One concentration",
