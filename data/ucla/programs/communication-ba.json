@@ -104,7 +104,17 @@
       ],
       "count": 3,
       "label": "Electives",
-      "notes": "Select three additional courses from the following. Only one course from Economics 1, 5, or Political Science 30 may be applied."
+      "notes": "Select three additional courses from the following. Only one course from Economics 1, 5, or Political Science 30 may be applied.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ECON 1",
+         "ECON 5",
+         "POL SCI 30"
+        ]
+       }
+      ]
      }
     ],
     "label": "Preparation for the Major"
@@ -784,7 +794,21 @@
       ],
       "count": 4,
       "label": "Additional Courses",
-      "notes": "Select four courses (at least one of which must be in communication) from:"
+      "notes": "Select four courses (at least one of which must be in communication) from:",
+      "limits": [
+       {
+        "least": 1,
+        "codes": [
+         "COMM 122",
+         "COMM 131",
+         "COMM 151",
+         "COMM 153",
+         "COMM 155",
+         "COMM 156",
+         "COMM 159"
+        ]
+       }
+      ]
      }
     ],
     "label": "Computing Specialization",

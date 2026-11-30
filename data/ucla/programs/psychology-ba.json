@@ -99,7 +99,24 @@
       ],
       "count": 5,
       "label": "Core Courses",
-      "notes": "Select five core courses from the following. Only one course from Psychology 127A, 127B, or 127C may be applied. Only one course from Psychology 155A or 155B may be applied."
+      "notes": "Select five core courses from the following. Only one course from Psychology 127A, 127B, or 127C may be applied. Only one course from Psychology 155A or 155B may be applied.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "PSYCH 127A",
+         "PSYCH 127B",
+         "PSYCH 127C"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "PSYCH 155A",
+         "PSYCH 155B"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",

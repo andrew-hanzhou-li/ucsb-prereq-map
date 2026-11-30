@@ -467,6 +467,7 @@ class Converter:
 
 
 SUBJECT_NAMES = set()     # "Mathematics", "Economics", … (filled in main)
+SUBJECT_CODES = {}        # code -> name
 TWINS = {}     # cross-listed course -> the codes it's also listed as (filled in main)
 
 
@@ -482,6 +483,72 @@ def twins_as_one(items):
         else:
             out.append(item)
     return out
+
+
+# Limits a list's rule carries in words, which the planner counts by:
+#   "Only one course from Psychology 155A or 155B may be applied"   at most 1 of them
+#   "no more than two courses from …"                                at most 2
+#   "with at least one course in astronomy", "one of which must be 115B, 131B, …"
+#                                                                    at least 1 of them
+LIMIT_RULES = [
+    ("most", re.compile(r"\bonly one (?:course )?(?:from|of) (?P<what>[^.;:]+?) (?:may|can) (?:be applied|apply|count)", re.I), 1),
+    ("most", re.compile(r"\bno more than (?P<n>\w+) (?:courses? )?(?:may be (?:selected|applied|taken) )?(?:from|of|in) (?P<what>[^.;:]+)", re.I), None),
+    ("least", re.compile(r"\bat least (?P<n>one|two|three|four|\d+) (?:(?:additional |upper-division )*courses? )?(?:must be )?(?:in|from) (?P<what>[^.;:]+)", re.I), None),
+    ("least", re.compile(r"\b(?P<n>one|two) of which must be (?:in |from )?(?P<what>[^.;:]+)", re.I), None),
+]
+
+
+def named_courses(words, codes):
+    """The courses among `codes` that the words name: "Psychology 155A or 155B",
+    "Computer Science 180 or Mathematics 182", "Greek 100 through 133",
+    "astronomy" (a whole subject)."""
+    names = sorted(((n.lower(), c) for c, n in SUBJECT_CODES.items()), key=lambda x: -len(x[0]))
+    found, subject = set(), None
+    text = words.lower()
+    at = 0
+    while at < len(text):
+        name = next(((n, c) for n, c in names if text.startswith(n, at) and (at == 0 or not text[at - 1].isalpha())), None)
+        if name:
+            subject = name[1]
+            at += len(name[0])
+            # A subject named with no numbers after it means all its courses ("in astronomy").
+            if not re.match(r"\s+(?:[cm]{0,2}\d)", text[at:]):
+                found |= {c for c in codes if c.rsplit(" ", 1)[0] == subject}
+            continue
+        span = re.match(r"([a-z]{0,2}\d+[a-z]*)(?:\s+through\s+([a-z]{0,2}\d+[a-z]*))?", text[at:])
+        if span and (at == 0 or not text[at - 1].isalnum()):
+            if subject:
+                low, high = span.group(1).upper(), (span.group(2) or span.group(1)).upper()
+                if span.group(2):
+                    lo, hi = int(re.sub(r"\D", "", re.match(r"[A-Z]*\d+", low).group(0))), int(re.sub(r"\D", "", re.match(r"[A-Z]*\d+", high).group(0)))
+                    found |= {c for c in codes if c.rsplit(" ", 1)[0] == subject and lo <= code_parts(c)[1] <= hi}
+                else:
+                    found |= {c for c in codes if c == subject + " " + low}
+            at += len(span.group(0))
+            continue
+        at += 1
+    return sorted(found)
+
+
+def with_limits(node):
+    """The node with "limits" read from its notes, on lists the planner counts."""
+    if node is None or node["type"] not in ("all", "choose", "units"):
+        return node
+    node = dict(node, items=[with_limits(i) for i in node["items"]])
+    if node["type"] in ("choose", "units") and node.get("notes"):
+        codes = {c.get("code") for c in courses_in(node) if c.get("code")}
+        limits = []
+        for kind, rule, fixed in LIMIT_RULES:
+            for found in rule.finditer(node["notes"]):
+                count = fixed or count_of(found.group("n")) if (fixed or found.group("n").lower() in NUMBER_WORDS or found.group("n").isdigit()) else None
+                if not count or re.search(r"\bunits?\b", found.group(0), re.I):
+                    continue
+                named = named_courses(found.group("what"), codes)
+                if named and len(named) < len(codes):
+                    limits.append({kind: count, "codes": named})
+        if limits:
+            node["limits"] = limits
+    return node
 
 
 def pruned(node):
@@ -758,7 +825,8 @@ def main():
     for code, info in catalog.items():
         TWINS.setdefault(code, set()).update(info.get("cross_listed") or [])
     with open(os.path.join("data", "ucla", "subjects.json"), encoding="utf-8") as f:
-        SUBJECT_NAMES.update(json.load(f).values())
+        SUBJECT_CODES.update(json.load(f))
+        SUBJECT_NAMES.update(SUBJECT_CODES.values())
     converter = Converter(subject_ids(), translated, catalog)
     os.makedirs(PROGRAMS_DIR, exist_ok=True)
     for old in glob.glob(os.path.join(PROGRAMS_DIR, "*.json")):
@@ -779,7 +847,7 @@ def main():
             if node is None:
                 continue
             here = []
-            requirement = pruned(expand(node, catalog, here, name + " / " + (top.get("title") or "")))
+            requirement = with_limits(pruned(expand(node, catalog, here, name + " / " + (top.get("title") or ""))))
             problems.extend(here)
             if requirement is None:
                 continue

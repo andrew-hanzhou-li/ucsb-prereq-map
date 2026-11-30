@@ -469,6 +469,24 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
               ["COM SCI 111", "A", True, "Summer 2018"], ["ENGR 195", "P", True, "Spring 2018"],
               ["COM SCI M146", "A-", True, "Summer 2018"], ["PHYSICS 1C", "B+", True, "Fall 2018"]], got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
+
+    # A list's limit: Psychology's core is five courses, only one of 127A-C.
+    ucsd.goto(SITE + "?preview#ucla/plan/psychology-ba")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    ucsd.wait_for_timeout(300)
+    got = ucsd.evaluate("""() => {
+      plan.placed = {}; plan.electives = [];
+      let key = null, node = null;
+      graph.major.sections.forEach((s, i) => (function walk(n, k) {
+        if (n.label === 'Core Courses' && n.limits) { key = k; node = n; }
+        (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+      })(s.requirement, 's' + i));
+      ['PSYCH 127A', 'PSYCH 127B', 'PSYCH 127C', 'PSYCH 110', 'PSYCH 115'].forEach((c, i) => { plan.placed[c] = '1-' + i; });
+      const p = withAllocation(() => progress(node, key));
+      return [p.have, p.need];
+    }""")
+    check("ucla: only one of PSYCH 127A-C counts toward Psychology's five core courses", got == [3, 5], got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)

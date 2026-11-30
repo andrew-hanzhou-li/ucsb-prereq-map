@@ -462,7 +462,7 @@ function allocateCourses() {
       const kept = withoutTwins(node.items);
       if (node.type === "units") {
         const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
-        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options });
+        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
         return;
       }
       if (node.type === "choose") {
@@ -472,7 +472,8 @@ function allocateCourses() {
           if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i }); }
           else visit(item, key + "." + i, share, false);
         });
-        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options });
+        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
+                                          limits: node.limits || [] });
         return;
       }
       node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
@@ -496,9 +497,25 @@ function allocateCourses() {
       apart(other, key) || (outright && outrightAt.has(other)));
     for (const group of groups) {
       let got = 0;
+      // A list's limits ("only one of PSYCH 127A-C", "at least one astronomy
+      // course"): how many of each limit's courses this list has taken.
+      const limits = group.limits || [];
+      const usedIn = limits.map(() => 0);
+      const allowed = function (code) {
+        const step = group.kind === "units" ? unitsOf(code) : 1;
+        return limits.every(function (limit, i) {
+          const inside = limit.codes.includes(code);
+          if (limit.most !== undefined) return !inside || usedIn[i] < limit.most;
+          // Keep room for the courses an "at least" still needs.
+          const still = Math.max(0, limit.least - usedIn[i]);
+          return inside || group.need - got - step >= still * (group.kind === "units" ? 4 : 1);
+        });
+      };
       for (const option of group.options) {
         if (got >= group.need) break;
         if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) continue;
+        if (!allowed(option.code)) continue;
+        limits.forEach((limit, i) => { if (limit.codes.includes(option.code)) usedIn[i] += 1; });
         if (group.outright) outrightAt.add(option.key);
         if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
         countedSomewhere.add(option.code);
@@ -557,7 +574,14 @@ function progressWith(node, key, counted) {
   // choose N
   const complete = parts.filter(p => p.need > 0 && p.have >= p.need).length + slots;
   const completeDone = parts.filter(p => p.need > 0 && p.done >= p.need).length;
-  return { have: Math.min(node.count, complete), done: Math.min(node.count, completeDone), need: node.count };
+  // (An "at least one astronomy course" not yet met holds back the last place.)
+  const short = (node.limits || []).reduce(function (most, limit) {
+    if (limit.least === undefined) return most;
+    const taken = node.items.filter((item, i) => item.type === "course" && limit.codes.includes(item.code) &&
+                                               counted[key + "." + i] === true).length;
+    return Math.max(most, limit.least - taken);
+  }, 0);
+  return { have: Math.min(node.count - short, complete), done: Math.min(node.count - short, completeDone), need: node.count };
 }
 
 // Every course named anywhere inside a requirement.
@@ -599,7 +623,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "all") rule = depth > 0 ? "All of these" : "";
   // The catalog often repeats the section's name as a rule's label; skip that.
   const label = node.label && node.label.toLowerCase() !== (sectionName || "").split(" — ").pop().toLowerCase() ? node.label : "";
-  const head = [label, rule].filter(Boolean).join(": ") + (node.optional && depth > 0 ? " (optional)" : "");
+  const head = [label, rule].filter(Boolean).join(": ") + limitWords(node) + (node.optional && depth > 0 ? " (optional)" : "");
   const isChoice = node.type === "choose";
   // (Keys use each item's place in the full list, so slots stay matched.)
   const kept = withoutTwins(node.items);
@@ -634,6 +658,16 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          "</button>" + slotButton +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
+}
+
+// "· at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
+function limitWords(node) {
+  return (node.limits || []).map(function (limit) {
+    const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
+                                         : limit.codes.join(", ");
+    return limit.most !== undefined ? " · at most " + limit.most + " from " + codes
+                                    : " · at least " + limit.least + " from " + codes;
+  }).join("");
 }
 
 // Which groups the student has opened or closed (key -> true for open).
@@ -1227,6 +1261,22 @@ function autoFill(quiet) {
       // (A choice between lists, "one of two 6-course concentrations", isn't
       // a list itself: its first list is filled instead.)
       const met = () => { const p = progress(node, key); return p.have >= p.need; };
+      if (met()) return;
+      // An "at least one astronomy course" limit is met with real courses first:
+      // an elective slot could be anything, so it can't count for it.
+      for (const limit of node.limits || []) {
+        if (limit.least === undefined) continue;
+        let taken = limit.codes.filter(inPlanOrDone).length;
+        for (const code of limit.codes) {
+          if (taken >= limit.least) break;
+          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          if (placeCourse(code)) {
+            plan.auto[code] = true;
+            placed += 1;
+            taken += 1;
+          }
+        }
+      }
       if (met()) return;
       const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4;
       if (leafList && !shortOneOf && slotsAllowed(section.name) && !repeatList(node)) {
