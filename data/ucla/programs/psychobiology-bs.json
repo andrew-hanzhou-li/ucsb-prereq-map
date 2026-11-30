@@ -605,7 +605,17 @@
       ],
       "units": 16,
       "label": "Electives",
-      "notes": "Select 16 units of graded elective courses from the following list or ranges:"
+      "notes": "Select 16 units of graded elective courses from the following list or ranges: Only one course from Ecology and Evolutionary Biology 112, 113A, or 114A may be applied. Only 4 units of Ecology and Evolutionary Biology 124A may be applied toward the major. Psychology 191CH may only be applied if content is approved by the undergraduate vice chair.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "EE BIOL 112",
+         "EE BIOL 113A",
+         "EE BIOL 114A"
+        ]
+       }
+      ]
      }
     ],
     "label": "The Major"

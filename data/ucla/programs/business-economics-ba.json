@@ -691,8 +691,15 @@
       ],
       "count": 5,
       "label": "Upper-Division Electives",
-      "notes": "Select five upper-division elective courses from Economics 105 to 199, minimum of 4 units each, and the following management or pre-approved courses. Each course must be taken for a letter grade. If Economics 109D was selected as a required course, it may not also fulfill an elective. No more than three management courses may be applied.",
+      "notes": "Select five upper-division elective courses from Economics 105 to 199, minimum of 4 units each, and the following management or pre-approved courses. Each course must be taken for a letter grade. If Economics 109D was selected as a required course, it may not also fulfill an elective. No more than three management courses may be applied. No more than three management courses may be applied. Only one from Mathematics 174E or Statistics C183 may be applied. Management 130A is not open for credit to students with credit for Economics 106F. Economics 106F is not open for credit to students with credit for Management 130A.",
       "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "MATH 174E",
+         "STATS C183"
+        ]
+       },
        {
         "most": 3,
         "codes": [
@@ -718,6 +725,13 @@
          "MGMT 167",
          "MGMT 168",
          "MGMT 170"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "ECON 106F",
+         "MGMT 130A"
         ]
        }
       ]

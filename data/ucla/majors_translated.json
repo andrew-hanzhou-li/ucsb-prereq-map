@@ -1626,13 +1626,19 @@
      "type": "range",
      "subject": "ECON",
      "from": 106,
-     "to": 199
+     "to": 199,
+     "except": [
+      "ECON 106A",
+      "ECON 106AL",
+      "ECON 106D",
+      "ECON 106DL"
+     ]
     }
    ],
    "notes": "Economics 106E through 199B",
    "label": "Economics Electives"
   },
-  "checked": "two independent translations; agreed"
+  "checked": "two independent translations; agreed; ends' letters applied (wave-3 audit)"
  },
  "d5b1ab2f93990b505a9cb25a7bba10ef": {
   "major": "Mathematics/Economics BS",
@@ -2322,13 +2328,17 @@
     {
      "type": "any",
      "subject": "SPAN",
-     "level": "upper"
+     "level": "upper",
+     "except": [
+      "SPAN 198A",
+      "SPAN 198B"
+     ]
     }
    ],
-   "notes": "in literature, culture, linguistics, media, service learning, or interdisciplinary studies; up to three may be from an outside department dealing with Spain or Spanish America, approved by the undergraduate adviser",
+   "notes": "Eight upper-division Spanish electives in literature, culture, linguistics, media, service learning, or interdisciplinary studies; up to three may be from an outside department dealing with Spain or Spanish America, with the undergraduate adviser's approval. Spanish 198A-198B may not be applied toward the major.",
    "label": "Upper-Division Electives"
   },
-  "checked": "two independent translations; agreed"
+  "checked": "hand translation from the catalog text (wave-3 audit)"
  },
  "ca3b8356936dc7905a9cb25a7bba1060": {
   "major": "Study of Religion BA",
@@ -4229,5 +4239,1004 @@
    "notes": "Complete one research project-based upper-division ecology and evolutionary biology course to be determined by the undergraduate curriculum committee, combined with at least 4 units of faculty-mentored undergraduate research (Ecology and Evolutionary Biology 199), culminating in a formal paper or report. The 199 units may be completed in one or two quarters. Students must formally present their work at Ecology and Evolutionary Biology Research Day or UCLA Undergraduate Research Week."
   },
   "checked": "hand translation from the catalog text (wave-2 audit)"
+ },
+ "e2916feb93990b505a9cb25a7bba10db": {
+  "major": "Physics BS",
+  "title": "Plan",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 2,
+     "label": "Physics 170 and 180 series",
+     "items": [
+      {
+       "type": "course",
+       "code": "PHYSICS 170A"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 170E"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 170N"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS C170M"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180A"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180C"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180D"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180E"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180F"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 180Q"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS M180G"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "PHYSICS 180A",
+        "PHYSICS 180C",
+        "PHYSICS 180D",
+        "PHYSICS 180E",
+        "PHYSICS 180F",
+        "PHYSICS 180Q",
+        "PHYSICS M180G"
+       ]
+      },
+      {
+       "most": 1,
+       "codes": [
+        "PHYSICS 170A",
+        "PHYSICS 170E",
+        "PHYSICS 170N",
+        "PHYSICS C170M"
+       ]
+      }
+     ],
+     "notes": "One course in the Physics 170 series and one in the Physics 180 series, or two courses in the 180 series."
+    },
+    {
+     "type": "choose",
+     "count": 3,
+     "label": "Upper-Division Electives",
+     "items": [
+      {
+       "type": "course",
+       "code": "PHYSICS C187A"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 132"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 128"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 126"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 150"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 124"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 140B"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 127"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS M122"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 114"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 123"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 108"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 144"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 140A"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS C186"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 170A"
+      }
+     ],
+     "notes": "Three additional upper-division courses for the plan, preferably from this list; the plan is approved by the adviser."
+    }
+   ],
+   "label": "Plan",
+   "notes": "The remainder of the course of study consists of a plan, to be worked out by students in consultation with their designated departmental adviser, that details which courses they take to complete the degree. The plan must be worked out five terms before the student expects to graduate. There must be one course in the Physics 170 series and one course in the Physics 180 series, or two courses in the Physics 180 series. There must be three additional upper-division courses in the plan. There must be written rationale for the plan. Except for the Physics 180 laboratories, the courses need not be in the Physics and Astronomy Department. However, it is expected that the courses fit into a coherent structure. It is important that the structure and rationale are thought out carefully, as the plan must be endorsed by the designated adviser and be approved by the departmental academic affairs committee. Pre-approved plans of study are available from the undergraduate advisers."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "b430632393990b505a9cb25a7bba10ca": {
+  "major": "Portuguese and Brazilian Studies BA",
+  "title": "Linguistics and Literature Core Courses",
+  "node": {
+   "type": "choose",
+   "count": 4,
+   "items": [
+    {
+     "type": "any",
+     "subject": "PORTGSE",
+     "level": "upper",
+     "except": [
+      "PORTGSE 198A",
+      "PORTGSE 198B"
+     ]
+    }
+   ],
+   "label": "Linguistics and Literature Core Courses",
+   "notes": "Select Portuguese 100A or 100B or another course from 100-199; one additional course from Portuguese 100-199; and two additional courses from Portuguese courses 100-199. All courses must be taken in Portuguese and be a minimum of 4 units."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "d7c1a76f93990b505a9cb25a7bba100e": {
+  "major": "Spanish and Linguistics BA",
+  "title": "Upper-Division Spanish Electives",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 2,
+     "label": "Spanish 160 (two topics)",
+     "items": [
+      {
+       "type": "course",
+       "code": "SPAN 160"
+      }
+     ],
+     "notes": "taken two times"
+    },
+    {
+     "type": "choose",
+     "count": 2,
+     "label": "Other upper-division Spanish electives",
+     "items": [
+      {
+       "type": "any",
+       "subject": "SPAN",
+       "level": "upper",
+       "except": [
+        "SPAN 160",
+        "SPAN 198A",
+        "SPAN 198B"
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "Upper-Division Spanish Electives",
+   "notes": "Complete four upper-division Spanish electives, two of which must be from Spanish 160."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "c3d12f6f93990b505a9cb25a7bba10a8": {
+  "major": "World Arts and Cultures BA",
+  "title": "Senior Praxis Project",
+  "node": {
+   "type": "all",
+   "optional": true,
+   "items": [
+    {
+     "type": "course",
+     "code": "WL ARTS 186A"
+    },
+    {
+     "type": "course",
+     "code": "WL ARTS 186B"
+    }
+   ],
+   "label": "Senior Praxis Project",
+   "notes": "Students may choose to complete a senior praxis project by completing 15 units of elective coursework and the following two courses (or 10 units of equivalent coursework with faculty approval). World Arts and Cultures 2 and 102 provide the foundational training in making practice-based techniques. Students begin to identify a project in the required World Arts and Cultures 185 Junior-Year Proposal course during their junior year. With the support of their instructor, students can be approved to choose the senior praxis project during their final three quarters of enrollment. Projects may include written theses, visual ethnographies, short films, curatorial projects, installations, short films, internships, community service, field-based research, as well as other formats. Projects are crafted in close consultation with faculty advisers to provide capstone experiences that draw together ideas and abilities from their WAC/D curriculum while positioning students for postgraduate opportunities."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "0f10a7ef93590b505a9cb25a7bba10fa": {
+  "major": "Nordic Studies BA",
+  "title": "The Major",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 9,
+     "label": "Tracks",
+     "items": [
+      {
+       "type": "course",
+       "code": "SCAND 147A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 141C"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 142A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C147B"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C145A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C141A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C145B"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C146A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 143C"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 134"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C131"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 138"
+      },
+      {
+       "type": "course",
+       "code": "ELTS 150"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C137"
+      },
+      {
+       "type": "course",
+       "code": "ELTS 151"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C133A"
+      },
+      {
+       "type": "course",
+       "code": "ELTS 167"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 174B"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C174A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 173A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C171"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C180"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C163A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 161"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C166A"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C166C"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 156"
+      },
+      {
+       "type": "course",
+       "code": "SCAND C155"
+      },
+      {
+       "type": "course",
+       "code": "SCAND 157"
+      }
+     ],
+     "notes": "Select nine courses from the five tracks, with at least one course in four of the tracks."
+    },
+    {
+     "type": "all",
+     "label": "Capstone",
+     "items": [
+      {
+       "type": "course",
+       "code": "ELTS 187"
+      }
+     ]
+    }
+   ],
+   "label": "The Major",
+   "notes": "Complete nine courses from the following tracks and one capstone senior course. As an option, four upper-division courses in a related field may be taken if approved in advanced by the undergraduate adviser. In general, the courses must include significant content related to the Nordic region."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "e9912feb93990b505a9cb25a7bba102d": {
+  "major": "Philosophy BA",
+  "title": "Groups",
+  "node": {
+   "type": "choose",
+   "count": 7,
+   "items": [
+    {
+     "type": "course",
+     "code": "PHILOS 104"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 105A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 105B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 106"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 107"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 116"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 117"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 118"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C108"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C109"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C110"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C111"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C112"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C114"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C115"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C119"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M101A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M101B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M102"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M103A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M103B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M118B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 122"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 125"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 126"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 129"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 130"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 131"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 132"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 133"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 133C"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 135"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 136"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 137"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 138"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C123"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C127A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C127B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C127C"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C128"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C133B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M124"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M134"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 150"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 151A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 151C"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 152A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 153A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 154"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 155A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 155B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 157A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 157B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 158"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 159"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 161"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 166"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 167"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 168"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 169"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C151B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C153B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C154B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS C156"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M152B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 170"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 171"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 172"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 173"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 174"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 176"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 177A"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 177B"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 178"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 179"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 180"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 181"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 182"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 183"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 184"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 185"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS 186"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M175"
+    },
+    {
+     "type": "course",
+     "code": "PHILOS M187"
+    }
+   ],
+   "limits": [
+    {
+     "least": 1,
+     "codes": [
+      "PHILOS 104",
+      "PHILOS 105A",
+      "PHILOS 105B",
+      "PHILOS 106",
+      "PHILOS 107",
+      "PHILOS 116",
+      "PHILOS 117",
+      "PHILOS 118",
+      "PHILOS C108",
+      "PHILOS C109",
+      "PHILOS C110",
+      "PHILOS C111",
+      "PHILOS C112",
+      "PHILOS C114",
+      "PHILOS C115",
+      "PHILOS C119",
+      "PHILOS M101A",
+      "PHILOS M101B",
+      "PHILOS M102",
+      "PHILOS M103A",
+      "PHILOS M103B",
+      "PHILOS M118B"
+     ]
+    },
+    {
+     "most": 2,
+     "codes": [
+      "PHILOS 104",
+      "PHILOS 105A",
+      "PHILOS 105B",
+      "PHILOS 106",
+      "PHILOS 107",
+      "PHILOS 116",
+      "PHILOS 117",
+      "PHILOS 118",
+      "PHILOS C108",
+      "PHILOS C109",
+      "PHILOS C110",
+      "PHILOS C111",
+      "PHILOS C112",
+      "PHILOS C114",
+      "PHILOS C115",
+      "PHILOS C119",
+      "PHILOS M101A",
+      "PHILOS M101B",
+      "PHILOS M102",
+      "PHILOS M103A",
+      "PHILOS M103B",
+      "PHILOS M118B"
+     ]
+    },
+    {
+     "least": 1,
+     "codes": [
+      "PHILOS 122",
+      "PHILOS 125",
+      "PHILOS 126",
+      "PHILOS 129",
+      "PHILOS 130",
+      "PHILOS 131",
+      "PHILOS 132",
+      "PHILOS 133",
+      "PHILOS 133C",
+      "PHILOS 135",
+      "PHILOS 136",
+      "PHILOS 137",
+      "PHILOS 138",
+      "PHILOS C123",
+      "PHILOS C127A",
+      "PHILOS C127B",
+      "PHILOS C127C",
+      "PHILOS C128",
+      "PHILOS C133B",
+      "PHILOS M124",
+      "PHILOS M134"
+     ]
+    },
+    {
+     "most": 2,
+     "codes": [
+      "PHILOS 122",
+      "PHILOS 125",
+      "PHILOS 126",
+      "PHILOS 129",
+      "PHILOS 130",
+      "PHILOS 131",
+      "PHILOS 132",
+      "PHILOS 133",
+      "PHILOS 133C",
+      "PHILOS 135",
+      "PHILOS 136",
+      "PHILOS 137",
+      "PHILOS 138",
+      "PHILOS C123",
+      "PHILOS C127A",
+      "PHILOS C127B",
+      "PHILOS C127C",
+      "PHILOS C128",
+      "PHILOS C133B",
+      "PHILOS M124",
+      "PHILOS M134"
+     ]
+    },
+    {
+     "least": 1,
+     "codes": [
+      "PHILOS 150",
+      "PHILOS 151A",
+      "PHILOS 151C",
+      "PHILOS 152A",
+      "PHILOS 153A",
+      "PHILOS 154",
+      "PHILOS 155A",
+      "PHILOS 155B",
+      "PHILOS 157A",
+      "PHILOS 157B",
+      "PHILOS 158",
+      "PHILOS 159",
+      "PHILOS 161",
+      "PHILOS 166",
+      "PHILOS 167",
+      "PHILOS 168",
+      "PHILOS 169",
+      "PHILOS C151B",
+      "PHILOS C153B",
+      "PHILOS C154B",
+      "PHILOS C156",
+      "PHILOS M152B"
+     ]
+    },
+    {
+     "most": 2,
+     "codes": [
+      "PHILOS 150",
+      "PHILOS 151A",
+      "PHILOS 151C",
+      "PHILOS 152A",
+      "PHILOS 153A",
+      "PHILOS 154",
+      "PHILOS 155A",
+      "PHILOS 155B",
+      "PHILOS 157A",
+      "PHILOS 157B",
+      "PHILOS 158",
+      "PHILOS 159",
+      "PHILOS 161",
+      "PHILOS 166",
+      "PHILOS 167",
+      "PHILOS 168",
+      "PHILOS 169",
+      "PHILOS C151B",
+      "PHILOS C153B",
+      "PHILOS C154B",
+      "PHILOS C156",
+      "PHILOS M152B"
+     ]
+    },
+    {
+     "least": 1,
+     "codes": [
+      "PHILOS 170",
+      "PHILOS 171",
+      "PHILOS 172",
+      "PHILOS 173",
+      "PHILOS 174",
+      "PHILOS 176",
+      "PHILOS 177A",
+      "PHILOS 177B",
+      "PHILOS 178",
+      "PHILOS 179",
+      "PHILOS 180",
+      "PHILOS 181",
+      "PHILOS 182",
+      "PHILOS 183",
+      "PHILOS 184",
+      "PHILOS 185",
+      "PHILOS 186",
+      "PHILOS M175",
+      "PHILOS M187"
+     ]
+    },
+    {
+     "most": 2,
+     "codes": [
+      "PHILOS 170",
+      "PHILOS 171",
+      "PHILOS 172",
+      "PHILOS 173",
+      "PHILOS 174",
+      "PHILOS 176",
+      "PHILOS 177A",
+      "PHILOS 177B",
+      "PHILOS 178",
+      "PHILOS 179",
+      "PHILOS 180",
+      "PHILOS 181",
+      "PHILOS 182",
+      "PHILOS 183",
+      "PHILOS 184",
+      "PHILOS 185",
+      "PHILOS 186",
+      "PHILOS M175",
+      "PHILOS M187"
+     ]
+    }
+   ],
+   "label": "Groups",
+   "notes": "Select seven courses distributed among the following groups as follows: two courses in each of three of the groups and one course in the remaining group."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
+ },
+ "e89f93eb93590b505a9cb25a7bba103d": {
+  "major": "Mathematics for Teaching BS",
+  "title": "Mathematics",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 1,
+     "label": "Mathematics 31A or 31AL",
+     "items": [
+      {
+       "type": "course",
+       "code": "MATH 31A"
+      },
+      {
+       "type": "course",
+       "code": "MATH 31AL"
+      }
+     ]
+    },
+    {
+     "type": "course",
+     "code": "MATH 31B"
+    },
+    {
+     "type": "course",
+     "code": "MATH 32A"
+    },
+    {
+     "type": "course",
+     "code": "MATH 32B"
+    },
+    {
+     "type": "course",
+     "code": "MATH 33A"
+    },
+    {
+     "type": "course",
+     "code": "MATH 33B"
+    },
+    {
+     "type": "course",
+     "code": "MATH 61"
+    }
+   ],
+   "label": "Mathematics",
+   "notes": "Complete six courses. Select Mathematics 31A or 31AL."
+  },
+  "checked": "hand translation from the catalog text (wave-3 audit)"
  }
 }

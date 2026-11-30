@@ -12,17 +12,24 @@
     "type": "all",
     "items": [
      {
-      "type": "choose",
+      "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MATH 31A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 31AL",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 31A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 31AL",
+          "status": "active"
+         }
+        ],
+        "count": 1,
+        "label": "Mathematics 31A or 31AL"
        },
        {
         "type": "course",
@@ -55,7 +62,6 @@
         "status": "active"
        }
       ],
-      "count": 6,
       "label": "Mathematics",
       "notes": "Complete six courses. Select Mathematics 31A or 31AL."
      },

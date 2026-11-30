@@ -62,7 +62,6 @@
       "items": [
        {
         "type": "choose",
-        "count": 1,
         "items": [
          {
           "type": "course",
@@ -83,15 +82,7 @@
           "type": "course",
           "code": "PHYSICS C170M",
           "status": "active"
-         }
-        ],
-        "label": "PHYSICS 170–170",
-        "expanded_from": "range"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
+         },
          {
           "type": "course",
           "code": "PHYSICS 180A",
@@ -128,50 +119,39 @@
           "status": "active"
          }
         ],
-        "label": "PHYSICS 180–180",
-        "expanded_from": "range"
+        "count": 2,
+        "label": "Physics 170 and 180 series",
+        "notes": "One course in the Physics 170 series and one in the Physics 180 series, or two courses in the 180 series.",
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "PHYSICS 180A",
+           "PHYSICS 180C",
+           "PHYSICS 180D",
+           "PHYSICS 180E",
+           "PHYSICS 180F",
+           "PHYSICS 180Q",
+           "PHYSICS M180G"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "PHYSICS 170A",
+           "PHYSICS 170E",
+           "PHYSICS 170N",
+           "PHYSICS C170M"
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
         "items": [
          {
           "type": "course",
-          "code": "PHYSICS 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS M122",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 126",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 128",
+          "code": "PHYSICS C187A",
           "status": "active"
          },
          {
@@ -181,17 +161,12 @@
          },
          {
           "type": "course",
-          "code": "PHYSICS 140A",
+          "code": "PHYSICS 128",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PHYSICS 140B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYSICS 144",
+          "code": "PHYSICS 126",
           "status": "active"
          },
          {
@@ -201,7 +176,47 @@
          },
          {
           "type": "course",
-          "code": "PHYSICS 170A",
+          "code": "PHYSICS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 140B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS M122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 140A",
           "status": "active"
          },
          {
@@ -211,13 +226,13 @@
          },
          {
           "type": "course",
-          "code": "PHYSICS C187A",
+          "code": "PHYSICS 170A",
           "status": "active"
          }
         ],
         "count": 3,
         "label": "Upper-Division Electives",
-        "notes": "It is preferred that the three additional upper-division courses for the plan are selected from:"
+        "notes": "Three additional upper-division courses for the plan, preferably from this list; the plan is approved by the adviser."
        }
       ],
       "label": "Plan",

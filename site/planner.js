@@ -495,37 +495,52 @@ function allocateCourses() {
     const outrightAt = new Set();
     const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
       apart(other, key) || (outright && outrightAt.has(other)));
+    // Each list's count so far, and how many of each limit's courses it has.
+    const state = new Map(groups.map(g => [g, { got: 0, usedIn: (g.limits || []).map(() => 0) }]));
+    const allowed = function (group, code) {
+      const { got, usedIn } = state.get(group);
+      const step = group.kind === "units" ? unitsOf(code) : 1;
+      return (group.limits || []).every(function (limit, i) {
+        const inside = limit.codes.includes(code);
+        if (limit.most !== undefined) return !inside || usedIn[i] < limit.most;
+        // Keep room for the courses an "at least" still needs.
+        const still = Math.max(0, limit.least - usedIn[i]);
+        return inside || group.need - got - step >= still * (group.kind === "units" ? 4 : 1);
+      });
+    };
+    const take = function (group, option) {
+      const st = state.get(group);
+      if (st.got >= group.need) return false;
+      if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
+      if (!allowed(group, option.code)) return false;
+      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += 1; });
+      if (group.outright) outrightAt.add(option.key);
+      if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
+      countedSomewhere.add(option.code);
+      if (group.kind === "units") {
+        (counted[group.key] = counted[group.key] || []).push(option.code);
+        st.got += unitsOf(option.code);
+      } else {
+        counted[option.key] = true;
+        st.got += 1;
+      }
+      return true;
+    };
+    // First, an "at least two upper-division" limit takes its courses, so a
+    // shorter list that also names them (and could use others) doesn't use them up.
     for (const group of groups) {
-      let got = 0;
-      // A list's limits ("only one of PSYCH 127A-C", "at least one astronomy
-      // course"): how many of each limit's courses this list has taken.
-      const limits = group.limits || [];
-      const usedIn = limits.map(() => 0);
-      const allowed = function (code) {
-        const step = group.kind === "units" ? unitsOf(code) : 1;
-        return limits.every(function (limit, i) {
-          const inside = limit.codes.includes(code);
-          if (limit.most !== undefined) return !inside || usedIn[i] < limit.most;
-          // Keep room for the courses an "at least" still needs.
-          const still = Math.max(0, limit.least - usedIn[i]);
-          return inside || group.need - got - step >= still * (group.kind === "units" ? 4 : 1);
-        });
-      };
-      for (const option of group.options) {
-        if (got >= group.need) break;
-        if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) continue;
-        if (!allowed(option.code)) continue;
-        limits.forEach((limit, i) => { if (limit.codes.includes(option.code)) usedIn[i] += 1; });
-        if (group.outright) outrightAt.add(option.key);
-        if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
-        countedSomewhere.add(option.code);
-        if (group.kind === "units") {
-          (counted[group.key] = counted[group.key] || []).push(option.code);
-          got += unitsOf(option.code);
-        } else {
-          counted[option.key] = true;
-          got += 1;
+      (group.limits || []).forEach(function (limit, i) {
+        if (limit.least === undefined) return;
+        for (const option of group.options) {
+          if (state.get(group).usedIn[i] >= limit.least) break;
+          if (limit.codes.includes(option.code)) take(group, option);
         }
+      });
+    }
+    for (const group of groups) {
+      for (const option of group.options) {
+        if (state.get(group).got >= group.need) break;
+        take(group, option);
       }
     }
   }
@@ -1284,16 +1299,21 @@ function autoFill(quiet) {
       if (met()) return;
       // An "at least one astronomy course" limit is met with real courses first:
       // an elective slot could be anything, so it can't count for it.
+      // (Counted as progress counts them: a planned A&O SCI 101 that another
+      // list takes doesn't count for this one.)
+      const countedHere = limit => {
+        const counted = allocateCourses();
+        return node.items.filter((item, j) => item.type === "course" && limit.codes.includes(item.code) &&
+                                              counted[key + "." + j] === true).length;
+      };
       for (const limit of node.limits || []) {
         if (limit.least === undefined) continue;
-        let taken = limit.codes.filter(inPlanOrDone).length;
         for (const code of limit.codes) {
-          if (taken >= limit.least) break;
+          if (countedHere(limit) >= limit.least) break;
           if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
           if (placeCourse(code)) {
             plan.auto[code] = true;
             placed += 1;
-            taken += 1;
           }
         }
       }
@@ -1304,7 +1324,15 @@ function autoFill(quiet) {
         while (p.have < p.need && slots < 60) {
           if (!addElectiveSlot(key)) return;
           slots += 1;
+          const before = p.have;
           p = progress(node, key);
+          // (A slot that doesn't count, against an "at least" limit only real
+          // courses can meet, isn't added again and again.)
+          if (p.have <= before) {
+            plan.electives.pop();
+            slots -= 1;
+            return;
+          }
         }
         return;
       }

@@ -57,7 +57,7 @@ CATALOG_YEAR = "2026-27"
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
                 "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15}
 COUNT = r"(\d+|" + "|".join(NUMBER_WORDS) + r")"
-CHOOSE_RULE = re.compile(r"^(?:(?:Select|Complete|Choose|Take)\s+)?(?:at least\s+|a minimum of\s+|any\s+|a total of\s+|an additional\s+)?" + COUNT +
+CHOOSE_RULE = re.compile(r"^(?:(?:Select(?:ed)?|Complete|Choose|Take)\s+)?(?:at least\s+|a minimum of\s+|any\s+|a total of\s+|an additional\s+)?" + COUNT +
                          r"\b(?P<what>[^:.]*?)\b(?:from|of the following)\b", re.IGNORECASE)
 # "two courses from each of the following principles", "one course from each of three of the four areas"
 EACH_RULE = re.compile(r"\bfrom (?:each of\s+(?:(?P<areas>\d+|" + "|".join(NUMBER_WORDS) + r")\s+of\b)?|"
@@ -226,12 +226,20 @@ def dynamic_range(entry, ids, catalog, names=None):
     skip_numbers = {v for f, v in must_not if f == "codeNumber" and not isinstance(v, tuple)}
     skip_suffixes = {v for f, v in must_not if f == "codeSuffix"}
     skip_prefixes = {v for f, v in must_not if f == "codePrefix"}
+    # ("Economics 106E through 199B": letters on the ends leave out 106A-106D and 199C on.)
+    ends = re.search(r"\b[A-Z]{0,2}(\d+)([A-Z]*)\s+(?:through|to)\s+[A-Z]{0,2}(\d+)([A-Z]*)\b", entry.get("description") or "")
+    first_letter = ends.group(2) if ends and int(ends.group(1)) == low else ""
+    last_letter = ends.group(4) if ends and int(ends.group(3)) == high else ""
     left_out = []
     for code, info in catalog.items():
         if info["subject"] != subject:
             continue
         prefix, number, suffix = code_parts(code)
         if not low <= number <= high:
+            continue
+        if (number == low and first_letter and (suffix or "") < first_letter) or \
+                (number == high and last_letter and (suffix or "") > last_letter):
+            left_out.append(code)
             continue
         if (code in skip_codes or str(number) in skip_numbers or (suffix and suffix in skip_suffixes) or
                 (prefix and prefix in skip_prefixes) or (suffixes and suffix not in suffixes) or
@@ -536,8 +544,19 @@ class Converter:
             return None
         if node["type"] != "text" and title:
             node["label"] = title
-        if node["type"] != "text" and line and not ALL_RULE.match(line):
+        if node["type"] != "text" and line and (not ALL_RULE.match(line) or (
+                # ("Complete a total of 10 courses … Five courses must be from labor studies":
+                # a list with a limit keeps the rule that states it.)
+                node["type"] in ("choose", "units")
+                and any(rule.search(re.sub(r"\s*\([^()]*\)", "", line)) for _, rule, _ in LIMIT_RULES))):
             node["notes"] = line
+        if node["type"] in ("choose", "units"):
+            # A list joined into this one keeps its own limits: "Management: No more
+            # than two management courses may be applied" under the Economics electives.
+            kept = [p.get("notes") for p in parts if p["type"] == "all" and p not in node["items"] and p.get("notes")
+                    and any(rule.search(p["notes"]) for _, rule, _ in LIMIT_RULES)]
+            if kept:
+                node["notes"] = " ".join([node.get("notes") or ""] + kept).strip()
         if node["type"] == "units" and float(node["units"]).is_integer():
             node["units"] = int(node["units"])
         return node
@@ -571,9 +590,15 @@ def twins_as_one(items):
 LIMIT_RULES = [
     ("most", re.compile(r"\bonly one (?:course )?(?:from|of) (?P<what>[^.;:]+?) (?:may|can) (?:be applied|apply|count)", re.I), 1),
     ("most", re.compile(r"\bno more than (?P<n>\w+) (?:courses? )?(?:may be (?:selected|applied|taken) )?(?:from|of|in) (?P<what>[^.;:]+)", re.I), None),
-    ("most", re.compile(r"\bno more than (?P<n>\w+) (?P<what>[a-z][\w ]*?) courses? may be (?:applied|counted|taken)", re.I), None),
-    ("least", re.compile(r"\bat least (?P<n>one|two|three|four|\d+) (?:(?:additional |upper-division )*courses? )?(?:must be )?(?:in|from) (?P<what>[^.;:]+)", re.I), None),
-    ("least", re.compile(r"\b(?P<n>one|two) of which must be (?:in |from )?(?P<what>[^.;:]+)", re.I), None),
+    ("most", re.compile(r"\b(?:no more than|a maximum of) (?P<n>\w+) (?P<what>[a-z][\w ]*?) courses? may be (?:applied|counted|taken)", re.I), None),
+    # "Credit for both Chemical Engineering 102A and Mechanical and Aerospace Engineering 105A is not allowed."
+    ("most", re.compile(r"\bcredit for both (?P<what>[^.;:]+?) is not allowed", re.I), 1),
+    # "Management 130A is not open for credit to students with credit for Economics 106F."
+    ("most", re.compile(r"(?P<what>\b[A-Z][A-Za-z&]*(?: [A-Za-z&]+)* [A-Z]{0,2}\d+[A-Z]* is not open for credit to students with credit for [A-Z][A-Za-z&]*(?: [A-Za-z&]+)* [A-Z]{0,2}\d+[A-Z]*)"), 1),
+    ("least", re.compile(r"\bat least (?P<n>one|two|three|four|\d+) (?:(?:additional |upper-division )*courser?s? )?(?:must be )?(?:in|from) (?P<what>[^.;:]+)", re.I), None),
+    ("least", re.compile(r"\b(?P<n>one|two|three|four) of which must be (?:in |from )?(?:the )?(?P<what>(?:(?!\s+and\s+\w+\s+of\s+which)[^.;:])+)", re.I), None),
+    # "Five courses (20 units) must be from labor studies."
+    ("least", re.compile(r"\b(?P<n>one|two|three|four|five|six|\d+) courses? must be (?:in|from) (?P<what>[^.;:]+)", re.I), None),
 ]
 
 
@@ -586,10 +611,14 @@ def named_courses(words, codes, own_subject=None):
     text = words.lower()
     at = 0
     while at < len(text):
-        name = next(((n, c) for n, c in names if text.startswith(n, at) and (at == 0 or not text[at - 1].isalpha())), None)
+        # (A whole word: "Physiological Sciences" names "Physiological Science", with its "s".)
+        name = next(((n, c) for n, c in names if text.startswith(n, at) and (at == 0 or not text[at - 1].isalpha())
+                     and not re.match(r"[a-rt-z]|s[a-z]", text[at + len(n):at + len(n) + 2])), None)
         if name:
             subject = name[1]
             at += len(name[0])
+            if text[at:at + 1] == "s":
+                at += 1
             # A subject named with no numbers after it means all its courses ("in astronomy").
             if not re.match(r"\s+(?:[cm]{0,2}\d)", text[at:]):
                 found |= {c for c in codes if c.rsplit(" ", 1)[0] == subject}
@@ -650,19 +679,30 @@ def with_limits(node):
         subjects = [c.rsplit(" ", 1)[0] for c in codes]
         own = max(set(subjects), key=subjects.count) if subjects else None
         notes = re.sub(r"\s*\([^()]*\)", "", node["notes"])
+        # ("Japanese CM123 or CM 127": a number with a space after its letters.)
+        notes = re.sub(r"\b(C|M|CM)\s+(\d)", r"\1\2", notes)
         limits = []
         for kind, rule, fixed in LIMIT_RULES:
             for found in rule.finditer(notes):
                 count = fixed or count_of(found.group("n")) if (fixed or found.group("n").lower() in NUMBER_WORDS or found.group("n").isdigit()) else None
                 if not count or re.search(r"\bunits?\b", found.group(0), re.I):
                     continue
-                named = named_courses(found.group("what"), codes, own)
+                if re.match(r"upper[- ]division\b(?!\s+[a-z]+\s+courses)", found.group("what"), re.I):
+                    # "two of which must be upper-division": the list's upper-division courses.
+                    named = sorted(c for c in codes if CATALOG.get(c, {}).get("level") == "upper")
+                else:
+                    named = named_courses(found.group("what"), codes, own)
                 # (An "at least" as large as the list's own count, "one additional course
                 # from 101 through 119" on a list of one, just restates the list.)
                 if kind == "least" and node["type"] == "choose" and count >= node["count"]:
                     continue
                 if named and len(named) < len(codes):
                     limits.append({kind: count, "codes": named})
+        tutorial = re.search(r"\b(?:no more than|only|at most) (one|two) (?:upper-division )?tutorials?\b", node["notes"], re.I)
+        if tutorial:
+            tutors = sorted(c for c in codes if re.fullmatch(r"[A-Z]{0,2}19[5-9][A-Z]*", c.rsplit(" ", 1)[-1]))
+            if 1 < len(tutors) < len(codes):
+                limits.append({"most": count_of(tutorial.group(1)), "codes": tutors})
         if limits:
             merged = []
             for limit in (node.get("limits") or []) + limits:
@@ -966,7 +1006,7 @@ def with_preceding(parts):
         after_from = re.search(r"\bfrom\b((?:[^.]|\.(?=\d))*)", own, re.I)
         after_from = after_from.group(1).lower() if after_from else ""
         by_name = [q for q in parts[:at] if len(q.get("label") or "") >= 8 and q["type"] in ("units", "choose", "all")
-                   and re.search(r"\b" + re.escape(re.sub(r"\s+courses?$", "", q["label"].lower())) + r"(?=\s*(?:[,;:]|\bor\b|\band\b|\blists?\b|\bgroups?\b|\bcourses?\b(?!\s*[a-z]{0,2}\d)|\bcategor|\bsubject area\b|$))", after_from)]
+                   and re.search(r"\b" + re.escape(re.sub(r"\s+courses?$", "", q["label"].lower())) + r"s?(?=\s*(?:[,;:]|\bor\b|\band\b|\blists?\b|\bgroups?\b|\bcourses?\b(?!\s*[a-z]{0,2}\d)|\bcategor|\bsubject area\b|$))", after_from)]
         if by_name and part["type"] in ("units", "choose"):
             # "Complete two upper-division elective courses selected from Digital
             # Humanities Core, Humanities Core, …": the lists of those names count too.
@@ -979,9 +1019,13 @@ def with_preceding(parts):
                         extra.append(dict(c))
             part = dict(part, items=part["items"] + extra)
         if part["type"] in ("units", "choose") and re.search(r"\bpreceding\b(?:\s+\w+){0,2}\s+lists?\b", own):
-            named = {c.get("code") for c in courses_in(part)}
-            earlier = [dict(c) for q in parts[:at] if q["type"] in ("units", "choose")
-                       for c in courses_in(q) if c["type"] == "course" and c.get("code") not in named]
+            named = {json.dumps(c, sort_keys=True) for c in courses_in(part)}
+            earlier = []
+            for q in parts[:at]:
+                for c in courses_in(q) if q["type"] in ("units", "choose") else []:
+                    if json.dumps(c, sort_keys=True) not in named:
+                        named.add(json.dumps(c, sort_keys=True))
+                        earlier.append(dict(c))
             part = dict(part, items=part["items"] + earlier)
         out.append(part)
     return out
@@ -1007,6 +1051,10 @@ def repeated(parts, line):
     """"Complete Music Industry 1 three times and the following six courses":
     that course three times (a "choose 3" of the one course, filled by repeats)."""
     found = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+(two|three|four|five|six)\s+times\b", line)
+    twice = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+(twice)\b", line)
+    if twice and not found:
+        # "Complete Spanish M165XP once and M172XP twice"
+        found = re.match(r"(\S+) (\S+)", twice.group(1) + " two")
     quarters = re.search(r"\b(two|three|four)\s+(?:quarters|terms)\s+of\s+(?:[A-Z][a-z]+\s+)*([A-Z]{0,2}\d+[A-Z]*)\b", line)
     if quarters:
         # "Complete two quarters of Disability Studies 195CE" (the same: the course twice)
