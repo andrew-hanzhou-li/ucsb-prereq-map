@@ -379,7 +379,8 @@ class Converter:
                 and len(parts) > 1 and all(p["type"] != "course" and (not p.get("_plain") or not line) for p in parts):
             node = {"type": "choose", "count": 1, "items": parts}
         elif (preferred := PREFERRED.search(line)) and count_of(preferred.group(1)) < len(parts):
-            node = {"type": "choose", "count": count_of(preferred.group(1)), "items": parts}
+            # (Courses selected from lists: any course of them, not whole lists.)
+            node = {"type": "choose", "count": count_of(preferred.group(1)), "items": lists_joined(parts)}
         elif (alternatives := line_alternatives(parts, line)):
             # "Select Bioengineering 177A and 177B (8 units) or Bioengineering 177C (12 units)."
             node = {"type": "choose", "count": 1, "items": alternatives}
@@ -486,6 +487,9 @@ class Converter:
                     "items": lists_joined(parts)}
         elif (len(parts) >= 2 and all(p["type"] not in ("course", "text") for p in parts)
               and re.search(r"\bor\b", line) and not re.search(r"\band/or\b", line)
+              # (an "or" between the ways, not one inside a part: "Education 100 and at least
+              # one additional course from 101 through 119 or 179A" is one part's own "or")
+              and len(re.findall(r"\bor\b", line)) > sum(len(re.findall(r"\bor\b", p.get("label") or "")) for p in parts)
               # (not "Complete the four requirements—…, and minor or concentration, as follows")
               and not ALL_RULE.match(line) and not re.search(r"\brequirements\b", line)
               and (all(p.get("_plain") for p in parts) or re.match(r"(?:Select|Complete)\s+(?![\d]|" + "|".join(NUMBER_WORDS) + r")", line))):
@@ -610,11 +614,21 @@ def with_limits(node):
     if node is None or node["type"] not in ("all", "choose", "units"):
         return node
     node = dict(node, items=[with_limits(i) for i in node["items"]])
+    # (Pairs joined first: two 2-unit courses taken together pass a 4-unit floor.)
+    together = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+and\s+([A-Z]{0,2}\d+[A-Z]*)\s+may be (?:applied|taken) together as (?:a single|one) course",
+                         node.get("notes") or "")
+    if together and node["type"] in ("choose", "units"):
+        node["items"] = applied_together(node["items"], together.group(0))
     # "Linguistics 100 through 199, minimum 4 graded units": the list keeps only
     # courses that can be taken for 4 units, and (if graded) not those graded
     # only pass/no pass (LING 110G is 2 units, S/U; LING 195 is P/NP).
     minimum = re.search(r"\bminimum (?:of )?(\d+) (graded )?units\b", node.get("notes") or "", re.I)
-    if minimum and node["type"] in ("choose", "units"):
+    # (Only a minimum for each course: "minimum 4 units each", or over one
+    # course. "Select six courses (minimum 24 units)" is a total, not a floor.)
+    per_course = minimum and (re.search(r"\bminimum (?:of )?\d+ (?:graded )?units each\b|\btaken for a minimum\b",
+                                        node.get("notes") or "", re.I)
+                              or (node["type"] == "choose" and node.get("count", 1) == 1))
+    if per_course and node["type"] in ("choose", "units"):
         floor = int(minimum.group(1))
 
         def counts(item):
@@ -628,12 +642,8 @@ def with_limits(node):
                 return False
             return True
         kept = [i for i in node["items"] if counts(i)]
-        if kept:
+        if any(i["type"] == "course" for i in kept) or not any(i["type"] == "course" for i in node["items"]):
             node["items"] = kept
-    together = re.search(r"\b([A-Z]{0,2}\d+[A-Z]*)\s+and\s+([A-Z]{0,2}\d+[A-Z]*)\s+may be (?:applied|taken) together as (?:a single|one) course",
-                         node.get("notes") or "")
-    if together and node["type"] in ("choose", "units"):
-        node["items"] = applied_together(node["items"], together.group(0))
     if node["type"] in ("choose", "units") and node.get("notes"):
         codes = {c.get("code") for c in courses_in(node) if c.get("code")}
         # (Numbers with no subject, "from 197, 198A, or 199", are in the list's own subject.)
@@ -693,7 +703,11 @@ def pruned(node):
         for item in items:
             # (A list named for a subject, "Mathematics", or made from a range; not an
             # area such as "(b) Imperial, Transnational, and Postcolonial Studies".)
+            # ("Hebrew or Jewish Studies Elective": subjects joined by "or" is one too; not
+            # an area such as "Archaeology and Art".)
+            names = re.split(r"\s+or\s+", re.sub(r"\s+(?:electives?|courses?)$", "", (item.get("label") or "").strip(), flags=re.I))
             subject_list = (item.get("expanded_from") or (item.get("label") or "").strip() in SUBJECT_NAMES
+                            or (len(names) > 1 and all(n.lower() in {x.lower() for x in SUBJECT_NAMES} for n in names))
                             or re.fullmatch(r"[A-Z&]+(?: [A-Z&]+)* \d+–\d+", (item.get("label") or "").strip())
                             # ("Computer Science 111 through CM186": a range by its title)
                             or re.fullmatch(r"[A-Za-z ,&]+ [A-Z]{0,2}\d+[A-Z]* (?:through|to) [A-Z]{0,2}\d+[A-Z]*",
@@ -947,6 +961,23 @@ def with_preceding(parts):
                 have = {c.get("code") for c in courses_in(part)}
                 extra = [dict(c) for q in source for c in courses_in(q) if c["type"] == "course" and c.get("code") not in have]
                 part = dict(part, items=part["items"] + extra)
+        # (The names in the sentence that says "from", and a name, not a subject
+        # before a number: "from Earth, Planetary, and Space Sciences 101 through 188".)
+        after_from = re.search(r"\bfrom\b((?:[^.]|\.(?=\d))*)", own, re.I)
+        after_from = after_from.group(1).lower() if after_from else ""
+        by_name = [q for q in parts[:at] if len(q.get("label") or "") >= 8 and q["type"] in ("units", "choose", "all")
+                   and re.search(r"\b" + re.escape(re.sub(r"\s+courses?$", "", q["label"].lower())) + r"(?=\s*(?:[,;:]|\bor\b|\band\b|\blists?\b|\bgroups?\b|\bcourses?\b(?!\s*[a-z]{0,2}\d)|\bcategor|\bsubject area\b|$))", after_from)]
+        if by_name and part["type"] in ("units", "choose"):
+            # "Complete two upper-division elective courses selected from Digital
+            # Humanities Core, Humanities Core, …": the lists of those names count too.
+            have = {json.dumps(c, sort_keys=True) for c in courses_in(part)}
+            extra = []
+            for q in by_name:
+                for c in courses_in(q):
+                    if json.dumps(c, sort_keys=True) not in have:
+                        have.add(json.dumps(c, sort_keys=True))
+                        extra.append(dict(c))
+            part = dict(part, items=part["items"] + extra)
         if part["type"] in ("units", "choose") and re.search(r"\bpreceding\b(?:\s+\w+){0,2}\s+lists?\b", own):
             named = {c.get("code") for c in courses_in(part)}
             earlier = [dict(c) for q in parts[:at] if q["type"] in ("units", "choose")
