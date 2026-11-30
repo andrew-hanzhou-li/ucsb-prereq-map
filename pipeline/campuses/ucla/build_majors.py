@@ -284,8 +284,20 @@ class Converter:
             return None
         subject = self.subject_code(found.group(1))
         item = {"type": "range", "subject": subject, "from": int(found.group(2)), "to": int(found.group(3))}
+        skip = []
         if left_out:
-            item["except"] = [subject + " " + n for n in re.findall(r"\b[A-Z]{0,2}\d+[A-Z]*\b", left_out.group(1))]
+            skip = [subject + " " + n for n in re.findall(r"\b[A-Z]{0,2}\d+[A-Z]*\b", left_out.group(1))]
+        # ("Program in Computing 10B through 97": 10A is left out.)
+        ends = re.search(r"\b[A-Z]{0,2}\d+([A-Z]*)\s+(?:through|to)\s+[A-Z]{0,2}\d+([A-Z]*)", text)
+        for code, info in self.catalog.items():
+            if info["subject"] != subject:
+                continue
+            _, number, suffix = code_parts(code)
+            if (number == item["from"] and ends.group(1) and (suffix or "") < ends.group(1)) or \
+                    (number == item["to"] and ends.group(2) and (suffix or "") > ends.group(2)):
+                skip.append(code)
+        if skip:
+            item["except"] = sorted(set(skip))
         return item
 
     def subject_code(self, words):
@@ -1005,7 +1017,11 @@ def with_preceding(parts):
         # before a number: "from Earth, Planetary, and Space Sciences 101 through 188".)
         after_from = re.search(r"\bfrom\b((?:[^.]|\.(?=\d))*)", own, re.I)
         after_from = after_from.group(1).lower() if after_from else ""
-        by_name = [q for q in parts[:at] if len(q.get("label") or "") >= 8 and q["type"] in ("units", "choose", "all")
+        # ("… from the following list or the required course list": the list called "Required …")
+        required_list = re.search(r"\bthe required (?:course )?list\b", after_from)
+        by_name = [q for q in parts[:at] if required_list and q["type"] in ("units", "choose", "all")
+                   and (q.get("label") or "").lower().startswith("required")]
+        by_name += [q for q in parts[:at] if len(q.get("label") or "") >= 8 and q["type"] in ("units", "choose", "all") and q not in by_name
                    and re.search(r"\b" + re.escape(re.sub(r"\s+courses?$", "", q["label"].lower())) + r"s?(?=\s*(?:[,;:]|\bor\b|\band\b|\blists?\b|\bgroups?\b|\bcourses?\b(?!\s*[a-z]{0,2}\d)|\bcategor|\bsubject area\b|$))", after_from)]
         if by_name and part["type"] in ("units", "choose"):
             # "Complete two upper-division elective courses selected from Digital
