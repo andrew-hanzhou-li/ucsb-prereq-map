@@ -493,17 +493,18 @@ def twins_as_one(items):
 LIMIT_RULES = [
     ("most", re.compile(r"\bonly one (?:course )?(?:from|of) (?P<what>[^.;:]+?) (?:may|can) (?:be applied|apply|count)", re.I), 1),
     ("most", re.compile(r"\bno more than (?P<n>\w+) (?:courses? )?(?:may be (?:selected|applied|taken) )?(?:from|of|in) (?P<what>[^.;:]+)", re.I), None),
+    ("most", re.compile(r"\bno more than (?P<n>\w+) (?P<what>[a-z][\w ]*?) courses? may be (?:applied|counted|taken)", re.I), None),
     ("least", re.compile(r"\bat least (?P<n>one|two|three|four|\d+) (?:(?:additional |upper-division )*courses? )?(?:must be )?(?:in|from) (?P<what>[^.;:]+)", re.I), None),
     ("least", re.compile(r"\b(?P<n>one|two) of which must be (?:in |from )?(?P<what>[^.;:]+)", re.I), None),
 ]
 
 
-def named_courses(words, codes):
+def named_courses(words, codes, own_subject=None):
     """The courses among `codes` that the words name: "Psychology 155A or 155B",
     "Computer Science 180 or Mathematics 182", "Greek 100 through 133",
     "astronomy" (a whole subject)."""
     names = sorted(((n.lower(), c) for c, n in SUBJECT_CODES.items()), key=lambda x: -len(x[0]))
-    found, subject = set(), None
+    found, subject = set(), own_subject
     text = words.lower()
     at = 0
     while at < len(text):
@@ -537,13 +538,17 @@ def with_limits(node):
     node = dict(node, items=[with_limits(i) for i in node["items"]])
     if node["type"] in ("choose", "units") and node.get("notes"):
         codes = {c.get("code") for c in courses_in(node) if c.get("code")}
+        # (Numbers with no subject, "from 197, 198A, or 199", are in the list's own subject.)
+        subjects = [c.rsplit(" ", 1)[0] for c in codes]
+        own = max(set(subjects), key=subjects.count) if subjects else None
+        notes = re.sub(r"\s*\([^()]*\)", "", node["notes"])
         limits = []
         for kind, rule, fixed in LIMIT_RULES:
-            for found in rule.finditer(node["notes"]):
+            for found in rule.finditer(notes):
                 count = fixed or count_of(found.group("n")) if (fixed or found.group("n").lower() in NUMBER_WORDS or found.group("n").isdigit()) else None
                 if not count or re.search(r"\bunits?\b", found.group(0), re.I):
                     continue
-                named = named_courses(found.group("what"), codes)
+                named = named_courses(found.group("what"), codes, own)
                 if named and len(named) < len(codes):
                     limits.append({kind: count, "codes": named})
         if limits:
