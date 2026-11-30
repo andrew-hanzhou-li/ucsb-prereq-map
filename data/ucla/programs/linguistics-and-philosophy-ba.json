@@ -440,27 +440,19 @@
       "type": "choose",
       "items": [
        {
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHILOS C127A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHILOS C127B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHILOS 172",
-          "status": "active"
-         }
-        ],
-        "count": 2,
-        "label": "Philosophy C127A, C127B, 172",
-        "notes": "Select at least two of the following:"
+        "type": "course",
+        "code": "PHILOS C127A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHILOS C127B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHILOS 172",
+        "status": "active"
        },
        {
         "type": "course",
@@ -577,6 +569,14 @@
       "label": "Philosophy Electives",
       "notes": "Select five courses from the following lists, of which at least two must be from Philosophy C127A, C127B, 172:",
       "limits": [
+       {
+        "least": 2,
+        "codes": [
+         "PHILOS C127A",
+         "PHILOS C127B",
+         "PHILOS 172"
+        ]
+       },
        {
         "least": 2,
         "codes": [

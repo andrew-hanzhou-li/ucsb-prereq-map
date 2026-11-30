@@ -633,7 +633,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   const showProgress = depth > 0 && !insideChoice;
   const canSlot = (node.type === "choose" || node.type === "units") && p.have < p.need &&
                   node.items.some(i => i.type === "course") &&
-                  node.items.every(i => i.type === "course" || i.type === "text") && slotsAllowed(sectionName);
+                  node.items.every(i => i.type === "course" || i.type === "text") && (slotsAllowed(sectionName) || pooled(node));
   const slotButton = canSlot
     ? ' <button type="button" class="text-button" data-plan-elective="' + escapeHtml(key) + '">add a slot</button>'
     : "";
@@ -684,6 +684,13 @@ function groupCollapsed(key, node) {
   list. In Pre-major and Preparation for the major, students choose
   specific courses, so no slots there, in the sidebar or from auto-fill.
 */
+// A list too long for the map (shown as one box), even in Preparation: its
+// courses can't be picked here one by one, so it takes elective slots.
+function pooled(node) {
+  const courses = (node.items || []).filter(i => i.type === "course" && i.code);
+  return courses.length > 0 && courses.filter(i => !nodesById[i.code]).length > courses.length / 2;
+}
+
 function slotsAllowed(sectionName) {
   return !/pre-?major|preparation/i.test(sectionName || "");
 }
@@ -1279,7 +1286,7 @@ function autoFill(quiet) {
       }
       if (met()) return;
       const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4;
-      if (leafList && !shortOneOf && slotsAllowed(section.name) && !repeatList(node)) {
+      if (leafList && !shortOneOf && (slotsAllowed(section.name) || pooled(node)) && !repeatList(node)) {
         let p = progress(node, key);
         while (p.have < p.need && slots < 60) {
           if (!addElectiveSlot(key)) return;

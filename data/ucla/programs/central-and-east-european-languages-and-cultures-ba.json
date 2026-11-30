@@ -779,52 +779,58 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "RUSSN M118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN C124C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN C124D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN C124N",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "RUSSN C124T",
-          "status": "active"
-         }
-        ],
-        "count": 3,
-        "label": "Additional Russian Electives",
-        "notes": "One of the three courses may be selected from:"
+        "type": "course",
+        "code": "RUSSN M118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN C124C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN C124D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN C124N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "RUSSN C124T",
+        "status": "active"
        }
       ],
       "count": 3,
       "label": "Electives",
-      "notes": "Select three courses (12 units) from the following list of courses or ranges (187 courses are 2 units each; no more than 8 units may be from the 187 series):"
+      "notes": "Select three courses (12 units) from the following list of courses or ranges (187 courses are 2 units each; no more than 8 units may be from the 187 series):",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "RUSSN M118",
+         "RUSSN 119",
+         "RUSSN 120",
+         "RUSSN C124C",
+         "RUSSN C124D",
+         "RUSSN C124N",
+         "RUSSN C124T"
+        ]
+       }
+      ]
      },
      {
       "type": "all",

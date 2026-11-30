@@ -310,7 +310,8 @@ class Converter:
 
             def field_count(part):
                 return count_of(fields.group(1)) if parts.index(part) == best else count_of(fields.group(3))
-            node = {"type": "all", "items": [{"type": "choose", "count": field_count(p), "items": lists_joined(unwrapped(p)),
+            node = {"type": "all", "items": [{"type": "choose", "count": field_count(p),
+                                              "items": [dict(c) for c in courses_in(p)] if field_count(p) > 1 else lists_joined(unwrapped(p)),
                                               **({"label": p["label"]} if p.get("label") else {})} for p in parts]}
         elif re.search(r",\s*and\s+" + COUNT + r"\s+(?:[\w-]+\s+){0,2}courses?\b", line) and \
                 all(p["type"] not in ("course", "range", "any") for p in parts):
@@ -456,6 +457,7 @@ class Converter:
             node = {"type": "all", "items": or_pairs(parts, line)}
         if node is not None and node["type"] == "choose":
             node = counted_across(node)
+            node = one_may_come_from(node, parts)
         if node is not None and node["type"] == "all" and (total := IN_ALL.match(line)) and self.subject_code(total.group(2)):
             # "At least 10 upper-division history courses, including:" the parts
             # below, and 10 in all: a count over every upper-division course in the
@@ -578,7 +580,11 @@ def with_limits(node):
                 if named and len(named) < len(codes):
                     limits.append({kind: count, "codes": named})
         if limits:
-            node["limits"] = limits
+            merged = []
+            for limit in (node.get("limits") or []) + limits:
+                if limit not in merged:
+                    merged.append(limit)
+            node["limits"] = merged
     return node
 
 
@@ -593,6 +599,19 @@ def pruned(node):
         return None
     if node["type"] == "all":
         items = twins_as_one(items)
+        # (Biochemistry lists "Chemistry 30 Series" as required and again as an
+        # option of "Chemistry 14 or 20 Series"; the option is the required list
+        # itself, so it isn't an option.)
+        required = [frozenset(c.get("code") for c in courses_in(i)) for i in items if i["type"] == "all"]
+        cleaned = []
+        for item in items:
+            if item["type"] == "choose" and len(item["items"]) > 2:
+                kept = [o for o in item["items"]
+                        if not (o["type"] == "all" and frozenset(c.get("code") for c in courses_in(o)) in required)]
+                if len(kept) < len(item["items"]) and kept:
+                    item = dict(item, items=kept)
+            cleaned.append(item)
+        items = cleaned
     if node["type"] == "choose" and node["count"] > 1:
         # "Select two courses from" a Mathematics range and an Economics range:
         # each range is a long list to pick from, not one option.
@@ -746,6 +765,37 @@ def one_of_kind(parts, line):
         parts = [p for p in parts if p not in picked]
         parts.insert(at, choice)
     return parts
+
+
+def one_may_come_from(node, parts):
+    """"Select three courses from the following … " with a sub-list "One of the
+    three courses may be selected from:": the sub-list's courses join the list,
+    at most one of them counting."""
+    if node["type"] != "choose":
+        return node
+    items, limits = [], list(node.get("limits") or [])
+    for part in node["items"]:
+        own = part.get("_line") or ""
+        found = re.match(r"(One|Two)\s+of the\s+\w+\s+courses\s+may\s+be\s+(?:selected|taken|chosen)\s+from", own, re.I)
+        least = re.match(r"(?:Select|Complete)\s+at least\s+(\w+)\s+of the following", own, re.I)
+        if found and part["type"] in ("choose", "all"):
+            courses = [dict(c) for c in courses_in(part)]
+            items.extend(courses)
+            limits.append({"most": count_of(found.group(1)), "codes": [c["code"] for c in courses if c.get("code")]})
+        elif least and part["type"] == "choose" and least.group(1).lower() in NUMBER_WORDS:
+            # "Select five courses …, of which at least two" with the sub-list
+            # "Select at least two of the following": one list, at least two from it.
+            courses = [dict(c) for c in courses_in(part)]
+            items.extend(courses)
+            limits.append({"least": count_of(least.group(1)), "codes": [c["code"] for c in courses if c.get("code")]})
+        else:
+            items.append(part)
+    if len(items) == len(node["items"]) and not limits:
+        return node
+    out = dict(node, items=items)
+    if limits:
+        out["limits"] = limits
+    return out
 
 
 def with_preceding(parts):

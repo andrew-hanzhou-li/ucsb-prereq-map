@@ -140,6 +140,12 @@ def collect_major_courses(major):
                 "list_name": course_items[0].get("from_list"),
                 "courses": [i["code"] for i in course_items],
             })
+            # Courses a list's limit names ("at least two Society and Genetics
+            # courses") stay on the map, so a plan can take them.
+            limited = {code for limit in node.get("limits") or [] for code in limit.get("codes", [])}
+            for item in course_items:
+                if item["code"] in limited:
+                    visit(item, section, here, "elective")
             return
 
         if node.get("optional"):
