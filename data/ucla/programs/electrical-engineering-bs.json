@@ -90,8 +90,16 @@
       "notes": "Select six core courses from:"
      },
      {
-      "type": "text",
-      "text": "Complete three technical breadth courses (12 units) from an approved list available in the Office of Academic and Student Affairs."
+      "type": "choose",
+      "items": [
+       {
+        "type": "text",
+        "text": "Complete three technical breadth courses (12 units) from an approved list available in the Office of Academic and Student Affairs."
+       }
+      ],
+      "count": 3,
+      "label": "Technical Breadth",
+      "open": true
      },
      {
       "type": "units",
@@ -2012,8 +2020,16 @@
       "notes": "at least 8 units must be upper-division EC ENGR; remaining 4 from upper-division EC ENGR or another engineering school department (taken as BIOENGR, C&EE, CH ENGR, COM SCI, MAT SCI, MECH&AE)"
      },
      {
-      "type": "text",
-      "text": "Complete one two-term electrical and computer engineering capstone design course (8 units)."
+      "type": "choose",
+      "items": [
+       {
+        "type": "text",
+        "text": "Complete one two-term electrical and computer engineering capstone design course (8 units)."
+       }
+      ],
+      "count": 1,
+      "label": "Capstone Design",
+      "open": true
      }
     ],
     "label": "The Major"

@@ -90,7 +90,14 @@ TRACKS = re.compile(r"\b(?:from|for) the following (?:tracks|concentrations|path
 # "It is preferred that the three additional upper-division courses … are selected from:"
 PREFERRED = re.compile(r"\b" + COUNT + r"\s+(?:additional\s+)?(?:[\w-]+\s+){0,2}courses\b[^:]*\bselected from\b", re.IGNORECASE)
 # A rule given only as a range: "Select from Mathematics 106 through 199."
-RANGE_TEXT = re.compile(r"^(?:Select|Choose)\s+(?:courses\s+)?from\s+([A-Za-z ,&]+?)\s+(\d+)\s+(?:through|to)\s+(\d+)\.?$", re.IGNORECASE)
+RANGE_TEXT = re.compile(r"^(?:Select|Choose)\s+(?:courses\s+)?from\s+([A-Za-z ,&]+?)\s+[A-Z]{0,2}(\d+)[A-Z]*\s+(?:through|to)\s+[A-Z]{0,2}(\d+)[A-Z]*\.?$", re.IGNORECASE)
+# "Select three technical breadth courses (12 units) from an approved list …":
+# the list isn't in the catalog, but the count is: an open list the planner
+# fills with elective slots.
+OPEN_COUNT = re.compile(r"^(?:Select|Complete)\s+(?:a minimum of\s+)?(?:any\s+)?(\d+|" + "|".join(NUMBER_WORDS) +
+                        r")\s+(?:(?:additional|upper-division|lower-division|elective|related|technical|breadth|study|"
+                        r"theory|life|science|policy/solutions|or|quantitative|courses?\s+in|[a-z-]+)\s+){0,6}?"
+                        r"(courses?|electives?|units)\b", re.IGNORECASE)
 ONE_SEQUENCE = re.compile(r"^(?:Select|Complete)\s+one\b[^:.]*\bsequence\b|\bin one\b(?:\s+[\w-]+){0,3}\s+language\b", re.IGNORECASE)
 UPPER_RULE = re.compile(r"^(?:Complete|Select)\s+" + COUNT + r"\s+(?:additional\s+)?upper-division\s+([A-Za-z ,&]+?)\s+courses\b", re.IGNORECASE)
 SOME_UNITS = re.compile(r"\band\s+(\d+(?:\.\d+)?)\s+units\s+from\s+([^:]*)", re.IGNORECASE)
@@ -245,6 +252,18 @@ class Converter:
         self.translated = translated
         self.prose = []          # rules with no list, for translating
 
+    def subject_texts(self, node):
+        """Text items like "Upper-division courses in classical civilization"
+        anywhere in a node become every upper-division course of that subject."""
+        if node.get("type") == "text":
+            named = SUBJECT_TEXT.match((node.get("text") or "").strip())
+            if named and self.subject_code(named.group(1)):
+                return {"type": "any", "subject": self.subject_code(named.group(1)), "level": "upper"}
+            return node
+        if node.get("items"):
+            return dict(node, items=[self.subject_texts(i) for i in node["items"]])
+        return node
+
     def text_range(self, text):
         """"Select from Mathematics 106 through 199." -> a range item, or None."""
         found = RANGE_TEXT.match(text.strip())
@@ -256,6 +275,11 @@ class Converter:
     def subject_code(self, words):
         """"Latin" -> "LATIN" (a subject's name, any case), or None."""
         words = words.strip().lower()
+        # (Other names the catalog writes for a subject.)
+        other = {"classical civilization": "CLASSIC", "chemistry": "CHEM", "astronomy": "ASTR",
+                 "electrical engineering": "EC ENGR", "mechanical engineering": "MECH&AE"}
+        if words in other and other[words] in self.subject_names:
+            return other[words]
         for code, name in self.subject_names.items():
             if name.lower() == words:
                 return code
@@ -268,6 +292,11 @@ class Converter:
             node = self.translated[rule_id]["node"]
             if node["type"] == "text" and (ranged := self.text_range(node.get("text", ""))):
                 return dict(ranged, label=node.get("label") or (container.get("title") or "").strip())
+            if node["type"] == "text" and (named := SUBJECT_TEXT.match(node.get("text", "").strip())) and \
+                    self.subject_code(named.group(1)):
+                return {"type": "any", "subject": self.subject_code(named.group(1)), "level": "upper"}
+            if node["type"] == "text" and not node.get("optional") and (opened := open_list(node.get("text", ""))):
+                return dict(opened, label=node.get("label") or (container.get("title") or "").strip())
             return node
         line = plain(container.get("description"))
         title = (container.get("title") or "").strip()
@@ -296,7 +325,7 @@ class Converter:
         if not parts:
             if line:
                 self.prose.append({"major": major, "rule_id": rule_id, "title": title, "text": line})
-                node = {"type": "text", "text": line}
+                node = open_list(line) or {"type": "text", "text": line}
         elif units and re.search(r"\bfrom\b|\bof the following\b", line, re.IGNORECASE):
             node = {"type": "units", "units": float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1)),
                     "items": lists_joined(parts)}
@@ -767,6 +796,27 @@ def one_of_kind(parts, line):
     return parts
 
 
+# (Looser: "Complete one additional upper-division chemistry, electrical
+# engineering, or physics laboratory course.")
+OPEN_LOOSE = re.compile(r"^(?:Select|Complete)\s+(?:a minimum of\s+|any\s+)?(\d+|" + "|".join(NUMBER_WORDS) +
+                        r")\b[^.:;]{0,120}?\b(courses?|electives?)\b", re.IGNORECASE)
+# "Upper-division courses in classical civilization": every upper-division course of that subject.
+SUBJECT_TEXT = re.compile(r"^Upper-division courses in ([a-z ,&]+?)\.?$", re.IGNORECASE)
+
+
+def open_list(text):
+    """"Select three technical breadth courses (12 units) from an approved list"
+    -> a "choose 3" with no courses listed ("open"): the planner fills it with
+    elective slots. None for a rule with no count, or a language level."""
+    found = OPEN_COUNT.match(text.strip()) or OPEN_LOOSE.match(text.strip())
+    if not found or re.search(r"\blevel\b|\bproficien|\bequivalent to\b|\bquarter\b", text, re.IGNORECASE):
+        return None
+    count = count_of(found.group(1))
+    if found.group(2).lower() == "units":
+        count = max(1, round(count / 4))
+    return {"type": "choose", "count": count, "open": True, "items": [{"type": "text", "text": text.strip()}]}
+
+
 def one_may_come_from(node, parts):
     """"Select three courses from the following … " with a sub-list "One of the
     three courses may be selected from:": the sub-list's courses join the list,
@@ -954,6 +1004,7 @@ def main():
             if node is None:
                 continue
             here = []
+            node = converter.subject_texts(node)
             requirement = with_limits(pruned(expand(node, catalog, here, name + " / " + (top.get("title") or ""))))
             problems.extend(here)
             if requirement is None:

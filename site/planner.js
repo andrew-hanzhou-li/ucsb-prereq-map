@@ -631,8 +631,10 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   // Progress inside a "one of" option ("0 of 2") reads like something is
   // missing when the student simply took the other option, so it's left off.
   const showProgress = depth > 0 && !insideChoice;
+  // (An "open" list, "three technical breadth courses from an approved list",
+  // names no courses: it's filled with slots.)
   const canSlot = (node.type === "choose" || node.type === "units") && p.have < p.need &&
-                  node.items.some(i => i.type === "course") &&
+                  (node.items.some(i => i.type === "course") || node.open) &&
                   node.items.every(i => i.type === "course" || i.type === "text") && (slotsAllowed(sectionName) || pooled(node));
   const slotButton = canSlot
     ? ' <button type="button" class="text-button" data-plan-elective="' + escapeHtml(key) + '">add a slot</button>'
@@ -1273,7 +1275,7 @@ function autoFill(quiet) {
       // (A written rule in the list, such as "or another approved course",
       // doesn't stop slots: the courses listed are still the choices.)
       const leafList = (node.type === "choose" || node.type === "units") &&
-        node.items.some(item => item.type !== "text") &&
+        (node.items.some(item => item.type !== "text") || node.open) &&
         node.items.every(item => item.type === "course" || item.type === "text" ||
                                  ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course")));
       // (A choice between lists, "one of two 6-course concentrations", isn't
@@ -1296,8 +1298,8 @@ function autoFill(quiet) {
         }
       }
       if (met()) return;
-      const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4;
-      if (leafList && !shortOneOf && (slotsAllowed(section.name) || pooled(node)) && !repeatList(node)) {
+      const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4 && !node.open;
+      if (leafList && !shortOneOf && (slotsAllowed(section.name) || pooled(node) || node.open) && !repeatList(node)) {
         let p = progress(node, key);
         while (p.have < p.need && slots < 60) {
           if (!addElectiveSlot(key)) return;
