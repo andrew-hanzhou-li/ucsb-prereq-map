@@ -600,7 +600,11 @@ def pruned(node):
         for item in items:
             # (A list named for a subject, "Mathematics", or made from a range; not an
             # area such as "(b) Imperial, Transnational, and Postcolonial Studies".)
-            subject_list = item.get("expanded_from") or (item.get("label") or "").strip() in SUBJECT_NAMES
+            subject_list = (item.get("expanded_from") or (item.get("label") or "").strip() in SUBJECT_NAMES
+                            or re.fullmatch(r"[A-Z&]+(?: [A-Z&]+)* \d+–\d+", (item.get("label") or "").strip())
+                            # ("Computer Science 111 through CM186": a range by its title)
+                            or re.fullmatch(r"[A-Za-z ,&]+ [A-Z]{0,2}\d+[A-Z]* (?:through|to) [A-Z]{0,2}\d+[A-Z]*",
+                                            (item.get("label") or "").strip()))
             if (item["type"] == "choose" and item["count"] == 1 and subject_list and not item.get("optional")
                     and all(i["type"] == "course" for i in item["items"])):
                 flat.extend(item["items"])

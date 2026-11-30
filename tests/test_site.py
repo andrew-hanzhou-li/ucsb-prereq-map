@@ -185,7 +185,7 @@ def check_campuses(p):
     check("campus: a first visit shows the campus screen",
           page.is_visible("#campus-screen") and not page.is_visible(".layout"))
     check("campus: all nine campuses are listed, and only ready ones are links",
-          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 2)
+          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 3)
     page.keyboard.press("1")                 # Berkeley: not ready
     page.wait_for_timeout(300)
     check("campus: a key for a campus that isn't ready does nothing", page.evaluate("location.hash") == "")
@@ -257,10 +257,10 @@ def check_campuses(p):
     page.wait_for_function("currentView === 'plan'", timeout=15000)
     check("campus: an old plan link opens the plan", page.evaluate("location.hash") == "#ucsb/plan/economics-ba")
 
-    page.goto(SITE + "#ucla/")
+    page.goto(SITE + "#ucb/")
     page.wait_for_timeout(800)
     check("campus: a campus that isn't ready shows the campus screen with a note",
-          page.is_visible("#campus-screen") and "UCLA" in page.inner_text("#campus-note"))
+          page.is_visible("#campus-screen") and "Berkeley" in page.inner_text("#campus-note"))
     check("campus: ...and isn't remembered", page.evaluate("localStorage.getItem('prereq.campus')") == "ucsb")
     check("campus: no JavaScript errors", not page.errors, page.errors)
     page.close()
@@ -298,11 +298,11 @@ def check_campuses(p):
     ucsd.wait_for_timeout(400)
     check("the site is called Stepwise, with its planning line on the campus screen",
           ucsd.inner_text("#home-link") == "Stepwise" and "Plan your degree" in ucsd.inner_text("#campus-line"))
-    check("campus: UC San Diego can be picked and says Ready",
-          ucsd.locator(".campus-row a.campus-name").count() == 2 and
+    check("campus: UC San Diego and UCLA can be picked and say Ready",
+          ucsd.locator(".campus-row a.campus-name").count() == 3 and "Los Angeles" in ucsd.inner_text("#campus-screen") and
           "San Diego" in ucsd.inner_text("#campus-screen") and ucsd.locator(".campus-row.preview").count() == 0)
     # The preview switch, for the next campus with data (a stand-in here).
-    probe = "(() => { const c = campusById('ucla'); c.hasData = true; const r = isReady('ucla'); delete c.hasData; return r; })()"
+    probe = "(() => { const c = campusById('ucb'); c.hasData = true; const r = isReady('ucb'); delete c.hasData; return r; })()"
     check("campus: without ?preview, a campus that's coming next can't be picked", ucsd.evaluate(probe) is False)
     ucsd.goto(SITE + "?preview#campus")
     ucsd.wait_for_timeout(400)

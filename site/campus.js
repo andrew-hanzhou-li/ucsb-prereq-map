@@ -30,10 +30,10 @@ function siteLine(campus) {
 // UC's own order. "ready": its data is on the site. "next": being built
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
-  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "later" },
+  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "next" },
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "later" },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
-  { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "next", hasData: true },
+  { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "later" },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },

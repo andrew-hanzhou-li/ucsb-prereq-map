@@ -267,6 +267,8 @@ Fetched from here unless marked otherwise.
 - **UC Davis:** nothing reachable from here (connection resets, 403).
 - **UC Merced:** Acalog behind a WAF challenge; Banner 9 schedule.
 
+UCLA ready (2026-11-30, on branch `ucla`): requisites 289/300 labeled courses right (96.3%); majors: every major audited once on files it hadn't been tuned to (about 90%), fixes made, then three random re-audits of 12 majors: 95.0%, 91.5%, and 97.1% on 12 majors outside the two before (2.4% misleading). Lists now carry limits ("only one of PSYCH 127A-C", "at least one astronomy course"). Auto-fill completes 135 of 145 majors.
+
 Order after UCLA: Irvine (if the Anteater data checks out against the official catalogue), then Berkeley, then Santa Cruz.
 
 Irvine check (2026-11-28): the official catalogue (catalogue.uci.edu) still refuses automated requests (503), but the Registrar's prerequisite pages (www.reg.uci.edu/cob/prrqcgi, `?dept=CBE&action=view_all`) answer, with each course's enforced prerequisites as structured AND/OR text with minimum grades. A sample of 8 Anteater courses: the 5 listed by the Registrar match exactly; 3 aren't listed there (no enforced prerequisite, or an older department code). Anteater's major records are for 2026-27. But Anteater's major requirement trees are old: of 12 sampled, 9 are from the 2022-23 catalogue, 1 from 2023-24 and 2 from 2025-26 (its list of majors says 2026-27, its records don't). So for Irvine only step 1 (courses and prerequisites, from the Registrar and Anteater) can be built from here; majors wait until the official catalogue can be read (from a home connection, or if its block lifts). Berkeley moves ahead of Irvine for the full framework.
