@@ -4447,7 +4447,8 @@
        "code": "PHYSICS 170A"
       }
      ],
-     "notes": "Three additional upper-division courses for the plan, preferably from this list; the plan is approved by the adviser."
+     "notes": "Three additional upper-division courses for the plan, preferably from this list; others with the adviser's approval.",
+     "open": true
     }
    ],
    "label": "Plan",
@@ -7799,6 +7800,591 @@
     }
    ],
    "notes": "Complete Communication 1 or any approved Writing II course."
+  }
+ },
+ "650d405d934f7a905a9cb25a7bba103f": {
+  "major": "Bioengineering BS",
+  "title": "Capstone Design",
+  "checked": "hand translation from the catalog text (audit of the substitution/unit change)",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "label": "Capstone Design and Major Field Electives",
+   "notes": "Select Bioengineering 177A and 177B (8 units) with six major field electives (24 units; at most 8 units of 199), or Bioengineering 177C (12 units) with five (20 units; at most 4 units of 199).",
+   "items": [
+    {
+     "type": "all",
+     "label": "177A and 177B, and six electives",
+     "items": [
+      {
+       "type": "course",
+       "code": "BIOENGR 177A"
+      },
+      {
+       "type": "course",
+       "code": "BIOENGR 177B"
+      },
+      {
+       "type": "choose",
+       "items": [
+        {
+         "type": "course",
+         "code": "BIOENGR C101"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C102"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C104"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C105"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C106"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C107"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 121"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 122"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 123"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 129"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C131"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 132"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C135"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C139A"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C139B"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM140"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM145"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C147"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR M153"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C155"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C166"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 170"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM178"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C179"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 180L"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR M182"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C183"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C185"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM186"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM187"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 199"
+        }
+       ],
+       "count": 6,
+       "label": "Major Field Electives (six)",
+       "limits": [
+        {
+         "most": 8,
+         "codes": [
+          "BIOENGR 199"
+         ],
+         "units": true
+        }
+       ],
+       "min_units": 24
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "177C, and five electives",
+     "items": [
+      {
+       "type": "course",
+       "code": "BIOENGR 177C"
+      },
+      {
+       "type": "choose",
+       "items": [
+        {
+         "type": "course",
+         "code": "BIOENGR C101"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C102"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C104"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C105"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C106"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C107"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 121"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 122"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 123"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 129"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C131"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 132"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C135"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C139A"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C139B"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM140"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM145"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C147"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR M153"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C155"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C166"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 170"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM178"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C179"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 180L"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR M182"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C183"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR C185"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM186"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR CM187"
+        },
+        {
+         "type": "course",
+         "code": "BIOENGR 199"
+        }
+       ],
+       "count": 5,
+       "label": "Major Field Electives (five)",
+       "limits": [
+        {
+         "most": 4,
+         "codes": [
+          "BIOENGR 199"
+         ],
+         "units": true
+        }
+       ],
+       "min_units": 20
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "290d405d934f7a905a9cb25a7bba103f": {
+  "major": "Bioengineering BS",
+  "title": "Major Field Electives",
+  "checked": "hand translation from the catalog text (audit of the substitution/unit change)",
+  "node": {
+   "type": "text",
+   "label": "Major Field Electives",
+   "text": "Counted with Capstone Design above: six electives with 177A and 177B, five with 177C."
+  }
+ },
+ "55a02fe393990b505a9cb25a7bba1043": {
+  "major": "Chemistry BS",
+  "title": "Department Electives",
+  "checked": "hand translation from the catalog text (audit of the substitution/unit change)",
+  "node": {
+   "type": "choose",
+   "count": 2,
+   "label": "Department Electives",
+   "items": [
+    {
+     "type": "any",
+     "subject": "CHEM",
+     "level": "upper"
+    }
+   ],
+   "limits": [
+    {
+     "least": 1,
+     "codes": [
+      "CHEM C174",
+      "CHEM 154",
+      "CHEM 184",
+      "CHEM 144",
+      "CHEM C185",
+      "CHEM 136"
+     ]
+    }
+   ],
+   "notes": "Select two upper-division or graduate courses in the department, including at least one additional laboratory course."
+  }
+ },
+ "cf00afaf93590b505a9cb25a7bba10d0": {
+  "major": "Central and East European Languages and Cultures BA",
+  "title": "Advanced Language Sequence",
+  "checked": "hand translation from the catalog text (audit of the substitution/unit change)",
+  "node": {
+   "type": "choose",
+   "count": 1,
+   "label": "Advanced Language Sequence",
+   "notes": "Complete one three-quarter (12 to 15 units) language sequence from the following or any three courses from the Russian elective list.",
+   "items": [
+    {
+     "type": "all",
+     "label": "CZCH 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "CZCH 102A"
+      },
+      {
+       "type": "course",
+       "code": "CZCH 102B"
+      },
+      {
+       "type": "course",
+       "code": "CZCH 102C"
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "HNGAR 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "HNGAR 102A"
+      },
+      {
+       "type": "course",
+       "code": "HNGAR 102B"
+      },
+      {
+       "type": "course",
+       "code": "HNGAR 102C"
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "POLSH 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "POLSH 102A"
+      },
+      {
+       "type": "course",
+       "code": "POLSH 102B"
+      },
+      {
+       "type": "course",
+       "code": "POLSH 102C"
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "ROMANIA 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "ROMANIA 102A"
+      },
+      {
+       "type": "course",
+       "code": "ROMANIA 102B"
+      },
+      {
+       "type": "course",
+       "code": "ROMANIA 102C"
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "SRB CRO 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "SRB CRO 102A"
+      },
+      {
+       "type": "course",
+       "code": "SRB CRO 102B"
+      },
+      {
+       "type": "course",
+       "code": "SRB CRO 102C"
+      }
+     ]
+    },
+    {
+     "type": "all",
+     "label": "UKRN 102A-102C",
+     "items": [
+      {
+       "type": "course",
+       "code": "UKRN 102A"
+      },
+      {
+       "type": "course",
+       "code": "UKRN 102B"
+      },
+      {
+       "type": "course",
+       "code": "UKRN 102C"
+      }
+     ]
+    },
+    {
+     "type": "choose",
+     "count": 3,
+     "label": "Three Russian electives",
+     "items": [
+      {
+       "type": "course",
+       "code": "RUSSN 100A"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 100B"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 100C"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 101A"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 101B"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 101C"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 102A"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 102B"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 102C"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 103A"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 103B"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 103C"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 130A"
+      },
+      {
+       "type": "course",
+       "code": "RUSSN 140A"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "911ec375936147905a9cb25a7bba1051": {
+  "major": "Marine Biology BS",
+  "title": "Project",
+  "checked": "hand translation from the catalog text (audit of the substitution/unit change); same rule as Ecology, Behavior, and Evolution",
+  "node": {
+   "type": "all",
+   "items": [
+    {
+     "type": "choose",
+     "count": 1,
+     "label": "Research project-based course",
+     "items": [
+      {
+       "type": "any",
+       "subject": "EE BIOL",
+       "level": "upper",
+       "except": [
+        "EE BIOL 199",
+        "EE BIOL 198A",
+        "EE BIOL 198B"
+       ]
+      }
+     ],
+     "notes": "One research project-based upper-division EEB course, as determined by the undergraduate curriculum committee."
+    },
+    {
+     "type": "units",
+     "units": 4,
+     "label": "Mentored research",
+     "items": [
+      {
+       "type": "course",
+       "code": "EE BIOL 199"
+      }
+     ]
+    }
+   ],
+   "label": "Project",
+   "notes": "One research project-based upper-division ecology and evolutionary biology course (set by the undergraduate curriculum committee), and at least 4 units of faculty-mentored research (Ecology and Evolutionary Biology 199)."
   }
  }
 }
