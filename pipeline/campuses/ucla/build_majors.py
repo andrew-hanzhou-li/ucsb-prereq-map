@@ -676,10 +676,11 @@ def with_limits(node):
     # "Linguistics 100 through 199, minimum 4 graded units": the list keeps only
     # courses that can be taken for 4 units, and (if graded) not those graded
     # only pass/no pass (LING 110G is 2 units, S/U; LING 195 is P/NP).
-    minimum = re.search(r"\bminimum (?:of )?(\d+) (graded )?units\b", node.get("notes") or "", re.I)
+    minimum = re.search(r"\bminimum (?:of )?(\d+) (graded )?units\b", node.get("notes") or "", re.I) or \
+        re.search(r"\bminimum (?:\w+ )?(\d+)-unit ()courses\b", node.get("notes") or "", re.I)
     # (Only a minimum for each course: "minimum 4 units each", or over one
     # course. "Select six courses (minimum 24 units)" is a total, not a floor.)
-    per_course = minimum and (re.search(r"\bminimum (?:of )?\d+ (?:graded )?units each\b|\btaken for a minimum\b",
+    per_course = minimum and (re.search(r"\bminimum (?:of )?\d+ (?:graded )?units each\b|\btaken for a minimum\b|\d-unit courses\b",
                                         node.get("notes") or "", re.I)
                               or (node["type"] == "choose" and node.get("count", 1) == 1))
     if per_course and node["type"] in ("choose", "units"):
