@@ -15,9 +15,78 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "EPS SCI 1",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "EPS SCI 1 or Substitute: one of EPS SCI 3, EPS SCI 5, EPS SCI M7 …",
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS SCI 1",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Substitute: one of EPS SCI 3, EPS SCI 5, EPS SCI M7 …",
+          "items": [
+           {
+            "type": "course",
+            "code": "EPS SCI 3",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 5",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI M7",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 9",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 10",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 13",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 15",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 16",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS SCI 17",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CLUSTER 70A",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "course",
@@ -33,93 +102,6 @@
         "type": "course",
         "code": "EPS SCI M71",
         "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "EPS SCI 3",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 5",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI M7",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 8",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 9",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 10",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 13",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 15",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 16",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS SCI 17",
-              "status": "active"
-             }
-            ],
-            "label": "EPS SCI 3–17",
-            "expanded_from": "range"
-           }
-          ],
-          "label": "Earth, Planetary, and Space Sciences 3 through 17",
-          "notes": "Any course from Earth, Planetary, and Space Sciences 3 through 17 may be substituted for Earth, Planetary, and Space Sciences 1.",
-          "optional": true
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CLUSTER 70A",
-            "status": "active"
-           }
-          ],
-          "label": "Cluster 70A",
-          "notes": "Cluster 70A may be substituted for Earth, Planetary, and Space Sciences 1.",
-          "optional": true
-         }
-        ],
-        "label": "Earth, Planetary, and Space Sciences 1 Alternatives",
-        "notes": "Any course from Earth, Planetary, and Space Sciences 3 through 17 or Cluster 70A may be substituted for Earth, Planetary, and Space Sciences 1.",
-        "optional": true
        }
       ],
       "label": "Earth, Planetary, and Space Sciences"

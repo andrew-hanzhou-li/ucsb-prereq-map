@@ -48,15 +48,19 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "POL SCI 6",
-        "status": "active"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "POL SCI 6 or Substitute: one of STATS 10, STATS 12",
         "items": [
          {
+          "type": "course",
+          "code": "POL SCI 6",
+          "status": "active"
+         },
+         {
           "type": "choose",
+          "count": 1,
+          "label": "Substitute: one of STATS 10, STATS 12",
           "items": [
            {
             "type": "course",
@@ -68,13 +72,9 @@
             "code": "STATS 12",
             "status": "active"
            }
-          ],
-          "count": 1
+          ]
          }
-        ],
-        "label": "Substitutions",
-        "notes": "Statistics 10 or 12 may be substituted for course 6.",
-        "optional": true
+        ]
        }
       ],
       "label": "Statistics"
@@ -616,7 +616,8 @@
     ],
     "count": 10,
     "label": "The Major",
-    "notes": "Complete 10 upper-division courses (minimum 40 units) selected from Political Science M105 through 199. Each course must be a minimum of 4 units and taken for a letter grade."
+    "notes": "Complete 10 upper-division courses (minimum 40 units) selected from Political Science M105 through 199. Each course must be a minimum of 4 units and taken for a letter grade.",
+    "min_units": 40
    }
   },
   {

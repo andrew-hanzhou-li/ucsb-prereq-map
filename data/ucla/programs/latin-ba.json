@@ -22,37 +22,42 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "LATIN 1",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LATIN 2",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LATIN 3",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LATIN 20",
-      "status": "active"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "LATIN 1, LATIN 2, LATIN 3 or LATIN 16",
       "items": [
+       {
+        "type": "all",
+        "label": "LATIN 1, LATIN 2, LATIN 3",
+        "items": [
+         {
+          "type": "course",
+          "code": "LATIN 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LATIN 2",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LATIN 3",
+          "status": "active"
+         }
+        ]
+       },
        {
         "type": "course",
         "code": "LATIN 16",
         "status": "active"
        }
-      ],
-      "label": "Latin Substitution",
-      "notes": "Latin 16 may be substituted for Latin 1, 2, 3.",
-      "optional": true
+      ]
+     },
+     {
+      "type": "course",
+      "code": "LATIN 20",
+      "status": "active"
      }
     ],
     "label": "Preparation for the Major"

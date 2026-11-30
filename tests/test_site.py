@@ -487,6 +487,48 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     }""")
     check("ucla: only one of PSYCH 127A-C counts toward Psychology's five core courses", got == [3, 5], got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
+
+    # Progress of the requirement called `label` in a UCLA major, with these
+    # courses planned (and these units chosen for variable-unit courses).
+    def ucla_progress(major, label, courses, units=None):
+        ucsd.goto(SITE + "?preview#ucla/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+        return ucsd.evaluate("""([label, courses, units]) => {
+          plan.placed = {}; plan.electives = []; plan.units = units || {};
+          let key = null, node = null;
+          graph.major.sections.forEach((s, i) => (function walk(n, k) {
+            if (!node && n.label === label) { key = k; node = n; }
+            (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+          })(s.requirement, 's' + i));
+          courses.forEach((c, i) => { plan.placed[c] = '1-' + (i % 3); });
+          const p = withAllocation(() => progress(node, key));
+          return [p.have, p.need];
+        }""", [label, courses, units or {}])
+
+    # Substitutes count for the course they replace.
+    got = [ucla_progress("physics-bs", "PHYSICS 1%s or PHYSICS 1%sH" % (x, x), ["PHYSICS 1AH", "PHYSICS 1BH", "PHYSICS 1CH"]) for x in "ABC"]
+    check("ucla: the Physics 1 honors series counts for the Physics 1 series", got == [[1, 1]] * 3, got)
+    got = ucla_progress("latin-ba", "LATIN 1, LATIN 2, LATIN 3 or LATIN 16", ["LATIN 16"])
+    check("ucla: Latin 16 counts in place of Latin 1, 2 and 3", got == [1, 1], got)
+    # Units: "Only 4 units of EE BIOL 124A may be applied" in a 16-unit list.
+    got = ucla_progress("psychobiology-bs", "Electives", ["EE BIOL 124A", "PSYCH 111"], {"EE BIOL 124A": 8})
+    check("ucla: an 8-unit EE BIOL 124A counts only 4 units in Psychobiology's electives", got == [8, 16], got)
+    # "Six courses (minimum 24 units)": a 2-unit course leaves the list a course short.
+    six = ["SOC GEN 108", "SOC GEN 120", "SOC GEN M113", "ANTHRO 100", "ANTHRO 110", "ANTHRO 111"]
+    got = [ucla_progress("human-biology-and-society-bs", "Electives", six),
+           ucla_progress("human-biology-and-society-bs", "Electives", six + ["ANTHRO 124P"])]
+    check("ucla: six electives with a 2-unit course are short of 24 units; a seventh completes them", got == [[5, 6], [6, 6]], got)
+    # "At least 8 units must be upper-division EC ENGR" in a 12-unit list.
+    got = ucla_progress("electrical-engineering-bs", "Upper-Division Electrical and Computer Engineering Electives",
+                        ["BIOENGR 100", "BIOENGR C101", "BIOENGR C102"])
+    check("ucla: 12 units of electives with no EC ENGR course count only 4 of 12", got == [4, 12], got)
+    # Japanese 100S stands for 100A-C, and only one of the two ways counts.
+    lang = "Language Courses in Modern or Premodern Language or Texts"
+    got = [ucla_progress("japanese-ba", lang, ["JAPAN 100S", "JAPAN 103A", "JAPAN 103B"]),
+           ucla_progress("japanese-ba", lang, ["JAPAN 100A", "JAPAN 100B", "JAPAN 100C", "JAPAN 100S"])]
+    check("ucla: Japanese 100S counts as three language courses, not on top of 100A-C", got == [[5, 5], [3, 5]], got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)

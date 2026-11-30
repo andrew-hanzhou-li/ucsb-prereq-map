@@ -148,11 +148,28 @@
         "type": "course",
         "code": "KOREA 178",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "KOREA 101I",
+        "status": "active",
+        "weight": 3
        }
       ],
       "count": 5,
       "label": "Korean Language Courses",
-      "notes": "Select five language courses from the following. Courses 101A, 101B, and 101C, or course 101I may be selected."
+      "notes": "Select five language courses from the following. Courses 101A, 101B, and 101C, or course 101I may be selected.",
+      "limits": [
+       {
+        "most": 3,
+        "codes": [
+         "KOREA 101A",
+         "KOREA 101B",
+         "KOREA 101C",
+         "KOREA 101I"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",

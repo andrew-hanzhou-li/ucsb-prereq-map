@@ -309,37 +309,25 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "EPS SCI 1",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS SCI 51",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS SCI 61",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS SCI M71",
-        "status": "active"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "EPS SCI 1 or Substitute: one of CLUSTER 70A, EPS SCI 3, EPS SCI 5 …",
         "items": [
          {
           "type": "course",
-          "code": "CLUSTER 70A",
+          "code": "EPS SCI 1",
           "status": "active"
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Substitute: one of CLUSTER 70A, EPS SCI 3, EPS SCI 5 …",
           "items": [
+           {
+            "type": "course",
+            "code": "CLUSTER 70A",
+            "status": "active"
+           },
            {
             "type": "course",
             "code": "EPS SCI 3",
@@ -390,27 +378,36 @@
             "code": "EPS SCI 17",
             "status": "active"
            }
-          ],
-          "label": "EPS SCI 3–17",
-          "expanded_from": "range"
+          ]
          }
-        ],
-        "label": "Earth, Planetary, and Space Sciences 1 Substitution",
-        "notes": "Earth, Planetary, and Space Sciences 1 may be substituted with a course from the following range or listed course:",
-        "optional": true
+        ]
        },
        {
-        "type": "all",
+        "type": "course",
+        "code": "EPS SCI 51",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS SCI 61",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "EPS SCI M71 or C&EE M20",
         "items": [
+         {
+          "type": "course",
+          "code": "EPS SCI M71",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "C&EE M20",
           "status": "active"
          }
-        ],
-        "label": "Earth, Planetary, and Space Sciences M71 Substitution",
-        "notes": "Earth, Planetary, and Space Sciences M71 may be substituted with Civil Engineering M20.",
-        "optional": true
+        ]
        }
       ],
       "label": "Earth, Planetary, and Space Sciences"

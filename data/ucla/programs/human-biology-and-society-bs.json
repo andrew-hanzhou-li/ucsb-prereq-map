@@ -52,14 +52,38 @@
         "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 14A",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 14A or CHEM 14AE",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 14A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 14AE",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 14B",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 14B or CHEM 14BE",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 14B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 14BE",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -75,24 +99,6 @@
           "type": "course",
           "code": "CHEM 14D",
           "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 14AE",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 14BE",
-            "status": "active"
-           }
-          ],
-          "label": "Enhanced",
-          "notes": "Chemistry 14AE and 14BE may be substituted for Chemistry 14A and 14B respectively.",
-          "optional": true
          }
         ],
         "label": "Chemistry 14 Series"
@@ -1957,7 +1963,8 @@
          "SOC GEN M183"
         ]
        }
-      ]
+      ],
+      "min_units": 24
      },
      {
       "type": "all",

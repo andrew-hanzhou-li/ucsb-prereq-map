@@ -666,6 +666,170 @@ def named_courses(words, codes, own_subject=None):
     return sorted(found)
 
 
+def course_item(code):
+    """A course node made after the lists were expanded (with its status, as expand gives)."""
+    return {"type": "course", "code": code, "status": "active" if code in CATALOG else "inactive"}
+
+
+SUBSTITUTE_FOR = re.compile(r"^(?:Any course from )?(?P<subs>.+?) may be substituted for (?P<targets>.+?)(?:,? respectively)?\.?$", re.I)
+SUBSTITUTE_WITH = re.compile(r"^(?P<targets>.+?) may be substituted with (?P<subs>[^.:]+)", re.I)
+SUBSTITUTE_SERIES = re.compile(r"\bmay substitute courses from the (?P<subs>.+?) for the (?P<targets>.+?)\.", re.I)
+
+
+def with_substitutes(requirement):
+    """"Chemistry 20AH or 20BH may be substituted for 20A or 20B respectively",
+    "Greek 16 may be substituted for Greek 1, 2, 3", "Psychology 115 may be
+    substituted with Psychology M117A, M117B, M117C": the course it replaces
+    becomes "the course or its substitute", so a student who takes the
+    substitute is done. (The substitution group itself goes.)"""
+    def courses(node):
+        if node.get("type") == "course":
+            return [node] if node.get("code") else []
+        if node.get("optional"):
+            return []
+        return [c for i in node.get("items", []) for c in courses(i)]
+
+    def find_targets(words, candidates, hint):
+        """The courses the words name, among the section's courses."""
+        codes = sorted({c["code"] for c in candidates})
+        for subject in [hint] + sorted({c.rsplit(" ", 1)[0] for c in codes}):
+            found = named_courses(words, codes, subject)
+            if found:
+                return found
+        return []
+
+    def substitution(node):
+        notes = (node.get("notes") or "").strip()
+        # (Every course in the group, nested substitution groups too.)
+        def every(n):
+            return [n["code"]] if n.get("type") == "course" and n.get("code") else [c for i in n.get("items", []) for c in every(i)]
+        subs = list(dict.fromkeys(every(node)))
+        if not subs:
+            return None
+        series = SUBSTITUTE_SERIES.search(notes)
+        if series:
+            # "the Physics 1 honors series for the Physics 1 series": 1AH for 1A, …
+            return [([c[:-1]], [c]) for c in subs if c.endswith("H")], "pairs"
+        found = SUBSTITUTE_FOR.match(notes) or SUBSTITUTE_WITH.match(notes)
+        if not found:
+            return None
+        one_of = bool(re.search(r"\ba course from\b|\bany course\b|\bor\b", found.group("subs"), re.I))
+        return (found.group("targets"), subs, "respectively" in notes.lower(), one_of), "words"
+
+    def replace(node, targets, option):
+        """Each target course in the tree -> "target or option"; targets that
+        sit together in one list are replaced together."""
+        if node.get("type") not in ("all", "choose", "units") or node.get("optional"):
+            return node
+        items = node["items"]
+        here = [i for i, item in enumerate(items) if item.get("type") == "course" and item.get("code") in targets]
+        if here and len(here) == len(targets):
+            first = here[0]
+            original = items[first] if len(targets) == 1 else \
+                {"type": "all", "label": ", ".join(targets), "items": [items[i] for i in here]}
+            choice = {"type": "choose", "count": 1, "label": " or ".join([original.get("label") or original.get("code"), option.get("label") or option.get("code")]),
+                      "items": [original, option]}
+            items = [choice if i == first else item for i, item in enumerate(items) if i == first or i not in here]
+            return dict(node, items=items)
+        return dict(node, items=[replace(item, targets, option) for item in items])
+
+    def scoped(root, mark, targets, option):
+        """Replace the targets only under the nearest list around the group
+        that has them: a substitution for one minor's EPS SCI 1 isn't one
+        for another minor's."""
+        def path_to(node, trail):
+            if node.get("_substitution") == mark:
+                return trail
+            for item in node.get("items", []):
+                found = path_to(item, trail + [node])
+                if found is not None:
+                    return found
+            return None
+        trail = path_to(root, []) or [root]
+        for ancestor in reversed(trail):
+            if {c["code"] for c in courses(ancestor)} >= set(targets):
+                fixed = replace(ancestor, targets, option)
+                return swap(root, ancestor, fixed)
+        return root
+
+    def swap(node, old, new):
+        if node is old:
+            return new
+        if node.get("type") not in ("all", "choose", "units"):
+            return node
+        return dict(node, items=[swap(i, old, new) for i in node["items"]])
+
+    def drop(node, mark):
+        if node.get("type") not in ("all", "choose", "units"):
+            return node
+        return dict(node, items=[drop(i, mark) for i in node["items"] if i.get("_substitution") != mark])
+
+    def walk(node, out):
+        if node.get("type") not in ("all", "choose", "units"):
+            return
+        if node.get("optional") and re.search(r"substitut", (node.get("notes") or "") + " " + (node.get("label") or ""), re.I):
+            out.append(node)
+            return
+        for item in node["items"]:
+            walk(item, out)
+
+    groups = []
+    walk(requirement, groups)
+    # (Marked, as the tree is copied while it's rewritten.)
+    for number, group in enumerate(groups):
+        group["_substitution"] = number + 1
+    for group in groups:
+        read = substitution(group)
+        if not read:
+            continue
+        candidates = courses(requirement)
+        have = {c["code"] for c in candidates}
+        done = False
+        if read[1] == "pairs":
+            pairs = [(t, s) for t, s in read[0] if t[0] in have]
+            for target, sub in pairs:
+                requirement = scoped(requirement, group["_substitution"], target, course_item(sub[0]))
+            done = bool(pairs)
+        else:
+            words, subs, respectively, one_of = read[0]
+            targets = find_targets(words, candidates, subs[0].rsplit(" ", 1)[0])
+            if respectively and len(targets) == len(subs):
+                for target, sub in zip(sorted(targets), sorted(subs)):
+                    requirement = scoped(requirement, group["_substitution"], [target], course_item(sub))
+                done = True
+            elif targets:
+                if one_of and len(subs) > 1:
+                    option = {"type": "choose", "count": 1, "label": "Substitute: one of " + ", ".join(subs[:3]) + (" …" if len(subs) > 3 else ""),
+                              "items": [course_item(c) for c in subs]}
+                elif len(subs) == 1:
+                    option = course_item(subs[0])
+                else:
+                    option = {"type": "all", "label": ", ".join(subs), "items": [course_item(c) for c in subs]}
+                before = json.dumps(requirement)
+                requirement = scoped(requirement, group["_substitution"], targets, option)
+                done = json.dumps(requirement) != before
+        if done:
+            requirement = drop(requirement, group["_substitution"])
+
+    def unmark(node):
+        node.pop("_substitution", None)
+        for item in node.get("items", []):
+            unmark(item)
+    unmark(requirement)
+    return requirement
+
+
+def without_number(node, number, inside=False):
+    """Elective lists without the courses numbered so: "The 198 course may
+    not be counted as an elective" (Public Health 198, any 198 of the school)."""
+    if node.get("type") not in ("all", "choose", "units") or node.get("optional"):
+        return node
+    inside = inside or bool(re.search(r"\belectives?\b", node.get("label") or "", re.I))
+    items = [i for i in node["items"] if not (inside and i.get("type") == "course"
+                                             and re.fullmatch(r"[A-Z]{0,2}" + number + r"[A-Z]*", (i.get("code") or " ").rsplit(" ", 1)[-1]))]
+    return dict(node, items=[without_number(i, number, inside) for i in items])
+
+
 def without_siblings(node, number, letter, requirement):
     """Lists for the named requirement ("upper-division classical civilization")
     without the other courses of the pair: 198A, when only 198B may be applied."""
@@ -680,6 +844,92 @@ def without_siblings(node, number, letter, requirement):
             continue
         items.append(without_siblings(item, number, letter, requirement))
     return dict(node, items=items)
+
+
+def max_units(code):
+    info = CATALOG.get(code) or {}
+    return max((float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(info.get("units") or ""))), default=4)
+
+
+def min_units(code):
+    info = CATALOG.get(code) or {}
+    return min((float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(info.get("units") or ""))), default=4)
+
+
+def unit_limits(node, codes, own):
+    """Limits counted in units: "up to 8 units of Computer Science 188",
+    "Only 4 units of Ecology and Evolutionary Biology 124A may be applied",
+    "at least 8 units must be upper-division EC ENGR"."""
+    notes = node.get("notes") or ""
+    found = []
+    for cap in re.finditer(r"\b(?:up to|only|a maximum of|maximum of|no more than) (\d+) units of (?P<what>[^.;:]+?)"
+                           r"(?=\s+(?:may|are|can|is)\b|[.;:)]|$)", notes, re.I):
+        named = named_courses(cap.group("what"), codes, own)
+        # (The first cap only: a second, "for students completing 177C instead", is another path's.)
+        if named and not any(f["codes"] == named for f in found):
+            found.append({"most": int(cap.group(1)), "codes": named, "units": True})
+    for least in re.finditer(r"\bat least (\d+) units must be (?:from |in )?(?P<what>[^.;:]+)", notes, re.I):
+        what = least.group("what")
+        # (A subject written as its code: "upper-division EC ENGR".)
+        subjects = [code for code in SUBJECT_CODES if re.search(r"(?<![A-Z&])" + re.escape(code) + r"(?![A-Z&])", what)]
+        named = sorted(c for c in codes if c.rsplit(" ", 1)[0] in subjects) if subjects else named_courses(what, codes, own)
+        if re.match(r"upper[- ]division\b", what, re.I):
+            named = [c for c in named if (CATALOG.get(c) or {}).get("level") == "upper"]
+        if named and len(named) < len(codes):
+            found.append({"least": int(least.group(1)), "codes": named, "units": True})
+    return found
+
+
+def unit_minimum(node):
+    """"Select six courses (minimum 24 units)": the list's units in all, kept
+    only where the list has courses too small to make it by count alone."""
+    if node.get("type") != "choose" or node.get("count", 1) < 2:
+        return None
+    notes = node.get("notes") or ""
+    total = None
+    numbers = r"\d+|" + "|".join(NUMBER_WORDS)
+    for stated in re.finditer(r"\b(" + numbers + r") (?:[\w-]+ ){0,4}courses? \((?:minimum (?:of )?)?(\d+) units(?: minimum)?\)", notes, re.I):
+        word = stated.group(1).lower()
+        if count_of(word) == node["count"]:
+            total = int(stated.group(2))
+            break
+    if total is None:
+        bare = re.search(r"\bminimum (?:of )?(\d+) units\b(?! each)", notes, re.I)
+        if bare and int(bare.group(1)) >= 2 * node["count"]:
+            total = int(bare.group(1))
+    if not total:
+        return None
+    # (A course that can be taken for fewer units counts: SOC GEN 199 is 2 to 4.)
+    small = [i for i in node["items"] if i["type"] == "course" and min_units(i["code"]) < total / node["count"]]
+    return total if small else None
+
+
+def series_weights(node):
+    """"Courses 100A, 100B, and 100C, or course 100S" in a count of courses:
+    100S stands for the three (counts as 3), and only one of the two ways counts."""
+    if node.get("type") != "choose" or node.get("count", 1) < 2:
+        return node
+    for found in re.finditer(r"\b(\d+)([A-Z]), (\d+)([A-Z]), and (\d+)([A-Z]),? or (?:course )?(\d+)([A-Z]+)\b", node.get("notes") or ""):
+        numbers = {found.group(1), found.group(3), found.group(5), found.group(7)}
+        if len(numbers) != 1:
+            continue
+        number = found.group(1)
+        series = [number + found.group(2), number + found.group(4), number + found.group(6)]
+        single = number + found.group(8)
+        by_number = {i["code"].rsplit(" ", 1)[-1]: i for i in node["items"] if i["type"] == "course"}
+        if not all(n in by_number for n in series):
+            continue
+        subject = by_number[series[0]]["code"].rsplit(" ", 1)[0]
+        if single not in by_number and subject + " " + single in CATALOG:
+            # (The rule names it though the list leaves it out: Korean 101I.)
+            node["items"] = node["items"] + [course_item(subject + " " + single)]
+            by_number[single] = node["items"][-1]
+        if single not in by_number:
+            continue
+        by_number[single]["weight"] = 3
+        codes = [by_number[n]["code"] for n in series + [single]]
+        node.setdefault("limits", []).append({"most": 3, "codes": codes})
+    return node
 
 
 def with_limits(node):
@@ -757,6 +1007,7 @@ def with_limits(node):
             for subject_codes in by_subject.values():
                 if len(subject_codes) > cap:
                     limits.append({"most": cap, "codes": subject_codes})
+        limits += unit_limits(node, codes, own)
         tutorial = re.search(r"\b(?:no more than|only|at most) (one|two) (?:upper-division )?tutorials?\b", node["notes"], re.I)
         if tutorial:
             tutors = sorted(c for c in codes if re.fullmatch(r"[A-Z]{0,2}19[5-9][A-Z]*", c.rsplit(" ", 1)[-1]))
@@ -768,6 +1019,11 @@ def with_limits(node):
                 if limit not in merged:
                     merged.append(limit)
             node["limits"] = merged
+    if node["type"] == "choose":
+        total = unit_minimum(node)
+        if total:
+            node["min_units"] = total
+        node = series_weights(node)
     return node
 
 
@@ -1230,6 +1486,8 @@ def main():
         # civilization requirement" (of the honors pair 198A-198B): 198A isn't counted.
         whole_text = plain(json.dumps(record.get("curriculumStructure") or {}))
         only = re.search(r"Only course (\d+)([A-Z]) may be applied toward the ([\w -]+?) requirement", whole_text)
+        # "The 198 course may not be counted as an elective course toward the major."
+        not_elective = re.search(r"\bThe (\d+) course may not be counted as an elective\b", whole_text)
         for top in (record.get("curriculumStructure") or {}).get("container") or []:
             node = converter.group(top, name)
             if node is None:
@@ -1237,6 +1495,10 @@ def main():
             here = []
             node = converter.subject_texts(node)
             requirement = with_limits(pruned(expand(node, catalog, here, name + " / " + (top.get("title") or ""))))
+            if requirement is not None:
+                requirement = with_substitutes(requirement)
+            if not_elective and requirement is not None:
+                requirement = without_number(requirement, not_elective.group(1))
             if only and requirement is not None:
                 requirement = without_siblings(requirement, only.group(1), only.group(2), only.group(3))
             problems.extend(here)

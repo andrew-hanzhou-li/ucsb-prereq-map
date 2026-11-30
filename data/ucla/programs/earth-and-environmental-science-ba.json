@@ -15,22 +15,25 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "EPS SCI 1",
-        "status": "active"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "EPS SCI 1 or Substitute: one of CLUSTER 70A, EPS SCI 3, EPS SCI 5 …",
         "items": [
          {
           "type": "course",
-          "code": "CLUSTER 70A",
+          "code": "EPS SCI 1",
           "status": "active"
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Substitute: one of CLUSTER 70A, EPS SCI 3, EPS SCI 5 …",
           "items": [
+           {
+            "type": "course",
+            "code": "CLUSTER 70A",
+            "status": "active"
+           },
            {
             "type": "course",
             "code": "EPS SCI 3",
@@ -81,14 +84,9 @@
             "code": "EPS SCI 17",
             "status": "active"
            }
-          ],
-          "label": "EPS SCI 3–17",
-          "expanded_from": "range"
+          ]
          }
-        ],
-        "label": "Earth, Planetary, and Space Sciences 1 Substitution",
-        "notes": "Earth, Planetary, and Space Sciences 1 may be substituted with a course from the following range or listed course:",
-        "optional": true
+        ]
        }
       ],
       "label": "Earth, Planetary, and Space Sciences 1"

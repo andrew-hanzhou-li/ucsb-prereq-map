@@ -331,32 +331,37 @@
         "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "PSYCH 115",
-          "status": "active"
-         },
-         {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "PSYCH 115 or PSYCH M117A, PSYCH M117B, PSYCH M117C",
           "items": [
            {
             "type": "course",
-            "code": "PSYCH M117A",
+            "code": "PSYCH 115",
             "status": "active"
            },
            {
-            "type": "course",
-            "code": "PSYCH M117B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PSYCH M117C",
-            "status": "active"
+            "type": "all",
+            "label": "PSYCH M117A, PSYCH M117B, PSYCH M117C",
+            "items": [
+             {
+              "type": "course",
+              "code": "PSYCH M117A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M117B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M117C",
+              "status": "active"
+             }
+            ]
            }
-          ],
-          "label": "Substitution for Psychology 115",
-          "notes": "Psychology 115 may be substituted with Psychology M117A, M117B, M117C. Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives. All three courses must be completed to receive cognitive science elective credit.",
-          "optional": true
+          ]
          }
         ],
         "label": "Psychology 115"
@@ -1679,7 +1684,8 @@
       ],
       "count": 5,
       "label": "Upper-Division Electives",
-      "notes": "Select five upper-division elective courses (20 units) from the following list of courses or ranges:"
+      "notes": "Select five upper-division elective courses (20 units) from the following list of courses or ranges:",
+      "min_units": 20
      },
      {
       "type": "choose",

@@ -29,43 +29,43 @@
         "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 14A",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 14A or CHEM 14AE",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 14A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 14AE",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 14B",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 14B or CHEM 14BE",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 14B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 14BE",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
           "code": "CHEM 20L",
           "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHEM 14AE",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHEM 14BE",
-              "status": "active"
-             }
-            ],
-            "count": 1
-           }
-          ],
-          "label": "Enhanced Courses",
-          "notes": "Chemistry 14AE or 14BE may be substituted for 14A or 14B respectively.",
-          "optional": true
          }
         ],
         "label": "Chemistry 14 series"
@@ -74,43 +74,43 @@
         "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 20A",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 20A or CHEM 20AH",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 20A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 20AH",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 20B",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "CHEM 20B or CHEM 20BH",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 20B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 20BH",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
           "code": "CHEM 20L",
           "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHEM 20AH",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHEM 20BH",
-              "status": "active"
-             }
-            ],
-            "count": 1
-           }
-          ],
-          "label": "Honors Courses",
-          "notes": "Chemistry 20AH or 20BH may be substituted for 20A or 20B respectively.",
-          "optional": true
          }
         ],
         "label": "Chemistry 20 series"
@@ -1541,7 +1541,8 @@
       ],
       "count": 3,
       "label": "Additional Electives",
-      "notes": "Select three elective upper-division or graduate-level courses (12 units) from the following. Students may petition the Undergraduate Office to allow other courses to be considered to meet this requirement."
+      "notes": "Select three elective upper-division or graduate-level courses (12 units) from the following. Students may petition the Undergraduate Office to allow other courses to be considered to meet this requirement.",
+      "min_units": 12
      }
     ],
     "label": "The Major"

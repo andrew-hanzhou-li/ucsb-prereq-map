@@ -469,11 +469,12 @@ function allocateCourses() {
         const options = [];
         node.items.forEach(function (item, i) {
           if (!kept.includes(item)) return;
-          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i }); }
+          // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
+          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
           else visit(item, key + "." + i, share, false);
         });
         if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
-                                          limits: node.limits || [] });
+                                          limits: node.limits || [], minUnits: node.min_units || 0 });
         return;
       }
       node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
@@ -496,33 +497,44 @@ function allocateCourses() {
     const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
       apart(other, key) || (outright && outrightAt.has(other)));
     // Each list's count so far, and how many of each limit's courses it has.
-    const state = new Map(groups.map(g => [g, { got: 0, usedIn: (g.limits || []).map(() => 0) }]));
-    const allowed = function (group, code) {
+    const state = new Map(groups.map(g => [g, { got: 0, units: 0, usedIn: (g.limits || []).map(() => 0) }]));
+    // How much a course adds to a limit: units for "up to 8 units of CS 188",
+    // else one course (or the series it stands for).
+    const measure = (limit, option) => limit.units ? unitsOf(option.code) : (option.weight || 1);
+    // A list is full at its count, or past it while a unit minimum ("six courses,
+    // 24 units") isn't met yet.
+    const full = group => state.get(group).got >= group.need && !(group.minUnits && state.get(group).units < group.minUnits);
+    const allowed = function (group, option) {
       const { got, usedIn } = state.get(group);
-      const step = group.kind === "units" ? unitsOf(code) : 1;
+      const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
       return (group.limits || []).every(function (limit, i) {
-        const inside = limit.codes.includes(code);
-        if (limit.most !== undefined) return !inside || usedIn[i] < limit.most;
-        // Keep room for the courses an "at least" still needs.
+        const inside = limit.codes.includes(option.code);
+        // (In a list counted in units, a unit cap counts what's left of it: an
+        // 8-unit EE BIOL 124A counts 4 under "only 4 units of 124A".)
+        if (limit.most !== undefined) return !inside || (group.kind === "units" && limit.units ? usedIn[i] < limit.most
+                                                                                       : usedIn[i] + measure(limit, option) <= limit.most);
+        // Keep room for what an "at least" still needs (in the list's own measure).
         const still = Math.max(0, limit.least - usedIn[i]);
-        return inside || group.need - got - step >= still * (group.kind === "units" ? 4 : 1);
+        const room = group.kind === "units" ? (limit.units ? still : still * 4) : (limit.units ? Math.ceil(still / 4) : still);
+        return inside || group.need - got - step >= room;
       });
     };
     const take = function (group, option) {
       const st = state.get(group);
-      if (st.got >= group.need) return false;
+      if (full(group)) return false;
       if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
-      if (!allowed(group, option.code)) return false;
-      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += 1; });
+      if (!allowed(group, option)) return false;
+      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
+      st.units += unitsOf(option.code);
       if (group.outright) outrightAt.add(option.key);
       if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
       countedSomewhere.add(option.code);
       if (group.kind === "units") {
         (counted[group.key] = counted[group.key] || []).push(option.code);
-        st.got += unitsOf(option.code);
+        st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
       } else {
         counted[option.key] = true;
-        st.got += 1;
+        st.got += option.weight || 1;
       }
       return true;
     };
@@ -539,12 +551,24 @@ function allocateCourses() {
     }
     for (const group of groups) {
       for (const option of group.options) {
-        if (state.get(group).got >= group.need) break;
+        if (full(group)) break;
         take(group, option);
       }
     }
   }
   return counted;
+}
+
+// A course's units in a list counted in units, under its unit caps ("only 4
+// units of EE BIOL 124A"), given the courses the list already counts.
+function cappedUnits(limits, code, before) {
+  let amount = unitsOf(code);
+  for (const limit of limits || []) {
+    if (limit.most === undefined || !limit.units || !limit.codes.includes(code)) continue;
+    const used = before.filter(c => limit.codes.includes(c)).reduce((sum, c) => sum + unitsOf(c), 0);
+    amount = Math.max(0, Math.min(amount, limit.most - used));
+  }
+  return amount;
 }
 
 // Work out who counts where once, for everything drawn inside fn.
@@ -580,23 +604,46 @@ function progressWith(node, key, counted) {
   if (node.type === "units") {
     let units = keySlots.reduce((sum, e) => sum + slotUnits(e), 0);
     let done = 0;
+    const before = [];
     for (const code of counted[key] || []) {
-      units += unitsOf(code);
-      if (isDone(code)) done += unitsOf(code);
+      const amount = cappedUnits(node.limits, code, before);
+      units += amount;
+      if (isDone(code)) done += amount;
+      before.push(code);
     }
-    return { have: Math.min(node.units, units), done: Math.min(node.units, done), need: node.units };
+    // ("At least 8 units must be upper-division EC ENGR": what's missing of it
+    // holds back that much of the total.)
+    const shortUnits = (node.limits || []).reduce(function (most, limit) {
+      if (limit.least === undefined) return most;
+      const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+      const taken = limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+      return Math.max(most, (limit.least - taken) * (limit.units ? 1 : 4));
+    }, 0);
+    return { have: Math.min(node.units - shortUnits, units), done: Math.min(node.units - shortUnits, done), need: node.units };
   }
   // choose N
-  const complete = parts.filter(p => p.need > 0 && p.have >= p.need).length + slots;
-  const completeDone = parts.filter(p => p.need > 0 && p.done >= p.need).length;
+  // (A course that stands for a series, like Japanese 100S, counts as that many.)
+  const weightOf = i => (node.items[i].type === "course" && node.items[i].weight) || 1;
+  const keptIndex = node.items.map((item, i) => i).filter(i => kept.includes(node.items[i]));
+  const complete = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].have >= parts[j].need ? weightOf(i) : 0), 0) + slots;
+  const completeDone = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].done >= parts[j].need ? weightOf(i) : 0), 0);
+  const countedCourses = node.items.filter((item, i) => item.type === "course" && counted[key + "." + i] === true);
   // (An "at least one astronomy course" not yet met holds back the last place.)
   const short = (node.limits || []).reduce(function (most, limit) {
     if (limit.least === undefined) return most;
-    const taken = node.items.filter((item, i) => item.type === "course" && limit.codes.includes(item.code) &&
-                                               counted[key + "." + i] === true).length;
-    return Math.max(most, limit.least - taken);
+    const inside = countedCourses.filter(item => limit.codes.includes(item.code) && inPlanOrDone(item.code));
+    const taken = inside.reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
+    return Math.max(most, limit.units ? Math.ceil((limit.least - taken) / 4) : limit.least - taken);
   }, 0);
-  return { have: Math.min(node.count - short, complete), done: Math.min(node.count - short, completeDone), need: node.count };
+  // ("Six courses, minimum 24 units": units short of it hold back a place per 4 units.)
+  const unitsShort = function (which) {
+    if (!node.min_units) return 0;
+    const units = countedCourses.filter(item => which(item.code)).reduce((sum, item) => sum + unitsOf(item.code), 0) +
+                  (which === isDone ? 0 : keySlots.reduce((sum, e) => sum + slotUnits(e), 0));
+    return Math.max(0, Math.ceil((node.min_units - units) / 4));
+  };
+  const cap = which => node.count - Math.max(short, unitsShort(which));
+  return { have: Math.min(cap(inPlanOrDone), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
 }
 
 // Every course named anywhere inside a requirement.
@@ -682,9 +729,12 @@ function limitWords(node) {
   return (node.limits || []).map(function (limit) {
     const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
                                          : limit.codes.join(", ");
-    return limit.most !== undefined ? " · at most " + limit.most + " from " + codes
-                                    : " · at least " + limit.least + " from " + codes;
-  }).join("");
+    const amount = limit.units ? (limit.most !== undefined ? limit.most : limit.least) + " units" : (limit.most !== undefined ? limit.most : limit.least);
+    return limit.most !== undefined ? " · at most " + amount + " from " + codes
+                                    : " · at least " + amount + " from " + codes;
+  }).join("") + (node.min_units ? " · at least " + node.min_units + " units in all" : "") +
+    (node.items || []).filter(item => item.type === "course" && item.weight > 1)
+      .map(item => " · " + item.code + " counts as " + item.weight + " courses").join("");
 }
 
 // Which groups the student has opened or closed (key -> true for open).
@@ -1215,7 +1265,9 @@ function autoFill(quiet) {
     // needs LIFESCI 30A, which a plan on the Mathematics series won't have.)
     const unready = option => option.reduce((n, code) => n + andCourses(nodesById[code] && nodesById[code].requires)
       .filter(c => !inPlanOrDone(c) && !needed.has(c) && !option.includes(c) && !retired(c)).length, 0);
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (unready(a) - unready(b)) || (honors(a) - honors(b)) ||
+    // (Honors before readiness: with "CHEM 20B or 20BH" as a choice, the regular
+    // course is the plan, even if its own requisites aren't chosen yet.)
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
                                                   (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
     choices.set(set, ranked.find(offered) || ranked[0]);
@@ -1236,8 +1288,11 @@ function autoFill(quiet) {
       for (const [other, option] of choices) {
         if (other !== set) option.forEach(code => requiredBefore(code).forEach(c => needs.add(c)));
       }
-      const fits = set.options.find(option => option !== choices.get(set) && option.some(code => needs.has(code)) &&
-                                              !choices.get(set).some(code => needs.has(code)));
+      // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
+      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.)
+      const score = option => option.filter(code => needs.has(code)).length;
+      const fits = set.options.filter(option => option !== choices.get(set) && score(option) > score(choices.get(set)))
+        .sort((a, b) => score(b) - score(a))[0];
       // (An option the student already started stays.)
       if (fits && !choices.get(set).some(code => inPlanOrDone(code))) choices.set(set, fits);
     }
@@ -1252,6 +1307,9 @@ function autoFill(quiet) {
         if (!chosen.includes(code) && !(nodesById[code] && nodesById[code].role === "required")) skip.add(code);
       });
     }
+    (set.others || []).forEach(codes => codes.forEach(code => {
+      if (!chosen.includes(code) && !inPlanOrDone(code)) skip.add(code);
+    }));
     if (set.required) chosen.forEach(code => needed.add(code));
   }
   // An outside course is kept only if a course still wanted needs it: MATH 32B
@@ -1303,8 +1361,13 @@ function autoFill(quiet) {
       // list takes doesn't count for this one.)
       const countedHere = limit => {
         const counted = allocateCourses();
+        if (node.type === "units") {
+          const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+          return limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+        }
         return node.items.filter((item, j) => item.type === "course" && limit.codes.includes(item.code) &&
-                                              counted[key + "." + j] === true).length;
+                                              counted[key + "." + j] === true)
+          .reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
       };
       for (const limit of node.limits || []) {
         if (limit.least === undefined) continue;
@@ -1562,7 +1625,12 @@ function pickOneSets() {
       if (node.type === "choose" && node.count === 1 && node.items.length >= 2 && (node.items.length <= 4 || groups)) {
         const options = node.items.map(codesOf);
         if (options.every(Boolean)) {
-          sets.push({ options: options, required: required });
+          // (The other courses of an option's own "one of", like CHEM 14AE beside
+          // 14A: not planned unless the student picks them.)
+          const others = node.items.map(item => item.type !== "all" ? [] : item.items
+            .filter(i => i.type === "choose" && i.count === 1).flatMap(i => i.items.map(c => c.code).filter(Boolean))
+            .filter(code => !codesOf(item).includes(code)));
+          sets.push({ options: options, others: others, required: required });
           continue;
         }
       }

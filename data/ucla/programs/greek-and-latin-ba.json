@@ -22,19 +22,37 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "GREEK 1",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "GREEK 2",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "GREEK 3",
-      "status": "active"
+      "type": "choose",
+      "count": 1,
+      "label": "GREEK 1, GREEK 2, GREEK 3 or GREEK 16",
+      "items": [
+       {
+        "type": "all",
+        "label": "GREEK 1, GREEK 2, GREEK 3",
+        "items": [
+         {
+          "type": "course",
+          "code": "GREEK 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GREEK 2",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GREEK 3",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "GREEK 16",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "course",
@@ -60,19 +78,6 @@
       "type": "course",
       "code": "LATIN 20",
       "status": "active"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "GREEK 16",
-        "status": "active"
-       }
-      ],
-      "label": "Greek Substitution",
-      "notes": "Greek 16 may be substituted for Greek 1, 2, 3.",
-      "optional": true
      }
     ],
     "label": "Preparation for the Major"

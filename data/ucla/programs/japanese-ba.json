@@ -97,7 +97,8 @@
        {
         "type": "course",
         "code": "JAPAN 100S",
-        "status": "active"
+        "status": "active",
+        "weight": 3
        },
        {
         "type": "course",
@@ -117,7 +118,8 @@
        {
         "type": "course",
         "code": "JAPAN 101S",
-        "status": "active"
+        "status": "active",
+        "weight": 3
        },
        {
         "type": "course",
@@ -202,7 +204,27 @@
       ],
       "count": 5,
       "label": "Language Courses in Modern or Premodern Language or Texts",
-      "notes": "Select five language courses in modern or premodern language or texts selected from the following. Courses 100A, 100B, and 100C, or course 100S may be selected. Courses 101A, 101B, and 101C, or course 101S may be selected."
+      "notes": "Select five language courses in modern or premodern language or texts selected from the following. Courses 100A, 100B, and 100C, or course 100S may be selected. Courses 101A, 101B, and 101C, or course 101S may be selected.",
+      "limits": [
+       {
+        "most": 3,
+        "codes": [
+         "JAPAN 100A",
+         "JAPAN 100B",
+         "JAPAN 100C",
+         "JAPAN 100S"
+        ]
+       },
+       {
+        "most": 3,
+        "codes": [
+         "JAPAN 101A",
+         "JAPAN 101B",
+         "JAPAN 101C",
+         "JAPAN 101S"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",
