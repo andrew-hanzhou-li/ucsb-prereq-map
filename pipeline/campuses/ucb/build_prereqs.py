@@ -92,6 +92,7 @@ SUBJECT_NAMES = {
     "Asian American Studies": "ASAMST", "Chicano Studies": "CHICANO", "Native American Studies": "NATAMST",
     "Global Studies": "GLOBAL", "Letters and Science": "LS", "Social Welfare": "SOCWEL",
     "History of Art": "HISTART", "Art History": "HISTART", "TNTEGBI": "INTEGBI",
+    "Chemical and Biomolecular Engineering": "CHMENG", "Japan": "JAPAN",
     "Elementary Modern Greek": "MDGRK", "International and Area Studies": "IAS", "Modern Greek": "MDGRK",
     "BIO ENG": "BIOENG", "MEC ENG": "MECENG", "CIV ENG": "CIVENG", "NUC ENG": "NUCENG", "EL ENG": "ELENG",
     "CHM ENG": "CHMENG", "CHEM ENG": "CHMENG", "IND ENG": "INDENG", "MAT SCI": "MATSCI", "COMP SCI": "COMPSCI",
@@ -116,12 +117,16 @@ EXTRA_RULES = [
     ("standing", r"(?i:\b(?:(?:freshman|first[\s-]year|sophomore|junior|senior|graduate)(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+))*"
                  r"(?:freshman|first[\s-]year|sophomore|junior|senior|graduate)\s+(?:standing|status)\b)"),
     ("standing", r"(?i:\bcompletion\s+of\s+(?:at\s+least\s+)?\d+\s+(?:semester\s+)?units(?:\s+of\s+(?:undergraduate\s+)?(?:study|coursework))?)"),
-    ("exam", r"(?i:\b(?:entry\s+level\s+writing|analytical\s+writing\s+placement\s+exam(?:ination)?)(?:\s+requirement)?)"),
-    ("exam", r"(?i:\b(?:a\s+)?placement\s+(?:exam|test)(?:ination)?\b[^;.,]*?)(?=[;.,]|\s+(?:and|or)\s+(?:§|(?:the\s+)?(?:consent|permission|approval|instructor))|$)"),
+    # (The Entry Level Writing Requirement is met by an exam or a course: a requirement, not an exam.)
+    ("other", r"(?i:\b(?:satisfaction\s+of\s+(?:the\s+)?)?(?:UC\s+)?entry\s+level\s+writing(?:\s+requirement)?)"),
+    ("exam", r"(?i:\b(?:UC\s+)?analytical\s+writing\s+placement\s+exam(?:ination)?)"),
+    ("exam", r"(?i:\b(?:a\s+)?placement\s+(?:exam|test|assessment)(?:ination)?\b[^;.,]*?)(?=[;.,]|\s+(?:and|or)\s+(?:§|(?:the\s+)?(?:consent|permission|approval|instructor))|$)"),
     ("exam", r"(?i:\bplacement\s+evaluation(?:\s+result)?(?:\s+equivalent\s+to\s+[A-Z]?\d+[A-Z]*)?)"),
     ("exam", r"(?i:\b(?:GCE\s+)?A-Level\s+[A-Za-z ]+?\s+with\s+(?:a\s+)?min(?:imum)?\.?\s+grade\s+of\s+[A-E][+-]?)"),
     ("restriction", r"(?i:\b(?:open\s+only|restricted|limited)\s+(?:only\s+)?to\s+[^;.]*)"),
-    ("restriction", r"(?i:\b(?:senior\s+)?honors\s+standing(?:\s+in\s+[^,;.]*)?)"),
+    ("restriction", r"(?i:\b(?:senior\s+)?honors\s+(?:standing|status)(?:\s+in\s+[^,;.]*)?)"),
+    ("other", r"(?i:\bcompletion\s+of\s+(?:the\s+)?[\w ]{0,30}?prerequisites\s+for\s+the\s+major)"),
+    ("standing", r"(?i:\b\d+\s+(?:semester\s+)?units\s+completed\b)"),
     ("restriction", r"(?i:\b(?:[\w-]+\s+)?students\s+are\s+not\s+permitted\s+to\s+enroll[^;.]*)"),
     ("restriction", r"(?i:\bstudents\s+must\s+be\s+(?:in|enrolled\s+in|admitted\s+to|accepted\s+(?:in|into))\b[^;.]*)"),
     ("restriction", r"(?i:\benrollment\s+requires\s+admission\s+(?:in|into|to)\b[^;.]*)"),
@@ -143,7 +148,7 @@ ADVICE = re.compile(r"(?i)\b(?:recommended|recommend|helpful|preferred|suggested
                     r"not\s+required|is\s+not\s+(?:a\s+)?prerequisite|useful|desirable|advised|"
                     r"no\s+previous|assumed|priority|preferably|should\s+take|primarily\s+for|suitable\s+(?:also\s+)?for|"
                     r"(?:has|have)\s+no\s+pre-?requisites?|pairs\s+well|ideally|should\s+be\s+comfortable|preferentially|"
-                    r"students\s+may\s+take\s+more\s+than)\b")
+                    r"students\s+may\s+take\s+more\s+than|should\s+have\s+(?:taken|completed)|need\s+not\s+be\s+taken)\b")
 # Weaker advice: "familiarity with", "background in", "knowledge of" are advice
 # unless the sentence also asks for something ("… and consent of instructor").
 WEAK_ADVICE = re.compile(r"(?i)\b(?:familiarity|at\s+the\s+level\s+of|background\s+in|knowledge\s+of|"
@@ -187,6 +192,18 @@ def tidy(text):
     text = re.sub(r"(?i)\b(?:also,\s*)?this\s+is\s+an?\s+[\w ]{1,40}?\s+course\s+and\s+", "", text)
     # "Declared music majors who are concurrently enrolled in MUS 144 or 145": two requirements.
     text = re.sub(r"(?i)\s+who\s+are\s+concurrently\s+enrolled\s+in\s+([^;.]+)", r"; \1 (may be taken concurrently)", text)
+    # "ESPM 109A, … 109E must be taken at the same time as a study abroad program": the program.
+    text = re.sub(r"(?i)[^.;]*\btaken\s+at\s+the\s+same\s+time\s+as\s+(a\s+study\s+abroad\s+program)", r"\1", text)
+    # "(formerly HINURD 2A)", "(previously 1B or N1B)", "(e.g., Math 91 … can replace Math 54)": old numbers and examples.
+    text = re.sub(r"(?i)\s*\((?:formerly|previously|e\.g\.|i\.e\.|such\s+as)\b[^()]*\)", "", text)
+    # "IB 193 (Practical Pedagogy: Becoming an Effective Instructor in Biology)": a title.
+    text = re.sub(r"\s*\((?:[A-Z][\w'&-]*[:,]?\s+(?:(?:of|and|the|in|for|to|a|an|on|with)\s+)*){1,}[A-Z][\w'&-]*\)", "", text)
+    # "Introduction to electric power and renewable energy (ELENG 108)": the course, not its title.
+    text = re.sub(r"^\s*[A-Z][a-z][\w ,&:-]{5,80}?\s*\(((?:[A-Z]{2,}\s?)+[CHNRSW]?\d+[A-Z]*)\)\s*\.?\s*$", r"\1", text)
+    # "with a C- or better, or Pass": a pass in a Pass/No Pass course counts too; it isn't another requirement.
+    text = re.sub(r"(?i),?\s+or\s+(?:a\s+)?pass(?:ed)?(?:\s+\(P\))?(?:\s+or\s+higher)?\b", "", text)
+    # "successful completion of H195A": the course.
+    text = re.sub(r"(?i)\b(?:successful\s+)?completion\s+of\s+(?=[CHNRSW]?\d)", "", text)
     # "E7": Engineering 7.
     text = re.sub(r"\bE(\d{1,3}[A-Z]?)\b", r"ENGIN \1", text)
     # "Physics 7A, 7B, 7C or consent of instructor": a series (one number, its
@@ -206,7 +223,7 @@ def tidy(text):
     text = re.sub(r"\b(" + item + r"(?:;\s*" + item + r")+);\s*or\s+", lambda m: m.group(1).replace(";", ",") + ", or ", text)
     # "This course is meant to be taken concurrently with X", "may only be taken
     # concurrently with or after completing X": X, which may be taken at the same time.
-    text = re.sub(r"(?i)\b(?:this\s+course\s+is\s+meant\s+to\s+be\s+|(?:must|may|should|can)\s+(?:only\s+)?be\s+)?"
+    text = re.sub(r"(?i)\b(?:this\s+course\s+is\s+meant\s+to\s+be\s+|(?:this\s+course\s+)?(?:must|may|should|can)\s+(?:only\s+|initially\s+|also\s+)?be\s+)?"
                   r"taken\s+concurrently\s+with\s+(?:or\s+after\s+(?:completing|having\s+taken)\s+)?([^;.]+)",
                   r"\1 (may be taken concurrently)", text)
     # "MEC ENG C85 / CIV ENG C30": "/" with spaces between courses is "or"
@@ -272,6 +289,10 @@ def requirement_sentences(text):
     # basic working knowledge of RLC circuits" still needs MATH 54.)
     # (A sentence for graduate students, "Graduate students wishing to enroll must …", isn't for undergraduates.)
     sentences = [s for s in sentences if not re.match(r"(?i)\s*graduate\s+students\b", s)]
+    # (Nor "None." or "Open to all undergraduates …".)
+    sentences = [s for s in sentences if not re.match(r"(?i)\s*(?:none\.?\s*$|open\s+to\s+all\b)", s)]
+    # (Nor "ARABIC 1A is a prerequisite to ARABIC 1B": that's the next course's requirement.)
+    sentences = [s for s in sentences if not re.search(r"(?i)\bis\s+a\s+pre-?requisite\s+(?:to|for)\b", s)]
     kept = [s.strip() for s in sentences if s.strip() and not ADVICE.search(s)
             and not (WEAK_ADVICE.search(s) and not ASKS.search(s) and not re.search(r"\d", s)
                      and not re.match(r"(?i)and\s", s.strip()))]
@@ -440,6 +461,11 @@ def main():
                     if not words and len(all_rules) == 1 and re.search(r"\d", catalog_sentence):
                         words = catalog_sentence
                         sentence_words = True
+                    # (The rule's notes finish its words: "ARABIC 1A" + "Minimum grade of
+                    # C- or with the consent of the instructor.")
+                    notes = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", rule.get("notes") or "")).strip()
+                    if notes and words and not sentence_words and re.match(r"(?i)\s*(?:with|minimum|min\.?|or|and|grade)\b", notes):
+                        words = words.rstrip(". ") + " " + notes[0].lower() + notes[1:]
                     if words:
                         # The rule's words say more than its ids (grades, "or equivalent",
                         # "and consent of instructor", "may be taken concurrently"): they're
@@ -493,6 +519,14 @@ def main():
                             unparsed += result["unparsed"]
                     elif stored is not None:
                         node, sources = stored, sources | {"structured"}
+                        # (A rule with no words of its own may still have notes: "Or equivalent.")
+                        if or_consent(notes) or re.match(r"(?i)\s*or\s+(?:with\s+)?(?:the\s+)?(?:consent|permission)", notes):
+                            node = combine("or", [node, make_condition("consent", "consent of instructor")])
+                        if re.search(r"(?i)\bor\s+(?:the\s+)?equivalents?\b", notes):
+                            node = combine("or", [node, make_condition("other", "or equivalent")])
+                        grade = re.search(r"(?i)\bminimum\s+grades?\s+of\s+([A-D][+-]?)", notes)
+                        if grade:
+                            set_grade(node, grade.group(1).upper())
                 elif rule.get("condition") == "freeformText" and isinstance(rule.get("value"), str):
                     text = requirement_sentences(re.sub(r"<[^>]+>", " ", rule["value"]))
                     if READING_COMPOSITION.search(text or ""):

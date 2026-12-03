@@ -273,19 +273,29 @@
    "code": "AEROENG 143",
    "prereq_text": "Prerequisite courses or its equivalent may be accepted",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "MECENG 40",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MECENG 40",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MECENG 106",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "MECENG 106",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "other",
+      "text": "or equivalent"
      }
     ]
    },
@@ -665,16 +675,10 @@
   {
    "code": "AEROSPC 135A",
    "prereq_text": "135A is a prerequisite to 135B or consent of instructor",
-   "requires": {
-    "type": "condition",
-    "kind": "consent",
-    "text": "consent of instructor"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
-   "unparsed": [
-    "AEROSPC 135A is a prerequisite to 135B"
-   ]
+   "unparsed": []
   },
   {
    "code": "AEROSPC 135B",
@@ -704,8 +708,8 @@
    "prereq_text": "UC Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "UC Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -724,8 +728,8 @@
    "prereq_text": "UC Entry Level Writing Requirement and 1A",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "UC Entry Level Writing Requirement"
    },
    "source": "words",
    "ambiguous": false,
@@ -2115,8 +2119,8 @@
    "prereq_text": "Completion of UC Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "UC Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -4851,28 +4855,31 @@
   {
    "code": "ARABIC 1A",
    "prereq_text": "ARABIC 1A is a prerequisite to ARABIC 1B",
-   "requires": {
-    "type": "course",
-    "code": "ARABIC 1B",
-    "concurrent": false,
-    "min_grade": null
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
-   "unparsed": [
-    "ARABIC 1A is a prerequisite to ARABIC 1B"
-   ]
+   "unparsed": []
   },
   {
    "code": "ARABIC 1B",
    "prereq_text": "ARABIC 1A with a minimum grade of C- or with the consent of the instructor",
    "requires": {
-    "type": "course",
-    "code": "ARABIC 1A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "ARABIC 1A",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -4923,13 +4930,18 @@
       "type": "course",
       "code": "ARABIC 1B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 10",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -4941,12 +4953,22 @@
    "code": "ARABIC 20B",
    "prereq_text": "ARABIC 20A with a minimum grade of C- or with the consent of the instructor",
    "requires": {
-    "type": "course",
-    "code": "ARABIC 20A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "ARABIC 20A",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -4960,13 +4982,18 @@
       "type": "course",
       "code": "ARABIC 1B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 10",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -4984,13 +5011,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5002,12 +5034,22 @@
    "code": "ARABIC 100B",
    "prereq_text": "ARABIC 100A with a minimum grade of C- or with the consent of the instructor",
    "requires": {
-    "type": "course",
-    "code": "ARABIC 100A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "ARABIC 100A",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -5044,13 +5086,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5068,13 +5115,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5092,13 +5144,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5116,13 +5173,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5140,13 +5202,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5164,13 +5231,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5188,13 +5260,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5212,13 +5289,18 @@
       "type": "course",
       "code": "ARABIC 20B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 30",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5236,13 +5318,18 @@
       "type": "course",
       "code": "ARABIC 1B",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "ARABIC 10",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of the instructor"
      }
     ]
    },
@@ -5474,7 +5561,7 @@
     "type": "course",
     "code": "ARCH 100B",
     "concurrent": false,
-    "min_grade": null
+    "min_grade": "C-"
    },
    "source": "words",
    "ambiguous": false,
@@ -7531,8 +7618,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -8930,6 +9017,11 @@
         "code": "DATA C100",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent level of fluency of the Python programming language"
        }
       ]
      }
@@ -10089,19 +10181,29 @@
    "code": "BIOENG 126",
    "prereq_text": "Or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "BIOENG 10",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOENG 10",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 11",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIOENG 11",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -11762,29 +11864,9 @@
    "code": "CELTIC R1A",
    "prereq_text": "UC Entry Level Writing Requirement or equivalent; R1A or equivalent is prerequisite to R1B",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "exam",
-        "text": "Entry Level Writing Requirement"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "equivalent"
-       }
-      ]
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "equivalent is prerequisite to R1B"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "UC Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -13187,12 +13269,6 @@
         "text": "consent of instructor"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": false,
-      "min_grade": null
      }
     ]
    },
@@ -13931,6 +14007,11 @@
         "code": "MATH 54",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "or equivalent"
        }
       ]
      },
@@ -14119,7 +14200,7 @@
      {
       "type": "condition",
       "kind": "standing",
-      "text": "Completion of 60 units of undergraduate study"
+      "text": "60 units"
      },
      {
       "type": "condition",
@@ -14153,8 +14234,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -14165,8 +14246,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -16067,11 +16148,11 @@
       "type": "course",
       "code": "ENGIN 7",
       "concurrent": false,
-      "min_grade": "C-"
+      "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16101,7 +16182,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16131,7 +16212,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16142,25 +16223,20 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Chemical"
-     },
-     {
       "type": "course",
-      "code": "ENGIN 142",
+      "code": "CHMENG 142",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "ENGIN 150B",
+      "code": "CHMENG 150B",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "ENGIN 154",
+      "code": "CHMENG 154",
       "concurrent": false,
       "min_grade": null
      }
@@ -16168,9 +16244,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "Biomolecular ENGIN 142"
-   ]
+   "unparsed": []
   },
   {
    "code": "CHMENG 162",
@@ -16204,7 +16278,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16338,7 +16412,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16398,11 +16472,11 @@
      {
       "type": "condition",
       "kind": "consent",
-      "text": "consent of instructor"
+      "text": "Consent of instructor"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16678,7 +16752,7 @@
      {
       "type": "condition",
       "kind": "standing",
-      "text": "Completion of 60 units of undergraduate study"
+      "text": "60 units"
      },
      {
       "type": "condition",
@@ -19306,7 +19380,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "limited to students who have satisfied the UC  §a§"
+    "text": "limited to students who have satisfied the  §a§"
    },
    "source": "parser",
    "ambiguous": false,
@@ -20211,7 +20285,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "Parts A"
+    "text": "Reading and Composition Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -20821,7 +20895,7 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Analytical Writing Placement Exam"
+      "text": "UC Analytical Writing Placement Exam"
      },
      {
       "type": "condition",
@@ -20848,7 +20922,7 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Analytical Writing Placement Exam"
+      "text": "UC Analytical Writing Placement Exam"
      },
      {
       "type": "condition",
@@ -20910,9 +20984,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "or",
@@ -20943,9 +21027,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "or",
@@ -21826,11 +21920,6 @@
         "code": "STAT 20",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
@@ -21841,60 +21930,55 @@
         "type": "course",
         "code": "COMPSCI 61A",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "ENGIN 7",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
      {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 110",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ELENG 66",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 110",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ELENG 66",
-        "concurrent": true,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -21905,14 +21989,14 @@
         "type": "condition",
         "kind": "other",
         "text": "equivalent linear algebra ("
-       },
-       {
-        "type": "course",
-        "code": "DATA C100",
-        "concurrent": true,
-        "min_grade": null
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "DATA C100",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -22467,28 +22551,6 @@
     "type": "and",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "COMPSCI 189",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 289A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "equivalent is a prerequisite for the course"
-       }
-      ]
-     },
-     {
       "type": "condition",
       "kind": "other",
       "text": "This course will assume some familiarity with reinforcement learning"
@@ -22551,13 +22613,13 @@
         "type": "course",
         "code": "COMPSCI 61B",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO 206B",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "condition",
@@ -22573,37 +22635,37 @@
         "type": "course",
         "code": "COMPSCI C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI 189",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO 251",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA 144",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "condition",
@@ -22831,9 +22893,19 @@
    "code": "COMPSCI 198",
    "prereq_text": "2.0 GPA or better; 60 units completed",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "2.0 GPA"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "2.0 GPA"
+     },
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "60 units completed"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -23697,48 +23769,33 @@
       "type": "or",
       "items": [
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "or",
-          "items": [
-           {
-            "type": "course",
-            "code": "DATA C8",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "STAT 20",
-            "concurrent": false,
-            "min_grade": "C-"
-           }
-          ]
-         },
-         {
-          "type": "or",
-          "items": [
-           {
-            "type": "course",
-            "code": "COMPSCI 61A",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "DATA C88C",
-            "concurrent": false,
-            "min_grade": "C-"
-           }
-          ]
-         }
-        ]
+        "type": "course",
+        "code": "DATA C8",
+        "concurrent": false,
+        "min_grade": "C-"
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
+        "type": "course",
+        "code": "STAT 20",
+        "concurrent": false,
+        "min_grade": "C-"
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COMPSCI 61A",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "DATA C88C",
+        "concurrent": false,
+        "min_grade": "C-"
        }
       ]
      }
@@ -23778,11 +23835,6 @@
         "code": "STAT 20",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
@@ -23793,60 +23845,55 @@
         "type": "course",
         "code": "COMPSCI 61A",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "ENGIN 7",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
      {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 110",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ELENG 66",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 110",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ELENG 66",
-        "concurrent": true,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -23881,13 +23928,13 @@
         "type": "course",
         "code": "COMPSCI 61B",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO 206B",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "condition",
@@ -23903,37 +23950,37 @@
         "type": "course",
         "code": "COMPSCI C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C100",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI 189",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO 251",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA 144",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "condition",
@@ -23958,63 +24005,48 @@
       "type": "or",
       "items": [
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "or",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 54",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "MATH 56",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "MATH 110",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "STAT 89A",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 89",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "ELENG 64",
-            "concurrent": false,
-            "min_grade": "C-"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ELENG 66",
-          "concurrent": false,
-          "min_grade": "C-"
-         }
-        ]
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": false,
+        "min_grade": "C-"
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "STAT 89A",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 89",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 64",
+        "concurrent": false,
+        "min_grade": "C-"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "ELENG 66",
+      "concurrent": false,
+      "min_grade": "C-"
      },
      {
       "type": "or",
@@ -24036,53 +24068,48 @@
         "code": "COMPSCI C100",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "EECS 126",
+      "concurrent": false,
+      "min_grade": "C-"
      },
      {
       "type": "or",
       "items": [
        {
         "type": "course",
-        "code": "EECS 126",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
         "code": "DATA C140",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C140",
         "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "STAT 134",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "IndEng 172"
-       },
-       {
-        "type": "course",
-        "code": "MATH 106",
-        "concurrent": false,
         "min_grade": "C-"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "IndEng 172"
+     },
+     {
+      "type": "course",
+      "code": "MATH 106",
+      "concurrent": false,
+      "min_grade": "C-"
      }
     ]
    },
@@ -24200,25 +24227,25 @@
         "type": "course",
         "code": "DATA C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "and",
@@ -24253,11 +24280,6 @@
           ]
          }
         ]
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
@@ -24289,26 +24311,26 @@
       ]
      },
      {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ELENG 64",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ELENG 64",
-        "concurrent": true,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "MATH 110",
@@ -24319,6 +24341,16 @@
         "type": "condition",
         "kind": "other",
         "text": "equivalent linear algebra ("
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "required if completed prior to enrollment in DATA C140"
        },
        {
         "type": "course",
@@ -24400,11 +24432,6 @@
         "min_grade": "C-"
        }
       ]
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Pass"
      }
     ]
    },
@@ -26263,20 +26290,10 @@
           "min_grade": null
          },
          {
-          "type": "and",
-          "items": [
-           {
-            "type": "condition",
-            "kind": "other",
-            "text": "Analytic Geometry"
-           },
-           {
-            "type": "course",
-            "code": "MATH 16A",
-            "concurrent": false,
-            "min_grade": null
-           }
-          ]
+          "type": "course",
+          "code": "MATH 16A",
+          "concurrent": false,
+          "min_grade": null
          }
         ]
        },
@@ -26345,20 +26362,10 @@
         "min_grade": null
        },
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "condition",
-          "kind": "other",
-          "text": "Analytic Geometry"
-         },
-         {
-          "type": "course",
-          "code": "MATH 16A",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "MATH 16A",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      }
@@ -30159,7 +30166,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "Linear algebra (such as MATH 110)"
+      "text": "Linear algebra"
      },
      {
       "type": "course",
@@ -30383,6 +30390,11 @@
         "code": "MATH 54",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "or equivalent"
        }
       ]
      },
@@ -30465,7 +30477,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "This course is a prerequisite for Egyptian 100B"
+    "text": "Both semesters of Egyptian 100 are required prerequisites for any of the other ancient Egyptian language courses"
    },
    "source": "parser",
    "ambiguous": false,
@@ -31057,20 +31069,10 @@
    "code": "ELENG 137A",
    "prereq_text": "Introduction to electric power and renewable energy (ELENG 108)",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Introduction to electric power"
-     },
-     {
-      "type": "course",
-      "code": "ELENG 108",
-      "concurrent": false,
-      "min_grade": null
-     }
-    ]
+    "type": "course",
+    "code": "ELENG 108",
+    "concurrent": false,
+    "min_grade": null
    },
    "source": "words",
    "ambiguous": false,
@@ -31401,9 +31403,19 @@
    "code": "ELENG 198",
    "prereq_text": "2.0 GPA or better; 60 units completed",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "2.0 GPA"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "2.0 GPA"
+     },
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "60 units completed"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -32148,7 +32160,7 @@
    "requires": {
     "type": "condition",
     "kind": "standing",
-    "text": "Completion of 60 units"
+    "text": "60 units"
    },
    "source": "parser",
    "ambiguous": false,
@@ -32663,8 +32675,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -34050,22 +34062,8 @@
   {
    "code": "ENVDES 10",
    "prereq_text": "None. Open to all undergraduates in the College of Environmental Design and other colleges and majors",
-   "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "None"
-     },
-     {
-      "type": "condition",
-      "kind": "restriction",
-      "text": "Open to all undergraduates in the College of Environmental Design and other colleges and majors"
-     }
-    ]
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -37125,32 +37123,9 @@
    "code": "ESPM 109A",
    "prereq_text": "ESPM 109A, ESPM 109B, ESPM 109C, ESPM 109D and 109E must be taken at the same time as a study abroad program. Restrictions",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "course",
-      "code": "ESPM 109B",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ESPM 109C",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ESPM 109D",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "study abroad program"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "study abroad program"
    },
    "source": "parser",
    "ambiguous": false,
@@ -37181,13 +37156,14 @@
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "study abroad program"
+      "type": "course",
+      "code": "ESPM 109E",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -37195,32 +37171,9 @@
    "code": "ESPM 109C",
    "prereq_text": "ESPM 109A, ESPM 109B, ESPM 109C, ESPM 109D and 109E must be taken at the same time as a study abroad program",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "course",
-      "code": "ESPM 109A",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ESPM 109B",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ESPM 109D",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "study abroad program"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "study abroad program"
    },
    "source": "parser",
    "ambiguous": false,
@@ -38384,7 +38337,7 @@
       "type": "course",
       "code": "ESPM H175A",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "condition",
@@ -39976,8 +39929,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -40530,12 +40483,34 @@
    "code": "FILM 193",
    "prereq_text": "Completion of R1A and R1B or equivalent",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Completion of R1A and R1B or equivalent"
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "FILM R1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "FILM R1B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -43295,13 +43270,19 @@
       "min_grade": null
      },
      {
+      "type": "course",
+      "code": "EPS 117",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -43878,8 +43859,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -47339,19 +47320,14 @@
     "items": [
      {
       "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "kind": "other",
+      "text": "UC Entry Level Writing Requirement"
      },
      {
       "type": "course",
       "code": "ENGLISH 1A",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "equivalent"
      }
     ]
    },
@@ -51936,36 +51912,46 @@
    "code": "INDENG 145",
    "prereq_text": "IndEng 162, IndEng 169 and either IndEng 173 Or IndEng 172 (or equivalent introductory courses in mathematical programming and probability). Familiarity with algorithm design and mathematical maturity recommended",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "INDENG 162",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "INDENG 169",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "INDENG 172",
+        "code": "INDENG 162",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "INDENG 173",
+        "code": "INDENG 169",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "INDENG 172",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "INDENG 173",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "or equivalent"
      }
     ]
    },
@@ -52088,22 +52074,37 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "INDENG 160",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "INDENG 162",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "INDENG 172",
-      "concurrent": true,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "INDENG 160",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "INDENG 162",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "INDENG 172",
+          "concurrent": true,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "or equivalent"
+       }
+      ]
      },
      {
       "type": "course",
@@ -52319,38 +52320,10 @@
   {
    "code": "INDENG 173",
    "prereq_text": "Students should have taken a probability course, such as STAT 134 or IND ENG 172, and should have programming experience in Matlab or Python",
-   "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Students should have taken a probability course"
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "STAT 134",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "INDENG 172",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
-     }
-    ]
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
-   "unparsed": [
-    "such as STAT 134"
-   ]
+   "unparsed": []
   },
   {
    "code": "INDENG 174",
@@ -52613,21 +52586,10 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "INDONES 1A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MALAYI 1A",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "INDONES 1A",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -52671,33 +52633,10 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "INDONES 1B",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "INDONES 1A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MALAYI 1A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MALAYI 1B",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "INDONES 1B",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -52706,7 +52645,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -52965,19 +52904,9 @@
    "code": "INTEGBI 31",
    "prereq_text": "Open to all students; designed for those not specializing in biology",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "restriction",
-      "text": "Open to all students"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "designed for those not specializing in biology"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "designed for those not specializing in biology"
    },
    "source": "parser",
    "ambiguous": false,
@@ -54070,7 +53999,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "Completion of biological prerequisites for the major and one of the following: 110 or a course in animal organismal physiology INTEGBI 132, 138, 140, 148, or MCELLBI 160"
+    "text": "Completion of biological prerequisites for the major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -54907,9 +54836,20 @@
    "code": "INTEGBI 192",
    "prereq_text": "This course must initially be taken concurrently with IB 193 (Practical Pedagogy: Becoming an Effective Instructor in Biology). Subsequently, IB 192 can be taken in additional semesters without also enrolling in IB 193",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "This course must initially be INTEGBI 193 (Practical Pedagogy: Becoming an Effective Instructor in Biology)"
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "INTEGBI 193",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Subsequently"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -54918,12 +54858,8 @@
   {
    "code": "INTEGBI 193",
    "prereq_text": "This course is a pre-requisite to IB 192 (Applied Pedagogy in Integrative Biology) but may be taken concurrently with that course",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "This course is a pre-requisite to INTEGBI 192 (Applied Pedagogy in Integrative Biology) but that course"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -55534,8 +55470,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -56077,7 +56013,7 @@
     "concurrent": false,
     "min_grade": null
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -56214,23 +56150,29 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Japan 10B"
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "CHINESE 100B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHINESE 100B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "JAPAN 10B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
         "type": "condition",
         "kind": "other",
-        "text": "equivalents"
+        "text": "or equivalent"
        }
       ]
      },
@@ -56242,7 +56184,7 @@
     ]
    },
    "source": "mixed",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -56604,7 +56546,7 @@
     "concurrent": false,
     "min_grade": null
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -60713,23 +60655,33 @@
    "code": "LINGUIS 154",
    "prereq_text": "LING 100 or LING 5; or similar training in basic linguistics and prior consent of the instructor",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "LINGUIS 100",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "LINGUIS 100",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "LINGUIS 5",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "LINGUIS 5",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -61886,20 +61838,10 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "previously 1B or N1B"
-       },
-       {
-        "type": "course",
-        "code": "MATH 52",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 52",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "course",
@@ -61951,31 +61893,10 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "condition",
-          "kind": "other",
-          "text": "previously known as MATH 1B"
-         },
-         {
-          "type": "course",
-          "code": "MATH N1B",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "MATH 52",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 52",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "course",
@@ -62202,41 +62123,24 @@
    "code": "MATH 110",
    "prereq_text": "54, or 56, or a course with equivalent linear algebra content. 55, or 74, or an equivalent exposure to proofs is recommended",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": false,
+      "min_grade": null
      },
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 55",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 74",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "a course with equivalent linear algebra content"
      }
     ]
    },
@@ -62753,10 +62657,20 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MATH 104",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 104",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -63174,13 +63088,9 @@
   {
    "code": "MATSCI 45",
    "prereq_text": "Students should have completed high school AP or honors chemistry and physics",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Students should have completed high school AP"
-   },
-   "source": "parser",
-   "ambiguous": true,
+   "requires": null,
+   "source": "none",
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -63638,6 +63548,11 @@
         "code": "CIVENG C30",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
        }
       ]
      },
@@ -63655,6 +63570,11 @@
         "code": "CIVENG C30",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
        }
       ]
      }
@@ -64134,7 +64054,7 @@
       "type": "course",
       "code": "BIOLOGY 1A",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "or",
@@ -65362,7 +65282,7 @@
       "type": "course",
       "code": "BIOLOGY 1A",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "condition",
@@ -65917,7 +65837,7 @@
     "items": [
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "restriction",
       "text": "Senior honors status"
      },
      {
@@ -65939,7 +65859,7 @@
     "items": [
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "restriction",
       "text": "Senior honors status"
      },
      {
@@ -67002,7 +66922,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "Linear algebra (such as MATH 110)"
+      "text": "Linear algebra"
      },
      {
       "type": "course",
@@ -68173,10 +68093,20 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MECENG 132",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MECENG 132",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "similar introductory experience regarding feedback control systems"
+       }
+      ]
      },
      {
       "type": "or",
@@ -68221,10 +68151,20 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MECENG 132",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MECENG 132",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "similar introductory experience regarding feedback control systems"
+       }
+      ]
      },
      {
       "type": "or",
@@ -69154,8 +69094,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -70660,19 +70600,9 @@
    "code": "MUSIC R1B",
    "prereq_text": "UC Entry Level Writing Requirement and 1A or equivalent",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "equivalent"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "UC Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": true,
@@ -72329,10 +72259,20 @@
    "code": "MUSIC 162",
    "prereq_text": "160 or consent of instructor; 152 and 156 recommended",
    "requires": {
-    "type": "course",
-    "code": "MUSIC 160",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSIC 160",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
    },
    "source": "words",
    "ambiguous": false,
@@ -73200,8 +73140,8 @@
    "prereq_text": "Satisfaction of UC Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of UC Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -73556,7 +73496,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "completion of 1A-1B"
+      "text": "1A-1B"
      }
     ]
    },
@@ -74313,23 +74253,33 @@
    "code": "NEU 110",
    "prereq_text": "BIOLOGY 1A and BIOLOGY 1AL with minimum grades of C- (or equivalent courses)",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "BIOLOGY 1A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOLOGY 1AL",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "BIOLOGY 1A",
+        "concurrent": false,
+        "min_grade": "C-"
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIOLOGY 1AL",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "other",
+      "text": "or equivalent"
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -74635,13 +74585,13 @@
       "type": "course",
       "code": "NEU 100A",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "NEU 100B",
       "concurrent": true,
-      "min_grade": null
+      "min_grade": "C-"
      }
     ]
    },
@@ -74968,7 +74918,7 @@
     "items": [
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "restriction",
       "text": "Senior honors status"
      },
      {
@@ -74990,7 +74940,7 @@
     "items": [
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "restriction",
       "text": "Senior honors status"
      },
      {
@@ -79163,10 +79113,20 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 52",
-      "concurrent": true,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 52",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "Passed"
+       }
+      ]
      }
     ]
    },
@@ -81035,6 +80995,11 @@
         "code": "MATH 54",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "or equivalent"
        }
       ]
      },
@@ -81690,7 +81655,7 @@
       "type": "course",
       "code": "BIOLOGY 1A",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "condition",
@@ -85393,7 +85358,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "Completion of biological prerequisites for the major and one of the following: 110 or a course in animal organismal physiology INTEGBI 132, 138, 140, 148, or MCELLBI 160"
+    "text": "Completion of biological prerequisites for the major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -85823,44 +85788,15 @@
       "text": "lower-division"
      },
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "PSYCH C19",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "MCELLBI C62",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "condition",
-          "kind": "other",
-          "text": "L"
-         }
-        ]
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "S C30T"
-       }
-      ]
+      "type": "condition",
+      "kind": "other",
+      "text": "neuroscience course"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
-   "unparsed": [
-    "such as PSYCH C19"
-   ]
+   "ambiguous": false,
+   "unparsed": []
   },
   {
    "code": "PSYCH N134",
@@ -86254,13 +86190,8 @@
   {
    "code": "PSYCH 170",
    "prereq_text": "Students should have taken Psychology 1 before taking this course",
-   "requires": {
-    "type": "course",
-    "code": "PSYCH 1",
-    "concurrent": false,
-    "min_grade": null
-   },
-   "source": "structured",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -87107,8 +87038,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -88288,7 +88219,7 @@
      },
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "exam",
       "text": "placement assessment"
      }
     ]
@@ -88466,7 +88397,7 @@
      },
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "exam",
       "text": "placement assessment"
      }
     ]
@@ -88725,7 +88656,7 @@
      },
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "exam",
       "text": "placement assessment"
      }
     ]
@@ -88874,8 +88805,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -89206,8 +89137,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -89569,8 +89500,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -89887,8 +89818,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -94069,8 +94000,8 @@
    "prereq_text": "Satisfaction of the Entry Level Writing Requirement",
    "requires": {
     "type": "condition",
-    "kind": "exam",
-    "text": "Entry Level Writing Requirement"
+    "kind": "other",
+    "text": "Satisfaction of the Entry Level Writing Requirement"
    },
    "source": "parser",
    "ambiguous": false,
@@ -95639,11 +95570,6 @@
         "code": "STAT 20",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
@@ -95654,60 +95580,55 @@
         "type": "course",
         "code": "COMPSCI 61A",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "DATA C88C",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "ENGIN 7",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
      {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 110",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ELENG 66",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 110",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ELENG 66",
-        "concurrent": true,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -95718,14 +95639,14 @@
         "type": "condition",
         "kind": "other",
         "text": "equivalent linear algebra ("
-       },
-       {
-        "type": "course",
-        "code": "DATA C100",
-        "concurrent": true,
-        "min_grade": null
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "DATA C100",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -95745,63 +95666,48 @@
       "type": "or",
       "items": [
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "or",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 54",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "MATH 56",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "MATH 110",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "STAT 89A",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 89",
-            "concurrent": false,
-            "min_grade": "C-"
-           },
-           {
-            "type": "course",
-            "code": "ELENG 64",
-            "concurrent": false,
-            "min_grade": "C-"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ELENG 66",
-          "concurrent": false,
-          "min_grade": "C-"
-         }
-        ]
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": false,
+        "min_grade": "C-"
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "STAT 89A",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 89",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 64",
+        "concurrent": false,
+        "min_grade": "C-"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "ELENG 66",
+      "concurrent": false,
+      "min_grade": "C-"
      },
      {
       "type": "or",
@@ -95823,53 +95729,48 @@
         "code": "COMPSCI C100",
         "concurrent": false,
         "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "EECS 126",
+      "concurrent": false,
+      "min_grade": "C-"
      },
      {
       "type": "or",
       "items": [
        {
         "type": "course",
-        "code": "EECS 126",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
         "code": "DATA C140",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C140",
         "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "STAT 134",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "IndEng 172"
-       },
-       {
-        "type": "course",
-        "code": "MATH 106",
-        "concurrent": false,
         "min_grade": "C-"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "IndEng 172"
+     },
+     {
+      "type": "course",
+      "code": "MATH 106",
+      "concurrent": false,
+      "min_grade": "C-"
      }
     ]
    },
@@ -96062,25 +95963,25 @@
         "type": "course",
         "code": "DATA C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "COMPSCI C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "INFO C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "STAT C8",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "and",
@@ -96115,11 +96016,6 @@
           ]
          }
         ]
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Pass"
        }
       ]
      },
@@ -96151,26 +96047,26 @@
       ]
      },
      {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 56",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ELENG 64",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 56",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ELENG 64",
-        "concurrent": true,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "MATH 110",
@@ -96183,6 +96079,11 @@
         "text": "equivalent linear algebra ("
        }
       ]
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "required if completed prior to enrollment in DATA C140"
      }
     ]
    },
@@ -96816,32 +96717,22 @@
    "code": "TAGALG 100A",
    "prereq_text": "1A-1B, or consent of instructor; 100A or consent of instructor is a prerequisite for 100B",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
+      "type": "and",
       "items": [
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "course",
-          "code": "TAGALG 1A",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "TAGALG 1B",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "TAGALG 1A",
+        "concurrent": false,
+        "min_grade": null
        },
        {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
+        "type": "course",
+        "code": "TAGALG 1B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -96969,20 +96860,30 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "THAI 1A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "THAI 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "(Beginning Introductory Thai)"
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "text": "Ability to speak some Thai"
      }
     ]
    },
@@ -97010,14 +96911,30 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "THAI 100A (Lower Intermediate Thai)"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "THAI 100A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Ability to read descriptive articles"
      }
     ]
    },
@@ -97070,9 +96987,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "or",
@@ -98331,9 +98258,19 @@
    "code": "THEATER H195A",
    "prereq_text": "Honors status in the Department of Theater, Dance, and Performance Studies. Theater production projects also require 60 and 162; dance production projects also require 60 and 146B",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Honors status in the Department of Theater"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Honors status in the Department of Theater"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Dance"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -98347,8 +98284,14 @@
     "items": [
      {
       "type": "condition",
-      "kind": "other",
+      "kind": "restriction",
       "text": "Honors status in the Department of Dramatic Art"
+     },
+     {
+      "type": "course",
+      "code": "THEATER H195A",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -101071,21 +101014,10 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "URDU 1A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "HINURD 2A",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "URDU 1A",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -101118,7 +101050,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -101636,14 +101568,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Successful completion of R_A course"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -101689,7 +101626,7 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Analytical Writing Placement Exam"
+      "text": "UC Analytical Writing Placement Exam"
      },
      {
       "type": "condition",
@@ -101710,8 +101647,8 @@
     "items": [
      {
       "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "kind": "other",
+      "text": "Satisfaction of the Entry Level Writing Requirement"
      },
      {
       "type": "condition",
@@ -101731,9 +101668,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "or",
@@ -101842,8 +101789,8 @@
     "items": [
      {
       "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "kind": "other",
+      "text": "Satisfaction of the Entry Level Writing Requirement"
      },
      {
       "type": "condition",
@@ -101863,14 +101810,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Successful completion of R_A course"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -102055,7 +102007,7 @@
    "requires": {
     "type": "condition",
     "kind": "restriction",
-    "text": "Open to all FPF students: designed for those not specializing in biology"
+    "text": "restricted to first semester first-year students participating in the Fall Program for First Semester (FPF)"
    },
    "source": "parser",
    "ambiguous": false,
@@ -102365,9 +102317,19 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "type": "or",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "UC Entry Level Writing Requirement"
+       },
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "UC Analytical Writing Placement Exam"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -102400,8 +102362,8 @@
     "items": [
      {
       "type": "condition",
-      "kind": "exam",
-      "text": "Entry Level Writing Requirement"
+      "kind": "other",
+      "text": "Satisfaction of the Entry Level Writing Requirement"
      },
      {
       "type": "condition",
