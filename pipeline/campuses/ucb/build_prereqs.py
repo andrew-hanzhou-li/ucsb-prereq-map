@@ -93,6 +93,19 @@ SUBJECT_NAMES = {
     "Global Studies": "GLOBAL", "Letters and Science": "LS", "Social Welfare": "SOCWEL",
     "History of Art": "HISTART", "Art History": "HISTART", "TNTEGBI": "INTEGBI",
     "Chemical and Biomolecular Engineering": "CHMENG", "Japan": "JAPAN",
+    "Portuguese": "PORTUG", "Undergraduate Business Administration": "UGBA", "Environmental Economics and Policy": "ENVECON",
+    "Environmental Science Policy and Management": "ESPM", "Filipino": "FILIPN", "South Asian": "SASIAN",
+    "Southeast Asian": "SEASIAN", "Civil and Environmental Engineering": "CIVENG", "Cog Sci": "COGSCI",
+    "Egyptian": "EGYPT", "Physical Education": "PHYSED", "Armenian": "ARMENI", "Cuneiform": "CUNEIF",
+    "Earth and Planetary Sciences": "EPS", "Film and Media": "FILM", "Hungarian": "HUNGARI", "Icelandic": "ICELAND",
+    "Italian Studies": "ITALIAN", "Mongolian": "MONGOLN", "Nutritional Science and Toxicology": "NUSCTX",
+    "Sanskrit": "SANSKR", "Norwegian": "NORWEGN", "Vietnamese": "VIETNMS", "Media Studies": "MEDIAST",
+    "Mat Sci": "MATSCI", "Hindi": "HINDI", "Urdu": "URDU", "Tamil": "TAMIL", "Punjabi": "PUNJABI", "Bengali": "BANGLA",
+    "Swedish": "SWEDISH", "Danish": "DANISH", "Finnish": "FINNISH", "Polish": "POLISH", "Czech": "CZECH",
+    "Ukrainian": "UKRAINI", "Bulgarian": "BULGARI", "Yiddish": "YIDDISH", "Tibetan": "TIBETAN", "Thai": "THAI",
+    "Indonesian": "INDONES", "Khmer": "KHMER", "Tagalog": "TAGALG", "Catalan": "CATALAN", "Dutch": "DUTCH",
+    "Russian": "RUSSIAN", "Slavic": "SLAVIC", "Religious Studies": "RELIGST", "American Studies": "AMERSTD",
+    "Peace and Conflict Studies": "PACS", "Dramatic Art": "THEATER", "Theater, Dance, and Performance Studies": "THEATER",
     "Elementary Modern Greek": "MDGRK", "International and Area Studies": "IAS", "Modern Greek": "MDGRK",
     "BIO ENG": "BIOENG", "MEC ENG": "MECENG", "CIV ENG": "CIVENG", "NUC ENG": "NUCENG", "EL ENG": "ELENG",
     "CHM ENG": "CHMENG", "CHEM ENG": "CHMENG", "IND ENG": "INDENG", "MAT SCI": "MATSCI", "COMP SCI": "COMPSCI",
@@ -109,7 +122,7 @@ EXTRA_RULES = [
     ("restriction", r"(?i:(?:^|(?<=[.;]\s))[A-Z][\w' ,&-]{2,60}?\s+majors?(?:\s+(?:or|and)\s+minors?)?\s*(?=\.?\s*$|[.;]))"),
     ("consent", r"(?i:\b(?:consent|permission|approval)\s+of\s+(?:the\s+)?(?:instructor|department|director|faculty\s+sponsor|"
                 r"faculty\s+(?:member|advisor|adviser)|major\s+advis[eo]r|program\s+director)(?:\s+(?:and|or)\s+(?:the\s+)?"
-                r"(?:instructor|department|director|advis[eo]r))?(?:\s+(?:is\s+)?required)?)"),
+                r"(?:instructor|department|director|(?:major\s+)?advis[eo]r))?(?:\s+(?:is\s+)?required)?)"),
     ("consent", r"(?i:\b(?:instructor|departmental|department)\s+(?:consent|permission|approval)(?:\s+(?:is\s+)?required)?)"),
     ("consent", r"(?i:\binstructor[\u2019']s\s+(?:consent|permission|approval))"),
     ("standing", r"(?i:\b(?:upper|lower)[\s-]+division(?:\s+or\s+graduate)?\s+(?:standing|status)(?:\s+in\s+[a-z ]+?(?=\s*(?:,|;|\.|$|\s+or\s+(?:the\s+)?(?:consent|permission))))?)"),
@@ -127,6 +140,11 @@ EXTRA_RULES = [
     ("restriction", r"(?i:\b(?:senior\s+)?honors\s+(?:standing|status)(?:\s+in\s+[^,;.]*)?)"),
     ("other", r"(?i:\bcompletion\s+of\s+(?:the\s+)?[\w ]{0,30}?prerequisites\s+for\s+the\s+major)"),
     ("standing", r"(?i:\b\d+\s+(?:semester\s+)?units\s+completed\b)"),
+    ("exam", r"(?i:\bdepartmental\s+placement\b(?:\s+(?:exam|test|assessment))?)"),
+    ("restriction", r"(?i:\b(?:senior\s+)?honors\s+candidates?(?:\s+only)?\b)"),
+    ("restriction", r"(?i:\bfor\s+students\s+majoring\s+in\b[^;.]*)"),
+    ("restriction", r"(?i:(?:^|(?<=[.;]\s))[A-Z][\w' &-]{2,40}?\s+majors?(?=\s+or\s+(?:§|(?:the\s+)?(?:consent|permission))))"),
+    ("other", r"(?i:\b(?:(?:with\s+)?(?:a\s+)?(?:minimum\s+)?(?:overall\s+|cumulative\s+|major\s+)?(?:GPA\s+of\s+(?:at\s+least\s+)?\d\.\d+|\d\.\d+\s+(?:overall\s+|cumulative\s+|major\s+)?GPA))(?:\s+or\s+(?:higher|better|above))?)"),
     ("restriction", r"(?i:\b(?:[\w-]+\s+)?students\s+are\s+not\s+permitted\s+to\s+enroll[^;.]*)"),
     ("restriction", r"(?i:\bstudents\s+must\s+be\s+(?:in|enrolled\s+in|admitted\s+to|accepted\s+(?:in|into))\b[^;.]*)"),
     ("restriction", r"(?i:\benrollment\s+requires\s+admission\s+(?:in|into|to)\b[^;.]*)"),
@@ -148,7 +166,9 @@ ADVICE = re.compile(r"(?i)\b(?:recommended|recommend|helpful|preferred|suggested
                     r"not\s+required|is\s+not\s+(?:a\s+)?prerequisite|useful|desirable|advised|"
                     r"no\s+previous|assumed|priority|preferably|should\s+take|primarily\s+for|suitable\s+(?:also\s+)?for|"
                     r"(?:has|have)\s+no\s+pre-?requisites?|pairs\s+well|ideally|should\s+be\s+comfortable|preferentially|"
-                    r"students\s+may\s+take\s+more\s+than|should\s+have\s+(?:taken|completed)|need\s+not\s+be\s+taken)\b")
+                    r"students\s+may\s+take\s+more\s+than|should\s+have\s+(?:taken|completed)|need\s+not\s+be\s+taken|"
+                    r"open\s+to\s+both|generally\s+expected|designed\s+for|exceptions?|should\s+enroll|"
+                    r"(?:are|is)\s+no\s+(?:specific\s+)?pre-?requisites?)\b")
 # Weaker advice: "familiarity with", "background in", "knowledge of" are advice
 # unless the sentence also asks for something ("… and consent of instructor").
 WEAK_ADVICE = re.compile(r"(?i)\b(?:familiarity|at\s+the\s+level\s+of|background\s+in|knowledge\s+of|"
@@ -204,6 +224,17 @@ def tidy(text):
     text = re.sub(r"(?i),?\s+or\s+(?:a\s+)?pass(?:ed)?(?:\s+\(P\))?(?:\s+or\s+higher)?\b", "", text)
     # "successful completion of H195A": the course.
     text = re.sub(r"(?i)\b(?:successful\s+)?completion\s+of\s+(?=[CHNRSW]?\d)", "", text)
+    # "(students with major GPA of 3.50 or better …)": who the restriction means.
+    text = re.sub(r"(?i)\s*\(\s*(?:i\.e\.,?\s*)?students\s+with\s+[^()]*\)", "", text)
+    # "You must have taken Data C8 or be concurrently enrolled in Data C8 to take this course":
+    # the course, which may be taken at the same time.
+    text = re.sub(r"(?i)\b(?:you\s+|students\s+)?must\s+have\s+(?:taken|completed|passed)\s+(.+?)\s+or\s+be\s+concurrently\s+enrolled\s+in\s+\1\b",
+                  r"\1 (may be taken concurrently)", text)
+    text = re.sub(r"(?i)\b(?:you\s+|students\s+)?must\s+(?:have\s+(?:taken|completed|passed)|complete|pass)\s+(?=[A-Z]|[CHNRSW]?\d)", "", text)
+    # "… in order to enroll in H195B", "… to take this course": which course, not a requirement.
+    text = re.sub(r"(?i)(?<!permitted)(?<!allowed)(?<!eligible)(?<!able)\s+(?:in\s+order\s+)?to\s+(?:take|enroll\s+in)\s+(?:this\s+(?:course|class)|(?:[A-Z]{2,}\s+)?[CHNRSW]?\d+[A-Z]*)\b", "", text)
+    # "or co-enrollment in CHEM 1A": that course, at the same time.
+    text = re.sub(r"(?i)\bco-?enrollment\s+in\s+((?:[A-Z]{2,}\s+)?[CHNRSW]?\d+[A-Z]*)", r"\1 (may be taken concurrently)", text)
     # "E7": Engineering 7.
     text = re.sub(r"\bE(\d{1,3}[A-Z]?)\b", r"ENGIN \1", text)
     # "Physics 7A, 7B, 7C or consent of instructor": a series (one number, its
@@ -293,6 +324,9 @@ def requirement_sentences(text):
     sentences = [s for s in sentences if not re.match(r"(?i)\s*(?:none\.?\s*$|open\s+to\s+all\b)", s)]
     # (Nor "ARABIC 1A is a prerequisite to ARABIC 1B": that's the next course's requirement.)
     sentences = [s for s in sentences if not re.search(r"(?i)\bis\s+a\s+pre-?requisite\s+(?:to|for)\b", s)]
+    # (A sentence that opens with background words is advice, even with courses in it:
+    # "Familiarity with linear algebra at the level of ELENG 64 or Math 54.")
+    sentences = [s for s in sentences if not re.match(r"(?i)\s*(?:some\s+|basic\s+|prior\s+)?(?:familiarity|background|experience|exposure|knowledge|understanding)\b", s)]
     kept = [s.strip() for s in sentences if s.strip() and not ADVICE.search(s)
             and not (WEAK_ADVICE.search(s) and not ASKS.search(s) and not re.search(r"\d", s)
                      and not re.match(r"(?i)and\s", s.strip()))]
@@ -464,6 +498,7 @@ def main():
                     # (The rule's notes finish its words: "ARABIC 1A" + "Minimum grade of
                     # C- or with the consent of the instructor.")
                     notes = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", rule.get("notes") or "")).strip()
+                    separate_notes = notes if notes and not re.match(r"(?i)\s*(?:with|minimum|min\.?|or|and|grade)\b", notes) else ""
                     if notes and words and not sentence_words and re.match(r"(?i)\s*(?:with|minimum|min\.?|or|and|grade)\b", notes):
                         words = words.rstrip(". ") + " " + notes[0].lower() + notes[1:]
                     if words:
@@ -485,6 +520,9 @@ def main():
                         # the rule's grouping is the safer one.)
                         if rule["condition"] == "completedAllOf" and stored is not None and not has_or(stored) \
                                 and courses_as_choices(read):
+                            read_codes = set()
+                        # (And a rule stored as "one of" these courses, read as all of them: "1, Biology 1B".)
+                        if rule["condition"] == "completedAnyOf" and len(known) > 1 and read is not None and not has_or(read):
                             read_codes = set()
                         # (When the words name the same courses as the rule but mix "and" and
                         # "or" with no punctuation, the rule's own grouping is the safer reading.)
@@ -542,6 +580,13 @@ def main():
                         sources.add("parser")
                         unparsed += result["unparsed"]
                         ambiguous = ambiguous or result["ambiguous"]
+                if node is not None and rule.get("condition") in ("completedAllOf", "completedAnyOf") and separate_notes:
+                    # (A note of its own: "INTEGBI 132 may be taken concurrently.", "For students
+                    # majoring in chemistry …": its marks and conditions apply to the rule.)
+                    concurrent_scope(node, separate_notes, parser, course["code"])
+                    noted = parser.parse(requirement_sentences(separate_notes))["requires"] if requirement_sentences(separate_notes) else None
+                    if noted is not None and not all_codes(noted) and conditions_only(noted, ("restriction", "consent", "standing")):
+                        node = combine("and", [node, noted])
                 if node is not None:
                     if block.get("type") == "Corequisite":
                         mark_concurrent(node, None)
@@ -573,6 +618,14 @@ def only_courses(node, keep):
         items = [i for i in (only_courses(x, keep) for x in node["items"]) if i is not None]
         return combine(node["type"], items) if items else None
     return node
+
+
+def conditions_only(node, kinds):
+    if node["type"] == "condition":
+        return node.get("kind") in kinds
+    if node["type"] in ("and", "or"):
+        return all(conditions_only(i, kinds) for i in node["items"])
+    return False
 
 
 def has_or(node):
