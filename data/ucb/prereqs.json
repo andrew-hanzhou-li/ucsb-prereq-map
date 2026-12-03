@@ -8512,46 +8512,60 @@
      },
      {
       "type": "course",
-      "code": "PHYSICS 5A",
+      "code": "MATH 1B",
       "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 5B",
-      "concurrent": true,
       "min_grade": null
      },
      {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 5BL",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PHYSICS 7A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "concurrent": true,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 7B",
-      "concurrent": true,
-      "min_grade": null
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
-   "unparsed": [
-    "MATH 1A -1B"
-   ]
+   "ambiguous": false,
+   "unparsed": []
   },
   {
    "code": "ASTRON 7AB",
@@ -8595,50 +8609,72 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 5A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 5B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 5BL",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 5C",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 5CL",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5CL",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PHYSICS 7ABC",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -100577,23 +100613,33 @@
    "code": "URDU 100B",
    "prereq_text": "Successful completion of URDU 1A - 1B (formerly HINURD 2A-2B) or permission by the instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "URDU 1A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "URDU 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "URDU 1B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "URDU 1B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "other",
+      "text": "permission by the instructor"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },

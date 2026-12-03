@@ -253,6 +253,25 @@ def tidy(text):
                   lambda m: " and ".join(m.group(1) + x for x in [m.group(2)] + re.findall(r"[A-Z]", m.group(3))), text)
     # "Computer Science C8/Statistics C8": one course or the other.
     text = re.sub(r"\b([CHNRSW]?\d+[A-Z]*)/(?=[A-Za-z][A-Za-z ]+?\s[CHNRSW]?\d)", r"\1 or ", text)
+    # "Physics 7ABC": the series 7A, 7B and 7C.
+    text = re.sub(r"\b(\d+)([A-Z])([A-Z])([A-Z])\b",
+                  lambda m: ", ".join(m.group(1) + x for x in m.groups()[1:])
+                  if ord(m.group(3)) == ord(m.group(2)) + 1 and ord(m.group(4)) == ord(m.group(3)) + 1 else m.group(0), text)
+    # "Math 1A -1B": a range, with a stray space.
+    text = re.sub(r"\b(\d+[A-Z]+)\s+-\s*(\d+[A-Z]+)\b", r"\1-\2", text)
+    # "Physics 5A, 5B/5BL or Physics 7A/B": one series (a course and its lab
+    # together) or the other.
+    def series(side):
+        out = []
+        for part in re.split(r",\s*", side):
+            first, *rest = part.split("/")
+            number = re.match(r"[CHNRSW]?\d+", first).group(0)
+            out += [first] + [r if re.match(r"[CHNRSW]?\d", r) else number + r for r in rest]
+        return " and ".join(out)
+    one = r"[CHNRSW]?\d+[A-Z]*(?:/(?:[CHNRSW]?\d+)?[A-Z]+)*"
+    text = re.sub(r"\b([A-Z][a-z]+)\s+(" + one + r"(?:,\s*" + one + r")+)\s+or\s+(?:\1\s+)?(" + one + r"(?:,\s*" + one + r")*)\b",
+                  lambda m: "((%s %s) or (%s %s))" % (m.group(1), series(m.group(2)), m.group(1), series(m.group(3)))
+                  if "/" in m.group(0) else m.group(0), text)
     # "Physics 5A, 5B, 5C or 7A, 7B, 7C": one series or the other.
     # (A subject just before goes inside: "Physics 5A, 5B, 5C or 7A, 7B, 7C and 110A".)
     text = re.sub(r"(?:\b([A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]*){0,2})\s+)?\b([CHNRSW]?\d+[A-Z]*(?:,\s*[CHNRSW]?\d+[A-Z]*)+)\s+or\s+([CHNRSW]?\d+[A-Z]*(?:,\s*[CHNRSW]?\d+[A-Z]*)+)\b",

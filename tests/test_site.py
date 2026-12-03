@@ -185,8 +185,8 @@ def check_campuses(p):
     check("campus: a first visit shows the campus screen",
           page.is_visible("#campus-screen") and not page.is_visible(".layout"))
     check("campus: all nine campuses are listed, and only ready ones are links",
-          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 3)
-    page.keyboard.press("1")                 # Berkeley: not ready
+          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 4)
+    page.keyboard.press("2")                 # Davis: not ready
     page.wait_for_timeout(300)
     check("campus: a key for a campus that isn't ready does nothing", page.evaluate("location.hash") == "")
     page.keyboard.press("8")                 # Santa Barbara
@@ -257,10 +257,10 @@ def check_campuses(p):
     page.wait_for_function("currentView === 'plan'", timeout=15000)
     check("campus: an old plan link opens the plan", page.evaluate("location.hash") == "#ucsb/plan/economics-ba")
 
-    page.goto(SITE + "#ucb/")
+    page.goto(SITE + "#ucd/")
     page.wait_for_timeout(800)
     check("campus: a campus that isn't ready shows the campus screen with a note",
-          page.is_visible("#campus-screen") and "Berkeley" in page.inner_text("#campus-note"))
+          page.is_visible("#campus-screen") and "Davis" in page.inner_text("#campus-note"))
     check("campus: ...and isn't remembered", page.evaluate("localStorage.getItem('prereq.campus')") == "ucsb")
     check("campus: no JavaScript errors", not page.errors, page.errors)
     page.close()
@@ -298,11 +298,12 @@ def check_campuses(p):
     ucsd.wait_for_timeout(400)
     check("the site is called Stepwise, with its planning line on the campus screen",
           ucsd.inner_text("#home-link") == "Stepwise" and "Plan your degree" in ucsd.inner_text("#campus-line"))
-    check("campus: UC San Diego and UCLA can be picked and say Ready",
-          ucsd.locator(".campus-row a.campus-name").count() == 3 and "Los Angeles" in ucsd.inner_text("#campus-screen") and
+    check("campus: UC Berkeley, UC San Diego and UCLA can be picked and say Ready",
+          ucsd.locator(".campus-row a.campus-name").count() == 4 and "Los Angeles" in ucsd.inner_text("#campus-screen") and
+          "Berkeley" in ucsd.inner_text("#campus-screen") and
           "San Diego" in ucsd.inner_text("#campus-screen") and ucsd.locator(".campus-row.preview").count() == 0)
     # The preview switch, for the next campus with data (a stand-in here).
-    probe = "(() => { const c = campusById('ucb'); c.hasData = true; const r = isReady('ucb'); delete c.hasData; return r; })()"
+    probe = "(() => { const c = campusById('ucd'); c.hasData = true; const r = isReady('ucd'); delete c.hasData; return r; })()"
     check("campus: without ?preview, a campus that's coming next can't be picked", ucsd.evaluate(probe) is False)
     ucsd.goto(SITE + "?preview#campus")
     ucsd.wait_for_timeout(400)
@@ -529,6 +530,49 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
            ucla_progress("japanese-ba", lang, ["JAPAN 100A", "JAPAN 100B", "JAPAN 100C", "JAPAN 100S"])]
     check("ucla: Japanese 100S counts as three language courses, not on top of 100A-C", got == [[5, 5], [3, 5]], got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
+
+    # UC Berkeley: semesters, its majors' choices, and its renumbered courses.
+    ucsd.goto(SITE + "#ucb/plan/computer-science-ba")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id", timeout=20000)
+    ucsd.wait_for_timeout(300)
+    check("ucb: Berkeley opens without ?preview and plans in semesters (Fall, Spring, Summer)",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Spring,Summer" and ucsd.evaluate("TERM_WORD") == "semester")
+
+    def ucb_progress(major, label, courses):
+        ucsd.goto(SITE + "#ucb/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+        return ucsd.evaluate("""([label, courses]) => {
+          plan.placed = {}; plan.electives = []; plan.units = {};
+          let key = null, node = null;
+          graph.major.sections.forEach((s, i) => (function walk(n, k) {
+            if (!node && n.label === label) { key = k; node = n; }
+            (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+          })(s.requirement, 's' + i));
+          if (!node) graph.major.sections.forEach((s, i) => { if (!node && s.name === label) { key = 's' + i; node = s.requirement; } });
+          courses.forEach((c, i) => { plan.placed[c] = '1-' + 'FS'[i % 2]; });
+          const p = withAllocation(() => progress(node, key));
+          return [p.have, p.need];
+        }""", [label, courses])
+
+    # Alternatives the catalog lists as all required are one choice.
+    got = [ucb_progress("engineering-physics-bs", "Physics (one option)", ["PHYSICS 7A", "PHYSICS 7B", "PHYSICS 7C"]),
+           ucb_progress("engineering-physics-bs", "Physics (one option)", ["PHYSICS 7A", "PHYSICS 7B"])]
+    check("ucb: Engineering Physics' physics options: 7A-7C complete it, 7A-7B don't", got[0][0] == got[0][1] and got[1][0] < got[1][1], got)
+    got = ucb_progress("atmospheric-science-ba", "Choose one of the following physics sequences:", ["PHYSICS 7A", "PHYSICS 7B", "PHYSICS 7C"])
+    check("ucb: Atmospheric Science needs one physics sequence, not both", got[0] == got[1], got)
+    # A required core course isn't used up by an "at least 17 units of NUCENG" elective list.
+    core = ["NUCENG 100", "NUCENG 101", "NUCENG 104", "NUCENG 150", "NUCENG 170A"]
+    got = ucb_progress("nuclear-engineering-bs", "Core", core + ["NUCENG 120", "NUCENG 124", "NUCENG 130", "NUCENG 155", "NUCENG 161"])
+    check("ucb: Nuclear Engineering's core counts as core, beside its NUCENG electives", got == [5, 5], got)
+    # Renumbered courses: a requisite that names MATH 1A is met by MATH 51.
+    ucsd.goto(SITE + "#ucb/plan/astrophysics-ba")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('astrophysics-ba')", timeout=20000)
+    ucsd.wait_for_timeout(300)
+    got = ucsd.evaluate("""() => { plan.placed = {'MATH 51': '1-F', 'MATH 52': '1-S', 'PHYSICS 7A': '1-F', 'PHYSICS 7B': '1-S', 'ASTRON 7A': '2-F'}; plan.electives = [];
+                                   return missingPrereqs('ASTRON 7A'); }""")
+    check("ucb: MATH 51 and 52 meet a requisite written as MATH 1A-1B", got == [], got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucb.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)
