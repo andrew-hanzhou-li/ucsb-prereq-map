@@ -114,7 +114,7 @@
 
     <!-- The Plan view (planner.js): settings, then the requirements beside a
          grid of years and quarters. -->
-    <section class="plan-area" id="plan-area" aria-label="Quarter-by-quarter plan" hidden>
+    <section class="plan-area" id="plan-area" aria-label="Term-by-term plan" hidden>
       <div class="plan-tools" id="plan-tools">
         <!-- On phones the settings and the five buttons fold away behind
              these two, so the grid starts near the top (app.js, section 8). -->
@@ -123,10 +123,10 @@
           <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-buttons" aria-label="More plan actions">⋯</button>
         </div>
         <div class="plan-settings" id="plan-settings">
-          <label>First quarter at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
+          <label>First <span class="term-one">quarter</span> at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
           <label><input type="checkbox" id="plan-transfer"> transfer student (start in year 3)</label>
-          <label><input type="checkbox" id="plan-summer"> plan summer quarters</label>
-          <label>up to <input type="number" id="plan-cap" min="4" max="30"> units a quarter</label>
+          <label><input type="checkbox" id="plan-summer"> plan summer <span class="term-word">quarters</span></label>
+          <label>up to <input type="number" id="plan-cap" min="4" max="30"> units a <span class="term-one">quarter</span></label>
         </div>
         <span class="plan-buttons" id="plan-buttons">
           <button type="button" class="text-button" id="plan-import">Read my transcript</button>

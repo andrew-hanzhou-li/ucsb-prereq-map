@@ -50,6 +50,8 @@ const QUARTERS = SEMESTERS ? [
   { key: "S", name: "Spring" },
   { key: "U", name: "Summer" },
 ];
+// "quarter" or "semester", for the plan's wording.
+const TERM_WORD = SEMESTERS ? "semester" : "quarter";
 // The terms a course is assumed to run in when the catalog doesn't say.
 const REGULAR_TERMS = QUARTERS.filter(q => q.key !== "U").map(q => q.name);
 const MAX_YEARS = 8;
@@ -774,8 +776,11 @@ function pooled(node) {
   return courses.length > 0 && courses.filter(i => !nodesById[i.code]).length > courses.length / 2;
 }
 
+// (Preparation and lower-division lists belong in the first years: Auto-fill
+// picks their courses instead of leaving elective slots for years 3 and 4.
+// Berkeley calls them "Lower Division".)
 function slotsAllowed(sectionName) {
-  return !/pre-?major|preparation/i.test(sectionName || "");
+  return !/pre-?major|preparation|lower[- ]division/i.test(sectionName || "");
 }
 
 function requirementCourse(code) {
@@ -929,7 +934,7 @@ function drawGrid() {
       const isNow = slotName(slotId) === now;
       html += '<td class="plan-cell' + (units > plan.cap ? " over" : "") + (isNow ? " now" : "") + '" data-plan-slot="' + slotId + '">' +
               '<span class="cell-name">' + escapeHtml(slotName(slotId)) + "</span>" +
-              (isNow ? '<span class="cell-now">This quarter</span>' : "") +
+              (isNow ? '<span class="cell-now">This ' + TERM_WORD + '</span>' : "") +
               codes.map(chipHtml).join("") + slots.map(electiveChipHtml).join("") +
               (units ? '<span class="cell-units">' + units + " units</span>" : "") + "</td>";
     }
@@ -1031,7 +1036,7 @@ function showElectiveSlot(id) {
   html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + " · " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
   if (slot.repeat) {
-    html += "<p>Another quarter of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
+    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
     const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
@@ -1063,7 +1068,7 @@ function showPlanSummary() {
             " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +
             flagged.map(escapeHtml).join(", ") + ".</p>";
   }
-  html += "<p>Click a course on the left to add it. It goes in the first quarter after its prerequisites, " +
+  html += "<p>Click a course on the left to add it. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
@@ -1234,7 +1239,7 @@ function addCourse(code) {
   const slot = placeCourse(code);
   if (slot) say(code + " goes in " + slotName(slot) + ".");
   else if (!plan.summer && offeredList(code).every(q => q === "Summer")) {
-    say(code + " is only offered in summer. Turn on summer quarters to plan it.");
+    say(code + " is only offered in summer. Turn on summer " + TERM_WORD + "s to plan it.");
   } else say("No room for " + code + " in " + MAX_YEARS + " years.");
   planChanged();
   showPlanCourse(code);

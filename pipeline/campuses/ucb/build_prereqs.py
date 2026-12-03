@@ -246,6 +246,10 @@ def main():
                     if text:
                         result = parser.parse(slashed_subjects(text))
                         node = result["requires"]
+                        # ("ESPM 109A, … 109E must be taken at the same time": together, not before.)
+                        if node is not None and re.search(r"(?i)\b(?:taken|enrolled\s+in)\s+(?:at\s+the\s+same\s+time|"
+                                                          r"concurrently|together|simultaneously)\b", text):
+                            mark_concurrent(node, None)
                         sources.add("parser")
                         unparsed += result["unparsed"]
                         ambiguous = ambiguous or result["ambiguous"]

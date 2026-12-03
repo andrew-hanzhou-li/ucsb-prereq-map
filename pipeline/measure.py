@@ -31,6 +31,9 @@ Each group is split into two sets:
     py pipeline/measure.py --campus ucsd
                                       score UC San Diego's parser on
                                       tests/ucsd_labels.json (same groups)
+    py pipeline/measure.py --campus ucb
+                                      UC Berkeley's requisites (rules and
+                                      words) on tests/ucb_labels.json
 """
 
 import json
@@ -78,6 +81,15 @@ def load_ucla():
     return lambda text, code: build_prereqs.parse(parser, names, extract.split_description(text)[1], code)
 
 
+def load_ucb():
+    """UC Berkeley: most requisites are read from the catalog's structured
+    rules, not from words, so the score is of the whole pipeline's answer
+    (data/ucb/prereqs.json, from build_prereqs.py) for each labeled course."""
+    with open(os.path.join("data", "ucb", "prereqs.json"), encoding="utf-8") as f:
+        answers = {c["code"]: c for c in json.load(f)["courses"]}
+    return lambda text, code: answers.get(code) or {"requires": None}
+
+
 def without_repeats(notation):
     """The same answer written one way: an & inside an & (or | inside |) is
     flattened, and a tag or course repeated inside one & or | is written once
@@ -116,6 +128,9 @@ def main():
     elif campus == "ucla":
         parse = load_ucla()
         labels = "tests/ucla_labels.json"
+    elif campus == "ucb":
+        parse = load_ucb()
+        labels = "tests/ucb_labels.json"
     else:
         ucsb_parser = load_parser()
         parse = lambda text, code: ucsb_parser.parse(text)

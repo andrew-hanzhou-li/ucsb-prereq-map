@@ -37,6 +37,8 @@ import build_majors as shared   # noqa: E402  (pipeline/build_majors.py)
 PROGRAMS = os.path.join("data", "ucb", "raw", "programs.json")
 COURSES = os.path.join("data", "ucb", "raw_courses.json")
 OVERRIDES = os.path.join("data", "ucb", "program_overrides.json")
+TRANSLATED = os.path.join("data", "ucb", "majors_translated.json")   # hand translations of text rules, by rule id
+PROSE_OUT = os.path.join("data", "ucb", "majors_prose.json")         # text rules still to translate
 OUTPUT_DIR = os.path.join("data", "ucb", "programs")
 SITE = "https://undergraduate.catalog.berkeley.edu"
 
@@ -55,6 +57,138 @@ def display_name(program):
         return name + " - Minor"
     degree = DEGREE_SHORT.get(program.get("degree") or "")
     return name + " - " + degree if degree else name
+
+
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "any": 1}
+HEADER = re.compile(r"^(?:Complete|Earn|Select)\s+(?:at\s+least\s+)?(?P<n>\d+|" + "|".join(NUMBER_WORDS) + r")"
+                    r"(?:\s+(?P<units>units|credits))?(?:\s+(?:courses|course))?\s+(?:of|from)(?:\s+the\s+following(?:\s+courses)?)?\s*:\s*",
+                    re.IGNORECASE)
+ANY_RANGE = re.compile(r"^(?:Any\s+(?:(?P<min>\d+)(?:\+|-unit|\+\s*unit)\s*(?:units?\s+)?)?)?(?P<subject>[A-Z][A-Z&]+)\s+"
+                       r"(?:courses\s+numbered\s+)?(?P<lo>[A-Z]{0,2}\d+[A-Z]*)\s*-\s*(?P<hi>[A-Z]{0,2}\d+[A-Z]*)"
+                       r"(?:\s+level)?(?:\s+courses?)?(?:,?\s+(?:not\s+including|excluding)\s+(?P<except>[^.]+))?\.?$")
+COURSE_LINE = re.compile(r"^(?P<subject>[A-Z][A-Z&]+)\s+(?P<number>[A-Z]{0,2}\d+[A-Z]*)$")
+EXCLUDED = re.compile(r"^(?P<subjects>[A-Z][A-Z&]+(?:,\s*(?:and\s+)?[A-Z][A-Z&]+)*(?:,?\s+and\s+[A-Z][A-Z&]+)?)\s+"
+                      r"(?P<numbers>[A-Z]{0,2}\d+[A-Z]*(?:(?:,\s*|\s+and\s+|,\s+and\s+)[A-Z]{0,2}\d+[A-Z]*)*)\s+(?:is|are)\s+excluded\.?$")
+
+
+SUBJECT_WORDS = None
+
+
+def number_list(line, catalog):
+    """"CHMENG 143, 148, 170A" or "Anthropology 1, C100, C103" -> the codes;
+    None unless every number names a course of that subject. Notes in
+    brackets and a "+" ("12B+") are dropped; "1A and 1AL (must take both)"
+    lists both courses."""
+    global SUBJECT_WORDS
+    if SUBJECT_WORDS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("ucb_prereqs", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_prereqs.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        SUBJECT_WORDS = {k.lower(): v for k, v in module.SUBJECT_NAMES.items()}
+    text = re.sub(r"\([^)]*\)", " ", line).replace("+", " ").rstrip(";. ")
+    found = re.match(r"^(?P<subject>[A-Za-z][A-Za-z& ]*?)\s+(?P<numbers>[A-Z]{0,2}\d+[A-Z]*(?:\s*(?:,|and|or|/)\s*[A-Z]{0,2}\d+[A-Z]*)*)$",
+                     re.sub(r"\s+", " ", text).strip())
+    if not found:
+        return None
+    words = found.group("subject").strip()
+    subject = words if any(i["subject"] == words for i in catalog.values()) else SUBJECT_WORDS.get(words.lower())
+    if not subject:
+        return None
+    numbers = re.findall(r"[A-Z]{0,2}\d+[A-Z]*", found.group("numbers"))
+    codes = [subject + " " + n for n in numbers]
+    # (Graduate courses, 200 and up, aren't in the undergraduate list; they're left out.)
+    codes = [c for c in codes if int(re.search(r"\d+", c.rsplit(" ", 1)[1]).group(0)) < 200]
+    # (A course no longer in the catalog is left out, as long as most are there.)
+    known = [c for c in codes if c in catalog]
+    if not known or len(known) * 2 < len(codes):
+        return None
+    return known
+
+
+def translated(text, catalog):
+    """A rule the catalog writes as a list ("Complete at least 4 of:", then
+    "- Any 3+ unit AFRICAM 100-196 level course" or "- BANGLA 101A" lines)
+    -> a choose or units node over the courses it names; None if any line
+    isn't one of those shapes (those wait for a hand translation)."""
+    header = HEADER.match(text.strip())
+    if not header:
+        return None
+    lines = [l.strip() for l in re.split(r"\n|(?<=:)\s*-\s+|\s+-\s+(?=[A-Z])", text[header.end():]) if l.strip()]
+    lines = [l[1:].strip() if l.startswith("-") else l for l in lines]
+    codes, skip = [], set()
+    for line in lines:
+        # (Spellings of the same thing: "100–191-level", "(excluding …)", "3+ Unit".)
+        line = re.sub(r"\s*\((excluding|not including)\s+([^)]*)\)", r", \1 \2", line.replace("–", "-"))
+        line = re.sub(r"(\d)-level\b", r"\1 level", re.sub(r"\bUnit\b", "unit", line))
+        excluded = EXCLUDED.match(line)
+        if excluded:
+            subjects = re.split(r",\s*(?:and\s+)?|\s+and\s+", excluded.group("subjects"))
+            numbers = re.split(r",\s*(?:and\s+)?|\s+and\s+", excluded.group("numbers"))
+            skip |= {s.strip() + " " + n.strip() for s in subjects for n in numbers}
+            continue
+        ranged = ANY_RANGE.match(line)
+        if ranged:
+            lo, hi = (int(re.search(r"\d+", ranged.group(x)).group(0)) for x in ("lo", "hi"))
+            least = float(ranged.group("min") or 0)
+            left_out = set()
+            if ranged.group("except"):
+                for number in re.findall(r"[A-Z]{0,2}\d+[A-Z]*", ranged.group("except")):
+                    left_out.add(ranged.group("subject") + " " + number)
+                # ("not including … or any Pass/Fail course": courses graded P/NP only.)
+                if re.search(r"(?i)pass/fail", ranged.group("except")):
+                    left_out |= {c for c, i in catalog.items() if i["subject"] == ranged.group("subject")
+                                 and re.search(r"(?i)\bpass/(?:no\s*pass|not\s*pass|fail)\b", i.get("description") or "")
+                                 and not re.search(r"(?i)letter", i.get("description") or "")}
+            for code, info in sorted(catalog.items(), key=lambda kv: shared.sort_key(kv[0])):
+                if info["subject"] != ranged.group("subject"):
+                    continue
+                digits = int(re.search(r"\d+", info["number"]).group(0))
+                most = max([float(x) for x in re.findall(r"\d+(?:\.\d+)?", info.get("units") or "")] or [4])
+                if lo <= digits <= hi and most >= least and code not in left_out:
+                    codes.append(code)
+            continue
+        course = COURSE_LINE.match(line)
+        if course:
+            codes.append(course.group("subject") + " " + course.group("number"))
+            continue
+        listed = number_list(line, catalog)
+        if listed:
+            codes.extend(listed)
+            continue
+        # (A line of policy with no course in it, "Pass/Fail courses will not be accepted", is kept in the notes.)
+        if not re.search(r"\d", line) and re.search(r"(?i)\b(?:pass/fail|letter\s+grade|not\s+be\s+accepted|approval)\b", line):
+            continue
+        return None
+    codes = [c for c in dict.fromkeys(codes) if c not in skip]
+    if not codes:
+        return None
+    count = NUMBER_WORDS.get(header.group("n").lower()) or int(header.group("n"))
+    items = [{"type": "course", "code": c, "status": "active" if c in catalog else "inactive"} for c in codes]
+    if header.group("units"):
+        return {"type": "units", "units": count, "items": items}
+    return {"type": "choose", "count": count, "items": items}
+
+
+def with_translations(node, catalog, hand, misses):
+    """Text rules -> nodes: a hand translation (by the rule's id) first,
+    then the list shapes above; the rest stay text, listed in `misses`."""
+    if not isinstance(node, dict):
+        return node
+    if node.get("type") == "text":
+        rule = node.get("catalog_rule_id")
+        if rule and rule in hand:
+            return dict(hand[rule]["node"], label=node.get("label") or hand[rule]["node"].get("label"),
+                        notes=node.get("text"), catalog_rule_id=rule)
+        made = translated(node.get("text") or "", catalog)
+        if made:
+            return dict(made, label=node.get("label"), notes=node.get("text"), catalog_rule_id=rule)
+        misses.append(node)
+        return node
+    if node.get("items"):
+        node = dict(node, items=[with_translations(i, catalog, hand, misses) for i in node["items"]])
+    return node
 
 
 def as_words(section):
@@ -90,6 +224,12 @@ def main():
             overrides = json.load(f)["programs"]
 
     converter = shared.Converter(data, active, overrides, units)
+    catalog = {c["code"]: c for c in courses}
+    hand = {}
+    if os.path.exists(TRANSLATED):
+        with open(TRANSLATED, encoding="utf-8") as f:
+            hand = json.load(f)
+    misses = []
     dept_names = data.get("department_names") or {}
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     for old in os.listdir(OUTPUT_DIR):
@@ -114,6 +254,9 @@ def main():
     for program in current:
         result = converter.program(program)
         result["source"] = SITE + "/programs/" + program["programGroupId"]
+        for section in result["sections"]:
+            section["requirement"] = with_translations(section["requirement"], catalog, hand, misses)
+        result["courses"] = shared.course_summary(result)
         name_for_file = result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else "")
         if not result["sections"]:
             continue
@@ -129,6 +272,10 @@ def main():
         with open(os.path.join(OUTPUT_DIR, entry["file"]), "w", encoding="utf-8") as f:
             json.dump(result, f, indent=1, ensure_ascii=False)
 
+    with open(PROSE_OUT, "w", encoding="utf-8") as f:
+        json.dump([{"rule_id": m.get("catalog_rule_id"), "label": m.get("label"), "text": m.get("text")} for m in misses],
+                  f, indent=1, ensure_ascii=False)
+    print("Text rules translated by shape or by hand; %d left as text (%s)" % (len(misses), PROSE_OUT))
     index.sort(key=lambda e: e["name"])
     with open(os.path.join(OUTPUT_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"catalog_id": data["catalog_id"], "fetched_at": data["fetched_at"], "majors": index},
