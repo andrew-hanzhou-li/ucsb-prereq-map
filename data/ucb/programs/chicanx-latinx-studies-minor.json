@@ -167,17 +167,23 @@
       ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "CHICANO C166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "AFRICAM C166",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHICANO C166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AFRICAM C166",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
@@ -329,5 +335,8 @@
    "status": "active",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "CHICANO C166 and AFRICAM C166 are the same cross-listed course, listed as one item."
  ]
 }

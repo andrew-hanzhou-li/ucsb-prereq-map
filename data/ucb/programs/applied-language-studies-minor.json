@@ -22,7 +22,7 @@
   {
    "name": "Upper Division Core",
    "requirement": {
-    "type": "all",
+    "type": "choose",
     "items": [
      {
       "type": "course",
@@ -36,7 +36,8 @@
      }
     ],
     "catalog_rule_id": "n3PZloD7",
-    "label": "One Core Course"
+    "label": "One Core Course",
+    "count": 1
    }
   },
   {
@@ -149,11 +150,6 @@
       "type": "course",
       "code": "FRENCH 173",
       "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FRENCH 201",
-      "status": "inactive"
      },
      {
       "type": "course",
@@ -404,11 +400,6 @@
    "section": "Upper Division Requirements"
   },
   {
-   "code": "FRENCH 201",
-   "status": "inactive",
-   "section": "Upper Division Requirements"
-  },
-  {
    "code": "GERMAN C106",
    "status": "active",
    "section": "Upper Division Requirements"
@@ -538,5 +529,8 @@
    "status": "active",
    "section": "Upper Division Core"
   }
+ ],
+ "overrides_applied": [
+  "The rule is titled 'One Core Course' but the catalog marks UGIS 120 and EDUC 154 'complete all'; it means one of them."
  ]
 }

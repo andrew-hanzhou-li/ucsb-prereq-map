@@ -180,96 +180,103 @@
           "label": "Linear Algebra"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "choose",
-            "count": 1,
+            "type": "all",
             "items": [
              {
-              "type": "course",
-              "code": "PHYSICS 7A",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "PHYSICS 7A",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PHYSICS H7A",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PHYSICS 5A",
+                "status": "active"
+               }
+              ]
              },
              {
-              "type": "course",
-              "code": "PHYSICS H7A",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "PHYSICS 7B",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PHYSICS H7B",
+                "status": "active"
+               }
+              ]
              },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "PHYSICS 7C",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PHYSICS H7C",
+                "status": "active"
+               }
+              ]
+             }
+            ],
+            "catalog_rule_id": "YMSAOW3W",
+            "label": "Physics: Option 1"
+           },
+           {
+            "type": "all",
+            "items": [
              {
               "type": "course",
               "code": "PHYSICS 5A",
               "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
+             },
              {
               "type": "course",
-              "code": "PHYSICS 7B",
+              "code": "PHYSICS 5B",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PHYSICS H7B",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "PHYSICS 7C",
+              "code": "PHYSICS 5BL",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PHYSICS H7C",
+              "code": "PHYSICS 5C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5CL",
               "status": "active"
              }
-            ]
+            ],
+            "catalog_rule_id": "nFuAs6nH",
+            "label": "Physics: Option 2"
            }
           ],
-          "catalog_rule_id": "YMSAOW3W",
-          "label": "Physics: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5CL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "nFuAs6nH",
-          "label": "Physics: Option 2"
+          "label": "Physics (one option)"
          }
         ]
        },
@@ -383,31 +390,6 @@
            },
            {
             "type": "course",
-            "code": "CIVENG 200A",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "CIVENG 200B",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "CIVENG 218A",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "CIVENG 218B",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "CIVENG 218C",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
             "code": "ENERES 102",
             "status": "active"
            },
@@ -447,11 +429,6 @@
             "status": "active"
            },
            {
-            "type": "course",
-            "code": "EPS 230",
-            "status": "inactive"
-           },
-           {
             "type": "choose",
             "count": 1,
             "items": [
@@ -475,11 +452,6 @@
               "type": "course",
               "code": "EPS C183",
               "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EPS 251",
-              "status": "inactive"
              }
             ]
            },
@@ -652,42 +624,49 @@
             "count": 1,
             "items": [
              {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "PHYSICS 7B",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PHYSICS H7B",
+                "status": "active"
+               }
+              ]
+             },
+             {
               "type": "course",
-              "code": "PHYSICS 7B",
+              "code": "PHYSICS 8B",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "FINQE3fZ",
+            "label": "Physics B Series: Option 1"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5B",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PHYSICS H7B",
+              "code": "PHYSICS 5BL",
               "status": "active"
              }
-            ]
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 8B",
-            "status": "active"
+            ],
+            "catalog_rule_id": "bvrZM9Aw",
+            "label": "Physics B Series: Option 1"
            }
           ],
-          "catalog_rule_id": "FINQE3fZ",
-          "label": "Physics B Series: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "bvrZM9Aw",
-          "label": "Physics B Series: Option 1"
+          "label": "Physics B Series (one option)"
          }
         ]
        },
@@ -809,11 +788,6 @@
            {
             "type": "course",
             "code": "EPS 185",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "EPS 203",
             "status": "inactive"
            },
            {
@@ -1091,35 +1065,42 @@
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 7B",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7B",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "IvDWqXA3",
+            "label": "Physics B Series: Option 1"
            },
            {
-            "type": "course",
-            "code": "PHYSICS H7B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5BL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "YJIPEHBq",
+            "label": "Physics B Series: Option 2"
            }
           ],
-          "catalog_rule_id": "IvDWqXA3",
-          "label": "Physics B Series: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "YJIPEHBq",
-          "label": "Physics B Series: Option 2"
+          "label": "Physics B Series (one option)"
          }
         ]
        },
@@ -1259,11 +1240,6 @@
             "status": "inactive"
            },
            {
-            "type": "course",
-            "code": "EPS 203",
-            "status": "inactive"
-           },
-           {
             "type": "choose",
             "count": 1,
             "items": [
@@ -1327,11 +1303,6 @@
              {
               "type": "course",
               "code": "EPS C181",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "GEOG C139",
               "status": "active"
              }
             ]
@@ -1463,6 +1434,11 @@
             "type": "course",
             "code": "INTEGBI 184L",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GEOG C139",
+            "status": "active"
            }
           ],
           "catalog_rule_id": "na7RFS6o",
@@ -1554,7 +1530,7 @@
           "label": "Linear Algebra"
          },
          {
-          "type": "all",
+          "type": "choose",
           "items": [
            {
             "type": "course",
@@ -1579,78 +1555,92 @@
            }
           ],
           "catalog_rule_id": "lFVHRX3G",
-          "label": "Physics A Series"
+          "label": "Physics A Series",
+          "count": 1
          },
          {
           "type": "choose",
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 7B",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7B",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "MYxb27y0",
+            "label": "Physics B Series - Option 1"
            },
            {
-            "type": "course",
-            "code": "PHYSICS H7B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5BL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "pNcqP2X4",
+            "label": "Physics B Series - Option 2"
            }
           ],
-          "catalog_rule_id": "MYxb27y0",
-          "label": "Physics B Series - Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "pNcqP2X4",
-          "label": "Physics B Series - Option 2"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 7C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS H7C",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "P6b5hznu",
-          "label": "Physics C Series - Option 1"
+          "label": "Physics B Series (one option)"
          },
          {
           "type": "choose",
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 5C",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7C",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "P6b5hznu",
+            "label": "Physics C Series - Option 1"
            },
            {
-            "type": "course",
-            "code": "PHYSICS 5CL",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5CL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "HiDPQZRy",
+            "label": "Physics C Series - Option 2"
            }
           ],
-          "catalog_rule_id": "HiDPQZRy",
-          "label": "Physics C Series - Option 2"
+          "label": "Physics C Series (one option)"
          }
         ]
        },
@@ -1940,40 +1930,47 @@
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 7B",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 8B",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "ixJlPdsP",
+            "label": "Physics B Series: Option 1"
            },
            {
-            "type": "course",
-            "code": "PHYSICS H7B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 8B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5BL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "JCHJWii5",
+            "label": "Physics B Series: Option 2"
            }
           ],
-          "catalog_rule_id": "ixJlPdsP",
-          "label": "Physics B Series: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "JCHJWii5",
-          "label": "Physics B Series: Option 2"
+          "label": "Physics B Series (one option)"
          }
         ]
        },
@@ -2045,11 +2042,6 @@
             "type": "course",
             "code": "EPS 131",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS 203",
-            "status": "inactive"
            }
           ],
           "catalog_rule_id": "AViOSUdA",
@@ -2078,11 +2070,6 @@
             "type": "course",
             "code": "CIVENG 115",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CIVENG 210",
-            "status": "inactive"
            },
            {
             "type": "course",
@@ -2227,11 +2214,6 @@
             "type": "course",
             "code": "INTEGBI 160",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "INTEGBI 230",
-            "status": "inactive"
            }
           ],
           "catalog_rule_id": "iEs2LrG7",
@@ -2356,73 +2338,88 @@
           "label": "Physics A Series"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 7B",
-            "status": "active"
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7B",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "FwIlVWVa",
+            "label": "Physics B Series: Option 1",
+            "count": 1
            },
            {
-            "type": "course",
-            "code": "PHYSICS H7B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5BL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "mw9wqp7k",
+            "label": "Physics B Series: Option 2"
            }
           ],
-          "catalog_rule_id": "FwIlVWVa",
-          "label": "Physics B Series: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "mw9wqp7k",
-          "label": "Physics B Series: Option 2"
+          "label": "Physics B Series (one option)"
          },
          {
           "type": "choose",
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "PHYSICS 7C",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 7C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS H7C",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "yJeqYXwQ",
+            "label": "Physics C Series: Option 1"
            },
            {
-            "type": "course",
-            "code": "PHYSICS H7C",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYSICS 5C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHYSICS 5CL",
+              "status": "active"
+             }
+            ],
+            "catalog_rule_id": "n66ffJ62",
+            "label": "Physics C Series: Option 2"
            }
           ],
-          "catalog_rule_id": "yJeqYXwQ",
-          "label": "Physics C Series: Option 1"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5CL",
-            "status": "active"
-           }
-          ],
-          "catalog_rule_id": "n66ffJ62",
-          "label": "Physics C Series: Option 2"
+          "label": "Physics C Series (one option)"
          }
         ]
        },
@@ -2684,36 +2681,6 @@
    "section": "Specialization (choose one)"
   },
   {
-   "code": "CIVENG 200A",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "CIVENG 200B",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "CIVENG 210",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "CIVENG 218A",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "CIVENG 218B",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "CIVENG 218C",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
    "code": "CIVENG C106",
    "status": "active",
    "section": "Specialization (choose one)"
@@ -2855,21 +2822,6 @@
   },
   {
    "code": "EPS 185",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "EPS 203",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "EPS 230",
-   "status": "inactive",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "EPS 251",
    "status": "inactive",
    "section": "Specialization (choose one)"
   },
@@ -3051,11 +3003,6 @@
   {
    "code": "INTEGBI 184L",
    "status": "active",
-   "section": "Specialization (choose one)"
-  },
-  {
-   "code": "INTEGBI 230",
-   "status": "inactive",
    "section": "Specialization (choose one)"
   },
   {
@@ -3278,5 +3225,11 @@
    "status": "active",
    "section": "Specialization (choose one)"
   }
+ ],
+ "overrides_applied": [
+  "The catalog lists 'PHYSICS 5A and (7A or H7A)' as required together, but like the other specializations these are the two alternative first-semester physics courses.",
+  "Option 2 is the 5C and 5CL pair; the catalog's 'at least 1 of' over the two is a copy slip, as in the other specializations.",
+  "7B and H7B are the regular and honors versions of one course, so Option 1 needs one of them, not both.",
+  "EPS C181 and GEOG C139 are the same cross-listed course, written with '&' in this list where the other lists say 'or'."
  ]
 }

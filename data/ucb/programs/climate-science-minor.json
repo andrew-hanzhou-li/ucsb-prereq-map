@@ -157,16 +157,6 @@
       ]
      },
      {
-      "type": "course",
-      "code": "EPS 229",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "EPS 230",
-      "status": "inactive"
-     },
-     {
       "type": "choose",
       "count": 1,
       "items": [
@@ -200,7 +190,24 @@
     ],
     "catalog_rule_id": "hf5PuREp",
     "label": "Core",
-    "description": "At least three of the five courses must be EPS:"
+    "description": "At least three of the five courses must be EPS:",
+    "limits": [
+     {
+      "least": 3,
+      "codes": [
+       "EPS 102",
+       "EPS 103",
+       "EPS 115",
+       "EPS 124",
+       "EPS C129",
+       "EPS C180",
+       "EPS C181",
+       "EPS C182",
+       "EPS C183",
+       "EPS C242"
+      ]
+     }
+    ]
    }
   }
  ],
@@ -253,16 +260,6 @@
   {
    "code": "EPS 124",
    "status": "active",
-   "section": "Upper Division"
-  },
-  {
-   "code": "EPS 229",
-   "status": "inactive",
-   "section": "Upper Division"
-  },
-  {
-   "code": "EPS 230",
-   "status": "inactive",
    "section": "Upper Division"
   },
   {
@@ -335,5 +332,8 @@
    "status": "inactive",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "The page says 'At least three of the five courses must be EPS'."
  ]
 }

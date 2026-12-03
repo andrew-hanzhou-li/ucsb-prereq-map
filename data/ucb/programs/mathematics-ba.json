@@ -273,12 +273,41 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 2,
       "items": [
        {
-        "type": "course",
-        "code": "MATH 124",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 124",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 128A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH W128A",
+            "status": "inactive"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "MATH 156",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "TytaaB4w",
+        "label": "Computing"
        },
        {
         "type": "choose",
@@ -286,80 +315,58 @@
         "items": [
          {
           "type": "course",
-          "code": "MATH 128A",
+          "code": "MATH 130",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MATH W128A",
-          "status": "inactive"
+          "code": "MATH 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 143",
+          "status": "active"
          }
-        ]
+        ],
+        "catalog_rule_id": "IcJL75R4",
+        "label": "Geometry"
        },
        {
-        "type": "course",
-        "code": "MATH 156",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 125A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 136",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "cDIYeruO",
+        "label": "Logic & Foundations"
        }
       ],
-      "catalog_rule_id": "TytaaB4w",
-      "label": "Computing"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 143",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "IcJL75R4",
-      "label": "Geometry"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 125A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 136",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "cDIYeruO",
-      "label": "Logic & Foundations"
+      "label": "Semi-electives (1 course from 2 of 3 categories)"
      }
     ]
    }

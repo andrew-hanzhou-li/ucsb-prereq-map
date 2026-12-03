@@ -231,14 +231,35 @@
       "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 5B",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PHYSICS 5BL",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS H7B",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -265,14 +286,35 @@
       "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 5C",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5CL",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PHYSICS 5CL",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS H7C",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -310,7 +352,8 @@
       ],
       "catalog_rule_id": "uKMywzKX",
       "label": "Informal Preparation for Upper Division",
-      "description": "The department recommends that students complete ASTRON 7A and 7B before taking upper division coursework. This is not a requirement."
+      "description": "The department recommends that students complete ASTRON 7A and 7B before taking upper division coursework. This is not a requirement.",
+      "optional": true
      }
     ]
    }
@@ -1256,5 +1299,10 @@
    "status": "active",
    "section": "Prerequisites"
   }
+ ],
+ "overrides_applied": [
+  "The B series is PHYSICS 5B with 5BL together, or 7B (H7B honors); the catalog list is 'at least 1' only because each item is listed separately.",
+  "The C series is PHYSICS 5C with 5CL together, or 7C (H7C honors); the catalog list is 'at least 1' only because each item is listed separately.",
+  "The page says the department recommends ASTRON 7A and 7B before upper division work and that this is not a requirement."
  ]
 }

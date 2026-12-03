@@ -217,91 +217,105 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "DATA C140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENGIN 178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "INDENG 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 134",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "ui8qgWbw",
-      "label": "Option 1"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "choose",
-        "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "COMPSCI C8",
+          "code": "ENGIN 178",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "DATA C8",
+          "code": "INDENG 172",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "STAT C8",
+          "code": "STAT 134",
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "INFO C8",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "DATA C140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT C140",
+            "status": "active"
+           }
+          ]
          }
-        ]
+        ],
+        "catalog_rule_id": "ui8qgWbw",
+        "label": "Option 1",
+        "count": 1
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "STAT 88",
-          "status": "inactive"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "COMPSCI C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "DATA C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "INFO C8",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "UGBA 88",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CIVENG 93",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "STAT 88",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "UGBA 88",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CIVENG 93",
+            "status": "active"
+           }
+          ]
          }
-        ]
+        ],
+        "catalog_rule_id": "Mfk7E2S6",
+        "label": "Option 2",
+        "notes": "Note that the enrollment system enforces prerequisites for C100; therefore, MSE students who have not completed C8 will be unable to enroll in the course."
        }
       ],
-      "catalog_rule_id": "Mfk7E2S6",
-      "label": "Option 2",
-      "notes": "Note that the enrollment system enforces prerequisites for C100; therefore, MSE students who have not completed C8 will be unable to enroll in the course."
+      "label": "Statistics (one option)"
      }
     ]
    }
@@ -1102,7 +1116,7 @@
       "label": "Materials Lifecycle, Sustainability, and Recycling Elective #1"
      },
      {
-      "type": "all",
+      "type": "choose",
       "items": [
        {
         "type": "course",
@@ -1161,7 +1175,8 @@
        }
       ],
       "catalog_rule_id": "ovwdiYcy",
-      "label": "Materials Lifecycle, Sustainability, and Recycling Elective #2"
+      "label": "Materials Lifecycle, Sustainability, and Recycling Elective #2",
+      "count": 1
      }
     ]
    }
@@ -1983,5 +1998,9 @@
    "status": "active",
    "section": "Upper Division Business"
   }
+ ],
+ "overrides_applied": [
+  "Option 1 is a 'complete all' list of DATA C140, ENGIN 178, INDENG 172, STAT C140, STAT 134 where C140 are cross-listed twins; it is a pick-list (one course), alternative to Option 2.",
+  "The catalog marks Elective #2 'complete all' over a list of electives, but it is an elective: one of them, like Elective #1."
  ]
 }

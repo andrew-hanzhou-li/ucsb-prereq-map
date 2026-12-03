@@ -46,70 +46,76 @@
       "label": "Mathematics"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYSICS 7A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 7B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 7C",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "ZwYniD2n",
-      "label": "Physics: Option 1"
-     },
-     {
       "type": "choose",
       "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
-         {
-          "type": "course",
-          "code": "PHYSICS 5A",
-          "status": "active"
-         },
          {
           "type": "course",
           "code": "PHYSICS 7A",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7C",
+          "status": "active"
          }
-        ]
+        ],
+        "catalog_rule_id": "ZwYniD2n",
+        "label": "Physics: Option 1"
        },
        {
-        "type": "course",
-        "code": "PHYSICS 5B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 5BL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 5C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 5CL",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYSICS 5A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSICS 7A",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5CL",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "GPy6Udgu",
+        "label": "Physics: Option 2"
        }
       ],
-      "catalog_rule_id": "GPy6Udgu",
-      "label": "Physics: Option 2"
+      "label": "Physics (one option)"
      },
      {
       "type": "choose",
@@ -753,5 +759,8 @@
    "status": "active",
    "section": "Upper Division Requirements"
   }
+ ],
+ "overrides_applied": [
+  "Option 2 is the whole 5-series (5A or 7A, 5B, 5BL, 5C, 5CL); the catalog's 'at least 1 of' over the series is a copy quirk."
  ]
 }

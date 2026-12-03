@@ -133,7 +133,7 @@
       "label": "Physical Science"
      },
      {
-      "type": "all",
+      "type": "choose",
       "items": [
        {
         "type": "course",
@@ -228,7 +228,8 @@
        }
       ],
       "catalog_rule_id": "sMFQhyf3",
-      "label": "Biological Science"
+      "label": "Biological Science",
+      "count": 1
      },
      {
       "type": "all",
@@ -330,7 +331,8 @@
       ],
       "catalog_rule_id": "bce267mf",
       "label": "Core Courses for Transfer Students Only",
-      "description": "No Transfer Credit allowed"
+      "description": "No Transfer Credit allowed",
+      "optional": true
      },
      {
       "type": "choose",
@@ -677,5 +679,9 @@
    "status": "active",
    "section": "Lower Division"
   }
+ ],
+ "overrides_applied": [
+  "The catalog marks this 'complete all' over 16 alternative biological science courses; like Physical Science it means one course.",
+  "Heading says these core courses are for transfer students only, so not required of everyone."
  ]
 }

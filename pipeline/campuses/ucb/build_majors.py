@@ -327,6 +327,11 @@ def with_edit(result, section, edit, catalog):
     if node is None:
         print("WARNING: %s: rule %r not found in %r" % (result["name"], edit["label"], section["name"]))
         return
+    if node.get("type") == "text" and ("count" in edit or "units" in edit or edit.get("all")):
+        # (A rule the catalog gives only in words, now counted: its words
+        # stay as the rule's notes.)
+        node["notes"] = node.pop("text", "")
+        node["items"] = []
     if "count" in edit:
         node.pop("units", None)
         node.update(type="choose", count=edit["count"])
@@ -463,6 +468,21 @@ def with_section_choices(result, spec, catalog=None):
         section["requirement"] = dict(section["requirement"], optional=True)
 
 
+def without_graduate_choices(node):
+    """Graduate courses (200 and up) taken out of lists to choose from:
+    undergraduates can't plan them here (a catalog list of electives often
+    names a few). A list made only of them stays, so the rule still shows."""
+    items = node.get("items")
+    if not items:
+        return
+    for item in items:
+        without_graduate_choices(item)
+    if node["type"] in ("choose", "units"):
+        kept = [i for i in items if not (i["type"] == "course" and i.get("code") and digits_of(i["code"]) >= 200)]
+        if kept and (node["type"] == "units" or len(kept) >= node.get("count", 1)):
+            node["items"] = kept
+
+
 def as_words(section):
     """A rule that points at a shared requirement set ("requisiteSets": a
     GPA or unit policy kept elsewhere in the catalog, not public) is shown as
@@ -541,6 +561,8 @@ def main():
             section["requirement"] = with_translations(section["requirement"], catalog, hand, misses)
         stem = shared.file_name(result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else ""))[:-5]
         with_section_choices(result, choices.get(stem), catalog)
+        for section in result["sections"]:
+            without_graduate_choices(section["requirement"])
         result["courses"] = shared.course_summary(result)
         name_for_file = result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else "")
         if not result["sections"]:

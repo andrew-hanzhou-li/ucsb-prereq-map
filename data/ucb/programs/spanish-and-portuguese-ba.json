@@ -390,7 +390,7 @@
         "label": "Core"
        },
        {
-        "type": "all",
+        "type": "choose",
         "items": [
          {
           "type": "course",
@@ -416,11 +416,6 @@
           "type": "course",
           "code": "PORTUG 135",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PORTUG 275",
-          "status": "inactive"
          },
          {
           "type": "course",
@@ -540,7 +535,21 @@
         ],
         "catalog_rule_id": "ulF16JqN",
         "label": "Electives",
-        "description": "At least two courses must be on Portuguese/Brazilian topics. No more than two courses may be on Spanish or Spanish-American Literature/Culture. A maximum of one course may cover a related topic, such as Hispanic Linguistics or Advanced Composition."
+        "description": "At least two courses must be on Portuguese/Brazilian topics. No more than two courses may be on Spanish or Spanish-American Literature/Culture. A maximum of one course may cover a related topic, such as Hispanic Linguistics or Advanced Composition.",
+        "count": 5,
+        "limits": [
+         {
+          "least": 2,
+          "codes": [
+           "PORTUG 107",
+           "PORTUG 113",
+           "PORTUG 115",
+           "PORTUG 128",
+           "PORTUG 135"
+          ]
+         }
+        ],
+        "notes": "The catalog record lists these electives as 'complete all' without saying how many; five (as in Concentration A) is assumed here. Check the number with the department."
        }
       ],
       "label": "Concentration B: The Languages, Literatures, and Cultures of the Portuguese-Speaking World"
@@ -1182,11 +1191,6 @@
    "section": "Concentration (choose one)"
   },
   {
-   "code": "PORTUG 275",
-   "status": "inactive",
-   "section": "Concentration (choose one)"
-  },
-  {
    "code": "SPANISH 10",
    "status": "inactive",
    "section": "Concentration (choose one)"
@@ -1351,5 +1355,8 @@
    "status": "active",
    "section": "Concentration (choose one)"
   }
+ ],
+ "overrides_applied": [
+  "Concentration B's electives are a pick-list (at least two on Portuguese/Brazilian topics), not all 29 courses; the count is assumed."
  ]
 }
