@@ -30,7 +30,7 @@ function siteLine(campus) {
 // UC's own order. "ready": its data is on the site. "next": being built
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
-  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "next" },
+  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "next", hasData: true },
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "later" },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
@@ -76,6 +76,13 @@ const CAMPUS_DETAILS = {
                ["psychology-ba", "Psychology (B.A.)"]],
     transcript: { system: "MyUCLA", name: "transcript from MyUCLA", format: "ucla", columns: 2,
                   sample: "fall quarter 2025\nINTRO COMPUTER SCI I   COM SCI 31   4.0  16.0  A\n…" },
+  },
+  ucb: {
+    catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
+    examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
+               ["data-science-ba", "Data Science (B.A.)"]],
   },
 };
 

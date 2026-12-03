@@ -37,12 +37,21 @@
   link that carries the plan itself (no grades).
 */
 
-const QUARTERS = [
+// Berkeley and Merced use semesters (Fall, Spring, Summer); the rest quarters.
+const SEMESTERS = typeof CAMPUS !== "undefined" && typeof campusById === "function" &&
+  (campusById(CAMPUS) || {}).terms === "Semesters";
+const QUARTERS = SEMESTERS ? [
+  { key: "F", name: "Fall" },
+  { key: "S", name: "Spring" },
+  { key: "U", name: "Summer" },
+] : [
   { key: "F", name: "Fall" },
   { key: "W", name: "Winter" },
   { key: "S", name: "Spring" },
   { key: "U", name: "Summer" },
 ];
+// The terms a course is assumed to run in when the catalog doesn't say.
+const REGULAR_TERMS = QUARTERS.filter(q => q.key !== "U").map(q => q.name);
 const MAX_YEARS = 8;
 const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
@@ -125,6 +134,13 @@ function currentQuarterName(now) {
   }
   const year = parts.year;
   const monthDay = parts.month * 100 + parts.day;
+  if (SEMESTERS) {
+    // (Semesters: fall from late August, spring from mid-January, summer from late May.)
+    if (monthDay >= 1220) return "Spring " + (year + 1);
+    if (monthDay >= 820) return "Fall " + year;
+    if (monthDay >= 520) return plan.summer ? "Summer " + year : null;
+    return "Spring " + year;
+  }
   if (monthDay >= 1215) return "Winter " + (year + 1);
   if (monthDay >= 920) return "Fall " + year;
   if (monthDay >= 620) return plan.summer ? "Summer " + year : null;
@@ -170,7 +186,7 @@ function unitsOf(code) {
 // Fall/Winter/Spring when it doesn't say. Summer only if the student plans summers.
 function offeredList(code) {
   const listed = courseInfo(code).offered;
-  return listed.length ? listed : ["Fall", "Winter", "Spring"];
+  return listed.length ? listed : REGULAR_TERMS;
 }
 
 function offeredIn(code, q) {
@@ -181,7 +197,7 @@ function offeredIn(code, q) {
 
 function offeredText(code) {
   const listed = courseInfo(code).offered;
-  return listed.length ? listed.join(", ") : "not listed in the catalog (assumed Fall, Winter, Spring)";
+  return listed.length ? listed.join(", ") : "not listed in the catalog (assumed " + REGULAR_TERMS.join(", ") + ")";
 }
 
 // ===========================================================================
@@ -934,7 +950,7 @@ function chipHtml(code) {
   const assumed = !courseInfo(code).offered.length && !plan.grades[code];
   if (assumed) classes.push("assumed");
   const hover = problems.length ? "Needs first: " + problems.join("; ")
-              : assumed ? "When it's offered isn't listed; assumed Fall, Winter and Spring"
+              : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
@@ -1051,7 +1067,7 @@ function showPlanSummary() {
           "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
-          "The rest are assumed Fall, Winter and Spring and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
+          "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + " and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
   if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
   html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p>';
   setPanel(html, "Your plan");
