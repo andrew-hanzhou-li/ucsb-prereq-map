@@ -955,7 +955,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
     <!-- The Plan view (planner.js): settings, then the requirements beside a
          grid of years and quarters. -->
-    <section class="plan-area" id="plan-area" aria-label="Quarter-by-quarter plan" hidden>
+    <section class="plan-area" id="plan-area" aria-label="Term-by-term plan" hidden>
       <div class="plan-tools" id="plan-tools">
         <!-- On phones the settings and the five buttons fold away behind
              these two, so the grid starts near the top (app.js, section 8). -->
@@ -964,10 +964,10 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
           <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-buttons" aria-label="More plan actions">⋯</button>
         </div>
         <div class="plan-settings" id="plan-settings">
-          <label>First quarter at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
+          <label>First <span class="term-one">quarter</span> at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
           <label><input type="checkbox" id="plan-transfer"> transfer student (start in year 3)</label>
-          <label><input type="checkbox" id="plan-summer"> plan summer quarters</label>
-          <label>up to <input type="number" id="plan-cap" min="4" max="30"> units a quarter</label>
+          <label><input type="checkbox" id="plan-summer"> plan summer <span class="term-word">quarters</span></label>
+          <label>up to <input type="number" id="plan-cap" min="4" max="30"> units a <span class="term-one">quarter</span></label>
         </div>
         <span class="plan-buttons" id="plan-buttons">
           <button type="button" class="text-button" id="plan-import">Read my transcript</button>
@@ -1114,8 +1114,8 @@ function siteLine(campus) {
 // UC's own order. "ready": its data is on the site. "next": being built
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
-  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "next" },
-  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "later" },
+  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "ready", hasData: true },
+  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "next" },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
@@ -1160,6 +1160,13 @@ const CAMPUS_DETAILS = {
                ["psychology-ba", "Psychology (B.A.)"]],
     transcript: { system: "MyUCLA", name: "transcript from MyUCLA", format: "ucla", columns: 2,
                   sample: "fall quarter 2025\nINTRO COMPUTER SCI I   COM SCI 31   4.0  16.0  A\n…" },
+  },
+  ucb: {
+    catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
+    examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
+               ["data-science-ba", "Data Science (B.A.)"]],
   },
 };
 
@@ -2023,6 +2030,7 @@ function fillCampusWords() {
   document.getElementById("welcome-title").textContent = "Choose a " + details.program + ".";
   document.getElementById("welcome-line").textContent = siteLine(campus);
   document.querySelectorAll(".term-word").forEach(e => { e.textContent = (campus.terms || "Quarters").toLowerCase(); });
+  document.querySelectorAll(".term-one").forEach(e => { e.textContent = campus.terms === "Semesters" ? "semester" : "quarter"; });
   const examples = details.examples.map(([address, name]) =>
     '<a href="' + campusHash() + escapeHtml(address) + '">' + escapeHtml(name) + "</a>");
   document.getElementById("welcome-examples").innerHTML = "For example: " +
@@ -3859,12 +3867,23 @@ creditEl.box.addEventListener("click", function (event) {
   link that carries the plan itself (no grades).
 */
 
-const QUARTERS = [
+// Berkeley and Merced use semesters (Fall, Spring, Summer); the rest quarters.
+const SEMESTERS = typeof CAMPUS !== "undefined" && typeof campusById === "function" &&
+  (campusById(CAMPUS) || {}).terms === "Semesters";
+const QUARTERS = SEMESTERS ? [
+  { key: "F", name: "Fall" },
+  { key: "S", name: "Spring" },
+  { key: "U", name: "Summer" },
+] : [
   { key: "F", name: "Fall" },
   { key: "W", name: "Winter" },
   { key: "S", name: "Spring" },
   { key: "U", name: "Summer" },
 ];
+// "quarter" or "semester", for the plan's wording.
+const TERM_WORD = SEMESTERS ? "semester" : "quarter";
+// The terms a course is assumed to run in when the catalog doesn't say.
+const REGULAR_TERMS = QUARTERS.filter(q => q.key !== "U").map(q => q.name);
 const MAX_YEARS = 8;
 const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
@@ -3947,6 +3966,13 @@ function currentQuarterName(now) {
   }
   const year = parts.year;
   const monthDay = parts.month * 100 + parts.day;
+  if (SEMESTERS) {
+    // (Semesters: fall from late August, spring from mid-January, summer from late May.)
+    if (monthDay >= 1220) return "Spring " + (year + 1);
+    if (monthDay >= 820) return "Fall " + year;
+    if (monthDay >= 520) return plan.summer ? "Summer " + year : null;
+    return "Spring " + year;
+  }
   if (monthDay >= 1215) return "Winter " + (year + 1);
   if (monthDay >= 920) return "Fall " + year;
   if (monthDay >= 620) return plan.summer ? "Summer " + year : null;
@@ -3992,7 +4018,7 @@ function unitsOf(code) {
 // Fall/Winter/Spring when it doesn't say. Summer only if the student plans summers.
 function offeredList(code) {
   const listed = courseInfo(code).offered;
-  return listed.length ? listed : ["Fall", "Winter", "Spring"];
+  return listed.length ? listed : REGULAR_TERMS;
 }
 
 function offeredIn(code, q) {
@@ -4003,7 +4029,7 @@ function offeredIn(code, q) {
 
 function offeredText(code) {
   const listed = courseInfo(code).offered;
-  return listed.length ? listed.join(", ") : "not listed in the catalog (assumed Fall, Winter, Spring)";
+  return listed.length ? listed.join(", ") : "not listed in the catalog (assumed " + REGULAR_TERMS.join(", ") + ")";
 }
 
 // ===========================================================================
@@ -4303,7 +4329,11 @@ function allocateCourses() {
     }
     sections.forEach(([key, requirement]) => visit(requirement, key, false));
     groups.forEach((g, order) => { g.order = order; });
-    groups.sort((a, b) => (a.options.length - b.options.length) || (a.order - b.order));
+    // (On a tie, a course required by name goes before a list that also
+    // names it: CIVENG 93 is required outright, and is also one option of a
+    // "two of" list whose other options are lists of their own.)
+    const rank = g => g.kind === "course" ? 0 : 1;
+    groups.sort((a, b) => (a.options.length - b.options.length) || (rank(a) - rank(b)) || (a.order - b.order));
     const usedAt = {};      // course -> the places it already counts
     const same = code => onlineBase(code) || code;     // a course and its online twin are one course
     // Two places in different options of one "one of" choice can share a
@@ -4362,11 +4392,15 @@ function allocateCourses() {
     };
     // First, an "at least two upper-division" limit takes its courses, so a
     // shorter list that also names them (and could use others) doesn't use them up.
+    // (But not a course the major requires by name: Nuclear Engineering's
+    // core NUCENG 100 is not one of its "at least 17 units of NUCENG" electives.)
+    const requiredByName = new Set(groups.filter(g => g.kind === "course" && !g.share).map(g => same(g.options[0].code)));
     for (const group of groups) {
       (group.limits || []).forEach(function (limit, i) {
         if (limit.least === undefined) return;
         for (const option of group.options) {
           if (state.get(group).usedIn[i] >= limit.least) break;
+          if (requiredByName.has(same(option.code))) continue;
           if (limit.codes.includes(option.code)) take(group, option);
         }
       });
@@ -4580,8 +4614,11 @@ function pooled(node) {
   return courses.length > 0 && courses.filter(i => !nodesById[i.code]).length > courses.length / 2;
 }
 
+// (Preparation and lower-division lists belong in the first years: Auto-fill
+// picks their courses instead of leaving elective slots for years 3 and 4.
+// Berkeley calls them "Lower Division".)
 function slotsAllowed(sectionName) {
-  return !/pre-?major|preparation/i.test(sectionName || "");
+  return !/pre-?major|preparation|lower[- ]division/i.test(sectionName || "");
 }
 
 function requirementCourse(code) {
@@ -4735,7 +4772,7 @@ function drawGrid() {
       const isNow = slotName(slotId) === now;
       html += '<td class="plan-cell' + (units > plan.cap ? " over" : "") + (isNow ? " now" : "") + '" data-plan-slot="' + slotId + '">' +
               '<span class="cell-name">' + escapeHtml(slotName(slotId)) + "</span>" +
-              (isNow ? '<span class="cell-now">This quarter</span>' : "") +
+              (isNow ? '<span class="cell-now">This ' + TERM_WORD + '</span>' : "") +
               codes.map(chipHtml).join("") + slots.map(electiveChipHtml).join("") +
               (units ? '<span class="cell-units">' + units + " units</span>" : "") + "</td>";
     }
@@ -4756,7 +4793,7 @@ function chipHtml(code) {
   const assumed = !courseInfo(code).offered.length && !plan.grades[code];
   if (assumed) classes.push("assumed");
   const hover = problems.length ? "Needs first: " + problems.join("; ")
-              : assumed ? "When it's offered isn't listed; assumed Fall, Winter and Spring"
+              : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
@@ -4837,7 +4874,7 @@ function showElectiveSlot(id) {
   html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + " · " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
   if (slot.repeat) {
-    html += "<p>Another quarter of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
+    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
     const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
@@ -4869,11 +4906,11 @@ function showPlanSummary() {
             " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +
             flagged.map(escapeHtml).join(", ") + ".</p>";
   }
-  html += "<p>Click a course on the left to add it. It goes in the first quarter after its prerequisites, " +
+  html += "<p>Click a course on the left to add it. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
-          "The rest are assumed Fall, Winter and Spring and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
+          "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + " and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
   if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
   html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p>';
   setPanel(html, "Your plan");
@@ -5040,7 +5077,7 @@ function addCourse(code) {
   const slot = placeCourse(code);
   if (slot) say(code + " goes in " + slotName(slot) + ".");
   else if (!plan.summer && offeredList(code).every(q => q === "Summer")) {
-    say(code + " is only offered in summer. Turn on summer quarters to plan it.");
+    say(code + " is only offered in summer. Turn on summer " + TERM_WORD + "s to plan it.");
   } else say("No room for " + code + " in " + MAX_YEARS + " years.");
   planChanged();
   showPlanCourse(code);
@@ -5456,7 +5493,10 @@ function pickOneSets() {
           continue;
         }
       }
-      if (node.items) visitAll(node.items, required && node.type === "all");
+      // ("Choose 5" of exactly five items is all of them.)
+      const everyItem = node.type === "all" ||
+        (node.type === "choose" && node.items && node.count >= node.items.filter(i => i.type !== "text").length);
+      if (node.items) visitAll(node.items, required && everyItem);
     }
   })(graph.major.sections.map(s => s.requirement), true);
   return sets;
