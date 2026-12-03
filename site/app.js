@@ -212,7 +212,7 @@ function fillCampusWords() {
   // The one-file copy holds UCSB only, so other campuses don't offer it.
   if (CAMPUS !== "ucsb") {
     el.footerDownload.hidden = true;
-    document.querySelectorAll(".download-link").forEach(a => { a.closest("p").hidden = true; });
+    document.querySelectorAll(".download-link").forEach(a => { (a.closest(".download-note") || a.closest("p")).hidden = true; });
   }
 }
 

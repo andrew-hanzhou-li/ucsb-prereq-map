@@ -381,9 +381,9 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
     check("ucsd: the example course is a UCSD one", ucsd.get_attribute("#transfer-input", "placeholder") == "e.g. CSE 12")
     ucsd.keyboard.press("Escape")
     ucsd.click("#about-button")
-    check("ucsd: About names UC San Diego in normal-size text, and doesn't mention GOLD",
-          ucsd.evaluate("getComputedStyle(document.querySelector('#about .campus-fullname')).fontSize") ==
-          ucsd.evaluate("getComputedStyle(document.querySelector('#about .campus-fullname').parentElement).fontSize") and
+    check("ucsd: About names UC San Diego's catalog in normal-size text, and doesn't mention GOLD",
+          ucsd.evaluate("getComputedStyle(document.querySelector('#about .campus-catalog')).fontSize") ==
+          ucsd.evaluate("getComputedStyle(document.querySelector('#about .campus-catalog').closest('p')).fontSize") and
           "UC San Diego" in ucsd.inner_text("#about") and "GOLD" not in ucsd.inner_text("#about"))
     ucsd.keyboard.press("Escape")
     ucsd.evaluate("localStorage.removeItem('prereq.ucsd.plan')")
