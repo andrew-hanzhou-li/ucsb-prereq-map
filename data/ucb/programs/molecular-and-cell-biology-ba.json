@@ -29,69 +29,79 @@
       "items": [
        {
         "type": "choose",
-        "count": 2,
+        "count": 1,
         "items": [
          {
-          "type": "choose",
-          "count": 1,
+          "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "MATH 10A",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MATH 10A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH N10A",
+              "status": "inactive"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "MATH N10A",
-            "status": "inactive"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MATH 10B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH N10B",
+              "status": "inactive"
+             }
+            ]
            }
           ]
          },
          {
-          "type": "choose",
-          "count": 1,
+          "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "MATH 10B",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MATH 51",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "XMATH 51",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "MATH N10B",
-            "status": "inactive"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 51",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "XMATH 51",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 52",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "XMATH 52",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MATH 52",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "XMATH 52",
+              "status": "active"
+             }
+            ]
            }
           ]
          }
@@ -330,7 +340,33 @@
         ],
         "catalog_rule_id": "TpOzKay4",
         "label": "Mathematics: Option 3",
-        "description": "Students must take one class from List A and one class from List B to complete this option.\nList A: MATH 52, MATH 53, MATH 54, MATH 56, MATH 55\nList B: STAT 2, STAT 20, STAT W21, COMPSCI/DATA/STAT C8"
+        "description": "Students must take one class from List A and one class from List B to complete this option.\nList A: MATH 52, MATH 53, MATH 54, MATH 56, MATH 55\nList B: STAT 2, STAT 20, STAT W21, COMPSCI/DATA/STAT C8",
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "MATH 52",
+           "XMATH 52",
+           "MATH 53",
+           "MATH H53",
+           "MATH 54",
+           "MATH H54",
+           "MATH 55",
+           "MATH 56"
+          ]
+         },
+         {
+          "least": 1,
+          "codes": [
+           "STAT 2",
+           "STAT 20",
+           "STAT 21",
+           "STAT C8",
+           "DATA C8",
+           "COMPSCI C8"
+          ]
+         }
+        ]
        }
       ],
       "label": "Mathematics (choose one option)",
@@ -3110,11 +3146,6 @@
          },
          {
           "type": "course",
-          "code": "MCELLBI C100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "MCELLBI 120",
           "status": "active"
          },
@@ -3125,7 +3156,8 @@
          }
         ],
         "catalog_rule_id": "DTZDOCfm",
-        "label": "Core"
+        "label": "Core",
+        "notes": "The catalog lists MCELLBI C100A twice in this core; check the second course with an advisor."
        },
        {
         "type": "choose",
@@ -4612,6 +4644,9 @@
   "Catalog text: 'Student must complete one course from each list or two courses from List B' (Lists A and B are in the rule's notes; the file kept only the sentence).",
   "Catalog text: 'Complete one course from each list' (List A and List B are in the rule's notes; the file kept only the sentence).",
   "Catalog text: 'Complete one course from each list' (List A and List B are in the rule's notes; the file kept only the sentence).",
-  "Catalog text: 'Complete one course from each list' (List A and List B are in the rule's notes; the file kept only the sentence)."
+  "Catalog text: 'Complete one course from each list' (List A and List B are in the rule's notes; the file kept only the sentence).",
+  "Option 1 note: 'Students must take either MATH 10A & 10B or MATH 51 & 52'.",
+  "Option 3 note: one class from List A (MATH 52-56) and one from List B (STAT 2, 20, W21, C8).",
+  "MCELLBI C100A is listed twice (once with CHEM C130); one course can't fill both."
  ]
 }

@@ -1663,7 +1663,10 @@ function pickOneSets() {
           continue;
         }
       }
-      if (node.items) visitAll(node.items, required && node.type === "all");
+      // ("Choose 5" of exactly five items is all of them.)
+      const everyItem = node.type === "all" ||
+        (node.type === "choose" && node.items && node.count >= node.items.filter(i => i.type !== "text").length);
+      if (node.items) visitAll(node.items, required && everyItem);
     }
   })(graph.major.sections.map(s => s.requirement), true);
   return sets;

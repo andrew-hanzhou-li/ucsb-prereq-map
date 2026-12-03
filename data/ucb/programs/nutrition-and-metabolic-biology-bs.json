@@ -432,7 +432,8 @@
       ],
       "catalog_rule_id": "XpF3XApd",
       "label": "Upper Division Nutrition",
-      "description": "- Units from these courses will count towards the 18 units of Upper Division Biology electives.\n- Independent research courses may be completed with a P grade."
+      "description": "- Units from these courses will count towards the 18 units of Upper Division Biology electives.\n- Independent research courses may be completed with a P grade.",
+      "may_share": true
      },
      {
       "type": "choose",
@@ -711,7 +712,8 @@
       ],
       "catalog_rule_id": "l6pkBSev",
       "label": "Upper Division Research or Lab",
-      "description": "- Units from these courses will count towards the 18 units of Upper Division Biology electives.\n- MBN courses may also satisfy the Upper Division Nutrition requirement.\n- 199 courses may be taken for a P grade. All other courses must be taken for a letter grade."
+      "description": "- Units from these courses will count towards the 18 units of Upper Division Biology electives.\n- MBN courses may also satisfy the Upper Division Nutrition requirement.\n- 199 courses may be taken for a P grade. All other courses must be taken for a letter grade.",
+      "may_share": true
      },
      {
       "type": "units",
@@ -1225,6 +1227,131 @@
        {
         "type": "course",
         "code": "MCELLBI C110L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN C130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 108A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN H196",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MBN 199S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C112L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI H196B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 133L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 140L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 170L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NEU 171L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NEU 173L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PBHLTH 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI C110L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI C112L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI H196",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI 101L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI 120L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UGIS 192C",
         "status": "active"
        }
       ],
@@ -2062,5 +2189,10 @@
    "status": "active",
    "section": "Preparatory Subject Matter"
   }
+ ],
+ "overrides_applied": [
+  "Catalog: 'Units from these courses will count towards the 18 units of Upper Division Biology electives.'",
+  "Catalog: 'Units from these courses will count towards the 18 units of Upper Division Biology electives' and 'MBN courses may also satisfy the Upper Division Nutrition requirement.'",
+  "The 18-unit list must also accept the Nutrition and Research/Lab courses, which the catalog says count toward it; they were missing from the list."
  ]
 }

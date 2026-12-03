@@ -93,38 +93,45 @@
         "count": 1,
         "items": [
          {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYSICS 7B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSICS H7B",
+            "status": "active"
+           }
+          ]
+         }
+        ],
+        "catalog_rule_id": "x4PC7Fog",
+        "label": "Physics B: Option 1 (Only for students who completed PHYSICS 7A)",
+        "description": "Note: Students who take PHYSICS 5A to satisfy the Physics A requirement must take PHYSICS 5B and PHYSICS 5BL to complete the Physics B requirement."
+       },
+       {
+        "type": "all",
+        "items": [
+         {
           "type": "course",
-          "code": "PHYSICS 7B",
+          "code": "PHYSICS 5B",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PHYSICS H7B",
+          "code": "PHYSICS 5BL",
           "status": "active"
          }
-        ]
+        ],
+        "catalog_rule_id": "v5vMy5QJ",
+        "label": "Physics B Option 2 (Only for students who completed PHYSICS 5A)"
        }
       ],
-      "catalog_rule_id": "x4PC7Fog",
-      "label": "Physics B: Option 1 (Only for students who completed PHYSICS 7A)",
-      "description": "Note: Students who take PHYSICS 5A to satisfy the Physics A requirement must take PHYSICS 5B and PHYSICS 5BL to complete the Physics B requirement."
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYSICS 5B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 5BL",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "v5vMy5QJ",
-      "label": "Physics B Option 2 (Only for students who completed PHYSICS 5A)"
+      "label": "Physics B (one option)"
      },
      {
       "type": "all",

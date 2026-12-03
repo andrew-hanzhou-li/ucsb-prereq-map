@@ -291,6 +291,35 @@
       }
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Old Norse Studies Concentration",
+     "label": "Languages",
+     "split": [
+      [
+       "DANISH 1A",
+       "DANISH 1B"
+      ],
+      [
+       "FINNISH 1A",
+       "FINNISH 1B"
+      ],
+      [
+       "ICELAND 1A",
+       "ICELAND 1B"
+      ],
+      [
+       "LATIN 1",
+       "LATIN 2"
+      ],
+      [
+       "NORWEGN 1A",
+       "NORWEGN 1B"
+      ]
+     ],
+     "why": "Catalog: 'Students must complete two courses in one language'."
+    }
    ]
   },
   "global-studies-ba": {
@@ -355,6 +384,22 @@
       "Geographic Focus: The Americas",
       "Geographic Focus: Middle East"
      ]
+    },
+    {
+     "section": "Global Development Concentration",
+     "label": "Disciplinary Courses (choose 3 disciplines)",
+     "count": 3,
+     "items": [
+      "Disciplinary Course: Anthropology",
+      "Disciplinary Course: Economics",
+      "Disciplinary Course - Environmental Economics & Policy",
+      "Disciplinary Course - Geography",
+      "Disciplinary Course - Political Economy",
+      "Disciplinary Course - Political Science",
+      "Disciplinary Course - Sociology"
+     ],
+     "notes": "Two courses in each of three of these disciplines. Check the count with an advisor.",
+     "why": "The record lists seven discipline lists side by side; they are alternatives."
     }
    ],
    "edits": [
@@ -1701,6 +1746,60 @@
       }
      ],
      "why": "Catalog text: 'Complete one course from each list' (List A and List B are in the rule's notes; the file kept only the sentence)."
+    },
+    {
+     "section": "Lower Division",
+     "label": "Mathematics: Option 1",
+     "split": [
+      [
+       "MATH 10A",
+       "MATH 10B"
+      ],
+      [
+       "MATH 51",
+       "MATH 52"
+      ]
+     ],
+     "why": "Option 1 note: 'Students must take either MATH 10A & 10B or MATH 51 & 52'."
+    },
+    {
+     "section": "Lower Division",
+     "label": "Mathematics: Option 3",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "MATH 52",
+        "XMATH 52",
+        "MATH 53",
+        "MATH H53",
+        "MATH 54",
+        "MATH H54",
+        "MATH 55",
+        "MATH 56"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "STAT 2",
+        "STAT 20",
+        "STAT 21",
+        "STAT C8",
+        "DATA C8",
+        "COMPSCI C8"
+       ]
+      }
+     ],
+     "why": "Option 3 note: one class from List A (MATH 52-56) and one from List B (STAT 2, 20, W21, C8)."
+    },
+    {
+     "section": "Emphasis (choose one)",
+     "inside": "Molecular Therapeutics: Track 1",
+     "label": "Core",
+     "remove_item": 1,
+     "note": "The catalog lists MCELLBI C100A twice in this core; check the second course with an advisor.",
+     "why": "MCELLBI C100A is listed twice (once with CHEM C130); one course can't fill both."
     }
    ]
   },
@@ -1748,6 +1847,454 @@
      "label": "Prerequisites: Elementary Persian",
      "count": 1,
      "why": "The two series (PERSIAN 1A-1B Elementary, 11A-11B Heritage Speaking) are alternatives: 'Select either the Elementary or Heritage Speaking Series' on the sister MELL page."
+    },
+    {
+     "section": "Middle Eastern Worlds: Ancient Worlds",
+     "label": "Ancient Middle Eastern Worlds",
+     "add": [
+      {
+       "type": "course",
+       "code": "CUNEIF 100A"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 100B"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 101A"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 101B"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 102A"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 102B"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 103A"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 103B"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 106A"
+      },
+      {
+       "type": "course",
+       "code": "CUNEIF 106B"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 100A"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 100B"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 101A"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 101B"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 102A"
+      },
+      {
+       "type": "course",
+       "code": "EGYPT 102B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 106A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 106B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 107A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 107B"
+      },
+      {
+       "type": "course",
+       "code": "IRANIAN 110A"
+      },
+      {
+       "type": "course",
+       "code": "IRANIAN 110B"
+      },
+      {
+       "type": "course",
+       "code": "IRANIAN 111A"
+      },
+      {
+       "type": "course",
+       "code": "IRANIAN 111B"
+      },
+      {
+       "type": "course",
+       "code": "SEMITIC 100A"
+      },
+      {
+       "type": "course",
+       "code": "SEMITIC 100B"
+      },
+      {
+       "type": "course",
+       "code": "SEMITIC 101"
+      }
+     ],
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "CUNEIF 100A",
+        "CUNEIF 100B",
+        "CUNEIF 101A",
+        "CUNEIF 101B",
+        "CUNEIF 102A",
+        "CUNEIF 102B",
+        "CUNEIF 103A",
+        "CUNEIF 103B",
+        "CUNEIF 106A",
+        "CUNEIF 106B",
+        "EGYPT 100A",
+        "EGYPT 100B",
+        "EGYPT 101A",
+        "EGYPT 101B",
+        "EGYPT 102A",
+        "EGYPT 102B",
+        "HEBREW 106A",
+        "HEBREW 106B",
+        "HEBREW 107A",
+        "HEBREW 107B",
+        "IRANIAN 110A",
+        "IRANIAN 110B",
+        "IRANIAN 111A",
+        "IRANIAN 111B",
+        "SEMITIC 100A",
+        "SEMITIC 100B",
+        "SEMITIC 101"
+       ]
+      }
+     ],
+     "why": "Catalog: 'Up to two upper division language courses may be used toward this requirement' (list in the rule's notes)."
+    },
+    {
+     "section": "Middle Eastern Worlds: Modern Worlds",
+     "label": "Modern Middle Eastern Worlds",
+     "add": [
+      {
+       "type": "course",
+       "code": "ARABIC 100A"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 100B"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 104A"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 104B"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 105A"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 105B"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 107"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 108"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 111A"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 111B"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 115A"
+      },
+      {
+       "type": "course",
+       "code": "ARABIC 115B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 100A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 100B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 102A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 102B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 103A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 103B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 104A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 104B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 105A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 105B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 106A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 106B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW N106"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 107A"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 107B"
+      },
+      {
+       "type": "course",
+       "code": "HEBREW 111"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 100A"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 100B"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 101A"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 101B"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 102A"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 102B"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 103A"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 103B"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 104A"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 104B"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 105"
+      },
+      {
+       "type": "course",
+       "code": "PERSIAN 120"
+      },
+      {
+       "type": "course",
+       "code": "TURKISH 100A"
+      },
+      {
+       "type": "course",
+       "code": "TURKISH 100B"
+      },
+      {
+       "type": "course",
+       "code": "TURKISH 101A"
+      },
+      {
+       "type": "course",
+       "code": "TURKISH 101B"
+      },
+      {
+       "type": "course",
+       "code": "URDU 100A"
+      },
+      {
+       "type": "course",
+       "code": "URDU 100B"
+      },
+      {
+       "type": "course",
+       "code": "URDU 101A"
+      },
+      {
+       "type": "course",
+       "code": "URDU 101B"
+      }
+     ],
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "ARABIC 100A",
+        "ARABIC 100B",
+        "ARABIC 104A",
+        "ARABIC 104B",
+        "ARABIC 105A",
+        "ARABIC 105B",
+        "ARABIC 107",
+        "ARABIC 108",
+        "ARABIC 111A",
+        "ARABIC 111B",
+        "ARABIC 115A",
+        "ARABIC 115B",
+        "HEBREW 100A",
+        "HEBREW 100B",
+        "HEBREW 102A",
+        "HEBREW 102B",
+        "HEBREW 103A",
+        "HEBREW 103B",
+        "HEBREW 104A",
+        "HEBREW 104B",
+        "HEBREW 105A",
+        "HEBREW 105B",
+        "HEBREW 106A",
+        "HEBREW 106B",
+        "HEBREW N106",
+        "HEBREW 107A",
+        "HEBREW 107B",
+        "HEBREW 111",
+        "PERSIAN 100A",
+        "PERSIAN 100B",
+        "PERSIAN 101A",
+        "PERSIAN 101B",
+        "PERSIAN 102A",
+        "PERSIAN 102B",
+        "PERSIAN 103A",
+        "PERSIAN 103B",
+        "PERSIAN 104A",
+        "PERSIAN 104B",
+        "PERSIAN 105",
+        "PERSIAN 120",
+        "TURKISH 100A",
+        "TURKISH 100B",
+        "TURKISH 101A",
+        "TURKISH 101B",
+        "URDU 100A",
+        "URDU 100B",
+        "URDU 101A",
+        "URDU 101B"
+       ]
+      }
+     ],
+     "why": "Catalog: 'Up to two language courses may be used toward this requirement' (list in the rule's notes)."
+    },
+    {
+     "section": "Middle Eastern Languages and Literature: Arabic",
+     "label": "Culture & History",
+     "add": [
+      {
+       "type": "range",
+       "subject": "MELC",
+       "from": 100,
+       "to": 199
+      }
+     ],
+     "why": "Catalog: 'Any MELC course 100-199'."
+    },
+    {
+     "section": "Middle Eastern Languages and Literature: Hebrew",
+     "label": "Culture & History",
+     "add": [
+      {
+       "type": "range",
+       "subject": "MELC",
+       "from": 100,
+       "to": 196
+      },
+      {
+       "type": "range",
+       "subject": "JEWISH",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "why": "Catalog: 'Any JEWISH 100-196 level course; Any MELC 100-196 level course'."
+    },
+    {
+     "section": "Middle Eastern Languages and Literature: Persian",
+     "label": "Culture & History",
+     "add": [
+      {
+       "type": "range",
+       "subject": "MELC",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "why": "Catalog: 'Any MELC 100-196 level course'."
     }
    ]
   },
@@ -1850,28 +2397,46 @@
       }
      ],
      "why": "Catalog page: Biology Option 2 is BIOLOGY 1B plus one course from the list; the catalog record leaves out BIOLOGY 1B."
+    },
+    {
+     "section": "Lower Division Requirements: Social Sciences Concentration",
+     "label": "Biology, Option 1",
+     "drop": [
+      "BIOLOGY 1A",
+      "BIOLOGY 1AL",
+      "BIOLOGY 1B"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "BIOLOGY 1A"
+      },
+      {
+       "type": "course",
+       "code": "BIOLOGY 1AL"
+      },
+      {
+       "type": "course",
+       "code": "BIOLOGY 1B"
+      }
+     ],
+     "why": "Record says 'at least 1' of 1A&1AL / 1B, but Option 2 is BIOLOGY 1B plus a list course, so Option 1 must be all of BIOLOGY 1A, 1AL and 1B (as in the Physical Sciences concentration)."
+    },
+    {
+     "section": "Upper Division Electives by Concentration",
+     "label": "Physical Sciences Concentration",
+     "drop": [
+      "GEOG C136"
+     ],
+     "why": "ESPM C130 and GEOG C136 are one cross-listed course, listed with 'and'; one code is enough."
     }
    ]
   },
   "chemistry-bs": {
-   "sections": [
-    {
-     "label": "Allied Subjects or a Concentration (choose one)",
-     "options": [
-      {
-       "label": "Computational Chemistry Concentration (or Chemistry and Allied Subjects)",
-       "sections": [
-        "Computational Chemistry Concentration (or Chemistry and Allied Subjects)"
-       ]
-      },
-      {
-       "label": "Materials Chemistry Concentration",
-       "sections": [
-        "Materials Chemistry Concentration"
-       ]
-      }
-     ]
-    }
+   "sections": [],
+   "optional": [
+    "Computational Chemistry Concentration (or Chemistry and Allied Subjects)",
+    "Materials Chemistry Concentration"
    ]
   },
   "chemical-biology-bs": {
@@ -1892,6 +2457,22 @@
        ]
       }
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Lower Division Requirements",
+     "item": 5,
+     "drop": [
+      "MATH 51"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "MATH 52"
+      }
+     ],
+     "why": "The second calculus choice lists MATH 51 (a catalog typo; the same-college Chemistry BS lists 'MATH 52 or MATH 10B' there), so it must be MATH 52 or MATH 10B."
     }
    ]
   },
@@ -2076,6 +2657,60 @@
       "Statistics: Option 2"
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Molecular and Cell Biology - Molecular Therapeutics: Track 2",
+     "label": "Core",
+     "drop": [
+      "MCELLBI 120L",
+      "CHEM C110L"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "MCELLBI 104"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 120"
+      }
+     ],
+     "why": "The same track in the Molecular and Cell Biology major lists Core MCELLBI 102, 104, 120; the record here has the courses shuffled between Core and Lab."
+    },
+    {
+     "section": "Molecular and Cell Biology - Molecular Therapeutics: Track 2",
+     "label": "Lab",
+     "drop": [
+      "MCELLBI 120",
+      "MCELLBI 110L"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "MCELLBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 120L"
+      }
+     ],
+     "why": "The same track in the Molecular and Cell Biology major: Lab is one of CHEM C110L, MCELLBI C110L or MCELLBI 120L."
+    },
+    {
+     "section": "Molecular and Cell Biology - Immunology and Molecular Medicine: Track  2",
+     "label": "Lab",
+     "drop": [
+      "MCELLBI 50"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "MCELLBI 150L"
+      }
+     ],
+     "why": "MCELLBI 50 is an intro lecture course; the track's lab (as in Tracks 1 and 3 and the MCB major) is MCELLBI 150L."
+    }
    ]
   },
   "slavic-languages-and-literatures-ba": {
@@ -2145,6 +2780,24 @@
       }
      ],
      "why": "Catalog note: 'Max 2 courses allowed between MECENG 163, CHMENG 141, MATH 126, and MATH 128B'."
+    },
+    {
+     "section": "Clusters",
+     "label": "Geophysics",
+     "count": 3,
+     "why": "Narrative: 'a cluster of 3 courses'; catalog 'all' over 5 courses is a pick list."
+    },
+    {
+     "section": "Clusters",
+     "label": "Social Sciences",
+     "count": 3,
+     "why": "Narrative: 'a cluster of 3 courses'."
+    },
+    {
+     "section": "Clusters",
+     "label": "Statistics",
+     "count": 3,
+     "why": "Narrative: 'a cluster of 3 courses'."
     }
    ]
   },
@@ -2185,6 +2838,13 @@
      "section": "Areas of Concentration:",
      "count": 1
     }
+   ],
+   "edits": [
+    {
+     "section": "Areas of Concentration:",
+     "note": "Elective (catalog): in addition to 3 courses in one area of concentration, complete 2 upper-division electives from outside the chosen area (1 course from each of the other areas) and 1 upper-division course related to the chosen area from another department, approved by the Faculty Undergraduate Advisor.",
+     "why": "The catalog's Elective narrative adds 3 more courses; the file dropped that text."
+    }
    ]
   },
   "political-science-ba": {
@@ -2204,6 +2864,13 @@
        "groups": [
         "Comparative Politics: Lower Division",
         "Comparative Politics: Upper Division"
+       ]
+      },
+      {
+       "label": "Empirical Theory & Quantitative Methods",
+       "groups": [
+        "Empirical Theory & Quantitative Methods: Lower Division",
+        "Empirical Theory & Quantitative Methods: Upper Division"
        ]
       },
       {
@@ -2232,6 +2899,14 @@
       "Methods: Option 1",
       "Methods: Option 2"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Political Science",
+     "label": "Courses",
+     "may_share": true,
+     "why": "Catalog narrative: upper-division courses fulfilling the specialization and distribution requirements 'also count toward satisfying the eight required upper division courses'."
     }
    ]
   },
@@ -2281,6 +2956,15 @@
       "Risk Management",
       "Space Technologies",
       "Air Transportation/Aviation"
+     ]
+    },
+    {
+     "section": "Lower Division",
+     "label": "Physics B (one option)",
+     "count": 1,
+     "items": [
+      "Physics B: Option 1",
+      "Physics B Option 2"
      ]
     }
    ]
@@ -2369,6 +3053,44 @@
       }
      ],
      "why": "The catalog rule lists 'Any AGRS 100-196 level course', XAGRS, GREEK and LATIN 100-196 courses; the file had only the outside courses."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Electives",
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "COMLIT 151",
+        "EALANG 108",
+        "HISTART 141A",
+        "HISTART 141B",
+        "HISTART 141C",
+        "HISTART 145",
+        "HISTART 151",
+        "HISTART 190B",
+        "HISTART 192B",
+        "HISTART C140",
+        "HISTORY 103A",
+        "HISTORY 105A",
+        "HISTORY 105B",
+        "HISTORY 106A",
+        "HISTORY 106B",
+        "HISTORY 107A",
+        "HISTORY 185",
+        "HISTORY 188D",
+        "HISTORY 188E",
+        "LEGALST 119",
+        "MELC C129",
+        "PHILOS 160",
+        "PHILOS 161",
+        "POLSCI 112A",
+        "POLSCI 116W",
+        "RHETOR 166"
+       ]
+      }
+     ],
+     "why": "Catalog: 'A maximum of two courses outside the major are allowed.'"
     }
    ]
   },
@@ -2432,7 +3154,11 @@
         "FILM 186",
         "NWMEDIA 190",
         "THEATER 173",
+        "THEATER 173A",
+        "THEATER 173B",
         "THEATER 174",
+        "THEATER 174A",
+        "THEATER 174B",
         "THEATER 175A",
         "THEATER 175B",
         "VISSTD 186B",
@@ -2440,7 +3166,27 @@
        ]
       }
      ],
-     "why": "Catalog: any ART or XART 100-196 course (except ART 119 and ART 185) counts, and at most 2 electives may come from outside the Art Department."
+     "why": "Catalog: any ART or XART 100-196 course counts, at most 2 electives from outside the Art Department; limit now covers every outside course in the list."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Art History Elective",
+     "count": 1,
+     "add": [
+      {
+       "type": "range",
+       "subject": "HISTART",
+       "from": 100,
+       "to": 196
+      },
+      {
+       "type": "range",
+       "subject": "XHISTART",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "why": "Catalog: 'Complete at least 1 of: any 3+ unit HISTART 100-196, XHISTART 100-196 course'."
     }
    ]
   },
@@ -2461,6 +3207,40 @@
      "label": "Informal Preparation for Upper Division",
      "optional": true,
      "why": "Catalog: 'The department recommends that students complete ASTRON 7A and 7B ... This is not a requirement.'"
+    },
+    {
+     "section": "Prerequisites",
+     "label": "Physics: B Series",
+     "split": [
+      [
+       "PHYSICS 5B",
+       "PHYSICS 5BL"
+      ],
+      [
+       "PHYSICS 7B"
+      ],
+      [
+       "PHYSICS H7B"
+      ]
+     ],
+     "why": "5B needs its lab 5BL; the 7 series stands alone."
+    },
+    {
+     "section": "Prerequisites",
+     "label": "Physics: C Series",
+     "split": [
+      [
+       "PHYSICS 5C",
+       "PHYSICS 5CL"
+      ],
+      [
+       "PHYSICS 7C"
+      ],
+      [
+       "PHYSICS H7C"
+      ]
+     ],
+     "why": "5C needs its lab 5CL; the 7 series stands alone."
     }
    ]
   },
@@ -2517,6 +3297,13 @@
        ]
       }
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Global Management Program Concentration",
+     "optional": true,
+     "why": "The Global Management Program concentration is a separate optional program, not a Business Administration BS requirement."
     }
    ]
   },
@@ -2581,6 +3368,13 @@
      "label": "Core Electives",
      "units": 12,
      "why": "The catalog asks for 12 credits from this list, not one course."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Core",
+     "all": true,
+     "note": "DUTCH 110 is repeatable (up to 8 units); take it twice to meet the catalog's 'at least 2'.",
+     "why": "The catalog asks for at least 2 of one repeatable course, DUTCH 110, which means two takes."
     }
    ]
   },
@@ -3409,6 +4203,24 @@
       }
      ],
      "why": "ENGIN 157AC and IAS 157AC are the same cross-listed course, but the catalog lists them together as 'all'; either one counts."
+    },
+    {
+     "section": "Advanced Subject Matter",
+     "label": "Technical Electives: Design",
+     "drop": [
+      "MECENG C106B"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "MECENG C106A"
+      },
+      {
+       "type": "course",
+       "code": "MECENG C106B"
+      }
+     ],
+     "why": "The record's Design group mixes the twins (EECS C106A, BIOENG C106A, MECENG C106B); the Technical Electives rule shows MECENG C106A pairs with C106A and MECENG C106B with C106B."
     }
    ]
   },
@@ -3460,6 +4272,16 @@
       "Water Quality"
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Lower Division",
+     "label": "Physics and Engineering",
+     "drop": [
+      "MECENG C85"
+     ],
+     "why": "CIVENG C30 and MECENG C85 are the same cross-listed course; the catalog joins them with 'and', so one code stands for it."
+    }
    ]
   },
   "ethnic-studies-ba": {
@@ -3469,6 +4291,14 @@
      "label": "190 Seminar",
      "count": 1,
      "why": "The catalog record lists CHICANO 190, ETHSTD 190 and ETHSTD 190AC as 'complete all', but they are alternative senior seminars (one is required)."
+    },
+    {
+     "section": "Lower Division",
+     "label": "Electives",
+     "drop": [
+      "NATAMST C73AC"
+     ],
+     "why": "ETHSTD C73AC and NATAMST C73AC are one cross-listed course, joined with 'and' in the record."
     }
    ]
   },
@@ -3890,23 +4720,63 @@
     {
      "section": "Lower Division Requirement",
      "label": "Physics",
-     "split": [
-      [
-       "PHYSICS 5A",
-       "PHYSICS 5B",
-       "PHYSICS 5BL"
-      ],
-      [
-       "PHYSICS 7A",
-       "PHYSICS 7B"
-      ],
-      [
-       "PHYSICS 7A",
-       "PHYSICS 5B",
-       "PHYSICS 5BL"
-      ]
+     "drop": [
+      "PHYSICS 5A",
+      "PHYSICS 5B",
+      "PHYSICS 5BL",
+      "PHYSICS 7A",
+      "PHYSICS 7B"
      ],
-     "why": "Catalog notes: 7 series, or 5 series, or 7A by credit plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.'"
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "PHYSICS 5A"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS 5B"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS 5BL"
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "PHYSICS 7A"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS 7B"
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "PHYSICS 7A"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS 5B"
+        },
+        {
+         "type": "course",
+         "code": "PHYSICS 5BL"
+        }
+       ]
+      }
+     ],
+     "why": "Catalog notes: 7 series, or 5 series, or 7A by credit plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.' (The earlier split left three identical copies.)"
     }
    ]
   },
@@ -3943,6 +4813,15 @@
       }
      ],
      "why": "Catalog: 5 electives, 'Any ITALIAN 100-196 level course (excluding ITALIAN 101A and ITALIAN 101B)'."
+    },
+    {
+     "section": "Lower Division",
+     "label": "Italian Language",
+     "drop": [
+      "ITALIAN 5",
+      "ITALIAN 1R"
+     ],
+     "why": "The rule's own description says 'Students must complete Italian 1-4 or their equivalent in linguistic proficiency'."
     }
    ]
   },
@@ -4034,13 +4913,11 @@
        "PHYSICS 5BL"
       ],
       [
-       "PHYSICS 7B"
-      ],
-      [
+       "PHYSICS 7B",
        "PHYSICS H7B"
       ]
      ],
-     "why": "The B series is PHYSICS 5B with 5BL together, or 7B (H7B honors); the catalog list is 'at least 1' only because each item is listed separately."
+     "why": "The B series is PHYSICS 5B with 5BL together, or 7B (H7B honors)."
     },
     {
      "section": "Prerequisites",
@@ -4051,13 +4928,11 @@
        "PHYSICS 5CL"
       ],
       [
-       "PHYSICS 7C"
-      ],
-      [
+       "PHYSICS 7C",
        "PHYSICS H7C"
       ]
      ],
-     "why": "The C series is PHYSICS 5C with 5CL together, or 7C (H7C honors); the catalog list is 'at least 1' only because each item is listed separately."
+     "why": "The C series is PHYSICS 5C with 5CL together, or 7C (H7C honors)."
     },
     {
      "section": "Prerequisites",
@@ -4084,6 +4959,170 @@
       }
      ],
      "why": "The catalog note for this rule says 'Any 3+ unit PSYCH 104-182 course, excluding 149 series', but the file's list has no PSYCH 104-182 course."
+    },
+    {
+     "section": "Survey (Tier II) Courses",
+     "label": "Additional Survey",
+     "count": 1,
+     "add": [
+      {
+       "type": "course",
+       "code": "PSYCH 110"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N110"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 114"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 117"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 119"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 124"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 125"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C111"
+      },
+      {
+       "type": "course",
+       "code": "NEU C121"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C115C"
+      },
+      {
+       "type": "course",
+       "code": "NEU C125"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C127"
+      },
+      {
+       "type": "course",
+       "code": "COGSCI C127"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N117"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 130"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 130M"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 131"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 134"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 135"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N134"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N135"
+      },
+      {
+       "type": "course",
+       "code": "COGSCI C100"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C120"
+      },
+      {
+       "type": "course",
+       "code": "COGSCI C126"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C126"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 140"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N140"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH C143"
+      },
+      {
+       "type": "course",
+       "code": "LINGUIS C146"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 147"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 150"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N150"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 156"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 160"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N160"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 166AC"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH 180"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH N180"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL 150"
+      }
+     ],
+     "why": "Catalog: 'Complete at least one of: any course in the Biological, Clinical, Cognition & Development or Social/Personality Survey requirement set.'"
     }
    ]
   },
@@ -4105,6 +5144,19 @@
        ]
       }
      ]
+    }
+   ],
+   "within": [
+    {
+     "section": "Lower Division",
+     "label": "Math (two of lists A, B, C)",
+     "count": 2,
+     "items": [
+      "Math List A",
+      "Math List B",
+      "Math List C"
+     ],
+     "notes": "Two MATH/statistics courses in all, at most one from each list."
     }
    ]
   },
@@ -4160,6 +5212,31 @@
       }
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division: Sociology Major",
+     "label": "Electives",
+     "count": 3,
+     "add": [
+      {
+       "type": "range",
+       "subject": "SOCIOL",
+       "from": 103,
+       "to": 190
+      }
+     ],
+     "why": "Catalog: 'Complete at least three of: Any 3+ unit SOCIOL 103-190 level course.'"
+    },
+    {
+     "section": "Upper Division: Sociological Research Methods Concentration",
+     "label": "Sociology Electives",
+     "count": 1,
+     "drop": [
+      "SOCIOL H190B"
+     ],
+     "why": "Catalog: 'three upper division Sociology electives. Two of those electives must be from [Concentration Electives]... One of those electives must be from [any SOCIOL 103-190 course, excluding SOCIOL H190B].'"
+    }
    ]
   },
   "linguistics-ba": {
@@ -4175,6 +5252,24 @@
       "Morphosyntax",
       "Meaning"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Electives",
+     "label": "Electives",
+     "add": [
+      {
+       "type": "range",
+       "subject": "LINGUIS",
+       "from": 100,
+       "to": 195,
+       "except": [
+        "LINGUIS H195"
+       ]
+      }
+     ],
+     "why": "Catalog rule: 'Any LINGUIS 100-195 level course (excluding LINGUIS H195)'."
     }
    ]
   },
@@ -4206,6 +5301,12 @@
      "label": "Materials Lifecycle, Sustainability, and Recycling Elective #2",
      "count": 1,
      "why": "The catalog marks Elective #2 'complete all' over a list of electives, but it is an elective: one of them, like Elective #1."
+    },
+    {
+     "section": "Lower Division Requirements",
+     "label": "Engineering",
+     "remove_item": 4,
+     "why": "MECENG C85 (cross-listed CIVENG C30) is listed twice; the Materials Science BS lists it once."
     }
    ]
   },
@@ -4259,7 +5360,8 @@
       "Evolution/Computational Genomics",
       "Ecology & Environmental Microbiology",
       "Microbial Biotechnology"
-     ]
+     ],
+     "notes": "Catalog: Option 1 = four courses from one concentration and/or the Upper Division Core Electives; Option 2 (General Microbiology) = any four courses from any concentrations and/or Core Electives. Mixing concentrations is allowed under Option 2."
     }
    ]
   },
@@ -4298,11 +5400,10 @@
     {
      "section": "Upper Division",
      "label": "Requirement",
-     "pair": [
-      "CHICANO C166",
+     "drop": [
       "AFRICAM C166"
      ],
-     "why": "CHICANO C166 and AFRICAM C166 are the same cross-listed course, listed as one item."
+     "why": "CHICANO C166 and AFRICAM C166 are one cross-listed course, so it should count once, not as two required codes."
     }
    ]
   },
@@ -4317,6 +5418,204 @@
       "Statistics",
       "Environmental Design"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Electives",
+     "label": "List 1",
+     "count": 4,
+     "add": [
+      {
+       "type": "course",
+       "code": "AFRICAM 107"
+      },
+      {
+       "type": "course",
+       "code": "ANTHRO 189"
+      },
+      {
+       "type": "course",
+       "code": "DEMOG C126"
+      },
+      {
+       "type": "course",
+       "code": "ECON C102"
+      },
+      {
+       "type": "course",
+       "code": "ECON C125"
+      },
+      {
+       "type": "course",
+       "code": "ECON 131"
+      },
+      {
+       "type": "course",
+       "code": "ECON C171"
+      },
+      {
+       "type": "course",
+       "code": "EDUC 186AC"
+      },
+      {
+       "type": "course",
+       "code": "ENERES C100"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 102D"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 163AC"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 165"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 168"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 169"
+      },
+      {
+       "type": "course",
+       "code": "ETHSTD 181AC"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 110"
+      },
+      {
+       "type": "course",
+       "code": "GEOG C112"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 181"
+      },
+      {
+       "type": "course",
+       "code": "GLOBAL 100D"
+      },
+      {
+       "type": "course",
+       "code": "GLOBAL C100D"
+      },
+      {
+       "type": "course",
+       "code": "LEGALST 182"
+      },
+      {
+       "type": "course",
+       "code": "POLSCI 139D"
+      },
+      {
+       "type": "course",
+       "code": "POLSCI 181"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150B"
+      },
+      {
+       "type": "course",
+       "code": "PUBPOL 103"
+      },
+      {
+       "type": "course",
+       "code": "PUBPOL C184"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL 110"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL 124"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL C126"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL 127"
+      },
+      {
+       "type": "course",
+       "code": "SOCIOL 136"
+      },
+      {
+       "type": "course",
+       "code": "UGBA 105"
+      },
+      {
+       "type": "course",
+       "code": "UGBA 180"
+      },
+      {
+       "type": "course",
+       "code": "UGBA 184"
+      },
+      {
+       "type": "course",
+       "code": "UGBA 192P"
+      }
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "AFRICAM 107",
+        "ANTHRO 189",
+        "DEMOG C126",
+        "ECON C102",
+        "ECON C125",
+        "ECON 131",
+        "ECON C171",
+        "EDUC 186AC",
+        "ENERES C100",
+        "ESPM 102D",
+        "ESPM 163AC",
+        "ESPM 165",
+        "ESPM 168",
+        "ESPM 169",
+        "ETHSTD 181AC",
+        "GEOG 110",
+        "GEOG C112",
+        "GEOG 181",
+        "GLOBAL 100D",
+        "GLOBAL C100D",
+        "LEGALST 182",
+        "POLSCI 139D",
+        "POLSCI 181",
+        "PBHLTH 150B",
+        "PUBPOL 103",
+        "PUBPOL C184",
+        "SOCIOL 110",
+        "SOCIOL 124",
+        "SOCIOL C126",
+        "SOCIOL 127",
+        "SOCIOL 136",
+        "UGBA 105",
+        "UGBA 180",
+        "UGBA 184",
+        "UGBA 192P"
+       ]
+      }
+     ],
+     "why": "Catalog: 'At least three courses must be from List 1 and not more than one from List 2; all four courses may be from List 1', so four courses total with at most one from List 2."
+    },
+    {
+     "section": "Upper Division Electives",
+     "label": "List 2",
+     "optional": true,
+     "why": "Its courses now count in the merged four-course list above (at most one), so this separate list is shown but not required."
     }
    ]
   },
@@ -5255,6 +6554,127 @@
      ],
      "notes": "Catalog: 'Students may complete the Math 10 series (Option 1), or one Math A series course, one Math B series course, and one Statistics course (Option 2).'"
     }
+   ],
+   "edits": [
+    {
+     "section": "Advanced Subject Matter",
+     "label": "Upper Division Nutrition",
+     "may_share": true,
+     "why": "Catalog: 'Units from these courses will count towards the 18 units of Upper Division Biology electives.'"
+    },
+    {
+     "section": "Advanced Subject Matter",
+     "label": "Upper Division Research or Lab",
+     "may_share": true,
+     "why": "Catalog: 'Units from these courses will count towards the 18 units of Upper Division Biology electives' and 'MBN courses may also satisfy the Upper Division Nutrition requirement.'"
+    },
+    {
+     "section": "Advanced Subject Matter",
+     "label": "Upper Division Electives",
+     "add": [
+      {
+       "type": "course",
+       "code": "MBN C130"
+      },
+      {
+       "type": "course",
+       "code": "MBN 105"
+      },
+      {
+       "type": "course",
+       "code": "MBN 108A"
+      },
+      {
+       "type": "course",
+       "code": "MBN 120"
+      },
+      {
+       "type": "course",
+       "code": "MBN 166"
+      },
+      {
+       "type": "course",
+       "code": "MBN 170"
+      },
+      {
+       "type": "course",
+       "code": "MBN H196"
+      },
+      {
+       "type": "course",
+       "code": "MBN 199"
+      },
+      {
+       "type": "course",
+       "code": "MBN 199S"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C112L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI H196B"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 133L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 140L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 170L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 199"
+      },
+      {
+       "type": "course",
+       "code": "NEU 171L"
+      },
+      {
+       "type": "course",
+       "code": "NEU 173L"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 168"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C112L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI H196"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 101L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 199"
+      },
+      {
+       "type": "course",
+       "code": "UGIS 192C"
+      }
+     ],
+     "why": "The 18-unit list must also accept the Nutrition and Research/Lab courses, which the catalog says count toward it; they were missing from the list."
+    }
    ]
   },
   "nuclear-engineering-bs": {
@@ -5737,6 +7157,55 @@
      ],
      "note": "Students must complete 2 courses and 1 must be a LINGUIS course.",
      "why": "Catalog: 'Students must complete 2 courses and 1 must be a LINGUIS course. Any LINGUIS 100-196 level course (excluding LINGUIS 195)'."
+    },
+    {
+     "section": "Electives",
+     "label": "Elective Courses",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "LINGUIS 156",
+        "LINGUIS C137",
+        "LINGUIS 100",
+        "LINGUIS 109",
+        "LINGUIS 110",
+        "LINGUIS 111",
+        "LINGUIS 113",
+        "LINGUIS 115",
+        "LINGUIS 120",
+        "LINGUIS 121",
+        "LINGUIS 122",
+        "LINGUIS 123",
+        "LINGUIS 130",
+        "LINGUIS 140",
+        "LINGUIS 140A",
+        "LINGUIS 140X",
+        "LINGUIS 146",
+        "LINGUIS 148",
+        "LINGUIS 150",
+        "LINGUIS 150A",
+        "LINGUIS 150E",
+        "LINGUIS 151",
+        "LINGUIS 153",
+        "LINGUIS 154",
+        "LINGUIS 158",
+        "LINGUIS 170",
+        "LINGUIS 175",
+        "LINGUIS 181",
+        "LINGUIS 188",
+        "LINGUIS C142",
+        "LINGUIS C146",
+        "LINGUIS C160",
+        "LINGUIS C189",
+        "LINGUIS H195A",
+        "LINGUIS H195B",
+        "LINGUIS H195S",
+        "LINGUIS H195T"
+       ]
+      }
+     ],
+     "why": "Catalog: 'Students must complete 2 courses and 1 must be a LINGUIS course.'"
     }
    ]
   },
@@ -5839,6 +7308,114 @@
       "Poverty, Inequality, and Policy",
       "Science, Technology, and Economics"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Electives",
+     "label": "Globalization",
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "ECON 115",
+        "ECON 162",
+        "ECON 182",
+        "ECON C181"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "GEOG 110",
+        "GEOG 123",
+        "GEOG 138",
+        "GEOG 159AC"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "POLSCI 138A",
+        "POLSCI 138E",
+        "POLSCI 138E"
+       ]
+      }
+     ],
+     "why": "Catalog description under each area: 'A maximum of two courses from the same department is allowed.'"
+    },
+    {
+     "section": "Electives",
+     "label": "Poverty, Inequality, and Policy",
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "ECON 121",
+        "ECON 123",
+        "ECON 131",
+        "ECON 133",
+        "ECON 157",
+        "ECON 174",
+        "ECON C102",
+        "ECON C142",
+        "ECON C171"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "ENVECON 145",
+        "ENVECON 152",
+        "ENVECON C102",
+        "ENVECON C151"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "SOCIOL 124",
+        "SOCIOL 130AC",
+        "SOCIOL 137AC",
+        "SOCIOL 148"
+       ]
+      }
+     ],
+     "why": "Catalog description under each area: 'A maximum of two courses from the same department is allowed.'"
+    },
+    {
+     "section": "Electives",
+     "label": "Science, Technology, and Economics",
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "AFRICAM 112A",
+        "AFRICAM 112B",
+        "AFRICAM 134"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "ENVECON 153",
+        "ENVECON 154",
+        "ENVECON 162",
+        "ENVECON C151",
+        "ENVECON C175",
+        "ENVECON C176"
+       ]
+      },
+      {
+       "most": 2,
+       "codes": [
+        "POLSCI 139B",
+        "POLSCI 139D",
+        "POLSCI C139"
+       ]
+      }
+     ],
+     "why": "Catalog description under each area: 'A maximum of two courses from the same department is allowed.'"
     }
    ]
   },

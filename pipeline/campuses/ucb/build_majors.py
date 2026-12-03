@@ -329,7 +329,13 @@ def with_edit(result, section, edit, catalog):
         items = section["requirement"].get("items") or []
         node = items[edit["item"]] if edit["item"] < len(items) else None
     else:
-        node = find_labelled(section["requirement"], edit["label"]) if edit.get("label") else section["requirement"]
+        node = section["requirement"]
+        if edit.get("inside"):
+            # (A label used in several places, "Core" in each track: look
+            # only under the named rule.)
+            node = find_labelled(node, edit["inside"])
+        if node is not None and edit.get("label"):
+            node = find_labelled(node, edit["label"])
     if node is None:
         print("WARNING: %s: rule %r not found in %r" % (result["name"], edit.get("label", edit.get("item")), section["name"]))
         return
@@ -367,6 +373,10 @@ def with_edit(result, section, edit, catalog):
         have = set(course_codes(node))
         made = resolved({"type": "choose", "count": 1, "items": edit["add"]}, catalog)
         node["items"] = node.get("items", []) + [i for i in made["items"] if i.get("code") not in have]
+    if "remove_item" in edit:
+        # (An item the catalog lists twice in one rule: once is enough, or
+        # the rule could never be finished.)
+        del node["items"][edit["remove_item"]]
     if edit.get("split"):
         # (One catalog rule over two sequences, "PHYSICS 5A-5C or 7A-7C":
         # one of the groups of courses.)

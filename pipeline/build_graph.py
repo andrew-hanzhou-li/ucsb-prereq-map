@@ -79,7 +79,7 @@ CAMPUS_PATHS = {
              "courses": os.path.join("data", "ucla", "raw_courses.json"), "offering_overrides": None},
     "ucb": {"programs": os.path.join("data", "ucb", "programs"), "prereqs": os.path.join("data", "ucb", "prereqs.json"),
             "courses": os.path.join("data", "ucb", "raw_courses.json"), "offering_overrides": None,
-            "renumbered": os.path.join("data", "ucb", "renumbered_courses.json")},
+            "renumbered": os.path.join("data", "ucb", "renumbered_courses.json"), "twins": True},
 }
 MAJORS_DIR = CAMPUS_PATHS["ucsb"]["programs"]
 OUTPUT_DIR = os.path.join("site", "data", "ucsb")
@@ -505,6 +505,32 @@ def with_new_numbers(node, renumbered, catalog):
     return node
 
 
+def with_twins(node, catalog):
+    """A requisite naming one of a cross-listed pair ("MECENG C85", the same
+    course as CIVENG C30) accepts the twin too: the two are one course."""
+    if not node:
+        return node
+    if node["type"] == "course":
+        twins = [t for t in (catalog.get(node["code"]) or {}).get("cross_listed") or [] if t in catalog]
+        if twins:
+            return {"type": "or", "items": [node] + [dict(node, code=t) for t in twins]}
+        return node
+    if node.get("items"):
+        items = [with_twins(i, catalog) for i in node["items"]]
+        if node["type"] == "or":
+            # (An "or" that already names both twins: each once.)
+            flat, seen = [], set()
+            for item in items:
+                for part in (item["items"] if item["type"] == "or" else [item]):
+                    key = json.dumps(part, sort_keys=True)
+                    if key not in seen:
+                        seen.add(key)
+                        flat.append(part)
+            items = flat
+        return dict(node, items=items)
+    return node
+
+
 def main():
     global MAJORS_DIR, OUTPUT_DIR
     sys.stdout.reconfigure(errors="replace")
@@ -529,6 +555,9 @@ def main():
             renumbered = json.load(f)["courses"]
         for course in prereqs.values():
             course["requires"] = with_new_numbers(course.get("requires"), renumbered, catalog)
+    if paths.get("twins"):
+        for course in prereqs.values():
+            course["requires"] = with_twins(course.get("requires"), catalog)
     if paths["offering_overrides"]:
         with open(paths["offering_overrides"], encoding="utf-8") as f:
             OFFERING_OVERRIDES.update(json.load(f)["courses"])

@@ -599,57 +599,82 @@
        },
        {
         "type": "choose",
-        "count": 2,
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "DANISH 1A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "DANISH 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "DANISH 1B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "DANISH 1B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "FINNISH 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "FINNISH 1B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "FINNISH 1A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ICELAND 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ICELAND 1B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "FINNISH 1B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "LATIN 1",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LATIN 2",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ICELAND 1A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ICELAND 1B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LATIN 1",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LATIN 2",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NORWEGN 1A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NORWEGN 1B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "NORWEGN 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NORWEGN 1B",
+            "status": "active"
+           }
+          ]
          }
         ],
         "catalog_rule_id": "L3oDrRXV",
@@ -1258,5 +1283,8 @@
    "status": "active",
    "section": "Concentration (choose one)"
   }
+ ],
+ "overrides_applied": [
+  "Catalog: 'Students must complete two courses in one language'."
  ]
 }

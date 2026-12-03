@@ -102,16 +102,27 @@ def main():
             "url": SITE + "/courses/" + str(record.get("courseGroupId") or ""),
             "group_id": str(record.get("courseGroupId") or ""),
             "cross_listed_flag": bool(fields.get("crossListedCourse")),
+            "equivalent_group": fields.get("equivalentCourseGroupDisplayName") or "",
         })
     # Cross-listed: the same "C" number and title in several subjects.
     twins = collections.defaultdict(list)
     for course in courses:
         if course["cross_listed_flag"] and course["number"].startswith("C"):
             twins[(course["number"], course["title"].lower())].append(course["code"])
+    # Some twins carry different numbers (CIVENG C30 = MECENG C85): the
+    # catalog puts them in one "equivalent course group". Same title too, so
+    # a loosely named group can't join different courses.
+    equivalents = collections.defaultdict(list)
     for course in courses:
-        group = twins.get((course["number"], course["title"].lower())) or []
+        if course["cross_listed_flag"] and course["equivalent_group"]:
+            equivalents[(course["equivalent_group"], course["title"].lower())].append(course["code"])
+    for course in courses:
+        group = set(twins.get((course["number"], course["title"].lower())) or [])
+        if course["cross_listed_flag"]:
+            group |= set(equivalents.get((course["equivalent_group"], course["title"].lower())) or [])
         course["cross_listed"] = sorted(c for c in group if c != course["code"])
         del course["cross_listed_flag"]
+        del course["equivalent_group"]
     courses.sort(key=lambda c: (c["subject"], number_of(c["number"]), c["number"]))
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump({"catalog_year": "2026-27", "courses": courses}, f, indent=1, ensure_ascii=False)

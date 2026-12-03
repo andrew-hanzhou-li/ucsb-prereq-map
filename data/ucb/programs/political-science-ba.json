@@ -2384,6 +2384,94 @@
         "items": [
          {
           "type": "course",
+          "code": "POLSCI 3",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLSCI W3",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "VFMg9AUp",
+        "label": "Empirical Theory & Quantitative Methods: Lower Division"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "ECON C110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECON C142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLSCI C131A",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "POLSCI C135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "POLSCI W135",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "POLSCI 132A",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "POLSCI 132B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLSCI 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLSCI 134",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PUBPOL C142",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "cDdg7IJm",
+        "label": "Empirical Theory & Quantitative Methods: Upper Division"
+       }
+      ],
+      "label": "Empirical Theory & Quantitative Methods"
+     },
+     {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
           "code": "POLSCI 4",
           "status": "active"
          }
@@ -3764,7 +3852,8 @@
     ],
     "label": "Courses",
     "notes": "Complete at least 8 of:\n- Any 4-unit POLSCI 100–191-level course (excluding POLSCI 110 and POLSCI 179)",
-    "catalog_rule_id": "olf0e1Wb"
+    "catalog_rule_id": "olf0e1Wb",
+    "may_share": true
    }
   }
  ],
@@ -3828,6 +3917,16 @@
    "code": "ECON 115",
    "status": "active",
    "section": "History"
+  },
+  {
+   "code": "ECON C110",
+   "status": "active",
+   "section": "Specialization"
+  },
+  {
+   "code": "ECON C142",
+   "status": "active",
+   "section": "Specialization"
   },
   {
    "code": "ETHSTD 10A",
@@ -4795,9 +4894,14 @@
    "section": "Distribution"
   },
   {
+   "code": "POLSCI 132A",
+   "status": "inactive",
+   "section": "Specialization"
+  },
+  {
    "code": "POLSCI 132B",
    "status": "active",
-   "section": "Upper Division Political Science"
+   "section": "Specialization"
   },
   {
    "code": "POLSCI 132C",
@@ -4807,7 +4911,12 @@
   {
    "code": "POLSCI 133",
    "status": "active",
-   "section": "Upper Division Political Science"
+   "section": "Specialization"
+  },
+  {
+   "code": "POLSCI 134",
+   "status": "inactive",
+   "section": "Specialization"
   },
   {
    "code": "POLSCI 136B",
@@ -5187,12 +5296,12 @@
   {
    "code": "POLSCI C131A",
    "status": "active",
-   "section": "Upper Division Political Science"
+   "section": "Specialization"
   },
   {
    "code": "POLSCI C135",
    "status": "active",
-   "section": "Upper Division Political Science"
+   "section": "Specialization"
   },
   {
    "code": "POLSCI H190A",
@@ -5212,7 +5321,7 @@
   {
    "code": "POLSCI W135",
    "status": "active",
-   "section": "Upper Division Political Science"
+   "section": "Specialization"
   },
   {
    "code": "POLSCI W145A",
@@ -5228,6 +5337,11 @@
    "code": "PORTUG 113",
    "status": "active",
    "section": "History"
+  },
+  {
+   "code": "PUBPOL C142",
+   "status": "active",
+   "section": "Specialization"
   },
   {
    "code": "RELIGST C124",
@@ -5269,5 +5383,8 @@
    "status": "active",
    "section": "Lower Division"
   }
+ ],
+ "overrides_applied": [
+  "Catalog narrative: upper-division courses fulfilling the specialization and distribution requirements 'also count toward satisfying the eight required upper division courses'."
  ]
 }
