@@ -97,14 +97,20 @@
         "status": "active"
        },
        {
-        "type": "all",
+        "type": "choose",
         "items": [
          {
           "type": "course",
           "code": "CIVENG C30",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MECENG C85",
+          "status": "active"
          }
-        ]
+        ],
+        "count": 1
        }
       ],
       "catalog_rule_id": "BfWMd5xh",
@@ -1439,6 +1445,11 @@
    "section": "Cluster Courses"
   },
   {
+   "code": "MECENG C85",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
    "code": "NUCENG 161",
    "status": "active",
    "section": "Cluster Courses"
@@ -1500,6 +1511,6 @@
   }
  ],
  "overrides_applied": [
-  "CIVENG C30 and MECENG C85 are the same cross-listed course; the catalog joins them with 'and', so one code stands for it."
+  "CIVENG C30 and MECENG C85 are the same cross-listed course, joined by 'and' in the record; either code counts, so they become one choose-1 item."
  ]
 }

@@ -408,6 +408,31 @@
      "label": "Disciplinary Course - Political Economy",
      "count": 2,
      "why": "The catalog marks this list 'complete all' but it is a pick-list like the sibling disciplines, each 'at least 2 of'."
+    },
+    {
+     "section": "Global Societies and Cultures",
+     "label": "Disciplinary Course: The Arts",
+     "drop": [
+      "HISTART C158",
+      "HISTORY C188A"
+     ],
+     "add": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "HISTART C158"
+        },
+        {
+         "type": "course",
+         "code": "HISTORY C188A"
+        }
+       ]
+      }
+     ],
+     "why": "HISTART C158 and HISTORY C188A are one cross-listed course, joined with 'and' in the record; one of them is the item."
     }
    ]
   },
@@ -2428,7 +2453,13 @@
      "drop": [
       "GEOG C136"
      ],
-     "why": "ESPM C130 and GEOG C136 are one cross-listed course, listed with 'and'; one code is enough."
+     "add": [
+      {
+       "type": "course",
+       "code": "GEOG C136"
+      }
+     ],
+     "why": "ESPM C130 and GEOG C136 are one cross-listed course, joined by 'and'; either code counts, so GEOG C136 stays as its own option."
     }
    ]
   },
@@ -2437,28 +2468,18 @@
    "optional": [
     "Computational Chemistry Concentration (or Chemistry and Allied Subjects)",
     "Materials Chemistry Concentration"
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Requirements",
+     "label": "Chemistry & Allied Subjects (or one chosen concentration)",
+     "text": "12 units of upper-division Chemistry and Allied Subjects, in addition to the requirements above: one more chemistry lecture course (or lecture/laboratory course) approved by your staff adviser, plus further chemistry and/or related courses from the list of Allied Subject Courses. Or complete one of the concentrations below instead.",
+     "why": "Quotes the catalog's '12 Units of Upper Division Chemistry and Allied Subjects' rule (credits 12), which the file reduced to its heading."
+    }
    ]
   },
   "chemical-biology-bs": {
-   "sections": [
-    {
-     "label": "Allied Subjects or Computational Chemistry (choose one)",
-     "options": [
-      {
-       "label": "Chemistry & Allied Subjects (or the Computational Chemistry Concentration)",
-       "sections": [
-        "Chemistry & Allied Subjects (or the Computational Chemistry Concentration)"
-       ]
-      },
-      {
-       "label": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)",
-       "sections": [
-        "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
-       ]
-      }
-     ]
-    }
-   ],
+   "sections": [],
    "edits": [
     {
      "section": "Lower Division Requirements",
@@ -2473,6 +2494,16 @@
       }
      ],
      "why": "The second calculus choice lists MATH 51 (a catalog typo; the same-college Chemistry BS lists 'MATH 52 or MATH 10B' there), so it must be MATH 52 or MATH 10B."
+    },
+    {
+     "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)",
+     "optional": true,
+     "why": "The section heading says this concentration is an alternative ('or Chemistry & Allied Subjects'); the allied rule has no course list, so the concentration is shown but not required."
+    },
+    {
+     "section": "Chemistry & Allied Subjects (or the Computational Chemistry Concentration)",
+     "text": "Allied Subjects (or the Computational Chemistry Concentration below): at least 7 units, in addition to the requirements above: one more chemistry lecture course (or lecture/laboratory course) approved by your staff adviser, plus further chemistry and/or related courses from the list of Allied Subject Courses. No more than 4 units of research (192, H194, 196) count. A course used for another requirement cannot also count here.",
+     "why": "Quotes the catalog's Allied Subjects rule (credits 7) that the file reduced to its heading."
     }
    ]
   },
@@ -2710,6 +2741,1069 @@
       }
      ],
      "why": "MCELLBI 50 is an intro lecture course; the track's lab (as in Tracks 1 and 3 and the MCB major) is MCELLBI 150L."
+    },
+    {
+     "section": "Molecular and Cell Biology - Genetics, Genomics, Evolution & Development: Track 1",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "course",
+       "code": "BIOENG 114"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C146"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 113"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 115"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 130B"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C131"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C146"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO 156"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C100"
+      },
+      {
+       "type": "course",
+       "code": "DATA C100"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 108B"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 139A"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 162"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C138"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C148"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 103LF"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 104LF"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 131"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 134L"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 148"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 160"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 162"
+      },
+      {
+       "type": "course",
+       "code": "MATH 110"
+      },
+      {
+       "type": "course",
+       "code": "MATH 127"
+      },
+      {
+       "type": "course",
+       "code": "MBN C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 100B"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 120"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 135A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 143"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 150"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 168"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C103"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C112"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C114"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C116"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C134"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 141"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C146"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C148"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 149"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C175"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100A"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100B"
+      },
+      {
+       "type": "course",
+       "code": "NEU 165"
+      },
+      {
+       "type": "course",
+       "code": "NUSCTX C114"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 142"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 112"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 135"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 150"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C112"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C146"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 160"
+      },
+      {
+       "type": "course",
+       "code": "STAT C100"
+      },
+      {
+       "type": "course",
+       "code": "STAT C131A"
+      },
+      {
+       "type": "course",
+       "code": "STAT 134"
+      },
+      {
+       "type": "course",
+       "code": "UGBA C195C"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 131"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C149"
+      },
+      {
+       "type": "course",
+       "code": "DATA C131A"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 161"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 132"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 137L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C134"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "BIOENG 131",
+        "BIOENG C131",
+        "BIOENG C149",
+        "CMPBIO 156",
+        "DATA C131A",
+        "ESPM 108B",
+        "ESPM 139A",
+        "INTEGBI 134L",
+        "INTEGBI 160",
+        "INTEGBI 161",
+        "INTEGBI 162",
+        "MATH 127",
+        "MCELLBI 132",
+        "MCELLBI 137L",
+        "MCELLBI 141",
+        "MCELLBI 149",
+        "MCELLBI 153",
+        "MCELLBI C134",
+        "PBHLTH 142",
+        "PLANTBI 160",
+        "PLANTBI C134",
+        "STAT 134",
+        "STAT C131A"
+       ]
+      }
+     ],
+     "why": "The page's rule says 'Student must complete one course from each list or two courses from List B'; the lists (List A, List B) are in the rule but the file kept only the sentence. Two courses, at least one from List B."
+    },
+    {
+     "section": "Molecular and Cell Biology - Genetics, Genomics, Evolution & Development: Track 2",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "course",
+       "code": "BIOENG 114"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C146"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 113"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 115"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 130B"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C131"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C146"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO 156"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C100"
+      },
+      {
+       "type": "course",
+       "code": "DATA C100"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 108B"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 139A"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 162"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C138"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C148"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 103LF"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 104LF"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 131"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 134L"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 148"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 160"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 162"
+      },
+      {
+       "type": "course",
+       "code": "MATH 110"
+      },
+      {
+       "type": "course",
+       "code": "MATH 127"
+      },
+      {
+       "type": "course",
+       "code": "MBN C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 100B"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 120"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 135A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 143"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 150"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 168"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C103"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C112"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C114"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C116"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C134"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 141"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C146"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C148"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 149"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C175"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100A"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100B"
+      },
+      {
+       "type": "course",
+       "code": "NEU 165"
+      },
+      {
+       "type": "course",
+       "code": "NUSCTX C114"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 142"
+      },
+      {
+       "type": "course",
+       "code": "PHYSICS 112"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 135"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 150"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C112"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C146"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 160"
+      },
+      {
+       "type": "course",
+       "code": "STAT C100"
+      },
+      {
+       "type": "course",
+       "code": "STAT C131A"
+      },
+      {
+       "type": "course",
+       "code": "STAT 134"
+      },
+      {
+       "type": "course",
+       "code": "UGBA C195C"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 131"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C149"
+      },
+      {
+       "type": "course",
+       "code": "DATA C131A"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 161"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 132"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 137L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C134"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "BIOENG 131",
+        "BIOENG C131",
+        "BIOENG C149",
+        "CMPBIO 156",
+        "DATA C131A",
+        "ESPM 108B",
+        "ESPM 139A",
+        "INTEGBI 134L",
+        "INTEGBI 160",
+        "INTEGBI 161",
+        "INTEGBI 162",
+        "MATH 127",
+        "MCELLBI 132",
+        "MCELLBI 137L",
+        "MCELLBI 141",
+        "MCELLBI 149",
+        "MCELLBI 153",
+        "MCELLBI C134",
+        "PBHLTH 142",
+        "PLANTBI 160",
+        "PLANTBI C134",
+        "STAT 134",
+        "STAT C131A"
+       ]
+      }
+     ],
+     "why": "The page's rule says 'Student must complete one course from each list or two courses from List B'; the lists (List A, List B) are in the rule but the file kept only the sentence. Two courses, at least one from List B."
+    },
+    {
+     "section": "Molecular and Cell Biology - Immunology and Molecular Medicine: Track  2",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "course",
+       "code": "MCELLBI C103"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C112"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C112"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C138"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "MBN C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 132"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 135A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 141"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 149"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C130"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C134"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C175"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100A"
+      },
+      {
+       "type": "course",
+       "code": "NEU 100B"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C134"
+      },
+      {
+       "type": "course",
+       "code": "UGBA C195C"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 120"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "MCELLBI C103",
+        "PLANTBI C103",
+        "MCELLBI C112",
+        "PLANTBI C112",
+        "ESPM C138",
+        "MCELLBI C114",
+        "PLANTBI C114"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "MBN C130",
+        "MCELLBI 132",
+        "MCELLBI 135A",
+        "MCELLBI 136",
+        "MCELLBI 141",
+        "MCELLBI 149",
+        "MCELLBI 153",
+        "MCELLBI C130",
+        "MCELLBI C134",
+        "MCELLBI C175",
+        "NEU 100A",
+        "NEU 100B",
+        "PLANTBI C134",
+        "UGBA C195C",
+        "MCELLBI 120"
+       ]
+      }
+     ],
+     "why": "The page's rule says 'Complete one course from each list'; List A and List B are in the rule but the file kept only the sentence. Two courses, one from each list."
+    },
+    {
+     "section": "Molecular and Cell Biology - Molecular Therapeutics: Track 1",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "course",
+       "code": "BIOENG 100"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 121"
+      },
+      {
+       "type": "course",
+       "code": "CHMENG 182"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C131"
+      },
+      {
+       "type": "course",
+       "code": "DATA C131A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 100B"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 110"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C175"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 142"
+      },
+      {
+       "type": "course",
+       "code": "STAT C131A"
+      },
+      {
+       "type": "course",
+       "code": "UGBA C195C"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C138"
+      },
+      {
+       "type": "course",
+       "code": "MBN 160"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 132"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 135A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 149"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C103"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C114"
+      },
+      {
+       "type": "course",
+       "code": "NEU 165"
+      },
+      {
+       "type": "course",
+       "code": "NUSCTX 110"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "BIOENG 100",
+        "BIOENG C131",
+        "CHEM 121",
+        "CHMENG 182",
+        "CMPBIO C131",
+        "DATA C131A",
+        "MCELLBI 100B",
+        "MCELLBI 110",
+        "MCELLBI 153",
+        "MCELLBI C175",
+        "PBHLTH 142",
+        "STAT C131A",
+        "UGBA C195C"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ESPM C138",
+        "MBN 160",
+        "MCELLBI 132",
+        "MCELLBI 135A",
+        "MCELLBI 136",
+        "MCELLBI 149",
+        "MCELLBI C103",
+        "MCELLBI C114",
+        "NEU 165",
+        "NUSCTX 110",
+        "PLANTBI C103",
+        "PLANTBI C114"
+       ]
+      }
+     ],
+     "why": "The page's rule says 'Complete one course from each list'; List A and List B are in the rule but the file kept only the sentence. Two courses, one from each list."
+    },
+    {
+     "section": "Molecular and Cell Biology - Molecular Therapeutics: Track 2",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "course",
+       "code": "BIOENG 100"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "CHEM 121"
+      },
+      {
+       "type": "course",
+       "code": "CHMENG 182"
+      },
+      {
+       "type": "course",
+       "code": "CMPBIO C131"
+      },
+      {
+       "type": "course",
+       "code": "DATA C131A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 100B"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 110"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C175"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 142"
+      },
+      {
+       "type": "course",
+       "code": "STAT C131A"
+      },
+      {
+       "type": "course",
+       "code": "UGBA C195C"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C138"
+      },
+      {
+       "type": "course",
+       "code": "MBN 160"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 132"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 135A"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 149"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C103"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C114"
+      },
+      {
+       "type": "course",
+       "code": "NEU 165"
+      },
+      {
+       "type": "course",
+       "code": "NUSCTX 110"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      }
+     ],
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "BIOENG 100",
+        "BIOENG C131",
+        "CHEM 121",
+        "CHMENG 182",
+        "CMPBIO C131",
+        "DATA C131A",
+        "MCELLBI 100B",
+        "MCELLBI 110",
+        "MCELLBI 153",
+        "MCELLBI C175",
+        "PBHLTH 142",
+        "STAT C131A",
+        "UGBA C195C"
+       ]
+      },
+      {
+       "least": 1,
+       "codes": [
+        "ESPM C138",
+        "MBN 160",
+        "MCELLBI 132",
+        "MCELLBI 135A",
+        "MCELLBI 136",
+        "MCELLBI 149",
+        "MCELLBI C103",
+        "MCELLBI C114",
+        "NEU 165",
+        "NUSCTX 110",
+        "PLANTBI C103",
+        "PLANTBI C114"
+       ]
+      }
+     ],
+     "why": "The page's rule says 'Complete one course from each list'; List A and List B are in the rule but the file kept only the sentence. Two courses, one from each list."
+    },
+    {
+     "section": "Molecular and Cell Biology - Molecular Therapeutics: Track 1",
+     "label": "Core",
+     "remove_item": 1,
+     "note": "The catalog lists MCELLBI C100A twice in this core; check the second course with an advisor.",
+     "why": "MCELLBI C100A is listed twice (once with CHEM C130, its cross-listed twin); one course can't fill both, so the core could never be finished. The Molecular and Cell Biology major's same track has the same fix."
     }
    ]
   },
@@ -2907,6 +4001,18 @@
      "label": "Courses",
      "may_share": true,
      "why": "Catalog narrative: upper-division courses fulfilling the specialization and distribution requirements 'also count toward satisfying the eight required upper division courses'."
+    },
+    {
+     "section": "Distribution",
+     "label": "Empirical Theory & Quantitative Methods",
+     "may_share": true,
+     "why": "Its only courses (POLSCI 3, W3) are also Methods Option 1 and the Empirical lower-division course; one course must be able to count in each, or the group can't be finished."
+    },
+    {
+     "section": "Specialization",
+     "label": "Empirical Theory & Quantitative Methods: Lower Division",
+     "may_share": true,
+     "why": "POLSCI 3/W3 is also Methods Option 1 and the Distribution Empirical course; the same course counts in each."
     }
    ]
   },
@@ -3217,13 +4323,11 @@
        "PHYSICS 5BL"
       ],
       [
-       "PHYSICS 7B"
-      ],
-      [
+       "PHYSICS 7B",
        "PHYSICS H7B"
       ]
      ],
-     "why": "5B needs its lab 5BL; the 7 series stands alone."
+     "why": "5B needs its lab 5BL; the 7 series (7B or H7B) stands alone."
     },
     {
      "section": "Prerequisites",
@@ -3234,13 +4338,11 @@
        "PHYSICS 5CL"
       ],
       [
-       "PHYSICS 7C"
-      ],
-      [
+       "PHYSICS 7C",
        "PHYSICS H7C"
       ]
      ],
-     "why": "5C needs its lab 5CL; the 7 series stands alone."
+     "why": "5C needs its lab 5CL; the 7 series (7C or H7C) stands alone."
     }
    ]
   },
@@ -3372,9 +4474,9 @@
     {
      "section": "Upper Division",
      "label": "Core",
-     "all": true,
+     "count": 2,
      "note": "DUTCH 110 is repeatable (up to 8 units); take it twice to meet the catalog's 'at least 2'.",
-     "why": "The catalog asks for at least 2 of one repeatable course, DUTCH 110, which means two takes."
+     "why": "Catalog: 'Core: complete at least 2 of DUTCH 110'; the course is repeatable, and a choose 2 over one repeatable course makes the planner add the second take."
     }
    ]
   },
@@ -4278,9 +5380,26 @@
      "section": "Lower Division",
      "label": "Physics and Engineering",
      "drop": [
+      "CIVENG C30",
       "MECENG C85"
      ],
-     "why": "CIVENG C30 and MECENG C85 are the same cross-listed course; the catalog joins them with 'and', so one code stands for it."
+     "add": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "CIVENG C30"
+        },
+        {
+         "type": "course",
+         "code": "MECENG C85"
+        }
+       ]
+      }
+     ],
+     "why": "CIVENG C30 and MECENG C85 are the same cross-listed course, joined by 'and' in the record; either code counts, so they become one choose-1 item."
     }
    ]
   },
@@ -4720,6 +5839,7 @@
     {
      "section": "Lower Division Requirement",
      "label": "Physics",
+     "count": 1,
      "drop": [
       "PHYSICS 5A",
       "PHYSICS 5B",
@@ -4776,7 +5896,7 @@
        ]
       }
      ],
-     "why": "Catalog notes: 7 series, or 5 series, or 7A by credit plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.' (The earlier split left three identical copies.)"
+     "why": "Catalog notes: the 7 series, or the 5 series, or 7A plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.' One of three groups."
     }
    ]
   },
@@ -5123,6 +6243,56 @@
       }
      ],
      "why": "Catalog: 'Complete at least one of: any course in the Biological, Clinical, Cognition & Development or Social/Personality Survey requirement set.'"
+    },
+    {
+     "section": "Elective (Tier III) Courses",
+     "label": "Electives",
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "ANTHRO 106",
+        "ANTHRO 109",
+        "ANTHRO 149",
+        "COGSCI N100",
+        "COGSCI 115",
+        "COGSCI 131",
+        "COGSCI C124",
+        "COGSCI 132",
+        "COGSCI C142",
+        "COGSCI 175",
+        "COGSCI 180",
+        "COMPSCI 188",
+        "ECON 119",
+        "ESPM C126",
+        "INTEGBI 139",
+        "INTEGBI C139",
+        "INTEGBI C144",
+        "LEGALST 180",
+        "LEGALST 181",
+        "LEGALST 183",
+        "LINGUIS 108",
+        "LINGUIS C142",
+        "NEU 100A",
+        "NEU 123",
+        "NEU 165",
+        "NEUROSC C129",
+        "NEU C166",
+        "PBHLTH 129",
+        "PBHLTH C129",
+        "POLSCI N164A",
+        "PUBPOL C189",
+        "SOCIOL 150",
+        "SOCIOL 150A",
+        "SOCWEL 181",
+        "SOCWEL C181",
+        "SPANISH 163",
+        "UGBA 105",
+        "UGBA 160"
+       ]
+      }
+     ],
+     "why": "The catalog notes 'Max 2 courses from outside the department can be used toward Tier II and Tier III combined', so at most 2 outside courses can count here."
     }
    ]
   },
@@ -5157,6 +6327,58 @@
       "Math List C"
      ],
      "notes": "Two MATH/statistics courses in all, at most one from each list."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division - Ecology, Evolution, and Organismal Biology",
+     "label": "Group C",
+     "drop": [
+      "INTEGBI C129L",
+      "PHYSED C129"
+     ],
+     "add": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "INTEGBI C129L"
+        },
+        {
+         "type": "course",
+         "code": "PHYSED C129"
+        }
+       ]
+      }
+     ],
+     "why": "INTEGBI C129L and PHYSED C129 are one cross-listed course, joined with 'and' in the record; one of them is the item."
+    },
+    {
+     "section": "Upper Division - Integrative Human Biology",
+     "label": "Lab",
+     "drop": [
+      "INTEGBI C125L",
+      "PHYSED C165L"
+     ],
+     "add": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "INTEGBI C125L"
+        },
+        {
+         "type": "course",
+         "code": "PHYSED C165L"
+        }
+       ]
+      }
+     ],
+     "why": "INTEGBI C125L and PHYSED C165L are one cross-listed course, joined with 'and' in the record; one of them is the item."
     }
    ]
   },
@@ -5236,6 +6458,26 @@
       "SOCIOL H190B"
      ],
      "why": "Catalog: 'three upper division Sociology electives. Two of those electives must be from [Concentration Electives]... One of those electives must be from [any SOCIOL 103-190 course, excluding SOCIOL H190B].'"
+    },
+    {
+     "section": "Upper Division: Sociological Research Methods Concentration",
+     "label": "Sociology Electives",
+     "drop": [
+      "SOCIOL 101",
+      "SOCIOL 102",
+      "SOCIOL 193",
+      "SOCIOL 194",
+      "SOCIOL 197",
+      "SOCIOL 198",
+      "SOCIOL 198BC",
+      "SOCIOL 199",
+      "SOCIOL C196A",
+      "SOCIOL C196B",
+      "SOCIOL C196W",
+      "SOCIOL H199B",
+      "SOCIOL N100"
+     ],
+     "why": "The rule is 'Any 3+ unit SOCIOL 103-190 level course, excluding SOCIOL H190B'; these courses are outside 103-190."
     }
    ]
   },
@@ -5265,11 +6507,15 @@
        "from": 100,
        "to": 195,
        "except": [
-        "LINGUIS H195"
+        "LINGUIS H195",
+        "LINGUIS H195A",
+        "LINGUIS H195B",
+        "LINGUIS H195S",
+        "LINGUIS H195T"
        ]
       }
      ],
-     "why": "Catalog rule: 'Any LINGUIS 100-195 level course (excluding LINGUIS H195)'."
+     "why": "Catalog rule: 'Any LINGUIS 100-195 level course (excluding LINGUIS H195)'; the honors codes are H195A, H195B, H195S, H195T, so the exclusion has to name them."
     }
    ]
   },
@@ -5362,6 +6608,488 @@
       "Microbial Biotechnology"
      ],
      "notes": "Catalog: Option 1 = four courses from one concentration and/or the Upper Division Core Electives; Option 2 (General Microbiology) = any four courses from any concentrations and/or Core Electives. Mixing concentrations is allowed under Option 2."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Concentrations",
+     "label": "Host-Pathogen Interactions",
+     "add": [
+      {
+       "type": "course",
+       "code": "ESPM 112"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 131"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 162A"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 165"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61B"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 176"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C125"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 161"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 140L"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 147"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C153"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 134"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 157"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 172"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 122"
+      }
+     ],
+     "why": "The page's rule: Option 1, four courses from one concentration 'and/or the Upper Div Core Electives'; Option 2 (General Microbiology), 'any four courses from any of the concentrations and/or the Upper Div Core Electives'. Option 1 is inside Option 2, so every concentration accepts any four courses from the concentrations and the Core Electives."
+    },
+    {
+     "section": "Concentrations",
+     "label": "Evolution/Computational Genomics",
+     "add": [
+      {
+       "type": "course",
+       "code": "ESPM 112"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 131"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 162A"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 165"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 100"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 168L"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 116L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 104"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 137L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 150"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150B"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C134"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 135"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C117"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 150"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 160"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 140L"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 147"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C153"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 134"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 157"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 172"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 122"
+      }
+     ],
+     "why": "The page's rule: Option 1, four courses from one concentration 'and/or the Upper Div Core Electives'; Option 2 (General Microbiology), 'any four courses from any of the concentrations and/or the Upper Div Core Electives'. Option 1 is inside Option 2, so every concentration accepts any four courses from the concentrations and the Core Electives."
+    },
+    {
+     "section": "Concentrations",
+     "label": "Ecology & Environmental Microbiology",
+     "add": [
+      {
+       "type": "course",
+       "code": "ESPM 112"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 131"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 162A"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 165"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 116L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 104"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 137L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 150"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 153"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150B"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C134"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 135"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C136"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C117"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 150"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 160"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 140"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61B"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 176"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 122"
+      }
+     ],
+     "why": "The page's rule: Option 1, four courses from one concentration 'and/or the Upper Div Core Electives'; Option 2 (General Microbiology), 'any four courses from any of the concentrations and/or the Upper Div Core Electives'. Option 1 is inside Option 2, so every concentration accepts any four courses from the concentrations and the Core Electives."
+    },
+    {
+     "section": "Concentrations",
+     "label": "Microbial Biotechnology",
+     "add": [
+      {
+       "type": "course",
+       "code": "ESPM 112"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 131"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C103"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 162A"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C110L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C114"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 120L"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 165"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 116L"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 150"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 150B"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 135"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 160"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C131"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 61B"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 176"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C125"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 161"
+      },
+      {
+       "type": "course",
+       "code": "ESPM C153"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 134"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 172"
+      }
+     ],
+     "why": "The page's rule: Option 1, four courses from one concentration 'and/or the Upper Div Core Electives'; Option 2 (General Microbiology), 'any four courses from any of the concentrations and/or the Upper Div Core Electives'. Option 1 is inside Option 2, so every concentration accepts any four courses from the concentrations and the Core Electives."
     }
    ]
   },
@@ -7416,6 +9144,12 @@
       }
      ],
      "why": "Catalog description under each area: 'A maximum of two courses from the same department is allowed.'"
+    },
+    {
+     "section": "Electives",
+     "label": "Globalization",
+     "remove_item": 19,
+     "why": "The catalog lists POLSCI 138E twice in this rule; once is enough."
     }
    ]
   },

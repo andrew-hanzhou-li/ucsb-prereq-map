@@ -1030,21 +1030,6 @@
           ]
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "INTEGBI C129L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSED C129",
-            "status": "active"
-           }
-          ]
-         },
-         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -1139,6 +1124,22 @@
             "status": "active"
            }
           ]
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "INTEGBI C129L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSED C129",
+            "status": "active"
+           }
+          ],
+          "count": 1
          }
         ],
         "catalog_rule_id": "CDj3eRRU",
@@ -2209,21 +2210,6 @@
           ]
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "INTEGBI C125L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSED C165L",
-            "status": "active"
-           }
-          ]
-         },
-         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -2301,6 +2287,22 @@
           "type": "course",
           "code": "INTEGBI C185L",
           "status": "inactive"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "INTEGBI C125L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSED C165L",
+            "status": "active"
+           }
+          ],
+          "count": 1
          }
         ],
         "catalog_rule_id": "PpBz8ANC",
@@ -3041,5 +3043,9 @@
    "status": "active",
    "section": "Lower Division"
   }
+ ],
+ "overrides_applied": [
+  "INTEGBI C129L and PHYSED C129 are one cross-listed course, joined with 'and' in the record; one of them is the item.",
+  "INTEGBI C125L and PHYSED C165L are one cross-listed course, joined with 'and' in the record; one of them is the item."
  ]
 }
