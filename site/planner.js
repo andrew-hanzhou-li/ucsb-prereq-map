@@ -499,7 +499,11 @@ function allocateCourses() {
     }
     sections.forEach(([key, requirement]) => visit(requirement, key, false));
     groups.forEach((g, order) => { g.order = order; });
-    groups.sort((a, b) => (a.options.length - b.options.length) || (a.order - b.order));
+    // (On a tie, a course required by name goes before a list that also
+    // names it: CIVENG 93 is required outright, and is also one option of a
+    // "two of" list whose other options are lists of their own.)
+    const rank = g => g.kind === "course" ? 0 : 1;
+    groups.sort((a, b) => (a.options.length - b.options.length) || (rank(a) - rank(b)) || (a.order - b.order));
     const usedAt = {};      // course -> the places it already counts
     const same = code => onlineBase(code) || code;     // a course and its online twin are one course
     // Two places in different options of one "one of" choice can share a
@@ -558,11 +562,15 @@ function allocateCourses() {
     };
     // First, an "at least two upper-division" limit takes its courses, so a
     // shorter list that also names them (and could use others) doesn't use them up.
+    // (But not a course the major requires by name: Nuclear Engineering's
+    // core NUCENG 100 is not one of its "at least 17 units of NUCENG" electives.)
+    const requiredByName = new Set(groups.filter(g => g.kind === "course" && !g.share).map(g => same(g.options[0].code)));
     for (const group of groups) {
       (group.limits || []).forEach(function (limit, i) {
         if (limit.least === undefined) return;
         for (const option of group.options) {
           if (state.get(group).usedIn[i] >= limit.least) break;
+          if (requiredByName.has(same(option.code))) continue;
           if (limit.codes.includes(option.code)) take(group, option);
         }
       });

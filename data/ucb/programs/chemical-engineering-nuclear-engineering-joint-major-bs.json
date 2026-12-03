@@ -141,7 +141,8 @@
       ],
       "catalog_rule_id": "GJ5gOG4u",
       "label": "Requirements",
-      "description": "CHEM 1AL must be taken with CHEM1A"
+      "description": "CHEM 1AL must be taken with CHEM1A",
+      "optional": true
      },
      {
       "type": "all",
@@ -251,21 +252,6 @@
           "type": "course",
           "code": "ENGIN W7",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ENGIN 45",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "ENGIN 45L",
-          "status": "inactive"
          }
         ]
        }
@@ -931,5 +917,9 @@
    "status": "active",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "The catalog's 'Requirements' rule repeats the Mathematics, Chemistry, Physics and Engineering rules listed after it (with CHEM 1A or 4A and MATH 54 and W54 both); it is shown, not counted twice.",
+  "ENGIN 45/45L were renumbered MATSCI 45/45L, which the program also lists; the old numbers are no longer offered."
  ]
 }

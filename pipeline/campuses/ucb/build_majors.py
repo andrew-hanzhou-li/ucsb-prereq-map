@@ -37,6 +37,7 @@ import build_majors as shared   # noqa: E402  (pipeline/build_majors.py)
 PROGRAMS = os.path.join("data", "ucb", "raw", "programs.json")
 COURSES = os.path.join("data", "ucb", "raw_courses.json")
 RAW_COURSES = os.path.join("data", "ucb", "raw", "courses.json")
+OLD_IDS = os.path.join("data", "ucb", "old_course_ids.json")          # retired ids, mapped by hand
 OVERRIDES = os.path.join("data", "ucb", "program_overrides.json")
 TRANSLATED = os.path.join("data", "ucb", "majors_translated.json")   # hand translations of text rules, by rule id
 PROSE_OUT = os.path.join("data", "ucb", "majors_prose.json")         # text rules still to translate
@@ -356,6 +357,12 @@ def with_edit(result, section, edit, catalog):
     if edit.get("drop"):
         drop = set(edit["drop"])
         shared.remove_courses({"sections": [{"requirement": node}]}, drop)
+
+        def without_empty(n):
+            if n.get("items") is not None:
+                n["items"] = [i for i in n["items"] if not (i["type"] in ("all", "choose", "units") and not without_empty(i))]
+            return n.get("items") if n["type"] != "course" and n["type"] != "text" else True
+        without_empty(node)
     if edit.get("add"):
         have = set(course_codes(node))
         made = resolved({"type": "choose", "count": 1, "items": edit["add"]}, catalog)
@@ -533,6 +540,9 @@ def main():
             old_id = course.get("deprecatedCourseGroupId")
             if old_id and old_id not in data["course_group_ids"]:
                 data["course_group_ids"][old_id] = "%s %s" % (course["subjectCode"], course["courseNumber"])
+    with open(OLD_IDS, encoding="utf-8") as f:
+        for old_id, code in json.load(f)["ids"].items():
+            data["course_group_ids"].setdefault(old_id, code)
     converter = shared.Converter(data, active, overrides, units)
     catalog = {c["code"]: c for c in courses}
     hand = {}
