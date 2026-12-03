@@ -78,7 +78,8 @@ CAMPUS_PATHS = {
     "ucla": {"programs": os.path.join("data", "ucla", "programs"), "prereqs": os.path.join("data", "ucla", "prereqs.json"),
              "courses": os.path.join("data", "ucla", "raw_courses.json"), "offering_overrides": None},
     "ucb": {"programs": os.path.join("data", "ucb", "programs"), "prereqs": os.path.join("data", "ucb", "prereqs.json"),
-            "courses": os.path.join("data", "ucb", "raw_courses.json"), "offering_overrides": None},
+            "courses": os.path.join("data", "ucb", "raw_courses.json"), "offering_overrides": None,
+            "renumbered": os.path.join("data", "ucb", "renumbered_courses.json")},
 }
 MAJORS_DIR = CAMPUS_PATHS["ucsb"]["programs"]
 OUTPUT_DIR = os.path.join("site", "data", "ucsb")
@@ -489,6 +490,21 @@ def real_cycles(cycles, prereqs):
     return found
 
 
+def with_new_numbers(node, renumbered, catalog):
+    """A requisite naming a course by its old number ("MATH 1A", now MATH 51)
+    accepts the new one too: "MATH 1A" -> "MATH 1A or MATH 51"."""
+    if not node:
+        return node
+    if node["type"] == "course":
+        new = renumbered.get(node["code"])
+        if new and node["code"] not in catalog:
+            return {"type": "or", "items": [node, dict(node, code=new)]}
+        return node
+    if node.get("items"):
+        return dict(node, items=[with_new_numbers(i, renumbered, catalog) for i in node["items"]])
+    return node
+
+
 def main():
     global MAJORS_DIR, OUTPUT_DIR
     sys.stdout.reconfigure(errors="replace")
@@ -508,6 +524,11 @@ def main():
         prereqs = {c["code"]: c for c in json.load(f)["courses"]}
     with open(paths["courses"], encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    if paths.get("renumbered"):
+        with open(paths["renumbered"], encoding="utf-8") as f:
+            renumbered = json.load(f)["courses"]
+        for course in prereqs.values():
+            course["requires"] = with_new_numbers(course.get("requires"), renumbered, catalog)
     if paths["offering_overrides"]:
         with open(paths["offering_overrides"], encoding="utf-8") as f:
             OFFERING_OVERRIDES.update(json.load(f)["courses"])
