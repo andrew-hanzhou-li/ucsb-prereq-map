@@ -1114,10 +1114,10 @@ function siteLine(campus) {
 // UC's own order. "ready": its data is on the site. "next": being built
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
-  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "later" },
+  { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "next" },
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "later" },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
-  { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "next" },
+  { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "later" },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },
@@ -1151,6 +1151,15 @@ const CAMPUS_DETAILS = {
                   sample: "Term: Fall Qtr 2025\nCSE  12  Basic Data Struct & OO Design  4.00  A-  14.80\n…" },
     examples: [["computer-science-bs", "Computer Science (B.S.)"], ["mathematics-bs", "Mathematics (B.S.)"],
                ["general-biology-bs", "General Biology (B.S.)"]],
+  },
+  ucla: {
+    catalog: "UCLA General Catalog", catalogHome: "https://catalog.registrar.ucla.edu/",
+    courseUrl: null,
+    program: "major", programs: "majors", apChart: true, exampleCourse: "COM SCI 31",
+    examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ba", "Economics (B.A.)"],
+               ["psychology-ba", "Psychology (B.A.)"]],
+    transcript: { system: "MyUCLA", name: "transcript from MyUCLA", format: "ucla", columns: 2,
+                  sample: "fall quarter 2025\nINTRO COMPUTER SCI I   COM SCI 31   4.0  16.0  A\n…" },
   },
 };
 
@@ -2566,7 +2575,7 @@ function mapSettings() {
 // is treated as met (not "AP", which is credit and is entered as such).
 function hasPlacementOption(node) {
   return !!node && node.type === "or" &&
-    node.items.some(item => item.type === "condition" && /(?<!advanced )placement/i.test(item.text || ""));
+    node.items.some(item => item.type === "condition" && /(?<!advanced )placement|diagnostic (?:test|exam)/i.test(item.text || ""));
 }
 
 function chooseShown(settings) {
@@ -4036,9 +4045,13 @@ function withoutTwins(items) {
 // Could this part of a prerequisite tree be met by what's done or planned?
 // "ECE 15A and (ECE 2A or ECE 10A + 10AL)" can, with 15A, 10A and 10AL
 // planned, even though ECE 2A isn't.
+function retired(code) {
+  return !isDone(code) && !!nodesById[code] && nodesById[code].status === "not_in_catalog";
+}
+
 function plannable(node) {
   if (!node || node.type === "condition") return true;
-  if (node.type === "course") return inPlanOrDone(node.code);
+  if (node.type === "course") return inPlanOrDone(node.code) || retired(node.code);
   if (node.type === "and") return node.items.every(plannable);
   return node.items.filter(hasCourses).some(plannable);
 }
@@ -4054,6 +4067,9 @@ function metAt(node, index, self, relaxed) {
   if (node.type === "condition") return true;
   if (node.type === "course") {
     if (node.code === self) return true;
+    // A requisite naming a course no longer in the catalog (UCLA's LIFESCI
+    // 23L, replaced by 7L) can't be planned, so it doesn't hold a course back.
+    if (retired(node.code)) return true;
     if (relaxed && !inPlanOrDone(node.code)) return true;
     return readyBy(node.code, index, node.concurrent);
   }
@@ -4091,7 +4107,7 @@ function missingPrereqs(code) {
   function collect(node) {
     if (!node || node.type === "condition") return;
     if (node.type === "course") {
-      if (node.code !== code && !readyBy(node.code, index, node.concurrent)) missing.push(why(node.code));
+      if (node.code !== code && !retired(node.code) && !readyBy(node.code, index, node.concurrent)) missing.push(why(node.code));
     } else if (node.type === "and") {
       node.items.forEach(collect);
     } else if (!metAt(node, index, code, false)) {
@@ -4255,7 +4271,7 @@ function allocateCourses() {
     // outright in two places (PSTAT 120A-B in Mathematics BA's core and its
     // statistics concentration) is taken once and counts in both.
     function visit(node, key, share, outright) {
-      if (!node) return;
+      if (!node || node.optional) return;
       share = share || !!node.may_share;
       outright = outright !== false && node.type !== "choose" && node.type !== "units";
       if (node.type === "choose" && node.count === 1) oneOf.add(key);
@@ -4268,17 +4284,19 @@ function allocateCourses() {
       const kept = withoutTwins(node.items);
       if (node.type === "units") {
         const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
-        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options });
+        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
         return;
       }
       if (node.type === "choose") {
         const options = [];
         node.items.forEach(function (item, i) {
           if (!kept.includes(item)) return;
-          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i }); }
+          // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
+          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
           else visit(item, key + "." + i, share, false);
         });
-        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options });
+        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
+                                          limits: node.limits || [], minUnits: node.min_units || 0 });
         return;
       }
       node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
@@ -4300,25 +4318,79 @@ function allocateCourses() {
     const outrightAt = new Set();
     const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
       apart(other, key) || (outright && outrightAt.has(other)));
+    // Each list's count so far, and how many of each limit's courses it has.
+    const state = new Map(groups.map(g => [g, { got: 0, units: 0, usedIn: (g.limits || []).map(() => 0) }]));
+    // How much a course adds to a limit: units for "up to 8 units of CS 188",
+    // else one course (or the series it stands for).
+    const measure = (limit, option) => limit.units ? unitsOf(option.code) : (option.weight || 1);
+    // A list is full at its count, or past it while a unit minimum ("six courses,
+    // 24 units") isn't met yet.
+    const full = group => state.get(group).got >= group.need && !(group.minUnits && state.get(group).units < group.minUnits);
+    const allowed = function (group, option) {
+      const { got, usedIn } = state.get(group);
+      const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
+      return (group.limits || []).every(function (limit, i) {
+        const inside = limit.codes.includes(option.code);
+        // (In a list counted in units, a unit cap counts what's left of it: an
+        // 8-unit EE BIOL 124A counts 4 under "only 4 units of 124A".)
+        if (limit.most !== undefined) return !inside || (group.kind === "units" && limit.units ? usedIn[i] < limit.most
+                                                                                       : usedIn[i] + measure(limit, option) <= limit.most);
+        // Keep room for what an "at least" still needs (in the list's own measure).
+        const still = Math.max(0, limit.least - usedIn[i]);
+        const room = group.kind === "units" ? (limit.units ? still : still * 4) : (limit.units ? Math.ceil(still / 4) : still);
+        return inside || group.need - got - step >= room;
+      });
+    };
+    const take = function (group, option) {
+      const st = state.get(group);
+      if (full(group)) return false;
+      if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
+      if (!allowed(group, option)) return false;
+      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
+      st.units += unitsOf(option.code);
+      if (group.outright) outrightAt.add(option.key);
+      if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
+      countedSomewhere.add(option.code);
+      if (group.kind === "units") {
+        (counted[group.key] = counted[group.key] || []).push(option.code);
+        st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
+      } else {
+        counted[option.key] = true;
+        st.got += option.weight || 1;
+      }
+      return true;
+    };
+    // First, an "at least two upper-division" limit takes its courses, so a
+    // shorter list that also names them (and could use others) doesn't use them up.
     for (const group of groups) {
-      let got = 0;
-      for (const option of group.options) {
-        if (got >= group.need) break;
-        if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) continue;
-        if (group.outright) outrightAt.add(option.key);
-        if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
-        countedSomewhere.add(option.code);
-        if (group.kind === "units") {
-          (counted[group.key] = counted[group.key] || []).push(option.code);
-          got += unitsOf(option.code);
-        } else {
-          counted[option.key] = true;
-          got += 1;
+      (group.limits || []).forEach(function (limit, i) {
+        if (limit.least === undefined) return;
+        for (const option of group.options) {
+          if (state.get(group).usedIn[i] >= limit.least) break;
+          if (limit.codes.includes(option.code)) take(group, option);
         }
+      });
+    }
+    for (const group of groups) {
+      for (const option of group.options) {
+        if (full(group)) break;
+        take(group, option);
       }
     }
   }
   return counted;
+}
+
+// A course's units in a list counted in units, under its unit caps ("only 4
+// units of EE BIOL 124A"), given the courses the list already counts.
+function cappedUnits(limits, code, before) {
+  let amount = unitsOf(code);
+  for (const limit of limits || []) {
+    if (limit.most === undefined || !limit.units || !limit.codes.includes(code)) continue;
+    const used = before.filter(c => limit.codes.includes(c)).reduce((sum, c) => sum + unitsOf(c), 0);
+    amount = Math.max(0, Math.min(amount, limit.most - used));
+  }
+  return amount;
 }
 
 // Work out who counts where once, for everything drawn inside fn.
@@ -4335,6 +4407,8 @@ function progress(node, key) {
 function progressWith(node, key, counted) {
   // "have" counts done or planned; "done" counts only done (taken, credit,
   // passed), so the wording can say which.
+  // (An optional group, such as an honors program, is shown but not counted.)
+  if (node.optional) return { have: 0, done: 0, need: 0 };
   if (node.type === "course") {
     if (!node.code) return { have: 0, done: 0, need: 1 };
     const counts = counted[key] === true;
@@ -4352,16 +4426,46 @@ function progressWith(node, key, counted) {
   if (node.type === "units") {
     let units = keySlots.reduce((sum, e) => sum + slotUnits(e), 0);
     let done = 0;
+    const before = [];
     for (const code of counted[key] || []) {
-      units += unitsOf(code);
-      if (isDone(code)) done += unitsOf(code);
+      const amount = cappedUnits(node.limits, code, before);
+      units += amount;
+      if (isDone(code)) done += amount;
+      before.push(code);
     }
-    return { have: Math.min(node.units, units), done: Math.min(node.units, done), need: node.units };
+    // ("At least 8 units must be upper-division EC ENGR": what's missing of it
+    // holds back that much of the total.)
+    const shortUnits = (node.limits || []).reduce(function (most, limit) {
+      if (limit.least === undefined) return most;
+      const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+      const taken = limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+      return Math.max(most, (limit.least - taken) * (limit.units ? 1 : 4));
+    }, 0);
+    return { have: Math.min(node.units - shortUnits, units), done: Math.min(node.units - shortUnits, done), need: node.units };
   }
   // choose N
-  const complete = parts.filter(p => p.need > 0 && p.have >= p.need).length + slots;
-  const completeDone = parts.filter(p => p.need > 0 && p.done >= p.need).length;
-  return { have: Math.min(node.count, complete), done: Math.min(node.count, completeDone), need: node.count };
+  // (A course that stands for a series, like Japanese 100S, counts as that many.)
+  const weightOf = i => (node.items[i].type === "course" && node.items[i].weight) || 1;
+  const keptIndex = node.items.map((item, i) => i).filter(i => kept.includes(node.items[i]));
+  const complete = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].have >= parts[j].need ? weightOf(i) : 0), 0) + slots;
+  const completeDone = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].done >= parts[j].need ? weightOf(i) : 0), 0);
+  const countedCourses = node.items.filter((item, i) => item.type === "course" && counted[key + "." + i] === true);
+  // (An "at least one astronomy course" not yet met holds back the last place.)
+  const short = (node.limits || []).reduce(function (most, limit) {
+    if (limit.least === undefined) return most;
+    const inside = countedCourses.filter(item => limit.codes.includes(item.code) && inPlanOrDone(item.code));
+    const taken = inside.reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
+    return Math.max(most, limit.units ? Math.ceil((limit.least - taken) / 4) : limit.least - taken);
+  }, 0);
+  // ("Six courses, minimum 24 units": units short of it hold back a place per 4 units.)
+  const unitsShort = function (which) {
+    if (!node.min_units) return 0;
+    const units = countedCourses.filter(item => which(item.code)).reduce((sum, item) => sum + unitsOf(item.code), 0) +
+                  (which === isDone ? 0 : keySlots.reduce((sum, e) => sum + slotUnits(e), 0));
+    return Math.max(0, Math.ceil((node.min_units - units) / 4));
+  };
+  const cap = which => node.count - Math.max(short, unitsShort(which));
+  return { have: Math.min(cap(inPlanOrDone), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
 }
 
 // Every course named anywhere inside a requirement.
@@ -4403,7 +4507,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "all") rule = depth > 0 ? "All of these" : "";
   // The catalog often repeats the section's name as a rule's label; skip that.
   const label = node.label && node.label.toLowerCase() !== (sectionName || "").split(" — ").pop().toLowerCase() ? node.label : "";
-  const head = [label, rule].filter(Boolean).join(": ");
+  const head = [label, rule].filter(Boolean).join(": ") + limitWords(node) + (node.optional && depth > 0 ? " (optional)" : "");
   const isChoice = node.type === "choose";
   // (Keys use each item's place in the full list, so slots stay matched.)
   const kept = withoutTwins(node.items);
@@ -4411,9 +4515,11 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   // Progress inside a "one of" option ("0 of 2") reads like something is
   // missing when the student simply took the other option, so it's left off.
   const showProgress = depth > 0 && !insideChoice;
+  // (An "open" list, "three technical breadth courses from an approved list",
+  // names no courses: it's filled with slots.)
   const canSlot = (node.type === "choose" || node.type === "units") && p.have < p.need &&
-                  node.items.some(i => i.type === "course") &&
-                  node.items.every(i => i.type === "course" || i.type === "text") && slotsAllowed(sectionName);
+                  (node.items.some(i => i.type === "course") || node.open) &&
+                  node.items.every(i => i.type === "course" || i.type === "text") && (slotsAllowed(sectionName) || pooled(node));
   const slotButton = canSlot
     ? ' <button type="button" class="text-button" data-plan-elective="' + escapeHtml(key) + '">add a slot</button>'
     : "";
@@ -4440,6 +4546,19 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
 }
 
+// "· at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
+function limitWords(node) {
+  return (node.limits || []).map(function (limit) {
+    const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
+                                         : limit.codes.join(", ");
+    const amount = limit.units ? (limit.most !== undefined ? limit.most : limit.least) + " units" : (limit.most !== undefined ? limit.most : limit.least);
+    return limit.most !== undefined ? " · at most " + amount + " from " + codes
+                                    : " · at least " + amount + " from " + codes;
+  }).join("") + (node.min_units ? " · at least " + node.min_units + " units in all" : "") +
+    (node.items || []).filter(item => item.type === "course" && item.weight > 1)
+      .map(item => " · " + item.code + " counts as " + item.weight + " courses").join("");
+}
+
 // Which groups the student has opened or closed (key -> true for open).
 const openGroups = {};
 
@@ -4454,6 +4573,13 @@ function groupCollapsed(key, node) {
   list. In Pre-major and Preparation for the major, students choose
   specific courses, so no slots there, in the sidebar or from auto-fill.
 */
+// A list too long for the map (shown as one box), even in Preparation: its
+// courses can't be picked here one by one, so it takes elective slots.
+function pooled(node) {
+  const courses = (node.items || []).filter(i => i.type === "course" && i.code);
+  return courses.length > 0 && courses.filter(i => !nodesById[i.code]).length > courses.length / 2;
+}
+
 function slotsAllowed(sectionName) {
   return !/pre-?major|preparation/i.test(sectionName || "");
 }
@@ -4492,7 +4618,7 @@ function drawRequirementAreas() {
     const key = "s" + i;
     areas.push({
       key: key,
-      title: readable(section.name),
+      title: readable(section.name) + (section.optional || section.requirement.optional ? " (optional)" : ""),
       progress: progress(section.requirement, key),
       body: '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
     });
@@ -4937,7 +5063,9 @@ function autoFill(quiet) {
   // "Take one of": keep an option already done or planned, else the first
   // one the catalog still offers. A required "one of" adds that option even
   // if the map calls its courses electives.
-  for (const set of pickOneSets()) {
+  const sets = pickOneSets();
+  const choices = new Map();
+  for (const set of sets) {
     const options = set.options;
     const offered = option => option.every(code => nodesById[code] && nodesById[code].status === "active");
     // Prefer an option already started (a course done or planned); then one
@@ -4955,10 +5083,45 @@ function autoFill(quiet) {
       const quarters = (nodesById[code] || {}).offered || [];
       return !quarters.length || quarters.some(q => q !== "Summer");
     });
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (honors(a) - honors(b)) ||
+    // (And one whose courses' prerequisites are already wanted: LIFESCI 40
+    // needs LIFESCI 30A, which a plan on the Mathematics series won't have.)
+    const unready = option => option.reduce((n, code) => n + andCourses(nodesById[code] && nodesById[code].requires)
+      .filter(c => !inPlanOrDone(c) && !needed.has(c) && !option.includes(c) && !retired(c)).length, 0);
+    // (Honors before readiness: with "CHEM 20B or 20BH" as a choice, the regular
+    // course is the plan, even if its own requisites aren't chosen yet.)
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
                                                   (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
-    const chosen = ranked.find(offered) || ranked[0];
+    choices.set(set, ranked.find(offered) || ranked[0]);
+  }
+  // Choices that agree: if the chosen Physics 1 series needs MATH 31A-32A,
+  // the math choice takes the option with them (not Life Sciences 30A-B).
+  const requiredBefore = code => andCourses(nodesById[code] && nodesById[code].requires);
+  // (Required courses count too: DESMA 28 needs DESMA 25, so the "one of"
+  // studio list takes DESMA 25.)
+  const inSets = new Set(sets.flatMap(set => set.options.flat()));
+  const requiredNeeds = new Set();
+  needed.forEach(code => {
+    if (!inSets.has(code) && nodesById[code] && nodesById[code].role === "required") requiredBefore(code).forEach(c => requiredNeeds.add(c));
+  });
+  for (let round = 0; round < 2; round++) {
+    for (const set of sets) {
+      const needs = new Set(requiredNeeds);
+      for (const [other, option] of choices) {
+        if (other !== set) option.forEach(code => requiredBefore(code).forEach(c => needs.add(c)));
+      }
+      // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
+      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.)
+      const score = option => option.filter(code => needs.has(code)).length;
+      const fits = set.options.filter(option => option !== choices.get(set) && score(option) > score(choices.get(set)))
+        .sort((a, b) => score(b) - score(a))[0];
+      // (An option the student already started stays.)
+      if (fits && !choices.get(set).some(code => inPlanOrDone(code))) choices.set(set, fits);
+    }
+  }
+  for (const set of sets) {
+    const options = set.options;
+    const chosen = choices.get(set);
     for (const option of options) {
       // (A course in both options, like MATH 20D, stays: the chosen one needs it.)
       // (Nor a course the major requires anyway, like CSE 151B in AI.)
@@ -4966,10 +5129,28 @@ function autoFill(quiet) {
         if (!chosen.includes(code) && !(nodesById[code] && nodesById[code].role === "required")) skip.add(code);
       });
     }
+    (set.others || []).forEach(codes => codes.forEach(code => {
+      if (!chosen.includes(code) && !inPlanOrDone(code)) skip.add(code);
+    }));
     if (set.required) chosen.forEach(code => needed.add(code));
   }
-  const list = prerequisiteOrder(Array.from(needed)
-    .filter(code => !skip.has(code) && !inPlanOrDone(code) && nodesById[code] && nodesById[code].status === "active"));
+  // An outside course is kept only if a course still wanted needs it: MATH 32B
+  // was added for the Physics 1 series, but with the Physics 5 series chosen
+  // instead nothing needs it.
+  const wanted = new Set(Array.from(needed).filter(code => !skip.has(code)));
+  const reached = new Set(Array.from(wanted).filter(code => nodesById[code] && nodesById[code].in_major));
+  const toVisit = Array.from(reached);
+  while (toVisit.length) {
+    const code = toVisit.pop();
+    for (const prereq of coursesIn(nodesById[code] && nodesById[code].requires)) {
+      if (wanted.has(prereq) && !reached.has(prereq)) {
+        reached.add(prereq);
+        toVisit.push(prereq);
+      }
+    }
+  }
+  const list = prerequisiteOrder(Array.from(reached)
+    .filter(code => !inPlanOrDone(code) && nodesById[code] && nodesById[code].status === "active"));
   let placed = 0;
   plan.auto = plan.auto || {};
   for (const code of list) {
@@ -4983,26 +5164,60 @@ function autoFill(quiet) {
   // Elective slots, for lists of courses still short.
   let slots = 0;
   graph.major.sections.forEach(function (section, i) {
-    (function visit(node, key) {
-      if (!node.items) return;
+    (function visit(node, key, insideChoice) {
+      if (!node.items || node.optional) return;
       // A list of courses, or of short sequences ("ECE 152A + 152B"), to choose from.
       // (A written rule in the list, such as "or another approved course",
       // doesn't stop slots: the courses listed are still the choices.)
       const leafList = (node.type === "choose" || node.type === "units") &&
-        node.items.some(item => item.type !== "text") &&
+        (node.items.some(item => item.type !== "text") || node.open) &&
         node.items.every(item => item.type === "course" || item.type === "text" ||
                                  ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course")));
       // (A choice between lists, "one of two 6-course concentrations", isn't
       // a list itself: its first list is filled instead.)
       const met = () => { const p = progress(node, key); return p.have >= p.need; };
       if (met()) return;
-      const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4;
-      if (leafList && !shortOneOf && slotsAllowed(section.name) && !repeatList(node)) {
+      // An "at least one astronomy course" limit is met with real courses first:
+      // an elective slot could be anything, so it can't count for it.
+      // (Counted as progress counts them: a planned A&O SCI 101 that another
+      // list takes doesn't count for this one.)
+      const countedHere = limit => {
+        const counted = allocateCourses();
+        if (node.type === "units") {
+          const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+          return limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+        }
+        return node.items.filter((item, j) => item.type === "course" && limit.codes.includes(item.code) &&
+                                              counted[key + "." + j] === true)
+          .reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
+      };
+      for (const limit of node.limits || []) {
+        if (limit.least === undefined) continue;
+        for (const code of limit.codes) {
+          if (countedHere(limit) >= limit.least) break;
+          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          if (placeCourse(code)) {
+            plan.auto[code] = true;
+            placed += 1;
+          }
+        }
+      }
+      if (met()) return;
+      const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4 && !node.open;
+      if (leafList && !shortOneOf && (slotsAllowed(section.name) || pooled(node) || node.open) && !repeatList(node)) {
         let p = progress(node, key);
         while (p.have < p.need && slots < 60) {
           if (!addElectiveSlot(key)) return;
           slots += 1;
+          const before = p.have;
           p = progress(node, key);
+          // (A slot that doesn't count, against an "at least" limit only real
+          // courses can meet, isn't added again and again.)
+          if (p.have <= before) {
+            plan.electives.pop();
+            slots -= 1;
+            return;
+          }
         }
         return;
       }
@@ -5013,14 +5228,60 @@ function autoFill(quiet) {
         slots += repeatSlots(node, key);
         return;
       }
+      // A list of required courses inside a choice (one concentration of
+      // five): the map calls them electives, so they're placed here.
+      if (node.type === "all" && insideChoice) {
+        for (const item of node.items) {
+          if (item.type !== "course" || !item.code || inPlanOrDone(item.code)) continue;
+          if (nodesById[item.code] && nodesById[item.code].status === "active" && placeCourse(item.code)) {
+            plan.auto[item.code] = true;
+            placed += 1;
+          }
+        }
+      }
       // Fill a choice's parts only until the choice is met, so "one of two
       // tracks" doesn't get both.
       for (let j = 0; j < node.items.length; j++) {
         if (node.type === "choose" && met()) break;
-        visit(node.items[j], key + "." + j);
+        visit(node.items[j], key + "." + j, insideChoice || node.type === "choose");
       }
-    })(section.requirement, "s" + i);
+    })(section.requirement, "s" + i, false);
   });
+  // Courses placed for a list (DESMA 28 from a "choose" list) bring the
+  // prerequisites they need (DESMA 25), a few rounds deep.
+  for (let round = 0; round < 3; round++) {
+    const missing = new Set();
+    const want = function walk(node) {
+      if (!node) return;
+      if (node.type === "course") {
+        const info = nodesById[node.code];
+        // (Not a course of a "one of" option Auto-fill decided against: the
+        // Mathematics 31 series when it took Life Sciences 30. That stays
+        // flagged for the student to choose.)
+        if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) && !skip.has(node.code)) {
+          missing.add(node.code);
+        }
+      } else if (node.type === "and") {
+        node.items.forEach(walk);
+      } else if (node.type === "or") {
+        if (hasPlacementOption(node)) return;
+        const options = node.items.filter(hasCourses);
+        if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
+        const pick = options.find(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        if (pick) walk(pick);
+      }
+    };
+    // (A course already passed needs nothing more: CMPSC 16 passed means no CMPSC 8.)
+    Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => want(nodesById[code] && nodesById[code].requires));
+    if (!missing.size) break;
+    for (const code of prerequisiteOrder(Array.from(missing))) {
+      if (placeCourse(code)) {
+        plan.auto[code] = true;
+        placed += 1;
+      }
+    }
+    repairOrder();
+  }
   if (placed) repairOrder();
   if (!quiet) say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course.");
   planChanged();
@@ -5032,6 +5293,14 @@ function autoFill(quiet) {
   rest is filled with repeat slots of the first one (pickCourses places
   each course once first).
 */
+// The courses a requisite tree needs outright (not one option of a "one of").
+function andCourses(node) {
+  if (!node) return [];
+  if (node.type === "course") return [node.code];
+  if (node.type === "and") return node.items.flatMap(andCourses);
+  return [];
+}
+
 function repeatList(node) {
   const codes = node.items.filter(i => i.type === "course" && i.code).map(i => i.code);
   if (!codes.length || codes.length !== node.items.filter(i => i.type !== "text").length) return false;
@@ -5170,6 +5439,7 @@ function pickOneSets() {
   }
   (function visitAll(nodes, required) {
     for (const node of nodes) {
+      if (node.optional) continue;      // (an honors program isn't filled in)
       // "One of" up to four courses, or of any number of course groups
       // (Data Science: one of five two-course pairs). A longer list of
       // single courses is an elective list and gets a slot instead.
@@ -5177,7 +5447,12 @@ function pickOneSets() {
       if (node.type === "choose" && node.count === 1 && node.items.length >= 2 && (node.items.length <= 4 || groups)) {
         const options = node.items.map(codesOf);
         if (options.every(Boolean)) {
-          sets.push({ options: options, required: required });
+          // (The other courses of an option's own "one of", like CHEM 14AE beside
+          // 14A: not planned unless the student picks them.)
+          const others = node.items.map(item => item.type !== "all" ? [] : item.items
+            .filter(i => i.type === "choose" && i.count === 1).flatMap(i => i.items.map(c => c.code).filter(Boolean))
+            .filter(code => !codesOf(item).includes(code)));
+          sets.push({ options: options, others: others, required: required });
           continue;
         }
       }
@@ -5710,7 +5985,7 @@ const PDFJS = {
 };
 const GRADE_WORDS = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F", "P", "NP", "IP"];
 // Grades on a transcript that the plan stores differently.
-const GRADE_ALIASES = { S: "P", U: "NP", I: "IP" };
+const GRADE_ALIASES = { S: "P", U: "NP", I: "IP", DR: "IP", NR: "IP" };
 const TRANSCRIPT_GRADES = GRADE_WORDS.concat(Object.keys(GRADE_ALIASES), ["W"]);
 
 const transcriptEl = {
@@ -5770,15 +6045,22 @@ async function pdfText(file) {
   for (let n = 1; n <= pdf.numPages; n++) {
     const page = await pdf.getPage(n);
     const content = await page.getTextContent();
-    const rows = {};
-    for (const item of content.items) {
-      if (!item.str.trim()) continue;
-      const y = Math.round(item.transform[5] / 2) * 2;     // within 2 points counts as the same line
-      (rows[y] = rows[y] || []).push({ x: item.transform[4], text: item.str });
+    // UCLA's transcript is printed in two columns: read the left one down
+    // the page, then the right one, so a line never mixes two terms.
+    const columns = (campusDetails().transcript || {}).columns === 2 ? 2 : 1;
+    const middle = page.getViewport({ scale: 1 }).width / 2;
+    for (let column = 0; column < columns; column++) {
+      const rows = {};
+      for (const item of content.items) {
+        if (!item.str.trim()) continue;
+        if (columns === 2 && (item.transform[4] < middle) !== (column === 0)) continue;
+        const y = Math.round(item.transform[5] / 2) * 2;     // within 2 points counts as the same line
+        (rows[y] = rows[y] || []).push({ x: item.transform[4], text: item.str });
+      }
+      Object.keys(rows).map(Number).sort((a, b) => b - a).forEach(function (y) {
+        lines.push(rows[y].sort((a, b) => a.x - b.x).map(p => p.text).join(" "));
+      });
     }
-    Object.keys(rows).map(Number).sort((a, b) => b - a).forEach(function (y) {
-      lines.push(rows[y].sort((a, b) => a.x - b.x).map(p => p.text).join(" "));
-    });
   }
   return lines.join("\n");
 }
@@ -5802,6 +6084,8 @@ function parseTranscript(text) {
   }
 
   let transfer = false;     // in UCSD's "Transfer Courses" section
+  const ucla = (campusDetails().transcript || {}).format === "ucla";
+  let columnTerms = [];     // UCLA, pasted with both columns on one line: each column's term
 
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/\s+/g, " ").trim();
@@ -5818,17 +6102,38 @@ function parseTranscript(text) {
       if (credit) rows.push(credit);
       continue;
     }
+    if (ucla) {
+      // Two term headings on one line: the two columns' terms.
+      const headings = Array.from(line.matchAll(TERM_HEADING));
+      if (headings.length === 2) {
+        columnTerms = headings.map(termOf);
+        term = columnTerms[0];
+        continue;
+      }
+      const found = uclaCourses(raw, subjects);
+      if (found.length) {
+        finish();
+        found.forEach(function (course, i) {
+          const right = columnTerms.length === 2 && (found.length === 2 ? i === 1 : course.at > raw.length / 2);
+          course.term = right ? columnTerms[1] : (columnTerms.length === 2 ? columnTerms[0] : term);
+          delete course.at;
+          rows.push(course);
+        });
+        continue;
+      }
+    }
     const start = courseStart(line, subjects);
     if (start) {
       finish();
       pending = { code: start.code, text: start.rest, term: term };
       continue;
     }
-    // "Fall 2018" (GOLD), "Term: Fall Qtr 2024" (UCSD), "Summer Session I 2023".
-    const termMatch = line.match(/^(?:Term:\s*)?(Fall|Winter|Spring|Summer)\b(?:\s+(?:Quarter|Qtr|Session|Sess)\b)?(?:\s+(?:I{1,3}|1|2|3|Med\w*|Special))?\s+(\d{4})\b/i);
+    // "Fall 2018" (GOLD), "Term: Fall Qtr 2024" (UCSD), "summer sessions 2018" (UCLA).
+    const termMatch = line.match(/^(?:Term:\s*)?(Fall|Winter|Spring|Summer)\b(?:\s+(?:Quarter|Qtr|Sessions?|Sess)\b)?(?:\s+(?:I{1,3}|1|2|3|Med\w*|Special))?\s+(\d{4})\b/i);
     if (termMatch && line.length < 60) {
       finish();
-      term = { quarter: termMatch[1][0].toUpperCase() + termMatch[1].slice(1).toLowerCase(), year: Number(termMatch[2]) };
+      term = termOf(termMatch);
+      columnTerms = [];
       continue;
     }
     // Totals, column headings and page headers end a course.
@@ -5880,6 +6185,44 @@ function courseStart(line, subjects) {
   const number = line.slice(subject.length).trim().match(/^(\d{1,3}[A-Z]{0,4})\b(.*)$/i);
   if (!number) return null;
   return { code: subject + " " + number[1].toUpperCase(), rest: number[2] };
+}
+
+const TERM_HEADING = /\b(Fall|Winter|Spring|Summer)(?:\s+(?:Quarter|Qtr|Sessions?))?\s+(\d{4})\b/gi;
+
+function termOf(match) {
+  return { quarter: match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(), year: Number(match[2]) };
+}
+
+/*
+  UCLA's transcript lines: an abbreviated title, then the course, units,
+  grade points earned and the grade:
+    "MACHINE LEARNING      COM SCI M146  4.0   14.8   A-"
+    "ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0    0.0   I"
+  (from a real transcript, 2021 format). Pasted from a two-column PDF, a
+  line can hold two of them, so every match is returned, with where it
+  starts (`at`).
+*/
+function uclaCourses(line, subjects) {
+  const found = [];
+  // Title and subject together, then number, units, points, grade.
+  const pattern = /(\S(?:.*?\S)?)\s+([A-Z]{0,2}\d{1,3}[A-Z]{0,3})\s+(\d{1,2}\.\d)\s+(\d{1,3}\.\d)\s+([A-Z][A-Z+\-]?)(?=\s|$)/g;
+  for (const m of line.matchAll(pattern)) {
+    const before = m[1].replace(/\s+/g, " ");
+    // The subject is the longest code the words before the number end with
+    // ("… MACHINE LEARNING COM SCI" -> COM SCI; subjects are longest first).
+    const subject = subjects.find(s => before === s || before.endsWith(" " + s));
+    if (!subject) continue;
+    let grade = m[5].toUpperCase();
+    if (!TRANSCRIPT_GRADES.concat(["DR", "NR"]).includes(grade)) continue;
+    const withdrawn = grade === "W";
+    if (GRADE_ALIASES[grade]) grade = GRADE_ALIASES[grade];
+    // With two columns on one line, the title is only the words after the
+    // gap (the raw line keeps the spacing).
+    const title = before.slice(0, before.length - subject.length).trim();
+    found.push({ code: subject + " " + m[2], title: title, units: Number(m[3]), grade: withdrawn ? "IP" : grade,
+                 use: !withdrawn, note: withdrawn ? "withdrawn" : "", at: m.index });
+  }
+  return found;
 }
 
 /*
