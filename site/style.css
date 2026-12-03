@@ -110,6 +110,8 @@ kbd {
 .campus-screen[hidden] { display: none; }
 body.choosing-campus .layout, body.choosing-campus .sub, body.choosing-campus .campus-label,
 body.choosing-campus .mast-nav > :not(#about-button), body.choosing-campus #footer-catalog { display: none; }
+/* The About box names a campus only once one is chosen (index.html). */
+body.choosing-campus .campus-only, body:not(.choosing-campus) .generic-only { display: none; }
 .campus-screen { flex: 1 0 auto; width: 100%; max-width: 1180px; padding: 24px 28px 40px; }
 .campus-heading { margin: 0 0 10px; font-size: 1rem; font-weight: 600; color: var(--muted); }
 /* The line under the name: what the site is for, in one sentence. */
