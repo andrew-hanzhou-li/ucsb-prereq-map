@@ -142,11 +142,33 @@
       "label": "Physics: Option 2"
      },
      {
-      "type": "text",
-      "text": "CHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
-      "catalog_rule_id": "FFfC9xUG",
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 4A",
+        "status": "active"
+       }
+      ],
+      "count": 1,
       "label": "Chemistry",
-      "description": "CHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis"
+      "notes": "CHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
+      "catalog_rule_id": "FFfC9xUG"
      }
     ]
    }
@@ -534,25 +556,2004 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students must complete a minimum of 15 units of upper division coursework in the College of Engineering.\nComplete any College of Engineering 100-193 course, excluding:\n- BIOENG 100, 153\n- COMPSCI 194-100\n- DESINV courses (except 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188, 195 series\n- INDENG 185, 186, 190 series, 191, 192, 195\n- MECENG 190K, 191K.",
-      "catalog_rule_id": "LgEVxFPp",
+      "type": "units",
+      "items": [
+       {
+        "type": "course",
+        "code": "AEROENG 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG 193",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C136S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AEROENG C193P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 121L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 140L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 163L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 168L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C106B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C136L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C145L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 161S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 170A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 170B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG C170L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG H193",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 111L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 140N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 160D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 170A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 190S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG 193",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C103N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CIVENG C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 169A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 169L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 151LA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 151LB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C106B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C191A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C191B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 113B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 117B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 137A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 137B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG C145B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG C145L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG C145O",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGIN C183F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 142A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 142B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 104L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 159",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI C118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI C135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI C150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI C157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 102B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 136HL",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 151A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 151B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 190L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 190M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 190Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 193K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C106B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C136S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 170A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 170B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG C146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG C180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DESINV 190E",
+        "status": "active"
+       }
+      ],
+      "units": 15,
       "label": "Engineering",
-      "description": "Students must complete a minimum of 15 units of upper division coursework in the College of Engineering.\nComplete any College of Engineering 100-193 course, excluding:\n- BIOENG 100, 153\n- COMPSCI 194-100\n- DESINV courses (except 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188, 195 series\n- INDENG 185, 186, 190 series, 191, 192, 195\n- MECENG 190K, 191K."
+      "notes": "Students must complete a minimum of 15 units of upper division coursework in the College of Engineering.\nComplete any College of Engineering 100-193 course, excluding:\n- BIOENG 100, 153\n- COMPSCI 194-100\n- DESINV courses (except 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188, 195 series\n- INDENG 185, 186, 190 series, 191, 192, 195\n- MECENG 190K, 191K.",
+      "catalog_rule_id": "LgEVxFPp"
      },
      {
-      "type": "text",
-      "text": "Students must complete a minimum of 14 units of upper division coursework in Physics.\nComplete any PHYSICS 100-193 course.",
-      "catalog_rule_id": "mffnroUO",
+      "type": "units",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 111A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 111B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 137A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 137B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 141A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 141B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C191A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C191B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS H190",
+        "status": "active"
+       }
+      ],
+      "units": 14,
       "label": "Physics",
-      "description": "Students must complete a minimum of 14 units of upper division coursework in Physics.\nComplete any PHYSICS 100-193 course."
+      "notes": "Students must complete a minimum of 14 units of upper division coursework in Physics.\nComplete any PHYSICS 100-193 course.",
+      "catalog_rule_id": "mffnroUO"
      },
      {
       "type": "text",
-      "text": "Students must complete a minimum of 40 units of upper division coursework in technical subjects.\nTechnical Electives cannot include:\n- Any course taken on a P/NP basis;\n- Any course that only counts as H/SS;\n- Courses numbered 24, 32 (except MCELLBI 32 and MCELLBI 32L), 39, 84\n- BIOENG 100, 153\n- CHEM 100, 149, 192\n- COMPSCI 10 (if taken after COMPSCI 61x), C79, 194-100\n- DATA C104; DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188,195 series;\n- EPS C100;\n- INDENG 95, 185, 186, 190 series, 191, 192, 195\n- INTEGBI 35AC, 88, 101, C105, 191\n- MATH 55, C103, 151, 152, 153, 160\n- MCELLBI 186B\n- MECENG 190K, 191K\n- NEU 65, 77, 110, 162\n- PHYSICS 100.",
-      "catalog_rule_id": "WVilj99r",
+      "text": "Students must complete a minimum of 40 units of upper division coursework in technical subjects. Technical Electives cannot include: any course taken P/NP; any course that only counts as H/SS; courses numbered 24, 32 (except MCELLBI 32 and 32L), 39, 84; BIOENG 100, 153; CHEM 100, 149, 192; COMPSCI 10 (if taken after COMPSCI 61x), C79, 194-100; DATA C104; DESINV courses (except 15, 22, 23, 90E, 190E); ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188, 195 series; EPS C100; INDENG 95, 185, 186, 190 series, 191, 192, 195; INTEGBI 35AC, 88, 101, C105, 191; MATH 55, C103, 151, 152, 153, 160; MCELLBI 186B; MECENG 190K, 191K; NEU 65, 77, 110, 162; PHYSICS 100.",
       "label": "Technical Electives",
-      "description": "Students must complete a minimum of 40 units of upper division coursework in technical subjects.\nTechnical Electives cannot include:\n- Any course taken on a P/NP basis;\n- Any course that only counts as H/SS;\n- Courses numbered 24, 32 (except MCELLBI 32 and MCELLBI 32L), 39, 84\n- BIOENG 100, 153\n- CHEM 100, 149, 192\n- COMPSCI 10 (if taken after COMPSCI 61x), C79, 194-100\n- DATA C104; DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188,195 series;\n- EPS C100;\n- INDENG 95, 185, 186, 190 series, 191, 192, 195\n- INTEGBI 35AC, 88, 101, C105, 191\n- MATH 55, C103, 151, 152, 153, 160\n- MCELLBI 186B\n- MECENG 190K, 191K\n- NEU 65, 77, 110, 162\n- PHYSICS 100."
+      "notes": "Students must complete a minimum of 40 units of upper division coursework in technical subjects.\nTechnical Electives cannot include:\n- Any course taken on a P/NP basis;\n- Any course that only counts as H/SS;\n- Courses numbered 24, 32 (except MCELLBI 32 and MCELLBI 32L), 39, 84\n- BIOENG 100, 153\n- CHEM 100, 149, 192\n- COMPSCI 10 (if taken after COMPSCI 61x), C79, 194-100\n- DATA C104; DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188,195 series;\n- EPS C100;\n- INDENG 95, 185, 186, 190 series, 191, 192, 195\n- INTEGBI 35AC, 88, 101, C105, 191\n- MATH 55, C103, 151, 152, 153, 160\n- MCELLBI 186B\n- MECENG 190K, 191K\n- NEU 65, 77, 110, 162\n- PHYSICS 100.",
+      "catalog_rule_id": "WVilj99r"
      }
     ]
    }
@@ -698,9 +2699,304 @@
    "catalog_id": "otLEPlusMUzO7DcpUwQG"
   },
   {
+   "code": "AEROENG 100",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG 122",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG 143",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG 193",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C124",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C127",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C136",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C136S",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C144",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C166",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C169",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C184",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "AEROENG C193P",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "ASTRON 7B",
    "status": "active",
    "section": "Lower Division Electives"
+  },
+  {
+   "code": "BIOENG 101",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 102",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 103",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 104",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 105",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 110",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 111",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 114",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 115",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 121",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 121L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 124",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 126",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 131",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 134",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 135",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 140L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 145",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 147",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 148",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 163",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 163L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 166",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 168L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 190",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 192",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C106A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C106B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C112",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C117",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C118",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C119",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C131",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C136L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C137",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C145L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C146",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C149",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C157",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C165",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C171",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "BIOENG C176",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "BIOLOGY 1AL",
@@ -708,14 +3004,439 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
    "code": "CHEM 3AL",
    "status": "active",
    "section": "Lower Division Electives"
   },
   {
+   "code": "CHEM 4A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHMENG 101",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 102",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 103",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 104",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 141",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 143",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 148",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 150A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 150B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 154",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 160",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 161S",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 170A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 170B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 171",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 176",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 179",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 182",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 183",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 186",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 187",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 188",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 189",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG C170L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG C178",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHMENG H193",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 100",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 104",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 105",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 107",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 108",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 110",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 111",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 111L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 112",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 113",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 114",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 115",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 119",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 122",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 123",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 124",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 126",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 132",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 140N",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 153",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 155",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 157",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 160D",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 165",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 166",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 167",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 170A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 171",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 173",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 174",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 175",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 176",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 179",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 186",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 187",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 188",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 190",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 190S",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 191",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 192",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG 193",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "CIVENG C30",
    "status": "active",
    "section": "Lower Division Electives"
+  },
+  {
+   "code": "CIVENG C103N",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C106",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C116",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C133",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C138",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C172",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "CIVENG C178",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "COMPSCI 61BL",
@@ -728,6 +3449,211 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "COMPSCI 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 152",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 160",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 161",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 164",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 168",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 169A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 169L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 170",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 171",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 172",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 174",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 176",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 184",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 185",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 186",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 188",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 189",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C100",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C176",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C177",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C182",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C187",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C191",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "DESINV 190E",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 116",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 126",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 127",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 144",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 149",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 151LA",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 151LB",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS 183",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS C106A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS C106B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS C128",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS C191A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "EECS C191B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "ELENG 64",
    "status": "active",
    "section": "Lower Division Electives"
@@ -738,9 +3664,34 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "ELENG 105",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 108",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 113",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 113B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "ELENG 117",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ELENG 117B",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "ELENG 118",
@@ -748,9 +3699,99 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "ELENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 121",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 122",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 123",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 127",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 134",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 137A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 137B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 141",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "ELENG 143",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ELENG 147",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 156",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG 192",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG C145B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG C145L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ELENG C145O",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "ENGIN 40",
@@ -758,9 +3799,189 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "ENGIN 117",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 128",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 147",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 177",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 178",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN 189",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "ENGIN C183F",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "ENGIN W7",
    "status": "active",
    "section": "Lower Division Electives"
+  },
+  {
+   "code": "INDENG 115",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 135",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 142A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 142B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 145",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 153",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 156",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 157",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 160",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 161",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 164",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 165",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 166",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 169",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 170",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 171",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 172",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 173",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 174",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "INDENG 180",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "MATH 54",
@@ -798,9 +4019,154 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "MATSCI 102",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 103",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 104",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 104L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "MATSCI 111",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "MATSCI 112",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 113",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 117",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 121",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 122",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 123",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 125",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 127",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 128",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 129",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 131",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 136",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 159",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI C118",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI C135",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI C150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MATSCI C157",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 100",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 101",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 102B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 103",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "MECENG 104",
@@ -813,9 +4179,279 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "MECENG 108",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 109",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 110",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 118",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 119",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 122",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 125",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 126",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 131",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 132",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 133",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 135",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 136HL",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 137",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 138",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 139",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 146",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 150A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 151A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 151B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 153",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 154",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 160",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 161",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 163",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 164",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 165",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 167",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 168",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 170",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 172",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 173",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 174",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 175",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 179",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "MECENG 185",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "MECENG 190L",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 190M",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 190Y",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193C",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193D",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193E",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193F",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193G",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193H",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193I",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193J",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG 193K",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "MECENG C85",
@@ -823,14 +4459,199 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "MECENG C106A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C106B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C115",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C117",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C127",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C134",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C136",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C136S",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C144",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C166",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C169",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C176",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C178",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "MECENG C184",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 100",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 101",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 102",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "NUCENG 104",
    "status": "active",
    "section": "Upper Division Requirements"
   },
   {
+   "code": "NUCENG 107",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 120",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 124",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 130",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 140",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 150",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 155",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 156",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 161",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 162",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 167",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 170A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 170B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 175",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG C146",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "NUCENG C180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "PHYSICS 7A",
    "status": "active",
    "section": "Lower Division Requirements"
+  },
+  {
+   "code": "PHYSICS 100",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "PHYSICS 105",
@@ -853,9 +4674,24 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "PHYSICS 111B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "PHYSICS 112",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "PHYSICS 129",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 130",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "PHYSICS 137A",
@@ -868,9 +4704,84 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "PHYSICS 138",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 139",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
    "code": "PHYSICS 141A",
    "status": "active",
    "section": "Upper Division Requirements"
+  },
+  {
+   "code": "PHYSICS 141B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 151",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 153",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 177",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 188",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C142",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C161",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C180",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C191",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C191A",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C191B",
+   "status": "active",
+   "section": "Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS H190",
+   "status": "active",
+   "section": "Upper Division Electives"
   },
   {
    "code": "PHYSICS W89",

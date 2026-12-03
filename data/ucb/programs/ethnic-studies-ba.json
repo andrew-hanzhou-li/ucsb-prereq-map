@@ -18,9 +18,10 @@
      {
       "type": "text",
       "text": "Students must complete each lower division course with a letter grade.",
-      "catalog_rule_id": "KLnWALeG",
+      "optional": true,
       "label": "Requirement",
-      "description": "Students must complete each lower division course with a letter grade."
+      "notes": "Students must complete each lower division course with a letter grade.",
+      "catalog_rule_id": "KLnWALeG"
      },
      {
       "type": "choose",
@@ -516,11 +517,943 @@
       "label": "Departmental Electives"
      },
      {
-      "type": "text",
-      "text": "At least 3 of:\n- Any AFRICAM 100-190 course\n- Any ASAMST 100-190 course\n- Any CHICANO 100-190 course\n- Any GWS 100-190 course\n- Any NATAMST 100-190 course",
-      "catalog_rule_id": "tnicRI9W",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "AFRICAM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 112A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 112B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 113AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 125AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 136L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 139L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 142A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 142AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 152F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 153C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 156AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 158A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 158B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 159",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 173AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 182AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM 190AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C133A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C143A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C143B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C143C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM N131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM N150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM W111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AFRICAM W124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 128AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 132AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 143AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 143B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 145AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 151AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASAMST 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 135A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 135B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 135C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 159",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 180AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 180M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO C144L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO C166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHICANO N180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 100AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 116AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 130AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 132AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 133AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS 181AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS C138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS C146A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GWS C146B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 120AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 173AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 178AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST C152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST C183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST N158",
+        "status": "active"
+       }
+      ],
+      "count": 3,
       "label": "Outside Electives",
-      "description": "At least 3 of:\n- Any AFRICAM 100-190 course\n- Any ASAMST 100-190 course\n- Any CHICANO 100-190 course\n- Any GWS 100-190 course\n- Any NATAMST 100-190 course"
+      "notes": "At least 3 of:\n- Any AFRICAM 100-190 course\n- Any ASAMST 100-190 course\n- Any CHICANO 100-190 course\n- Any GWS 100-190 course\n- Any NATAMST 100-190 course",
+      "catalog_rule_id": "tnicRI9W"
      }
     ]
    }
@@ -548,9 +1481,309 @@
    "section": "Lower Division"
   },
   {
+   "code": "AFRICAM 100",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 101",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 107",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 109",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 111",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 112A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 112B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 113AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 114",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 115",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 116",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 117",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 118",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 119",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 120",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 121",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 122",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 123",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 125",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 125AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 126",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 127",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 131",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 134",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 136",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 136L",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 137",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 138",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 139",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 139L",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 140",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 141",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 142A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 142AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 144",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 150B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 152F",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 153C",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 155",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 156AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 158A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 158B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 159",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 164",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 165",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 173AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 182AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM 190AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "AFRICAM C20AC",
    "status": "active",
    "section": "Lower Division"
+  },
+  {
+   "code": "AFRICAM C133A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C134",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C143A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C143B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C143C",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C156",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C166",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM C178",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM N131",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM N150B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM W111",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "AFRICAM W124",
+   "status": "active",
+   "section": "Upper Division"
   },
   {
    "code": "ASAMST 20A",
@@ -573,6 +1806,176 @@
    "section": "Lower Division"
   },
   {
+   "code": "ASAMST 121",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 122",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 123",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 124",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 125",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 126",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 127",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 128AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 131",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 132",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 132AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 138",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 141",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 143",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 143AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 143B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 144",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 145",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 145AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 146",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 150",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 151",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 151AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 152",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 171",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 172",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 173",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 174",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 175",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 176",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 178",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 181",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 183",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "ASAMST 190",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "CHICANO 20",
    "status": "active",
    "section": "Lower Division"
@@ -588,7 +1991,152 @@
    "section": "Lower Division"
   },
   {
+   "code": "CHICANO 110",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 130",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 131",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 132",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 133",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 135A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 135B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 135C",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 141",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 142",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 143",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 146",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 150B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 152",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 159",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 161",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 162",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 163",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 165",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 172",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 174",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 175",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 176",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 180",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 180AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO 180M",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "CHICANO 190",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO C144L",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO C166",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "CHICANO N180",
    "status": "active",
    "section": "Upper Division"
   },
@@ -828,7 +2376,147 @@
    "section": "Lower Division"
   },
   {
+   "code": "GWS 100AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 101",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 102",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 103",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 104",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 111",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 112",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 115",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 116AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 120",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 125",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 126",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 129",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 130AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 131",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 132AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 133AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 134",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 139",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 140",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 141",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 142",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 143",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 144",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS 155",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "GWS 181AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS C138",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS C146A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "GWS C146B",
    "status": "active",
    "section": "Upper Division"
   },
@@ -863,7 +2551,152 @@
    "section": "Lower Division"
   },
   {
+   "code": "NATAMST 100",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 101",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 102",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 105",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 110",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 120",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 120AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 145",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 149",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 150",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 151",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 158",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 160",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 161",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 162",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 163",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 164",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 165",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 167",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 170",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 172",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 173",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "NATAMST 173AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 174",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 175",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 176",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 178",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 178AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 179",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST 190",
    "status": "active",
    "section": "Upper Division"
   },
@@ -886,6 +2719,21 @@
    "code": "NATAMST C73AC",
    "status": "active",
    "section": "Lower Division"
+  },
+  {
+   "code": "NATAMST C152",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST C183",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "NATAMST N158",
+   "status": "active",
+   "section": "Upper Division"
   },
   {
    "code": "PUBPOL 160AC",

@@ -1,0 +1,4038 @@
+{
+ "about": [
+  "UC Berkeley requisite labels: each course's catalog requisite sentence and its stored rules; 'expected' is the requisite tree in pipeline/notation.py's notation, written by hand from them (two labelers, disagreements settled).",
+  "Tuning: two labelers agreed on 93 of 100; the rest settled by the labeling guide (rules are the authority; advice like 'background in' isn't counted; 'or equivalent' attaches to the last course).",
+  "Corrections after review: MCELLBI 180C (the labelers saw the rule's courses without its groups; the catalog sentence groups them), MATH H1B (the catalog's link now points to MATH 51, which replaced MATH 1A), INTEGBI 177LF (a sentence with 'or permission of instructor' asks for something).",
+  "Heldout: two labelers agreed on 85 of 100; the rest settled. Where a rule is stored without words, the catalog's sentence decides its grouping and its 'or consent' / 'or equivalent' (it's what the catalog prints); SOCIOL 110 changed to match.",
+  "PHYSICS H7C: the catalog's link for Math 1A-1B now points to MATH 51-52 (renumbered), as for MATH H1B.",
+  "Tuning INTEGBI 132L and MCELLBI 180C relabeled by the heldout rule (a rule stored without words takes the catalog's sentence: its 'or consent', 'or equivalent' and grades).",
+  "Final: labeled before the parser was frozen and scored once after. Two labelers agreed on 97 of 100; those and 2 rules stored without words were settled by the rules above."
+ ],
+ "courses": [
+  {
+   "code": "COLWRIT 180",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Fulfillment of both halves of the Reading and Composition requirement",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Fulfillment of both halves of the Reading and Composition requirement."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "ANTHRO 150",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "ANTHRO 3",
+   "rules": [],
+   "expected": "-"
+  },
+  {
+   "code": "MUSIC 155",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "50 and 60",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MUSIC 50 and 60."
+    }
+   ],
+   "expected": "MUSIC 50 & MUSIC 60"
+  },
+  {
+   "code": "CHINESE H195A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Senior honors standing in East Asian Languages, 3.5 GPA in major, 3.3 overall",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Senior honors standing in East Asian Languages, 3.5 GPA in major, 3.3 overall."
+    }
+   ],
+   "expected": "@restriction & @other"
+  },
+  {
+   "code": "COLWRIT 175",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Fulfillment of both halves of the Reading and Composition Requirement, or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Fulfillment of both halves of the Reading and Composition Requirement, or permission of instructor."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "SASIAN 144",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "FRENCH 183A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "(FRENCH 102 | @other)"
+  },
+  {
+   "code": "SPANISH 142",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Pre-requisite for Spanish Majors and Minors taking course: Spanish 25",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Prerequisite for Spanish Majors and Minors taking course: Spanish 25"
+    }
+   ],
+   "expected": "SPANISH 25"
+  },
+  {
+   "code": "EALANG 199",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Junior or senior standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Junior or senior standing."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "ESPM H196",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Open only to upper division Environmental Science, Policy, and Management majors, 3.2 minimum GPA. Eligibility restrictions related to GPA and unit accumulation",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open only to upper division Environmental Science, Policy, and Management majors, 3.2 minimum GPA. Eligibility restrictions related to GPA and unit accumulation."
+    }
+   ],
+   "expected": "@restriction & @other"
+  },
+  {
+   "code": "SLAVIC 198",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Students must have completed 60 units of undergraduate study and have a minimum GPA of 3.0",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students must have completed 60 units of undergraduate study and have a minimum GPA of 3.0."
+    }
+   ],
+   "expected": "@standing & @other"
+  },
+  {
+   "code": "CZECH 26B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "26A is prerequisite to 26B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CZECH 26A is prerequisite to 26B."
+    }
+   ],
+   "expected": "CZECH 26A"
+  },
+  {
+   "code": "EALANG C126",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "One lower-division course in Buddhist Studies or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One lower-division course in Buddhist Studies or consent of instructor."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "UGBA 193I",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "To be determined by instructor depending on topic",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "To be determined by instructor depending on topic."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "SPANISH 161",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Spanish 100",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SPANISH 100"
+    }
+   ],
+   "expected": "SPANISH 100"
+  },
+  {
+   "code": "NUCENG 170B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Senior standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Senior standing."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "CHEM N3AL",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "CHEM 1A and CHEM 1AL with min grades of C-; or CHEM 4A with min grade of C-; or AP CHEM with min score of 4; or CHEM HL IB with min score of 5; or GCE A-Level CHEM with min grade of C. Co-requisite: CHEM 3A with min grade of C- or co-enrollment in CHEM 3A. CHEM 4A with approval of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 1A and CHEM 1AL with min grades of C-; or CHEM 4A with min grade of C-; or AP CHEM with min score of 4; or CHEM HL IB with min score of 5; or GCE A-Level CHEM with min grade of C. Co-requisite: CHEM 3A with min grade of C- or co-enrollment in CHEM 3A. CHEM 4A with approval of instructor."
+    }
+   ],
+   "expected": "((CHEM 1A[C-] & CHEM 1AL[C-]) | CHEM 4A[C-] | @exam | @consent) & CHEM 3A*[C-]"
+  },
+  {
+   "code": "CUNEIF 103A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "102A-102B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CUNEIF 102A-102B."
+    }
+   ],
+   "expected": "CUNEIF 102A & CUNEIF 102B"
+  },
+  {
+   "code": "AGRS 130L",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division status",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division status."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "NUCENG 140",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "MATH 1A; MATH 1B; PHYSICS 7A; and PHYSICS 7B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 1A; MATH 1B; PHYSICS 7A; and PHYSICS 7B."
+    }
+   ],
+   "expected": "MATH 1A & MATH 1B & PHYSICS 7A & PHYSICS 7B"
+  },
+  {
+   "code": "CHINESE 134",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Chinese 110B; or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHINESE 110B; or consent of instructor."
+    }
+   ],
+   "expected": "CHINESE 110B | @consent"
+  },
+  {
+   "code": "FRENCH 139",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "(FRENCH 102 | @other)"
+  },
+  {
+   "code": "ECON 153",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "140 or 141, and 151 or 152 and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 140 or 141 and consent of instructor."
+    },
+    {
+     "block": "Prerequisite",
+     "words": "151 or 152 and consent of instructor"
+    }
+   ],
+   "expected": "(ECON 140 | ECON 141) & (ECON 151 | ECON 152) & @consent"
+  },
+  {
+   "code": "FRENCH 199",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Restricted to seniors with overall GPA of 3.0 and GPA of 3.0 in French",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Restricted to seniors with overall GPA of 3.0 and GPA of 3.0 in French."
+    }
+   ],
+   "expected": "@restriction & @other"
+  },
+  {
+   "code": "ENGIN 188",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Enrollment requires admission into the Fung Fellowship for Health + Innovation, which is restricted to UC Berkeley undergraduates in good standing in the fellowship program",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Enrollment requires admission into the Fung Fellowship for Health + Innovation, which is restricted to UC Berkeley undergraduates in good standing in the fellowship program."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "PHYSICS 8A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Mathematics 51, 10A, 16A, or equivalent, or consent of instructor. Mathematics 51, 10A, 16A minimum grade required: C-, Passed (P) or higher",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: MATH 16A, MATH 51, MATH 10A"
+    }
+   ],
+   "expected": "MATH 16A | MATH 51 | MATH 10A"
+  },
+  {
+   "code": "MESTU 102",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "INTEGBI 95B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Students must be concurrently enrolled or have completed Biology 1B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students must be concurrently enrolled or have completed Biology 1B."
+    }
+   ],
+   "expected": "BIOLOGY 1B*"
+  },
+  {
+   "code": "SOCIOL 110",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "1, 3 or 3AC or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: SOCIOL 1, a retired course, SOCIOL 3AC"
+    }
+   ],
+   "expected": "SOCIOL 1 | SOCIOL 3AC | @consent"
+  },
+  {
+   "code": "MDGRK 1B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Elementary Modern Greek 1A or with the consent of the instructor. Elementary Modern Greek 1B serves as a prerequisite for Intermediate Modern Greek 20A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Elementary Modern Greek 1A or with the consent of the instructor."
+    }
+   ],
+   "expected": "MDGRK 1A | @consent"
+  },
+  {
+   "code": "JAPAN 155",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Japanese 100A (may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "JAPAN 100A (may be taken concurrently)."
+    }
+   ],
+   "expected": "JAPAN 100A*"
+  },
+  {
+   "code": "MCELLBI 99",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "3.3 GPA and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "3.3 GPA and consent of instructor."
+    }
+   ],
+   "expected": "@other & @consent"
+  },
+  {
+   "code": "FRENCH 14",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "3 or 13 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 3 or 13 or equivalent."
+    }
+   ],
+   "expected": "(FRENCH 3 | FRENCH 13 | @other)"
+  },
+  {
+   "code": "UGBA 177",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "107",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "UGBA 107"
+    }
+   ],
+   "expected": "UGBA 107"
+  },
+  {
+   "code": "HEBREW 11A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Rudimentary knowledge of spoken Hebrew and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Rudimentary knowledge of spoken Hebrew and consent of instructor."
+    }
+   ],
+   "expected": "@other & @consent"
+  },
+  {
+   "code": "GREEK 105",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Successful completion of Greek 100",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Successful completion of Greek 100"
+    }
+   ],
+   "expected": "GREEK 100"
+  },
+  {
+   "code": "ELENG 192",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "ELENG 64, ELENG 66, COMPSCI 61A, COMPSCI 61B, COMPSCI 61C, and ELENG 120",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ELENG 64, ELENG 66, COMPSCI 61A, COMPSCI 61B, COMPSCI 61C, and ELENG 120."
+    }
+   ],
+   "expected": "ELENG 64 & ELENG 66 & COMPSCI 61A & COMPSCI 61B & COMPSCI 61C & ELENG 120"
+  },
+  {
+   "code": "SPANISH 135",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Spanish 25",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SPANISH 25."
+    }
+   ],
+   "expected": "SPANISH 25"
+  },
+  {
+   "code": "PHYSICS H195B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Open only to students in the honors program",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open only to students in the honors program."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "ANTHRO 147A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "3 or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ANTHRO 3 or consent of instructor."
+    }
+   ],
+   "expected": "ANTHRO 3 | @consent"
+  },
+  {
+   "code": "ASTRON 7AB",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Knowledge of introductory calculus at the level of Math 1A/1B or Math 16A/16B is strongly recommended. Knowledge of introductory mechanics and gravitation at the level of Physics 7A/5A is strongly recommended. Knowledge of introductory electricity & magnetism at the level of Physics 7B/5B is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Knowledge of introductory calculus at the level of Math 1A/1B or Math 16A/16B is strongly recommended.\nKnowledge of introductory mechanics and gravitation at the level of Physics 7A/5A is strongly recommended. Knowledge of introductory electricity & magnetism at the level of Physics 7B/5B is recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "STAT 154",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Mathematics 53 or equivalent; Mathematics 54, Electrical Engineering 16A, Statistics 89A, Mathematics 110 or equivalent linear algebra; Statistics 135, the combination of Data/Stat C140 and Data/Stat/Compsci C100, or equivalent; experience with some programming language. Recommended prerequisite: Mathematics 55 or equivalent exposure to counting arguments",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Mathematics 53 or equivalent; Mathematics 54, Electrical Engineering 16A, Statistics 89A, Mathematics 110 or equivalent linear algebra; Statistics 135, the combination of Data/Stat C140 and Data/Stat/Compsci C100, or equivalent; experience with some programming language. Recommended prerequisite: Mathematics 55 or equivalent exposure to counting arguments."
+    }
+   ],
+   "expected": "(MATH 53 | @other) & (MATH 54 | ELENG 16A | STAT 89A | MATH 110 | @other) & (STAT 135 | ((DATA C140 | STAT C140) & (COMPSCI C100 | DATA C100 | STAT C100)) | @other)"
+  },
+  {
+   "code": "MECENG 154",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Mechanical Engineering 40",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MECENG 40"
+    }
+   ],
+   "expected": "MECENG 40"
+  },
+  {
+   "code": "MATSCI 122",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "MAT SCI 45 and ENGIN 40",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATSCI 45 and ENGIN 40."
+    }
+   ],
+   "expected": "MATSCI 45 & ENGIN 40"
+  },
+  {
+   "code": "ANTHRO H195A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Open only to honors students",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open only to honors students."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "CIVENG 166",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division standing; CIV ENG 167 recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CIVENG 167 recommended."
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing"
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "BULGARI 118B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "28B is prerequisite to 118A; 118A is prerequisite to 118B; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BULGARI 28B is prerequisite to 118A; 118A is prerequisite to 118B; consent of instructor."
+    }
+   ],
+   "expected": "BULGARI 118A & @consent"
+  },
+  {
+   "code": "GPP 105",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "ASAMST 39",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Priority given to freshmen and sophomores",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Priority given to freshmen and sophomores."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "XEPS 80",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Enrollment in this course is restricted to first semester first-years students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Enrollment in this course is restricted to first semester first-years students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "MATH 52",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Math 51",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 51."
+    }
+   ],
+   "expected": "MATH 51"
+  },
+  {
+   "code": "RHETOR 129AC",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "ARCH 159",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "150 and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ARCH 150 and consent of instructor."
+    }
+   ],
+   "expected": "ARCH 150 & @consent"
+  },
+  {
+   "code": "CHMENG 142",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "141 with a grade of C- or higher; 150B, which may be taken concurrently",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHMENG 141 with a grade of C- or higher; 150B (may be taken concurrently)."
+    }
+   ],
+   "expected": "CHMENG 141[C-] & CHMENG 150B*"
+  },
+  {
+   "code": "NUSCTX 110",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Molecular and Cell Biology 102 (may be taken concurrently), or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MCELLBI 102 (may be taken concurrently), or consent of instructor."
+    }
+   ],
+   "expected": "MCELLBI 102* | @consent"
+  },
+  {
+   "code": "ARMENI 1B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "1A or equivalent; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ARMENI 1A or equivalent; consent of instructor."
+    }
+   ],
+   "expected": "(ARMENI 1A | @other) & @consent"
+  },
+  {
+   "code": "MDGRK 100A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Elementary Modern Greek 1B or with the consent of the instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Elementary Modern Greek 1B or with the consent of the instructor."
+    }
+   ],
+   "expected": "MDGRK 1B | @consent"
+  },
+  {
+   "code": "ETHSTD H196B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Senior standing. Approval of Faculty Advisor, 3.5 GPA on all University work, and a 3.5 GPA in courses in the major",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Senior standing. Approval of Faculty Advisor, 3.5 GPA on all University work, and a 3.5 GPA in courses in the major."
+    }
+   ],
+   "expected": "@standing & @consent & @other"
+  },
+  {
+   "code": "MCELLBI C96",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "JAPAN 103",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Japan 100, Japan 100B, or Japan 100X; or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "JAPAN 100, JAPAN 100B, or JAPAN 100X; or consent of instructor."
+    }
+   ],
+   "expected": "JAPAN 100 | JAPAN 100B | JAPAN 100X | @consent"
+  },
+  {
+   "code": "HISTORY 39C",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Priority given to freshmen and sophomores",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Priority given to freshmen and sophomores."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "ENGIN 47",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Limited to students who must make up a fraction of a required lower division course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Limited to students who must make up a fraction of a required lower division course."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "MILAFF 199",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division standing and consent of the instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing and consent of the instructor."
+    }
+   ],
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "AGRS 130A",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Upper division status",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division status."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "COLWRIT 150AC",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Fulfillment of first half of the reading and composition requirement",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Fulfillment of first half of the reading and composition requirement."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "XMUSIC 26AC",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "MEDIAST 104B",
+   "group": "tuning",
+   "set": "random",
+   "catalog_text": "10 or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MEDIAST 10 or consent of instructor."
+    }
+   ],
+   "expected": "MEDIAST 10 | @consent"
+  },
+  {
+   "code": "ECON C103",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Math 53 and 54",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53 and 54."
+    }
+   ],
+   "expected": "MATH 53 & MATH 54"
+  },
+  {
+   "code": "CHEM 171H",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "1 semester of Chemistry 1A or Biology 1A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "1 semester of Chemistry 1A or Biology 1A"
+    }
+   ],
+   "expected": "CHEM 1A | BIOLOGY 1A"
+  },
+  {
+   "code": "ECON C184",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "ENVECON 100, ECON 101a, ECON 100a or or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ENVECON 100, ECON 101a, ECON 100a or equivalent"
+    }
+   ],
+   "expected": "ENVECON 100 | ECON 101A | ECON 100A | @other"
+  },
+  {
+   "code": "INTEGBI 178",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Biology 1B or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1B or consent of instructor."
+    }
+   ],
+   "expected": "BIOLOGY 1B | @consent"
+  },
+  {
+   "code": "INTEGBI 135",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Introductory biology, calculus, and physics recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Introductory biology, calculus, and physics recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "INTEGBI 177LF",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Basic background in ecology and evolution (e.g. AP Bio or BIO LOGY1B) or permission of instructor. Open to first-year, non-major, and transfer students",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Basic background in ecology and evolution (e.g. AP Bio or BIO LOGY1B) or permission of instructor. Open to first-year, non-major, and transfer students."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "COMPSCI 180",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "COMPSCI 61B; MATH 53; and MATH 54, MATH 56, MATH 110, or ELENG 66. COMPSCI C182 or COMPSCI 189 should be taken as a co-requisite",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61B; MATH 53; and MATH 54, MATH 56, MATH 110, or ELENG 66. COMPSCI C182 or COMPSCI 189 should be taken as a co-requisite."
+    }
+   ],
+   "expected": "COMPSCI 61B & MATH 53 & (MATH 54 | MATH 56 | MATH 110 | ELENG 66) & (COMPSCI C182* | COMPSCI 189*)"
+  },
+  {
+   "code": "MATH 140",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "104",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 104"
+    }
+   ],
+   "expected": "MATH 104"
+  },
+  {
+   "code": "ECON N113",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Econ 1 or 2 or C3, or EnvEcon C1; Econ 140 or 141 or EnvEcon/IAS C118",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Econ 1 or 2 or C3, or EnvEcon C1; Econ 140 or 141 or EnvEcon/IAS C118"
+    }
+   ],
+   "expected": "(ECON 1 | ECON 2 | ECON C3 | ENVECON C1) & (ECON 140 | ECON 141 | ENVECON C118 | IAS C118)"
+  },
+  {
+   "code": "COMPSCI C191",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Linear Algebra (ELENG 66 or PHYSICS 89 or MATH 54) AND either discrete mathematics (COMPSCI 70 or MATH 55), or quantum mechanics (PHYSICS 7C or PHYSICS 137A or CHEM 120A)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Linear Algebra (ELENG 66 or PHYSICS 89 or MATH 54) AND either discrete mathematics (COMPSCI 70 or MATH 55), or quantum mechanics (PHYSICS 7C or PHYSICS 137A or CHEM 120A)."
+    }
+   ],
+   "expected": "(ELENG 66 | PHYSICS 89 | MATH 54) & (COMPSCI 70 | MATH 55 | PHYSICS 7C | PHYSICS 137A | CHEM 120A)"
+  },
+  {
+   "code": "MCELLBI 180C",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "32, 136, or Integrative Biology 132 and Molecular and Cell Biology 32L or Integrative Biology 132L laboratory courses in physiology with minimum grades of B. Appointment as a UGSI in physiology by consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: MCELLBI 32, MCELLBI 136, INTEGBI 132, MCELLBI 32L, INTEGBI 132L"
+    }
+   ],
+   "expected": "(INTEGBI 132L[B] | MCELLBI 32L[B]) & (INTEGBI 132[B] | MCELLBI 136[B] | MCELLBI 32[B]) & @consent"
+  },
+  {
+   "code": "PHYSICS 5CL",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Physics 5B & 5BL or 7B; Physics 5C or 7C (which may be taken concurrently) Minimum grade required in 5B & 5BL or 7B and in 5C/7C: C-, Passed (P) or higher",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Physics 5B & 5BL or 7B; Physics 5C or 7C (which may be taken concurrently)"
+    }
+   ],
+   "expected": "((PHYSICS 5B & PHYSICS 5BL) | PHYSICS 7B) & (PHYSICS 5C* | PHYSICS 7C*)"
+  },
+  {
+   "code": "ECON 144",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Students need a basic understanding of the principles of econometrics. Some exposure to probability and statistics is helpful. Required courses: Economics 140/141, or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Economics 140/141, or equivalent."
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Students need a basic understanding of the principles of econometrics. Some exposure to probability and statistics is helpful."
+    }
+   ],
+   "expected": "(ECON 140 | ECON 141 | @other)"
+  },
+  {
+   "code": "MCELLBI C175",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Students must be in their fourth and final year of the Life Sciences, Business, and Entrepreneurship Program in order to enroll in this class",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students must be in their fourth and final year of the Life Sciences, Business, and Entrepreneurship Program in order to enroll in this class."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "INTEGBI 174LF",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "INTEGBI 104LF or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "INTEGBI 104LF or consent of instructor."
+    }
+   ],
+   "expected": "INTEGBI 104LF | @consent"
+  },
+  {
+   "code": "STAT 159",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Statistics 133, Statistics 134, and Statistics 135 (or equivalent)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "STAT 133, STAT 134, and STAT 135 (or equivalent)."
+    }
+   ],
+   "expected": "STAT 133 & STAT 134 & (STAT 135 | @other)"
+  },
+  {
+   "code": "INTEGBI 132L",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Previous or concurrent enrollment in 132 or equivalent, or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: INTEGBI 132"
+    }
+   ],
+   "expected": "INTEGBI 132* | @other | @consent"
+  },
+  {
+   "code": "INTEGBI C143A",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Completion of biological prerequisites for the major and one of the following: 110 or a course in animal organismal physiology (Integrative Biology 132, 138, 140, 148, or Molecular and Cell Biology 160)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Completion of biological prerequisites for the major and one of the following: 110 or a course in animal organismal physiology (Integrative Biology 132, 138, 140, 148, or Molecular and Cell Biology 160)."
+    }
+   ],
+   "expected": "@other & (INTEGBI 110 | INTEGBI 132 | INTEGBI 138 | INTEGBI 140 | INTEGBI 148 | MCELLBI 160)"
+  },
+  {
+   "code": "ELENG 137B",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "EL ENG 137A or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ELENG 137A or consent of instructor."
+    }
+   ],
+   "expected": "ELENG 137A | @consent"
+  },
+  {
+   "code": "INTEGBI C125L",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Physical Education 9 and Integrative Biology 131 and 131L",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PHYSED 9 and TNTEGBI 131 and 131L."
+    }
+   ],
+   "expected": "PHYSED 9 & INTEGBI 131 & INTEGBI 131L"
+  },
+  {
+   "code": "COMPSCI 61C",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "61A, along with either 61B or 61BL, or programming experience equivalent to that gained in 9C, 9F, or 9G",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61A"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61B or 61BL, or programming experience equivalent to that gained in 9C, 9F, or 9G."
+    }
+   ],
+   "expected": "COMPSCI 61A & (COMPSCI 61B | COMPSCI 61BL | @other)"
+  },
+  {
+   "code": "MATH H1B",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "1A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 1A."
+    }
+   ],
+   "expected": "MATH 51"
+  },
+  {
+   "code": "EECS 151LA",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "COMPSCI 61C, ELENG 66, ELENG 64 and EL ENG 105",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61C, ELENG 66, ELENG 64, and ELENG 105."
+    }
+   ],
+   "expected": "COMPSCI 61C & ELENG 66 & ELENG 64 & ELENG 105"
+  },
+  {
+   "code": "CHEM 98",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "STAT 33B",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Compsci 61A or equivalent programming background",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61A or equivalent programming background"
+    }
+   ],
+   "expected": "(COMPSCI 61A | @other)"
+  },
+  {
+   "code": "MCELLBI 24",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Open to freshmen only",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open to freshmen only."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "INTEGBI 118",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Biology 1A-1B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A-1B."
+    }
+   ],
+   "expected": "BIOLOGY 1A & BIOLOGY 1B"
+  },
+  {
+   "code": "ELENG H196A",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Open only to students in the Electrical Engineering and Computer Science honors program",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open only to students in the Electrical Engineering and Computer Science honors program."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "CHEM 101",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Advanced undergraduate; general chemistry or equivalent knowledge. Recommended: General Chemistry (CHEM 1A, 1B, 4A, 4B)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Recommended: General Chemistry (CHEM 1A, 1B, 4A, 4B)"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Advanced undergraduate; general chemistry or equivalent knowledge."
+    }
+   ],
+   "expected": "@standing & @other"
+  },
+  {
+   "code": "ELENG C145B",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "ELENG 64 and ELENG 66",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ELENG 64 and ELENG 66"
+    }
+   ],
+   "expected": "ELENG 64 & ELENG 66"
+  },
+  {
+   "code": "CHEM 1A",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "High school chemistry recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "High school chemistry recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "PHYSICS 98",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Restricted to freshman and sophomores only; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Restricted to freshman and sophomores only; consent of instructor."
+    }
+   ],
+   "expected": "@restriction & @consent"
+  },
+  {
+   "code": "PHYSICS 5C",
+   "group": "tuning",
+   "set": "major",
+   "catalog_text": "Prerequisites: Physics 5B or 7B; Physics 89 or Math 54 (which may be taken concurrently). Minimum grade required in 5B/7B & Physics 89/Math 54: C-, Passed (P) or higher",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PHYSICS 5B or 7B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "PHYSICS 89 or MATH 54 (may be taken concurrently)"
+    }
+   ],
+   "expected": "(PHYSICS 5B | PHYSICS 7B) & (PHYSICS 89* | MATH 54*)"
+  },
+  {
+   "code": "PSYCH 139",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Psychology 130, 131, or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PSYCH 130, 131, or equivalent."
+    }
+   ],
+   "expected": "PSYCH 130 | PSYCH 131 | @other"
+  },
+  {
+   "code": "AMERSTD 191",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Declared majors with senior standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Declared majors with senior standing."
+    }
+   ],
+   "expected": "@restriction & @standing"
+  },
+  {
+   "code": "CIVENG 115",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Upper division or graduate standing in engineering or physical science, or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division or graduate standing in engineering or physical science, or consent of instructor."
+    }
+   ],
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "COLWRIT 130",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Completion of Reading and Composition sequence (1A/1B)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Completion of Reading and Composition sequence (1A/1B)."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "FRENCH 150A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "FRENCH 102 | @other"
+  },
+  {
+   "code": "CHEM C110L",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "110 (may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "110 (may be taken concurrently)."
+    }
+   ],
+   "expected": "CHEM 110*"
+  },
+  {
+   "code": "MATSCI 151",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "CHEM 1A or MAT SCI 45. MAT SCI 103 is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 1A or MATSCI 45"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "MATSCI 103 is recommended"
+    }
+   ],
+   "expected": "CHEM 1A | MATSCI 45"
+  },
+  {
+   "code": "PBHLTH 124",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Junior or senior status",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Junior or senior status"
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "NUSCTX C114",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Introductory courses in organic chemistry and biology, or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Introductory courses in organic chemistry and biology, or consent of instructor."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "PBHLTH 130",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "PH 150D: Introduction to Health Policy and Management",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PH 150D: Introduction to Health Policy and Management"
+    }
+   ],
+   "expected": "PBHLTH 150D"
+  },
+  {
+   "code": "PHYSICS 77",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Math 51 (can be taken concurrently); either Physics 5A or 7A (which may be taken concurrently) or high school physics, or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: MATH 51, PHYSICS 5A, PHYSICS 7A"
+    }
+   ],
+   "expected": "MATH 51* & (PHYSICS 5A* | PHYSICS 7A* | @other | @consent)"
+  },
+  {
+   "code": "MUSIC 147A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Audition required",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Audition required"
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "ESPM H175A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "ESPM 100ES, upper division standing, and minimum GPA. See CNR Honors website for current minimum GPA. http://nature.berkeley.edu/site/honors_program.php",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ESPM 100ES, upper division standing, and minimum GPA."
+    }
+   ],
+   "expected": "ESPM 100ES & @standing & @other"
+  },
+  {
+   "code": "PHILOS C158",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "There are no formal requirements, but a prior course in either philosophy or Buddhist studies is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "There are no formal requirements, but a prior course in either philosophy or Buddhist studies is recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MCELLBI 180",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Biology 1A, 1AL with a minimum grade of B. Appointment as a UGSI in biology by consent of instructor. Restricted to undergraduate students",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A, 1AL with a minimum grade of B."
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Appointment as a UGSI in biology by consent of instructor. Restricted to undergraduate students."
+    }
+   ],
+   "expected": "BIOLOGY 1A[B] & BIOLOGY 1AL[B] & @consent & @restriction"
+  },
+  {
+   "code": "SCANDIN 149",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Knowledge of a Scandinavian language",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Knowledge of a Scandinavian language."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "AFRICAM 8B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "C8A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "C8A."
+    }
+   ],
+   "expected": "AFRICAM 8A"
+  },
+  {
+   "code": "COGSCI C127",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Psych/MCB C61 OR Psych 110, or Psych C120/Cog Sci C100, and relevant prerequisites. Courses may be taken simultaneously with Psych C127. Enrollment limited to students who are declared Psych, CogSci, MCB, or IB majors, or by permission of the instructor if the student has declared another major",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Psych/MCB C61 OR Psych 110, or Psych C120/Cog Sci C100, and relevant prerequisites. Courses may be taken simultaneously with Psych C127.\nEnrollment limited to students who are declared Psych, CogSci, MCB, or IB majors, or by permission of the instructor if the student has declared another major."
+    }
+   ],
+   "expected": "(PSYCH C61* | PSYCH 110* | PSYCH C120* | COGSCI C100*) & @other & (@restriction | @consent)"
+  },
+  {
+   "code": "ARABIC 105B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "ARABIC 20B or ARABIC 30 with minimum grade of C- or with the consent of the instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ARABIC 20B or ARABIC 30"
+    }
+   ],
+   "expected": "ARABIC 20B | ARABIC 30"
+  },
+  {
+   "code": "CHICANO 176",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "70 recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHICANO 70 recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MBN 199",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Upper division standing and consent of instructor",
+   "rules": [],
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "MECENG 165",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "MEC ENG 106 or CIV ENG 100",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MECENG 106 or CIVENG 100."
+    }
+   ],
+   "expected": "MECENG 106 | CIVENG 100"
+  },
+  {
+   "code": "ESPM 175B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Environmental Science, Policy, and Management 175A (ESPM 175A)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: ESPM 175A"
+    }
+   ],
+   "expected": "ESPM 175A"
+  },
+  {
+   "code": "ART 174",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "8, 12, and 23; or equivalents",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ART 8, 12, and 23; or equivalents."
+    }
+   ],
+   "expected": "(ART 8 & ART 12 & ART 23) | @other"
+  },
+  {
+   "code": "ESPM 114",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Upper division or graduate standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division or graduate standing."
+    }
+   ],
+   "expected": "@standing"
+  },
+  {
+   "code": "UGBA 103",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "101A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "UGBA 101A."
+    }
+   ],
+   "expected": "UGBA 101A"
+  },
+  {
+   "code": "SOCIOL 111L",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "1, 3, 3AC or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: SOCIOL 1, a retired course, SOCIOL 3AC"
+    }
+   ],
+   "expected": "SOCIOL 1 | SOCIOL 3AC | @consent"
+  },
+  {
+   "code": "COMPSCI 36",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Prerequisite satisfied Concurrently: Participating in the CS Scholars program, and concurrently taking COMPSCI 61A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Prerequisite satisfied Concurrently: Participating in the CS Scholars program, and concurrently taking COMPSCI 61A."
+    }
+   ],
+   "expected": "@restriction & COMPSCI 61A*"
+  },
+  {
+   "code": "MECENG 151",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "MEC ENG 40, MEC ENG 106, and MEC ENG 109 (106 and 109 may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MECENG 40, MECENG 106, and MECENG 109 (106 and 109 may be taken concurrently)."
+    }
+   ],
+   "expected": "MECENG 40 & MECENG 106* & MECENG 109*"
+  },
+  {
+   "code": "FRENCH 125A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "FRENCH 102 | @other"
+  },
+  {
+   "code": "KOREAN 130",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "100B or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "KOREAN 100B or equivalent."
+    }
+   ],
+   "expected": "KOREAN 100B | @other"
+  },
+  {
+   "code": "FILM 180",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "ASAMST 176",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "FRENCH 116A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "FRENCH 102 | @other"
+  },
+  {
+   "code": "PHYSICS C142",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "PHYSICS 7C/ PHYSICS 5C or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: PHYSICS 7C, PHYSICS 5C"
+    }
+   ],
+   "expected": "PHYSICS 7C | PHYSICS 5C | @other"
+  },
+  {
+   "code": "MCELLBI 135A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "BIOLOGY 1A. Recommended: MCELLBI 102 or MCELLBI C110A/CHEM C130 (may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Recommended: MCELLBI 102 or MCELLBI C110A/CHEM C130 (may be taken concurrently)."
+    }
+   ],
+   "expected": "BIOLOGY 1A"
+  },
+  {
+   "code": "AFRICAM 101",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Introductory statistics",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Introductory statistics."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "ESPM C180",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Chemistry 1A-1B, Physics 8A or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: PHYSICS 8A, CHEM 1A, CHEM 1B"
+    }
+   ],
+   "expected": "(CHEM 1A & CHEM 1B & PHYSICS 8A) | @consent"
+  },
+  {
+   "code": "MATSCI 128",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Mat Sci 45 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATSCI 45 or equivalent"
+    }
+   ],
+   "expected": "MATSCI 45 | @other"
+  },
+  {
+   "code": "PHYSICS 111A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Consent of Instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of Instructor"
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "CHICANO 143",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "40 recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHICANO 40 recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MCELLBI 32",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "One year high school or college chemistry",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One year high school or college chemistry."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "CELTIC 198",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "60 units and in good academic standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "60 units and in good academic standing."
+    }
+   ],
+   "expected": "@standing & @other"
+  },
+  {
+   "code": "ENVDES 195",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Limited to students with approved individual majors in the College of Environmental Design",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Limited to students with approved individual majors in the College of Environmental Design."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "LINGUIS 170",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "As particular instructor requires",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "As particular instructor requires."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "RUSSIAN 106A",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Advanced speaking and reading proficiency in Russian, placement test, and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Advanced speaking and reading proficiency in Russian, placement test, and consent of instructor."
+    }
+   ],
+   "expected": "@other & @exam & @consent"
+  },
+  {
+   "code": "PSYCH 2",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Students who have passed Psych 1, Psych N1, or Psych W1 may not enroll in Psych 2",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students who have passed Psych 1, Psych N1, or Psych W1 may not enroll in Psych 2."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "DEMOG 199",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "MATSCI 103",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "MAT SCI 102 and ENGIN 40",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATSCI 102 and ENGIN 40."
+    }
+   ],
+   "expected": "MATSCI 102 & ENGIN 40"
+  },
+  {
+   "code": "ESPM 175L",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Must be taken concurrently with Environmental Science, Policy, and Management 175A-175B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ESPM 175A-175B (must be taken concurrently)"
+    }
+   ],
+   "expected": "ESPM 175A* & ESPM 175B*"
+  },
+  {
+   "code": "MECENG 161",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "MECENG106 - Fluid Mechanics or an equivalent introductory course in fluid mechanics. Basic understanding of fluid mechanics is required. Software Competency: Basic proficiency in MATLAB or Python for data processing, numerical visualization, and analytical assignments",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Requirement 1"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Basic understanding of fluid mechanics is required. Software Competency: Basic proficiency in MATLAB or Python for data processing, numerical visualization, and analytical assignments."
+    }
+   ],
+   "expected": "(MECENG 106 | @other) & @other"
+  },
+  {
+   "code": "SPANISH 16",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Spanish N3 or Spanish N4 must be taken concurrently",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SPANISH N3 or SPANISH N4 must be taken concurrently."
+    }
+   ],
+   "expected": "SPANISH N3* | SPANISH N4*"
+  },
+  {
+   "code": "RUSSIAN 105B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Russian 1, 2, 3 and 4, or equivalent, or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "RUSSIAN 1, 2, 3 and 4, or equivalent, or consent of instructor."
+    }
+   ],
+   "expected": "(RUSSIAN 1 & RUSSIAN 2 & RUSSIAN 3 & RUSSIAN 4) | @other | @consent"
+  },
+  {
+   "code": "SLAVIC 191",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Russian 103B or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "RUSSIAN 103B or consent of instructor."
+    }
+   ],
+   "expected": "RUSSIAN 103B | @consent"
+  },
+  {
+   "code": "ESPM 39",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Priority given to freshmen and sophomores",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Priority given to freshmen and sophomores."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MATH 126",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "53 and 54",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53 and 54."
+    }
+   ],
+   "expected": "MATH 53 & MATH 54"
+  },
+  {
+   "code": "JAPAN 100B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Japan 100A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "JAPAN 100A."
+    }
+   ],
+   "expected": "JAPAN 100A"
+  },
+  {
+   "code": "ASAMST 122",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "20A or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ASAMST 20A or equivalent."
+    }
+   ],
+   "expected": "ASAMST 20A | @other"
+  },
+  {
+   "code": "AFRICAM C143C",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "143A or equivalent or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: AFRICAM C143A"
+    }
+   ],
+   "expected": "AFRICAM C143A | @other | @consent"
+  },
+  {
+   "code": "THEATER C183C",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "143A or equivalent or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: AFRICAM C143A"
+    }
+   ],
+   "expected": "AFRICAM C143A | @other | @consent"
+  },
+  {
+   "code": "ECON 139",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Students need a basic understanding of the principles of microeconomic theory. Some exposure to linear algebra, probability and statistics is helpful. Required courses: Economics 100A/101A, or equivalent. Recommended courses: Math 54 (linear algebra half), Statistics 20, or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students need a basic understanding of the principles of microeconomic theory. Some\nexposure to linear algebra, probability and statistics is helpful.\nRequired courses: Economics 100A/101A, or equivalent.\nRecommended courses: Math 54 (linear algebra half), Statistics 20, or equivalent."
+    }
+   ],
+   "expected": "ECON 100A | ECON 101A | @other"
+  },
+  {
+   "code": "ENGLISH H195B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Open only to senior English major honors candidates (i.e., students with an overall GPA of 3.51 or higher and a GPA of 3.65 or higher in courses taken at Berkeley in the major). Consent of instructor is required. English 100 is prerequisite to the English H195A/B series",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Open only to senior English major honors candidates (i.e., students with an overall GPA of 3.51 or higher and a GPA of 3.65 or higher in courses taken at Berkeley in the major). Consent of instructor is required.\nEnglish 100 is prerequisite to the English H195A/B series."
+    }
+   ],
+   "expected": "@restriction & @consent & ENGLISH 100"
+  },
+  {
+   "code": "CELTIC 86",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "CELTIC 16 or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CELTIC 16 or consent of instructor."
+    }
+   ],
+   "expected": "CELTIC 16 | @consent"
+  },
+  {
+   "code": "FRENCH 161B",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "102 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102 or equivalent"
+    }
+   ],
+   "expected": "FRENCH 102 | @other"
+  },
+  {
+   "code": "HISTORY 103F",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "RHETOR 116",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "103A; upper division standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "RHETOR 103A; upper division standing."
+    }
+   ],
+   "expected": "RHETOR 103A & @standing"
+  },
+  {
+   "code": "MCELLBI 168",
+   "group": "heldout",
+   "set": "random",
+   "catalog_text": "MCELLBI 160 or BIOLOGY 1A/1AL-1B, PHYSICS 8A-8B and consent of Instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MCELLBI 160 or BIOLOGY 1A/1AL-1B, PHYSICS 8A-8B and consent of Instructor"
+    }
+   ],
+   "expected": "(MCELLBI 160 | (BIOLOGY 1A & BIOLOGY 1AL & BIOLOGY 1B & PHYSICS 8A & PHYSICS 8B)) & @consent"
+  },
+  {
+   "code": "INTEGBI 151L",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Concurrent enrollment in 151",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Concurrent enrollment in 151."
+    }
+   ],
+   "expected": "INTEGBI 151*"
+  },
+  {
+   "code": "STAT 94",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "COMPSCI C176",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "COMPSCI 70 and COMPSCI 170, MATH 54 or ELENG 66 or an equivalent linear algebra course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 70 and COMPSCI 170"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "MATH 54 or ELENG 66 or an equivalent linear algebra course"
+    }
+   ],
+   "expected": "COMPSCI 70 & COMPSCI 170 & (MATH 54 | ELENG 66 | @other)"
+  },
+  {
+   "code": "ECON C142",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "140 or 141 or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 140 or 141 or consent of instructor."
+    }
+   ],
+   "expected": "ECON 140 | ECON 141 | @consent"
+  },
+  {
+   "code": "ECON 141",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Econ 1 or 2 or equivalent, Stats 20, 21, W21, 88, 131A, or 135 or equivalent, Math 53 and 54 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 1 or 2 or equivalent"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "STAT 20, 21, W21, 88, 131A, or 135 or equivalent"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53 and 54 or equivalent"
+    }
+   ],
+   "expected": "(ECON 1 | ECON 2 | @other) & (STAT 20 | STAT 21 | STAT W21 | STAT 88 | STAT 131A | STAT 135 | @other) & ((MATH 53 & MATH 54) | @other)"
+  },
+  {
+   "code": "MCELLBI 110",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "MCELLBI C100A (may not be taken concurrently); Plan 1 Emphasis 1 (BMB) majors should take MCELLBI 100B prior to MCELLBI 110",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: MCELLBI C100A"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Plan 1 Emphasis 1 (BMB) majors should take MCELLBI 100B prior to MCELLBI 110."
+    }
+   ],
+   "expected": "MCELLBI C100A"
+  },
+  {
+   "code": "INTEGBI C153",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "BIOLOGY 1B with minimum grades of C- or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: BIOLOGY 1B"
+    }
+   ],
+   "expected": "BIOLOGY 1B[C-] | @consent"
+  },
+  {
+   "code": "STAT 198",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "ECON 131",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "100A-100B or 101A-101B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: ECON 100A, ECON 100B, ECON 101A, ECON 101B"
+    }
+   ],
+   "expected": "(ECON 100A & ECON 100B) | (ECON 101A & ECON 101B)"
+  },
+  {
+   "code": "MCELLBI 197",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Students must be declared in Molecular and Cell Biology major, have completed at least 60 semester units of undergraduate study, have a UC GPA of 2.0 or better, and have a major GPA of 2.0 or better",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Students must be declared in Molecular and Cell Biology major, have completed at least 60 semester units of undergraduate study, have a UC GPA of 2.0 or better, and have a major GPA of 2.0 or better."
+    }
+   ],
+   "expected": "@restriction & @standing & @other"
+  },
+  {
+   "code": "ECON C171",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "EnvEcon 100 or Econ 100A or 101A; Econ 140 or 141 or EnvEcon/IAS C118",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "EnvEcon 100 or Econ 100A or 101A; Econ 140 or 141 or EnvEcon/IAS C118"
+    }
+   ],
+   "expected": "(ENVECON 100 | ECON 100A | ECON 101A) & (ECON 140 | ECON 141 | ENVECON C118 | IAS C118)"
+  },
+  {
+   "code": "PHYSICS W89",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Math 53; Physics 5A or 7A (can be taken concurrently) or Instructor’s Consent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53; PHYSICS 5A or 7A (can be taken concurrently) or instructor consent"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Physics 5A or 7A (can be taken concurrently) or instructor's consent."
+    }
+   ],
+   "expected": "MATH 53 & (PHYSICS 5A* | PHYSICS 7A* | @consent)"
+  },
+  {
+   "code": "ECON 115",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "1 or 2",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 1 or 2."
+    }
+   ],
+   "expected": "ECON 1 | ECON 2"
+  },
+  {
+   "code": "ELENG 108",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "MATH 54; PHYSICS 7B, ELENG 66; ELENG 64 and a basic working knowledge of RLC circuits",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 54; PHYSICS 7B, ELENG 66; ELENG 64; and a basic working knowledge of RLC circuits."
+    }
+   ],
+   "expected": "MATH 54 & PHYSICS 7B & ELENG 66 & ELENG 64 & @other"
+  },
+  {
+   "code": "CHEM 130B",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Chemistry C130 or Molecular and Cell Biology C100A, or consent of instructor. Chemistry and Chemical Biology majors can only count 2 of the 3 units towards their Allied Subject requirement",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Chemistry C130 or Molecular and Cell Biology C100A, or consent of instructor."
+    }
+   ],
+   "expected": "CHEM C130 | MCELLBI C100A | @consent"
+  },
+  {
+   "code": "COMPSCI 47A",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "COMPSCI 61B, COMPSCI 9D, and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61B, COMPSCI 9D, and consent of instructor."
+    }
+   ],
+   "expected": "COMPSCI 61B & COMPSCI 9D & @consent"
+  },
+  {
+   "code": "MCELLBI N184",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "BIOLOGY 1A or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A or equivalent."
+    }
+   ],
+   "expected": "BIOLOGY 1A | @other"
+  },
+  {
+   "code": "ELENG 122",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "COMPSCI 70",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 70"
+    }
+   ],
+   "expected": "COMPSCI 70"
+  },
+  {
+   "code": "COMPSCI 189",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "MATH 53 and MATH 54; and COMPSCI 70 or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53 and MATH 54; and COMPSCI 70 or consent of instructor."
+    }
+   ],
+   "expected": "MATH 53 & MATH 54 & (COMPSCI 70 | @consent)"
+  },
+  {
+   "code": "CHEM 197",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Upper division standing and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing and consent of instructor."
+    }
+   ],
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "MATH H185",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "104",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 104"
+    }
+   ],
+   "expected": "MATH 104"
+  },
+  {
+   "code": "PHYSICS C180",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Physics 7A, 7B, 7C (or 5 equivalent) + preferably at least 1 upper-division course in the physical sciences. Suitable also for graduate students",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: PHYSICS 7C, PHYSICS 7A, PHYSICS 7B, PHYSICS 5A, PHYSICS 5B, PHYSICS 5C"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Preferably at least 1 upper-division course in the physical sciences. Suitable also for graduate students."
+    }
+   ],
+   "expected": "((PHYSICS 7A & PHYSICS 7B & PHYSICS 7C) | (PHYSICS 5A & PHYSICS 5B & PHYSICS 5C))"
+  },
+  {
+   "code": "MATH 196",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Admission to the Honors Program; an overall GPA of 3.3 and a GPA of 3.5 in the major",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Admission to the Honors Program; an overall GPA of 3.3 and a GPA of 3.5 in the major."
+    }
+   ],
+   "expected": "@restriction & @other"
+  },
+  {
+   "code": "CHEM 179",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "(1) Computing: Either (a) both CHEM 274A and CHEM 274B OR (b) CS 61A or CS/DATA C88C AND CS 9F; (2) Math: MATH 53 and MATH 54 or equivalent; (3) Familiarity with UNIX/Linux command line, and (4) An undergraduate physical chemistry course or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "(1) Computing: Either (a) both CHEM 274A and CHEM 274B OR (b) CS 61A or CS/DATA C88C AND CS 9F; (2) Math: MATH 53 and MATH 54 or equivalent; (3) Familiarity with UNIX/Linux command line, and (4) An undergraduate physical chemistry course or permission of instructor."
+    }
+   ],
+   "expected": "((CHEM 274A & CHEM 274B) | ((COMPSCI 61A | COMPSCI C88C | DATA C88C) & COMPSCI 9F)) & ((MATH 53 & MATH 54) | @other) & (@other | @consent)"
+  },
+  {
+   "code": "INTEGBI 163LF",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "BIOLOGY 1B and INTEGBI 160",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1B and INTEGBI 160."
+    }
+   ],
+   "expected": "BIOLOGY 1B & INTEGBI 160"
+  },
+  {
+   "code": "ECON 162",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "100A-100B or 101A-101B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: ECON 100A, ECON 100B, ECON 101A, ECON 101B"
+    }
+   ],
+   "expected": "(ECON 100A & ECON 100B) | (ECON 101A & ECON 101B)"
+  },
+  {
+   "code": "PHYSICS H7C",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "7A-7B, Math 1A-1B, Math 53, 54 (Math 54 may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "7A-7B, Math 1A-1B, Math 53, 54 (Math 54 may be taken concurrently)."
+    }
+   ],
+   "expected": "MATH 51 & MATH 52 & MATH 53 & MATH 54* & PHYSICS 7A & PHYSICS 7B"
+  },
+  {
+   "code": "COMPSCI 172",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "COMPSCI 170",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 170"
+    }
+   ],
+   "expected": "COMPSCI 170"
+  },
+  {
+   "code": "ECON 140",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Econ 1 or 2 or equivalent, Stats 20, 21, W21, 88, 131A, or 135 or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 1 or 2 or equivalent"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "STAT 20, 21, W21, 88, 131A, or 135 or equivalent"
+    }
+   ],
+   "expected": "(ECON 1 | ECON 2 | @other) & (STAT 20 | STAT 21 | STAT W21 | STAT 88 | STAT 131A | STAT 135 | @other)"
+  },
+  {
+   "code": "MATH 151",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "1A-1B, 53, or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 51-52, 53, or equivalent."
+    }
+   ],
+   "expected": "((MATH 51 & MATH 52) | MATH 53 | @other)"
+  },
+  {
+   "code": "ECON 134",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Econ 100B or 101B; and Econ 140 or 141 or EnvEcon/IAS C118",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 100B or 101B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "ECON 140 or 141 or ENVECON/IAS C118"
+    }
+   ],
+   "expected": "(ECON 100B | ECON 101B) & (ECON 140 | ECON 141 | ENVECON C118 | IAS C118)"
+  },
+  {
+   "code": "MCELLBI 41",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Primarily for students not specializing in biology",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Primarily for students not specializing in biology."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "PHYSICS 99",
+   "group": "heldout",
+   "set": "major",
+   "catalog_text": "Restricted to freshmen and sophomores only; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Restricted to freshmen and sophomores only; consent of instructor."
+    }
+   ],
+   "expected": "@restriction & @consent"
+  },
+  {
+   "code": "ARCH 102B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Architecture 102A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Architecture 102A"
+    }
+   ],
+   "expected": "ARCH 102A"
+  },
+  {
+   "code": "AEROSPC 135B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "135A or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "AEROSPC 135A or consent of instructor."
+    }
+   ],
+   "expected": "AEROSPC 135A | @consent"
+  },
+  {
+   "code": "PBHLTH 168",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "One year each of college-level biology and chemistry. Students are encouraged to take PH 162A concurrently or have taken it previously",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One year each of college-level biology and chemistry. Students are encouraged to take PH 162A concurrently or have taken it previously"
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "MECENG 98",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "MATH 127",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "53, 54, and 55; Statistics 20 recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53, 54, and 55"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "STAT 20 recommended"
+    }
+   ],
+   "expected": "MATH 53 & MATH 54 & MATH 55"
+  },
+  {
+   "code": "MUSIC 168B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Declared music majors who are concurrently enrolled in MUS 144 or 145. The audition to place into MUS 168B will take place as part of the audition for University Chorus demonstrating close-to-performance level accomplishment or better, with two or more contrasting, well-prepared pieces(s) selected from standard solo repertoire",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Declared music majors who are concurrently enrolled in MUS 144 or 145. The audition to place into MUS 168B will take place as part of the audition for University Chorus demonstrating close-to-performance level accomplishment or better, with two or more contrasting, well-prepared pieces(s) selected from standard solo repertoire."
+    }
+   ],
+   "expected": "@restriction & (MUSIC 144* | MUSIC 145*) & @other"
+  },
+  {
+   "code": "MECENG 104",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MEC ENG C85, and one of ENGIN 7 or COMPSCI 61A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MEC ENG C85"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "ENGIN 7 or COMPSCI 61A"
+    }
+   ],
+   "expected": "MECENG C85 & (ENGIN 7 | COMPSCI 61A)"
+  },
+  {
+   "code": "SPANISH 107B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Spanish 25",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SPANISH 25"
+    }
+   ],
+   "expected": "SPANISH 25"
+  },
+  {
+   "code": "FRENCH 35",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "3",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 3"
+    }
+   ],
+   "expected": "FRENCH 3"
+  },
+  {
+   "code": "PERSIAN H195",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Limited to senior honors candidates",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Limited to senior honors candidates."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "UGBA 88",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "One semester of Calculus (Math 16A or Math 51). Also, this is a Data Science connector course and may only be taken concurrently with or after completing Computer Science C8/Statistics C8/Information C8",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One semester of Calculus (Math 16A or Math 51). Also, this is a Data Science connector course and may only be taken concurrently with or after completing Computer Science C8/Statistics C8/Information C8."
+    }
+   ],
+   "expected": "(MATH 16A | MATH 51) & (COMPSCI C8* | INFO C8* | STAT C8*)"
+  },
+  {
+   "code": "MECENG 146",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MEC ENG 40, MEC ENG 106, and MEC ENG 109 (106 and 109 may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MECENG 40, MECENG 106, and MECENG 109 (106 and 109 may be taken concurrently)."
+    }
+   ],
+   "expected": "MECENG 40 & MECENG 106* & MECENG 109*"
+  },
+  {
+   "code": "CHEM C146",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "CHEM 4B or CHEM 15; and CHEM 143 is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 4B or CHEM 15"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Recommended"
+    }
+   ],
+   "expected": "CHEM 4B | CHEM 15"
+  },
+  {
+   "code": "FRENCH 147",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "102; 146; or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "FRENCH 102; 146; or consent of instructor."
+    }
+   ],
+   "expected": "FRENCH 102 | FRENCH 146 | @consent"
+  },
+  {
+   "code": "UGBA 122",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "120AA",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: UGBA 120AA"
+    }
+   ],
+   "expected": "UGBA 120AA"
+  },
+  {
+   "code": "ITALIAN 5",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "ITALIAN 1R or ITALIAN 2 or placement exam",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ITALIAN 1R or ITALIAN 2 or placement exam."
+    }
+   ],
+   "expected": "ITALIAN 1R | ITALIAN 2 | @exam"
+  },
+  {
+   "code": "UGBA 180",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Economics 1, Mathematics 16A or 1A, or equivalents",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ECON 1 or equivalent"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "MATH 16A or 1A, or equivalent"
+    }
+   ],
+   "expected": "(ECON 1 | @other) & (MATH 16A | MATH 1A | @other)"
+  },
+  {
+   "code": "HISTART 198",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "PSYCH 140",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Recommended: Psych 1",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PSYCH 1 recommended"
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "POLSCI 124B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "POL SCI 124A (“War!”) is a prerequisite for this class. Political Science 124A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "POLSCI 124A"
+    }
+   ],
+   "expected": "POLSCI 124A"
+  },
+  {
+   "code": "ARCH 102A",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Architecture 100A, Architecture 100B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ARCH 100A and ARCH 100B"
+    }
+   ],
+   "expected": "ARCH 100A & ARCH 100B"
+  },
+  {
+   "code": "ASAMST 97",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Restricted to freshmen and sophomores; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Restricted to freshmen and sophomores; consent of instructor."
+    }
+   ],
+   "expected": "@restriction & @consent"
+  },
+  {
+   "code": "PORTUG 135",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Portuguese 102 or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PORTUG 102 or permission of instructor."
+    }
+   ],
+   "expected": "PORTUG 102 | @consent"
+  },
+  {
+   "code": "NATRES 84",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "RUSSIAN 106B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Advanced speaking and reading proficiency in Russian; placement test, and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Advanced speaking and reading proficiency in Russian; placement test, and consent of instructor."
+    }
+   ],
+   "expected": "@other & @exam & @consent"
+  },
+  {
+   "code": "XRHETOR R1A",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "UC Entry Level Writing Requirement or UC Analytical Writing Placement Exam. Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for Semester (FPF). Non-FPF students are not permitted to enroll in this course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "UC Entry Level Writing Requirement or UC Analytical Writing Placement Exam. Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for Semester (FPF). Non-FPF students are not permitted to enroll in this course."
+    }
+   ],
+   "expected": "(@other | @exam) & @restriction"
+  },
+  {
+   "code": "SLAVIC R5B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Previously passed an R_A course with a letter grade of C- or better.\nPreviously passed an articulated R_A course with a letter grade of C- or better.\nScore a 4 on the Advanced Placement Exam in English Literature.\nScore a 4 or 5 on the Advanced Placement Exam in English Language and Composition.\nScore of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English."
+    }
+   ],
+   "expected": "@other | @exam"
+  },
+  {
+   "code": "INTEGBI 123AL",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Biology 1A, Chemistry 3B and Integrative Biology 132 or Molecular and Cell Biology 136",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A and CHEM3B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "INTEGBI 132 or MCELLBI 136"
+    }
+   ],
+   "expected": "BIOLOGY 1A & CHEM 3B & (INTEGBI 132 | MCELLBI 136)"
+  },
+  {
+   "code": "POLECON 192",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Upper division standing; consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Upper division standing; consent of instructor."
+    }
+   ],
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "ASAMST 173",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "DEVSTD H195",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "International and Area Studies 102 and consent of instructor; senior standing",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "International and Area Studies 102 and consent of instructor; senior standing."
+    }
+   ],
+   "expected": "IAS 102 & @consent & @standing"
+  },
+  {
+   "code": "INTEGBI 117",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Bio 1A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A"
+    }
+   ],
+   "expected": "BIOLOGY 1A"
+  },
+  {
+   "code": "CHINESE 100XA",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Placement evaluation result equivalent to C100XA or continuing student from C10X/Y; or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Placement evaluation result equivalent to C100XA or continuing student from C10X/Y; or consent of instructor."
+    }
+   ],
+   "expected": "@exam | @other | @consent"
+  },
+  {
+   "code": "EDUC 189",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Junior standing or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Junior standing or consent of instructor."
+    }
+   ],
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ESPM 115B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Biology 1A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Biology 1A"
+    }
+   ],
+   "expected": "BIOLOGY 1A"
+  },
+  {
+   "code": "CMPBIO 156",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Introductory level biology/genetics course, or consent of instructor. Introductory biostatistics and epidemiology courses strongly recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Introductory level biology/genetics course, or consent of instructor. Introductory biostatistics and epidemiology courses strongly recommended."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "LATIN 121",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "100 and either 101 or 102 or 140",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "101 or 102 or 140"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "LATIN 100"
+    }
+   ],
+   "expected": "LATIN 100 & (LATIN 101 | LATIN 102 | LATIN 140)"
+  },
+  {
+   "code": "SLAVIC 182",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "103A (which may be taken concurrently)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SLAVIC 103A (which may be taken concurrently)."
+    }
+   ],
+   "expected": "SLAVIC 103A*"
+  },
+  {
+   "code": "COMPSCI 150",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Computer Science 61C, Electrical Engineering 40",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: COMPSCI 61C, a retired course"
+    }
+   ],
+   "expected": "COMPSCI 61C"
+  },
+  {
+   "code": "THEATER 162",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "10 or 120; Junior standing and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "THEATER 10 or 120"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Junior standing and consent of instructor."
+    }
+   ],
+   "expected": "(THEATER 10 | THEATER 120) & @standing & @consent"
+  },
+  {
+   "code": "ANTHRO 99",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Consent of instructor; freshmen and sophomores only",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor; freshmen and sophomores only."
+    }
+   ],
+   "expected": "@consent & @restriction"
+  },
+  {
+   "code": "SASIAN 128",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "South Asian 1A or South Asian 1B or South Asian 110 or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "one of: SASIAN 100A, SASIAN 100B, SASIAN 110"
+    }
+   ],
+   "expected": "SASIAN 100A | SASIAN 100B | SASIAN 110 | @consent"
+  },
+  {
+   "code": "HEBREW 101",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Hebrew 20B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "all of: HEBREW 20B"
+    }
+   ],
+   "expected": "HEBREW 20B"
+  },
+  {
+   "code": "BIOENG C142",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MATH 53 and MATH 54; CHEM 120A or CHEM 120B or BIO ENG 103",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 53 and MATH 54"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 120A or CHEM 120B or BIO ENG 103"
+    }
+   ],
+   "expected": "MATH 53 & MATH 54 & (CHEM 120A | CHEM 120B | BIOENG 103)"
+  },
+  {
+   "code": "KOREAN 157",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "100B or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "KOREAN 100B or equivalent."
+    }
+   ],
+   "expected": "KOREAN 100B | @other"
+  },
+  {
+   "code": "MESTU 190",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Senior standing, one year of language in the major, at least fifteen upper division units in the major, Near Eastern Studies 10",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Senior standing, one year of language in the major, at least fifteen upper division units in the major, Near Eastern Studies 10."
+    }
+   ],
+   "expected": "@standing & @other & MESTU 10"
+  },
+  {
+   "code": "NUCENG 150",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MATH 53, MATH 54, and NUC ENG 100",
+   "rules": [],
+   "expected": "-"
+  },
+  {
+   "code": "CPH C100",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Data C100 and Data C140",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "DATA C100 and DATA C140"
+    }
+   ],
+   "expected": "DATA C100 & DATA C140"
+  },
+  {
+   "code": "XMATH 52",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MATH 1B or N1B. Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 1B or N1B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Enrollment in this course is restricted to first semester first-year students participating in the Fall Program for First Semester (FPF). Non-FPF students are not permitted to enroll in this course."
+    }
+   ],
+   "expected": "(MATH 1B | MATH N1B) & @restriction"
+  },
+  {
+   "code": "SOCIOL 185",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "1, 3, 3AC, or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "SOCIOL 1, 3, 3AC, or consent of instructor."
+    }
+   ],
+   "expected": "SOCIOL 1 | SOCIOL 3 | SOCIOL 3AC | @consent"
+  },
+  {
+   "code": "EGYPT H195",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Limited to senior honors candidates",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Limited to senior honors candidates."
+    }
+   ],
+   "expected": "@restriction"
+  },
+  {
+   "code": "COLWRIT 133",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Fulfillment of both halves of the Reading and Composition Requirement or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Fulfillment of both halves of the Reading and Composition Requirement or permission of instructor."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "LATIN H195A",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "A student must be a declared major in the Classics Department and in the subject in which Honors is done. A student must have a 3.6 overall GPA and a 3.6 GPA in the major courses",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "A student must be a declared major in the Classics Department and in the subject in which Honors is done. A student must have a 3.6 overall GPA and a 3.6 GPA in the major courses."
+    }
+   ],
+   "expected": "@restriction & @other"
+  },
+  {
+   "code": "PBHLTH 150B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "142 and 150A recommended. May be taken concurrently",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PBHLTH 142 and 150A recommended. May be taken concurrently."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "RHETOR 138",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Rhetoric 10 or Rhetoric 20",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Rhetoric 10 or Rhetoric 20."
+    }
+   ],
+   "expected": "RHETOR 10 | RHETOR 20"
+  },
+  {
+   "code": "CHEM 3B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "CHEM 3A with min grade of C-",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 3A with min grade of C-"
+    }
+   ],
+   "expected": "CHEM 3A[C-]"
+  },
+  {
+   "code": "INDENG 156",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Courses in mathematical modeling (such as IND ENG 160 and IND ENG 172) and computer programming (such as CS C8 or CS 61A) are recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Courses in mathematical modeling (such as IND ENG 160 and IND ENG 172) and computer programming (such as CS C8 or CS 61A) are recommended"
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MUSIC 107",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Completion of Music 158A with letter grade of A or A+ and consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Completion of Music 158A with letter grade of A or A+ and consent of instructor."
+    }
+   ],
+   "expected": "MUSIC 158A & @consent"
+  },
+  {
+   "code": "LDARCH 98",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Department chair must approve written proposal",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Department chair must approve written proposal."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "BIOENG C176",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "MEC ENG C85 / CIV ENG C30 or BIO ENG 102 (concurrent enrollment OK). Proficiency in MatLab or equivalent. Prior knowledge of biology or anatomy is not assumed",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MEC ENG C85 / CIV ENG C30 or BIO ENG 102 (concurrent enrollment OK). Proficiency in MatLab or equivalent. Prior knowledge of biology or anatomy is not assumed."
+    }
+   ],
+   "expected": "(MECENG C85 | CIVENG C30 | BIOENG 102*) & @other"
+  },
+  {
+   "code": "MBN 103",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Required: Bio 1A and one of the following: MCELLBI 102 or Chem 135 or MCELLBI C100A or Chem C130 Recommended: Mcellbi 32",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Requirement 1"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Requirement 2"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Recommended"
+    }
+   ],
+   "expected": "BIOLOGY 1A & (MCELLBI 102 | CHEM 135 | MCELLBI C100A | CHEM C130)"
+  },
+  {
+   "code": "LINGUIS 123",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "100",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "LINGUIS 100"
+    }
+   ],
+   "expected": "LINGUIS 100"
+  },
+  {
+   "code": "COLWRIT 108",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Fulfillment of the Reading and Composition requirement up to and including 1B or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Fulfillment of the Reading and Composition requirement up to and including 1B or consent of instructor."
+    }
+   ],
+   "expected": "@other | @consent"
+  },
+  {
+   "code": "THAI 1B",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "Thai 1A, (Beginning Introductory Thai) or equivalent, by consent of instructor. Ability to speak some Thai and carry out basic conversation about oneself, family, food, and numbers. Knowledge of the alphabet, and ability to read and write simple words at rudimentary level",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "THAI 1A, (Beginning Introductory Thai) or equivalent, by consent of instructor. Ability to speak some Thai and carry out basic conversation about oneself, family, food, and numbers. Knowledge of the alphabet, and ability to read and write simple words at rudimentary level."
+    }
+   ],
+   "expected": "THAI 1A | @other | @consent"
+  },
+  {
+   "code": "ELENG 142",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "ELENG 64, ELENG 66, and EL ENG 105",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ELENG 64, ELENG 66 and ELENG 105."
+    }
+   ],
+   "expected": "ELENG 64 & ELENG 66 & ELENG 105"
+  },
+  {
+   "code": "HISTORY 84",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "At discretion of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "At discretion of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "COLWRIT 152",
+   "group": "final",
+   "set": "random",
+   "catalog_text": "151",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COLWRIT 151"
+    }
+   ],
+   "expected": "COLWRIT 151"
+  },
+  {
+   "code": "STAT 0PX",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "INTEGBI 172",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Bio 1A and Bio 1B or equivalent required, Genetics or Evolution course suggested",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Bio 1A and Bio 1B or equivalent required"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Genetics or Evolution course."
+    }
+   ],
+   "expected": "BIOLOGY 1A & (BIOLOGY 1B | @other)"
+  },
+  {
+   "code": "PHYSICS 141A",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "137A-137B; 137B may be taken concurrently",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PHYSICS 137A-137B; 137B may be taken concurrently."
+    }
+   ],
+   "expected": "PHYSICS 137A & PHYSICS 137B*"
+  },
+  {
+   "code": "CHEM 103",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Chemistry 3A or 112A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 3A or 112A"
+    }
+   ],
+   "expected": "CHEM 3A | CHEM 112A"
+  },
+  {
+   "code": "CHEM 136",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Chem 12A/B or Chem 3A/3B (or equivalent at prior institution) required Chem 135 or MCB 102A (or equivalent at prior institution) required. Concurrent enrollment OK Waiver of prerequisites required consent of course instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Chem 12A/B or Chem 3A/3B (or equivalent at prior institution) required\nChem 135 or MCB 102A (or equivalent at prior institution) required. Concurrent enrollment OK\nWaiver of prerequisites required consent of course instructor"
+    }
+   ],
+   "expected": "(((CHEM 12A & CHEM 12B) | (CHEM 3A & CHEM 3B) | @other) & (CHEM 135* | MCELLBI 102A* | @other)) | @consent"
+  },
+  {
+   "code": "INTEGBI C145",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Biology 1B. Animal Behavior (ESPM C126/IB C144) recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "Animal Behavior (ESPM C126/IB C144) recommended."
+    }
+   ],
+   "expected": "BIOLOGY 1B"
+  },
+  {
+   "code": "MCELLBI 133L",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "BIOLOGY 1A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A"
+    }
+   ],
+   "expected": "BIOLOGY 1A"
+  },
+  {
+   "code": "CHEM 4B",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "High school chemistry; calculus (may be taken concurrently); high school physics is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "High school chemistry; calculus (may be taken concurrently); high school physics is recommended."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "INTEGBI C96",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "ELENG 113",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "ELENG 108",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "ELENG 108"
+    }
+   ],
+   "expected": "ELENG 108"
+  },
+  {
+   "code": "PHYSICS 111B",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Physics 111A and 137A or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PHYSICS 111A and 137A or consent of instructor"
+    }
+   ],
+   "expected": "(PHYSICS 111A & PHYSICS 137A) | @consent"
+  },
+  {
+   "code": "CHEM C150",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "CHEM 104A. CHEM 104B recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 104A"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "CHEM 104B recommended"
+    }
+   ],
+   "expected": "CHEM 104A"
+  },
+  {
+   "code": "MATH 16B",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "16A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 16A."
+    }
+   ],
+   "expected": "MATH 16A"
+  },
+  {
+   "code": "CHEM 1AD",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "High school chemistry recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "High school chemistry recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "DATA 144",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Corequisite: Data/CompSci/Stat C100 (C- or better, or Pass, required if completed prior to Data 144)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Corequisite: Data/CompSci/Stat C100 (C- or better, or Pass, required if completed prior to Data 144)."
+    }
+   ],
+   "expected": "DATA C100* | COMPSCI C100* | STAT C100*"
+  },
+  {
+   "code": "INTEGBI 161",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Biology 1A/1B, Mathematics 16A or 10A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1A/1B"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "MATH 16A or 10A"
+    }
+   ],
+   "expected": "BIOLOGY 1A & BIOLOGY 1B & (MATH 16A | MATH 10A)"
+  },
+  {
+   "code": "STAT 21",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "One semester of calculus",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One semester of calculus."
+    }
+   ],
+   "expected": "@other"
+  },
+  {
+   "code": "INTEGBI C100",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "One course in introductory biology, geology, chemistry, physics, or marine science required and interest in ocean science; junior, senior, or graduate standing; consent of instructor required for sophomores",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "One course in introductory biology, geology, chemistry, physics, or marine science required and interest in ocean science; junior, senior, or graduate standing; consent of instructor required for sophomores."
+    }
+   ],
+   "expected": "@other & (@standing | @consent)"
+  },
+  {
+   "code": "MCELLBI 120L",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "MCELLBI C100A or MCELLBI 102",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MCELLBI C100A or MCELLBI 102"
+    }
+   ],
+   "expected": "MCELLBI C100A | MCELLBI 102"
+  },
+  {
+   "code": "COMPSCI C100",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "DATA C8 or STAT 20 with a C- or better, or Pass; and COMPSCI 61A, COMPSCI/DATA C88C, or ENGIN 7 with a C- or better, or Pass; Corequisite: MATH 54, 56, 110, ELENG 66, PHYSICS 89 or equivalent linear algebra (C- or better, or Pass, required if completed prior to Data C100)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "DATA C8 or STAT 20 with a C- or better, or Pass; and COMPSCI 61A, COMPSCI/DATA C88C, or ENGIN 7 with a C- or better, or Pass; Corequisite: MATH 54, 56, 110, ELENG 66, PHYSICS 89 or equivalent linear algebra (C- or better, or Pass, required if completed prior to Data C100)."
+    }
+   ],
+   "expected": "(DATA C8[C-] | STAT 20[C-]) & (COMPSCI 61A[C-] | DATA C88C[C-] | COMPSCI C88C[C-] | ENGIN 7[C-]) & (MATH 54* | MATH 56* | MATH 110* | ELENG 66* | PHYSICS 89* | @other)"
+  },
+  {
+   "code": "DATA C146",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Data C100 and Data C140",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "DATA C100 and DATA C140"
+    }
+   ],
+   "expected": "DATA C100 & DATA C140"
+  },
+  {
+   "code": "ELENG 97",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Consent of instructor (see department adviser)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Consent of instructor (see department adviser)."
+    }
+   ],
+   "expected": "@consent"
+  },
+  {
+   "code": "EECS 149",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "COMPSCI 61C and COMPSCI 70; ELENG 66 and ELENG 64, or permission of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 61C and COMPSCI 70; ELENG 66 and ELENG 66, or permission of instructor."
+    }
+   ],
+   "expected": "(COMPSCI 61C & COMPSCI 70 & ELENG 66) | @consent"
+  },
+  {
+   "code": "STAT 155",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "101 or 134",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "STAT 101 or 134."
+    }
+   ],
+   "expected": "STAT 101 | STAT 134"
+  },
+  {
+   "code": "INTEGBI C166",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "BIO 1B",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1B"
+    }
+   ],
+   "expected": "BIOLOGY 1B"
+  },
+  {
+   "code": "COMPSCI 171",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "COMPSCI 70",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI 70"
+    }
+   ],
+   "expected": "COMPSCI 70"
+  },
+  {
+   "code": "INTEGBI 102LF",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Biology 1B or consent of instructor",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "BIOLOGY 1B or consent of instructor."
+    }
+   ],
+   "expected": "BIOLOGY 1B | @consent"
+  },
+  {
+   "code": "MATH 115",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Math 55 is recommended",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Math 55 is recommended."
+    }
+   ],
+   "expected": "-"
+  },
+  {
+   "code": "MATH 143",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "113",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "MATH 113"
+    }
+   ],
+   "expected": "MATH 113"
+  },
+  {
+   "code": "PHYSICS 110B",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C and 110A",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Physics 5A, 5B, 5C or 7A, 7B, 7C and 110A"
+    }
+   ],
+   "expected": "((PHYSICS 5A & PHYSICS 5B & PHYSICS 5C) | (PHYSICS 7A & PHYSICS 7B & PHYSICS 7C)) & PHYSICS 110A"
+  },
+  {
+   "code": "STAT 89A",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "One year of calculus. Prerequisite or corequisite: Foundations of Data Science (COMPSCI C8 / INFO C8 / STAT C8)",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "COMPSCI C8 / INFO C8 / STAT C8 (may be taken concurrently)."
+    },
+    {
+     "block": "Prerequisite",
+     "words": "One year of calculus."
+    }
+   ],
+   "expected": "(COMPSCI C8* | INFO C8* | STAT C8*) & @other"
+  },
+  {
+   "code": "DATA 89",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "Math 51/1A, N1A, 16A, or 10A, completed with a grade of C- or better, or Pass. We recommend Math 51/1A. Data C8 or both Stat 20 and one of CompSci 61A or Data C88C, completed with a grade of C- or better, or Pass. We recommend Data C8",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "Requirement 1"
+    },
+    {
+     "block": "Prerequisite",
+     "words": "DATA C8 or both STAT 20 and one of COMPSCI 61A or DATA C88C, completed with a grade of C- or better, or Pass. We recommend DATA C8."
+    }
+   ],
+   "expected": "(MATH 51[C-] | MATH 1A[C-] | MATH N1A[C-] | MATH 16A[C-] | MATH 10A[C-]) & (DATA C8[C-] | (STAT 20[C-] & (COMPSCI 61A[C-] | DATA C88C[C-])))"
+  },
+  {
+   "code": "PHYSICS 8B",
+   "group": "final",
+   "set": "major",
+   "catalog_text": "8A or equivalent",
+   "rules": [
+    {
+     "block": "Prerequisite",
+     "words": "PHYSICS 8A or equivalent."
+    }
+   ],
+   "expected": "PHYSICS 8A | @other"
+  }
+ ]
+}

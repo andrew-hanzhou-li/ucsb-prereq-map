@@ -122,11 +122,33 @@
       "label": "Physics: Option 2"
      },
      {
-      "type": "text",
-      "text": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
-      "catalog_rule_id": "FwwXmLzk",
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 4A",
+        "status": "active"
+       }
+      ],
+      "count": 1,
       "label": "Chemistry",
-      "description": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis"
+      "notes": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
+      "catalog_rule_id": "FwwXmLzk"
      },
      {
       "type": "all",
@@ -701,6 +723,21 @@
    "code": "BIOENG C165",
    "status": "active",
    "section": "Electives"
+  },
+  {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
+   "code": "CHEM 4A",
+   "status": "active",
+   "section": "Lower Division"
   },
   {
    "code": "CHEM 143",

@@ -13,13 +13,402 @@
   {
    "name": "Major Requirements",
    "requirement": {
-    "type": "text",
-    "text": "Major RequirementsIn addition to the University, campus, and college requirements, listed on the College Requirements tab, students must fulfill the below requirements specific to their major program.\nGeneral Guidelines\n- All courses taken to fulfill the major requirements below must be taken for graded credit, other than courses listed which are offered on a Pass/No Pass basis only. Other exceptions to this requirement are noted as applicable.\n- No more than two upper division courses may be used to simultaneously fulfill requirements for a student's double major and no more one course may be used to fulfill minor program requirements with the exception of minors offered outside of the College of Letters & Science.\n- A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements.\n- For more information on AP/IB Exam Scores & A-Level Course Equivalencies for EPS Majors, please see here.\nFor information regarding residence requirements and unit requirements, please see the College Requirements tab.\nLower Division Requirements\nCourse List\nCodeTitleUnitsEPS 50The Planet Earth4\nMATH 1ACalculus4\nMATH 1BCalculus4\nMATH 53Multivariable Calculus4\nMATH 54Linear Algebra and Differential Equations4\nor PHYSICS 89 Introduction to Mathematical Physics\nCHEM 1A\n& 1ALGeneral Chemistry\nand General Chemistry Laboratory5\nor CHEM 4A General Chemistry and Quantitative Analysis\nChoose one of the following physics sequences:\nPHYSICS 5A\n& PHYSICS 5B\n& PHYSICS 5BL\n& PHYSICS 5C\n& PHYSICS 5CLIntroductory Mechanics and Relativity\nand Introductory Electromagnetism, Waves, and Optics\nand Introduction to Experimental Physics I\nand Introductory Thermodynamics and Quantum Mechanics\nand Introduction to Experimental Physics II\nPHYSICS 7A\n& PHYSICS 7B\n& PHYSICS 7CPhysics for Scientists and Engineers\nand Physics for Scientists and Engineers\nand Physics for Scientists and Engineers\nUpper Division Requirements\nCourse List\nCodeTitleUnitsEPS 102History and Evolution of Planet Earth4\nEPS 122Physics of the Earth and Planetary Interiors3\nEPS 150Case Studies in Earth Systems2\nElectives, select 15 upper division units, from the following list of suggested courses: 115\nEPS 100AMinerals: Their Constitution and Origin [4]\nEPS 100BGenesis and Interpretation of Rocks [4]\nEPS 101Field Geology and Digital Mapping [4]\nEPS 104Mathematical Methods in Geophysics [4]\nEPS 108Geodynamics [4]\nEPS 109Computer Simulations with Jupyter Notebooks [4]\nEPS 116Structural Geology and Tectonics [3]\nEPS 117Geomorphology [4]\nEPS 118Advanced Field Course [4]\nEPS 125Stable Isotope Geochemistry [4]\nEPS 130Strong Motion Seismology [3]\nEPS C162Planetary Astrophysics [4]\nEPS C178Applied Geophysics [3]\nMATH 121AMathematical Tools for the Physical Sciences [4]\nor EPS 104 Mathematical Methods in Geophysics\nPHYSICS 105Analytic Mechanics [4]\nPHYSICS 110AElectromagnetism and Optics [4]\n1 All elective courses used to fulfill the major requirements must be approved by the faculty adviser. This list is intended as a guide; the suggested courses are not limited to only courses included in this list.",
-    "catalog_rule_id": "DVbcpZ5Fku82aJTcyo40",
+    "type": "all",
+    "items": [
+     {
+      "type": "text",
+      "text": "All major courses must be graded; 2.0 minimum GPA in upper and lower division major courses; no more than two upper division courses may double count with a second major, one with a minor.",
+      "optional": true
+     },
+     {
+      "type": "course",
+      "code": "EPS 50",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 53",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 89",
+        "status": "active"
+       }
+      ],
+      "count": 1
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 4A",
+        "status": "active"
+       }
+      ],
+      "count": 1
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5CL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7C",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "count": 1,
+      "label": "Physics sequence"
+     },
+     {
+      "type": "course",
+      "code": "EPS 102",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EPS 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EPS 150",
+      "status": "active"
+     },
+     {
+      "type": "units",
+      "items": [
+       {
+        "type": "course",
+        "code": "EPS 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS C162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 121A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 110A",
+        "status": "active"
+       }
+      ],
+      "units": 15,
+      "label": "Upper division electives",
+      "notes": "Select 15 upper division units; the list is suggested courses and not exclusive; electives must be approved by the faculty adviser."
+     }
+    ],
     "label": "Major Requirements",
-    "description": "Major RequirementsIn addition to the University, campus, and college requirements, listed on the College Requirements tab, students must fulfill the below requirements specific to their major program.\nGeneral Guidelines\n- All courses taken to fulfill the major requirements below must be taken for graded credit, other than courses listed which are offered on a Pass/No Pass basis only. Other exceptions to this requirement are noted as applicable.\n- No more than two upper division courses may be used to simultaneously fulfill requirements for a student's double major and no more one course may be used to fulfill minor program requirements with the exception of minors offered outside of the College of Letters & Science.\n- A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements.\n- For more information on AP/IB Exam Scores & A-Level Course Equivalencies for EPS Majors, please see here.\nFor information regarding residence requirements and unit requirements, please see the College Requirements tab.\nLower Division Requirements\nCourse List\nCodeTitleUnitsEPS 50The Planet Earth4\nMATH 1ACalculus4\nMATH 1BCalculus4\nMATH 53Multivariable Calculus4\nMATH 54Linear Algebra and Differential Equations4\nor PHYSICS 89 Introduction to Mathematical Physics\nCHEM 1A\n& 1ALGeneral Chemistry\nand General Chemistry Laboratory5\nor CHEM 4A General Chemistry and Quantitative Analysis\nChoose one of the following physics sequences:\nPHYSICS 5A\n& PHYSICS 5B\n& PHYSICS 5BL\n& PHYSICS 5C\n& PHYSICS 5CLIntroductory Mechanics and Relativity\nand Introductory Electromagnetism, Waves, and Optics\nand Introduction to Experimental Physics I\nand Introductory Thermodynamics and Quantum Mechanics\nand Introduction to Experimental Physics II\nPHYSICS 7A\n& PHYSICS 7B\n& PHYSICS 7CPhysics for Scientists and Engineers\nand Physics for Scientists and Engineers\nand Physics for Scientists and Engineers\nUpper Division Requirements\nCourse List\nCodeTitleUnitsEPS 102History and Evolution of Planet Earth4\nEPS 122Physics of the Earth and Planetary Interiors3\nEPS 150Case Studies in Earth Systems2\nElectives, select 15 upper division units, from the following list of suggested courses: 115\nEPS 100AMinerals: Their Constitution and Origin [4]\nEPS 100BGenesis and Interpretation of Rocks [4]\nEPS 101Field Geology and Digital Mapping [4]\nEPS 104Mathematical Methods in Geophysics [4]\nEPS 108Geodynamics [4]\nEPS 109Computer Simulations with Jupyter Notebooks [4]\nEPS 116Structural Geology and Tectonics [3]\nEPS 117Geomorphology [4]\nEPS 118Advanced Field Course [4]\nEPS 125Stable Isotope Geochemistry [4]\nEPS 130Strong Motion Seismology [3]\nEPS C162Planetary Astrophysics [4]\nEPS C178Applied Geophysics [3]\nMATH 121AMathematical Tools for the Physical Sciences [4]\nor EPS 104 Mathematical Methods in Geophysics\nPHYSICS 105Analytic Mechanics [4]\nPHYSICS 110AElectromagnetism and Optics [4]\n1 All elective courses used to fulfill the major requirements must be approved by the faculty adviser. This list is intended as a guide; the suggested courses are not limited to only courses included in this list."
+    "notes": "Major RequirementsIn addition to the University, campus, and college requirements, listed on the College Requirements tab, students must fulfill the below requirements specific to their major program.\nGeneral Guidelines\n- All courses taken to fulfill the major requirements below must be taken for graded credit, other than courses listed which are offered on a Pass/No Pass basis only. Other exceptions to this requirement are noted as applicable.\n- No more than two upper division courses may be used to simultaneously fulfill requirements for a student's double major and no more one course may be used to fulfill minor program requirements with the exception of minors offered outside of the College of Letters & Science.\n- A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements.\n- For more information on AP/IB Exam Scores & A-Level Course Equivalencies for EPS Majors, please see here.\nFor information regarding residence requirements and unit requirements, please see the College Requirements tab.\nLower Division Requirements\nCourse List\nCodeTitleUnitsEPS 50The Planet Earth4\nMATH 1ACalculus4\nMATH 1BCalculus4\nMATH 53Multivariable Calculus4\nMATH 54Linear Algebra and Differential Equations4\nor PHYSICS 89 Introduction to Mathematical Physics\nCHEM 1A\n& 1ALGeneral Chemistry\nand General Chemistry Laboratory5\nor CHEM 4A General Chemistry and Quantitative Analysis\nChoose one of the following physics sequences:\nPHYSICS 5A\n& PHYSICS 5B\n& PHYSICS 5BL\n& PHYSICS 5C\n& PHYSICS 5CLIntroductory Mechanics and Relativity\nand Introductory Electromagnetism, Waves, and Optics\nand Introduction to Experimental Physics I\nand Introductory Thermodynamics and Quantum Mechanics\nand Introduction to Experimental Physics II\nPHYSICS 7A\n& PHYSICS 7B\n& PHYSICS 7CPhysics for Scientists and Engineers\nand Physics for Scientists and Engineers\nand Physics for Scientists and Engineers\nUpper Division Requirements\nCourse List\nCodeTitleUnitsEPS 102History and Evolution of Planet Earth4\nEPS 122Physics of the Earth and Planetary Interiors3\nEPS 150Case Studies in Earth Systems2\nElectives, select 15 upper division units, from the following list of suggested courses: 115\nEPS 100AMinerals: Their Constitution and Origin [4]\nEPS 100BGenesis and Interpretation of Rocks [4]\nEPS 101Field Geology and Digital Mapping [4]\nEPS 104Mathematical Methods in Geophysics [4]\nEPS 108Geodynamics [4]\nEPS 109Computer Simulations with Jupyter Notebooks [4]\nEPS 116Structural Geology and Tectonics [3]\nEPS 117Geomorphology [4]\nEPS 118Advanced Field Course [4]\nEPS 125Stable Isotope Geochemistry [4]\nEPS 130Strong Motion Seismology [3]\nEPS C162Planetary Astrophysics [4]\nEPS C178Applied Geophysics [3]\nMATH 121AMathematical Tools for the Physical Sciences [4]\nor EPS 104 Mathematical Methods in Geophysics\nPHYSICS 105Analytic Mechanics [4]\nPHYSICS 110AElectromagnetism and Optics [4]\n1 All elective courses used to fulfill the major requirements must be approved by the faculty adviser. This list is intended as a guide; the suggested courses are not limited to only courses included in this list.",
+    "catalog_rule_id": "DVbcpZ5Fku82aJTcyo40"
    }
   }
  ],
- "courses": []
+ "courses": [
+  {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "CHEM 4A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 50",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 100A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 100B",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 101",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 102",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 104",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 108",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 109",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 116",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 117",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 118",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 122",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 125",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 130",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS 150",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS C162",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "EPS C178",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "MATH 53",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "MATH 54",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "MATH 121A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 5A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 5B",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 5BL",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 5C",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 5CL",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 7A",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 7B",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 7C",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 89",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 105",
+   "status": "active",
+   "section": "Major Requirements"
+  },
+  {
+   "code": "PHYSICS 110A",
+   "status": "active",
+   "section": "Major Requirements"
+  }
+ ]
 }

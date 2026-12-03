@@ -73,11 +73,33 @@
       "label": "Biology and Physics"
      },
      {
-      "type": "text",
-      "text": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
-      "catalog_rule_id": "mQsjo34V",
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 4A",
+        "status": "active"
+       }
+      ],
+      "count": 1,
       "label": "Chemistry",
-      "description": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis"
+      "notes": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
+      "catalog_rule_id": "mQsjo34V"
      },
      {
       "type": "all",
@@ -6434,12 +6456,27 @@
    "section": "Lower Division Requirements"
   },
   {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
    "code": "CHEM 1B",
    "status": "active",
    "section": "Lower Division Requirements"
   },
   {
    "code": "CHEM 3A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 4A",
    "status": "active",
    "section": "Lower Division Requirements"
   },

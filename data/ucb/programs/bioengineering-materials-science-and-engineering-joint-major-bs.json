@@ -103,12 +103,64 @@
       "notes": "- ENGIN W7 may be taken in place of ENGIN 7\n- Junior transfer students are exempt from BIOENG 10."
      },
      {
-      "type": "text",
-      "text": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity and CHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry",
-      "catalog_rule_id": "pV66Ld0W",
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1AL",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4A",
+          "status": "active"
+         }
+        ],
+        "count": 1
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 3A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3AL",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 12A",
+          "status": "active"
+         }
+        ],
+        "count": 1
+       }
+      ],
       "label": "Chemistry",
-      "description": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity and CHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry",
-      "notes": "CHEM 4A and CHEM12A are intended for students majoring in chemistry or a closely-related field."
+      "notes": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity and CHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry",
+      "catalog_rule_id": "pV66Ld0W"
      }
     ]
    },
@@ -611,6 +663,36 @@
    "code": "BIOENG H194",
    "status": "active",
    "section": "Upper Division Electives"
+  },
+  {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 3A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 3AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 4A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 12A",
+   "status": "active",
+   "section": "Lower Division Requirements"
   },
   {
    "code": "CHEM 120B",

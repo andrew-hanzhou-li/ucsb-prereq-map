@@ -1126,12 +1126,38 @@
       "description": "Students must take two Urban Studies-related courses outside CED. At least one of the two courses must have international content."
      },
      {
-      "type": "text",
-      "text": "Courses taken to fulfill the Capstone Experience requirement cannot overlap with another college or major requirement:\nThesis: This option requires ENV DES 195B (note: ENV DES 199 or 195A is a prerequisite). Whether a thesis is written or a project is produced, this option should be pursued with a faculty advisor.\nPlanning Studio*: CY PLAN 116\nResearch Studio*: CY PLAN 180A or CYPLAN 180B\nField experience/internship: CY PLAN 197\nEach student must find their own Urban Studies-related internship and tenure-track faculty advisor, who will be the Faculty of Record for a CY PLAN 197 field studies course. CY PLAN 197 must be taken for 3 units and requires a final written report (two-page, double-spaced reflection paper analyzing the fieldwork and internship experience) submitted to the faculty advisor. To merit 3 units, the internship should be approximately 9 hours per week for 15 weeks. If you are thinking about doing an internship in the summer, connect with an academic advisor in CED for details.",
-      "catalog_rule_id": "tPBgzhk2",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENVDES 195B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 180A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 180B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 197",
+        "status": "active"
+       }
+      ],
+      "count": 1,
       "label": "Capstone Experience",
-      "description": "Courses taken to fulfill the Capstone Experience requirement cannot overlap with another college or major requirement:\nThesis: This option requires ENV DES 195B (note: ENV DES 199 or 195A is a prerequisite). Whether a thesis is written or a project is produced, this option should be pursued with a faculty advisor.\nPlanning Studio*: CY PLAN 116\nResearch Studio*: CY PLAN 180A or CYPLAN 180B\nField experience/internship: CY PLAN 197\nEach student must find their own Urban Studies-related internship and tenure-track faculty advisor, who will be the Faculty of Record for a CY PLAN 197 field studies course. CY PLAN 197 must be taken for 3 units and requires a final written report (two-page, double-spaced reflection paper analyzing the fieldwork and internship experience) submitted to the faculty advisor. To merit 3 units, the internship should be approximately 9 hours per week for 15 weeks. If you are thinking about doing an internship in the summer, connect with an academic advisor in CED for details.",
-      "notes": "*If CY PLAN 116 or CY PLAN 180A/B are taken as multiple capstone courses, the additional course(s) can be used to satisfy the Upper Division College of Environmental Design Courses Outside of City Planning (List One) requirement."
+      "notes": "Courses taken to fulfill the Capstone Experience requirement cannot overlap with another college or major requirement:\nThesis: This option requires ENV DES 195B (note: ENV DES 199 or 195A is a prerequisite). Whether a thesis is written or a project is produced, this option should be pursued with a faculty advisor.\nPlanning Studio*: CY PLAN 116\nResearch Studio*: CY PLAN 180A or CYPLAN 180B\nField experience/internship: CY PLAN 197\nEach student must find their own Urban Studies-related internship and tenure-track faculty advisor, who will be the Faculty of Record for a CY PLAN 197 field studies course. CY PLAN 197 must be taken for 3 units and requires a final written report (two-page, double-spaced reflection paper analyzing the fieldwork and internship experience) submitted to the faculty advisor. To merit 3 units, the internship should be approximately 9 hours per week for 15 weeks. If you are thinking about doing an internship in the summer, connect with an academic advisor in CED for details.",
+      "catalog_rule_id": "tPBgzhk2"
      }
     ]
    },
@@ -1340,6 +1366,11 @@
    "section": "Upper Division"
   },
   {
+   "code": "CYPLAN 197",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "CYPLAN C117",
    "status": "inactive",
    "section": "Upper Division"
@@ -1458,6 +1489,11 @@
    "code": "ENGLISH C77",
    "status": "inactive",
    "section": "Lower Division"
+  },
+  {
+   "code": "ENVDES 195B",
+   "status": "active",
+   "section": "Upper Division"
   },
   {
    "code": "ENVECON C1",

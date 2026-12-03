@@ -45,11 +45,33 @@
       "label": "Math"
      },
      {
-      "type": "text",
-      "text": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
-      "catalog_rule_id": "m4E7vWHp",
+      "type": "choose",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 4A",
+        "status": "active"
+       }
+      ],
+      "count": 1,
       "label": "Chemistry",
-      "description": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis"
+      "notes": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis",
+      "catalog_rule_id": "m4E7vWHp"
      },
      {
       "type": "all",
@@ -494,9 +516,10 @@
     "items": [
      {
       "type": "text",
-      "text": "The 12 units of cluster courses are in addition to the engineering and science courses used to fulfill other requirements for the major. While the courses are organized by topic, students may take any combination of courses from any of the lists. ",
-      "catalog_rule_id": "c2Pc9l4x",
-      "label": "Cluster courses: Select any 12 units from the clusters listed below."
+      "text": "Cluster courses: Select any 12 units from the clusters listed below. The 12 units of cluster courses are in addition to the engineering and science courses used to fulfill other requirements for the major. (The clusters are listed on the program page, not in the rule.)",
+      "label": "Cluster courses: Select any 12 units from the clusters listed below.",
+      "notes": "The 12 units of cluster courses are in addition to the engineering and science courses used to fulfill other requirements for the major. While the courses are organized by topic, students may take any combination of courses from any of the lists. ",
+      "catalog_rule_id": "c2Pc9l4x"
      },
      {
       "type": "choose",
@@ -1048,6 +1071,16 @@
    "section": "Lower Division"
   },
   {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
    "code": "CHEM 1B",
    "status": "active",
    "section": "Lower Division"
@@ -1069,6 +1102,11 @@
   },
   {
    "code": "CHEM 3BL",
+   "status": "active",
+   "section": "Lower Division"
+  },
+  {
+   "code": "CHEM 4A",
    "status": "active",
    "section": "Lower Division"
   },

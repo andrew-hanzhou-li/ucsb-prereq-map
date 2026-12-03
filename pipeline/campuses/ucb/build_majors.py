@@ -171,6 +171,63 @@ def translated(text, catalog):
     return {"type": "choose", "count": count, "items": items}
 
 
+KEPT_KEYS = ("label", "notes", "may_share", "optional", "limits", "open", "min_units", "weight")
+
+
+def digits_of(code):
+    """"COMPSCI C100" -> 100, "MATH H54" -> 54 (the number, for ranges)."""
+    found = re.search(r"\d+", code.rsplit(" ", 1)[-1])
+    return int(found.group(0)) if found else -1
+
+
+def resolved(node, catalog):
+    """A hand translation (data/ucb/majors_translated.json) made ready for the
+    planner: each course gets its status, and the shorthand items ("range",
+    "any") become the courses they stand for. Graduate courses (200 and up)
+    can't be planned here, so they're left out of lists."""
+    kind = node.get("type")
+    if kind == "course":
+        code = re.sub(r"\s+", " ", (node.get("code") or "").strip())
+        out = {"type": "course", "code": code, "status": "active" if code in catalog else "inactive"}
+        if node.get("weight"):
+            out["weight"] = node["weight"]
+        return out
+    if kind == "text":
+        return {k: v for k, v in node.items() if k in ("type", "text", "optional", "label", "notes")}
+    if kind in ("range", "any"):
+        if kind == "any":
+            low, high = {"lower": (1, 99), "upper": (100, 199)}.get(node.get("level"), (1, 199))
+        else:
+            low, high = node.get("from", 0), node.get("to", -1)
+        skip = set(node.get("except") or [])
+        codes = [c for c, info in catalog.items() if info["subject"] == node.get("subject")
+                 and low <= digits_of(c) <= high and digits_of(c) < 200 and c not in skip]
+        codes.sort(key=shared.sort_key)
+        return {"type": "choose", "count": 1, "expanded_from": kind,
+                "items": [{"type": "course", "code": c, "status": "active"} for c in codes]}
+    items = []
+    for item in node.get("items") or []:
+        made = resolved(item, catalog)
+        # (A course list inside a choice joins that choice; a graduate course is dropped.)
+        if made.get("expanded_from") and kind in ("choose", "units"):
+            items.extend(made["items"])
+        elif made.get("type") == "course" and digits_of(made["code"]) >= 200:
+            continue
+        else:
+            made.pop("expanded_from", None)
+            items.append(made)
+    out = {"type": kind, "items": items}
+    if kind == "choose":
+        out["count"] = node.get("count", 1)
+    if kind == "units":
+        out["units"] = node.get("units", 0)
+    for key in KEPT_KEYS:
+        if node.get(key):
+            out[key] = node[key]
+    out.pop("expanded_from", None)
+    return out
+
+
 def with_translations(node, catalog, hand, misses):
     """Text rules -> nodes: a hand translation (by the rule's id) first,
     then the list shapes above; the rest stay text, listed in `misses`."""
@@ -179,7 +236,8 @@ def with_translations(node, catalog, hand, misses):
     if node.get("type") == "text":
         rule = node.get("catalog_rule_id")
         if rule and rule in hand:
-            return dict(hand[rule]["node"], label=node.get("label") or hand[rule]["node"].get("label"),
+            made = resolved(hand[rule]["node"], catalog)
+            return dict(made, label=node.get("label") or made.get("label"),
                         notes=node.get("text"), catalog_rule_id=rule)
         made = translated(node.get("text") or "", catalog)
         if made:

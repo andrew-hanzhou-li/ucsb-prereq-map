@@ -40,11 +40,86 @@
       "notes": "- AP: Psychology, score 4+\n- IB: HL Psychology, score 5+"
      },
      {
-      "type": "text",
-      "text": "OPTION 1:\nComplete 1 of the following courses or exams:\n- ANTHRO 1/ANTHRO N1/XANTHRO 1\n- BIOLOGY 1A\n- INTEGBI 31\n- MCELLBI 32/XMCELLBI 32\n- MCELLBI C61/NEU 61\n- NEU C61/PSYCH C61\n- MCELLBI C64/NEU C64/PSYCH C64\n- AP Biology, score 4+\n- IB: HL Biology, score 5+\nOPTION 2:\nComplete both of the following courses:\n- PSYCH 3 and PSYCH 3B",
-      "catalog_rule_id": "hvUl6A39",
+      "type": "choose",
+      "items": [
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTHRO 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "XANTHRO 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOLOGY 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "INTEGBI 31",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCELLBI 32",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NEU 61",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NEU C61",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PSYCH C61",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NEU C64",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PSYCH C64",
+          "status": "active"
+         }
+        ],
+        "count": 1,
+        "label": "Option 1"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PSYCH 3",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PSYCH 3B",
+          "status": "active"
+         }
+        ],
+        "label": "Option 2"
+       }
+      ],
+      "count": 1,
       "label": "Biological Science",
-      "description": "OPTION 1:\nComplete 1 of the following courses or exams:\n- ANTHRO 1/ANTHRO N1/XANTHRO 1\n- BIOLOGY 1A\n- INTEGBI 31\n- MCELLBI 32/XMCELLBI 32\n- MCELLBI C61/NEU 61\n- NEU C61/PSYCH C61\n- MCELLBI C64/NEU C64/PSYCH C64\n- AP Biology, score 4+\n- IB: HL Biology, score 5+\nOPTION 2:\nComplete both of the following courses:\n- PSYCH 3 and PSYCH 3B"
+      "notes": "OPTION 1:\nComplete 1 of the following courses or exams:\n- ANTHRO 1/ANTHRO N1/XANTHRO 1\n- BIOLOGY 1A\n- INTEGBI 31\n- MCELLBI 32/XMCELLBI 32\n- MCELLBI C61/NEU 61\n- NEU C61/PSYCH C61\n- MCELLBI C64/NEU C64/PSYCH C64\n- AP Biology, score 4+\n- IB: HL Biology, score 5+\nOPTION 2:\nComplete both of the following courses:\n- PSYCH 3 and PSYCH 3B",
+      "catalog_rule_id": "hvUl6A39"
      },
      {
       "type": "choose",
@@ -909,6 +984,11 @@
  ],
  "courses": [
   {
+   "code": "ANTHRO 1",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
    "code": "ANTHRO 3",
    "status": "active",
    "section": "Prerequisite (Tier I) Courses"
@@ -936,6 +1016,11 @@
   {
    "code": "ANTHRO N3",
    "status": "inactive",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "BIOLOGY 1A",
+   "status": "active",
    "section": "Prerequisite (Tier I) Courses"
   },
   {
@@ -1020,6 +1105,11 @@
   },
   {
    "code": "INFO C8",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "INTEGBI 31",
    "status": "active",
    "section": "Prerequisite (Tier I) Courses"
   },
@@ -1159,6 +1249,16 @@
    "section": "Prerequisite (Tier I) Courses"
   },
   {
+   "code": "MCELLBI 32",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "NEU 61",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
    "code": "NEU 100A",
    "status": "active",
    "section": "Elective (Tier III) Courses"
@@ -1172,6 +1272,16 @@
    "code": "NEU 165",
    "status": "active",
    "section": "Elective (Tier III) Courses"
+  },
+  {
+   "code": "NEU C61",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "NEU C64",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
   },
   {
    "code": "NEU C121",
@@ -1270,6 +1380,16 @@
   },
   {
    "code": "PSYCH 1",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "PSYCH 3",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "PSYCH 3B",
    "status": "active",
    "section": "Prerequisite (Tier I) Courses"
   },
@@ -1382,6 +1502,16 @@
    "code": "PSYCH 192",
    "status": "active",
    "section": "Elective (Tier III) Courses"
+  },
+  {
+   "code": "PSYCH C61",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
+  },
+  {
+   "code": "PSYCH C64",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
   },
   {
    "code": "PSYCH C111",
@@ -1547,6 +1677,11 @@
    "code": "UGBA 160",
    "status": "active",
    "section": "Elective (Tier III) Courses"
+  },
+  {
+   "code": "XANTHRO 1",
+   "status": "active",
+   "section": "Prerequisite (Tier I) Courses"
   },
   {
    "code": "XMATH 1B",

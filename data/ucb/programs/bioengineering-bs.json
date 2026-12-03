@@ -73,11 +73,64 @@
       "label": "Physics"
      },
      {
-      "type": "text",
-      "text": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity andCHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry",
-      "catalog_rule_id": "eP24j5r2",
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 1A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1AL",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4A",
+          "status": "active"
+         }
+        ],
+        "count": 1
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 3A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3AL",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 12A",
+          "status": "active"
+         }
+        ],
+        "count": 1
+       }
+      ],
       "label": "Chemistry",
-      "description": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity andCHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry"
+      "notes": "Please select your courses from the following options:\nCHEM 1A – General Chemistry and CHEM 1AL – General Chemistry Laboratory\nOR\nCHEM 4A – General Chemistry and Quantitative Analysis\nAND\nCHEM 3A – Chemical Structure and Reactivity andCHEM 3AL – Organic Chemistry Laboratory\nOR\nCHEM 12A – Organic Chemistry",
+      "catalog_rule_id": "eP24j5r2"
      },
      {
       "type": "all",
@@ -576,12 +629,813 @@
       "catalog_rule_id": "Dw6dvQwk"
      },
      {
-      "type": "text",
-      "text": "Complete 12 units from the following courses:\n- Any BIOENG 100-level course, not including 100, 153, or any Pass/Fail course\n- Any BIOENG-level course, not including 253, or any Pass/Fail course\n- CHEM 120A, 120B, C130 135\n- CHEMENG 140, 141, 150A, 150B, 170A, 170B, C170L, 171, C178\n- COMPSCI 70 (will not count towards the required 48 Engineering units, does not count as upper division coursework), C100, 160, 161, 169A, 170, 176, 185, 186, 188, 189, C191\n- ELENG 105, 117, 118, 120, 123, C128, 142, 143, 147, 192\n- EECS C106A, 126, 127, 149\n- INTEGBI 131, 132, 135, 148, 161, 163, 164\n- INDENG 160, 162, 172\n- MATH 110, 118, 127, 128A, 170\n- MCELLBI C100A (It is strongly preferred that students take BIOENG 103 in lieu of MCELLBI C100A. As of F17, students will receive no credit for Bioengineering 103 after completing Chemistry 120B, or MCELLBI C100A/Chemistry C130), 100B, 102, 110, 130, 132, 133L, 136, 137L, 140, 140L, 150, 153, 166, C112, C148\n- MECENG 100, 102B, 104, 106, C106A, C108, 109, 118, 119, 120, 132, 133, 167, 179, 185\n- MATSCI 102, 103, 104, 111, 112, 113, 130, 151\n- NUCENG 101, 107, 162\n- NEU 171L\n- PHYSICS 110A, 112, 137A, 177, C191\n- PLANTBI 185, C112, C148\n- PB HLTH 142\n- STAT C100, 133, 134, 135, 150",
-      "catalog_rule_id": "aEdelyTT",
+      "type": "units",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOENG 10",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 11",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 24",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 25",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 26",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 98",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 99",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 121L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 140L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 163L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 168L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 195",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 196",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C106B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C136L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C145L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG C176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOENG H194",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 120B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM C130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 170A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 170B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG C170L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHMENG C178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 70",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 169A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI C191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "INDENG 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 128A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 133L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 137L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 140L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 102B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG C106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MECENG 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATSCI 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUCENG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NEU 171L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 137A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS C191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI C112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLANTBI C148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PBHLTH 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT C100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 150",
+        "status": "active"
+       }
+      ],
+      "units": 12,
       "label": "Technical Topics",
-      "description": "Complete 12 units from the following courses:\n- Any BIOENG 100-level course, not including 100, 153, or any Pass/Fail course\n- Any BIOENG-level course, not including 253, or any Pass/Fail course\n- CHEM 120A, 120B, C130 135\n- CHEMENG 140, 141, 150A, 150B, 170A, 170B, C170L, 171, C178\n- COMPSCI 70 (will not count towards the required 48 Engineering units, does not count as upper division coursework), C100, 160, 161, 169A, 170, 176, 185, 186, 188, 189, C191\n- ELENG 105, 117, 118, 120, 123, C128, 142, 143, 147, 192\n- EECS C106A, 126, 127, 149\n- INTEGBI 131, 132, 135, 148, 161, 163, 164\n- INDENG 160, 162, 172\n- MATH 110, 118, 127, 128A, 170\n- MCELLBI C100A (It is strongly preferred that students take BIOENG 103 in lieu of MCELLBI C100A. As of F17, students will receive no credit for Bioengineering 103 after completing Chemistry 120B, or MCELLBI C100A/Chemistry C130), 100B, 102, 110, 130, 132, 133L, 136, 137L, 140, 140L, 150, 153, 166, C112, C148\n- MECENG 100, 102B, 104, 106, C106A, C108, 109, 118, 119, 120, 132, 133, 167, 179, 185\n- MATSCI 102, 103, 104, 111, 112, 113, 130, 151\n- NUCENG 101, 107, 162\n- NEU 171L\n- PHYSICS 110A, 112, 137A, 177, C191\n- PLANTBI 185, C112, C148\n- PB HLTH 142\n- STAT C100, 133, 134, 135, 150",
-      "notes": "Students must attain a minimum 2.00 average in all upper division technical courses or be subject to dismissal."
+      "notes": "Complete 12 units from the following courses:\n- Any BIOENG 100-level course, not including 100, 153, or any Pass/Fail course\n- Any BIOENG-level course, not including 253, or any Pass/Fail course\n- CHEM 120A, 120B, C130 135\n- CHEMENG 140, 141, 150A, 150B, 170A, 170B, C170L, 171, C178\n- COMPSCI 70 (will not count towards the required 48 Engineering units, does not count as upper division coursework), C100, 160, 161, 169A, 170, 176, 185, 186, 188, 189, C191\n- ELENG 105, 117, 118, 120, 123, C128, 142, 143, 147, 192\n- EECS C106A, 126, 127, 149\n- INTEGBI 131, 132, 135, 148, 161, 163, 164\n- INDENG 160, 162, 172\n- MATH 110, 118, 127, 128A, 170\n- MCELLBI C100A (It is strongly preferred that students take BIOENG 103 in lieu of MCELLBI C100A. As of F17, students will receive no credit for Bioengineering 103 after completing Chemistry 120B, or MCELLBI C100A/Chemistry C130), 100B, 102, 110, 130, 132, 133L, 136, 137L, 140, 140L, 150, 153, 166, C112, C148\n- MECENG 100, 102B, 104, 106, C106A, C108, 109, 118, 119, 120, 132, 133, 167, 179, 185\n- MATSCI 102, 103, 104, 111, 112, 113, 130, 151\n- NUCENG 101, 107, 162\n- NEU 171L\n- PHYSICS 110A, 112, 137A, 177, C191\n- PLANTBI 185, C112, C148\n- PB HLTH 142\n- STAT C100, 133, 134, 135, 150",
+      "catalog_rule_id": "aEdelyTT"
      },
      {
       "type": "choose",
@@ -649,10 +1503,10 @@
      },
      {
       "type": "text",
-      "text": "48 Units of Engineering CoursesThe 48 units of engineering courses cannot include:\n- Any course taken on a P/NP basis\n- Courses numbered 24, 39, 84\n- BIOENG 100\n- CHMENG 185\n- COMPSCI 70, C79\n- DATA C104\n- DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 68, 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 195 series\n- INDENG 95, 172, 185, 186, 190 series, 191, 192, 195\n- MECENG 100, 102B, 104, 106, C106A, 108, 109, 118, 119, 120, 132, 133, 167, 179, 185\nThere is no limit to the number of letter-graded research units that can be applied to the 48 engineering units.",
-      "catalog_rule_id": "cPWd0Dh5",
+      "text": "48 units of engineering courses; cannot include any course taken P/NP, courses numbered 24, 39, 84, BIOENG 100, CHMENG 185, COMPSCI 70 and C79, DATA C104, DESINV courses (except DESINV 15, 22, 23, 90E, 190E), ENGIN 68, 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 195 series, INDENG 95, 172, 185, 186, 190 series, 191, 192, 195, MECENG 100, 102B, 104, 106, C106A, 108, 109, 118, 119, 120, 132, 133, 167, 179, 185. No limit on letter-graded research units.",
       "label": "Engineering Units",
-      "description": "48 Units of Engineering CoursesThe 48 units of engineering courses cannot include:\n- Any course taken on a P/NP basis\n- Courses numbered 24, 39, 84\n- BIOENG 100\n- CHMENG 185\n- COMPSCI 70, C79\n- DATA C104\n- DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 68, 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 195 series\n- INDENG 95, 172, 185, 186, 190 series, 191, 192, 195\n- MECENG 100, 102B, 104, 106, C106A, 108, 109, 118, 119, 120, 132, 133, 167, 179, 185\nThere is no limit to the number of letter-graded research units that can be applied to the 48 engineering units."
+      "notes": "48 Units of Engineering CoursesThe 48 units of engineering courses cannot include:\n- Any course taken on a P/NP basis\n- Courses numbered 24, 39, 84\n- BIOENG 100\n- CHMENG 185\n- COMPSCI 70, C79\n- DATA C104\n- DESINV courses (except DESINV 15, 22, 23, 90E, 190E)\n- ENGIN 68, 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 195 series\n- INDENG 95, 172, 185, 186, 190 series, 191, 192, 195\n- MECENG 100, 102B, 104, 106, C106A, 108, 109, 118, 119, 120, 132, 133, 167, 179, 185\nThere is no limit to the number of letter-graded research units that can be applied to the 48 engineering units.",
+      "catalog_rule_id": "cPWd0Dh5"
      }
     ]
    }
@@ -670,6 +1524,11 @@
    "section": "Lower Division Requirements"
   },
   {
+   "code": "BIOENG 24",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
    "code": "BIOENG 25",
    "status": "active",
    "section": "Lower Division Requirements"
@@ -678,6 +1537,16 @@
    "code": "BIOENG 26",
    "status": "active",
    "section": "Lower Division Requirements"
+  },
+  {
+   "code": "BIOENG 98",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 99",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
   },
   {
    "code": "BIOENG 100",
@@ -830,6 +1699,16 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "BIOENG 198",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "BIOENG 199",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
    "code": "BIOENG C106A",
    "status": "active",
    "section": "Bioengineering Upper Division Electives"
@@ -920,6 +1799,101 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "CHEM 1A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 1AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 3A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 3AL",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 4A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 12A",
+   "status": "active",
+   "section": "Lower Division Requirements"
+  },
+  {
+   "code": "CHEM 120A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHEM 120B",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHEM 135",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHEM C130",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 140",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 141",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 150A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 150B",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 170A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 170B",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG 171",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG C170L",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "CHMENG C178",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
    "code": "CMPBIO C131",
    "status": "active",
    "section": "Upper Division Requirements"
@@ -928,6 +1902,131 @@
    "code": "COMPSCI 61A",
    "status": "active",
    "section": "Lower Division Requirements"
+  },
+  {
+   "code": "COMPSCI 70",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 160",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 161",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 169A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 170",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 176",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 185",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 186",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 188",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI 189",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C100",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "COMPSCI C191",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "EECS 126",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "EECS 127",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "EECS 149",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "EECS C106A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 105",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 117",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 118",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 120",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 123",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 142",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 143",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 147",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "ELENG 192",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
   },
   {
    "code": "ELENG C145O",
@@ -975,6 +2074,46 @@
    "section": "Bioengineering Upper Division Electives"
   },
   {
+   "code": "INDENG 160",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INDENG 162",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INDENG 172",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INTEGBI 131",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INTEGBI 132",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INTEGBI 135",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INTEGBI 148",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "INTEGBI 161",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
    "code": "INTEGBI C135L",
    "status": "active",
    "section": "Upper Division Requirements"
@@ -1005,6 +2144,236 @@
    "section": "Lower Division Requirements"
   },
   {
+   "code": "MATH 110",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATH 118",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATH 127",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATH 128A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATH 170",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 102",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 103",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 104",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 111",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 112",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 113",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 130",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MATSCI 151",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 100B",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 102",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 110",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 132",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 133L",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 136",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 137L",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 140",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 140L",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 150",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI 153",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI C100A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI C112",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MCELLBI C148",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 100",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 102B",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 104",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 106",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 109",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 118",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 119",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 120",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 132",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 133",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 167",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 179",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG 185",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "MECENG C106A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "NEU 171L",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 101",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 107",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "NUCENG 162",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PBHLTH 142",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
    "code": "PHILOS 104",
    "status": "active",
    "section": "Bioengineering Upper Division Electives"
@@ -1023,6 +2392,66 @@
    "code": "PHYSICS 7B",
    "status": "active",
    "section": "Lower Division Requirements"
+  },
+  {
+   "code": "PHYSICS 110A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 112",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 137A",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS 177",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PHYSICS C191",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PLANTBI C112",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "PLANTBI C148",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "STAT 133",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "STAT 134",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "STAT 135",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "STAT 150",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
+  },
+  {
+   "code": "STAT C100",
+   "status": "active",
+   "section": "Bioengineering Upper Division Electives"
   },
   {
    "code": "STS C100",
