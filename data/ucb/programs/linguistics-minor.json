@@ -157,33 +157,57 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 2,
       "items": [
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "LINGUIS C105",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "COGSCI C101",
+            "status": "inactive"
+           }
+          ]
+         },
+         {
           "type": "course",
-          "code": "LINGUIS C105",
+          "code": "LINGUIS 108",
           "status": "inactive"
          },
          {
           "type": "course",
-          "code": "COGSCI C101",
-          "status": "inactive"
+          "code": "LINGUIS 109",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "LINGUIS C142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "COGSCI C142",
+            "status": "active"
+           }
+          ]
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "LINGUIS 108",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "LINGUIS 109",
-        "status": "active"
+        ],
+        "catalog_rule_id": "osure8vO",
+        "label": "Language and Mind"
        },
        {
         "type": "choose",
@@ -191,96 +215,79 @@
         "items": [
          {
           "type": "course",
-          "code": "LINGUIS C142",
+          "code": "LINGUIS 130",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "COGSCI C142",
+          "code": "LINGUIS 150",
           "status": "active"
          }
-        ]
-       }
-      ],
-      "catalog_rule_id": "osure8vO",
-      "label": "Language and Mind"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "LINGUIS 130",
-        "status": "active"
+        ],
+        "catalog_rule_id": "NvAEMsup",
+        "label": "Sociolinguistics and Historical Linguistics"
        },
        {
-        "type": "course",
-        "code": "LINGUIS 150",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "NvAEMsup",
-      "label": "Sociolinguistics and Historical Linguistics"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "LINGUIS 110",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LINGUIS 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LINGUIS 111",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "p1m5lPoh",
+        "label": "Phonetics and Phonology"
        },
        {
-        "type": "course",
-        "code": "LINGUIS 111",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "p1m5lPoh",
-      "label": "Phonetics and Phonology"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "LINGUIS 115",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LINGUIS 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LINGUIS 120",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "KLCyx9xy",
+        "label": "Morphosyntax"
        },
        {
-        "type": "course",
-        "code": "LINGUIS 120",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LINGUIS 106",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "LINGUIS 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LINGUIS 123",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "i5wKGHe4",
+        "label": "Meaning"
        }
       ],
-      "catalog_rule_id": "KLCyx9xy",
-      "label": "Morphosyntax"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "LINGUIS 106",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "LINGUIS 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LINGUIS 123",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "i5wKGHe4",
-      "label": "Meaning"
+      "label": "Bins (1 course from each of 2 of the 5)"
      }
     ]
    }
@@ -670,12 +677,187 @@
       "type": "course",
       "code": "UGIS 120",
       "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 109",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 111",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 113",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 115",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 140",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 140A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 140X",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 146",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 148",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 150",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 150A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 150E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 151",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 153",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 154",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 158",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 170",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 175",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 181",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS 188",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS C142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS C146",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS C160",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS C189",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS H195A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS H195B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS H195S",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LINGUIS H195T",
+      "status": "active"
      }
     ],
     "catalog_rule_id": "SBG2X6qB",
     "label": "Elective Courses",
     "description": "Students must complete 2 courses and 1 must be a LINGUIS course.",
-    "notes": "- Any LINGUIS 100-196 level course (excluding LINGUIS 195)"
+    "notes": "- Any LINGUIS 100-196 level course (excluding LINGUIS 195) Students must complete 2 courses and 1 must be a LINGUIS course."
    }
   }
  ],
@@ -1051,6 +1233,11 @@
    "section": "Upper Division"
   },
   {
+   "code": "LINGUIS 113",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LINGUIS 115",
    "status": "active",
    "section": "Upper Division"
@@ -1066,6 +1253,11 @@
    "section": "Upper Division"
   },
   {
+   "code": "LINGUIS 122",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LINGUIS 123",
    "status": "active",
    "section": "Upper Division"
@@ -1076,12 +1268,87 @@
    "section": "Upper Division"
   },
   {
+   "code": "LINGUIS 140",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 140A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 140X",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 146",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 148",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LINGUIS 150",
    "status": "active",
    "section": "Upper Division"
   },
   {
+   "code": "LINGUIS 150A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 150E",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 151",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 153",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 154",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LINGUIS 156",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 158",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 170",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 175",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 181",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS 188",
    "status": "active",
    "section": "Electives"
   },
@@ -1099,6 +1366,41 @@
    "code": "LINGUIS C142",
    "status": "active",
    "section": "Upper Division"
+  },
+  {
+   "code": "LINGUIS C146",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS C160",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS C189",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS H195A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS H195B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS H195S",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LINGUIS H195T",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "LINGUIS R1B",
@@ -1230,5 +1532,8 @@
    "status": "active",
    "section": "Electives"
   }
+ ],
+ "overrides_applied": [
+  "Catalog: 'Students must complete 2 courses and 1 must be a LINGUIS course. Any LINGUIS 100-196 level course (excluding LINGUIS 195)'."
  ]
 }

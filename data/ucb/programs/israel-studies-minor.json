@@ -183,7 +183,36 @@
       ],
       "catalog_rule_id": "N6hw7OB9",
       "label": "Electives",
-      "description": "A maximum of one language course can be used toward the elective requirement.\nA maximum of one course is allowed from the Core requirement."
+      "description": "A maximum of one language course can be used toward the elective requirement.\nA maximum of one course is allowed from the Core requirement.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ARABIC 1A",
+         "ARABIC 1B",
+         "ARABIC 20A",
+         "ARABIC 20B",
+         "ARABIC 100A",
+         "ARABIC 100B",
+         "HEBREW 1A",
+         "HEBREW 1B",
+         "HEBREW 20A",
+         "HEBREW 20B",
+         "HEBREW 100A",
+         "HEBREW 100B"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "HISTORY 175E",
+         "JEWISH 175E",
+         "LEGALST 174",
+         "MELC 134",
+         "POLSCI 124B"
+        ]
+       }
+      ]
      }
     ]
    }
@@ -290,5 +319,8 @@
    "status": "active",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "Catalog Electives rule: 'A maximum of one language course can be used toward the elective requirement. A maximum of one course is allowed from the Core requirement.'"
  ]
 }

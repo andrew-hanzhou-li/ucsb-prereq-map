@@ -26,60 +26,50 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 2,
       "items": [
        {
-        "type": "course",
-        "code": "ESPM 116B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 177A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 186",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLANTBI 180",
-        "status": "inactive"
-       }
-      ],
-      "catalog_rule_id": "xXMkJmll",
-      "label": "Natural Sciences"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "ESPM 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 155AC",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ESPM 116B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESPM 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESPM 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESPM 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESPM 177A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESPM 186",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLANTBI 180",
+          "status": "inactive"
+         }
+        ],
+        "catalog_rule_id": "xXMkJmll",
+        "label": "Natural Sciences"
        },
        {
         "type": "choose",
@@ -87,58 +77,75 @@
         "items": [
          {
           "type": "course",
-          "code": "GEOG 130",
+          "code": "ESPM 130",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "GEOG N130",
+          "code": "ESPM 155AC",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEOG 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GEOG N130",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "SOCIOL 139F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOCIOL 169F",
           "status": "active"
          }
-        ]
+        ],
+        "catalog_rule_id": "xadvcSbj",
+        "label": "Social Sciences",
+        "notes": "SOCIOL 139F: Social Problems of the Food Industry may only fulfill this requirement with advisor approval."
        },
        {
-        "type": "course",
-        "code": "SOCIOL 139F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 169F",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ESPM 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MBN 10",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NUSCTX 10S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PBHLTH 118",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "Km5QsDbn",
+        "label": "Food and Community Health"
        }
       ],
-      "catalog_rule_id": "xadvcSbj",
-      "label": "Social Sciences",
-      "notes": "SOCIOL 139F: Social Problems of the Food Industry may only fulfill this requirement with advisor approval."
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "ESPM 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MBN 10",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUSCTX 10S",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PBHLTH 118",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "Km5QsDbn",
-      "label": "Food and Community Health"
+      "label": "Areas (two of three)"
      }
     ]
    }
@@ -156,8 +163,8 @@
       "description": "Choose two courses from the areas below. One elective must be from the area not chosen for a core course. Core course options not taken to fulfill the core requirement can be counted toward the elective requirement."
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
+      "units": 6,
       "items": [
        {
         "type": "course",
@@ -228,15 +235,7 @@
         "type": "course",
         "code": "UGBA 192PF",
         "status": "active"
-       }
-      ],
-      "catalog_rule_id": "GvLRm1Ib",
-      "label": "Natural Sciences"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "ANTHRO 140",
@@ -288,20 +287,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GEOG 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GEOG N130",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "GEOG 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG N130",
+        "status": "active"
        },
        {
         "type": "course",
@@ -342,19 +335,6 @@
         "type": "course",
         "code": "SOCIOL 169F",
         "status": "active"
-       }
-      ],
-      "catalog_rule_id": "BYdoIgoF",
-      "label": "Social Sciences"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "ESPM 130",
-        "status": "active"
        },
        {
         "type": "course",
@@ -372,20 +352,9 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MBN 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MBN 104AC",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MBN 104AC",
+        "status": "active"
        },
        {
         "type": "course",
@@ -438,8 +407,7 @@
         "status": "active"
        }
       ],
-      "catalog_rule_id": "ezeLB855",
-      "label": "Food and Community Health"
+      "label": "Electives (two courses, 6 units)"
      }
     ]
    }

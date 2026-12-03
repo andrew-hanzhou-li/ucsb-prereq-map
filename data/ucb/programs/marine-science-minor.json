@@ -392,7 +392,28 @@
     ],
     "catalog_rule_id": "T2NCEqwd",
     "label": "Core",
-    "description": "At least two courses must be EPS courses."
+    "description": "At least two courses must be EPS courses.",
+    "limits": [
+     {
+      "least": 2,
+      "codes": [
+       "EPS 100A",
+       "EPS 100B",
+       "EPS 102",
+       "EPS 103",
+       "EPS 109",
+       "EPS 113",
+       "EPS 115",
+       "EPS 117",
+       "EPS 124",
+       "EPS 125",
+       "EPS 131",
+       "EPS C100",
+       "EPS C129",
+       "EPS C183"
+      ]
+     }
+    ]
    }
   }
  ],
@@ -692,5 +713,8 @@
    "status": "active",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "Catalog: 'At least two courses must be EPS courses' among the 5 core courses."
  ]
 }

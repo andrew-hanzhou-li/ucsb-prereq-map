@@ -323,9 +323,14 @@ def with_edit(result, section, edit, catalog):
     over a pick-list becomes "choose N", a count that is really units
     becomes units, a range the catalog names only in words is added, and so
     on (each fix names its reason)."""
-    node = find_labelled(section["requirement"], edit["label"]) if edit.get("label") else section["requirement"]
+    if "item" in edit:
+        # (A rule with no label: the section's Nth rule, counting from 0.)
+        items = section["requirement"].get("items") or []
+        node = items[edit["item"]] if edit["item"] < len(items) else None
+    else:
+        node = find_labelled(section["requirement"], edit["label"]) if edit.get("label") else section["requirement"]
     if node is None:
-        print("WARNING: %s: rule %r not found in %r" % (result["name"], edit["label"], section["name"]))
+        print("WARNING: %s: rule %r not found in %r" % (result["name"], edit.get("label", edit.get("item")), section["name"]))
         return
     if edit.get("text"):
         # (A rule whose list the catalog record lost: its words, uncounted.)
