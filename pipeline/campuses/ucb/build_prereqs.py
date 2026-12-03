@@ -92,7 +92,7 @@ SUBJECT_NAMES = {
     "Asian American Studies": "ASAMST", "Chicano Studies": "CHICANO", "Native American Studies": "NATAMST",
     "Global Studies": "GLOBAL", "Letters and Science": "LS", "Social Welfare": "SOCWEL",
     "History of Art": "HISTART", "Art History": "HISTART", "TNTEGBI": "INTEGBI",
-    "Elementary Modern Greek": "MDGRK", "Modern Greek": "MDGRK",
+    "Elementary Modern Greek": "MDGRK", "International and Area Studies": "IAS", "Modern Greek": "MDGRK",
     "BIO ENG": "BIOENG", "MEC ENG": "MECENG", "CIV ENG": "CIVENG", "NUC ENG": "NUCENG", "EL ENG": "ELENG",
     "CHM ENG": "CHMENG", "CHEM ENG": "CHMENG", "IND ENG": "INDENG", "MAT SCI": "MATSCI", "COMP SCI": "COMPSCI",
     "ENV ECON": "ENVECON", "PB HLTH": "PBHLTH", "POL SCI": "POLSCI", "INTEG BIO": "INTEGBI", "MOL CELL BIO": "MCELLBI",
@@ -100,6 +100,12 @@ SUBJECT_NAMES = {
 
 # Berkeley's own condition phrasings, tried before the shared ones.
 EXTRA_RULES = [
+    # "must be taken at the same time as a study abroad program": the program, not the courses.
+    ("other", r"(?i:\bstudy\s+abroad\s+program\b)"),
+    # "2 semesters lower division Physics": coursework in a subject, not class standing.
+    ("other", r"(?i:\b(?:one|two|three|four|\d+)\s+semesters?\s+(?:of\s+)?(?:lower|upper)[\s-]+division\s+[A-Za-z]+(?:\s+[A-Za-z]+)?)"),
+    # "Gender and women's studies major." (the whole sentence): for the major's students.
+    ("restriction", r"(?i:(?:^|(?<=[.;]\s))[A-Z][\w' ,&-]{2,60}?\s+majors?(?:\s+(?:or|and)\s+minors?)?\s*(?=\.?\s*$|[.;]))"),
     ("consent", r"(?i:\b(?:consent|permission|approval)\s+of\s+(?:the\s+)?(?:instructor|department|director|faculty\s+sponsor|"
                 r"faculty\s+(?:member|advisor|adviser)|major\s+advis[eo]r|program\s+director)(?:\s+(?:and|or)\s+(?:the\s+)?"
                 r"(?:instructor|department|director|advis[eo]r))?(?:\s+(?:is\s+)?required)?)"),
@@ -111,7 +117,9 @@ EXTRA_RULES = [
                  r"(?:freshman|first[\s-]year|sophomore|junior|senior|graduate)\s+(?:standing|status)\b)"),
     ("standing", r"(?i:\bcompletion\s+of\s+(?:at\s+least\s+)?\d+\s+(?:semester\s+)?units(?:\s+of\s+(?:undergraduate\s+)?(?:study|coursework))?)"),
     ("exam", r"(?i:\b(?:entry\s+level\s+writing|analytical\s+writing\s+placement\s+exam(?:ination)?)(?:\s+requirement)?)"),
-    ("exam", r"(?i:\b(?:a\s+)?placement\s+(?:exam|test)(?:ination)?\b[^;.,]*?)(?=[;.,]|$)"),
+    ("exam", r"(?i:\b(?:a\s+)?placement\s+(?:exam|test)(?:ination)?\b[^;.,]*?)(?=[;.,]|\s+(?:and|or)\s+(?:§|(?:the\s+)?(?:consent|permission|approval|instructor))|$)"),
+    ("exam", r"(?i:\bplacement\s+evaluation(?:\s+result)?(?:\s+equivalent\s+to\s+[A-Z]?\d+[A-Z]*)?)"),
+    ("exam", r"(?i:\b(?:GCE\s+)?A-Level\s+[A-Za-z ]+?\s+with\s+(?:a\s+)?min(?:imum)?\.?\s+grade\s+of\s+[A-E][+-]?)"),
     ("restriction", r"(?i:\b(?:open\s+only|restricted|limited)\s+(?:only\s+)?to\s+[^;.]*)"),
     ("restriction", r"(?i:\b(?:senior\s+)?honors\s+standing(?:\s+in\s+[^,;.]*)?)"),
     ("restriction", r"(?i:\b(?:[\w-]+\s+)?students\s+are\s+not\s+permitted\s+to\s+enroll[^;.]*)"),
@@ -133,7 +141,9 @@ EXTRA_RULES = [
 # "helpful but not required", "familiarity with", "at the level of".
 ADVICE = re.compile(r"(?i)\b(?:recommended|recommend|helpful|preferred|suggested|encouraged|"
                     r"not\s+required|is\s+not\s+(?:a\s+)?prerequisite|useful|desirable|advised|"
-                    r"no\s+previous|assumed|priority|preferably|should\s+take|primarily\s+for|suitable\s+(?:also\s+)?for)\b")
+                    r"no\s+previous|assumed|priority|preferably|should\s+take|primarily\s+for|suitable\s+(?:also\s+)?for|"
+                    r"(?:has|have)\s+no\s+pre-?requisites?|pairs\s+well|ideally|should\s+be\s+comfortable|preferentially|"
+                    r"students\s+may\s+take\s+more\s+than)\b")
 # Weaker advice: "familiarity with", "background in", "knowledge of" are advice
 # unless the sentence also asks for something ("… and consent of instructor").
 WEAK_ADVICE = re.compile(r"(?i)\b(?:familiarity|at\s+the\s+level\s+of|background\s+in|knowledge\s+of|"
@@ -152,13 +162,13 @@ class BerkeleyParser(Parser):
         # (Subject names before letter-first numbers too: "EnvEcon C1".)
         choices = sorted([(c, re.escape(c)) for c in subject_codes] + [(n, "(?i:" + re.escape(n) + ")") for n in SUBJECT_NAMES],
                          key=lambda pair: len(pair[0]), reverse=True)
-        self.subject_pattern = re.compile(r"(?<![A-Za-z])(" + "|".join(p for _, p in choices) + r")\s*(?=(?:[CHNRW]{1,2})?\d)")
+        self.subject_pattern = re.compile(r"(?<![A-Za-z])(" + "|".join(p for _, p in choices) + r")\s*(?=(?:[CHNRSW]{1,2})?\d)")
         self.course_pattern = re.compile(
             r"(?<![A-Za-z§])(?:(?P<subject>" + subjects + r")\s*)?"
-            r"(?P<w>(?!))?(?P<number>(?:[CHNRW]|[CHNRW][CHNRW])?\d+[A-Z]*(?:-[A-Z0-9]+)*)(?![A-Za-z0-9])")
+            r"(?P<w>(?!))?(?P<number>(?:[CHNRSW]|[CHNRSW][CHNRSW])?\d+[A-Z]*(?:-[A-Z0-9]+)*)(?![A-Za-z0-9])")
 
     def expand_number(self, subject, w_prefix, number):
-        found = re.match(r"([CHNRW]{0,2})(\d.*)", number)
+        found = re.match(r"([CHNRSW]{0,2})(\d.*)", number)
         if not found or not found.group(1):
             return super().expand_number(subject, w_prefix, number)
         letters, rest = found.group(1), found.group(2)
@@ -173,19 +183,41 @@ class BerkeleyParser(Parser):
 
 def tidy(text):
     """Berkeley's shorthands, written out for the parser."""
+    # "Also, this is a Data Science connector course and may only be …": what the course is, not a requirement.
+    text = re.sub(r"(?i)\b(?:also,\s*)?this\s+is\s+an?\s+[\w ]{1,40}?\s+course\s+and\s+", "", text)
+    # "Declared music majors who are concurrently enrolled in MUS 144 or 145": two requirements.
+    text = re.sub(r"(?i)\s+who\s+are\s+concurrently\s+enrolled\s+in\s+([^;.]+)", r"; \1 (may be taken concurrently)", text)
+    # "E7": Engineering 7.
+    text = re.sub(r"\bE(\d{1,3}[A-Z]?)\b", r"ENGIN \1", text)
+    # "Physics 7A, 7B, 7C or consent of instructor": a series (one number, its
+    # letters in turn) is taken whole; the "or" is for the consent.
+    text = re.sub(r"\b(\d+)([A-Z])((?:,\s*\1[A-Z])+),?(?=\s+or\s+(?:the\s+)?(?:consent|permission|approval|instructor))",
+                  lambda m: " and ".join(m.group(1) + x for x in [m.group(2)] + re.findall(r"[A-Z]", m.group(3))), text)
+    # "Computer Science C8/Statistics C8": one course or the other.
+    text = re.sub(r"\b([CHNRSW]?\d+[A-Z]*)/(?=[A-Za-z][A-Za-z ]+?\s[CHNRSW]?\d)", r"\1 or ", text)
     # "Physics 5A, 5B, 5C or 7A, 7B, 7C": one series or the other.
-    text = re.sub(r"\b([CHNRW]?\d+[A-Z]*(?:,\s*[CHNRW]?\d+[A-Z]*)+)\s+or\s+([CHNRW]?\d+[A-Z]*(?:,\s*[CHNRW]?\d+[A-Z]*)+)\b",
-                  lambda m: "(" + " and ".join(re.split(r",\s*", m.group(1))) + ") or (" + " and ".join(re.split(r",\s*", m.group(2))) + ")",
+    # (A subject just before goes inside: "Physics 5A, 5B, 5C or 7A, 7B, 7C and 110A".)
+    text = re.sub(r"(?:\b([A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]*){0,2})\s+)?\b([CHNRSW]?\d+[A-Z]*(?:,\s*[CHNRSW]?\d+[A-Z]*)+)\s+or\s+([CHNRSW]?\d+[A-Z]*(?:,\s*[CHNRSW]?\d+[A-Z]*)+)\b",
+                  lambda m: "((" + (m.group(1) + " " if m.group(1) else "") + " and ".join(re.split(r",\s*", m.group(2)))
+                  + ") or (" + (m.group(1) + " " if m.group(1) else "") + " and ".join(re.split(r",\s*", m.group(3))) + "))",
                   text)
+    # "FRENCH 102; 146; or consent of instructor": a list written with semicolons.
+    item = r"(?:[A-Za-z]+\s+)?[CHNRSW]?\d+[A-Z]*"
+    text = re.sub(r"\b(" + item + r"(?:;\s*" + item + r")+);\s*or\s+", lambda m: m.group(1).replace(";", ",") + ", or ", text)
+    # "This course is meant to be taken concurrently with X", "may only be taken
+    # concurrently with or after completing X": X, which may be taken at the same time.
+    text = re.sub(r"(?i)\b(?:this\s+course\s+is\s+meant\s+to\s+be\s+|(?:must|may|should|can)\s+(?:only\s+)?be\s+)?"
+                  r"taken\s+concurrently\s+with\s+(?:or\s+after\s+(?:completing|having\s+taken)\s+)?([^;.]+)",
+                  r"\1 (may be taken concurrently)", text)
     # "MEC ENG C85 / CIV ENG C30": "/" with spaces between courses is "or"
-    text = re.sub(r"([CHNRW]?\d+[A-Z]*)\s+/\s+(?=[A-Za-z])", r"\1 or ", text)
+    text = re.sub(r"([CHNRSW]?\d+[A-Z]*)\s+/\s+(?=[A-Za-z])", r"\1 or ", text)
     text = re.sub(r"(?i)\(\s*concurrent\s+enrollment\s+(?:is\s+)?ok(?:ay)?\s*\)", "(may be taken concurrently)", text)
     # "Physics 5B & 5BL or 7B": the "&" binds first.
-    text = re.sub(r"\b((?:[A-Za-z]+\s+)?[CHNRW]?\d+[A-Z]*)\s*&\s*([CHNRW]?\d+[A-Z]*)\b", r"(\1 and \2)", text)
+    text = re.sub(r"\b((?:[A-Za-z]+\s+)?[CHNRSW]?\d+[A-Z]*)\s*&\s*([CHNRSW]?\d+[A-Z]*)\b", r"(\1 and \2)", text)
     text = re.sub(r"\s+&\s+", " and ", text)
     # "RUSSIAN 1, 2, 3 and 4": all of them (a list closed by "and")
-    text = re.sub(r"\b([CHNRW]?\d+[A-Z]*)((?:,\s*[CHNRW]?\d+[A-Z]*)+),?\s+and\s+([CHNRW]?\d+[A-Z]*)\b",
-                  lambda m: " and ".join([m.group(1)] + re.findall(r"[CHNRW]?\d+[A-Z]*", m.group(2)) + [m.group(3)]), text)
+    text = re.sub(r"\b([CHNRSW]?\d+[A-Z]*)((?:,\s*[CHNRSW]?\d+[A-Z]*)+),?\s+and\s+([CHNRSW]?\d+[A-Z]*)\b",
+                  lambda m: " and ".join([m.group(1)] + re.findall(r"[CHNRSW]?\d+[A-Z]*", m.group(2)) + [m.group(3)]), text)
     # "ECON 101a": the letter is a capital.
     text = re.sub(r"\b(\d+)([a-z])\b", lambda m: m.group(1) + m.group(2).upper(), text)
     # "C182 or 189 should be taken as a co-requisite"; "concurrently enrolled or have completed X"
@@ -199,8 +231,8 @@ def tidy(text):
     # "Econ 140/141" = 140 or 141; "Chem 12A/B" = 12A and 12B (a sequence)
     text = re.sub(r"\b(\d+)([A-Z])/([A-Z])\b", lambda m: m.group(1) + m.group(2) + " and " + m.group(1) + m.group(3), text)
     # (but "BIOLOGY 1A/1AL" or "1A/1B", one number, is a course and its lab, or a sequence: both)
-    text = re.sub(r"\b([CHNRW]?\d+[A-Z]*)/([CHNRW]?\d+[A-Z]*)\b",
-                  lambda m: m.group(1) + (" and " if re.match(r"\d+", m.group(2)) and re.match(r"[CHNRW]?(\d+)", m.group(1)).group(1)
+    text = re.sub(r"\b([CHNRSW]?\d+[A-Z]*)/([CHNRSW]?\d+[A-Z]*)\b",
+                  lambda m: m.group(1) + (" and " if re.match(r"\d+", m.group(2)) and re.match(r"[CHNRSW]?(\d+)", m.group(1)).group(1)
                                           == re.match(r"(\d+)", m.group(2)).group(1) else " or ") + m.group(2), text)
     # "or equivalent programming background", "or equivalent knowledge": "or equivalent"
     text = re.sub(r"(?i)\bor\s+equivalent\s+(?:[a-z]+\s+){0,3}?(?:background|knowledge|experience|preparation|coursework|course)\b",
@@ -213,9 +245,14 @@ def tidy(text):
 def own_subject(text, code):
     """"110 (may be taken concurrently)" for CHEM C110L, "100A-100B or 101A-101B"
     for ECON 131: numbers with no subject at the start are the course's own."""
-    if code and re.match(r"\s*[CHNRW]?\d+[A-Z]*\b(?!\s*(?:\.\d|units|semesters?|GPA|%|years?|or\s+more\s+units))", text, re.I):
-        return code.rsplit(" ", 1)[0] + " " + text.strip()
-    return text
+    if not code:
+        return text
+    def fix(sentence):
+        if re.match(r"\s*[CHNRSW]?\d+[A-Z]*\b(?!\s*(?:\.\d|units|semesters?|GPA|%|years?|or\s+more\s+units))", sentence, re.I):
+            return code.rsplit(" ", 1)[0] + " " + sentence.strip()
+        return sentence
+    # (Each sentence: "Upper-division standing. C112 or consent of instructor".)
+    return " ".join(fix(part) for part in re.split(r"(?<=[.;])\s+", text.strip()))
 
 
 def slashed_subjects(text):
@@ -225,7 +262,7 @@ def slashed_subjects(text):
     def split(match):
         names, number = match.group(1).split("/"), match.group(2)
         return " or ".join(n.strip() + " " + number for n in names)
-    return tidy(re.sub(r"\b((?:[A-Za-z]{2,}\s?/\s?)+[A-Za-z]{2,})\s+([CHNRW]?\d+[A-Z]*)\b", split, text))
+    return tidy(re.sub(r"\b((?:[A-Za-z]{2,}\s?/\s?)+[A-Za-z]{2,})\s+([CHNRSW]?\d+[A-Z]*)\b", split, text))
 
 
 def requirement_sentences(text):
@@ -233,6 +270,8 @@ def requirement_sentences(text):
     sentences = re.split(r"(?<=[.;])\s+|\n+", text or "")
     # (A weaker one is dropped only when it names no course: "MATH 54; ELENG 64; and a
     # basic working knowledge of RLC circuits" still needs MATH 54.)
+    # (A sentence for graduate students, "Graduate students wishing to enroll must …", isn't for undergraduates.)
+    sentences = [s for s in sentences if not re.match(r"(?i)\s*graduate\s+students\b", s)]
     kept = [s.strip() for s in sentences if s.strip() and not ADVICE.search(s)
             and not (WEAK_ADVICE.search(s) and not ASKS.search(s) and not re.search(r"\d", s)
                      and not re.match(r"(?i)and\s", s.strip()))]
@@ -254,7 +293,7 @@ def mark_concurrent(node, codes):
 def concurrent_in_words(name):
     """Course numbers the rule's words mark "(may be taken concurrently)"."""
     numbers = set()
-    for found in re.finditer(r"([CHNRW]?\d+[A-Z]*)\s*\((?:which\s+)?(?:may|can)\s+be\s+taken\s+concurrently\)", name or "", re.I):
+    for found in re.finditer(r"([CHNRSW]?\d+[A-Z]*)\s*\((?:which\s+)?(?:may|can)\s+be\s+taken\s+concurrently\)", name or "", re.I):
         numbers.add(found.group(1))
     return numbers
 
@@ -283,14 +322,47 @@ def concurrent_scope(node, text, parser=None, code=None):
             continue
         inside = re.search(r"\(([^()]*?)\s+(?:may|can|must)\s+be\s+taken\s+concurrently\)", sentence)
         if inside and re.search(r"\d", inside.group(1)):
-            numbers = set(re.findall(r"[CHNRW]?\d+[A-Z]*", inside.group(1)))
+            numbers = set(re.findall(r"[CHNRSW]?\d+[A-Z]*", inside.group(1)))
             mark_concurrent(node, {c for c in present if c.rsplit(" ", 1)[1] in numbers})
             continue
         named = set()
         if parser is not None:
             named = set(all_codes(parser.parse(own_subject(slashed_subjects(sentence), code))["requires"]))
-        named |= set(re.findall(r"\b[A-Z][A-Z&]+\s+[CHNRW]?\d+[A-Z]*\b", sentence.upper()))
+        named |= set(re.findall(r"\b[A-Z][A-Z&]+\s+[CHNRSW]?\d+[A-Z]*\b", sentence.upper()))
         mark_concurrent(node, {c for c in present if c in named})
+
+
+READING_COMPOSITION = re.compile(r"(?i)\bpreviously\s+passed\s+an?\s+(?:articulated\s+)?R_?[0-9]?A\s+course\b")
+
+
+def rule_codes(rule, by_id):
+    groups = ((rule.get("value") or {}).get("values") or []) if isinstance(rule.get("value"), dict) else []
+    return [by_id[str(i)] for g in groups for i in g.get("value") or [] if str(i) in by_id]
+
+
+def whole_sentence(rules, sentence, by_id, catalog, parser, code):
+    """Several rules stored with no words ("all of: MATH 151", "one of: MATH
+    54, MATH 113") are the catalog's one sentence ("151; 54, 113, or
+    equivalent"), which also says "or equivalent", grades and consent: the
+    sentence is read whole, and used when it names the same courses."""
+    if len(rules) < 2 or not re.search(r"\d", sentence or ""):
+        return None
+    for rule in rules:
+        name = rule.get("name") or ""
+        if rule.get("condition") not in ("completedAllOf", "completedAnyOf"):
+            return None
+        if re.search(r"\d", name) and not re.fullmatch(r"(?i)\s*requirement\s*\d*\s*", name):
+            return None
+    known = {c for r in rules for c in rule_codes(r, by_id)}
+    text = requirement_sentences(sentence)
+    if not known or not text:
+        return None
+    result = parser.parse(own_subject(slashed_subjects(text), code))
+    read = result["requires"]
+    if read is None or result["ambiguous"] or result["unparsed"] or set(all_codes(read)) != known:
+        return None
+    concurrent_scope(read, text, parser, code)
+    return read
 
 
 def or_consent(name):
@@ -326,8 +398,22 @@ def main():
         all_rules = [r for b in (record.get("requisites") or {}).get("requisitesSimple") or []
                      if b.get("type") in ("Prerequisite", "Corequisite") for r in b.get("rules") or []]
         catalog_sentence = re.sub(r"<[^>]+>", " ", fields.get("prerequisiteTextForCms") or "").strip()
+        whole = whole_sentence(all_rules, catalog_sentence, by_id, catalog, parser, course["code"])
+        if whole is not None:
+            parts, sources = [whole], {"words"}
+        elif not all_rules and catalog_sentence:
+            # (No rules stored, only the catalog's sentence: "Successful completion of
+            # Music 53B and 70 or consent of instructor".)
+            text = requirement_sentences(catalog_sentence)
+            if text:
+                result = parser.parse(own_subject(slashed_subjects(text), course["code"]))
+                if result["requires"] is not None:
+                    concurrent_scope(result["requires"], text, parser, course["code"])
+                    parts, sources = [result["requires"]], {"parser"}
+                    unparsed += result["unparsed"]
+                    ambiguous = ambiguous or result["ambiguous"]
         for block in (record.get("requisites") or {}).get("requisitesSimple") or []:
-            if block.get("type") not in ("Prerequisite", "Corequisite"):
+            if block.get("type") not in ("Prerequisite", "Corequisite") or whole is not None:
                 continue
             for rule in block.get("rules") or []:
                 node = None
@@ -345,12 +431,15 @@ def main():
                         stored = combine("or" if rule["condition"] == "completedAnyOf" else "and", group_nodes)
                     if re.fullmatch(r"(?i)\s*recommended\b.*", name or "") and not re.search(r"(?i)\brequired\b", name or ""):
                         continue                           # a rule the catalog names "Recommended"
+                    sentence_words = False
+                    retired = any(i not in by_id for i in ids)
                     words = name if re.search(r"\d", name) and not re.fullmatch(r"(?i)\s*requirement\s*\d*\s*", name) else ""
                     # A rule stored with no words ("Requirement"), alone in the course's
                     # requisites: the course's catalog sentence says it ("100A-100B or
                     # 101A-101B", "… or consent of instructor").
                     if not words and len(all_rules) == 1 and re.search(r"\d", catalog_sentence):
                         words = catalog_sentence
+                        sentence_words = True
                     if words:
                         # The rule's words say more than its ids (grades, "or equivalent",
                         # "and consent of instructor", "may be taken concurrently"): they're
@@ -360,12 +449,27 @@ def main():
                             continue                       # "CIVENG 167 recommended.", "142 and 150A recommended. May be taken concurrently."
                         result = parser.parse(own_subject(slashed_subjects(text), course["code"]))
                         read = result["requires"]
+                        if sentence_words and retired:
+                            # (The rule links "a retired course"; the catalog's sentence still
+                            # names it: left out, as the rule leaves it.)
+                            read = only_courses(read, set(known))
                         read_codes = set(all_codes(read))
+                        # (A rule stored as "all of" these courses, read from words as a choice
+                        # between them, "Chemistry 1A-1B, Physics 8A or consent of instructor":
+                        # the rule's grouping is the safer one.)
+                        if rule["condition"] == "completedAllOf" and stored is not None and not has_or(stored) \
+                                and courses_as_choices(read):
+                            read_codes = set()
                         # (When the words name the same courses as the rule but mix "and" and
                         # "or" with no punctuation, the rule's own grouping is the safer reading.)
                         same = read_codes == set(known)
+                        # (Words may name a course the catalog no longer lists, "STAT 101 or 134":
+                        # kept, as long as every course the rule links is read too.)
+                        extra_ok = all(c in catalog for c in read_codes) or (
+                            set(known) <= read_codes and not result["ambiguous"]
+                            and all(c.rsplit(" ", 1)[0] in subject_codes for c in read_codes))
                         if read is not None and read_codes and ((same and not result["ambiguous"]) or
-                                                                (not same and not result["unparsed"] and all(c in catalog for c in read_codes))):
+                                                                (not same and not result["unparsed"] and extra_ok)):
                             node, sources = read, sources | {"words"}
                             ambiguous = ambiguous or result["ambiguous"]
                             concurrent_scope(node, text, parser, course["code"])
@@ -391,7 +495,13 @@ def main():
                         node, sources = stored, sources | {"structured"}
                 elif rule.get("condition") == "freeformText" and isinstance(rule.get("value"), str):
                     text = requirement_sentences(re.sub(r"<[^>]+>", " ", rule["value"]))
-                    if text:
+                    if READING_COMPOSITION.search(text or ""):
+                        # The Reading and Composition "B" courses: an "A" course passed,
+                        # or an AP/IB score; each line is one way.
+                        node = combine("or", [make_condition("other", "a Reading and Composition A course"),
+                                              make_condition("exam", "an AP, IB or A-Level score")])
+                        sources.add("parser")
+                    elif text:
                         result = parser.parse(own_subject(slashed_subjects(text), course["code"]))
                         node = result["requires"]
                         concurrent_scope(node, text, parser, course["code"])
@@ -417,6 +527,34 @@ def main():
           "leftover words in %d, ambiguous %d"
           % (OUTPUT, len(out), counts["structured"], counts["words"], counts["parser"], counts["mixed"], counts["none"],
              sum(1 for c in out if c["unparsed"]), sum(1 for c in out if c["ambiguous"])))
+
+
+def only_courses(node, keep):
+    """The node with every course not in `keep` taken out."""
+    if node is None:
+        return None
+    if node["type"] == "course":
+        return node if node["code"] in keep else None
+    if node["type"] in ("and", "or"):
+        items = [i for i in (only_courses(x, keep) for x in node["items"]) if i is not None]
+        return combine(node["type"], items) if items else None
+    return node
+
+
+def has_or(node):
+    return node is not None and node["type"] in ("and", "or") and (node["type"] == "or" or any(has_or(i) for i in node["items"]))
+
+
+def courses_as_choices(node):
+    """True when an "or" has two or more courses (or course groups), and a condition, as its choices."""
+    if node is None or node["type"] not in ("and", "or"):
+        return False
+    # (Only where the same "or" also holds a condition: "1A-1B, Physics 8A or consent of
+    # instructor" reads as a choice only because of the comma list.)
+    if node["type"] == "or" and sum(1 for i in node["items"] if i["type"] in ("course", "and")) >= 2 \
+            and any(i["type"] == "condition" and i.get("kind") == "consent" for i in node["items"]):
+        return True
+    return any(courses_as_choices(i) for i in node["items"])
 
 
 def without_course(node, code):

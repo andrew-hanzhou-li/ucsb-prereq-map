@@ -121,10 +121,11 @@ def _read_leaf(token):
         if not match:
             raise ValueError("Malformed condition: %s" % token)
         return {"type": "condition", "kind": match.group(1), "text": (match.group(2) or "").strip()}
-    match = re.match(r"^(.+?)(\*)?(?:\[([A-F][+-]?)\])?$", token)
+    # (The mark and the grade may come in either order: "MATH 3A*[C-]" or "MATH 3A[C-]*".)
+    match = re.match(r"^(.+?)(\*)?(?:\[([A-F][+-]?)\])?(\*)?$", token)
     return {
         "type": "course",
         "code": match.group(1).strip(),
-        "concurrent": bool(match.group(2)),
+        "concurrent": bool(match.group(2) or match.group(4)),
         "min_grade": match.group(3),
     }

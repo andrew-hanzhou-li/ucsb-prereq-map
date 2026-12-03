@@ -665,10 +665,16 @@
   {
    "code": "AEROSPC 135A",
    "prereq_text": "135A is a prerequisite to 135B or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "AEROSPC 135A is a prerequisite to 135B"
+   ]
   },
   {
    "code": "AEROSPC 135B",
@@ -1601,8 +1607,12 @@
   {
    "code": "AFRICAM 142AC",
    "prereq_text": "Reading and composition requirement satisfied",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "Reading and composition requirement"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -2938,7 +2948,7 @@
    "prereq_text": "Intended for American studies majors",
    "requires": {
     "type": "condition",
-    "kind": "other",
+    "kind": "restriction",
     "text": "Intended for American studies majors"
    },
    "source": "parser",
@@ -3778,6 +3788,18 @@
         "code": "ANTHRO 127B",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ANTHRO C103",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "INTEGBI C142",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -4321,8 +4343,24 @@
   {
    "code": "ANTHRO C147B",
    "prereq_text": "3 or Sociology 3",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ANTHRO 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -4375,8 +4413,13 @@
   {
    "code": "ANTHRO 150",
    "prereq_text": "ANTHRO 3",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "ANTHRO 3",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -4808,10 +4851,17 @@
   {
    "code": "ARABIC 1A",
    "prereq_text": "ARABIC 1A is a prerequisite to ARABIC 1B",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "ARABIC 1B",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "ARABIC 1A is a prerequisite to ARABIC 1B"
+   ]
   },
   {
    "code": "ARABIC 1B",
@@ -6078,10 +6128,37 @@
   {
    "code": "ARMENI 1A",
    "prereq_text": "1A: None. 1B: 1A or equivalent; consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "ARMENI 1B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "ARMENI 1A: None"
+   ]
   },
   {
    "code": "ARMENI 1B",
@@ -7082,8 +7159,8 @@
    "prereq_text": "Completion of all lower division requirements for the major",
    "requires": {
     "type": "condition",
-    "kind": "standing",
-    "text": "lower division"
+    "kind": "restriction",
+    "text": "Completion of all lower division requirements for the major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -7201,13 +7278,19 @@
       "items": [
        {
         "type": "course",
+        "code": "ART 8",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "ART 12",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "ART 8",
+        "code": "ART 23",
         "concurrent": false,
         "min_grade": null
        }
@@ -7216,11 +7299,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalents"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -7459,17 +7542,17 @@
    "code": "ASAMST R2B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -9091,10 +9174,16 @@
   {
    "code": "BANGLA 1A",
    "prereq_text": "1A is prerequisite to 1B, or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "BANGLA 1A is prerequisite to 1B"
+   ]
   },
   {
    "code": "BANGLA 1B",
@@ -11018,11 +11107,6 @@
         "type": "condition",
         "kind": "exam",
         "text": "AP Chem with minimum score of 4"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "GCE A-Level Chem"
        }
       ]
      },
@@ -11062,11 +11146,6 @@
         "type": "condition",
         "kind": "exam",
         "text": "AP Chem with minimum score of 4"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "GCE A-Level Chem"
        }
       ]
      },
@@ -11129,9 +11208,11 @@
    "code": "BOSCRSR 27A",
    "prereq_text": "27A is prerequisite to 27B",
    "requires": null,
-   "source": "none",
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "BOSCRSR 27A is prerequisite to 27B"
+   ]
   },
   {
    "code": "BOSCRSR 27B",
@@ -11467,10 +11548,16 @@
   {
    "code": "BULGARI 28A",
    "prereq_text": "28A is prerequisite for 28B; or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "BULGARI 28A is prerequisite for 28B"
+   ]
   },
   {
    "code": "BULGARI 28B",
@@ -11695,7 +11782,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "R1A or equivalent is prerequisite to R1B"
+      "text": "equivalent is prerequisite to R1B"
      }
     ]
    },
@@ -11707,17 +11794,17 @@
    "code": "CELTIC R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -12285,11 +12372,6 @@
       "type": "condition",
       "kind": "exam",
       "text": "AP CHEM with min score of 4"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "GCE A-Level CHEM with min"
      }
     ]
    },
@@ -12332,11 +12414,6 @@
       "type": "condition",
       "kind": "exam",
       "text": "AP CHEM with min score of 4"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "GCE A-Level CHEM with min"
      }
     ]
    },
@@ -12371,11 +12448,6 @@
       "type": "condition",
       "kind": "exam",
       "text": "AP Chem with min score of 4"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "GCE A-Level Chem with min"
      }
     ]
    },
@@ -12419,11 +12491,6 @@
         "type": "condition",
         "kind": "exam",
         "text": "AP CHEM with min score of 4"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "GCE A-Level CHEM with min"
        }
       ]
      },
@@ -12517,11 +12584,6 @@
         "type": "condition",
         "kind": "exam",
         "text": "AP CHEM with min score of 4"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "GCE A-Level CHEM with min"
        }
       ]
      },
@@ -13383,19 +13445,18 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "CHEM 12A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
         "type": "course",
-        "code": "CHEM 12B",
+        "code": "CHEM 12A",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "B"
        },
        {
         "type": "course",
@@ -14115,17 +14176,17 @@
    "code": "CHICANO R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -14836,6 +14897,12 @@
     "items": [
      {
       "type": "course",
+      "code": "CHINESE 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "CHINESE 1B",
       "concurrent": false,
       "min_grade": null
@@ -14847,7 +14914,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -14994,12 +15061,23 @@
    "code": "CHINESE 100A",
    "prereq_text": "Chinese 10 or Chinese 10B",
    "requires": {
-    "type": "course",
-    "code": "CHINESE 10B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHINESE 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "CHINESE 10B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -15023,9 +15101,19 @@
     "type": "or",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Placement evaluation result equivalent to C100XA or continuing student from C10X/Y"
+      "type": "and",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "Placement evaluation result equivalent to C100XA"
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "Placement evaluation result equivalent to C100XA or continuing student from C10X/Y"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -15045,9 +15133,19 @@
     "type": "or",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Placement evaluation result equivalent to C100XB or continuing student from C100XA"
+      "type": "and",
+      "items": [
+       {
+        "type": "condition",
+        "kind": "exam",
+        "text": "Placement evaluation result equivalent to C100XB"
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "Placement evaluation result equivalent to C100XB or continuing student from C100XA"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -15706,9 +15804,20 @@
    "code": "CHMENG 98W",
    "prereq_text": "This Chemical Engineering 98W is planned for students who are concurrently enrolled in Chemical Engineering 140",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "This CHMENG 98W is planned for students who are CHMENG 140"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "This CHMENG 98W is planned for students"
+     },
+     {
+      "type": "course",
+      "code": "CHMENG 140",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -15726,9 +15835,10 @@
    "code": "CHMENG 102",
    "prereq_text": "CHMENG S101",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "CHMENG S101"
+    "type": "course",
+    "code": "CHMENG S101",
+    "concurrent": false,
+    "min_grade": null
    },
    "source": "parser",
    "ambiguous": false,
@@ -15869,9 +15979,10 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "E7"
+      "type": "course",
+      "code": "ENGIN 7",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "course",
@@ -16891,8 +17002,46 @@
   {
    "code": "CIVENG C103N",
    "prereq_text": "CHEM 1A, MATH 51, MATH 52, and PHYSICS 7A; or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 51",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 52",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -16983,6 +17132,12 @@
       "items": [
        {
         "type": "course",
+        "code": "PHYSICS 8A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "CHEM 1A",
         "concurrent": false,
         "min_grade": null
@@ -16996,19 +17151,13 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 8A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -17440,6 +17589,12 @@
        {
         "type": "course",
         "code": "ENGIN 7",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 77",
         "concurrent": false,
         "min_grade": null
        },
@@ -18415,34 +18570,25 @@
    "code": "COGSCI 88",
    "prereq_text": "This course is meant to be taken concurrently with Computer Science C8/Statistics C8/Information C8. Students may take more than one 88 (data science connector) course if they wish, ideally concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "This course is meant to be taken concurrently with COMPSCI C8"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "INFO C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "COMPSCI C8",
+      "concurrent": true,
+      "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Students may take more than one 88 (data science connector) course if they wish or ideally or after having taken the C8 course"
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "INFO C8",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -18732,10 +18878,72 @@
   {
    "code": "COGSCI 138",
    "prereq_text": "Introductory understanding of human vision, such as Cognitive Science C126 or similar Introductory understanding of machine learning and vision, such as Data Science C8, Computer Science 180, Computer Science 182, Computer Science 189, or similar Familiarity with Python and Jupyter notebooks",
-   "requires": null,
-   "source": "none",
-   "ambiguous": false,
-   "unparsed": []
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Introductory understanding of human vision"
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "COGSCI C126",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "condition",
+          "kind": "other",
+          "text": "similar Introductory understanding of machine learning"
+         }
+        ]
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "vision"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "DATA C8",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COMPSCI 180",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COMPSCI 182",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COMPSCI 189",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": true,
+   "unparsed": [
+    "such as COGSCI C126",
+    "such as DATA C8"
+   ]
   },
   {
    "code": "COGSCI 139",
@@ -18776,7 +18984,7 @@
       "items": [
        {
         "type": "course",
-        "code": "MATH 16A",
+        "code": "MATH 1A",
         "concurrent": false,
         "min_grade": null
        },
@@ -18787,9 +18995,15 @@
         "min_grade": null
        },
        {
+        "type": "course",
+        "code": "MATH 16A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
         "type": "condition",
         "kind": "other",
-        "text": "or equivalent"
+        "text": "10A or equivalent introduction to Calculus"
        }
       ]
      },
@@ -18812,7 +19026,7 @@
      }
     ]
    },
-   "source": "mixed",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -19102,17 +19316,17 @@
    "code": "COLWRIT R4B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -20656,13 +20870,26 @@
    "code": "COMLIT N1A",
    "prereq_text": "A passing grade in Subject A examination or course. 1A is prerequisite to 1B",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "A passing grade in Subject A examination or course. 1A is prerequisite to 1B"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "A passing grade in Subject A examination"
+     },
+     {
+      "type": "course",
+      "code": "COMLIT 1A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "COMLIT 1A is prerequisite to 1B"
+   ]
   },
   {
    "code": "COMLIT N1B",
@@ -20670,7 +20897,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "A passing grade in Subject A examination or course. 1A is prerequisiteA passing grade in Subject A examination or course. 1A is prerequisite to 1B. to 1B"
+    "text": "A passing grade in Subject A examination"
    },
    "source": "parser",
    "ambiguous": false,
@@ -20688,9 +20915,20 @@
       "text": "Entry Level Writing Requirement"
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "UC Entry Level Writing Requirement or UC Analytical Writing Placement Exam . 1A or equivalent is prerequisite to 1B"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COMLIT 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent is prerequisite to 1B"
+       }
+      ]
      }
     ]
    },
@@ -20710,9 +20948,20 @@
       "text": "Entry Level Writing Requirement"
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "UC Entry Level Writing Requirement or UC Analytical Writing Placement Exam . 1A or equivalent is prerequisite to 1B"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COMLIT 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent is prerequisite to 1B"
+       }
+      ]
      }
     ]
    },
@@ -21008,27 +21257,17 @@
    "code": "COMLIT 151",
    "prereq_text": "Upper division standing or consent of instructor. Graduate students who wish to take this course are required to go back to the original Hebrew, Greek, or Latin texts",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "standing",
-        "text": "Upper division standing"
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Graduate students who wish to take this course are required to go back to the original Hebrew"
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -21040,27 +21279,17 @@
    "code": "COMLIT 152",
    "prereq_text": "Upper division standing or consent of instructor. Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "standing",
-        "text": "Upper division standing"
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied"
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -21072,27 +21301,17 @@
    "code": "COMLIT 153",
    "prereq_text": "Upper division standing or permission of the instructor. Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "standing",
-        "text": "Upper division standing"
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "permission of the instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied"
+      "kind": "consent",
+      "text": "permission of the instructor"
      }
     ]
    },
@@ -21104,27 +21323,17 @@
    "code": "COMLIT 154",
    "prereq_text": "Upper division standing or consent of instructor. Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "standing",
-        "text": "Upper division standing"
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied"
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -21136,27 +21345,17 @@
    "code": "COMLIT 155",
    "prereq_text": "Upper division standing or permission of the instructor. Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "standing",
-        "text": "Upper division standing"
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "permission of the instructor"
-       }
-      ]
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Graduate students wishing to enroll must know at least one foreign language relevant to the materials studied"
+      "kind": "consent",
+      "text": "permission of the instructor"
      }
     ]
    },
@@ -21224,9 +21423,15 @@
       "text": "Senior standing"
      },
      {
+      "type": "course",
+      "code": "COMLIT 100",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
       "type": "condition",
       "kind": "other",
-      "text": "100 and one course from the 151-160 series (the latter )"
+      "text": "one course from the 151-160 series (the latter )"
      }
     ]
    },
@@ -21357,13 +21562,19 @@
       "min_grade": null
      },
      {
+      "type": "course",
+      "code": "COMPSCI 9D",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -21434,6 +21645,12 @@
       "items": [
        {
         "type": "course",
+        "code": "MATH 1A",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "MATH 10A",
         "concurrent": true,
         "min_grade": null
@@ -21471,13 +21688,19 @@
      },
      {
       "type": "course",
+      "code": "COMPSCI 88",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "ENGIN 7",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -21495,13 +21718,19 @@
      },
      {
       "type": "course",
+      "code": "COMPSCI 88",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "ENGIN 7",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -21702,7 +21931,7 @@
     "concurrent": false,
     "min_grade": null
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -21908,12 +22137,23 @@
    "code": "COMPSCI 169L",
    "prereq_text": "COMPSCI 169A or COMPSCI W169A",
    "requires": {
-    "type": "course",
-    "code": "COMPSCI 169A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "COMPSCI 169A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "COMPSCI W169A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -22058,12 +22298,8 @@
   {
    "code": "COMPSCI C177",
    "prereq_text": "Students should be comfortable with formal mathematical proofs, and will be expected to write proofs on their own",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Students should be comfortable with formal mathematical proofs"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -23154,9 +23390,11 @@
    "code": "CZECH 26A",
    "prereq_text": "26A is prerequisite to 26B",
    "requires": null,
-   "source": "none",
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "CZECH 26A is prerequisite to 26B"
+   ]
   },
   {
    "code": "CZECH 26B",
@@ -24138,13 +24376,13 @@
       "type": "course",
       "code": "MATH 53",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "course",
       "code": "DATA C100",
       "concurrent": false,
-      "min_grade": null
+      "min_grade": "C-"
      },
      {
       "type": "or",
@@ -24153,19 +24391,24 @@
         "type": "course",
         "code": "DATA C140",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        },
        {
         "type": "course",
         "code": "EECS 126",
         "concurrent": false,
-        "min_grade": null
+        "min_grade": "C-"
        }
       ]
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Pass"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -24449,40 +24692,30 @@
    "code": "DEMOG 88",
    "prereq_text": "Prerequisites and Restrictions (if any): Corequisite or Prerequisite: Foundations of Data Science (COMPSCI C8 / INFO C8 / STAT C8). This course is a Data Science connector course and is meant to be taken concurrent with or after COMPSCI C8/ INFO C8 / STAT C8. Students may take more than one Data Science connector course if they wish, concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Restrictions (if any):"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI C8",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "INFO C8",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
-     },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Students may take more than one Data Science connector course if they wish"
+      "text": "Restrictions (if any):"
+     },
+     {
+      "type": "course",
+      "code": "COMPSCI C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "INFO C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -24737,12 +24970,8 @@
   {
    "code": "DESINV 23",
    "prereq_text": "This course has no pre-requisites. This course pairs well with DES INV 22: Prototyping & Fabrication, but the two courses can be taken in either sequence, or individually",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "This course has no pre-requisites"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -24947,14 +25176,15 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "type": "course",
+      "code": "IAS 102",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "International and Area Studies 102 and consent of instructor"
+      "kind": "consent",
+      "text": "consent of instructor"
      },
      {
       "type": "condition",
@@ -25114,8 +25344,12 @@
   {
    "code": "DISSTD 113",
    "prereq_text": "Consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "Consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -25456,17 +25690,17 @@
    "code": "EALANG R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -26348,8 +26582,41 @@
   {
    "code": "ECON 109",
    "prereq_text": "Econ 1 or 2, and Math 51 and 52",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "ECON 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ECON 2",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "MATH 51",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 52",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -26910,6 +27177,12 @@
       "items": [
        {
         "type": "course",
+        "code": "MATH 1B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "MATH 16B",
         "concurrent": false,
         "min_grade": null
@@ -26917,7 +27190,7 @@
        {
         "type": "condition",
         "kind": "other",
-        "text": "or equivalent"
+        "text": "equivalent"
        }
       ]
      },
@@ -27450,12 +27723,8 @@
   {
    "code": "ECON C147",
    "prereq_text": "Students should be comfortable with formal mathematical proofs, and will be expected to write proofs on their own",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Students should be comfortable with formal mathematical proofs"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -31008,8 +31277,27 @@
   {
    "code": "ELENG 156",
    "prereq_text": "Engineering or STEM major. Exceptions made for others with strong mathematical background and permission from the instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Engineering or STEM major"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Exceptions made for others with strong mathematical background"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "permission from the instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -31486,10 +31774,21 @@
       ]
      },
      {
-      "type": "course",
-      "code": "COMPSCI 61A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "COMPSCI 61A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 88",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -31516,7 +31815,7 @@
      }
     ]
    },
-   "source": "mixed",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -32018,8 +32317,12 @@
   {
    "code": "ENGIN 170B",
    "prereq_text": "Students must have strong oral and written English skills, and a demonstrated background in STEM, engineering, or business",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "Students must have strong oral"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -32383,17 +32686,17 @@
    "code": "ENGLISH R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -33662,17 +33965,17 @@
    "code": "ENVDES R3B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -33747,8 +34050,22 @@
   {
    "code": "ENVDES 10",
    "prereq_text": "None. Open to all undergraduates in the College of Environmental Design and other colleges and majors",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "None"
+     },
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Open to all undergraduates in the College of Environmental Design and other colleges and majors"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -34281,8 +34598,30 @@
   {
    "code": "ENVECON C102",
    "prereq_text": "100, or Economics 100A or 100B",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "ENVECON 100",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ECON 100A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ECON 100B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -34883,12 +35222,6 @@
     "items": [
      {
       "type": "course",
-      "code": "IAS 106",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
       "code": "ECON 1",
       "concurrent": false,
       "min_grade": null
@@ -34896,11 +35229,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35440,13 +35773,19 @@
      },
      {
       "type": "course",
+      "code": "MATH 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "MATH 16A",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35466,30 +35805,31 @@
     "items": [
      {
       "type": "course",
+      "code": "EPS 60",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PHYSICS 7A",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 53",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "MATH 53",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35539,22 +35879,27 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "EPS 50",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "EPS 100A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "EPS 100B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "EPS 50",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EPS 100A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EPS 100B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -35563,7 +35908,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35599,14 +35944,14 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "EPS 50",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "and",
       "items": [
+       {
+        "type": "course",
+        "code": "EPS 50",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "EPS 100A",
@@ -35618,14 +35963,14 @@
         "code": "EPS 100B",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "EPS 101",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "EPS 101",
-      "concurrent": false,
-      "min_grade": null
      },
      {
       "type": "condition",
@@ -35634,7 +35979,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35729,10 +36074,22 @@
       "code": "CHEM 1B",
       "concurrent": false,
       "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 1B",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -35934,6 +36291,12 @@
       "items": [
        {
         "type": "course",
+        "code": "PHYSICS 8A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "CHEM 1A",
         "concurrent": false,
         "min_grade": null
@@ -35947,19 +36310,13 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 8A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -36147,7 +36504,7 @@
    "prereq_text": "One course in introductory college biology is recommended. Intended for nonscience majors",
    "requires": {
     "type": "condition",
-    "kind": "other",
+    "kind": "restriction",
     "text": "Intended for nonscience majors"
    },
    "source": "parser",
@@ -36302,28 +36659,24 @@
    "code": "ESPM 88A",
    "prereq_text": "This course is meant to be taken concurrently with Computer Science C8/Statistics C8/Information C8: Foundations of Data Science. Students may take more than one 88 (data science connector) course if they wish, ideally concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "This course is meant to be taken concurrently with COMPSCI C8"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "COMPSCI C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Students may take more than one 88 (data science connector) course if they wish or ideally or after having taken the C8 course"
+      "text": "INFO C8: Foundations of Data Science"
      }
     ]
    },
@@ -36335,28 +36688,24 @@
    "code": "ESPM 88B",
    "prereq_text": "This course is meant to be taken concurrently with Computer Science C8/Statistics C8/Information C8: Foundations of Data Science. Students may take more than one 88 (data science connector) course if they wish, ideally concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "This course is meant to be taken concurrently with COMPSCI C8"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "COMPSCI C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Students may take more than one 88 (data science connector) course if they wish or ideally or after having taken the C8 course"
+      "text": "INFO C8: Foundations of Data Science"
      }
     ]
    },
@@ -36431,7 +36780,7 @@
      {
       "type": "condition",
       "kind": "restriction",
-      "text": "restricted to ESPM majors"
+      "text": "Usually restricted to ESPM majors"
      }
     ]
    },
@@ -36799,7 +37148,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "109E must be taken at the same time as a study abroad program"
+      "text": "study abroad program"
      }
     ]
    },
@@ -36834,7 +37183,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "109E must be taken at the same time as a study abroad program"
+      "text": "study abroad program"
      }
     ]
    },
@@ -36869,7 +37218,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "109E must be taken at the same time as a study abroad program"
+      "text": "study abroad program"
      }
     ]
    },
@@ -37227,14 +37576,14 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "CHEM 1A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "and",
       "items": [
+       {
+        "type": "course",
+        "code": "CHEM 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "MATH 51",
@@ -37246,14 +37595,14 @@
         "code": "MATH 52",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 7A",
-      "concurrent": false,
-      "min_grade": null
      },
      {
       "type": "condition",
@@ -37262,15 +37611,53 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
   {
    "code": "ESPM C130",
    "prereq_text": "CHEM 1A, MATH 51, MATH 52, and PHYSICS 7A; or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 51",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 52",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -38022,9 +38409,21 @@
     "type": "or",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Must be taken concurrently with ESPM 175A-175B"
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "ESPM 175A",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ESPM 175B",
+        "concurrent": true,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "and",
@@ -38100,8 +38499,23 @@
   {
    "code": "ESPM C179A",
    "prereq_text": "Chem 3AL, or instructor permission",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHEM 3AL",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "instructor permission"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -38139,6 +38553,12 @@
       "items": [
        {
         "type": "course",
+        "code": "PHYSICS 8A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "CHEM 1A",
         "concurrent": false,
         "min_grade": null
@@ -38152,19 +38572,13 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 8A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -38418,8 +38832,8 @@
    "prereq_text": "Senior standing in CRS major",
    "requires": {
     "type": "condition",
-    "kind": "standing",
-    "text": "Senior standing"
+    "kind": "restriction",
+    "text": "Senior standing in CRS major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -38429,19 +38843,9 @@
    "code": "ESPM 194B",
    "prereq_text": "Senior standing in ESPM Society and Environment major",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "standing",
-      "text": "Senior standing"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Environment major"
-     }
-    ]
+    "type": "condition",
+    "kind": "restriction",
+    "text": "Senior standing in ESPM Society and Environment major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -38455,8 +38859,8 @@
     "items": [
      {
       "type": "condition",
-      "kind": "standing",
-      "text": "Senior standing"
+      "kind": "restriction",
+      "text": "Senior standing in ESPM major"
      },
      {
       "type": "condition",
@@ -39373,10 +39777,17 @@
   {
    "code": "FILIPN 1A",
    "prereq_text": "1A: None. 1B: 1A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "FILIPN 1B",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "FILIPN 1A: None"
+   ]
   },
   {
    "code": "FILIPN 1B",
@@ -39472,12 +39883,17 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam or  §a§"
+      "text": "Placement Exam"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "Consent of Instructor"
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Filipino 1AB or Filipino 15 or Filipino XY or Placement Exam or §a§"
+      "text": "Filipino 1AB or Filipino 15 or Filipino XY or Placement Exam or Consent of Instructor"
      }
     ]
    },
@@ -39517,8 +39933,28 @@
   {
    "code": "FILIPN 101A",
    "prereq_text": "100B or equivalent, or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "FILIPN 100B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -39551,17 +39987,17 @@
    "code": "FILM R1B",
    "prereq_text": "Previously passed an R1A course with a letter grade of C- or better. Previously passed an articulated R1A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R1A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -42701,8 +43137,46 @@
   {
    "code": "GEOG C136",
    "prereq_text": "CHEM 1A, MATH 51, MATH 52, and PHYSICS 7A; or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 51",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 52",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -43105,8 +43579,23 @@
   {
    "code": "GEOG C179A",
    "prereq_text": "Chem 3AL, or instructor permission",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHEM 3AL",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "instructor permission"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -43400,17 +43889,17 @@
    "code": "GERMAN R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -44126,7 +44615,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "H196A is prerequisite to H196B"
+      "text": "GERMAN H196A is prerequisite to H196B"
      }
     ]
    },
@@ -44847,19 +45336,25 @@
     "items": [
      {
       "type": "course",
-      "code": "GREEK 15",
+      "code": "GREEK 2",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "GREEK 2",
+      "code": "GREEK 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "GREEK 15",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -44894,7 +45389,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -45826,8 +46321,8 @@
    "prereq_text": "Gender and women's studies major",
    "requires": {
     "type": "condition",
-    "kind": "other",
-    "text": "Gender"
+    "kind": "restriction",
+    "text": "Gender and women's studies major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -45838,8 +46333,8 @@
    "prereq_text": "Gender and women's studies major",
    "requires": {
     "type": "condition",
-    "kind": "other",
-    "text": "Gender"
+    "kind": "restriction",
+    "text": "Gender and women's studies major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -48768,34 +49263,25 @@
    "code": "HISTORY 88",
    "prereq_text": "This course is meant to be taken concurrently with Computer Science C8/Statistics C8/Information C8. Students may take more than one 88 (data science connector) course if they wish, ideally concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "This course is meant to be taken concurrently with COMPSCI C8"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "INFO C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "COMPSCI C8",
+      "concurrent": true,
+      "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Students may take more than one 88 (data science connector) course if they wish or ideally or after having taken the C8 course"
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "INFO C8",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -50202,12 +50688,8 @@
   {
    "code": "HISTORY N174T",
    "prereq_text": "Ideally, students should have taken at least one course relating to the history and culture of Europe in the modern period and/or at least two courses in Berkeley's History Department",
-   "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Ideally"
-   },
-   "source": "parser",
+   "requires": null,
+   "source": "none",
    "ambiguous": false,
    "unparsed": []
   },
@@ -50760,10 +51242,16 @@
   {
    "code": "HUNGARI 1A",
    "prereq_text": "1A is prerequisite to 1B; consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "HUNGARI 1A is prerequisite to 1B"
+   ]
   },
   {
    "code": "HUNGARI 1B",
@@ -51000,11 +51488,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -52450,10 +52938,28 @@
   {
    "code": "INTEGBI 24",
    "prereq_text": "1-2 terms in attendance required",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "INTEGBI 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "INTEGBI 2",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "INTEGBI 1-2 terms in attendance required"
+   ]
   },
   {
    "code": "INTEGBI 31",
@@ -52521,19 +53027,9 @@
    "code": "INTEGBI 39",
    "prereq_text": "Preferentially open to freshmen; consent of instructor",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "condition",
-      "kind": "restriction",
-      "text": "open to freshmen"
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
    },
    "source": "parser",
    "ambiguous": false,
@@ -53156,6 +53652,12 @@
     "items": [
      {
       "type": "course",
+      "code": "PHYSED 9",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "INTEGBI 131",
       "concurrent": false,
       "min_grade": null
@@ -53168,7 +53670,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -54407,7 +54909,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "This course must initially be taken concurrently with INTEGBI 193 (Practical Pedagogy: Becoming an Effective Instructor in Biology)"
+    "text": "This course must initially be INTEGBI 193 (Practical Pedagogy: Becoming an Effective Instructor in Biology)"
    },
    "source": "parser",
    "ambiguous": false,
@@ -54419,7 +54921,7 @@
    "requires": {
     "type": "condition",
     "kind": "other",
-    "text": "This course is a pre-requisite to INTEGBI 192 (Applied Pedagogy in Integrative Biology) but with that course"
+    "text": "This course is a pre-requisite to INTEGBI 192 (Applied Pedagogy in Integrative Biology) but that course"
    },
    "source": "parser",
    "ambiguous": false,
@@ -54801,8 +55303,8 @@
    "prereq_text": "Interdisciplinary Studies Field Majors and intended ISF majors",
    "requires": {
     "type": "condition",
-    "kind": "other",
-    "text": "Interdisciplinary Studies Field Majors"
+    "kind": "restriction",
+    "text": "Interdisciplinary Studies Field Majors and intended ISF majors"
    },
    "source": "parser",
    "ambiguous": false,
@@ -55043,17 +55545,17 @@
    "code": "ITALIAN R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -55607,12 +56109,23 @@
    "code": "JAPAN 10A",
    "prereq_text": "Japan 1 or Japan 1B",
    "requires": {
-    "type": "course",
-    "code": "JAPAN 1B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "JAPAN 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "JAPAN 1B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -55661,12 +56174,23 @@
    "code": "JAPAN 100A",
    "prereq_text": "Japan 10 or Japan 10B",
    "requires": {
-    "type": "course",
-    "code": "JAPAN 10B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "JAPAN 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "JAPAN 10B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -55869,7 +56393,19 @@
     "items": [
      {
       "type": "course",
+      "code": "JAPAN 100",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "JAPAN 100B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "JAPAN 100X",
       "concurrent": false,
       "min_grade": null
      },
@@ -55880,7 +56416,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -55912,12 +56448,23 @@
    "code": "JAPAN 120",
    "prereq_text": "Japanese 10 or Japanese 10B",
    "requires": {
-    "type": "course",
-    "code": "JAPAN 10B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "JAPAN 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "JAPAN 10B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -57037,6 +57584,12 @@
     "items": [
      {
       "type": "course",
+      "code": "KOREAN 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "KOREAN 1B",
       "concurrent": false,
       "min_grade": null
@@ -57048,7 +57601,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -57056,9 +57609,11 @@
    "code": "KOREAN 10AX",
    "prereq_text": "10AX is prerequisite to 10BX",
    "requires": null,
-   "source": "none",
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "KOREAN 10AX is prerequisite to 10BX"
+   ]
   },
   {
    "code": "KOREAN 10B",
@@ -57138,6 +57693,12 @@
     "items": [
      {
       "type": "course",
+      "code": "KOREAN 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "KOREAN 10B",
       "concurrent": false,
       "min_grade": null
@@ -57149,7 +57710,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -57529,21 +58090,16 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "KOREAN 100A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "KOREAN 100AX",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
+      "type": "course",
+      "code": "KOREAN 100A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "KOREAN 100AX",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -57919,14 +58475,15 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "type": "course",
+      "code": "IAS 102",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "International and Area Studies 102 and consent of instructor"
+      "kind": "consent",
+      "text": "consent of instructor"
      },
      {
       "type": "condition",
@@ -58022,19 +58579,25 @@
     "items": [
      {
       "type": "course",
-      "code": "LATIN 15",
+      "code": "LATIN 2",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "LATIN 2",
+      "code": "LATIN 10",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "LATIN 15",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -58440,8 +59003,23 @@
   {
    "code": "LDARCH 101",
    "prereq_text": "LDARCH 1 or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "LDARCH 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -59650,17 +60228,17 @@
    "code": "LINGUIS R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -60323,23 +60901,12 @@
    "code": "LINGUIS H195T",
    "prereq_text": "Linguistics H195S and 3.5 GPA or higher, overall and in the major",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "course",
-      "code": "LINGUIS H195S",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "3.5 GPA"
-     }
-    ]
+    "type": "condition",
+    "kind": "other",
+    "text": "3.5 GPA"
    },
    "source": "words",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -60831,28 +61398,18 @@
    "code": "LS 88",
    "prereq_text": "Letters and Science 88 is meant to be taken concurrently with Computer Science C8/Statistics C8/Information C8: Foundations of Data Science. Students may take more than one 88 (data science connector) course if they wish, ideally concurrent with or after having taken the C8 course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "LS 88 is meant to be taken concurrently with COMPSCI C8"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
-     },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Students may take more than one 88 (data science connector) course if they wish or ideally or after having taken the C8 course"
+      "text": "LS 88 is meant to be COMPSCI C8"
+     },
+     {
+      "type": "course",
+      "code": "STAT C8",
+      "concurrent": true,
+      "min_grade": null
      }
     ]
    },
@@ -61151,8 +61708,13 @@
   {
    "code": "MANCHU 100B",
    "prereq_text": "MANCHU 100A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "MANCHU 100A",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -61389,20 +61951,46 @@
     "type": "or",
     "items": [
      {
+      "type": "and",
+      "items": [
+       {
+        "type": "or",
+        "items": [
+         {
+          "type": "condition",
+          "kind": "other",
+          "text": "previously known as MATH 1B"
+         },
+         {
+          "type": "course",
+          "code": "MATH N1B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 52",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
       "type": "course",
       "code": "MATH 10B",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 52",
-      "concurrent": false,
-      "min_grade": null
+      "type": "condition",
+      "kind": "other",
+      "text": "N10B. [N is the summer version]"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -61539,14 +62127,24 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 55",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 55",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "an equivalent exposure to proofs"
+       }
+      ]
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -61697,18 +62295,39 @@
    "code": "MATH H113",
    "prereq_text": "54 or a course with equivalent linear algebra content. 55 or an equivalent exposure to proofs",
    "requires": {
-    "type": "or",
+    "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "a course with equivalent linear algebra content"
+       }
+      ]
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "a course with equivalent linear algebra content. 55"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 55",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "an equivalent exposure to proofs"
+       }
+      ]
      }
     ]
    },
@@ -62253,12 +62872,17 @@
         "code": "MATH 113",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent"
        }
       ]
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -62420,8 +63044,8 @@
      },
      {
       "type": "condition",
-      "kind": "standing",
-      "text": "lower division"
+      "kind": "other",
+      "text": "2 semesters lower division Physics"
      }
     ]
    },
@@ -62764,7 +63388,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -63468,8 +64092,22 @@
   {
    "code": "MBN 98",
    "prereq_text": "Lower division standing and consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "Lower division standing"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -63560,8 +64198,23 @@
   {
    "code": "MBN 108A",
    "prereq_text": "Molecular and Cell Biology 102 (may be taken concurrently), or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MCELLBI 102",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -63576,32 +64229,92 @@
   {
    "code": "MBN C130",
    "prereq_text": "Upper Division Standing; MCELLBI 102 or MCELLBI C100A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper Division Standing"
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MCELLBI 102",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C100A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
   {
    "code": "MBN 160",
    "prereq_text": "NMB 103, or Molecular and Cell Biology 102 or equivalent",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "NMB 103"
+     },
+     {
+      "type": "course",
+      "code": "MCELLBI 102",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
   {
    "code": "MBN 166",
    "prereq_text": "10 recommended; upper division standing required",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "standing",
+    "text": "upper division standing"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
   {
    "code": "MBN 170",
    "prereq_text": "MBN103 and a course in statistics",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "MBN 103",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "a course in statistics"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -63621,8 +64334,22 @@
   {
    "code": "MBN H196",
    "prereq_text": "Upper division standing and minimum GPA. See CNR Honors website for current minimum GPA. http://nature.berkeley.edu/site/honors_program.php",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "minimum GPA"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -63637,16 +64364,34 @@
   {
    "code": "MBN 198",
    "prereq_text": "Consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "consent",
+    "text": "Consent of instructor"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
   {
    "code": "MBN 199",
    "prereq_text": "Upper division standing and consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper division standing"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -64114,19 +64859,30 @@
       "text": "Upper-division standing"
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MCELLBI C112",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "C112 or consent of instructor and organic chemistry"
+      "text": "organic chemistry"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -64250,8 +65006,34 @@
   {
    "code": "MCELLBI C130",
    "prereq_text": "Upper Division Standing; MCELLBI 102 or MCELLBI C100A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "Upper Division Standing"
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MCELLBI 102",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MCELLBI C100A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -66709,9 +67491,20 @@
    "code": "MECENG 153",
    "prereq_text": "Undergraduate courses in physics (e.g. 7A,B,C). Each student must have access to a PC, Macintosh or workstation machine with scientific programming capabilities for use in homework and projects",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "Undergraduate courses in physics (e.g. 7A"
+    "type": "and",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "Undergraduate courses in physics (e.g"
+     },
+     {
+      "type": "course",
+      "code": "MECENG 7A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": true,
@@ -67247,6 +68040,12 @@
        {
         "type": "course",
         "code": "ENGIN 7",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "ENGIN 77",
         "concurrent": false,
         "min_grade": null
        },
@@ -68044,8 +68843,8 @@
    "prereq_text": "Junior or senior standing in the Media Studies major",
    "requires": {
     "type": "condition",
-    "kind": "standing",
-    "text": "Junior or senior standing"
+    "kind": "restriction",
+    "text": "Junior or senior standing in the Media Studies major"
    },
    "source": "parser",
    "ambiguous": false,
@@ -68366,17 +69165,17 @@
    "code": "MELC R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -69770,8 +70569,13 @@
   {
    "code": "MONGOLN 110B",
    "prereq_text": "MONGOLN 110A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "MONGOLN 110A",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -69802,8 +70606,13 @@
   {
    "code": "MONGOLN 120",
    "prereq_text": "MONGOLN 110B",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "course",
+    "code": "MONGOLN 110B",
+    "concurrent": false,
+    "min_grade": null
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -69913,8 +70722,28 @@
   {
    "code": "MUSIC 25",
    "prereq_text": "20A or other basic musicianship course or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSIC 20A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "other basic musicianship course"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -69985,8 +70814,12 @@
   {
    "code": "MUSIC 32",
    "prereq_text": "There are no prerequisites for this course",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "There are no prerequisites for this course"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -70100,16 +70933,21 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "MUSIC 41A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MUSIC 41B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 41A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 41B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -70118,7 +70956,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -70281,7 +71119,7 @@
    "prereq_text": "Music major",
    "requires": {
     "type": "condition",
-    "kind": "other",
+    "kind": "restriction",
     "text": "Music major"
    },
    "source": "parser",
@@ -71696,21 +72534,17 @@
         "text": "placement test and intent to major in music"
        },
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "condition",
-          "kind": "restriction",
-          "text": "declared major"
-         },
-         {
-          "type": "condition",
-          "kind": "other",
-          "text": "have already declared major in music. 3"
-         }
-        ]
+        "type": "condition",
+        "kind": "restriction",
+        "text": "declared major"
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 3",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -71742,6 +72576,11 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Declared minor in music or undeclared or intending music major"
+     },
+     {
       "type": "course",
       "code": "MUSIC 149",
       "concurrent": true,
@@ -71771,6 +72610,12 @@
       "type": "condition",
       "kind": "other",
       "text": "Audition demonstrating close-to-performance level accomplishment"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 2",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -71804,9 +72649,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "Declared music majors who are MUSIC 141"
-   ]
+   "unparsed": []
   },
   {
    "code": "MUSIC 168AS",
@@ -71827,23 +72670,18 @@
     "type": "and",
     "items": [
      {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Declared music majors"
+     },
+     {
       "type": "or",
       "items": [
        {
-        "type": "and",
-        "items": [
-         {
-          "type": "condition",
-          "kind": "restriction",
-          "text": "Declared music majors"
-         },
-         {
-          "type": "course",
-          "code": "MUSIC 144",
-          "concurrent": true,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "MUSIC 144",
+        "concurrent": true,
+        "min_grade": null
        },
        {
         "type": "course",
@@ -71862,9 +72700,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "Declared music majors who are MUSIC 144"
-   ]
+   "unparsed": []
   },
   {
    "code": "MUSIC 168BS",
@@ -71902,7 +72738,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "The audition to place into MUSIC 168C will occur at the beginning of each term"
+      "text": "a department ensemble course"
      }
     ]
    },
@@ -71959,7 +72795,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "Audition required"
+      "text": "a department-sponsored ensemble"
      }
     ]
    },
@@ -71974,24 +72810,14 @@
     "type": "and",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "restriction",
-        "text": "Declared music majors"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "participating in a UC Jazz ensemble"
-       }
-      ]
+      "type": "condition",
+      "kind": "restriction",
+      "text": "Declared music majors"
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "Audition required"
+      "text": "a Music Department jazz ensemble"
      }
     ]
    },
@@ -72025,7 +72851,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "Audition required demonstrating close-to-performance level accomplishment"
+      "text": "a Department of Music ensemble course"
      }
     ]
    },
@@ -72047,7 +72873,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "Auditions will occur at the beginning of each term"
+      "text": "a department ensemble course"
      }
     ]
    },
@@ -72081,9 +72907,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "Declared music majors who are MUSIC 149"
-   ]
+   "unparsed": []
   },
   {
    "code": "MUSIC 168I",
@@ -72110,18 +72934,74 @@
   {
    "code": "MUSIC 170",
    "prereq_text": "Successful completion of Music 53B and 70 or consent of instructor",
-   "requires": null,
-   "source": "none",
-   "ambiguous": false,
-   "unparsed": []
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSIC 53B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 70",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": true,
+   "unparsed": [
+    "Successful completion of MUSIC 53B"
+   ]
   },
   {
    "code": "MUSIC 170A",
    "prereq_text": "Successful completion of Music 53B and 70 or consent of instructor",
-   "requires": null,
-   "source": "none",
-   "ambiguous": false,
-   "unparsed": []
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSIC 53B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 70",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": true,
+   "unparsed": [
+    "Successful completion of MUSIC 53B"
+   ]
   },
   {
    "code": "MUSIC 172",
@@ -72284,7 +73164,7 @@
    "prereq_text": "Music major",
    "requires": {
     "type": "condition",
-    "kind": "other",
+    "kind": "restriction",
     "text": "Music major"
    },
    "source": "parser",
@@ -72331,17 +73211,17 @@
    "code": "NATAMST R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -72543,16 +73423,21 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "NATAMST 71",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "NATAMST 72",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "NATAMST 71",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 72",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -72561,7 +73446,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -73139,12 +74024,23 @@
    "code": "NAVSCI 10",
    "prereq_text": "Mathematics 1A or 16A",
    "requires": {
-    "type": "course",
-    "code": "MATH 16A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "MATH 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 16A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -73409,7 +74305,7 @@
     "concurrent": false,
     "min_grade": null
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -74411,6 +75307,18 @@
     "items": [
      {
       "type": "course",
+      "code": "MATH 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 1B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PHYSICS 7A",
       "concurrent": false,
       "min_grade": null
@@ -74423,7 +75331,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -74454,8 +75362,30 @@
   {
    "code": "NUCENG 150",
    "prereq_text": "MATH 53, MATH 54, and NUC ENG 100",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "MATH 53",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "MATH 54",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "NUCENG 100",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -74492,8 +75422,23 @@
   {
    "code": "NUCENG 156",
    "prereq_text": "NUC ENG 150 or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "NUCENG 150",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -75435,10 +76380,21 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PACS 150",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PACS 150",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PACS 153",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -75447,7 +76403,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -75513,9 +76469,10 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "International and Area Studies 102"
+      "type": "course",
+      "code": "IAS 102",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -75526,6 +76483,11 @@
       "type": "condition",
       "kind": "standing",
       "text": "Senior standing"
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "3.6 GPA in major"
      }
     ]
    },
@@ -78098,6 +79060,12 @@
     "items": [
      {
       "type": "course",
+      "code": "PHYSED 9",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "INTEGBI 131",
       "concurrent": false,
       "min_grade": null
@@ -78110,7 +79078,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -78122,6 +79090,12 @@
     "items": [
      {
       "type": "course",
+      "code": "PHYSED 9",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "INTEGBI 131",
       "concurrent": false,
       "min_grade": null
@@ -78134,7 +79108,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -78456,6 +79430,63 @@
     "type": "and",
     "items": [
      {
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 51",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "MATH 52",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 53",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 89",
+        "concurrent": true,
+        "min_grade": null
+       }
+      ]
+     },
+     {
       "type": "course",
       "code": "PHYSICS 7A",
       "concurrent": false,
@@ -78484,23 +79515,6 @@
       "code": "MATH 53",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 54",
-        "concurrent": true,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 89",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
      },
      {
       "type": "or",
@@ -78968,10 +79982,20 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "MATH 53",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 53",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
      },
      {
       "type": "or",
@@ -78991,13 +80015,13 @@
        {
         "type": "condition",
         "kind": "consent",
-        "text": "instructor consent"
+        "text": "instructor's consent"
        }
       ]
      }
     ]
    },
-   "source": "words",
+   "source": "mixed",
    "ambiguous": false,
    "unparsed": []
   },
@@ -79065,9 +80089,55 @@
    "code": "PHYSICS 105",
    "prereq_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "5B"
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 5A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -79077,9 +80147,55 @@
    "code": "PHYSICS 110A",
    "prereq_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "5B"
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 5A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -79089,12 +80205,69 @@
    "code": "PHYSICS 110B",
    "prereq_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C and 110A",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "5B"
+    "type": "and",
+    "items": [
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 5A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 7C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "PHYSICS 110A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -79147,9 +80320,55 @@
    "code": "PHYSICS 112",
    "prereq_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "5B"
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 5A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -79162,16 +80381,21 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 137A",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 137B",
-      "concurrent": true,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 137B",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 137A",
+        "concurrent": true,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -79180,7 +80404,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -79228,9 +80452,55 @@
    "code": "PHYSICS 137A",
    "prereq_text": "Physics 5A, 5B, 5C or 7A, 7B, 7C",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "5B"
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 5A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 5C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -79303,16 +80573,21 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 105",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 110A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 105",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 110A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -79321,7 +80596,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -79883,22 +81158,27 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "PHYSICS 7A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 7B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 7C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYSICS 7A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 7C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -79907,7 +81187,7 @@
      }
     ]
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -79954,8 +81234,12 @@
   {
    "code": "PLANTBI 42",
    "prereq_text": "No prerequisites, but the class will build on high-school algebra, biology, chemistry, and physics",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "No prerequisites"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -80155,19 +81439,30 @@
       "text": "Upper-division standing"
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "PLANTBI C112",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "consent",
+        "text": "consent of instructor"
+       }
+      ]
      },
      {
       "type": "condition",
       "kind": "other",
-      "text": "C112 or consent of instructor and organic chemistry"
+      "text": "organic chemistry"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -80190,7 +81485,7 @@
      },
      {
       "type": "course",
-      "code": "BIOLOGY 120L",
+      "code": "PLANTBI 120L",
       "concurrent": true,
       "min_grade": null
      }
@@ -80220,7 +81515,7 @@
      },
      {
       "type": "course",
-      "code": "BIOLOGY 120",
+      "code": "PLANTBI 120",
       "concurrent": true,
       "min_grade": null
      }
@@ -81110,14 +82405,15 @@
     "type": "and",
     "items": [
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
+      "type": "course",
+      "code": "IAS 102",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "International and Area Studies 102 and consent of instructor"
+      "kind": "consent",
+      "text": "consent of instructor"
      },
      {
       "type": "condition",
@@ -81240,9 +82536,11 @@
    "code": "POLISH 25A",
    "prereq_text": "25A is prerequisite to 25B",
    "requires": null,
-   "source": "none",
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "POLISH 25A is prerequisite to 25B"
+   ]
   },
   {
    "code": "POLISH 25B",
@@ -81310,8 +82608,12 @@
   {
    "code": "POLSCI W3",
    "prereq_text": "There are no prior course requirements other than high school level mathematics",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "There are no prior course requirements other than high school level mathematics"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -83489,7 +84791,7 @@
    "prereq_text": "A year of college-level general biology for majors",
    "requires": {
     "type": "condition",
-    "kind": "other",
+    "kind": "restriction",
     "text": "A year of college-level general biology for majors"
    },
    "source": "parser",
@@ -83499,8 +84801,12 @@
   {
    "code": "PSYCH 3B",
    "prereq_text": "No prerequisite required",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "No prerequisite required"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -83540,6 +84846,12 @@
      },
      {
       "type": "course",
+      "code": "PSYCH W1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PSYCH 2",
       "concurrent": false,
       "min_grade": null
@@ -83547,11 +84859,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -83583,6 +84895,12 @@
      },
      {
       "type": "course",
+      "code": "PSYCH W1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PSYCH 2",
       "concurrent": false,
       "min_grade": null
@@ -83590,11 +84908,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -83809,11 +85127,6 @@
       "type": "or",
       "items": [
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "may only be taken concurrently with"
-       },
-       {
         "type": "course",
         "code": "COMPSCI C8",
         "concurrent": true,
@@ -83986,6 +85299,12 @@
      },
      {
       "type": "course",
+      "code": "PSYCH W1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PSYCH 2",
       "concurrent": false,
       "min_grade": null
@@ -83993,11 +85312,11 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "or equivalent"
+      "text": "equivalent"
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -84538,7 +85857,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": [
     "such as PSYCH C19"
    ]
@@ -84859,6 +86178,12 @@
      },
      {
       "type": "course",
+      "code": "PSYCH W1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "PSYCH 2",
       "concurrent": false,
       "min_grade": null
@@ -84871,7 +86196,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -85045,7 +86370,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "H195A-H195B should be taken concurrently"
+      "text": "PSYCH H195A-H195B should be taken concurrently"
      }
     ]
    },
@@ -85067,7 +86392,7 @@
      {
       "type": "condition",
       "kind": "other",
-      "text": "H195A-195B should be taken concurrently"
+      "text": "PSYCH H195A-195B should be taken concurrently"
      }
     ]
    },
@@ -85487,9 +86812,11 @@
    "code": "PUNJABI 1A",
    "prereq_text": "1A is prerequisite to 1B",
    "requires": null,
-   "source": "none",
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "PUNJABI 1A is prerequisite to 1B"
+   ]
   },
   {
    "code": "PUNJABI 1B",
@@ -85516,22 +86843,12 @@
    "code": "PUNJABI 100A",
    "prereq_text": "1B is prerequisite to 100A; 100A is prerequisite to 100B",
    "requires": {
-    "type": "and",
-    "items": [
-     {
-      "type": "course",
-      "code": "PUNJABI 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "100A is prerequisite to 100B"
-     }
-    ]
+    "type": "course",
+    "code": "PUNJABI 1B",
+    "concurrent": false,
+    "min_grade": null
    },
-   "source": "words",
+   "source": "structured",
    "ambiguous": false,
    "unparsed": []
   },
@@ -85559,8 +86876,12 @@
   {
    "code": "QTP 98",
    "prereq_text": "Gender and women's studies major",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "restriction",
+    "text": "Gender and women's studies major"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -85599,8 +86920,24 @@
   {
    "code": "QTP C147B",
    "prereq_text": "3 or Sociology 3",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "QTP 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -85615,8 +86952,12 @@
   {
    "code": "QTP 198",
    "prereq_text": "Gender and women's studies major",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "restriction",
+    "text": "Gender and women's studies major"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -85777,17 +87118,17 @@
    "code": "RHETOR R1B",
    "prereq_text": "Previously passed an R1A course with a letter grade of C- or better. Previously passed an articulated R1A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R1A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -86993,7 +88334,12 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "placement test and  §a§"
+      "text": "placement test"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -87015,7 +88361,12 @@
      {
       "type": "condition",
       "kind": "exam",
-      "text": "placement test and  §a§"
+      "text": "placement test"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -87464,9 +88815,20 @@
    "code": "SANSKR 101A",
    "prereq_text": "100B. 101B may be taken before 101A with consent of instructor",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "SANSKR 100B. 101B may be taken before 101A with consent of instructor"
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "SANSKR 100B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "SANSKR 101B may be taken before 101A with consent of instructor"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -87476,9 +88838,20 @@
    "code": "SANSKR 101B",
    "prereq_text": "100B. 101B may be taken before 101A with consent of instructor",
    "requires": {
-    "type": "condition",
-    "kind": "other",
-    "text": "SANSKR 100B. 101B may be taken before 101A with consent of instructor"
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "SANSKR 100B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "SANSKR 101B may be taken before 101A with consent of instructor"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -87512,17 +88885,17 @@
    "code": "SASIAN R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -87844,17 +89217,17 @@
    "code": "SCANDIN R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -88207,17 +89580,17 @@
    "code": "SEASIAN R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -88525,17 +89898,17 @@
    "code": "SLAVIC R5B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -89184,9 +90557,20 @@
       "text": "open to all majors, and there are no prerequisites"
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "This course is required for the major"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCIOL 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "any version of 3 is prerequisite for other sociology classes"
+       }
+      ]
      }
     ]
    },
@@ -89201,16 +90585,27 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "SOCIOL 1",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "SOCIOL 3AC",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCIOL 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3AC",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -89219,7 +90614,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89261,6 +90656,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -89272,7 +90673,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89359,7 +90760,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89388,7 +90789,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89589,7 +90990,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89626,7 +91027,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89690,7 +91091,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89719,7 +91120,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89748,7 +91149,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89777,7 +91178,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89806,7 +91207,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89835,7 +91236,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89853,6 +91254,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -89864,7 +91271,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89882,6 +91289,18 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -89893,7 +91312,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89922,7 +91341,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89940,6 +91359,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -89951,7 +91376,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -89969,6 +91394,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -89980,7 +91411,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90033,6 +91464,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90044,7 +91481,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90070,6 +91507,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90081,7 +91524,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90115,27 +91558,16 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
-   },
-   "source": "structured",
-   "ambiguous": false,
-   "unparsed": []
-  },
-  {
-   "code": "SOCIOL 120",
-   "prereq_text": "1 or 3 or 3AC or consent of instructor",
-   "requires": {
-    "type": "or",
-    "items": [
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "SOCIOL 3AC",
@@ -90149,7 +91581,42 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "SOCIOL 120",
+   "prereq_text": "1 or 3 or 3AC or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90169,13 +91636,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -90186,7 +91659,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90272,7 +91745,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90284,6 +91757,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90295,7 +91780,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90307,6 +91792,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90318,7 +91815,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90330,6 +91827,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90341,7 +91850,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90353,6 +91862,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90364,7 +91885,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90376,6 +91897,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90387,7 +91920,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90399,13 +91932,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -90416,7 +91955,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90428,27 +91967,16 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
-   },
-   "source": "structured",
-   "ambiguous": false,
-   "unparsed": []
-  },
-  {
-   "code": "SOCIOL 135",
-   "prereq_text": "1 or 3 or 3AC or consent of instructor",
-   "requires": {
-    "type": "or",
-    "items": [
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "SOCIOL 3AC",
@@ -90462,7 +91990,42 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "SOCIOL 135",
+   "prereq_text": "1 or 3 or 3AC or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90480,6 +92043,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90491,7 +92060,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90540,13 +92109,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -90557,7 +92132,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90639,6 +92214,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90650,7 +92237,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90662,6 +92249,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90673,7 +92272,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90685,27 +92284,16 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
-   },
-   "source": "structured",
-   "ambiguous": false,
-   "unparsed": []
-  },
-  {
-   "code": "SOCIOL 144",
-   "prereq_text": "1 or 3 or 3AC or consent of instructor",
-   "requires": {
-    "type": "or",
-    "items": [
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "SOCIOL 3AC",
@@ -90719,7 +92307,42 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "SOCIOL 144",
+   "prereq_text": "1 or 3 or 3AC or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90760,6 +92383,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90771,7 +92406,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90789,13 +92424,19 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90836,13 +92477,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -90853,7 +92500,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90865,13 +92512,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -90882,7 +92535,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -90973,6 +92626,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -90984,7 +92643,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91002,6 +92661,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91013,7 +92678,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91025,13 +92690,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91042,7 +92713,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91071,7 +92742,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91091,6 +92762,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91102,7 +92785,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91120,6 +92803,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91131,7 +92820,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91143,13 +92832,13 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91160,7 +92849,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91172,13 +92861,13 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91189,7 +92878,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91201,13 +92890,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91218,7 +92913,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91230,13 +92925,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91247,7 +92948,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91273,6 +92974,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91284,7 +92991,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91304,6 +93011,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91315,7 +93034,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91333,6 +93052,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91344,7 +93069,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91356,13 +93081,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91373,7 +93104,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91385,13 +93116,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91402,7 +93139,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91414,13 +93151,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91431,7 +93174,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91443,13 +93186,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91460,7 +93209,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91472,6 +93221,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91483,7 +93244,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91530,13 +93291,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91547,7 +93314,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91559,27 +93326,16 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
-   },
-   "source": "structured",
-   "ambiguous": false,
-   "unparsed": []
-  },
-  {
-   "code": "SOCIOL 189",
-   "prereq_text": "1 or 3 or 3AC or consent of instructor",
-   "requires": {
-    "type": "or",
-    "items": [
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "SOCIOL 3AC",
@@ -91593,7 +93349,42 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "SOCIOL 189",
+   "prereq_text": "1 or 3 or 3AC or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91611,6 +93402,12 @@
      },
      {
       "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91622,7 +93419,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91645,6 +93442,18 @@
       "items": [
        {
         "type": "course",
+        "code": "SOCIOL 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "SOCIOL 3AC",
         "concurrent": false,
         "min_grade": null
@@ -91664,7 +93473,7 @@
      }
     ]
    },
-   "source": "mixed",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91676,13 +93485,19 @@
     "items": [
      {
       "type": "course",
-      "code": "SOCIOL 3AC",
+      "code": "SOCIOL 1",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "SOCIOL 1",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
      },
@@ -91693,7 +93508,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91728,16 +93543,27 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "SOCIOL 1",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "SOCIOL 3AC",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCIOL 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3AC",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -91746,7 +93572,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91757,16 +93583,27 @@
     "type": "or",
     "items": [
      {
-      "type": "course",
-      "code": "SOCIOL 3AC",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "SOCIOL 1",
-      "concurrent": false,
-      "min_grade": null
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCIOL 1",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 3AC",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "condition",
@@ -91775,7 +93612,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91825,6 +93662,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91836,7 +93685,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -91879,6 +93728,18 @@
     "items": [
      {
       "type": "course",
+      "code": "SOCIOL 1",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 3",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "SOCIOL 3AC",
       "concurrent": false,
       "min_grade": null
@@ -91890,7 +93751,7 @@
      }
     ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -92219,17 +94080,17 @@
    "code": "SPANISH R1B",
    "prereq_text": "Previously passed an R_A course with a letter grade of C- or better. Previously passed an articulated R_A course with a letter grade of C- or better. Score a 4 on the Advanced Placement Exam in English Literature and Composition. Score a 4 or 5 on the Advanced Placement Exam in English Language and Composition. Score of 5, 6, or 7 on the International Baccalaureate Higher Level Examination in English",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "other",
-      "text": "Previously passed an R_A course"
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "Placement Exam in English Literature and Composition"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -92287,10 +94148,21 @@
    "code": "SPANISH N3",
    "prereq_text": "2. 16 must be taken concurrently",
    "requires": {
-    "type": "course",
-    "code": "SPANISH 2",
-    "concurrent": true,
-    "min_grade": null
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "SPANISH 2",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "SPANISH 16",
+      "concurrent": true,
+      "min_grade": null
+     }
+    ]
    },
    "source": "words",
    "ambiguous": false,
@@ -94324,12 +96196,29 @@
    "code": "STAT 150",
    "prereq_text": "101 or 103A or 134",
    "requires": {
-    "type": "course",
-    "code": "STAT 134",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "STAT 101",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT 103A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -94350,12 +96239,23 @@
    "code": "STAT 152",
    "prereq_text": "101 or 134. 133 and 135 recommended",
    "requires": {
-    "type": "course",
-    "code": "STAT 134",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "STAT 101",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -94511,12 +96411,23 @@
    "code": "STAT 155",
    "prereq_text": "101 or 134",
    "requires": {
-    "type": "course",
-    "code": "STAT 134",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "STAT 101",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
-   "source": "structured",
+   "source": "words",
    "ambiguous": false,
    "unparsed": []
   },
@@ -94846,8 +96757,22 @@
   {
    "code": "TAGALG 1A",
    "prereq_text": "1A or equivalent or consent of instructor is a prerequiste for 1B",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -95150,9 +97075,20 @@
       "text": "Entry Level Writing Requirement"
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "R1A or its equivalent is prerequisite to R1B"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "THEATER R1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "its equivalent is prerequisite to R1B"
+       }
+      ]
      }
     ]
    },
@@ -96063,8 +97999,7 @@
    "source": "parser",
    "ambiguous": false,
    "unparsed": [
-    "THEATER 60 must be completed",
-    "taken concurrently with THEATER 168"
+    "THEATER 60 must be completed"
    ]
   },
   {
@@ -96501,8 +98436,12 @@
   {
    "code": "TIBETAN 1B",
    "prereq_text": "Tibetan 1A",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "condition",
+    "kind": "other",
+    "text": "Tibetan 1A"
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -96926,18 +98865,8 @@
       ]
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "Also"
-     },
-     {
       "type": "or",
       "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "may only be taken concurrently with"
-       },
        {
         "type": "course",
         "code": "COMPSCI C8",
@@ -96961,10 +98890,8 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
-   "unparsed": [
-    "after completing COMPSCI C8"
-   ]
+   "ambiguous": false,
+   "unparsed": []
   },
   {
    "code": "UGBA C95B",
@@ -97526,10 +99453,33 @@
   {
    "code": "UGBA 142",
    "prereq_text": "Undergraduate Business Administration 104, Data Science C100, or equivalent",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "UGBA 104",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "DATA C100",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
-   "unparsed": []
+   "unparsed": [
+    "Undergraduate UGBA 104"
+   ]
   },
   {
    "code": "UGBA 143",
@@ -99251,8 +101201,28 @@
   {
    "code": "VIETNMS 1B",
    "prereq_text": "1A or equivalent or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "VIETNMS 1A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
@@ -99766,9 +101736,20 @@
       "text": "Entry Level Writing Requirement"
      },
      {
-      "type": "condition",
-      "kind": "other",
-      "text": "UC Entry Level Writing Requirement or UC Analytical Writing Placement Exam . 1A or equivalent is prerequisite to 1B"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "XENGLIS 1A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "condition",
+        "kind": "other",
+        "text": "equivalent is prerequisite to 1B"
+       }
+      ]
      },
      {
       "type": "condition",
@@ -100002,59 +101983,17 @@
    "code": "XHISTAR R1B",
    "prereq_text": "UC Entry Level Writing Requirement, English 1A, or equivalent. Previously passed an R_A course with letter grade of C- or better. Score 4 on AP Exam in English Literature & Composition. Score 4 or 5 on AP Exam in English Language & Composition. Score of 5, 6, or 7 on IB Higher Level Examination in English. Enrollment in this course restricted to first semester first-year students participating in Fall Program for First Semester (FPF). Non-FPF students aren't permitted to enroll in this course",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "exam",
-        "text": "Entry Level Writing Requirement"
-       },
-       {
-        "type": "course",
-        "code": "ENGLISH 1A",
-        "concurrent": false,
-        "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "equivalent"
-       }
-      ]
+      "type": "condition",
+      "kind": "other",
+      "text": "a Reading and Composition A course"
      },
      {
       "type": "condition",
       "kind": "exam",
-      "text": "AP Exam"
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "Score 4 on AP Exam in English Literature and Composition"
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "Score of 5"
-       },
-       {
-        "type": "course",
-        "code": "ENGLISH 6",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
-     },
-     {
-      "type": "condition",
-      "kind": "restriction",
-      "text": "restricted to first semester first-year students participating in Fall Program for First Semester (FPF)"
+      "text": "an AP, IB or A-Level score"
      }
     ]
    },
@@ -100573,8 +102512,28 @@
   {
    "code": "YIDDISH 103",
    "prereq_text": "102 or equivalent, or consent of instructor",
-   "requires": null,
-   "source": "none",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "YIDDISH 102",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
    "ambiguous": false,
    "unparsed": []
   },
