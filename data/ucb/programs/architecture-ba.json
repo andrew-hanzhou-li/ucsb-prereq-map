@@ -190,89 +190,108 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "ARCH 100C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARCH 101B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ARCH 100C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ARCH 101B",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ARCH 100D",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ARCH 101B",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "ARCH 150",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ARCH 140",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ARCH 160",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "catalog_rule_id": "f11pLUIt",
+          "label": "Studio Track: ARCH 140/160",
+          "notes": "Both ARCH 140 and ARCH 160 are required for the Studio Track so if one of these courses was used to satisfy the Architectural Technologies and Building Performance requirement, the other must be taken to satisfy this requirement."
          }
-        ]
+        ],
+        "label": "Studio Track"
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "ARCH 100D",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ARCH 102A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ARCH 102B",
+            "status": "active"
+           }
+          ],
+          "catalog_rule_id": "U3VsMAAC",
+          "label": "Research Track: Core"
          },
          {
-          "type": "course",
-          "code": "ARCH 101B",
-          "status": "active"
+          "type": "text",
+          "text": "Complete at least 3 courses from the list provided by the instructor.",
+          "label": "Research Track Electives",
+          "notes": "Complete at least 3 courses from the list provided by the instructor.",
+          "catalog_rule_id": "MxInc4Ne"
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ARCH 150",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ARCH 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARCH 160",
-          "status": "active"
-         }
-        ]
+        ],
+        "label": "Research Track"
        }
       ],
-      "catalog_rule_id": "f11pLUIt",
-      "label": "Studio Track: ARCH 140/160",
-      "notes": "Both ARCH 140 and ARCH 160 are required for the Studio Track so if one of these courses was used to satisfy the Architectural Technologies and Building Performance requirement, the other must be taken to satisfy this requirement."
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ARCH 102A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ARCH 102B",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "U3VsMAAC",
-      "label": "Research Track: Core"
-     },
-     {
-      "type": "text",
-      "text": "Complete at least 3 courses from the list provided by the instructor.",
-      "label": "Research Track Electives",
-      "notes": "Complete at least 3 courses from the list provided by the instructor.",
-      "catalog_rule_id": "MxInc4Ne"
+      "label": "Senior track (choose one)"
      }
     ]
    }

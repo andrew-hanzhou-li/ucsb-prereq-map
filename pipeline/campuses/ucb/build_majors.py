@@ -36,6 +36,7 @@ import build_majors as shared   # noqa: E402  (pipeline/build_majors.py)
 
 PROGRAMS = os.path.join("data", "ucb", "raw", "programs.json")
 COURSES = os.path.join("data", "ucb", "raw_courses.json")
+RAW_COURSES = os.path.join("data", "ucb", "raw", "courses.json")
 OVERRIDES = os.path.join("data", "ucb", "program_overrides.json")
 TRANSLATED = os.path.join("data", "ucb", "majors_translated.json")   # hand translations of text rules, by rule id
 PROSE_OUT = os.path.join("data", "ucb", "majors_prose.json")         # text rules still to translate
@@ -249,6 +250,219 @@ def with_translations(node, catalog, hand, misses):
     return node
 
 
+SECTION_CHOICES = os.path.join("data", "ucb", "section_choices.json")
+
+
+def plain_name(name):
+    return re.sub(r"\s+", " ", name or "").strip()
+
+
+def labelled(label, wanted):
+    """True if a node's label is the one a hand fix names (the fix may give
+    only the label's start: "Physics B: Option 1")."""
+    have, wanted = plain_name(label).lower(), plain_name(wanted).lower()
+    return bool(wanted) and (have == wanted or have.startswith(wanted))
+
+
+def find_labelled(node, wanted):
+    """The first node under `node` (itself included) with that label."""
+    if labelled(node.get("label"), wanted):
+        return node
+    for item in node.get("items") or []:
+        found = find_labelled(item, wanted)
+        if found is not None:
+            return found
+    return None
+
+
+def course_codes(node):
+    return [n["code"] for n in shared.walk(node) if n["type"] == "course" and n.get("code")]
+
+
+def with_choices_within(result, section, within, catalog):
+    """Rules side by side in one section that are alternatives ("Physics:
+    Option 1" / "Option 2", five geographic regions): one "choose N" of them.
+    An option may be several rules together (Option 2 = Math A + Math B +
+    Statistics)."""
+    top = section["requirement"]
+    if top.get("type") != "all":
+        top = section["requirement"] = {"type": "all", "items": [top]}
+    options, used = [], []
+    for option in within.get("options") or [{"label": None, "items": [l]} for l in within["items"]]:
+        parts = []
+        for wanted in option["items"]:
+            part = next((i for i in top["items"] if labelled(i.get("label"), wanted) and not any(i is u for u in used)), None)
+            if part is None:
+                print("WARNING: %s: rule %r not found in %r" % (result["name"], wanted, section["name"]))
+                return
+            parts.append(part)
+            used.append(part)
+        if len(parts) == 1 and not option.get("label"):
+            options.append(parts[0])
+        else:
+            options.append({"type": "all", "items": parts, "label": option.get("label") or parts[0].get("label")})
+    if "units" in within:
+        # ("Any 12 units from the clusters, in any combination": the courses
+        # of every option, one list.)
+        codes = []
+        for option in options:
+            codes += [c for c in course_codes(option) if c not in codes]
+        made = {"type": "units", "units": within["units"], "items": [resolved({"type": "course", "code": c}, catalog) for c in codes]}
+    else:
+        made = {"type": "choose", "count": within.get("count", 1), "items": options}
+    made["label"] = within.get("label") or "Choose one"
+    if within.get("notes"):
+        made["notes"] = within["notes"]
+    first = min(next(n for n, i in enumerate(top["items"]) if i is u) for u in used)
+    top["items"] = [i for i in top["items"] if not any(i is u for u in used)]
+    top["items"].insert(first, made)
+
+
+def with_edit(result, section, edit, catalog):
+    """One hand fix to one rule, found by its label: a catalog "complete all"
+    over a pick-list becomes "choose N", a count that is really units
+    becomes units, a range the catalog names only in words is added, and so
+    on (each fix names its reason)."""
+    node = find_labelled(section["requirement"], edit["label"]) if edit.get("label") else section["requirement"]
+    if node is None:
+        print("WARNING: %s: rule %r not found in %r" % (result["name"], edit["label"], section["name"]))
+        return
+    if "count" in edit:
+        node.pop("units", None)
+        node.update(type="choose", count=edit["count"])
+    if "units" in edit:
+        node.pop("count", None)
+        node.update(type="units", units=edit["units"])
+    if edit.get("all"):
+        node.pop("count", None)
+        node.pop("units", None)
+        node["type"] = "all"
+    if edit.get("drop"):
+        drop = set(edit["drop"])
+        shared.remove_courses({"sections": [{"requirement": node}]}, drop)
+    if edit.get("add"):
+        have = set(course_codes(node))
+        made = resolved({"type": "choose", "count": 1, "items": edit["add"]}, catalog)
+        node["items"] = node.get("items", []) + [i for i in made["items"] if i.get("code") not in have]
+    if edit.get("split"):
+        # (One catalog rule over two sequences, "PHYSICS 5A-5C or 7A-7C":
+        # one of the groups of courses.)
+        groups = []
+        for codes in edit["split"]:
+            items = [i for i in node["items"] if set(course_codes(i)) & set(codes)]
+            groups.append(items[0] if len(items) == 1 else {"type": "all", "items": items})
+        node.pop("units", None)
+        node.update(type="choose", count=1, items=groups)
+    if edit.get("pair"):
+        # (Cross-listed twins the catalog lists as two required items.)
+        twins = [i for i in node["items"] if set(course_codes(i)) <= set(edit["pair"])]
+        rest = [i for i in node["items"] if not any(i is t for t in twins)]
+        node["items"] = rest + [{"type": "choose", "count": 1, "items": twins}]
+    for key in ("limits", "min_units"):
+        if key in edit:
+            node[key] = edit[key]
+    for key in ("optional", "may_share"):
+        if edit.get(key):
+            node[key] = True
+    if edit.get("note"):
+        node["notes"] = ((node.get("notes") or "") + " " + edit["note"]).strip()
+    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])):
+        print("WARNING: %s: %r asks for %d of %d" % (result["name"], node.get("label"), node["count"], len(node["items"])))
+
+
+def with_section_choices(result, spec, catalog=None):
+    """Hand fixes from data/ucb/section_choices.json, each checked against
+    the catalog page: sections the catalog lists one after another but that
+    are alternatives (a concentration, an emphasis, a track) become one
+    section, "choose one" of them; rules side by side that are alternatives
+    become one choice ("within"); single rules get their count fixed
+    ("edits")."""
+    if not spec:
+        return
+    by_name = {}
+    for section in result["sections"]:
+        by_name.setdefault(plain_name(section["name"]), section)
+    # (Fixes name the catalog's sections; a fix to a section merged below
+    # names the merged one, and waits for it.)
+    later = {"within": [], "edits": []}
+
+    def fix_rules(by_name, kind, fixes, last):
+        for fix in fixes:
+            section = by_name.get(plain_name(fix["section"]))
+            if section is None:
+                if last:
+                    print("WARNING: %s: section %r not found" % (result["name"], fix["section"]))
+                else:
+                    later[kind].append(fix)
+                continue
+            if kind == "within":
+                with_choices_within(result, section, fix, catalog)
+            else:
+                with_edit(result, section, fix, catalog)
+                if fix.get("why"):
+                    result.setdefault("overrides_applied", []).append(fix["why"])
+
+    fix_rules(by_name, "within", spec.get("within") or [], False)
+    fix_rules(by_name, "edits", spec.get("edits") or [], False)
+    for choice in spec.get("sections") or []:
+        options = choice["options"]
+        if options == "all":
+            options = [{"label": plain_name(s["name"]), "sections": [s["name"]]} for s in result["sections"]]
+        used, items = [], []
+        for option in options:
+            parts = [by_name.get(plain_name(n)) for n in option["sections"]]
+            if any(p is None for p in parts):
+                print("WARNING: %s: section choice %r not found; catalog changed?" % (result["name"], option["label"]))
+                continue
+            used += parts
+            requirement = parts[0]["requirement"] if len(parts) == 1 else {"type": "all", "items": [p["requirement"] for p in parts]}
+            items.append(dict(requirement, label=option["label"]) if requirement["type"] != "course" else
+                         {"type": "all", "items": [requirement], "label": option["label"]})
+        if not items:
+            continue
+        first = min(result["sections"].index(p) for p in used)
+        merged = {"name": choice["label"], "requirement": {"type": "choose", "count": 1, "items": items}}
+        result["sections"] = [s for s in result["sections"] if not any(s is p for p in used)]
+        result["sections"].insert(min(first, len(result["sections"])), merged)
+    merged_names = {plain_name(s["name"]): s for s in result["sections"]}
+    fix_rules(merged_names, "within", later["within"], True)
+    fix_rules(merged_names, "edits", later["edits"], True)
+    for inside in spec.get("inside") or []:
+        section = by_name.get(plain_name(inside["section"]))
+        if section is None or section["requirement"]["type"] != "all":
+            print("WARNING: %s: section %r not found or not a list" % (result["name"], inside["section"]))
+            continue
+        requirement = section["requirement"]
+        # (Its words, "All students must choose a cluster", stay shown.)
+        notes = [i for i in requirement["items"] if i["type"] == "text"]
+        options = [i for i in requirement["items"] if i["type"] != "text"]
+        section["requirement"] = dict(requirement, type="choose", count=inside["count"], items=options)
+        if notes:
+            section["requirement"] = {"type": "all", "items": [dict(n, optional=True) for n in notes] + [section["requirement"]]}
+    for inside in spec.get("inside_options") or []:
+        section = by_name.get(plain_name(inside["section"]))
+        if section is None:
+            print("WARNING: %s: section %r not found" % (result["name"], inside["section"]))
+            continue
+        items = section["requirement"]["items"]
+        options = []
+        for option in inside["options"]:
+            groups = [next((i for i in items if plain_name(i.get("label")) == plain_name(g)), None) for g in option["groups"]]
+            if any(g is None for g in groups):
+                print("WARNING: %s: option %r not found" % (result["name"], option["label"]))
+                continue
+            options.append({"type": "all", "items": groups, "label": option["label"]})
+        if options:
+            section["requirement"] = {"type": "choose", "count": 1, "items": options}
+    for name in spec.get("optional") or []:
+        section = by_name.get(plain_name(name))
+        if section is None:
+            print("WARNING: %s: optional section %r not found" % (result["name"], name))
+            continue
+        section["optional"] = True
+        section["requirement"] = dict(section["requirement"], optional=True)
+
+
 def as_words(section):
     """A rule that points at a shared requirement set ("requisiteSets": a
     GPA or unit policy kept elsewhere in the catalog, not public) is shown as
@@ -281,6 +495,13 @@ def main():
         with open(OVERRIDES, encoding="utf-8") as f:
             overrides = json.load(f)["programs"]
 
+    # (Some programs still name a course by its old catalog id, kept on the
+    # course as "deprecatedCourseGroupId": EECS's MATH 51 and COMPSCI 61A.)
+    with open(RAW_COURSES, encoding="utf-8") as f:
+        for course in json.load(f)["courses"]:
+            old_id = course.get("deprecatedCourseGroupId")
+            if old_id and old_id not in data["course_group_ids"]:
+                data["course_group_ids"][old_id] = "%s %s" % (course["subjectCode"], course["courseNumber"])
     converter = shared.Converter(data, active, overrides, units)
     catalog = {c["code"]: c for c in courses}
     hand = {}
@@ -288,6 +509,10 @@ def main():
         with open(TRANSLATED, encoding="utf-8") as f:
             hand = json.load(f)
     misses = []
+    choices = {}
+    if os.path.exists(SECTION_CHOICES):
+        with open(SECTION_CHOICES, encoding="utf-8") as f:
+            choices = json.load(f)["programs"]
     dept_names = data.get("department_names") or {}
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     for old in os.listdir(OUTPUT_DIR):
@@ -314,6 +539,8 @@ def main():
         result["source"] = SITE + "/programs/" + program["programGroupId"]
         for section in result["sections"]:
             section["requirement"] = with_translations(section["requirement"], catalog, hand, misses)
+        stem = shared.file_name(result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else ""))[:-5]
+        with_section_choices(result, choices.get(stem), catalog)
         result["courses"] = shared.course_summary(result)
         name_for_file = result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else "")
         if not result["sections"]:

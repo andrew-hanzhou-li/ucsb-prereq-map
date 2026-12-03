@@ -259,239 +259,243 @@
    }
   },
   {
-   "name": "Chemistry & Allied Subjects (or the Computational Chemistry Concentration)",
+   "name": "Allied Subjects or Computational Chemistry (choose one)",
    "requirement": {
-    "type": "text",
-    "text": "Allied Subjects",
-    "catalog_rule_id": "CdgVHmwv",
-    "label": "Allied Subjects"
-   }
-  },
-  {
-   "name": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)",
-   "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
     "items": [
+     {
+      "type": "text",
+      "text": "Allied Subjects",
+      "catalog_rule_id": "CdgVHmwv",
+      "label": "Chemistry & Allied Subjects (or the Computational Chemistry Concentration)"
+     },
      {
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "CHEM 121",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 121",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "JOd2u1fM",
+        "label": "Computational Chemistry"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "COMPSCI C88C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 61A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "DATA C88C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENGIN 7",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 124",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "dMtYa6cg",
+        "label": "Programming"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "COMPSCI C8",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 61B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 61C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 70",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 189",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "DATA C140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "DATA C8",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "INFO C8",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 55",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 121A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 128A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 89",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT C140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT C8",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT 150",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "mCfZKDeb",
+        "label": "Mathematical, Computational, and Statistical Methods"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOENG C131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM C142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM C191",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPBIO C131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI C100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI C191",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 176",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 189",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "DATA C100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 121B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATSCI 215",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS C191",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 188",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT C100",
+          "status": "active"
+         }
+        ],
+        "catalog_rule_id": "ZzVUJhZv",
+        "label": "Advanced Methods and Applications"
        }
       ],
-      "catalog_rule_id": "JOd2u1fM",
-      "label": "Computational Chemistry"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "COMPSCI C88C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 61A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C88C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENGIN 7",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 124",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "dMtYa6cg",
-      "label": "Programming"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "COMPSCI C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 61B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 61C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 70",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 170",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 189",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "INFO C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 55",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 121A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 128A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 89",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 150",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "mCfZKDeb",
-      "label": "Mathematical, Computational, and Statistical Methods"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "BIOENG C131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM C142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM C191",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPBIO C131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI C100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI C191",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 189",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 121B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATSCI 215",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS C191",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYSICS 188",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C100",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "ZzVUJhZv",
-      "label": "Advanced Methods and Applications"
+      "label": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
      }
     ]
    }
@@ -501,7 +505,7 @@
   {
    "code": "BIOENG C131",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "BIOLOGY 1A",
@@ -566,7 +570,7 @@
   {
    "code": "CHEM 121",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "CHEM 125",
@@ -586,7 +590,7 @@
   {
    "code": "CHEM C142",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "CHEM C146",
@@ -606,7 +610,7 @@
   {
    "code": "CHEM C191",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "CHMENG C170L",
@@ -616,87 +620,87 @@
   {
    "code": "CMPBIO C131",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 61A",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 61B",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 61C",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 70",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 170",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 176",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI 189",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI C8",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI C88C",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI C100",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "COMPSCI C191",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "DATA C8",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "DATA C88C",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "DATA C100",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "DATA C140",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "ENGIN 7",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "EPS C182",
@@ -706,7 +710,7 @@
   {
    "code": "INFO C8",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 10A",
@@ -736,32 +740,32 @@
   {
    "code": "MATH 55",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 110",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 121A",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 121B",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 124",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH 128A",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MATH N10A",
@@ -776,7 +780,7 @@
   {
    "code": "MATSCI 215",
    "status": "inactive",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "MCELLBI 110",
@@ -806,42 +810,42 @@
   {
    "code": "PHYSICS 89",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "PHYSICS 188",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "PHYSICS C191",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "STAT 134",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "STAT 150",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "STAT C8",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "STAT C100",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   },
   {
    "code": "STAT C140",
    "status": "active",
-   "section": "Computational Chemistry Concentration (or Chemistry & Allied Subjects)"
+   "section": "Allied Subjects or Computational Chemistry (choose one)"
   }
  ]
 }
