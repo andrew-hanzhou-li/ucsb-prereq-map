@@ -177,131 +177,151 @@
      },
      {
       "type": "choose",
-      "count": 2,
+      "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "MATH 10A",
-          "status": "active"
+          "type": "choose",
+          "count": 2,
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MATH 10A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH N10A",
+              "status": "inactive"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "MATH 10B",
+            "status": "active"
+           }
+          ],
+          "catalog_rule_id": "aKJfr0fh",
+          "label": "Option 1: Math 10 Series"
+         }
+        ],
+        "label": "Option 1: Math 10 Series"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 16A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "XMATH 16A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 51",
+            "status": "active"
+           }
+          ],
+          "catalog_rule_id": "lsIIsHya",
+          "label": "Option 2: Math A Series"
          },
          {
-          "type": "course",
-          "code": "MATH N10A",
-          "status": "inactive"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 16B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 52",
+            "status": "active"
+           }
+          ],
+          "catalog_rule_id": "J1w7q37G",
+          "label": "Option 2: Math B Series"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "COMPSCI C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "DATA C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "INFO C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT C8",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT 2",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT 20",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "DATA C131A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PBHLTH 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PBHLTH 142W",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT C131A",
+            "status": "active"
+           }
+          ],
+          "catalog_rule_id": "uA8ud0Rj",
+          "label": "Option 2: Statistics"
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "MATH 10B",
-        "status": "active"
+        ],
+        "label": "Option 2: Math A + Math B + Statistics"
        }
       ],
-      "catalog_rule_id": "aKJfr0fh",
-      "label": "Option 1: Math 10 Series"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 16A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "XMATH 16A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 51",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "lsIIsHya",
-      "label": "Option 2: Math A Series"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "MATH 16B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 52",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "J1w7q37G",
-      "label": "Option 2: Math B Series"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "COMPSCI C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "INFO C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 2",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 20",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "DATA C131A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PBHLTH 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PBHLTH 142W",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT C131A",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "uA8ud0Rj",
-      "label": "Option 2: Statistics"
+      "label": "Mathematics (one option)",
+      "notes": "Catalog: 'Students may complete the Math 10 series (Option 1), or one Math A series course, one Math B series course, and one Statistics course (Option 2).'"
      }
     ]
    }

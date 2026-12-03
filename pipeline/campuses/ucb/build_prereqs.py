@@ -208,6 +208,16 @@ class BerkeleyParser(Parser):
 
 def tidy(text):
     """Berkeley's shorthands, written out for the parser."""
+    # "MATH 54, 56, 110, ELENG 66, PHYSICS 89 or equivalent linear algebra":
+    # courses of several subjects, each a way to learn one thing, so one of them.
+    def one_of(match):
+        if len(set(re.findall(r"\b([A-Z]{2,}(?: [A-Z]{2,})?) (?=[CHNRSW]?\d)", match.group(1)))) < 2:
+            return match.group(0)
+        return match.group(1).replace(", ", " or ") + " or equivalent " + match.group(2)
+    text = re.sub(r"((?:[A-Z][A-Z ]+ )?[CHNRSW]?\d+[A-Z]*(?:, (?:[A-Z][A-Z ]+ )?[CHNRSW]?\d+[A-Z]*)+),? or equivalent ((?:background in )?[a-z]+(?: [a-z]+)*)",
+                  one_of, text)
+    # "ENGIN 26 (optional);": a course the student may skip.
+    text = re.sub(r"(?i)[^;.]*\(optional\)\s*;\s*", "", text)
     # "Also, this is a Data Science connector course and may only be …": what the course is, not a requirement.
     text = re.sub(r"(?i)\b(?:also,\s*)?this\s+is\s+an?\s+[\w ]{1,40}?\s+course\s+and\s+", "", text)
     # "Declared music majors who are concurrently enrolled in MUS 144 or 145": two requirements.
@@ -276,8 +286,20 @@ def tidy(text):
     text = re.sub(r"(?i)\((must)\s+be\s+taken\s+concurrently\)", "(may be taken concurrently)", text)
     # "Prerequisite for Spanish Majors and Minors taking course: Spanish 25": a heading.
     text = re.sub(r"(?i)^\s*prerequisites?\s+for\s+[^:]*:\s*", "", text)
+    # "Prerequisite for Persian 1B, or consent of instructor" (on PERSIAN 1A):
+    # the course it leads to, not one it needs.
+    text = re.sub(r"(?i)^\s*prerequisites?\s+(?:for|to)\s+[A-Z][A-Za-z ]*?\d+[A-Z]*\s*,?\s*", "", text)
     # "Econ 140/141" = 140 or 141; "Chem 12A/B" = 12A and 12B (a sequence)
     text = re.sub(r"\b(\d+)([A-Z])/([A-Z])\b", lambda m: m.group(1) + m.group(2) + " and " + m.group(1) + m.group(3), text)
+    # (A pair inside a list of choices stays one choice: "MATH 1A, MATH 16A,
+    # MATH 10A/10B, MATH 51 or consent" is MATH 10A and 10B together, or one
+    # of the others.)
+    def pair_in_list(match):
+        items = [i.strip() for i in match.group(0).split(",")]
+        items = [re.sub(r"^((?:[A-Z][A-Z]+ )?[CHNRSW]?(\d+)[A-Z]+)/([CHNRSW]?\2[A-Z]+)$", r"(\1 and \3)", i) for i in items]
+        return " or ".join(items)
+    text = re.sub(r"(?:(?:[A-Z][A-Z]+ )?[CHNRSW]?\d+[A-Z]*(?:/[CHNRSW]?\d+[A-Z]*)?, )+(?:[A-Z][A-Z]+ )?[CHNRSW]?\d+[A-Z]*(?= or\b)",
+                  lambda m: pair_in_list(m) if re.search(r"\d[A-Z]+/[CHNRSW]?\d", m.group(0)) else m.group(0), text)
     # (but "BIOLOGY 1A/1AL" or "1A/1B", one number, is a course and its lab, or a sequence: both)
     text = re.sub(r"\b([CHNRSW]?\d+[A-Z]*)/([CHNRSW]?\d+[A-Z]*)\b",
                   lambda m: m.group(1) + (" and " if re.match(r"\d+", m.group(2)) and re.match(r"[CHNRSW]?(\d+)", m.group(1)).group(1)
@@ -596,6 +618,8 @@ def main():
             mark_concurrent(requires, concurrent_codes)
         # (A course can't require itself.)
         requires = without_course(requires, course["code"])
+        for twin in course.get("cross_listed") or []:
+            requires = without_course(requires, twin)      # (nor its own cross-listing: DATA C140 / STAT C140)
         source = "mixed" if len(sources) > 1 else (next(iter(sources)) if sources else "none")
         counts[source if requires is not None else "none"] += 1
         out.append({"code": course["code"], "prereq_text": course["prereq_text"], "requires": requires,

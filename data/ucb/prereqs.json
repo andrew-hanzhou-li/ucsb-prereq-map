@@ -21867,32 +21867,32 @@
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 56",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 110",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ELENG 66",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 66",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -21905,12 +21905,6 @@
         "text": "equivalent linear algebra ("
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "DATA C100",
-      "concurrent": true,
-      "min_grade": null
      }
     ]
    },
@@ -23770,32 +23764,32 @@
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 56",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 110",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ELENG 66",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 66",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -24213,26 +24207,26 @@
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 56",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ELENG 64",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 64",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
        {
         "type": "course",
         "code": "MATH 110",
@@ -24247,20 +24241,9 @@
       ]
      },
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "required if completed prior to enrollment in DATA C140"
-       },
-       {
-        "type": "course",
-        "code": "STAT C140",
-        "concurrent": true,
-        "min_grade": null
-       }
-      ]
+      "type": "condition",
+      "kind": "other",
+      "text": "required if completed prior to enrollment in DATA C140"
      }
     ]
    },
@@ -63404,12 +63387,6 @@
         "code": "MECENG C85",
         "concurrent": false,
         "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ENGIN 26",
-        "concurrent": false,
-        "min_grade": null
        }
       ]
      },
@@ -63422,9 +63399,7 @@
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "ENGIN 26 (optional)"
-   ]
+   "unparsed": []
   },
   {
    "code": "MATSCI C135",
@@ -76714,26 +76689,13 @@
    "code": "PERSIAN 1A",
    "prereq_text": "Prerequisite for Persian 1B, or consent of instructor",
    "requires": {
-    "type": "or",
-    "items": [
-     {
-      "type": "course",
-      "code": "PERSIAN 1B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
+    "type": "condition",
+    "kind": "consent",
+    "text": "consent of instructor"
    },
    "source": "parser",
    "ambiguous": false,
-   "unparsed": [
-    "Prerequisite for PERSIAN 1B"
-   ]
+   "unparsed": []
   },
   {
    "code": "PERSIAN 1B",
@@ -94876,7 +94838,7 @@
    "code": "STAT 20",
    "prereq_text": "MATH 1A, MATH 16A, MATH 10A/10B, MATH 51 or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
       "type": "course",
@@ -94891,32 +94853,32 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "MATH 10A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 10B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "or",
+      "type": "and",
       "items": [
        {
         "type": "course",
-        "code": "MATH 51",
+        "code": "MATH 10A",
         "concurrent": false,
         "min_grade": null
        },
        {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
+        "type": "course",
+        "code": "MATH 10B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
+     },
+     {
+      "type": "course",
+      "code": "MATH 51",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -95189,32 +95151,32 @@
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 56",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 110",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ELENG 66",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 110",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 66",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
        {
         "type": "course",
         "code": "PHYSICS 89",
@@ -95227,12 +95189,6 @@
         "text": "equivalent linear algebra ("
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "DATA C100",
-      "concurrent": true,
-      "min_grade": null
      }
     ]
    },
@@ -95633,26 +95589,26 @@
       ]
      },
      {
-      "type": "course",
-      "code": "MATH 54",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "MATH 56",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
-      "type": "course",
-      "code": "ELENG 64",
-      "concurrent": true,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "MATH 54",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "MATH 56",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "ELENG 64",
+        "concurrent": true,
+        "min_grade": "C-"
+       },
        {
         "type": "course",
         "code": "MATH 110",

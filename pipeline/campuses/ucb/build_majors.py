@@ -327,6 +327,12 @@ def with_edit(result, section, edit, catalog):
     if node is None:
         print("WARNING: %s: rule %r not found in %r" % (result["name"], edit["label"], section["name"]))
         return
+    if edit.get("text"):
+        # (A rule whose list the catalog record lost: its words, uncounted.)
+        for key in ("items", "count", "units", "limits", "min_units"):
+            node.pop(key, None)
+        node.update(type="text", text=edit["text"])
+        return
     if node.get("type") == "text" and ("count" in edit or "units" in edit or edit.get("all")):
         # (A rule the catalog gives only in words, now counted: its words
         # stay as the rule's notes.)
