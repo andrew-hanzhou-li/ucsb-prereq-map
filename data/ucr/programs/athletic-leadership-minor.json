@@ -30,6 +30,7 @@
      {
       "type": "choose",
       "count": 4,
+      "label": "Upper-division requirements (four courses [at least 16 units])",
       "limits": [
        {
         "most": 4,
@@ -41,13 +42,13 @@
        {
         "most": 4,
         "codes": [
-         "EDUC 198"
+         "EDUC 198G",
+         "EDUC 198I"
         ],
         "units": true
        }
       ],
-      "label": "Upper-division requirements (four courses [at least 16 units])",
-      "notes": "EDUC 198G or EDUC 198I. A maximum of 4 units of EDUC 197 and a maximum of 4 units of EDUC 198G or EDUC 198I may be taken to satisfy elective requirements.",
+      "notes": "A maximum of 4 units of EDUC 197 and a maximum of 4 units of EDUC 198G or EDUC 198I may be taken to satisfy elective requirements.",
       "items": [
        {
         "type": "course",
@@ -76,7 +77,12 @@
        },
        {
         "type": "course",
-        "code": "EDUC 198",
+        "code": "EDUC 198G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EDUC 198I",
         "status": "active"
        }
       ]
@@ -84,6 +90,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The text lists 'EDUC 147, EDUC 150, EDUC 152, EDUC 154, EDUC 197, EDUC 198G or EDUC 198I' with 4 units maximum of 197 and 4 of 198G or 198I; the file had EDUC 198."
  ],
  "courses": [
   {
@@ -117,7 +126,12 @@
    "section": "Requirements for the minor (20 units)"
   },
   {
-   "code": "EDUC 198",
+   "code": "EDUC 198G",
+   "status": "active",
+   "section": "Requirements for the minor (20 units)"
+  },
+  {
+   "code": "EDUC 198I",
    "status": "active",
    "section": "Requirements for the minor (20 units)"
   }

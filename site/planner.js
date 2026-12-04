@@ -1431,7 +1431,9 @@ function autoFill(quiet) {
       const leafList = (node.type === "choose" || node.type === "units") &&
         (node.items.some(item => item.type !== "text") || node.open) &&
         node.items.every(item => item.type === "course" || item.type === "text" ||
-                                 ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course")));
+                                 ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course" ||
+                                   // ("both BCH 110A/110HA and BCH 110B/110HB": a pair of "one of"s.)
+                                   (item.type === "all" && oneOfCourses(c)))));
       // (A choice between lists, "one of two 6-course concentrations", isn't
       // a list itself: its first list is filled instead.)
       const met = () => { const p = progress(node, key); return p.have >= p.need; };
@@ -1455,6 +1457,11 @@ function autoFill(quiet) {
         for (const code of limit.codes) {
           if (countedHere(limit) >= limit.least) break;
           if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          // (A course whose "one of" item is met already, by a cross-listed
+          // twin, adds nothing: ENSC 103 planned, ENTX 103 is left.)
+          const twinPlanned = node.items.some(item => item.type === "choose" && item.count === 1 &&
+            item.items.some(c => c.code === code) && item.items.some(c => c.code !== code && inPlanOrDone(c.code)));
+          if (twinPlanned) continue;
           if (placeCourse(code)) {
             plan.auto[code] = true;
             placed += 1;
@@ -1600,13 +1607,18 @@ function repeatSlots(node, key) {
   An option that is a short sequence ("ECE 152A + 152B") is placed whole.
   Returns how many courses were placed.
 */
+// A "one of" over plain courses ("BCH 110A or BCH 110HA").
+function oneOfCourses(node) {
+  return node.type === "choose" && node.count === 1 && node.items.every(c => c.type === "course");
+}
+
 function pickCourses(node, key) {
   // Each course is an option; so is each course of a "one of" inside the
   // list; a group ("all of") is one option, taken whole.
   const options = node.items.flatMap(function (item) {
     if (item.type === "course") return item.code ? [[item.code]] : [];
     if (item.type === "choose") return item.items.filter(c => c.type === "course" && c.code).map(c => [c.code]);
-    if (item.type === "all") return [item.items.map(c => c.code)];
+    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? c.items[0].code : c.code)];
     return [];
   });
   const usable = options.filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active"));

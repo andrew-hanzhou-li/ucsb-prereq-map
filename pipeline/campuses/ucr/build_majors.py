@@ -161,6 +161,71 @@ def without_repeats(node):
     return node
 
 
+def with_shared_sections(result, fixes):
+    """A fix's "shared" names sections whose courses may also count
+    elsewhere: Mathematics's "Natural Sciences requirement" is met by the
+    same CHEM 001A-C an option requires."""
+    for name in (fixes or {}).get("shared") or []:
+        section = next((s for s in result["sections"] if s["name"] == name), None)
+        if section is None:
+            print("WARNING: %s: section %r not found" % (result["name"], name))
+            continue
+        section["requirement"]["may_share"] = True
+
+
+def with_twins_joined(node, catalog):
+    """In a list to choose from, a course and its cross-listed twins
+    ("ENSC 103" and "ENTX 103", listed one after the other) are one choice:
+    the planner would otherwise count them as two courses."""
+    if "items" not in node:
+        return node
+    node["items"] = [with_twins_joined(i, catalog) for i in node["items"]]
+    if node.get("type") not in ("choose", "units"):
+        return node
+    if node.get("type") == "choose" and node.get("count") == 1:
+        # A "one of" inside a "one of" ("BIOL 102 or BIOL 121/MCBL 121") is one list.
+        flat = []
+        for item in node["items"]:
+            nested = item.get("type") == "choose" and item.get("count") == 1 and \
+                not any(item.get(k) for k in ("label", "notes", "optional", "limits", "min_units"))
+            flat += item["items"] if nested else [item]
+        node["items"] = flat
+        return node     # (twins in a "one of" are already one choice)
+
+    def codes_of(item):
+        if item.get("type") == "course":
+            return [item["code"]]
+        if item.get("type") == "choose" and item.get("count") == 1 and \
+                all(i.get("type") == "course" for i in item["items"]) and not item.get("label"):
+            return [i["code"] for i in item["items"]]
+        return None
+
+    groups = []     # [codes, items] or [None, [item]]
+    for item in node["items"]:
+        codes = codes_of(item)
+        twins = set()
+        for code in codes or []:
+            twins |= set((catalog.get(code) or {}).get("cross_listed") or [])
+        group = next((g for g in groups if g[0] and twins & set(g[0])), None)
+        if group and codes:
+            group[0] += codes
+            group[1] += item["items"] if item.get("type") == "choose" else [item]
+        else:
+            groups.append([codes, item["items"][:] if codes and item.get("type") == "choose" else [item]])
+    items = []
+    for codes, members in groups:
+        if len(members) == 1:
+            items.append(members[0])
+        elif codes and len(codes) > 1:
+            items.append({"type": "choose", "count": 1, "items": members})
+        else:
+            items += members
+    node["items"] = items
+    if node.get("type") == "choose" and node.get("count", 1) > len(items):
+        node["count"] = len(items)
+    return node
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     with open(COURSES, encoding="utf-8") as f:
@@ -213,10 +278,12 @@ def main():
             fixes = written_out(choices.get(file_stem), catalog, topics, aliases)
             davis.with_replacements(result, fixes, catalog)
             with_section_choices(result, fixes, catalog)
+            with_shared_sections(result, fixes)
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]
                 davis.without_text_only_choices({"items": [requirement]})
+                requirement = with_twins_joined(requirement, catalog)
                 requirement = santa_cruz.without_single_option_choices(without_repeats(requirement))
                 section["requirement"] = requirement
                 kept.append(section)

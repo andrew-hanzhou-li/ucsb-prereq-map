@@ -84,19 +84,67 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "CHEM 112A",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 112B",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 112C",
-        "status": "inactive"
+        "type": "choose",
+        "count": 1,
+        "label": "Organic chemistry",
+        "notes": "The catalog prints CHEM 112A, CHEM 112B, CHEM 112C 'or equivalent'; those codes are no longer in the course list. The current organic sequence is CHEM 008A-C with labs.",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 112A",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 112B",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 112C",
+            "status": "inactive"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 008A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 08LA",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 008B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 08LB",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 008C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 08LC",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ]
      },
@@ -140,6 +188,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "d)",
       "items": [
        {
         "type": "course",
@@ -164,14 +213,27 @@
       ]
      },
      {
-      "type": "course",
-      "code": "STAT 100A",
-      "status": "inactive",
-      "notes": "or equivalent"
+      "type": "choose",
+      "count": 1,
+      "label": "e)",
+      "notes": "The catalog prints 'STAT 100A or equivalent'. STAT 100A (Introduction to Statistics) is no longer in the course list; STAT 010 has that title.",
+      "items": [
+       {
+        "type": "course",
+        "code": "STAT 100A",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "STAT 010",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "f)",
       "items": [
        {
         "type": "course",
@@ -195,6 +257,9 @@
     "text": "BMSC 231, BMSC 231M, BMSC 232, BMSC 232M, BMSC 233, BMSC 233M, BMSC 234, BMSC 234M, BMSC 235, BMSC 235M (first-year M.D. courses; graduate level, not planned here)"
    }
   }
+ ],
+ "overrides_applied": [
+  "Page text b) 'CHEM 112A, CHEM 112B, CHEM 112C or equivalent' and e) 'STAT 100A or equivalent': both codes are retired. The equivalents given are the catalog's current organic sequence (CHEM 008A-C with labs) and STAT 010, the course titled Introduction to Statistics."
  ],
  "courses": [
   {
@@ -258,6 +323,36 @@
    "section": "Biological Sciences Core Curriculum (65-68 units)"
   },
   {
+   "code": "CHEM 008A",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "CHEM 008B",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "CHEM 008C",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "CHEM 08LA",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "CHEM 08LB",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "CHEM 08LC",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
    "code": "CHEM 112A",
    "status": "inactive",
    "section": "Biological Sciences Core Curriculum (65-68 units)"
@@ -314,6 +409,11 @@
   },
   {
    "code": "PHYS 02LC",
+   "status": "active",
+   "section": "Biological Sciences Core Curriculum (65-68 units)"
+  },
+  {
+   "code": "STAT 010",
    "status": "active",
    "section": "Biological Sciences Core Curriculum (65-68 units)"
   },

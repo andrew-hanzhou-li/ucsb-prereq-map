@@ -555,7 +555,11 @@
      },
      "why": "The text says (d) courses in the MATH 190-199 series are excluded, so the 36 units are upper-division MATH 110-189 only."
     }
-   ]
+   ],
+   "shared": [
+    "Natural Sciences requirement"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
   },
   "physics-astrophysics-track-b-s": {
    "replace": [
@@ -2030,6 +2034,20 @@
       }
      ],
      "why": "The text says: at least one of these must be a 100-level GBST course."
+    },
+    {
+     "section": "2. Upper-division requirements (32 units plus capstone)",
+     "label": "a)",
+     "drop": [
+      "ENGL 142N"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "ENGL 142"
+      }
+     ],
+     "why": "The Global Arts, Cultures, and Ideas track lists ENGL 142N, a segment of the topics course ENGL 142, which is the catalog's code."
     }
    ]
   },
@@ -2131,7 +2149,12 @@
      },
      "why": "The text lists 'MATH 161' among the 16 additional units; the catalog has only MATH 161A, 161B, 161C, so those replace the unplaceable code."
     }
-   ]
+   ],
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
   },
   "mathematics-b-s-computational-mathematics": {
    "replace": [
@@ -2197,7 +2220,11 @@
      },
      "why": "The text lists 'MATH 161' in the elective list; the catalog has only MATH 161A, 161B, 161C."
     }
-   ]
+   ],
+   "shared": [
+    "Natural Sciences requirement"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
   },
   "middle-east-and-islamic-studies-b-a": {
    "replace": [
@@ -4839,6 +4866,454 @@
       "TFDP 198I"
      ],
      "why": "Item 3 of the text lists TFDP 198-I; the catalog course is TFDP 198I."
+    }
+   ]
+  },
+  "athletic-leadership-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the minor (20 units)",
+     "label": "Upper-division requirements (four courses",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "Upper-division requirements (four courses [at least 16 units])",
+      "items": [
+       "EDUC 147",
+       "EDUC 150",
+       "EDUC 152",
+       "EDUC 154",
+       "EDUC 197",
+       "EDUC 198G",
+       "EDUC 198I"
+      ],
+      "limits": [
+       {
+        "most": 4,
+        "codes": [
+         "EDUC 197"
+        ],
+        "units": true
+       },
+       {
+        "most": 4,
+        "codes": [
+         "EDUC 198G",
+         "EDUC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "A maximum of 4 units of EDUC 197 and a maximum of 4 units of EDUC 198G or EDUC 198I may be taken to satisfy elective requirements."
+     },
+     "why": "The text lists 'EDUC 147, EDUC 150, EDUC 152, EDUC 154, EDUC 197, EDUC 198G or EDUC 198I' with 4 units maximum of 197 and 4 of 198G or 198I; the file had EDUC 198."
+    }
+   ]
+  },
+  "dance-b-a-dance-making-emphasis": {
+   "replace": [
+    {
+     "section": "Dance Making Emphasis",
+     "label": "4. Dance Making Capstone",
+     "node": {
+      "type": "all",
+      "label": "4. Dance Making Capstone",
+      "items": [
+       "DNCE 188",
+       "DNCE 189E"
+      ]
+     },
+     "why": "The text says 'Dance Making Capstone: a) DNCE 188 b) DNCE 189E'; the file had DNCE 189."
+    }
+   ]
+  },
+  "chemistry-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the minor (21 units)",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "units",
+        "units": 21,
+        "items": [
+         "CHEM 109",
+         "CHEM 110A",
+         "CHEM 110B",
+         "CHEM 111",
+         "CHEM 113",
+         "CHEM 114",
+         "CHEM 125",
+         "CHEM 135",
+         "CHEM 136",
+         "CHEM 140",
+         "CHEM 141",
+         "CHEM 143",
+         "CHEM 150A",
+         "CHEM 150B",
+         "CHEM 155",
+         "CHEM 166",
+         "CHEM 190",
+         "CHEM 191",
+         "CHEM 197",
+         "CHEM 198I",
+         "CHEM 199",
+         "CHEM 199H"
+        ],
+        "limits": [
+         {
+          "most": 8,
+          "codes": [
+           "CHEM 190",
+           "CHEM 191",
+           "CHEM 197",
+           "CHEM 198I",
+           "CHEM 199",
+           "CHEM 199H"
+          ],
+          "units": true
+         },
+         {
+          "least": 1,
+          "codes": [
+           "CHEM 125",
+           "CHEM 111",
+           "CHEM 140",
+           "CHEM 155",
+           "CHEM 166"
+          ]
+         }
+        ],
+        "notes": "At least one course must be CHEM 125, CHEM 111, CHEM 140, CHEM 155 or CHEM 166 (courses with laboratory work). No more than 8 units of 190-199 courses count."
+       }
+      ]
+     },
+     "why": "The text says 'No more than 8 units of 190-199 courses may be used'; the cap named only CHEM 190, 191, 197 and 199, not CHEM 198I and CHEM 199H."
+    }
+   ]
+  },
+  "entomology-b-a-b-s-general-insect-biology-concentration": {
+   "replace": [
+    {
+     "section": "General Insect Biology concentration: 1. Lower-division requirements",
+     "label": "b)",
+     "node": {
+      "type": "all",
+      "label": "b)",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 002A",
+         "PHYS 02HA"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 02LA",
+         "PHYS 02HLA"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 002B",
+         "PHYS 02HB"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 02LB",
+         "PHYS 02HLB"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 002C",
+         "PHYS 02HC"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYS 02LC",
+         "PHYS 02HLC"
+        ]
+       }
+      ]
+     },
+     "why": "The printed list drops PHYS 02LB, but the concentration is 23 units (CHEM 8 units + PHYS 002A-C and 02LA-C = 15), the same as the Medical and Insect Molecular Biology concentrations, which list PHYS 02LB or PHYS 02HLB."
+    }
+   ]
+  },
+  "media-and-cultural-studies-b-a": {
+   "edits": [
+    {
+     "section": "Upper-division requirements (minimum 9 upper-division courses [at least 36 units])",
+     "label": "3 elective upper-division",
+     "limits": [
+      {
+       "most": 4,
+       "units": true,
+       "codes": [
+        "MCS 198",
+        "MCS 198I"
+       ]
+      }
+     ],
+     "why": "Text 2c): a total of four units of MCS 198-I may be applied; the list has MCS 198I, so the limit must name it."
+    }
+   ]
+  },
+  "mathematics-b-a": {
+   "shared": [
+    "Natural Sciences requirement"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "mathematics-b-s-applied-mathematics-biology-option": {
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "mathematics-b-s-applied-mathematics-chemistry-option": {
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "mathematics-b-s-applied-mathematics-economics-option": {
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "mathematics-b-s-applied-mathematics-environmental-sciences-option": {
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "mathematics-b-s-applied-mathematics-physics-option": {
+   "shared": [
+    "Natural Sciences requirement",
+    "2. Applied Mathematics programs: core"
+   ],
+   "why_shared": "Catalog p. 475: the department's Natural Sciences sequence and the Applied Mathematics core name the same courses (CHEM 001A-C, PHYS 040A-C, MATH 135A-B/149A-B) as the option; nothing says they must be distinct, so they count for both."
+  },
+  "biomedical-sciences-b-s": {
+   "replace": [
+    {
+     "section": "Biological Sciences Core Curriculum (65-68 units)",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "label": "a)",
+        "notes": "or equivalent",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOL 005A"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 05LA"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 005B"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 005C"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "b)",
+        "notes": "or equivalent",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 001A"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 001B"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 001C"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01LA"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01LB"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01LC"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic chemistry",
+          "notes": "The catalog prints CHEM 112A, CHEM 112B, CHEM 112C 'or equivalent'; those codes are no longer in the course list. The current organic sequence is CHEM 008A-C with labs.",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 112A"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 112B"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 112C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 008A"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 08LA"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 008B"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 08LB"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 008C"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 08LC"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "c)",
+        "notes": "or equivalent",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYS 002A"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 002B"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 002C"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 02LA"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 02LB"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 02LC"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 008B"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 009A"
+           },
+           {
+            "type": "course",
+            "code": "MATH 009B"
+           }
+          ]
+         }
+        ],
+        "label": "d)"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "e)",
+        "notes": "The catalog prints 'STAT 100A or equivalent'. STAT 100A (Introduction to Statistics) is no longer in the course list; STAT 010 has that title.",
+        "items": [
+         "STAT 100A",
+         "STAT 010"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "BCH 100"
+         },
+         {
+          "type": "course",
+          "code": "BCH 110A"
+         }
+        ],
+        "label": "f)"
+       }
+      ]
+     },
+     "why": "Page text b) 'CHEM 112A, CHEM 112B, CHEM 112C or equivalent' and e) 'STAT 100A or equivalent': both codes are retired. The equivalents given are the catalog's current organic sequence (CHEM 008A-C with labs) and STAT 010, the course titled Introduction to Statistics."
     }
    ]
   }
