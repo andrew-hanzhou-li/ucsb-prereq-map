@@ -24797,6 +24797,230 @@
    "unparsed": []
   },
   {
+   "code": "CHEM 1HLA",
+   "prereq_text": "concurrent enrollment in CHEM 01HA; MATH 009A, may be taken concurrently or MATH 009B, may be taken concurrently or MATH 09HA, may be taken concurrently or MATH 007A, may be taken concurrently or MATH 007B, may be taken concurrently or MATH 009C, may be taken concurrently or CHEM 001 or CHEM 001W; admission to University Honors",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHEM 01HA",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "MATH 009A",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 009B",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 09HA",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 007A",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 007B",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "MATH 009C",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 001W",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "admission to University Honors"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "CHEM 1HLB",
+   "prereq_text": "concurrent enrollment in CHEM 01HB; CHEM 001A with a grade of B or better, CHEM 01LA with a grade of B or better or CHEM 01HA with a grade of B or better, CHEM 1HLA with a grade of B or better or CHEM 002A with a grade of B or better, CHEM 02LA with a grade of B or better; admission to University Honors",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHEM 01HB",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 001A",
+          "concurrent": false,
+          "min_grade": "B"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01LA",
+          "concurrent": false,
+          "min_grade": "B"
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 01HA",
+          "concurrent": false,
+          "min_grade": "B"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1HLA",
+          "concurrent": false,
+          "min_grade": "B"
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 002A",
+          "concurrent": false,
+          "min_grade": "B"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 02LA",
+          "concurrent": false,
+          "min_grade": "B"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "admission to University Honors"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "CHEM 1HLC",
+   "prereq_text": "concurrent enrollment in CHEM 01HC; CHEM 001B with a grade of B or better or CHEM 01HB with a grade of B or better or CHEM 002B; CHEM 01LB or CHEM 1HLB or CHEM 02LB; admission to University Honors",
+   "requires": {
+    "type": "and",
+    "items": [
+     {
+      "type": "course",
+      "code": "CHEM 01HC",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 001B",
+        "concurrent": false,
+        "min_grade": "B"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 01HB",
+        "concurrent": false,
+        "min_grade": "B"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 01LB",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 1HLB",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 02LB",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "kind": "restriction",
+      "text": "admission to University Honors"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
    "code": "CHEM 002A",
    "prereq_text": "concurrent enrollment in CHEM 02LA; MATH 005A with a grade of C- or better or MATH 006B with a grade of C- or better or MATH 009A with a grade of C- or better or MATH 009B with a grade of C- or better or MATH 009C with a grade of C- or better or CHEM 001W with a grade of S or better; or a score of 3, 4, or 5 on the College Board Advanced Placement Chemistry Examination or Advanced Placement Calculus Examination or a passing score on the California Chemistry Diagnostic Test or a score on the Mathematics Advisory Exam sufficient for placement in MATH 009A.; restricted to major(s) Chemistry; or consent of instructor",
    "requires": {

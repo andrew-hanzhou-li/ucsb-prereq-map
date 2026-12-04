@@ -33,7 +33,7 @@ OUTPUT = os.path.join("data", "ucr", "raw_courses.json")
 CATALOG_YEAR = "2026-27"
 QUARTERS = ("Fall", "Winter", "Spring", "Summer")
 
-CODE = r"[A-Z]{2,5} (?:\d{3}[A-Z]{0,3}|\d{2}[A-Z]{1,3})"  # "CS 010A", "MATH 09HB", "PHYS 02HLC"
+CODE = r"[A-Z]{2,5} (?:\d{3}[A-Z]{0,3}|\d{2}[A-Z]{1,3}|\d[A-Z]{2,3})"  # "CS 010A", "MATH 09HB", "PHYS 02HLC", "CHEM 1HLA"
 START = re.compile(r"^(%s)(?: \(([A-Z]-[A-Z])\))? ([A-Z0-9\"'“(].*)$" % CODE)
 # Title, units, then what follows the units: the kinds of class time
 # ("Lecture, 3 hours"), "Prerequisite(s):", "variable", or a sentence.

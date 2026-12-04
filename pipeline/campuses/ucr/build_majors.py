@@ -30,6 +30,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 
 PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -61,21 +62,47 @@ davis = campus_module("ucd", "ucd_build_majors")
 santa_cruz = campus_module("ucsc", "ucsc_build_majors")
 
 
-def expanded(node, catalog, topics):
-    """Plain-string courses as course nodes; topics segments as their
-    topics course."""
+def aliases_of(catalog):
+    """{code: listed code} for codes the catalog names only as the
+    cross-listing of another course ("CLA 121" is listed as CPAC 121,
+    "Cross-listed with CLA 121 ...")."""
+    found = {}
+    for code, info in catalog.items():
+        for twin in info.get("cross_listed") or []:
+            if twin not in catalog:
+                found.setdefault(twin, code)
+    return found
+
+
+def catalog_code(code, catalog, topics, aliases):
+    """The catalog's code for a code as a program's text prints it: a
+    topics segment ("ENGR 001I") is its topics course, a printed form with
+    one zero too many ("MATH 009HA", "PHYS 002LA") is the catalog's
+    "MATH 09HA", a cross-listing is its listed twin."""
+    if code in catalog:
+        return code
+    if code[:-1] in topics:
+        return code[:-1]
+    subject, number = code.split(" ", 1)
+    shorter = re.match(r"^0(\d{2}[A-Z]{1,3})$", number)
+    if shorter and "%s %s" % (subject, shorter.group(1)) in catalog:
+        return "%s %s" % (subject, shorter.group(1))
+    return aliases.get(code, code)
+
+
+def expanded(node, catalog, topics, aliases):
+    """Plain-string courses as course nodes, with the catalog's codes."""
     if isinstance(node, str):
         node = {"type": "course", "code": node}
     if node.get("type") == "course":
-        code = node["code"]
-        if code not in catalog and code[:-1] in topics:
-            node = dict(node, code=code[:-1])
-        return dict(node)
+        return dict(node, code=catalog_code(node["code"], catalog, topics, aliases))
     out = dict(node)
     if "items" in node:
-        out["items"] = [expanded(i, catalog, topics) for i in node["items"]]
+        out["items"] = [expanded(i, catalog, topics, aliases) for i in node["items"]]
+    if "except" in node:
+        out["except"] = [catalog_code(c, catalog, topics, aliases) for c in node["except"]]
     for limit in out.get("limits") or []:
-        limit["codes"] = [c[:-1] if c not in catalog and c[:-1] in topics else c for c in limit["codes"]]
+        limit["codes"] = [catalog_code(c, catalog, topics, aliases) for c in limit["codes"]]
     return out
 
 
@@ -105,6 +132,7 @@ def main():
     with open(COURSES, encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
     topics = {c for c, info in catalog.items() if info.get("topics")}
+    aliases = aliases_of(catalog)
     unfixed = "--unfixed" in sys.argv
     output_dir = UNFIXED_DIR if unfixed else OUTPUT_DIR
     choices = {}
@@ -140,7 +168,7 @@ def main():
                 "sections": [],
             }
             for section in program["sections"]:
-                requirement = davis.resolved(expanded(section["requirement"], catalog, topics), catalog)
+                requirement = davis.resolved(expanded(section["requirement"], catalog, topics, aliases), catalog)
                 result["sections"].append({"name": section["name"], "requirement": requirement})
             davis.with_replacements(result, choices.get(file_stem), catalog)
             with_section_choices(result, choices.get(file_stem), catalog)
