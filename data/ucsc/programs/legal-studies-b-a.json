@@ -18,10 +18,6 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "All students are required to complete and pass LGST 10 prior to declaring the major. This course is normally taken the first year."
-     },
-     {
       "type": "course",
       "code": "LGST 10",
       "status": "active"
@@ -114,28 +110,141 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Legal studies majors are required to take six thematic core courses, with a minimum of one in each of the three thematic areas:"
-       },
-       {
-        "type": "text",
-        "text": "A. Theory"
-       },
-       {
-        "type": "text",
-        "text": "B. Public Law and Institutions"
-       },
-       {
-        "type": "text",
-        "text": "C. Law and Society"
-       },
-       {
-        "type": "all",
-        "items": [
+        "count": 6,
+        "limits": [
          {
-          "type": "text",
-          "text": "Take any of the following courses:"
+          "codes": [
+           "POLI 103",
+           "POLI 105A",
+           "POLI 105C",
+           "POLI 105B",
+           "POLI 105D",
+           "LGST 107",
+           "LGST 109",
+           "LGST 146",
+           "LGST 155",
+           "LGST 157",
+           "POLI 184",
+           "ANTH 148",
+           "ANTH 187",
+           "ART 172",
+           "ART 181",
+           "ENVS 147",
+           "FMST 194O",
+           "LIT 168A",
+           "PHIL 126",
+           "PHIL 100D",
+           "PHIL 143",
+           "PHIL 144",
+           "PHIL 153",
+           "SOCY 128C",
+           "SOCY 128J",
+           "PSYC 114",
+           "PSYC 140M"
+          ],
+          "least": 1
          },
+         {
+          "codes": [
+           "POLI 111A",
+           "LGST 111C",
+           "LGST 115",
+           "LGST 116",
+           "POLI 120A",
+           "POLI 120C",
+           "LGST 124",
+           "LGST 125",
+           "LGST 131",
+           "LGST 133",
+           "LGST 137",
+           "LGST 139",
+           "LGST 148",
+           "LGST 152",
+           "LGST 153",
+           "LGST 155",
+           "LGST 156",
+           "LGST 159",
+           "LGST 173",
+           "LGST 188A",
+           "OAKS 188B",
+           "POLI 132",
+           "POLI 134",
+           "POLI 165",
+           "POLI 167",
+           "POLI 175",
+           "ECON 128",
+           "ENVS 140",
+           "ENVS 144",
+           "ENVS 149",
+           "ENVS 151",
+           "ENVS 150",
+           "ENVS 152",
+           "ENVS 165",
+           "GCH 186",
+           "SOCY 117E",
+           "SOCY 128J",
+           "SOCY 128M"
+          ],
+          "least": 1
+         },
+         {
+          "codes": [
+           "LGST 108",
+           "LGST 111B",
+           "LGST 113",
+           "LGST 114",
+           "LGST 117",
+           "LGST 118",
+           "LGST 130",
+           "LGST 150",
+           "LGST 153",
+           "LGST 154",
+           "LGST 158",
+           "LGST 161",
+           "LGST 173",
+           "LGST 185",
+           "POLI 110",
+           "POLI 120B",
+           "POLI 120C",
+           "POLI 121",
+           "POLI 151",
+           "POLI 182",
+           "ANTH 110C",
+           "ANTH 126",
+           "ANTH 130C",
+           "ANTH 138",
+           "ANTH 142",
+           "ANTH 187",
+           "ENVS 144",
+           "ANTH 187B",
+           "ART 175",
+           "ART 186",
+           "ECON 160A",
+           "ECON 162",
+           "ECON 169",
+           "ECON 183",
+           "ENVS 130B",
+           "FMST 112",
+           "FMST 194O",
+           "HIS 110B",
+           "HIS 110D",
+           "LIT 168A",
+           "LIT 168B",
+           "LIT 189A",
+           "PSYC 147A",
+           "PSYC 147B",
+           "SOCY 117E",
+           "SOCY 122",
+           "SOCY 127",
+           "SOCY 128",
+           "SOCY 128I",
+           "SPAN 130"
+          ],
+          "least": 1
+         }
+        ],
+        "type": "choose",
+        "items": [
          {
           "type": "course",
           "code": "POLI 103",
@@ -270,16 +379,6 @@
           "type": "course",
           "code": "PSYC 140M",
           "status": "active"
-         }
-        ],
-        "label": "A. Theory Theme Courses"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Take any of the following courses:"
          },
          {
           "type": "course",
@@ -354,11 +453,6 @@
          {
           "type": "course",
           "code": "LGST 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LGST 155",
           "status": "active"
          },
          {
@@ -463,27 +557,8 @@
          },
          {
           "type": "course",
-          "code": "SOCY 128J",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "SOCY 128M",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "LGST 188A /OAKS 188A and OAKS 188B /LGST 188B must both be taken to count as one course."
-         }
-        ],
-        "label": "B. Public Law and Institutions Theme Courses"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Take any of the following courses:"
          },
          {
           "type": "course",
@@ -527,11 +602,6 @@
          },
          {
           "type": "course",
-          "code": "LGST 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "LGST 154",
           "status": "active"
          },
@@ -547,11 +617,6 @@
          },
          {
           "type": "course",
-          "code": "LGST 173",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "LGST 185",
           "status": "active"
          },
@@ -563,11 +628,6 @@
          {
           "type": "course",
           "code": "POLI 120B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120C",
           "status": "active"
          },
          {
@@ -608,16 +668,6 @@
          {
           "type": "course",
           "code": "ANTH 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANTH 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENVS 144",
           "status": "active"
          },
          {
@@ -667,22 +717,12 @@
          },
          {
           "type": "course",
-          "code": "FMST 194O",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "HIS 110B",
           "status": "active"
          },
          {
           "type": "course",
           "code": "HIS 110D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 168A",
           "status": "active"
          },
          {
@@ -703,11 +743,6 @@
          {
           "type": "course",
           "code": "PSYC 147B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOCY 117E",
           "status": "active"
          },
          {
@@ -736,7 +771,7 @@
           "status": "active"
          }
         ],
-        "label": "C. Law and Society Theme Courses"
+        "notes": "Legal studies majors are required to take six thematic core courses, with a minimum of one in each of the three thematic areas:"
        }
       ],
       "label": "Thematic Core Course Requirement — 6 courses"
@@ -796,16 +831,13 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "The capstone is designed to provide an interdisciplinary integration of themes related to the study of law and includes a substantial writing requirement."
-       },
-       {
         "type": "course",
         "code": "LGST 196",
         "status": "active"
        }
       ],
-      "label": "Senior Capstone"
+      "label": "Senior Capstone",
+      "notes": "The capstone is designed to provide an interdisciplinary integration of themes related to the study of law and includes a substantial writing requirement."
      },
      {
       "type": "all",

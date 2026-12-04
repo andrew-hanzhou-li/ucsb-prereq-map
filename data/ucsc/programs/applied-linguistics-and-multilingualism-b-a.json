@@ -109,10 +109,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "(10 credits total)"
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -340,7 +336,8 @@
         "notes": "Students must take a minimum of two courses from the following list in the student’s target language (Chinese, French, Italian, Japanese, or Spanish). The complete Advanced Language Proficiency course list is posted on the department’s web page. Courses used to fulfill the advanced language proficiency requirement cannot be counted toward the APLX electives. Students may petition to have other 5-credit, upper-division courses offered in the student’s target language count toward the advanced language proficiency requirement."
        }
       ],
-      "label": "Advanced Language Proficiency Courses"
+      "label": "Advanced Language Proficiency Courses",
+      "notes": "(10 credits total)"
      }
     ]
    }
@@ -351,174 +348,193 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "(20 credits total)"
-     },
-     {
-      "type": "text",
-      "text": "Four upper-division (5-credit) electives from the following list are required, at least three of which must be APLX courses. Additional courses can be considered, pending approval by the APLX faculty director. Courses used to fulfill the advanced language proficiency requirement cannot be counted toward the APLX electives."
-     },
-     {
-      "type": "course",
-      "code": "ANTH 139",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ANTH 143",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 102",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 103",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 105",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 113",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 116",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 115",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 122",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 124",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 135",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 136",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "APLX 138",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EDUC 141",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 117",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 155",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 181",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LING 183",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LIT 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "LIT 102",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SOCY 142",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 150",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 151",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 152",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 153",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 156K",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 156L",
-      "status": "active"
+      "count": 4,
+      "limits": [
+       {
+        "codes": [
+         "APLX 102",
+         "APLX 103",
+         "APLX 105",
+         "APLX 112",
+         "APLX 113",
+         "APLX 116",
+         "APLX 115",
+         "APLX 122",
+         "APLX 124",
+         "APLX 135",
+         "APLX 136",
+         "APLX 138"
+        ],
+        "least": 3
+       }
+      ],
+      "notes": "Additional courses can be considered, pending approval by the APLX faculty director. Courses used for the advanced language proficiency requirement cannot be counted.",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "ANTH 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "APLX 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EDUC 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCY 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156L",
+        "status": "active"
+       }
+      ]
      }
-    ]
+    ],
+    "notes": "(20 credits total)"
    }
   },
   {
@@ -526,10 +542,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "The Disciplinary Communication requirement (DC) is satisfied by successfully completing:"
-     },
      {
       "type": "course",
       "code": "APLX 190",
@@ -544,19 +556,12 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "(5 credits total)"
-     },
-     {
-      "type": "text",
-      "text": "In their senior year, applied linguistics and multilingualism majors must satisfy the senior exit requirement with:"
-     },
-     {
       "type": "course",
       "code": "APLX 190",
       "status": "active"
      }
-    ]
+    ],
+    "notes": "(5 credits total)"
    }
   }
  ],

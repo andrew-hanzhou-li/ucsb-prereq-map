@@ -38,10 +38,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Take the following course."
-       },
-       {
         "type": "course",
         "code": "MUSC 80C",
         "status": "active"
@@ -91,17 +87,13 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students must take the Theory Placement Exam in order to test into the appropriate western music theory course (MUSC 14, or MUSC 30A). If a student places into MUSC 30A via the exam, they will automatically satisfy the minor's theory requirement. Students who place into MUSC 14 must pass the course to satisfy the minor's theory requirement."
-       },
-       {
         "type": "course",
         "code": "MUSC 14",
         "status": "active"
        }
       ],
       "label": "Lower-Division Music Theory Requirement",
-      "notes": "Students that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UC Santa Cruz, including MUSC 14, MUSC 30A, MUSC 30B, and MUSC 30C (and MUSC 31: Ear Training). Relevant theory C-ID articulations: MUSC 110 -> MUSC 14 MUSC 120 and MUSC 125 -> MUSC 30A and MUSC 31 MUSC 130 and MUSC 135 -> MUSC 30B and MUSC 31 MUSC 140 and MUSC 145 -> MUSC 30C and MUSC 31"
+      "notes": "Students that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UC Santa Cruz, including MUSC 14, MUSC 30A, MUSC 30B, and MUSC 30C (and MUSC 31: Ear Training). Relevant theory C-ID articulations: MUSC 110 -> MUSC 14 MUSC 120 and MUSC 125 -> MUSC 30A and MUSC 31 MUSC 130 and MUSC 135 -> MUSC 30B and MUSC 31 MUSC 140 and MUSC 145 -> MUSC 30C and MUSC 31 Students must take the Theory Placement Exam in order to test into the appropriate western music theory course (MUSC 14, or MUSC 30A). If a student places into MUSC 30A via the exam, they will automatically satisfy the minor's theory requirement. Students who place into MUSC 14 must pass the course to satisfy the minor's theory requirement."
      },
      {
       "type": "all",
@@ -216,62 +208,67 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Take four (4) of the following courses. Testing out of MUSC 123A is possible via technical assessment. If a student tests out of MUSC 123A via assessment, they should plan to take another course from this list, outside the 123 series, to fulfill their last elective."
-       },
-       {
-        "type": "text",
-        "text": "MUSC 254A does have an undergraduate equivalent, MUSC 105X (a new course, first being offered in the spring 2026 term). Students can take either 105X or MUSC 254A to satisfy an elective, but not both."
-       },
-       {
-        "type": "course",
-        "code": "MUSC 105H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 123A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 123B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 123C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 150N",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 150P",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 150R",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 150Z",
-        "status": "active"
+        "count": 4,
+        "notes": "Graduate course MUSC 206B, MUSC 206C and MUSC 254A are also on the page; MUSC 254A has the undergraduate equivalent MUSC 105X, and a student can take one of them, not both. Testing out of MUSC 123A is possible by technical assessment; then take another course from the list.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSC 105H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 123A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 123B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 123C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150R",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150Z",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 105X",
+          "status": "active"
+         }
+        ]
        }
       ],
-      "label": "Upper-Division Lecture/Seminar Electives"
+      "label": "Upper-Division Lecture/Seminar Electives",
+      "notes": "MUSC 254A does have an undergraduate equivalent, MUSC 105X (a new course, first being offered in the spring 2026 term). Students can take either 105X or MUSC 254A to satisfy an elective, but not both."
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Take three (3) of the following courses. All courses in list, except MUSC 167R, can be repeated for credit."
+        "text": "Take three (3) of the following courses (MUSC 73, MUSC 129, MUSC 167, MUSC 167R, MUSC 267). All courses in the list, except MUSC 167R, can be repeated for credit.",
+        "type": "text"
        },
        {
         "type": "course",
@@ -403,6 +400,11 @@
   },
   {
    "code": "MUSC 105H",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "MUSC 105X",
    "status": "active",
    "section": "Upper-Division Courses"
   },

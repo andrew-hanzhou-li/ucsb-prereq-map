@@ -21,10 +21,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "All East Asian studies minors are expected to gain proficiency in Chinese or Japanese language. Students without prior knowledge of Chinese or Japanese should enroll in beginning Chinese (CHIN 1) or Japanese (JAPN 1) no later than fall quarter of their second year. Students with prior knowledge of Chinese or Japanese are required to complete a language placement exam to determine which course of Chinese or Japanese language instruction best suits their skill level. Instructions for the placement exam may be found on the Languages and Applied Linguistics website. Students may also pursue study abroad opportunities as a way of acquiring Chinese or Japanese language instruction."
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -101,7 +97,8 @@
         ]
        }
       ],
-      "label": "Language"
+      "label": "Language",
+      "notes": "All East Asian studies minors are expected to gain proficiency in Chinese or Japanese language. Students without prior knowledge of Chinese or Japanese should enroll in beginning Chinese (CHIN 1) or Japanese (JAPN 1) no later than fall quarter of their second year. Students with prior knowledge of Chinese or Japanese are required to complete a language placement exam to determine which course of Chinese or Japanese language instruction best suits their skill level. Instructions for the placement exam may be found on the Languages and Applied Linguistics website. Students may also pursue study abroad opportunities as a way of acquiring Chinese or Japanese language instruction."
      },
      {
       "type": "all",
@@ -147,12 +144,92 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "All East Asian studies minors are required to complete two 5-credit upper-division courses in Chinese language instruction or two 5-credit upper-division courses in Japanese language instruction. Additional upper-division courses in Chinese or Japanese language may be applied to the upper-division electives requirements (see below)."
-       },
-       {
-        "type": "all",
+        "count": 1,
+        "type": "choose",
         "items": [
+         {
+          "count": 2,
+          "label": "Chinese",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHIN 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHIN 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHIN 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHIN 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHIN 108",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Japanese",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "JAPN 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "JAPN 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "JAPN 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "JAPN 109",
+            "status": "active"
+           }
+          ]
+         }
+        ],
+        "notes": "All East Asian studies minors are required to complete two 5-credit upper-division courses in Chinese language instruction or two 5-credit upper-division courses in Japanese language instruction. Additional upper-division courses in Chinese or Japanese language may be applied to the upper-division electives requirements (see below)."
+       }
+      ],
+      "label": "Upper-Division Chinese or Japanese Language"
+     },
+     {
+      "type": "all",
+      "items": [
+       {
+        "count": 3,
+        "notes": "One may be a topically appropriate individual study.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 130C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 130G",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "CHIN 103",
@@ -177,13 +254,172 @@
           "type": "course",
           "code": "CHIN 108",
           "status": "active"
-         }
-        ],
-        "label": "Chinese Language Courses"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
+         {
+          "type": "course",
+          "code": "CHIN 199",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECON 149",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 122F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 127A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 127B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 190D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 190F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HAVC 190G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 101D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 101F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 106B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 140B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 140C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 140D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 140E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 150G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 190G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 194C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 194E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 194M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 194U",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HIS 194Y",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "JAPN 103",
@@ -201,326 +437,95 @@
          },
          {
           "type": "course",
+          "code": "JAPN 199",
+          "status": "active"
+         },
+         {
+          "type": "course",
           "code": "JAPN 109",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 133F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 133E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 133G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 133H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 133I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 141B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 141C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 149C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 162B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLI 140D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLI 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLI 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLI 190T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOCY 128",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THEA 161D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOCY 128J",
+          "status": "active"
          }
-        ],
-        "label": "Japanese Language Courses"
-       }
-      ],
-      "label": "Upper-Division Chinese or Japanese Language"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "text",
-        "text": "Three additional 5-credit upper-division courses from the East Asian studies curriculum, one of which may be a topically appropriate individual study: CHIN 199, HIS 199, JAPN 199, LIT 199, etc."
-       },
-       {
-        "type": "course",
-        "code": "ANTH 130C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 130G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 104",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHIN 199",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 149",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 122F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 127A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 127B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 190D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 190F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HAVC 190G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 101D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 101F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 106B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 140B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 140C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 140D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 140E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 150G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 190G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194M",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194U",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194Y",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "JAPN 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "JAPN 104",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "JAPN 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "JAPN 199",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "JAPN 109",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 133F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 133E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 133G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 133H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 133I",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 141B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 141C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 149C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 162B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POLI 140D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POLI 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POLI 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POLI 190T",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCY 128",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "THEA 161D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCY 128J",
-        "status": "active"
+        ]
        }
       ],
       "label": "Upper-Division Electives"

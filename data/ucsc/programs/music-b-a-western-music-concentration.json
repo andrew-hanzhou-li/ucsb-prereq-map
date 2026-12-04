@@ -19,10 +19,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Take all of the following courses. Students are accepted to MUSC 30A if they have taken MUSC 14 at UCSC and received an \"A-\" or above, or have tested in via the Theory Placement Exam. See the music department for more information on the Theory Placement Exam."
-       },
-       {
         "type": "course",
         "code": "MUSC 30A",
         "status": "active"
@@ -41,10 +37,6 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "The following courses should be taken alongside MUSC 30-series classes."
-         },
-         {
           "type": "course",
           "code": "MUSC 31",
           "status": "active"
@@ -53,33 +45,10 @@
           "type": "course",
           "code": "MUSC 60",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "MUSC 60 enrollment may be waived by instructor approval, or if the student is taking piano lessons from a UC Santa Cruz instructor."
-         },
-         {
-          "type": "text",
-          "text": "Students who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:"
-         },
-         {
-          "type": "text",
-          "text": "1) have passed the associated section of MUSC 30;"
-         },
-         {
-          "type": "text",
-          "text": "2) have passed their final quarter of MUSC 31 (i.e. spring MUSC 31, related to MUSC 30C);"
-         },
-         {
-          "type": "text",
-          "text": "3) have passed at least half of their total required sections of MUSC 31 (i.e. at least two sections for the BA-WM track)."
-         },
-         {
-          "type": "text",
-          "text": "Any student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering."
          }
         ],
-        "label": "Lower-Division Keyboard and Musicianship"
+        "label": "Lower-Division Keyboard and Musicianship",
+        "notes": "MUSC 60 enrollment may be waived by instructor approval, or if the student is taking piano lessons from a UC Santa Cruz instructor. Students who fail a section of MUSC 31 do not have to repeat the failed section, so long as they: 1) have passed the associated section of MUSC 30; 2) have passed their final quarter of MUSC 31 (i.e. spring MUSC 31, related to MUSC 30C); 3) have passed at least half of their total required sections of MUSC 31 (i.e. at least two sections for the BA-WM track). Any student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering."
        }
       ],
       "label": "Lower-Division Theory",
@@ -97,32 +66,31 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Take two of these courses"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 101A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 101B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 101C",
-        "status": "active"
+        "count": 2,
+        "notes": "Take two of MUSC 101A-C.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSC 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101C",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
         "count": 2,
         "items": [
-         {
-          "type": "text",
-          "text": "Students may not double count courses between the MUSC 101A -C list and MUSC 101A -H list."
-         },
          {
           "type": "course",
           "code": "MUSC 101A",
@@ -159,84 +127,88 @@
           "status": "active"
          }
         ],
-        "label": "Plus two of these courses"
+        "label": "Plus two of these courses",
+        "notes": "Students may not double count courses between the MUSC 101A -C list and MUSC 101A -H list."
        },
        {
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Take one of these courses"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105M",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105O",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105P",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105Q",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105R",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 105V",
-          "status": "active"
+          "count": 1,
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "MUSC 105A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105E",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105H",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105I",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105O",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105Q",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105R",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105S",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 105V",
+            "status": "active"
+           }
+          ],
+          "notes": "Take one of these courses"
          }
         ],
         "label": "Elective Upper-Division History"
@@ -388,35 +360,136 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students can fulfill their final upper-division elective by taking:"
-       },
-       {
-        "type": "text",
-        "text": "One additional class from the MUSC 150 series, not already taken;"
-       },
-       {
-        "type": "text",
-        "text": "One additional class from the MUSC 101 series, not already taken; OR"
-       },
-       {
-        "type": "text",
-        "text": "One of the courses listed below:"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 121B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 123B",
-        "status": "active"
+        "count": 1,
+        "notes": "Final upper-division elective: one additional MUSC 150-series class not already taken, one additional MUSC 101-series class not already taken, or one of MUSC 121B, MUSC 122, MUSC 123B.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSC 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150R",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150X",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 150Z",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 101H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 121B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 123B",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Final Upper-Division Elective"
@@ -425,16 +498,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Music B.A. (Western Music) students are expected to complete six quarters of performing ensembles on their primary instrument or voice."
-       },
-       {
-        "type": "text",
-        "text": "All ensembles are 2 credits each and may be repeated for credit."
-       },
-       {
-        "type": "text",
-        "text": "A maximum of one ensemble per quarter can be counted toward fulfillment of the total six quarter requirement. If two ensembles in one quarter need to be taken to meet time to degree plans approval can be requested to the department Curriculum Committee by email to music@ucsc.edu."
+        "text": "Music B.A. (Western Music) students are expected to complete six quarters of performing ensembles on their primary instrument or voice.",
+        "type": "text"
        },
        {
         "type": "course",
@@ -537,18 +602,15 @@
         "status": "active"
        }
       ],
-      "label": "Performing Ensembles"
+      "label": "Performing Ensembles",
+      "notes": "All ensembles are 2 credits each and may be repeated for credit. A maximum of one ensemble per quarter can be counted toward fulfillment of the total six quarter requirement. If two ensembles in one quarter need to be taken to meet time to degree plans approval can be requested to the department Curriculum Committee by email to music@ucsc.edu."
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Music B.A. (Western Music) students are expected to complete six quarters of applied lessons on their primary instrument or voice."
-       },
-       {
-        "type": "text",
-        "text": "Students should work with the applied instructor of their primary instrument to determine which of the courses listed would be appropriate."
+        "text": "Music B.A. (Western Music) students are expected to complete six quarters of applied lessons on their primary instrument or voice.",
+        "type": "text"
        },
        {
         "type": "course",
@@ -582,7 +644,7 @@
        }
       ],
       "label": "Individual Applied Lessons",
-      "notes": "Students can contact the applied instrument instructor of their primary instrument to arrange an audition prior to the start of the quarter. Applied instrument instructor emails are listed on the Music Department website. The lessons carry an additional course fee. Concurrent enrollment in an appropriate ensemble is required. Consult the Music Student Handbook for more details."
+      "notes": "Students can contact the applied instrument instructor of their primary instrument to arrange an audition prior to the start of the quarter. Applied instrument instructor emails are listed on the Music Department website. The lessons carry an additional course fee. Concurrent enrollment in an appropriate ensemble is required. Consult the Music Student Handbook for more details. Students should work with the applied instructor of their primary instrument to determine which of the courses listed would be appropriate."
      }
     ]
    }
@@ -664,13 +726,91 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "To fulfill the the comprehensive requirement, students may either take an additional MUSC 105-series course, not already taken, or the following course:"
-     },
-     {
-      "type": "course",
-      "code": "MUSC 120",
-      "status": "active"
+      "count": 1,
+      "notes": "Comprehensive requirement: an additional MUSC 105-series course not already taken, or MUSC 120.",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSC 105A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105O",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105Q",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105R",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 105X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 120",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
@@ -881,6 +1021,11 @@
    "code": "MUSC 105V",
    "status": "active",
    "section": "Upper-Division Courses"
+  },
+  {
+   "code": "MUSC 105X",
+   "status": "active",
+   "section": "Comprehensive Requirement"
   },
   {
    "code": "MUSC 120",

@@ -33,20 +33,184 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Students opting to complete this requirement using foreign language may do so in one of the following three ways:"
-         },
-         {
-          "type": "text",
-          "text": "Demonstrate level 5 proficiency of a single language by completing one of the following courses or its equivalent: CHIN 5, FREN 5, ITAL 5, JAPN 5, SPAN 5, SPHS 5. Each of these courses has prerequisites of levels 1-4 or their equivalent."
-         },
-         {
-          "type": "text",
-          "text": "For languages at UCSC which are not offered through level 5 (Arabic, Hebrew, Punjabi, or Yiddish), demonstrate level 3 proficiency by completing one of the following courses (or equivalent): ARBC 3, HEBR 3, PUNJ 3, YIDD 3. In addition, students must complete level 3 of a second language. Level 3 of any language mentioned in options 1 or 2 are allowable for the second language. Each of these courses has prerequisites of levels 1 and 2 or their equivalent."
-         },
-         {
-          "type": "text",
-          "text": "Demonstrate proficiency in Greek or Latin by completing either GREE 1, GREE 2, and one course from the LIT 184 series OR LATN 1, LATN 2, and one course from the LIT 186 series"
+          "count": 1,
+          "label": "Foreign language competency",
+          "notes": "One of three ways, or its equivalent.",
+          "type": "choose",
+          "items": [
+           {
+            "count": 1,
+            "label": "Level 5 of one language",
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHIN 5",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "FREN 5",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITAL 5",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "JAPN 5",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPAN 5",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPHS 5",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "label": "Level 3 of two languages",
+            "type": "all",
+            "items": [
+             {
+              "count": 1,
+              "type": "choose",
+              "items": [
+               {
+                "type": "course",
+                "code": "ARBC 3",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "HEBR 3",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "PUNJ 3",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "YIDD 3",
+                "status": "active"
+               }
+              ]
+             },
+             {
+              "text": "Level 3 of a second language (any language in options 1 or 2)",
+              "type": "text"
+             }
+            ]
+           },
+           {
+            "label": "Greek or Latin",
+            "type": "all",
+            "items": [
+             {
+              "count": 1,
+              "type": "choose",
+              "items": [
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "GREE 1",
+                  "status": "active"
+                 },
+                 {
+                  "type": "course",
+                  "code": "GREE 2",
+                  "status": "active"
+                 },
+                 {
+                  "count": 1,
+                  "type": "choose",
+                  "items": [
+                   {
+                    "type": "course",
+                    "code": "LIT 184A",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 184B",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 184C",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 184D",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 184E",
+                    "status": "active"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "LATN 1",
+                  "status": "active"
+                 },
+                 {
+                  "type": "course",
+                  "code": "LATN 2",
+                  "status": "active"
+                 },
+                 {
+                  "count": 1,
+                  "type": "choose",
+                  "items": [
+                   {
+                    "type": "course",
+                    "code": "LIT 186A",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 186B",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 186C",
+                    "status": "active"
+                   },
+                   {
+                    "type": "course",
+                    "code": "LIT 186D",
+                    "status": "active"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
          }
         ],
         "label": "Foreign Language"
@@ -152,21 +316,9 @@
             "type": "course",
             "code": "STAT 131",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CSE 20 has a test-out option which will be accepted for one of the two required courses."
-           },
-           {
-            "type": "text",
-            "text": "STAT 7 has a required lab, STAT 7L. The linguistics major requires successful completion of the lecture, STAT 7. Successful completion of the lab, STAT 7L will count as credits toward total degree requirements."
-           },
-           {
-            "type": "text",
-            "text": "Any course which has one of the courses listed above as a prerequisite may also be used toward the mathematics/computer science competency requirement."
            }
           ],
-          "notes": "Students with a strong formal background can choose to satisfy the mathematics/computer science competency requirement by demonstrating sufficient preparation in mathematics for advanced formal work in linguistics. This requirement is satisfied by passing two courses chosen from the following list: PSYC 2 or SOCY 3B may substitute for STAT 5 in this requirement. These courses, however, are typically only available to majors and minors in those departments."
+          "notes": "Students with a strong formal background can choose to satisfy the mathematics/computer science competency requirement by demonstrating sufficient preparation in mathematics for advanced formal work in linguistics. This requirement is satisfied by passing two courses chosen from the following list: PSYC 2 or SOCY 3B may substitute for STAT 5 in this requirement. These courses, however, are typically only available to majors and minors in those departments. CSE 20 has a test-out option which will be accepted for one of the two required courses. STAT 7 has a required lab, STAT 7L. The linguistics major requires successful completion of the lecture, STAT 7. Successful completion of the lab, STAT 7L will count as credits toward total degree requirements. Any course which has one of the courses listed above as a prerequisite may also be used toward the mathematics/computer science competency requirement."
          }
         ],
         "label": "Mathematics/Computer Science"
@@ -183,10 +335,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "Students in the linguistics major are required to complete a minimum of 10 upper-division courses (50 upper-division credits) in linguistics and related disciplines, including seven named courses in linguistics:"
-     },
      {
       "type": "course",
       "code": "LING 100",
@@ -249,7 +397,8 @@
        }
       ]
      }
-    ]
+    ],
+    "notes": "Students in the linguistics major are required to complete a minimum of 10 upper-division courses (50 upper-division credits) in linguistics and related disciplines, including seven named courses in linguistics:"
    }
   },
   {
@@ -258,8 +407,247 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "The major requires three five-credit courses chosen from LING 102 -189 (excluding LING 111, LING 112, and LING 171) and/or LING 200-289 (one of which could satisfy the Senior Comprehensive). The three electives may be any combination of these two options. Students choosing to complete their senior comprehensive with a senior thesis may be able to apply up to two quarters of LING 195 toward their electives. See the Course Substitution Policy in the Information and Policies section for information on this and about using pre-approved outside courses not listed above. Students must receive instructor permission to enroll in graduate level courses."
+      "count": 3,
+      "label": "Electives",
+      "notes": "Also allowed: LING 200-289 (graduate, instructor permission; one may satisfy the senior comprehensive). Up to two quarters of LING 195 may count.",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "LING 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 114A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 114B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 114C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LING 189",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
@@ -300,53 +688,33 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "In their senior year, and after completing the Disciplinary Communication requirement, linguistics majors must satisfy the senior comprehensive requirement in one of three ways:"
-     },
-     {
-      "type": "all",
+      "count": 1,
+      "label": "Senior comprehensive",
+      "notes": "Done in the senior year, after the DC requirement.",
+      "type": "choose",
       "items": [
-       {
-        "type": "text",
-        "text": "Students complete a 2-credit senior research course, LING 190. Each instance of LING 190 is taught concurrently with one of the upper-division electives offered in that quarter. Students must enroll in both an instance of LING 190 (the senior research course) and its associated upper-division elective (the capstone course). This capstone course can also serve as one of the three linguistics electives required for the major."
-       },
-       {
-        "type": "text",
-        "text": "Students must enroll concurrently in an upper-division elective and in the corresponding instance of the following course:"
-       },
        {
         "type": "course",
         "code": "LING 190",
         "status": "active"
-       }
-      ],
-      "label": "Option 1: Capstone course"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "text",
-        "text": "The senior thesis is supervised by a faculty member. The proposal for a senior thesis must be submitted for approval by the department faculty at least three quarters prior to the quarter of graduation."
-       },
-       {
-        "type": "text",
-        "text": "Students must enroll in the following course:"
        },
        {
         "type": "course",
         "code": "LING 195",
         "status": "active"
+       },
+       {
+        "text": "Option 3: a graduate-level class in the senior year, by permission of the instructor",
+        "type": "text"
        }
-      ],
-      "label": "Option 2: Senior thesis"
+      ]
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "By exception, students in their senior year may enroll in a graduate-level class, by permission of instructor. This option is for students who have performed exceptionally in the available undergraduate courses in a particular sub-discipline of the field. Under these conditions, a graduate-level course may satisfy the senior exit requirement."
+        "text": "Option 3: a graduate-level class in the senior year, by permission of the instructor, for students who did exceptionally well in a sub-discipline.",
+        "type": "text"
        }
       ],
       "label": "Option 3: Graduate-level course"
@@ -356,6 +724,16 @@
   }
  ],
  "courses": [
+  {
+   "code": "ARBC 3",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "CHIN 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
   {
    "code": "CSE 5J",
    "status": "active",
@@ -402,6 +780,46 @@
    "section": "Lower-Division Courses"
   },
   {
+   "code": "FREN 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "GREE 1",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "GREE 2",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "HEBR 3",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "ITAL 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "JAPN 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LATN 1",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LATN 2",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
    "code": "LING 50",
    "status": "active",
    "section": "Lower-Division Courses"
@@ -427,6 +845,21 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "LING 103",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 105",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 108",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LING 111",
    "status": "active",
    "section": "Upper-Division Courses"
@@ -442,14 +875,149 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "LING 114A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 114B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 114C",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LING 116",
    "status": "active",
    "section": "Upper-Division Courses"
   },
   {
+   "code": "LING 117",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 118",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 119",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 120",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 124",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 125",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 127",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 131",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 132",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 133",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 134",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 135",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 137",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 140",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 141",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 144",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 145",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 147",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 149",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LING 151",
    "status": "active",
    "section": "Upper-Division Courses"
+  },
+  {
+   "code": "LING 152",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 154",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 155",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 160",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 164",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "LING 171",
@@ -462,6 +1030,66 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "LING 174",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 176",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 177",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 180",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 181",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 182",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 183",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 185",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 186",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 187",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 188",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "LING 189",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "LING 190",
    "status": "active",
    "section": "Comprehensive Requirement"
@@ -470,6 +1098,51 @@
    "code": "LING 195",
    "status": "active",
    "section": "Comprehensive Requirement"
+  },
+  {
+   "code": "LIT 184A",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 184B",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 184C",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 184D",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 184E",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 186A",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 186B",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 186C",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "LIT 186D",
+   "status": "active",
+   "section": "Lower-Division Courses"
   },
   {
    "code": "MATH 100",
@@ -507,6 +1180,21 @@
    "section": "Lower-Division Courses"
   },
   {
+   "code": "PUNJ 3",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "SPAN 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "SPHS 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
    "code": "STAT 5",
    "status": "active",
    "section": "Lower-Division Courses"
@@ -518,6 +1206,11 @@
   },
   {
    "code": "STAT 131",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "YIDD 3",
    "status": "active",
    "section": "Lower-Division Courses"
   }

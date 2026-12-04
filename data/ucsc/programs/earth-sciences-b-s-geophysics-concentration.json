@@ -313,133 +313,435 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement."
-     },
-     {
-      "type": "course",
-      "code": "EART 104",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 109",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 109L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 114",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 116",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 118",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 119A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 125",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 126",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 140L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 142",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 146",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 146L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 148",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 150",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 150L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 152",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 160",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 162",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 163",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 164",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 165",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EART 172",
-      "status": "active"
+      "count": 4,
+      "limits": [
+       {
+        "codes": [
+         "EART 199",
+         "OCEA 199"
+        ],
+        "most": 1
+       }
+      ],
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "EART 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 100L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 101L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 109L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 110C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 110M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 110N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 119A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 119B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 120L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 130L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 140L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 146L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 150L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 189A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 189B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 191B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 191C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 191D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 194F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 195",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 196C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 198F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EART 199F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 199F",
+        "status": "active"
+       }
+      ],
+      "notes": "Students take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement."
      }
     ],
     "notes": "ENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective. Relevant courses in physics or mathematics may be substituted by petition. Students are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests. Choosing from the following list is recommended, but not mandatory:"
@@ -471,47 +773,25 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "All students must satisfy the senior comprehensive requirement."
-     },
-     {
-      "type": "text",
-      "text": "The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A, one of EART 110B or EART 110C, and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application."
-     },
-     {
-      "type": "text",
-      "text": "To do so, each student in the geophysics concentration must complete one of the following options:"
-     },
-     {
-      "type": "all",
+      "count": 1,
+      "label": "Senior comprehensive options",
+      "type": "choose",
       "items": [
-       {
-        "type": "text",
-        "text": "Students may take EART 199: Independent Study, as part of performing the research for their senior thesis. It is required that each student enroll in and pass EART 195: Senior Thesis, in the academic quarter during which they complete their thesis."
-       },
        {
         "type": "course",
         "code": "EART 195",
         "status": "active"
-       }
-      ],
-      "label": "Satisfactory completion of a senior thesis",
-      "notes": "A senior thesis must include a significant element of independent research or original work and can only be undertaken after an agreement is obtained from a faculty member to supervise it. It is recommended that students allocate three quarters for the thesis process. Students expecting to write a senior thesis for their comprehensive requirement are required to contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require two or three quarters for completion."
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "EART 191C",
         "status": "active"
        }
       ],
-      "label": "Satisfactory completion of one of the following capstone course offerings:",
-      "notes": "Capstone course offerings vary year to year. If you are interested in completing a capstone course please contact the Earth and Planetary Sciences undergraduate advising office."
+      "notes": "To do so, each student in the geophysics concentration must complete one of the following options:"
      }
     ],
-    "notes": "Note: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement."
+    "notes": "Note: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement. All students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A, one of EART 110B or EART 110C, and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application."
    }
   }
  ],
@@ -587,7 +867,42 @@
    "section": "Lower-Division Courses"
   },
   {
+   "code": "EART 100",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 100L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 101",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 101L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 102",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "EART 104",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 105",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 106",
    "status": "active",
    "section": "Electives"
   },
@@ -657,6 +972,36 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "EART 119B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 120",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 120L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 121",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 122",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 124",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "EART 125",
    "status": "active",
    "section": "Electives"
@@ -665,6 +1010,41 @@
    "code": "EART 126",
    "status": "active",
    "section": "Upper-Division Courses"
+  },
+  {
+   "code": "EART 127",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 128",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 129",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 130",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 130L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 131",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 134",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "EART 140",
@@ -737,19 +1117,79 @@
    "section": "Electives"
   },
   {
+   "code": "EART 170",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "EART 172",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 189A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 189B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 190",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 191",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 191B",
    "status": "active",
    "section": "Electives"
   },
   {
    "code": "EART 191C",
    "status": "active",
-   "section": "Disciplinary Communication (DC) Requirement"
+   "section": "Electives"
+  },
+  {
+   "code": "EART 191D",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 194F",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "EART 195",
    "status": "active",
-   "section": "Disciplinary Communication (DC) Requirement"
+   "section": "Electives"
+  },
+  {
+   "code": "EART 196C",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 198F",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 199",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "EART 199F",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "MATH 11A",
@@ -785,6 +1225,96 @@
    "code": "MATH 23A",
    "status": "active",
    "section": "Lower-Division Courses"
+  },
+  {
+   "code": "OCEA 100",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 101",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 102",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 111",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 115",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 118",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 120",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 121",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 122",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 124",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 130",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 141",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 151",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 152",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 158",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 165",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 199",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "OCEA 199F",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "PHYS 6A",

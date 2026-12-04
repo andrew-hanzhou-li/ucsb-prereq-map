@@ -59,12 +59,9 @@
             "type": "course",
             "code": "STAT 7L",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "Lecture and lab combinations count as a single course."
            }
-          ]
+          ],
+          "notes": "Lecture and lab combinations count as a single course."
          }
         ]
        }
@@ -134,12 +131,9 @@
           "type": "course",
           "code": "ECE 13",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "Some of these courses have prerequisites. CSE 20 may be satisfied by successfully completing the CSE 20 Test Out Exam."
          }
-        ]
+        ],
+        "notes": "Some of these courses have prerequisites. CSE 20 may be satisfied by successfully completing the CSE 20 Test Out Exam."
        }
       ],
       "label": "Computer Programming"
@@ -161,52 +155,31 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students must complete a course from three of the four following areas:"
-       },
-       {
-        "type": "all",
+        "count": 3,
+        "type": "choose",
         "items": [
          {
           "type": "course",
           "code": "PSYC 121",
           "status": "active"
-         }
-        ],
-        "label": "Perception"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "PSYC 123",
           "status": "active"
-         }
-        ],
-        "label": "Neuroscience"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "PSYC 125",
           "status": "active"
-         }
-        ],
-        "label": "Language"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "PSYC 129",
           "status": "active"
          }
         ],
-        "label": "Memory"
+        "notes": "Students must complete a course from three of the four following areas:"
        }
       ],
       "label": "Core Courses"
@@ -220,22 +193,237 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students complete seven electives; three cognitive psychology electives, and four interdisciplinary electives."
-     },
-     {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Students must complete three additional upper-division psychology courses as follows:"
-       },
        {
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Seminar courses are psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement.” These are any courses from the PSYC 119, PSYC 139, PSYC 159, or PSYC 179 series. Only one seminar will count toward fulfilling these elective requirements."
+          "count": 1,
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "PSYC 119A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119E",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119H",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119I",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119K",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119Q",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119R",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 119V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139E",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139G",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139H",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139J",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139K",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139Q",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139R",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139S",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 139Z",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159E",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159G",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159H",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159I",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159J",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159R",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159S",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 159X",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 179A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYC 179E",
+            "status": "active"
+           }
+          ],
+          "notes": "Seminar courses are psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement.” These are any courses from the PSYC 119, PSYC 139, PSYC 159, or PSYC 179 series. Only one seminar will count toward fulfilling these elective requirements."
          }
         ],
         "label": "One Senior Seminar:"
@@ -398,18 +586,10 @@
           "type": "course",
           "code": "PSYC 195A",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "PSYC 193, PSYC 193I, PSYC 193S *, PSYC 194A, PSYC 194B, and PSYC 195A may satisfy only one elective requirement."
-         },
-         {
-          "type": "text",
-          "text": "*Revised: 8/6/26"
          }
         ],
         "label": "Plus two additional courses from the following list:",
-        "notes": "One of these electives may be replaced by a core course that was not used to satisfy the core courses requirement. PSYC 204 - PSYC 252, graduate cognitive courses, may be substituted by petition."
+        "notes": "One of these electives may be replaced by a core course that was not used to satisfy the core courses requirement. PSYC 204 - PSYC 252, graduate cognitive courses, may be substituted by petition. PSYC 193, PSYC 193I, PSYC 193S *, PSYC 194A, PSYC 194B, and PSYC 195A may satisfy only one elective requirement. *Revised: 8/6/26"
        }
       ],
       "label": "Cognitive Psychology Electives",
@@ -419,492 +599,527 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Complete four interdisciplinary electives from the list of courses pre-approved by the Psychology Department, at least one of which should be upper-division. If four lower-division interdisciplinary electives are taken, students can use an additional upper-division PSYC course to count toward the upper-division requirement."
-       },
-       {
-        "type": "text",
-        "text": "Students are responsible for planning their course of study to complete any necessary prerequisites for electives they wish to take. A list of possible interdisciplinary elective courses, including prerequisites, are given below."
-       },
-       {
-        "type": "course",
-        "code": "ANTH 1",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 104",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 106",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 139",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 174",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 184",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 20C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 109",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 124L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 129",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 129L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 141L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 147",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOL 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOL 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOL 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "METX 41",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "METX 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 190",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ARTG 80G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ARTG 80H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 25",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 26",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 35",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 80A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 80H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 80I",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 80K",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 146",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 148",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 177",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CMPM 178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 80A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 8",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 9",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 80L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 139",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "APLX 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "APLX 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 50",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 53",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 80C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 80D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 80K",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 111",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 113",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 155",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LING 174",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 7",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 9",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 11",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 23",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 80S",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 100B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 100C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHIL 190",
-        "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "Lecture and lab combinations count as a single course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits."
-       },
-       {
-        "type": "text",
-        "text": "The upper-division School of Engineering courses in this section have additional prerequisites that are not listed here."
-       },
-       {
-        "type": "text",
-        "text": "LING 111 formerly LING 55"
-       },
-       {
-        "type": "text",
-        "text": "LING 112 formerly LING 52"
-       },
-       {
-        "type": "text",
-        "text": "PHIL 190 satisfies this requirement by petition only."
+        "count": 4,
+        "limits": [
+         {
+          "codes": [
+           "ANTH 100",
+           "ANTH 101",
+           "ANTH 104",
+           "ANTH 105",
+           "ANTH 106",
+           "ANTH 112",
+           "ANTH 139",
+           "ANTH 173",
+           "ANTH 174",
+           "ANTH 184",
+           "ANTH 194B",
+           "ANTH 194H",
+           "BIOE 109",
+           "BIOE 124",
+           "BIOE 124L",
+           "BIOE 129",
+           "BIOE 129L",
+           "BIOE 140",
+           "BIOE 141L",
+           "BIOE 147",
+           "BIOE 172",
+           "BIOL 105",
+           "BIOL 120",
+           "BIOL 125",
+           "METX 135",
+           "PHIL 127",
+           "PHIL 190",
+           "CMPM 125",
+           "CMPM 131",
+           "CMPM 146",
+           "CMPM 148",
+           "CMPM 177",
+           "CMPM 178",
+           "CSE 107",
+           "ECE 167",
+           "STAT 131",
+           "APLX 102",
+           "APLX 116",
+           "LING 101",
+           "LING 102",
+           "LING 105",
+           "LING 111",
+           "LING 112",
+           "LING 113",
+           "LING 116",
+           "LING 117",
+           "LING 124",
+           "LING 125",
+           "LING 140",
+           "LING 151",
+           "LING 152",
+           "LING 155",
+           "LING 171",
+           "LING 172",
+           "LING 174",
+           "PHIL 100B",
+           "PHIL 100C",
+           "PHIL 121",
+           "PHIL 123",
+           "PHIL 125",
+           "PHIL 133",
+           "PHIL 135"
+          ],
+          "least": 1
+         }
+        ],
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 106",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 139",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 174",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 184",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 194B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 194H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 20C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 124L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 129",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 129L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 141L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 147",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "METX 41",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "METX 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 190",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ARTG 80G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ARTG 80H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 25",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 26",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 35",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 80A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 80H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 80I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 80K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 146",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 177",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMPM 178",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 80A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 8",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 9",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUSC 80L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "APLX 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "APLX 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 50",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 53",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 80C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 80D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 80K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 113",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LING 174",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 7",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 9",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 11",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 23",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 80S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 100C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHIL 135",
+          "status": "active"
+         }
+        ],
+        "notes": "Complete four interdisciplinary electives from the list of courses pre-approved by the Psychology Department, at least one of which should be upper-division. If four lower-division interdisciplinary electives are taken, students can use an additional upper-division PSYC course to count toward the upper-division requirement."
        }
       ],
-      "label": "Interdisciplinary Electives"
+      "label": "Interdisciplinary Electives",
+      "notes": "Students are responsible for planning their course of study to complete any necessary prerequisites for electives they wish to take. A list of possible interdisciplinary elective courses, including prerequisites, are given below. Lecture and lab combinations count as a single course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits. The upper-division School of Engineering courses in this section have additional prerequisites that are not listed here. LING 111 formerly LING 55 LING 112 formerly LING 52 PHIL 190 satisfies this requirement by petition only."
      }
-    ]
+    ],
+    "notes": "Students complete seven electives; three cognitive psychology electives, and four interdisciplinary electives."
    }
   }
  ],
@@ -1435,6 +1650,71 @@
    "section": "Electives"
   },
   {
+   "code": "PSYC 119A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119D",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119E",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119H",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119I",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119K",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119M",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119N",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119P",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119Q",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119R",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119T",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 119V",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "PSYC 120",
    "status": "active",
    "section": "Electives"
@@ -1500,6 +1780,86 @@
    "section": "Electives"
   },
   {
+   "code": "PSYC 139B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139C",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139E",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139G",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139H",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139J",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139K",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139M",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139N",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139P",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139Q",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139R",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139S",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139T",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 139Z",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "PSYC 140F",
    "status": "active",
    "section": "Electives"
@@ -1510,12 +1870,87 @@
    "section": "Electives"
   },
   {
+   "code": "PSYC 159A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159C",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159D",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159E",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159G",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159H",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159I",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159J",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159P",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159R",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159S",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 159X",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "PSYC 160",
    "status": "active",
    "section": "Electives"
   },
   {
    "code": "PSYC 178",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 179A",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "PSYC 179E",
    "status": "active",
    "section": "Electives"
   },

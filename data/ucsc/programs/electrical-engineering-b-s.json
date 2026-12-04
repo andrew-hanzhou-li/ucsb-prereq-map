@@ -19,10 +19,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students gain a solid foundation in calculus, engineering mathematics, physics, computer science, and computer engineering during their first two years. Majors must complete the following 13 lower-division courses (including corresponding laboratories). These courses form part of the prerequisite sequence and should be completed during the first two years at UC Santa Cruz. The requirements are rigorous; students must be prepared to begin these courses early in their studies."
-       },
-       {
         "type": "all",
         "items": [
          {
@@ -62,13 +58,10 @@
             "type": "course",
             "code": "CSE 30",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "A test-out option is available for CSE 20."
            }
           ],
-          "label": "One of these courses:"
+          "label": "One of these courses:",
+          "notes": "A test-out option is available for CSE 20."
          },
          {
           "type": "all",
@@ -238,19 +231,12 @@
         "label": "Physics"
        }
       ],
-      "label": "Lower-Division Courses"
+      "label": "Lower-Division Courses",
+      "notes": "Students gain a solid foundation in calculus, engineering mathematics, physics, computer science, and computer engineering during their first two years. Majors must complete the following 13 lower-division courses (including corresponding laboratories). These courses form part of the prerequisite sequence and should be completed during the first two years at UC Santa Cruz. The requirements are rigorous; students must be prepared to begin these courses early in their studies."
      },
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Fifteen upper-division courses along with associated 1- or 2-credit laboratories are required for the major. The course requirements include both depth and breadth, technical writing, and a comprehensive capstone design project."
-       },
-       {
-        "type": "text",
-        "text": "All students are required to take the following eight upper-division courses, with associated laboratories."
-       },
        {
         "type": "all",
         "items": [
@@ -344,37 +330,66 @@
             "type": "course",
             "code": "STAT 131",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "Lecture/lab combinations count as one course."
            }
-          ]
+          ],
+          "notes": "Lecture/lab combinations count as one course."
          }
         ],
         "label": "Statistics"
        }
       ],
-      "label": "Upper-Division Courses"
+      "label": "Upper-Division Courses",
+      "notes": "Fifteen upper-division courses along with associated 1- or 2-credit laboratories are required for the major. The course requirements include both depth and breadth, technical writing, and a comprehensive capstone design project."
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "In addition to completing the courses required for both concentrations, electrical engineering majors must complete four elective courses chosen from the lists below. Students pursuing the Electronics/Optics concentration must choose at least three courses from the Electronics/Optics courses listed below. Students pursuing the Communications, Signals and Systems concentration must choose at least three courses from the Communication and Signals courses listed below."
+        "text": "In addition to completing the courses required for both concentrations, electrical engineering majors must complete four elective courses chosen from the lists below. Students pursuing the Electronics/Optics concentration must choose at least three courses from the Electronics/Optics courses listed below. Students pursuing the Communications, Signals and Systems concentration must choose at least three courses from the Communication and Signals courses listed below.",
+        "type": "text"
        },
        {
-        "type": "text",
-        "text": "Certain graduate-level courses as well as those courses taught in conjunction with graduate courses may also be used to fulfill an elective requirement as listed below. No course may be counted twice."
-       },
-       {
-        "type": "text",
-        "text": "ECE 183 can be taken as an elective course with an approval of the undergraduate director."
-       },
-       {
-        "type": "text",
-        "text": "Design Elective: One of the four concentration courses chosen must include at least one of the following design electives ECE 118, ECE 121, ECE 157 & ECE 157L, ECE167 and ECE 173. This course must be taken before the first capstone course ECE 129A."
+        "count": 1,
+        "label": "Design elective",
+        "notes": "This course must be taken before the first capstone course ECE 129A.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 121",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 157L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "ECE 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 173",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "all",
@@ -542,14 +557,10 @@
             "type": "course",
             "code": "PHYS 137",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193, and ECE 198 courses can be taken only once as an elective course."
            }
           ],
           "label": "Physics",
-          "notes": "[(ECE 130 and ECE 230), (ECE 141 and ECE 241), and (ECE 172 and ECE 221) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement."
+          "notes": "[(ECE 130 and ECE 230), (ECE 141 and ECE 241), and (ECE 172 and ECE 221) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193, and ECE 198 courses can be taken only once as an elective course."
          }
         ],
         "label": "Electronics/Optics Concentration Courses"
@@ -650,28 +661,21 @@
             "type": "course",
             "code": "CSE 150",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course."
            }
           ],
           "label": "Computer Science and Engineering",
-          "notes": "[(ECE 130 and ECE 230), (ECE 152 and ECE 252), (ECE 141 and ECE 241), and (ECE 153 and ECE 250) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. The senior-year curriculum enables students to pursue independent study with a faculty member. Electrical engineering students are encouraged to take advantage of the opportunity to work within a faculty member’s research group as part of their educational experience. Internship programs with local industry are also available."
+          "notes": "[(ECE 130 and ECE 230), (ECE 152 and ECE 252), (ECE 141 and ECE 241), and (ECE 153 and ECE 250) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. The senior-year curriculum enables students to pursue independent study with a faculty member. Electrical engineering students are encouraged to take advantage of the opportunity to work within a faculty member’s research group as part of their educational experience. Internship programs with local industry are also available. Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course."
          }
         ],
         "label": "Communications, Signals, Systems Concentration Courses"
        }
       ],
-      "label": "Electives"
+      "label": "Electives",
+      "notes": "Certain graduate-level courses as well as those courses taught in conjunction with graduate courses may also be used to fulfill an elective requirement as listed below. No course may be counted twice. ECE 183 can be taken as an elective course with an approval of the undergraduate director."
      },
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Students in all majors must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement is satisfied by completing the senior capstone course sequence:"
-       },
        {
         "type": "all",
         "items": [
@@ -710,13 +714,10 @@
           "type": "course",
           "code": "ECE 195",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "10 credits for the senior thesis course, ECE-195 \"> ECE 195, must be completed for this option."
          }
         ],
-        "label": "Or these two courses:"
+        "label": "Or these two courses:",
+        "notes": "10 credits for the senior thesis course, ECE-195 \"> ECE 195, must be completed for this option."
        }
       ],
       "label": "Disciplinary Communication (DC) Requirement"
@@ -725,16 +726,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "The senior comprehensive requirement for electrical engineering majors is in two parts: a project course and assessment options."
-       },
-       {
         "type": "all",
         "items": [
-         {
-          "type": "text",
-          "text": "These senior-level courses encompass an in-depth project, including analysis, design, testing, and documentation, requiring students to call upon knowledge acquired throughout their undergraduate studies. Students must complete one capstone design course that spans three quarters. Current course choices include the following:"
-         },
          {
           "type": "course",
           "code": "ECE 129A",
@@ -767,23 +760,21 @@
             "type": "course",
             "code": "ECE 195",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "10 credits for the senior thesis course, ECE 195, must be completed for this option."
            }
           ],
-          "label": "Or complete the following courses:"
+          "label": "Or complete the following courses:",
+          "notes": "10 credits for the senior thesis course, ECE 195, must be completed for this option."
          }
         ],
-        "label": "Project Course"
+        "label": "Project Course",
+        "notes": "These senior-level courses encompass an in-depth project, including analysis, design, testing, and documentation, requiring students to call upon knowledge acquired throughout their undergraduate studies. Students must complete one capstone design course that spans three quarters. Current course choices include the following:"
        },
        {
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electrical and Computer Engineering undergraduate committee and will include project report(s) and one- or two-page overview of the student’s contribution to the project(s). One of the reports has to be either capstone report (ECE 129A / ECE 129B / ECE 129C) or the student's senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society (specific topic will be provided by the Electrical and Computer Engineering Department)."
+          "text": "Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. One of the reports has to be either capstone report (ECE 129A / ECE 129B / ECE 129C) or the student's senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society.",
+          "type": "text"
          }
         ],
         "label": "Exit Requirement"

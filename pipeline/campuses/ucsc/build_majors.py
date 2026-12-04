@@ -196,6 +196,9 @@ def choice_of(text):
         "Two of the following", "Choose three courses from the list"    -> {"type": "choose", "count": N}
         "10 credits from the following"                                 -> {"type": "units", "units": 10}"""
     text = text.strip().rstrip(":. ")
+    # ("One course in each of the following subfields": one from each, so every group below.)
+    if re.match(r"(?i)^(?:plus\s+)?(?:one|a)\s+course\s+(?:in|from)\s+each\s+of\s+the\s+following\b", text):
+        return {"type": "all"}
     words = r"(?:plus\s+|and\s+|also\s+)?(?:choose|select|complete|take|students\s+must\s+(?:take|complete))?\s*"
     if re.match(r"(?i)^" + words + r"(?:all\s+(?:of\s+)?|each\s+of\s+)?the\s+following\b", text) or \
             re.match(r"(?i)^" + words + r"all\s+of\s+the\s+following\b", text):
@@ -313,7 +316,10 @@ def heading_group(row):
         found = re.search(r"(?i)\bfrom\s+(\w+)\s+of\s+the\b", text) or \
             re.match(r"(?i)^(?:plus\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:additional\s+|more\s+)?"
                      r"(?:[\w-]+\s+){0,4}?(?:courses?|classes|electives?)\b", text)
-        if found and count_of(found.group(1)):
+        # ("One course in each of the following subfields" is one from each: every group below.)
+        if re.search(r"(?i)\b(?:in|from)\s+each\b", text):
+            choice = {"type": "all"}
+        elif found and count_of(found.group(1)):
             choice = {"type": "choose", "count": count_of(found.group(1))}
     group = Group(row["level"], label, choice)
     hint = re.search(r"\((\w+)\s+(?:upper-division\s+|lower-division\s+)?(?:courses?|classes)\b", text, re.I)
@@ -461,6 +467,39 @@ def flattened(items, choice):
     return out
 
 
+def codes_in(node):
+    if node.get("type") == "course":
+        return {node["code"]}
+    return set().union(*[codes_in(i) for i in node.get("items") or []]) if node.get("items") else set()
+
+
+def without_lists_named_twice(node):
+    """A sentence translated into a choice ("Four of these:", "Complete two
+    courses from the following list") names the courses of the rows right
+    after it, which the converter also read as required. Those rows (courses,
+    or groups of them, every course of which the choice names) go: they are
+    the choice's own list."""
+    items = node.get("items")
+    if not items:
+        return node
+    kept = []
+    choice = None
+    for item in items:
+        if item.pop("_translated", False) and item.get("type") in ("choose", "units"):
+            choice = codes_in(item)
+            kept.append(item)
+            continue
+        codes = codes_in(item)
+        if choice and codes and codes <= choice and not item.get("_translated"):
+            continue
+        choice = None
+        kept.append(item)
+    node["items"] = kept
+    for item in kept:
+        without_lists_named_twice(item)
+    return node
+
+
 def davis_courses(items):
     """The courses in a list of nodes, flattened (for "(2 Courses)" headings
     over lists split by region)."""
@@ -560,6 +599,10 @@ def main():
     if os.path.exists(TRANSLATED):
         with open(TRANSLATED, encoding="utf-8") as f:
             hand = json.load(f)
+        # (Marks the choices made from sentences, for without_lists_named_twice.)
+        for entry in hand.values():
+            if entry["node"].get("type") in ("choose", "units"):
+                entry["node"]["_translated"] = True
     choices = {}
     if os.path.exists(SECTION_CHOICES):
         with open(SECTION_CHOICES, encoding="utf-8") as f:
@@ -600,7 +643,8 @@ def main():
             file_stem = shared.file_name(display)[:-5]
             kept = []
             for section in result["sections"]:
-                requirement = davis.with_translations(section["requirement"], catalog, hand, misses)
+                requirement = without_lists_named_twice(
+                    davis.with_translations(section["requirement"], catalog, hand, misses))
                 if requirement.get("type") == "note":
                     result["narrative"].append(requirement["text"])
                 elif requirement.get("type") != "drop":

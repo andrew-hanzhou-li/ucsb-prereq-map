@@ -123,13 +123,9 @@
           "type": "course",
           "code": "PHYS 5N",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "Students with no prior programming will take CSE 20 before CSE 30 and CSE 12. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30, and CSE 12."
          }
         ],
-        "notes": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C."
+        "notes": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C. Students with no prior programming will take CSE 20 before CSE 30 and CSE 12. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30, and CSE 12."
        },
        {
         "type": "choose",
@@ -163,14 +159,6 @@
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Core requirements:"
-       },
-       {
-        "type": "text",
-        "text": "(In addition to the core requirements students must complete the courses for one of the concentrations.)"
-       },
        {
         "type": "course",
         "code": "CSE 100",
@@ -233,7 +221,8 @@
         ]
        }
       ],
-      "label": "Upper-Division Courses"
+      "label": "Upper-Division Courses",
+      "notes": "(In addition to the core requirements students must complete the courses for one of the concentrations.)"
      },
      {
       "type": "all",
@@ -309,13 +298,10 @@
             "type": "course",
             "code": "CSE 195",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CSE 195 also requires the submission of an approved senior thesis."
            }
           ],
-          "label": "Or the following course"
+          "label": "Or the following course",
+          "notes": "CSE 195 also requires the submission of an approved senior thesis."
          },
          {
           "type": "all",
@@ -324,13 +310,10 @@
             "type": "course",
             "code": "ECE 118",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "May not also be used as a concentration elective."
            }
           ],
-          "label": "Or the following course"
+          "label": "Or the following course",
+          "notes": "May not also be used as a concentration elective."
          }
         ],
         "label": "Capstone Requirement",
@@ -348,10 +331,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "All students complete the core courses, disciplinary communication (DC), and comprehensive requirements listed above, In addition to these courses, students must complete all courses listed within their selected concentration below."
-     },
      {
       "type": "all",
       "items": [
@@ -399,9 +378,400 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
-        "label": "Plus one upper-division or graduate elective"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "expanded_from": "range",
+          "items": [
+           {
+            "type": "course",
+            "code": "CSE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 100L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 106",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 118",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 122",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 134",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 143",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 165",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 168",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 184",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 185C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 187",
+            "status": "active"
+           }
+          ],
+          "notes": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
+         },
+         {
+          "type": "course",
+          "code": "CSE 195",
+          "status": "active",
+          "notes": "Only if not used for the DC or capstone requirement."
+         },
+         {
+          "text": "Any course from the approved elective list for the computer engineering major.",
+          "type": "text"
+         }
+        ],
+        "label": "Plus one upper-division or graduate elective",
+        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
        }
       ],
       "label": "Computer Systems Concentration Requirements"
@@ -476,21 +846,405 @@
           "type": "course",
           "code": "ECE 173",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "Lecture-lab combinations count as one course."
-         },
-         {
-          "type": "text",
-          "text": "Note that CSE 122 or ECE 171 and ECE 171L cannot be used again here."
          }
-        ]
+        ],
+        "notes": "Lecture-lab combinations count as one course. Note that CSE 122 or ECE 171 and ECE 171L cannot be used again here."
        },
        {
-        "type": "text",
-        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
-        "label": "Plus one upper-division or graduate elective"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "expanded_from": "range",
+          "items": [
+           {
+            "type": "course",
+            "code": "CSE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 100L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 106",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 118",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 122",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 134",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 143",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 165",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 168",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 184",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 185C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 187",
+            "status": "active"
+           }
+          ],
+          "notes": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
+         },
+         {
+          "type": "course",
+          "code": "CSE 195",
+          "status": "active",
+          "notes": "Only if not used for the DC or capstone requirement."
+         },
+         {
+          "text": "Any course from the approved elective list for the computer engineering major.",
+          "type": "text"
+         }
+        ],
+        "label": "Plus one upper-division or graduate elective",
+        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
        }
       ],
       "label": "Digital Hardware Concentration Requirements"
@@ -519,9 +1273,416 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Either the lecture-lab combination of CSE 151 and CSE 151L, or any other upper division or graduate elective: Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
-        "label": "Plus one upper division or graduate elective"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CSE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151L",
+            "status": "active"
+           }
+          ],
+          "notes": "Either the lecture-lab combination of CSE 151 and CSE 151L, or any other upper division or graduate elective:"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "expanded_from": "range",
+          "items": [
+           {
+            "type": "course",
+            "code": "CSE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 100L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 106",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 118",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 122",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 134",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 143",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 165",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 168",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 184",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 185C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 187",
+            "status": "active"
+           }
+          ],
+          "notes": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
+         },
+         {
+          "type": "course",
+          "code": "CSE 195",
+          "status": "active",
+          "notes": "Only if not used for the DC or capstone requirement."
+         },
+         {
+          "text": "Any course from the approved elective list for the computer engineering major.",
+          "type": "text"
+         }
+        ],
+        "label": "Plus one upper division or graduate elective",
+        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
        }
       ],
       "label": "Networks Concentration Requirements"
@@ -556,9 +1717,400 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
-        "label": "Plus one upper-division or graduate elective"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "expanded_from": "range",
+          "items": [
+           {
+            "type": "course",
+            "code": "CSE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 100L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 101P",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 106",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 108C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 110B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 114B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 115D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 118",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 122",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 123B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 127B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 129C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 134",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 143",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 151L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 156L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 161L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 162L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 165",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 168",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 184",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 185C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CSE 187",
+            "status": "active"
+           }
+          ],
+          "notes": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
+         },
+         {
+          "type": "course",
+          "code": "CSE 195",
+          "status": "active",
+          "notes": "Only if not used for the DC or capstone requirement."
+         },
+         {
+          "text": "Any course from the approved elective list for the computer engineering major.",
+          "type": "text"
+         }
+        ],
+        "label": "Plus one upper-division or graduate elective",
+        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
        },
        {
         "type": "choose",
@@ -583,17 +2135,15 @@
           "type": "course",
           "code": "CSE 156L",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "CSE 156 and CSE 156L lecture-lab combination count as one course."
          }
-        ]
+        ],
+        "notes": "CSE 156 and CSE 156L lecture-lab combination count as one course."
        }
       ],
       "label": "System Programming Concentration Requirements"
      }
-    ]
+    ],
+    "notes": "All students complete the core courses, disciplinary communication (DC), and comprehensive requirements listed above, In addition to these courses, students must complete all courses listed within their selected concentration below."
    }
   }
  ],
@@ -654,12 +2204,62 @@
    "section": "Course Requirements (all concentrations)"
   },
   {
+   "code": "CSE 101M",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 101P",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 102",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 103",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 104",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 105",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 106",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 107",
    "status": "active",
    "section": "Course Requirements (all concentrations)"
   },
   {
+   "code": "CSE 108",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 108C",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 110A",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 110B",
    "status": "active",
    "section": "Concentration Courses"
   },
@@ -669,7 +2269,52 @@
    "section": "Concentration Courses"
   },
   {
+   "code": "CSE 112",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 113",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 114A",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 114B",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 115B",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 115C",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 115D",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 117",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 118",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 119",
    "status": "active",
    "section": "Concentration Courses"
   },
@@ -704,6 +2349,16 @@
    "section": "Concentration Courses"
   },
   {
+   "code": "CSE 127A",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 127B",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 129A",
    "status": "active",
    "section": "Course Requirements (all concentrations)"
@@ -724,12 +2379,77 @@
    "section": "Concentration Courses"
   },
   {
+   "code": "CSE 132",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 134",
    "status": "active",
    "section": "Concentration Courses"
   },
   {
+   "code": "CSE 136",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 138",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 140",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 142",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 143",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 144",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 145",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 146",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 150",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 151",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 151L",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 152",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 153",
    "status": "active",
    "section": "Concentration Courses"
   },
@@ -744,9 +2464,104 @@
    "section": "Concentration Courses"
   },
   {
+   "code": "CSE 157",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 160",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 161",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 161L",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 162",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 162L",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 163",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 164",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 165",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 167",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 168",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 180",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 181",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 182",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 183",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 184",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 185C",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
    "code": "CSE 185E",
    "status": "active",
    "section": "Course Requirements (all concentrations)"
+  },
+  {
+   "code": "CSE 186",
+   "status": "active",
+   "section": "Concentration Courses"
+  },
+  {
+   "code": "CSE 187",
+   "status": "active",
+   "section": "Concentration Courses"
   },
   {
    "code": "CSE 195",

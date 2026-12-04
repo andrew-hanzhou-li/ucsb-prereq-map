@@ -107,12 +107,9 @@
             "type": "course",
             "code": "MATH 20B",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "MATH 19A, MATH 19B: preferred"
            }
-          ]
+          ],
+          "notes": "MATH 19A, MATH 19B: preferred"
          }
         ]
        }
@@ -159,12 +156,9 @@
           "type": "course",
           "code": "METX 140",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "BME 105: strongly recommended"
          }
-        ]
+        ],
+        "notes": "BME 105: strongly recommended"
        }
       ],
       "label": "Genetics"
@@ -215,12 +209,9 @@
             "type": "course",
             "code": "STAT 131",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "STAT 131: see prerequisites."
            }
-          ]
+          ],
+          "notes": "STAT 131: see prerequisites."
          }
         ]
        }
@@ -247,38 +238,42 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Choose two or more electives to meet the requirement of 25 credits of upper-division credits:"
-     },
-     {
-      "type": "course",
-      "code": "BME 118",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BME 122H",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BME 130",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BME 132",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BME 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BME 175",
-      "status": "active"
+      "label": "Electives",
+      "notes": "Choose two or more electives to meet the requirement of 25 credits of upper-division credits.",
+      "type": "units",
+      "units": 25,
+      "items": [
+       {
+        "type": "course",
+        "code": "BME 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 122H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 175",
+        "status": "active"
+       }
+      ]
      }
     ]
    }

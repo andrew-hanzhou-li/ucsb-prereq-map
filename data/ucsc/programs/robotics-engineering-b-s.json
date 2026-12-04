@@ -65,10 +65,6 @@
       "status": "active"
      },
      {
-      "type": "text",
-      "text": "Students with no prior programming will take CSE 20 before CSE 30. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30."
-     },
-     {
       "type": "choose",
       "count": 1,
       "items": [
@@ -152,7 +148,7 @@
       "notes": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C."
      }
     ],
-    "notes": "Students who may have originally pursued another major should discuss with the Baskin Engineering Undergraduate Advising office whether or not already completed coursework may be substituted for one or more lower-division requirements."
+    "notes": "Students who may have originally pursued another major should discuss with the Baskin Engineering Undergraduate Advising office whether or not already completed coursework may be substituted for one or more lower-division requirements. Students with no prior programming will take CSE 20 before CSE 30. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30."
    }
   },
   {
@@ -406,12 +402,9 @@
           "type": "course",
           "code": "CSE 156L",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "Lecture and required concurrent lab course counts as one course."
          }
-        ]
+        ],
+        "notes": "Lecture and required concurrent lab course counts as one course."
        }
       ],
       "label": "Upper-Division and Graduate Elective"
@@ -424,10 +417,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "Students in all majors must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in robotics is satisfied by completing the senior capstone course sequence:"
-     },
      {
       "type": "all",
       "items": [
@@ -466,13 +455,10 @@
         "type": "course",
         "code": "ECE 195",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "10 credits for the senior thesis course, ECE-195 \"> ECE 195, must be completed for this option."
        }
       ],
-      "label": "Or these two courses:"
+      "label": "Or these two courses:",
+      "notes": "10 credits for the senior thesis course, ECE-195 \"> ECE 195, must be completed for this option."
      }
     ]
    }
@@ -482,10 +468,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "The senior comprehensive requirement for robotics engineering majors is in two parts: a project course and assessment options."
-     },
      {
       "type": "all",
       "items": [
@@ -527,13 +509,10 @@
           "type": "course",
           "code": "ECE 195",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "10 credits for the senior thesis course, ECE 195, must be completed for this option."
          }
         ],
-        "label": "or complete the following courses:"
+        "label": "or complete the following courses:",
+        "notes": "10 credits for the senior thesis course, ECE 195, must be completed for this option."
        }
       ],
       "label": "Capstone Requirement"
@@ -542,8 +521,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electrical and Computer Engineering undergraduate committee and will include two project reports and one- or two-page overview of the student’s contribution to the projects: ECE 118 and either the senior capstone report (ECE 129A / ECE 129B / ECE 129C) or the student’s senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society (specific topic will be provided by the Electrical and Computer Engineering Department)."
+        "text": "Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will include two project reports: ECE 118 and either the senior capstone report (ECE 129A / ECE 129B / ECE 129C) or the student's senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society.",
+        "type": "text"
        }
       ],
       "label": "Exit Requirement"

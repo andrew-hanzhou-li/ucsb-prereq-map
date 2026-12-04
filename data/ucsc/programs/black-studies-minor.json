@@ -31,11 +31,33 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Five upper-division courses from the General Electives list below. At least two of these electives must be CRES courses (i.e., under the CRES designation). Courses in the General Electives list that are cross-listed with a CRES course may also count toward the two required CRES courses."
-     },
-     {
-      "type": "all",
+      "count": 5,
+      "limits": [
+       {
+        "codes": [
+         "CRES 113",
+         "CRES 115",
+         "CRES 118",
+         "CRES 124",
+         "CRES 129",
+         "CRES 131",
+         "CRES 132",
+         "CRES 134",
+         "CRES 144",
+         "CRES 153",
+         "CRES 161",
+         "CRES 183",
+         "CRES 188B",
+         "CRES 190C",
+         "CRES 190D",
+         "CRES 190F",
+         "CRES 190W"
+        ],
+        "least": 2
+       }
+      ],
+      "notes": "Upper-division courses. At least two must be CRES courses; General Electives cross-listed with a CRES course also count toward the two.",
+      "type": "choose",
       "items": [
        {
         "type": "course",
@@ -407,8 +429,7 @@
         "code": "THEA 167",
         "status": "active"
        }
-      ],
-      "label": "General Electives"
+      ]
      }
     ]
    }

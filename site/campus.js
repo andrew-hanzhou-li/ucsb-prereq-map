@@ -38,7 +38,7 @@ const CAMPUSES = [
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "later" },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsb", name: "UC Santa Barbara", short: "Santa Barbara", terms: "Quarters", status: "ready" },
-  { id: "ucsc", name: "UC Santa Cruz", short: "Santa Cruz", terms: "Quarters", status: "later" },
+  { id: "ucsc", name: "UC Santa Cruz", short: "Santa Cruz", terms: "Quarters", status: "ready", hasData: true },
 ];
 
 // What differs between campuses in the site's words and links.
@@ -90,6 +90,13 @@ const CAMPUS_DETAILS = {
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "ECS 036A",
     examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
                ["psychology-ab", "Psychology (A.B.)"]],
+  },
+  ucsc: {
+    catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101",
+    examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
+               ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
   },
 };
 

@@ -221,10 +221,6 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students are required to complete the following upper-division courses:"
-     },
-     {
       "type": "all",
       "items": [
        {
@@ -236,13 +232,10 @@
         "type": "course",
         "code": "ENVS 100L",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "ENVS 100 and ENVS 100L are offered twice yearly during the winter and spring quarters."
        }
       ],
-      "label": "Both of the following courses:"
+      "label": "Both of the following courses:",
+      "notes": "ENVS 100 and ENVS 100L are offered twice yearly during the winter and spring quarters."
      },
      {
       "type": "choose",
@@ -327,17 +320,359 @@
       "label": "Plus four of the following environmental justice electives:"
      },
      {
-      "type": "text",
-      "text": "A list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog. A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website. Students take three, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A, ENVS 195A. Students cannot take both ENVS 183A and ENVS 195A. Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture. Among those four courses, at least one course must be from the list below of courses based in the natural sciences.",
-      "label": "Plus three additional upper-division electives:"
+      "type": "choose",
+      "count": 3,
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "expanded_from": "range",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 104L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 106A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 106M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 107A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 107B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 107C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 107D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 108L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 133B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 133C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 147",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 149",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 154",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 161A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 162L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 163L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 164",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 165",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 167L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 174",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 176",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 177",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 178",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 179",
+          "status": "active"
+         }
+        ],
+        "notes": "5-credit or more upper-division electives; ENVS 183A and ENVS 195A also count, but not both. Among the four elective courses (the environmental justice electives and these), at least one must be from the natural sciences list."
+       }
+      ],
+      "label": "Plus three additional upper-division electives:",
+      "notes": "A list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog. A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website."
      },
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Lecture/Lab combinations count as one course. Associated labs are required only when required by the lecture."
-       },
        {
         "type": "course",
         "code": "ENVS 104A",
@@ -514,7 +849,8 @@
         "status": "active"
        }
       ],
-      "label": "Natural sciences"
+      "label": "Natural sciences",
+      "notes": "Lecture/Lab combinations count as one course. Associated labs are required only when required by the lecture."
      }
     ]
    }
@@ -568,16 +904,9 @@
         "type": "course",
         "code": "ENVS 196G",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "ENVS 183B is taken after successfully completing ENVS 183A, and ENVS 195B is taken after successfully completing ENVS 195A."
-       },
-       {
-        "type": "text",
-        "text": "NRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu."
        }
-      ]
+      ],
+      "notes": "ENVS 183B is taken after successfully completing ENVS 183A, and ENVS 195B is taken after successfully completing ENVS 195A. NRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu."
      }
     ],
     "notes": "Students of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the environmental studies major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing."
@@ -588,10 +917,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "Before enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship options require careful planning, additional independent research, and at least a two-quarter commitment."
-     },
      {
       "type": "choose",
       "count": 1,
@@ -644,7 +969,7 @@
       ]
      }
     ],
-    "notes": "The senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in the senior comprehensive courses must be relevant to the field of global environmental justice."
+    "notes": "The senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in the senior comprehensive courses must be relevant to the field of global environmental justice. Before enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship options require careful planning, additional independent research, and at least a two-quarter commitment."
    }
   }
  ],
@@ -770,6 +1095,11 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 106M",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 107A",
    "status": "active",
    "section": "Upper-Division Courses"
@@ -785,12 +1115,42 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 107D",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 108",
    "status": "active",
    "section": "Upper-Division Courses"
   },
   {
    "code": "ENVS 108L",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 110",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 115A",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 115B",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 115C",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 115L",
    "status": "active",
    "section": "Upper-Division Courses"
   },
@@ -806,6 +1166,11 @@
   },
   {
    "code": "ENVS 123",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 124",
    "status": "active",
    "section": "Upper-Division Courses"
   },
@@ -840,12 +1205,27 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 133B",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 133C",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 135",
    "status": "active",
    "section": "Upper-Division Courses"
   },
   {
    "code": "ENVS 140",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 141",
    "status": "active",
    "section": "Upper-Division Courses"
   },
@@ -865,7 +1245,27 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 145",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 147",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 149",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 150",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 151",
    "status": "active",
    "section": "Upper-Division Courses"
   },
@@ -880,7 +1280,27 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 155",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 156",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 157",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 158",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 159",
    "status": "active",
    "section": "Upper-Division Courses"
   },
@@ -920,6 +1340,11 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 165",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 166",
    "status": "active",
    "section": "Upper-Division Courses"
@@ -950,6 +1375,11 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 171",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 172",
    "status": "active",
    "section": "Upper-Division Courses"
@@ -970,7 +1400,17 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "ENVS 177",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
    "code": "ENVS 178",
+   "status": "active",
+   "section": "Upper-Division Courses"
+  },
+  {
+   "code": "ENVS 179",
    "status": "active",
    "section": "Upper-Division Courses"
   },
