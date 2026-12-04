@@ -27,7 +27,8 @@ jobs:
             python tests/test_graph.py &&
             python tests/test_parser.py &&
             python tests/test_pipeline.py &&
-            python tests/test_ucsd.py
+            python tests/test_ucsd.py &&
+            python tests/test_ucd.py
           } 2>&1 | tee test-output.txt
 
       - name: Post the test summary

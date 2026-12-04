@@ -1,0 +1,2113 @@
+{
+ "about": [
+  "UC Davis prerequisite labels: each course's catalog 'Prerequisite(s):' line and its prerequisite tree in pipeline/notation.py's notation, written by hand from the line (two labelers each, disagreements settled by the labeling guide). The answers were generated with AI, not written by a person.",
+  "Each group has 67 random courses with prerequisite text ('random') and 33 from ECS, MAT, STA, ECN, PHY, CHE, BIS, EEC, PSC, MCB, NPB and EVE ('major'), seed 20261203.",
+  "Agreement: tuning 100/100, heldout 99/100, final 96/100. The two labelers are the same model with the same guide, so agreement is weaker evidence than two people would give.",
+  "Scores, each taken once before the reader was changed for that group: heldout 97/100 exactly right (99/100 course logic); final 92/100 exactly right (95/100 course logic; random 64/67, major 28/33). The final number is the one to quote; later scores are optimistic, since the misses were then fixed.",
+  "Settled: MUS 130M (an audition is @other, not a majors-only restriction); WFC 195 ('; or the equivalent of EVE 101, and consent' is one alternative to all before it); ENL 005P (the Entry Level Writing Requirement is @exam, as in tuning); CHN 132 (';' means and); MCB 197T ('completion of course to be tutored' names a kind of course: @other).",
+  "Rules: ';' joins; '; or X' is an alternative to everything before it; brackets group; a comma in brackets is 'and' unless the list ends ', or'; '(can be concurrent)' marks *; 'C- or better' marks the grade; advice ('recommended') isn't counted.",
+  "Corrected after the final score: MMI 192 (heldout) had 'approval of project' as @other; the final set's three courses with the same words have @consent, which the guide's 'instructor approval' supports. Made the same."
+ ],
+ "courses": [
+  {
+   "code": "CDM 099",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ANT 126A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANT 002 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "COM 112",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor, or upper-division standing",
+   "expected": "@consent | @standing"
+  },
+  {
+   "code": "ENL 166",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y",
+   "expected": "ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "EME 151",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EME 150A C- or better",
+   "expected": "EME 150A[C-]"
+  },
+  {
+   "code": "ENL 163",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y",
+   "expected": "ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "ART 142B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ART 008",
+   "expected": "ART 008"
+  },
+  {
+   "code": "MUS 110A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MUS 003A or MUS 006A or MUS 010 or MUS 010V ; or consent of instructor",
+   "expected": "@consent | MUS 003A | MUS 006A | MUS 010 | MUS 010V"
+  },
+  {
+   "code": "EXB 090C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EXB 099 (can be concurrent); Lower division standing in Exercise Biology or related biological science and consent of instructor; EXB 099 required concurrently",
+   "expected": "@consent & @standing & EXB 099*"
+  },
+  {
+   "code": "CDM 173",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CDM 072 or CDM 172 or CTS 172; or consent of instructor",
+   "expected": "@consent | CDM 072 | CDM 172 | CTS 172"
+  },
+  {
+   "code": "ATM 092",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor; lower division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "POL 106",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "POL 001 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "MST 199FA",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "HDE 135V",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "NPB 011 or NUT 010 or NUT 010V or NUT 010Y or SAS 013 or HDE 100A or HDE 100AV or HDE 100B or HDE 100BV or HDE 100C",
+   "expected": "HDE 100A | HDE 100AV | HDE 100B | HDE 100BV | HDE 100C | NPB 011 | NUT 010 | NUT 010V | NUT 010Y | SAS 013"
+  },
+  {
+   "code": "HMR 131",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Upper division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "SOC 124",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOC 001 , SOC 002 , or SOC 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "URD 003",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "URD 002 ; or consent of instructor",
+   "expected": "@consent | URD 002"
+  },
+  {
+   "code": "SAF 192",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor; upper division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "CHN 003",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHN 002 ; or placement exam or consent of instructor",
+   "expected": "@consent | @exam | CHN 002"
+  },
+  {
+   "code": "UWP 102H",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing",
+   "expected": "(COM 001[C-] | COM 002[C-] | COM 003[C-] | COM 004[C-] | ENL 003V[C-] | ENL 003[C-] | NAS 005V[C-] | NAS 005[C-] | UWP 001V[C-] | UWP 001Y[C-] | UWP 001[C-]) & @standing"
+  },
+  {
+   "code": "HDE 120",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "STA 013 or STA 013Y or STA 013V or STA 100 or EDU 114 or PSC 041 or PSC 041V or (SOC 046A, SOC 046B)",
+   "expected": "(SOC 046A & SOC 046B) | EDU 114 | PSC 041 | PSC 041V | STA 013 | STA 013V | STA 013Y | STA 100"
+  },
+  {
+   "code": "ENL 155A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y ; or the equivalent",
+   "expected": "@other | ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "MUS 131U",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EME 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENG 100 C- or better; ENG 102 C- or better; ENG 104 recommended",
+   "expected": "ENG 100[C-] & ENG 102[C-]"
+  },
+  {
+   "code": "MUS 156",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "MMI 194H",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MMI 199 ; consent of instructor",
+   "expected": "@consent & MMI 199"
+  },
+  {
+   "code": "CDM 176",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CDM 072 or CDM 172 or CTS 172; or consent of instructor. Recommended: CDM 173 , CDM 175 or CDM 177",
+   "expected": "@consent | CDM 072 | CDM 172 | CTS 172"
+  },
+  {
+   "code": "POL 140C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor; POL 002 recommended",
+   "expected": "@consent"
+  },
+  {
+   "code": "FST 114",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIS 103 ; MIC 102; or consent of instructor",
+   "expected": "(BIS 103 & MIC 102) | @consent"
+  },
+  {
+   "code": "ANS 141",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANS 115 ; ECN 001A and ECN 001B recommended",
+   "expected": "ANS 115"
+  },
+  {
+   "code": "FST 119",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIS 002A ; BIS 102 or BIS 102V ; consent of instructor",
+   "expected": "(BIS 102 | BIS 102V) & @consent & BIS 002A"
+  },
+  {
+   "code": "VEN 123",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHE 002C ; ( PLS 021 or PLS 021V ); ( CHE 008B or CHE 118B or CHE 128B )",
+   "expected": "(CHE 008B | CHE 118B | CHE 128B) & (PLS 021 | PLS 021V) & CHE 002C"
+  },
+  {
+   "code": "MGT 190",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( MGT 011A or MGT 011AV or MGT 011AY ); MGT 011B ; MGT 101",
+   "expected": "(MGT 011A | MGT 011AV | MGT 011AY) & MGT 011B & MGT 101"
+  },
+  {
+   "code": "IRE 194HB",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to majors of senior standing who qualify for Honors Program",
+   "expected": "@restriction"
+  },
+  {
+   "code": "ANS 150",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANS 002 or BIS 002B",
+   "expected": "ANS 002 | BIS 002B"
+  },
+  {
+   "code": "HUM 007",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfaction of Entry Level Writing Requirement (ELWR)",
+   "expected": "@exam"
+  },
+  {
+   "code": "AAS 115V",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Upper division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "NUT 105",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( BIS 103 or ABI 103 ); NUT 111AY ; or consent of instructor",
+   "expected": "((ABI 103 | BIS 103) & NUT 111AY) | @consent"
+  },
+  {
+   "code": "HIS 198",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor; upper division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "CMN 102",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "STA 013 or STA 013Y ; or equivalent of STA 013",
+   "expected": "@other | STA 013 | STA 013Y"
+  },
+  {
+   "code": "ENL 100NF",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENL 005F or ENL 005P or ENL 005NF ; and consent of instructor",
+   "expected": "(ENL 005F | ENL 005NF | ENL 005P) & @consent"
+  },
+  {
+   "code": "ENL 045",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( ENL 003 or ENL 003V ) or ( UWP 001 or UWP 001V or UWP 001Y ); or equivalent",
+   "expected": "@other | ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "NUT 114",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( ABI 102 or BIS 102 or BIS 102V ); ( ABI 103 or BIS 103 ); NUT 111AY ; NUT 111B",
+   "expected": "(ABI 102 | BIS 102 | BIS 102V) & (ABI 103 | BIS 103) & NUT 111AY & NUT 111B"
+  },
+  {
+   "code": "ECI 123",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Upper division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "EME 189H",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EPS 105",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GEL 060 or ( EPS 101 , EPS 101L )",
+   "expected": "(EPS 101 & EPS 101L) | GEL 060"
+  },
+  {
+   "code": "ECI 193A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECI 114 C- or better; ( ECI 115 C- or better or ECI 153 C- or better or MAT 118A C- or better); ( ECI 140CN C- or better or ( ECI 171 C- or better, ECI 171L C- or better) or ( ECI 130 C- or better, ECI 132 C- or better, ECI 134 C- or better) or ( ECI 130 C- or better, ECI 132 C- or better, ECI 135 C- or better) or ( ECI 130 C- or better, ECI 134 C- or better, ECI 135 C- or better) or ( ECI 161 C- or better, ECI 162 C- or better) or ( ECI 162 C- or better, ECI 163 C- or better) or ( ECI 163 C- or better, ECI 161 C- or better) or ( ECI 141 C- or better, ECI 141L C- or better)), ( UWP 101 or UWP 102E or UWP 102G or UWP 104A or UWP 104E or UWP 104T )",
+   "expected": "((ECI 130[C-] & ECI 132[C-] & ECI 134[C-]) | (ECI 130[C-] & ECI 132[C-] & ECI 135[C-]) | (ECI 130[C-] & ECI 134[C-] & ECI 135[C-]) | (ECI 141L[C-] & ECI 141[C-]) | (ECI 161[C-] & ECI 162[C-]) | (ECI 161[C-] & ECI 163[C-]) | (ECI 162[C-] & ECI 163[C-]) | (ECI 171L[C-] & ECI 171[C-]) | ECI 140CN[C-]) & (ECI 115[C-] | ECI 153[C-] | MAT 118A[C-]) & (UWP 101 | UWP 102E | UWP 102G | UWP 104A | UWP 104E | UWP 104T) & ECI 114[C-]"
+  },
+  {
+   "code": "GSW 146",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ARE 121",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECN 001A C- or better or ECN 001AY C- or better. or ECN 001AV C- or better",
+   "expected": "ECN 001AV[C-] | ECN 001AY[C-] | ECN 001A[C-]"
+  },
+  {
+   "code": "BIT 160",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( BIS 002A C- or better or BIO 002 C- or better); ( BIS 101 C- or better or BIS 101V C- or better or PLS 152 C- or better); or consent of instructor",
+   "expected": "((BIO 002[C-] | BIS 002A[C-]) & (BIS 101V[C-] | BIS 101[C-] | PLS 152[C-])) | @consent"
+  },
+  {
+   "code": "HEB 023",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "HEB 022 ; consent of instructor",
+   "expected": "@consent & HEB 022"
+  },
+  {
+   "code": "CRD 142",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOC 001 or SOC 001V or CRD 001 or CRD 002 or ANT 002",
+   "expected": "ANT 002 | CRD 001 | CRD 002 | SOC 001 | SOC 001V"
+  },
+  {
+   "code": "BIM 140L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIM 140 (can be concurrent); concurrent enrollment in BIM 140 required",
+   "expected": "BIM 140*"
+  },
+  {
+   "code": "UWP 102G",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing",
+   "expected": "(COM 001[C-] | COM 002[C-] | COM 003[C-] | COM 004[C-] | ENL 003V[C-] | ENL 003[C-] | NAS 005V[C-] | NAS 005[C-] | UWP 001V[C-] | UWP 001Y[C-] | UWP 001[C-]) & @standing"
+  },
+  {
+   "code": "ENL 105",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "( ENL 003 or ENL 003V ) or ( UWP 001 or UWP 001V or UWP 001Y ); or the equivalent",
+   "expected": "@other | ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "UWP 111B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfaction of the upper division writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "AST 010C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "High school algebra",
+   "expected": "@other"
+  },
+  {
+   "code": "PHI 134",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHI 112 or MAT 108 or MAT 108V ; or the equivalent",
+   "expected": "@other | MAT 108 | MAT 108V | PHI 112"
+  },
+  {
+   "code": "EPS 003L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GEL 003 or EPS 003 (can be concurrent)",
+   "expected": "EPS 003* | GEL 003"
+  },
+  {
+   "code": "CLA 105",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "A lower division Classics (CLA) course or consent of instructor",
+   "expected": "@consent | @other"
+  },
+  {
+   "code": "ENL 005F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Completion of Entry Level Writing Requirement (ELWR)",
+   "expected": "@exam"
+  },
+  {
+   "code": "STS 172",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CDM 072 or ENL 072 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "EMS 186B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EMS 186A",
+   "expected": "EMS 186A"
+  },
+  {
+   "code": "VME 125L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "VME 125 (can be concurrent); and consent of instructor",
+   "expected": "@consent & VME 125*"
+  },
+  {
+   "code": "PHI 135",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHI 012 or MAT 108 or MAT 108V or the equivalent",
+   "expected": "@other | MAT 108 | MAT 108V | PHI 012"
+  },
+  {
+   "code": "IST 090",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "IST 009 ; consent of instructor; completion of 45 units with a minimum GPA of 3.250",
+   "expected": "@consent & @standing & IST 009"
+  },
+  {
+   "code": "PLB 126",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIS 103 or BIS 105",
+   "expected": "BIS 103 | BIS 105"
+  },
+  {
+   "code": "BIS 027B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( BIS 027A C- or better or MAT 027A C- or better) or ( MAT 022A C- or better, ( MAT 022AL C- or better or ENG 006 C- or better or ECS 032A C- or better or ECS 032AV C- or better or ECS 036A C- or better or ECH 060 C- or better or EME 005 C- or better))",
+   "expected": "((ECH 060[C-] | ECS 032AV[C-] | ECS 032A[C-] | ECS 036A[C-] | EME 005[C-] | ENG 006[C-] | MAT 022AL[C-]) & MAT 022A[C-]) | BIS 027A[C-] | MAT 027A[C-]"
+  },
+  {
+   "code": "EEC 146B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EEC 146A",
+   "expected": "EEC 146A"
+  },
+  {
+   "code": "MCB 158",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Upper division standing in the biological sciences or a related discipline",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHY 152",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( PHY 009A C- or better or PHY 009HA C- or better); ( PHY 009B C- or better or PHY 009HC C- or better); ( PHY 009C C- or better or PHY 009HD C- or better); PHY 040 (can be concurrent); PHY 105A (can be concurrent); MAT 022B (can be concurrent); or consent of instructor",
+   "expected": "((PHY 009A[C-] | PHY 009HA[C-]) & (PHY 009B[C-] | PHY 009HC[C-]) & (PHY 009C[C-] | PHY 009HD[C-]) & MAT 022B* & PHY 040* & PHY 105A*) | @consent"
+  },
+  {
+   "code": "ECN 115BY",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( ECN 001A or ECN 001AY or ECN 001AV ); ( ECN 001B or ECN 001BV )",
+   "expected": "(ECN 001A | ECN 001AV | ECN 001AY) & (ECN 001B | ECN 001BV)"
+  },
+  {
+   "code": "MCB 191",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIS 102 (can be concurrent) or BIS 102V (can be concurrent); or consent of instructor",
+   "expected": "@consent | BIS 102* | BIS 102V*"
+  },
+  {
+   "code": "ECN 100AV",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( ECN 001A C- or better or ECN 001AV C- or better or ECN 001AY C- or better); ( ECN 001B C- or better or ECN 001BV C- or better); ((MAT 016A C- or better, MAT 016B C- or better, MAT 016C C- or better) or ( MAT 017A C- or better, MAT 017B C- or better) or ( MAT 019A C- or better, MAT 019B C- or better, MAT 019C C- or better) or ( MAT 021A C- or better, MAT 021B C- or better))",
+   "expected": "((MAT 016A[C-] & MAT 016B[C-] & MAT 016C[C-]) | (MAT 017A[C-] & MAT 017B[C-]) | (MAT 019A[C-] & MAT 019B[C-] & MAT 019C[C-]) | (MAT 021A[C-] & MAT 021B[C-])) & (ECN 001AV[C-] | ECN 001AY[C-] | ECN 001A[C-]) & (ECN 001BV[C-] | ECN 001B[C-])"
+  },
+  {
+   "code": "EEC 089E",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "MAT 194",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PSC 162",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V )",
+   "expected": "(PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "PSC 130",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V ); ( PSC 012Y or STA 013 or STA 013V or STA 013Y or STA 100 ); or consent of instructor",
+   "expected": "((PSC 001 | PSC 001V | PSC 001Y) & (PSC 012Y | STA 013 | STA 013V | STA 013Y | STA 100) & (PSC 041 | PSC 041V)) | @consent"
+  },
+  {
+   "code": "ECS 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( ECS 020 or MAT 108 or MAT 108V ); (ECS 010 or ECS 032A or ECS 032AV or ECS 030 or ECS 036A )",
+   "expected": "(ECS 010 | ECS 030 | ECS 032A | ECS 032AV | ECS 036A) & (ECS 020 | MAT 108 | MAT 108V)"
+  },
+  {
+   "code": "MCB 144",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( BIS 101 or BIS 101V ); ( BIS 102 or BIS 102V ); BIS 104",
+   "expected": "(BIS 101 | BIS 101V) & (BIS 102 | BIS 102V) & BIS 104"
+  },
+  {
+   "code": "EEC 145",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EEC 140A or EEC 140AV",
+   "expected": "EEC 140A | EEC 140AV"
+  },
+  {
+   "code": "NPB 109",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHY 007A ; PHY 007B ; NPB 101 or NPB 110C recommended; CHA 101 CHA 101L (same as EXB 106 EXB 106L ) or equivalent recommended",
+   "expected": "PHY 007A & PHY 007B"
+  },
+  {
+   "code": "ECS 115",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECS 032B or ECS 036C",
+   "expected": "ECS 032B | ECS 036C"
+  },
+  {
+   "code": "STA 108",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better",
+   "expected": "STA 013V[C-] | STA 013Y[C-] | STA 013[C-] | STA 032[C-] | STA 035B[C-] | STA 100[C-]"
+  },
+  {
+   "code": "STA 142B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "STA 141A C- or better; ( STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better); ( MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better; STA 131A or MAT 135A preferred; MAT 167 recommended",
+   "expected": "(MAT 022A[C-] | MAT 027A[C-] | MAT 067[C-]) & (MAT 135A[C-] | STA 130A[C-] | STA 131A[C-]) & STA 141A[C-]"
+  },
+  {
+   "code": "PSC 185",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V ); upper division standing or consent of instructor",
+   "expected": "(@consent | @standing) & (PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "EEC 119B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EEC 119A",
+   "expected": "EEC 119A"
+  },
+  {
+   "code": "STA 144",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( STA 130B or STA 131B ) or ( STA 106 , STA 108 )",
+   "expected": "(STA 106 & STA 108) | STA 130B | STA 131B"
+  },
+  {
+   "code": "MCB 124",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( BIS 102 C- or better or BIS 102 C- or better); ( BIS 101 or BIS 101V )",
+   "expected": "(BIS 101 | BIS 101V) & BIS 102[C-]"
+  },
+  {
+   "code": "MAT 111",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MAT 127A or MAT 067 or MAT 108 or MAT 108V or MAT 114 or MAT 115A or MAT 141 or MAT 145 ; 8 units of upper division Mathematics",
+   "expected": "(MAT 067 | MAT 108 | MAT 108V | MAT 114 | MAT 115A | MAT 127A | MAT 141 | MAT 145) & @other"
+  },
+  {
+   "code": "CHE 121",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CHE 110B",
+   "expected": "CHE 110B"
+  },
+  {
+   "code": "BIS 099",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor; lower division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "CHE 110C",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CHE 110B",
+   "expected": "CHE 110B"
+  },
+  {
+   "code": "ECS 154B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECS 154A or EEC 170 or EEC 180A",
+   "expected": "ECS 154A | EEC 170 | EEC 180A"
+  },
+  {
+   "code": "EEC 089A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ECN 098",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EEC 189E",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EVE 125",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIS 002B ; MAT 017A or MAT 016A or MAT 021A or MAT 019A ; STA 100 recommended; some familiarity with data analysis (e.g., high school or university classes in statistics, experience analyzing data in lab classes or independent research) highly encouraged",
+   "expected": "(MAT 016A | MAT 017A | MAT 019A | MAT 021A) & BIS 002B"
+  },
+  {
+   "code": "PSC 152",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V )",
+   "expected": "(PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "NPB 090F",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Lower division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "ANT 092",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ARE 176",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ARE 100A C- or better or ECN 100A C- or better or ECN 100AV C- or better or ECN 100 C- or better",
+   "expected": "ARE 100A[C-] | ECN 100AV[C-] | ECN 100A[C-] | ECN 100[C-]"
+  },
+  {
+   "code": "NAS 099",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "AMS 098",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "JPN 197T",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of Department Chairperson",
+   "expected": "@consent"
+  },
+  {
+   "code": "GSW 174",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( GSW 050 C- or better or GSW 050V C- or better); GSW 070 C- or better; or consent of instructor",
+   "expected": "((GSW 050V[C-] | GSW 050[C-]) & GSW 070[C-]) | @consent"
+  },
+  {
+   "code": "BIM 144",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHY 009B ; ( MAT 022B or MAT 027B or BIS 027B ); or consent of instructor; BIM 108 or equivalent helpful",
+   "expected": "((BIS 027B | MAT 022B | MAT 027B) & PHY 009B) | @consent"
+  },
+  {
+   "code": "ART 113",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Upper division standing in Art Studio, Theater and Dance, Design, Technocultural Studies, or Music",
+   "expected": "@standing"
+  },
+  {
+   "code": "POL 179",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor; POL 002 recommended",
+   "expected": "@consent"
+  },
+  {
+   "code": "AAS 150B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Upper division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "DRA 160B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DRA 160A ; and consent of instructor",
+   "expected": "@consent & DRA 160A"
+  },
+  {
+   "code": "PHI 109",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "One course in Philosophy or a social science recommended",
+   "expected": "-"
+  },
+  {
+   "code": "FST 117",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "STA 013 or STA 013V or STA 013Y",
+   "expected": "STA 013 | STA 013V | STA 013Y"
+  },
+  {
+   "code": "LAT 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LAT 100 ; or equivalent",
+   "expected": "@other | LAT 100"
+  },
+  {
+   "code": "CHA 103",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHA 101 ; or consent of instructor",
+   "expected": "@consent | CHA 101"
+  },
+  {
+   "code": "DRA 198",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "GRK 100",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "GRK 003 ; or equivalent",
+   "expected": "@other | GRK 003"
+  },
+  {
+   "code": "FST 100B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FST 100A ; CHE 008B ; and consent of instructor",
+   "expected": "@consent & CHE 008B & FST 100A"
+  },
+  {
+   "code": "PLS 105",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHE 008B ; ( PLS 002 or BIS 002B or BIS 002C )",
+   "expected": "(BIS 002B | BIS 002C | PLS 002) & CHE 008B"
+  },
+  {
+   "code": "PHI 170",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHI 022 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "CLA 101C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "A lower division Classics (CLA) course or consent of instructor",
+   "expected": "@consent | @other"
+  },
+  {
+   "code": "LAT 124",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LAT 100 (can be concurrent); or consent of instructor",
+   "expected": "@consent | LAT 100*"
+  },
+  {
+   "code": "SOC 161",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC 001 , SOC 002 , or SOC 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "STS 164",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "STS 001 or ENL 003 or ENL 003V ; or equivalent",
+   "expected": "@other | ENL 003 | ENL 003V | STS 001"
+  },
+  {
+   "code": "ENL 100F",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENL 005F or ENL 005P ; ENL 005NF ; and consent of instructor",
+   "expected": "(ENL 005F | ENL 005P) & @consent & ENL 005NF"
+  },
+  {
+   "code": "MMI 192",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Upper division standing; approval of project prior to period of internship",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "DES 191A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DES 014 ; DES 015 ; and consent of instructor; upper division standing",
+   "expected": "@consent & @standing & DES 014 & DES 015"
+  },
+  {
+   "code": "ARE 194HA",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ARE 100B C- or better; ARE 106 C- or better; ARE 155 C- or better; consent of instructor; application required",
+   "expected": "@consent & @other & ARE 100B[C-] & ARE 106[C-] & ARE 155[C-]"
+  },
+  {
+   "code": "CMN 189A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( CMN 101 or CMN 101V or CMN 101Y ); CMN 102 ; ( CMN 136 or CMN 136V ); and consent of instructor",
+   "expected": "(CMN 101 | CMN 101V | CMN 101Y) & (CMN 136 | CMN 136V) & @consent & CMN 102"
+  },
+  {
+   "code": "ANS 192",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor; completion of 84 units",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "MUS 130M",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor; admission by audition",
+   "expected": "@consent & @other"
+  },
+  {
+   "code": "CDM 166",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CDM 001 ; or consent of instructor",
+   "expected": "@consent | CDM 001"
+  },
+  {
+   "code": "CMN 180",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( CMN 101 or CMN 101V or CMN 101Y ); CMN 102 ; or a research methods course equivalent to CMN 102",
+   "expected": "((CMN 101 | CMN 101V | CMN 101Y) & CMN 102) | @other"
+  },
+  {
+   "code": "EPS 102L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( GEL 050 or EPS 050 ); ( GEL 050L or EPS 050L ); ( PHY 007A or PHY 009A or PHY 009HA ); ( GEL 101 or EPS 102 (can be concurrent))",
+   "expected": "(EPS 050 | GEL 050) & (EPS 050L | GEL 050L) & (EPS 102* | GEL 101) & (PHY 007A | PHY 009A | PHY 009HA)"
+  },
+  {
+   "code": "SPA 199FB",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SPA 199FA ; consent of instructor",
+   "expected": "@consent & SPA 199FA"
+  },
+  {
+   "code": "DES 191D",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DES 014 ; DES 015 ; and consent of instructor; upper division standing",
+   "expected": "@consent & @standing & DES 014 & DES 015"
+  },
+  {
+   "code": "ENL 106",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or LIN 001 or LIN 001Y or UWP 001 or UWP 001V or UWP 001Y ; or consent of instructor",
+   "expected": "@consent | ENL 003 | ENL 003V | LIN 001 | LIN 001Y | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "SOC 104",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC 001 , SOC 002 , SOC 003 , or SOC 004 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "DER 192",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Upper division standing or consent of instructor",
+   "expected": "@consent | @standing"
+  },
+  {
+   "code": "DES 185",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DES 001 ; ( DES 014 or DES 021 ); DES 015 ; DES 016 ; or consent of instructor; DES 051 or DES 150A recommended",
+   "expected": "((DES 014 | DES 021) & DES 001 & DES 015 & DES 016) | @consent"
+  },
+  {
+   "code": "VEN 114",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIS 103 ; MIC 102; or consent of instructor",
+   "expected": "(BIS 103 & MIC 102) | @consent"
+  },
+  {
+   "code": "SPH 092",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor; lower division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "NUT 141",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ABI 103 ; ( NUT 115 or NUT 116A or NUT 116B ); or consent of instructor",
+   "expected": "((NUT 115 | NUT 116A | NUT 116B) & ABI 103) | @consent"
+  },
+  {
+   "code": "BCM 198",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "CRD 162",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CRD 001 or SOC 001 or SOC 001V or ANT 001 or ANT 001Y; upper division standing recommended",
+   "expected": "ANT 001 | ANT 001Y | CRD 001 | SOC 001 | SOC 001V"
+  },
+  {
+   "code": "AHI 194HA",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor; a minimum GPA of 3.7 and completion of one undergraduate seminar in Art History ( AHI 190A -L)",
+   "expected": "@consent & @other"
+  },
+  {
+   "code": "NUT 117",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "NUT 111AY ; NUT 111B ; NUT 112 ; ( ABI 102 or BIS 102 or BIS 102V ); ( ABI 103 or BIS 103 ); MCB 120L or other laboratory course in biochemistry is recommended",
+   "expected": "(ABI 102 | BIS 102 | BIS 102V) & (ABI 103 | BIS 103) & NUT 111AY & NUT 111B & NUT 112"
+  },
+  {
+   "code": "CDM 107",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ENT 110",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( STA 013 or STA 013V or STA 013Y or STA 100 C- or better); BIS 002B C- or better; or consent of instructor",
+   "expected": "((STA 013 | STA 013V | STA 013Y | STA 100[C-]) & BIS 002B[C-]) | @consent"
+  },
+  {
+   "code": "DRA 140B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DRA 140A",
+   "expected": "DRA 140A"
+  },
+  {
+   "code": "EPS 109L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( GEL 050L or EPS 050L ); ( GEL 109 or EPS 109 (can be concurrent))",
+   "expected": "(EPS 050L | GEL 050L) & (EPS 109* | GEL 109)"
+  },
+  {
+   "code": "ECI 138",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENG 104 C- or better or ENG 104V C- or better",
+   "expected": "ENG 104V[C-] | ENG 104[C-]"
+  },
+  {
+   "code": "PLB 111D",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PLB 111 required concurrently",
+   "expected": "PLB 111*"
+  },
+  {
+   "code": "MSC 142",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MSC 141 ; or consent of instructor; upper division standing",
+   "expected": "(@consent | MSC 141) & @standing"
+  },
+  {
+   "code": "FST 104L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( BIS 002A or BIO 002 ); BIS 103 ; FST 104",
+   "expected": "(BIO 002 | BIS 002A) & BIS 103 & FST 104"
+  },
+  {
+   "code": "SOC 135",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC 001 , SOC 002 , or SOC 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "LIN 099",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "HDE 135",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "NPB 011 or NUT 010 or NUT 010V or NUT 010Y or SAS 013 or HDE 100A or HDE 100AV or HDE 100B or HDE 100BV or HDE 100C",
+   "expected": "HDE 100A | HDE 100AV | HDE 100B | HDE 100BV | HDE 100C | NPB 011 | NUT 010 | NUT 010V | NUT 010Y | SAS 013"
+  },
+  {
+   "code": "LAT 108",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LAT 100 ; or consent of instructor",
+   "expected": "@consent | LAT 100"
+  },
+  {
+   "code": "ENL 185B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y or COM 001 or COM 002 or COM 003 or COM 004 or NAS 005",
+   "expected": "COM 001 | COM 002 | COM 003 | COM 004 | ENL 003 | ENL 003V | NAS 005 | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "COM 168B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "VEN 101C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "VEN 002",
+   "expected": "VEN 002"
+  },
+  {
+   "code": "ESP 178",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "STA 103 or STA 100 or STA 108 or SOC 106 or ARE 106 ; or the equivalent",
+   "expected": "@other | ARE 106 | SOC 106 | STA 100 | STA 103 | STA 108"
+  },
+  {
+   "code": "ESP 100",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "( BIS 002A , BIS 002B , BIS 002C ); (MAT 016A or MAT 017A or MAT 021A ); (MAT 016B or MAT 017B or MAT 021B ); STA 013 recommended",
+   "expected": "(MAT 016A | MAT 017A | MAT 021A) & (MAT 016B | MAT 017B | MAT 021B) & BIS 002A & BIS 002B & BIS 002C"
+  },
+  {
+   "code": "ECH 157",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECH 140",
+   "expected": "ECH 140"
+  },
+  {
+   "code": "SPA 198F",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PLS 100CL",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PLS 100C (can be concurrent)",
+   "expected": "PLS 100C*"
+  },
+  {
+   "code": "CHE 098",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIS 011L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHY 110L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHY 040 C- or better; ( PHY 045 C- or better or ECS 032C C- or better or ECS 036B C- or better); PHY 110A C- or better; PHY 110B (can be concurrent); or consent of instructor",
+   "expected": "((ECS 032C[C-] | ECS 036B[C-] | PHY 045[C-]) & PHY 040[C-] & PHY 110A[C-] & PHY 110B*) | @consent"
+  },
+  {
+   "code": "NPB 100L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "NPB 100 (can be concurrent) or NPB 110B (can be concurrent)",
+   "expected": "NPB 100* | NPB 110B*"
+  },
+  {
+   "code": "STA 130A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(MAT 016C C- or better or MAT 017C C- or better or MAT 019C C- or better or MAT 021C C- or better); ( STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better)",
+   "expected": "(MAT 016C[C-] | MAT 017C[C-] | MAT 019C[C-] | MAT 021C[C-]) & (STA 013V[C-] | STA 013Y[C-] | STA 013[C-] | STA 032[C-] | STA 035B[C-] | STA 100[C-])"
+  },
+  {
+   "code": "NPB 197T",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor; upper division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "NPB 101",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( BIO 002 or BIS 002A ); ( CHE 002B or CHE 002BH ); or consent of instructor; PHY 001B or PHY 007C strongly recommended",
+   "expected": "((BIO 002 | BIS 002A) & (CHE 002B | CHE 002BH)) | @consent"
+  },
+  {
+   "code": "EEC 175B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "EEC 175A",
+   "expected": "EEC 175A"
+  },
+  {
+   "code": "PHY 116B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHY 009C or PHY 009HD ; or consent of instructor",
+   "expected": "@consent | PHY 009C | PHY 009HD"
+  },
+  {
+   "code": "NPB 106",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( NPB 110A or NPB 100 or NPB 101 or NPB 101V or NPB 102 ); NPB 199 ; and consent of instructor",
+   "expected": "(NPB 100 | NPB 101 | NPB 101V | NPB 102 | NPB 110A) & @consent & NPB 199"
+  },
+  {
+   "code": "ECN 110BY",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( ECN 001A or ECN 001AV or ECN 001AY ); ( ECN 001B or ECN 001BV )",
+   "expected": "(ECN 001A | ECN 001AV | ECN 001AY) & (ECN 001B | ECN 001BV)"
+  },
+  {
+   "code": "EEC 189C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "MAT 089",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "High school mathematics through precalculus",
+   "expected": "@other"
+  },
+  {
+   "code": "EVE 113",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( BIO 001 , BIO 002 ) or ( BIS 002B , BIS 002A ); BIO 001L and BIO 002L recommended; or consent of instructor",
+   "expected": "(BIO 001 & BIO 002) | (BIS 002A & BIS 002B) | @consent"
+  },
+  {
+   "code": "PSC 140Y",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V )",
+   "expected": "(PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "MCB 198",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PSC 120",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSC 100 and/or PSC 101 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "STA 035C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "STA 035B C- or better; (MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better)",
+   "expected": "(MAT 016B[C-] | MAT 017B[C-] | MAT 019B[C-] | MAT 021B[C-]) & STA 035B[C-]"
+  },
+  {
+   "code": "STA 194HA",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Senior qualifying for honors",
+   "expected": "@restriction"
+  },
+  {
+   "code": "CHE 118C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHE 118B or ( CHE 128B , CHE 129A )",
+   "expected": "(CHE 128B & CHE 129A) | CHE 118B"
+  },
+  {
+   "code": "PSC 126",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V ); PSC 101 recommended",
+   "expected": "(PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "PHY 009HB",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHY 009HA C- or better or PHY 009A B- or better; MAT 021C (can be concurrent) or MAT 021CH (can be concurrent)",
+   "expected": "(MAT 021C* | MAT 021CH*) & (PHY 009A[B-] | PHY 009HA[C-])"
+  },
+  {
+   "code": "STA 131C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "STA 131B C- or better",
+   "expected": "STA 131B[C-]"
+  },
+  {
+   "code": "MAT 021AH",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "A Precalculus Diagnostic Examination score significantly higher than the minimum for MAT 021A is required",
+   "expected": "@exam"
+  },
+  {
+   "code": "PSC 100",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ); ( PSC 041 or PSC 041V )",
+   "expected": "(PSC 001 | PSC 001V | PSC 001Y) & (PSC 041 | PSC 041V)"
+  },
+  {
+   "code": "CHE 124A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHE 002C or CHE 002CH or CHE 004C",
+   "expected": "CHE 002C | CHE 002CH | CHE 004C"
+  },
+  {
+   "code": "ECS 140B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECS 140A",
+   "expected": "ECS 140A"
+  },
+  {
+   "code": "MAT 021A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Two years of high school algebra, plane geometry, plane trigonometry, and analytical geometry, and satisfying the Mathematics Placement Requirement",
+   "expected": "@exam & @other"
+  },
+  {
+   "code": "ECN 125",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECN 100 or ECN 100A or ECN 100AV or ARE 100A ; consent of instructor",
+   "expected": "(ARE 100A | ECN 100 | ECN 100A | ECN 100AV) & @consent"
+  },
+  {
+   "code": "ECS 179",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECS 032B or ECS 036C ; extensive programming experience recommended",
+   "expected": "ECS 032B | ECS 036C"
+  },
+  {
+   "code": "ECS 189G",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EEC 134A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "EEC 130B or EEC 110B or EEC 150A",
+   "expected": "EEC 110B | EEC 130B | EEC 150A"
+  },
+  {
+   "code": "ECN 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "( ECN 001A or ECN 001AY or ECN 001AV ); ( ECN 001B or ECN 001BV ); or consent of instructor",
+   "expected": "((ECN 001A | ECN 001AV | ECN 001AY) & (ECN 001B | ECN 001BV)) | @consent"
+  },
+  {
+   "code": "PLB 112",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "( BIS 002A , BIS 002B , BIS 002C ); ( CHE 008B or CHE 118B ); ( BIS 101 or BIS 101V )",
+   "expected": "(BIS 101 | BIS 101V) & (CHE 008B | CHE 118B) & BIS 002A & BIS 002B & BIS 002C"
+  },
+  {
+   "code": "ANS 160A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "NPB 121 (can be concurrent); ( ANS 104 (can be concurrent) or NPB 102 (can be concurrent))",
+   "expected": "(ANS 104* | NPB 102*) & NPB 121*"
+  },
+  {
+   "code": "ARE 172",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ARE 171 C- or better; ARE 106 C- or better; ( MGT 011A C- or better or MGT 011AV C- or better or MGT 011AY C- or better); MGT 011B C- or better",
+   "expected": "(MGT 011AV[C-] | MGT 011AY[C-] | MGT 011A[C-]) & ARE 106[C-] & ARE 171[C-] & MGT 011B[C-]"
+  },
+  {
+   "code": "STS 121",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANT 002 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "PHR 192",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Upper division standing; approval of project prior to period of internship",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "MGT 143",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MGT 120 C- or better; MGT 140 C- or better; STA 103 C- or better",
+   "expected": "MGT 120[C-] & MGT 140[C-] & STA 103[C-]"
+  },
+  {
+   "code": "JPN 112",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "JPN 111 C- or better; or the equivalent language proficiency",
+   "expected": "@other | JPN 111[C-]"
+  },
+  {
+   "code": "ANT 104N",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANT 002 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "CHN 001CN",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Placement exam or consent of instructor",
+   "expected": "@consent | @exam"
+  },
+  {
+   "code": "ATM 124",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ATM 060",
+   "expected": "ATM 060"
+  },
+  {
+   "code": "ESM 198F",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ARE 100A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "( ECN 001A C- or better or ECN 001AY C- or better or ECN 001AV C- or better); ( ECN 001B C- or better or ECN 001BV C- or better); (( MAT 019A C- or better, MAT 019B C- or better, MAT 019C C- or better) or ( MAT 017A C- or better, MAT 017B C- or better) or ( MAT 021A C- or better, MAT 021B C- or better))",
+   "expected": "((MAT 017A[C-] & MAT 017B[C-]) | (MAT 019A[C-] & MAT 019B[C-] & MAT 019C[C-]) | (MAT 021A[C-] & MAT 021B[C-])) & (ECN 001AV[C-] | ECN 001AY[C-] | ECN 001A[C-]) & (ECN 001BV[C-] | ECN 001B[C-])"
+  },
+  {
+   "code": "WFC 120",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "( BIS 002A or BIO 002 ); ( BIS 002B or BIO 001 ); ( BIS 002C or BIO 003 ); upper division ecology course recommended",
+   "expected": "(BIO 001 | BIS 002B) & (BIO 002 | BIS 002A) & (BIO 003 | BIS 002C)"
+  },
+  {
+   "code": "ITA 008AS",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ITA 003 or ITA 003S or ITA 003Y ; or the equivalent",
+   "expected": "@other | ITA 003 | ITA 003S | ITA 003Y"
+  },
+  {
+   "code": "RST 144",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "RST 021 or RST 040",
+   "expected": "RST 021 | RST 040"
+  },
+  {
+   "code": "ANT 177",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANT 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "CDM 197T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor. Consent of Department Chair",
+   "expected": "@consent"
+  },
+  {
+   "code": "OBG 198",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ANT 184",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANT 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "LIN 103A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LIN 001 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "ENL 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y ; or the equivalent",
+   "expected": "@other | ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "LAT 105",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LAT 100 ; or consent of instructor",
+   "expected": "@consent | LAT 100"
+  },
+  {
+   "code": "HDE 112",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "HDE 100A or HDE 100AV or HDE 100B or HDE 100BV or HDE 100C",
+   "expected": "HDE 100A | HDE 100AV | HDE 100B | HDE 100BV | HDE 100C"
+  },
+  {
+   "code": "EXB 190C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "EXB 099 (can be concurrent); upper division standing in Exercise Biology or related biological science and consent of instructor; EXB 199 required concurrently",
+   "expected": "@consent & @standing & EXB 099* & EXB 199*"
+  },
+  {
+   "code": "ECI 092",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Lower division standing; approval of project prior to period of internship",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "MST 189",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MST 020A or MST 020B ; or consent of instructor",
+   "expected": "@consent | MST 020A | MST 020B"
+  },
+  {
+   "code": "AHI 190C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Upper division standing; significant training in Art History recommended; or consent of instructor",
+   "expected": "@consent | @standing"
+  },
+  {
+   "code": "CMN 099",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "WFC 195",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "( WFC 110L or WFC 111L or WFC 120L ); ( WFC 121 or WFC 130 ); EVE 101 ; or the equivalent of EVE 101 , and consent of instructor",
+   "expected": "((WFC 110L | WFC 111L | WFC 120L) & (WFC 121 | WFC 130) & EVE 101) | (@consent & @other)"
+  },
+  {
+   "code": "MMG 197T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor; upper division standing",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "POR 021",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "POR 003",
+   "expected": "POR 003"
+  },
+  {
+   "code": "ANG 185",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIS 002A ; BIS 002B ; BIS 002C",
+   "expected": "BIS 002A & BIS 002B & BIS 002C"
+  },
+  {
+   "code": "CHI 171",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHI 070 ; and consent of instructor",
+   "expected": "@consent & CHI 070"
+  },
+  {
+   "code": "CLA 174",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "A lower division Classics (CLA) course or consent of instructor",
+   "expected": "@consent | @other"
+  },
+  {
+   "code": "ENT 153",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIS 002A ; BIS 002B ; or consent of instructor; upper division standing in one of the biological sciences",
+   "expected": "((BIS 002A & BIS 002B) | @consent) & @standing"
+  },
+  {
+   "code": "BIM 116",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIS 002A C- or better; BIM 020 C- or better; ( MAT 022B or MAT 027B or BIS 027B ); PHY 009C recommended",
+   "expected": "(BIS 027B | MAT 022B | MAT 027B) & BIM 020[C-] & BIS 002A[C-]"
+  },
+  {
+   "code": "JPN 132",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "JPN 113 ; or equivalent language proficiency, or consent of instructor",
+   "expected": "@consent | @other | JPN 113"
+  },
+  {
+   "code": "PER 122",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PER 023 ; or consent of instructor",
+   "expected": "@consent | PER 023"
+  },
+  {
+   "code": "OBG 199",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PER 197T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PER 023 B or better; consent of Program Director required",
+   "expected": "@consent & PER 023[B]"
+  },
+  {
+   "code": "PLB 119",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(BIS 001A, BIS 001B, BIS 001C) or ( BIS 002A , BIS 002B , BIS 002C ); introductory statistics recommended",
+   "expected": "(BIS 001A & BIS 001B & BIS 001C) | (BIS 002A & BIS 002B & BIS 002C)"
+  },
+  {
+   "code": "DRA 043B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "DRA 043A ; or consent of instructor",
+   "expected": "@consent | DRA 043A"
+  },
+  {
+   "code": "MUS 129C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MUS 003A or MUS 006A or MUS 010 or MUS 010V or MUS 011 or MUS 011V or MUS 028 ; or consent of instructor",
+   "expected": "@consent | MUS 003A | MUS 006A | MUS 010 | MUS 010V | MUS 011 | MUS 011V | MUS 028"
+  },
+  {
+   "code": "ENL 005P",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Completion of Entry Level Writing Requirement (ELWR)",
+   "expected": "@exam"
+  },
+  {
+   "code": "PHI 178",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor; one upper division course in Philosophy recommended",
+   "expected": "@consent"
+  },
+  {
+   "code": "LED 161",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LED 160 or LDA 160; or consent of instructor",
+   "expected": "@consent | LDA 160 | LED 160"
+  },
+  {
+   "code": "SAS 012",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "High school biology",
+   "expected": "@other"
+  },
+  {
+   "code": "AAS 175A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "AAS 050 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "CHN 132",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHN 111 ; consent of instructor, or equivalent language proficiency",
+   "expected": "(@consent | @other) & CHN 111"
+  },
+  {
+   "code": "ANT 133",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANT 002 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "BIT 099",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "LAT 002R",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LAT 001 ; or consent of instructor",
+   "expected": "@consent | LAT 001"
+  },
+  {
+   "code": "FST 110",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PHY 007A ; PHY 007B ; PHY 007C (can be concurrent); (MAT 016C or MAT 017C or MAT 021C )",
+   "expected": "(MAT 016C | MAT 017C | MAT 021C) & PHY 007A & PHY 007B & PHY 007C*"
+  },
+  {
+   "code": "MGT 160",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "( MGT 011A or MGT 011AV or MGT 011AY ); ( STA 013 or STA 013Y )",
+   "expected": "(MGT 011A | MGT 011AV | MGT 011AY) & (STA 013 | STA 013Y)"
+  },
+  {
+   "code": "ARB 097T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ARB 023 B or better; consent of Program Director required",
+   "expected": "@consent & ARB 023[B]"
+  },
+  {
+   "code": "ENG 011A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "UWP 104F",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing",
+   "expected": "(COM 001[C-] | COM 002[C-] | COM 003[C-] | COM 004[C-] | ENL 003V[C-] | ENL 003[C-] | NAS 005V[C-] | NAS 005[C-] | UWP 001V[C-] | UWP 001Y[C-] | UWP 001[C-]) & @standing"
+  },
+  {
+   "code": "SOC 140",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOC 001 , SOC 002 , or SOC 003 recommended",
+   "expected": "-"
+  },
+  {
+   "code": "COM 099",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "MGT 105",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MGT 103",
+   "expected": "MGT 103"
+  },
+  {
+   "code": "ENT 107",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "An introductory course in entomology",
+   "expected": "@other"
+  },
+  {
+   "code": "HIS 174DD",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "HIS 174D required concurrently",
+   "expected": "HIS 174D*"
+  },
+  {
+   "code": "ENL 159",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or UWP 001 or UWP 001V or UWP 001Y",
+   "expected": "ENL 003 | ENL 003V | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "ARE 135",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Upper division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "ENL 198",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENL 003 or ENL 003V or ENL 005F or ENL 005P or UWP 001 or UWP 001V or UWP 001Y",
+   "expected": "ENL 003 | ENL 003V | ENL 005F | ENL 005P | UWP 001 | UWP 001V | UWP 001Y"
+  },
+  {
+   "code": "PLS 006V",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "High school biology",
+   "expected": "@other"
+  },
+  {
+   "code": "LAT 199",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "MAT 146",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(( MAT 022A or MAT 027A or BIS 027A , MAT 108 ) or MAT 067 )); MAT 145",
+   "expected": "(((BIS 027A | MAT 022A | MAT 027A) & MAT 108) | MAT 067) & MAT 145"
+  },
+  {
+   "code": "ECS 089E",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIS 122P",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIS 122 (can be concurrent)",
+   "expected": "BIS 122*"
+  },
+  {
+   "code": "EVE 100V",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(MAT 016A or MAT 017A or MAT 019A or MAT 021A ); (MAT 016B or MAT 017B or MAT 019B or MAT 021B ); (( BIS 002A , BIS 002B , BIS 002C ) or ( BIO 001 , BIO 002 , BIO 003 )); STA 100 recommended",
+   "expected": "((BIO 001 & BIO 002 & BIO 003) | (BIS 002A & BIS 002B & BIS 002C)) & (MAT 016A | MAT 017A | MAT 019A | MAT 021A) & (MAT 016B | MAT 017B | MAT 019B | MAT 021B)"
+  },
+  {
+   "code": "CHE 150",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHE 118C or CHE 128C",
+   "expected": "CHE 118C | CHE 128C"
+  },
+  {
+   "code": "MAT 133",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( MAT 067 or MAT 022A or MAT 027A or BIS 027A ); MAT 108 ; MAT 135A",
+   "expected": "(BIS 027A | MAT 022A | MAT 027A | MAT 067) & MAT 108 & MAT 135A"
+  },
+  {
+   "code": "NPB 134",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "NPB 101 C- or better or NPB 101V C- or better or NPB 110C C- or better; or consent of instructor",
+   "expected": "@consent | NPB 101V[C-] | NPB 101[C-] | NPB 110C[C-]"
+  },
+  {
+   "code": "ECS 089D",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHY 102",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( MAT 021D , ( MAT 022A or MAT 027A ), ( MAT 022B or MAT 027B )), ( PHY 009D or PHY 009HD ), PHY 040 , PHY 104A (can be concurrent)",
+   "expected": "(MAT 022A | MAT 027A) & (MAT 022B | MAT 027B) & (PHY 009D | PHY 009HD) & MAT 021D & PHY 040 & PHY 104A*"
+  },
+  {
+   "code": "ECS 092",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Lower division standing; project approval prior to period of internship",
+   "expected": "@consent & @standing"
+  },
+  {
+   "code": "ECS 189E",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "ECS 020",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MAT 016A C- or better or MAT 017A C- or better or MAT 019A C- or better or MAT 021A C- or better",
+   "expected": "MAT 016A[C-] | MAT 017A[C-] | MAT 019A[C-] | MAT 021A[C-]"
+  },
+  {
+   "code": "MAT 147",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MAT 127A",
+   "expected": "MAT 127A"
+  },
+  {
+   "code": "PHY 110B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( PHY 009D C- or better or PHY 009HB C- or better); PHY 104A C- or better; PHY 110A C- or better; or consent of department",
+   "expected": "((PHY 009D[C-] | PHY 009HB[C-]) & PHY 104A[C-] & PHY 110A[C-]) | @consent"
+  },
+  {
+   "code": "ECN 101",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( ECN 001A C- or better or ECN 001AY C- or better or ECN 001AV C- or better); ( ECN 001B C- or better or ECN 001BV C- or better); ((MAT 016A C- or better, MAT 016B C- or better, MAT 016C C- or better) or ( MAT 017A C- or better, MAT 017B C- or better) or ( MAT 019A C- or better, MAT 019B C- or better, MAT 019C C- or better) or ( MAT 021A C- or better, MAT 021B C- or better))",
+   "expected": "((MAT 016A[C-] & MAT 016B[C-] & MAT 016C[C-]) | (MAT 017A[C-] & MAT 017B[C-]) | (MAT 019A[C-] & MAT 019B[C-] & MAT 019C[C-]) | (MAT 021A[C-] & MAT 021B[C-])) & (ECN 001AV[C-] | ECN 001AY[C-] | ECN 001A[C-]) & (ECN 001BV[C-] | ECN 001B[C-])"
+  },
+  {
+   "code": "EVE 190",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Upper division standing in the biological sciences or a related discipline",
+   "expected": "@standing"
+  },
+  {
+   "code": "NPB 159",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( NPB 100 , NPB 102 , ( NPB 101 or NPB 101V )) or ( NPB 110A , NPB 110B , NPB 110C )",
+   "expected": "((NPB 101 | NPB 101V) & NPB 100 & NPB 102) | (NPB 110A & NPB 110B & NPB 110C)"
+  },
+  {
+   "code": "MAT 148",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MAT 067 or ( MAT 022A or MAT 027A or BIS 027A , ( MAT 108 or MAT 108V ))",
+   "expected": "((BIS 027A | MAT 022A | MAT 027A) & (MAT 108 | MAT 108V)) | MAT 067"
+  },
+  {
+   "code": "CHE 194HA",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Open only to chemistry majors who have completed 135 units and who qualify for the honors program",
+   "expected": "@restriction"
+  },
+  {
+   "code": "PSC 151",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( PSC 001 or PSC 001Y or PSC 001V ), PSC 041 recommended",
+   "expected": "PSC 001 | PSC 001V | PSC 001Y"
+  },
+  {
+   "code": "MCB 178",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( BIS 101 or BIS 101V ); MCB 121 (can be concurrent); upper division standing, and completion or concurrent enrollment in MCB 121",
+   "expected": "(BIS 101 | BIS 101V) & @standing & MCB 121*"
+  },
+  {
+   "code": "MAT 185A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "( MAT 067 or ( MAT 022A or MAT 027A or BIS 027A , MAT 108 )), MAT 127B",
+   "expected": "(((BIS 027A | MAT 022A | MAT 027A) & MAT 108) | MAT 067) & MAT 127B"
+  },
+  {
+   "code": "ECS 017",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MAT 016A (can be concurrent) or MAT 017A (can be concurrent) or MAT 019A { can be concurrent } or MAT 021A (can be concurrent)",
+   "expected": "MAT 016A* | MAT 017A* | MAT 019A* | MAT 021A*"
+  },
+  {
+   "code": "ECS 189K",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "EVE 119",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(BIS 001A, BIS 001B, BIS 001C) or ( BIS 002A , BIS 002B , BIS 002C ); introductory statistics recommended",
+   "expected": "(BIS 001A & BIS 001B & BIS 001C) | (BIS 002A & BIS 002B & BIS 002C)"
+  },
+  {
+   "code": "ECS 032BV",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECS 032A C- or better or ECS 032AV C- or better or ECS 036A C- or better",
+   "expected": "ECS 032AV[C-] | ECS 032A[C-] | ECS 036A[C-]"
+  },
+  {
+   "code": "PHY 105B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHY 104A C- or better; PHY 105A C- or better; or consent of instructor",
+   "expected": "(PHY 104A[C-] & PHY 105A[C-]) | @consent"
+  },
+  {
+   "code": "MAT 022AL",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MAT 016C or MAT 017C or MAT 021C or MAT 021CH",
+   "expected": "MAT 016C | MAT 017C | MAT 021C | MAT 021CH"
+  },
+  {
+   "code": "NPB 190C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "NPB 199 (can be concurrent); and consent of instructor; upper division standing in Neurobiology, Physiology, and Behavior or related biological science; NPB 199 required concurrently",
+   "expected": "@consent & @standing & NPB 199*"
+  },
+  {
+   "code": "MCB 123",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIS 103",
+   "expected": "BIS 103"
+  },
+  {
+   "code": "MCB 197T",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor; upper division standing, completion of course to be tutored",
+   "expected": "@consent & @other & @standing"
+  },
+  {
+   "code": "EEC 198",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHY 130B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHY 104A C- or better; PHY 115A C- or better; PHY 115B C- or better; or consent of instructor; PHY 130A recommended",
+   "expected": "(PHY 104A[C-] & PHY 115A[C-] & PHY 115B[C-]) | @consent"
+  }
+ ]
+}

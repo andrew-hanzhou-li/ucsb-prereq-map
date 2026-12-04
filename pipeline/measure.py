@@ -34,8 +34,12 @@ Each group is split into two sets:
     py pipeline/measure.py --campus ucb
                                       UC Berkeley's requisites (rules and
                                       words) on tests/ucb_labels.json
+    py pipeline/measure.py --campus ucd
+                                      UC Davis's prerequisite lines on
+                                      tests/ucd_labels.json
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -90,6 +94,20 @@ def load_ucb():
     return lambda text, code: answers.get(code) or {"requires": None}
 
 
+def load_ucd():
+    """UC Davis: the labels hold the "Prerequisite(s):" line. The module is
+    loaded by its path, under its own name, because the other campuses have
+    a build_prereqs module too."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campuses", "ucd", "build_prereqs.py")
+    spec = importlib.util.spec_from_file_location("ucd_build_prereqs", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    with open(module.INPUT, encoding="utf-8") as f:
+        courses = json.load(f)["courses"]
+    parser = module.make_parser(courses)
+    return lambda text, code: module.parse(parser, text, code)
+
+
 def without_repeats(notation):
     """The same answer written one way: an & inside an & (or | inside |) is
     flattened, and a tag or course repeated inside one & or | is written once
@@ -131,6 +149,9 @@ def main():
     elif campus == "ucb":
         parse = load_ucb()
         labels = "tests/ucb_labels.json"
+    elif campus == "ucd":
+        parse = load_ucd()
+        labels = "tests/ucd_labels.json"
     else:
         ucsb_parser = load_parser()
         parse = lambda text, code: ucsb_parser.parse(text)

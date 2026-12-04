@@ -38,6 +38,21 @@ SUBJECT_NAMES = {}
 
 # Davis's own ways of writing conditions, tried before the shared ones.
 EXTRA_RULES = [
+    ("consent", r"(?i:\b(?:approval\s+of\s+(?:the\s+)?project|project\s+approval)(?:\s+prior\s+to\s+(?:the\s+)?period\s+of\s+internship)?)"),
+    # "Open only to majors of senior standing who qualify for Honors Program": one condition.
+    ("restriction", r"(?i:\bopen\s+only\s+to\b[^;]*)"),
+    # "Lower division standing in Exercise Biology or related biological science":
+    # the "or" is part of the subject, not a second condition.
+    ("standing", r"(?i:\b(?:upper|lower)[\s-]+division\s+standing\s+in\s+[^;.]*?(?=\s+and\s+(?:consent|permission)\b|\s*[;.]|\s*$))"),
+    ("standing", r"(?i:\bcompletion\s+of\s+\d+\s+units(?!\s+(?:of|in)\b)(?:\s+with\s+a\s+(?:minimum\s+)?GPA\s+of\s+[\d.]+(?:\s+or\s+(?:better|higher))?)?)"),
+    ("exam", r"(?i:\b(?:satisfaction|completion)\s+of\s+(?:the\s+)?entry[\s-]+level\s+writing\s+requirement(?:\s*\(\s*ELWR\s*\))?)"),
+    ("exam", r"(?i:\b(?:satisfying\s+)?(?:the\s+)?(?:[A-Z]\w+\s+)?placement\s+(?:exam(?:ination)?|test|requirement)\b)"),
+    ("exam", r"(?i:\b(?:an?\s+)?[\w ]{0,20}?diagnostic\s+exam(?:ination)?\b[^;]*)"),
+    ("restriction", r"(?i:\b(?:seniors?|juniors?)\s+(?:standing\s+)?(?:who\s+)?qualify(?:ing)?\s+for\s+(?:the\s+)?honors(?:\s+program)?)"),
+    ("other", r"(?i:\b(?:satisfaction|completion)\s+of\s+(?:the\s+)?upper[\s-]+division\s+(?:writing|composition)\s+requirement)"),
+    ("other", r"(?i:\b\d+\s+units\s+of\s+(?:upper|lower)[\s-]+division\s+[\w ]+)"),
+    # "A lower division Classics (CLA) course": a kind of course, not a code.
+    ("other", r"(?i:\b(?:an?|one|two|three)\s+(?:lower|upper)[\s-]+division\s+[\w ]*?(?:\([A-Z]{2,4}\)\s+)?courses?\b)"),
     ("consent", r"(?i:\b(?:consent|permission)\s+of\s+(?:the\s+)?(?:instructor|department|program|sponsoring\s+faculty|faculty\s+sponsor)"
                 r"(?:\s+(?:and|or)\s+(?:the\s+)?(?:instructor|department|program|director))?)"),
     ("exam", r"(?i:\b(?:must\s+)?(?:satisfy|satisfaction\s+of|passing|completion\s+of)\s+(?:the\s+)?[\w ]{0,40}?placement\s+(?:exam(?:ination)?|requirement|test))"),
@@ -72,12 +87,40 @@ def tidy(text):
     "CHE 002B C- or better" -> "CHE 002B [grade:C-]", "(can be concurrent)" -> "[conc]"."""
     text = text.replace("{", "(").replace("}", ")")
     text = re.sub(r"\s*\(\s*can\s+be\s+(?:taken\s+)?concurrent(?:ly)?\s*\)", " [conc]", text, flags=re.I)
-    text = re.sub(r"\s+(?:is\s+|must\s+be\s+)?(?:required\s+concurrently|taken\s+concurrently)\b", " [conc]", text, flags=re.I)
+    # "completion or concurrent enrollment in MCB 121" -> "MCB 121 [conc]".
+    text = re.sub(r"(?i)\bcompletion\s+(?:of\s+)?or\s+concurrent\s+enrollment\s+in\s+([A-Z]{2,4} \d{3}[A-Z]{0,3})", r"\1 [conc]", text)
+    text = re.sub(r"\s*\(\s*(?:required|taken)\s+concurrently\s*\)", " [conc]", text, flags=re.I)
+    text = re.sub(r"\s+(?:is\s+|must\s+be\s+)?(?:required\s+concurrently|taken\s+concurrently|concurrent\s+enrollment\s+required)\b", " [conc]", text, flags=re.I)
     text = re.sub(r"(\b[A-Z]{2,4} \d{3}[A-Z]{0,3})\s+([A-D][+-]?)\s+or\s+better\b", r"\1 [grade:\2]", text)
     # (A grade written after the concurrency note: "PHY 009A [conc] C- or better".)
     text = re.sub(r"(\[conc\])\s+([A-D][+-]?)\s+or\s+better\b", r"[grade:\2] \1", text)
+    # "or equivalent of STA 013": the equivalent is a condition, not the course again.
+    text = re.sub(r"\b(?:the\s+)?equivalent\s+of\s+[A-Z]{2,4} \d{3}[A-Z]{0,3}(?:\s*,\s*(?:or\s+)?[A-Z]{2,4} \d{3}[A-Z]{0,3})*",
+                  "the equivalent", text)
+    # "... . Recommended: CDM 173, CDM 175": a sentence of advice at the end.
+    text = re.split(r"\.\s+(?=(?:Recommended|Suggested|Strongly recommended)\b)", text)[0]
     text = re.sub(r"\s+", " ", text)
-    return text.strip(" .")
+    return closed_brackets(text.strip(" ."))
+
+
+def closed_brackets(text):
+    """A bracket the catalog forgot to close is closed before the next ";"
+    (where no ")" further on could close it): "( A or B; C" -> "( A or B); C".
+    A ")" with nothing to close is left out."""
+    out, depth = [], 0
+    for i, char in enumerate(text):
+        if char == ";" and depth > text[i:].count(")"):
+            missing = depth - text[i:].count(")")
+            out.append(")" * missing)
+            depth -= missing
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            if depth == 0:
+                continue        # (a ")" with nothing to close: "( A or B ))")
+            depth -= 1
+        out.append(char)
+    return "".join(out)
 
 
 def split_outside(text, separator):
@@ -122,7 +165,10 @@ def combine(kind, items):
     for item in items:
         if item is None:
             continue
-        flat.extend(item["items"] if item["type"] == kind else [item])
+        for piece in (item["items"] if item["type"] == kind else [item]):
+            # ("EXB 099 (can be concurrent); ... EXB 099 required concurrently": once is enough.)
+            if piece not in flat:
+                flat.append(piece)
     if not flat:
         return None
     return flat[0] if len(flat) == 1 else {"type": kind, "items": flat}
@@ -162,12 +208,31 @@ class Reader:
         # Words with no course in them ("upper division standing in Theatre
         # Dance, Art Studio or Design") are one condition: don't split them.
         if not CODE.search(text):
+            # (Except "consent of instructor, or equivalent language proficiency".)
+            # "Completion of ELWR, upper division standing, or consent of instructor":
+            # a choice, when each piece is one condition on its own.
+            if split_outside(text, r",\s*or\s+")[1:]:
+                pieces = [p for p in split_outside(text, r",\s*or\s+|,\s*") if p]
+                if all(self.is_one_condition(p) for p in pieces):
+                    return combine("or", [self.read_leaf(p) for p in pieces])
+            alternatives = split_outside(text, r",\s*or\s+(?=(?:the\s+)?(?:equivalent|consent|permission)\b)")
+            if len(alternatives) > 1:
+                return combine("or", [self.read_part(a) for a in alternatives])
             return self.read_leaf(text)
         # "A, B, or C": a list of choices.
         if split_outside(text, r",\s*or\s+")[1:]:
             pieces = [p for p in split_outside(text, r",\s*or\s+|,\s*|\s+or\s+") if p]
             if all(self.is_course_like(p) for p in pieces):
                 return combine("or", [self.read_part(p) for p in pieces])
+        # "MAT 022A or MAT 027A or BIS 027A , MAT 108": a comma joins with "and",
+        # more loosely than "or" does: (MAT 022A | MAT 027A | BIS 027A) & MAT 108.
+        together = split_outside(text, r"\s*,\s*(?:and\s+)?")
+        # (Not when a piece starts with "or": "HIN 022, or consent of instructor" is a choice.)
+        if (len(together) > 1 and all(together) and not any(re.match(r"(?i)or\s", t) for t in together)
+                and all(CODE.search(t) or not re.search(r"\sor\s", t) for t in together)):
+            if any(split_outside(t, r"\s+or\s+")[1:] for t in together):
+                self.ambiguous = True   # (the catalog sometimes means "A or (B, C)")
+            return combine("and", [self.read_part(t) for t in together])
         choices = split_outside(text, r"\s+or\s+")
         if len(choices) > 1 and all(choices):
             if any(len(split_outside(c, r"\s*,\s*|\s+and\s+")) > 1 for c in choices):
@@ -178,9 +243,19 @@ class Reader:
             return combine("and", [self.read_part(t) for t in together])
         return self.read_leaf(text)
 
+    def is_one_condition(self, text):
+        """Do these words read as one known condition (consent, standing, an
+        exam, a restriction), with nothing left over? Loose words such as
+        "Art Studio" read as "other", so they don't count."""
+        parsed = self.parser.parse(text)
+        requires = parsed["requires"]
+        return (not parsed["unparsed"] and requires is not None
+                and requires["type"] == "condition" and requires.get("kind") != "other")
+
     def is_course_like(self, text):
-        text = without_outer_brackets(text)
-        return bool(COURSE.match(text)) or (text.startswith("(") and bool(CODE.search(text)))
+        """One course, or a bracketed group with courses in it."""
+        text = text.strip()
+        return bool(COURSE.match(without_outer_brackets(text))) or (text.startswith("(") and bool(CODE.search(text)))
 
     def read_leaf(self, text):
         match = COURSE.match(text.strip())
@@ -198,17 +273,32 @@ class Reader:
         return parsed["requires"]
 
 
+ADVICE = r"\b(?:is\s+|are\s+)?(?:strongly\s+|highly\s+)?(?:recommended|preferred|suggested|encouraged|helpful|useful)\b"
+
+
 def without_recommendations(text):
     """Parts (or the end of one, after a comma) that are only a
     recommendation aren't requirements."""
     kept = []
-    for part in split_outside(text, r"\s*;\s*"):
-        if re.search(r"\b(?:is\s+|are\s+)?(?:strongly\s+|highly\s+)?recommended\b", part, flags=re.I):
-            before = re.split(r",\s*[^,]*\brecommended\b.*$", part, flags=re.I)[0]
-            if before != part and before.strip():
-                kept.append(before.strip())
+    # (A sentence is a part too: "Consent of instructor. Sophomore standing preferred".)
+    parts = [sentence for part in split_outside(text, r"\s*;\s*")
+             for sentence in split_outside(part, r"\.\s+(?=[A-Z])")]
+    for part in parts:
+        if re.match(r"(?i)more\s+information\b", part):
+            continue            # (a pointer to a web page, not a requirement)
+        if not re.search(ADVICE, part, flags=re.I):
+            kept.append(part)
             continue
-        kept.append(part)
+        # "( PSC 001 or PSC 001Y ), PSC 041 recommended": only the last piece
+        # (after a comma outside brackets) is advice; the rest is kept.
+        pieces = split_outside(part, r"\s*,\s*")
+        advice = pieces[-1]
+        before = ", ".join(pieces[:-1])
+        # "SOC 001, SOC 002, or SOC 003 recommended": the whole list is advice.
+        # So is "PHY 009A, PHY 009B or PHY 007A, PHY 007B recommended" (an "or" outside brackets).
+        whole_list = re.match(r"(?i)(?:or|and)\s", advice) or split_outside(before, r"\s+or\s+")[1:]
+        if before and not whole_list and not re.search(ADVICE, before, flags=re.I):
+            kept.append(before)
     return "; ".join(kept)
 
 
