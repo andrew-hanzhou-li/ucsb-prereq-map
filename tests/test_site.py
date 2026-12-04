@@ -665,9 +665,9 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
           "UC Santa Cruz General Catalog" in ucsd.inner_text("#footer-catalog"))
     got = ucsd.evaluate("""() => { plan.placed = {'CSE 12': '1-F', 'CSE 13S': '1-W', 'CSE 16': '1-S', 'CSE 30': '1-S', 'MATH 19B': '1-W', 'CSE 101': '2-F'}; plan.electives = [];
                                    const all = missingPrereqs('CSE 101');
-                                   delete plan.placed['MATH 19B'];
+                                   delete plan.placed['CSE 30'];
                                    return [all, missingPrereqs('CSE 101').length > 0]; }""")
-    check("ucsc: CSE 101's four-part requisite is met, and not without its math course", got == [[], True], got)
+    check("ucsc: CSE 101's five-part requisite is met, and not without CSE 30", got == [[], True], got)
     # SOCY 105A-B are the upper-division core and also the DC requirement.
     sociology = "sociology-b-a-general-sociology-major"
     got = [ucsc_progress(sociology, "Upper-Division Courses", "Upper-division core courses:", ["SOCY 105A", "SOCY 105B"]),

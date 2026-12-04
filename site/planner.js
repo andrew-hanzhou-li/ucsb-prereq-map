@@ -249,17 +249,7 @@ function plannable(node) {
   if (!node || node.type === "condition") return true;
   if (node.type === "course") return inPlanOrDone(node.code) || retired(node.code);
   if (node.type === "and") return node.items.every(plannable);
-  return currentOptions(node).some(plannable);
-}
-
-// The options of a "one of" that a student can still take. An option of
-// retired courses only counts when every option is retired: Santa Cruz's
-// CSE 101 takes "MATH 11B or ... or ECON 11B", and ECON 11B, gone from the
-// catalog, doesn't stand in for the math course.
-function currentOptions(node) {
-  const every = node.items.filter(hasCourses);
-  const current = every.filter(option => !coursesIn(option).every(retired));
-  return current.length ? current : every;
+  return node.items.filter(hasCourses).some(plannable);
 }
 
 /*
@@ -283,8 +273,7 @@ function metAt(node, index, self, relaxed) {
   if (hasPlacementOption(node)) return true;
   // "One of": only course options count when there are some. If none of the
   // options is planned or done yet, a relaxed check lets it through.
-  // (Only options a student can still take: see currentOptions.)
-  const options = currentOptions(node);
+  const options = node.items.filter(hasCourses);
   if (!options.length) return true;
   const available = options.filter(plannable);
   if (!available.length) return relaxed;
