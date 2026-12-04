@@ -532,6 +532,8 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "notes": "All undergraduate majors must satisfy the campus’ Disciplinary Communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:",
+    "may_share": true,
     "items": [
      {
       "type": "course",
@@ -543,15 +545,15 @@
       "code": "ECON 197",
       "status": "active"
      }
-    ],
-    "notes": "All undergraduate majors must satisfy the campus’ Disciplinary Communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:",
-    "may_share": true
+    ]
    }
   },
   {
    "name": "Comprehensive Requirement",
    "requirement": {
     "type": "all",
+    "notes": "Students may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses.",
+    "may_share": true,
     "items": [
      {
       "type": "choose",
@@ -590,11 +592,13 @@
       "code": "ECON 113",
       "status": "active"
      }
-    ],
-    "notes": "Students may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses.",
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists the same courses under the upper-division core and under this requirement (one course satisfies both); the planner counted a course in only one place, so a student would seem to need two different courses.",
+  "The page lists the same courses under the upper-division core and under this requirement (one course satisfies both); the planner counted a course in only one place, so a student would seem to need two different courses."
  ],
  "courses": [
   {

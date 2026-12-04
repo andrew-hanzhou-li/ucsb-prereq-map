@@ -156,12 +156,13 @@
     "type": "all",
     "items": [
      {
-      "type": "choose",
-      "count": 3,
+      "type": "all",
+      "label": "Three core courses:",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "notes": "BIOE 106, Principles of Genetics for EEB, is the recommended genetics course for students pursuing an EEB-sponsored major.",
         "items": [
          {
           "type": "course",
@@ -169,30 +170,23 @@
           "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "BIOL 105",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "BIOE 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "BIOE 109",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "BIOL 105",
+          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 109",
+        "status": "active"
        }
-      ],
-      "label": "Three core courses:",
-      "notes": "Note: BIOE 106, Principles of Genetics for EEB, is the recommended genetics course for students pursuing an EEB-sponsored major (Biology B.A., Ecology and Evolution B.S., Marine Biology B.S., and Plant Sciences B.S.)."
+      ]
      },
      {
       "type": "choose",
@@ -705,7 +699,10 @@
   {
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 2,
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed.",
     "items": [
      {
       "type": "course",
@@ -852,252 +849,240 @@
       "code": "BIOE 174",
       "status": "active"
      }
-    ],
-    "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses: Note: Lecture and 2-credit lab combinations count as a single course. Note: Lecture and 2-credit lab combinations count as a single course. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L, respectively, but these are not part of the DC requirement. To receive DC credit for BIOE 129, BIOE 129L must be successfully completed. However, BIOE 129 without the lab may satisfy an elective, as noted above. NRS/XBIO 188/XENV 188, California Ecology and Conservation course, taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an EEB undergraduate advisor or email eebadvising@ucsc.edu.",
-    "may_share": true
+    ]
    }
   },
   {
    "name": "Comprehensive Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "may_share": true,
+    "notes": "All majors in the biological sciences require a comprehensive requirement: a passing grade in an independent research course or a field/laboratory course listed, or a senior thesis (BIOE 195). Lab courses may have associated prerequisite or corequisite lecture courses.",
     "items": [
      {
-      "text": "Receiving a passing grade in an independent research course, or field/laboratory course listed below; or",
-      "type": "text"
+      "type": "course",
+      "code": "BIOE 112L",
+      "status": "active"
      },
      {
-      "text": "Completing a senior thesis.",
-      "type": "text"
+      "type": "course",
+      "code": "BIOE 114L",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "BIOE 112L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 114L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 117L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 119L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 120L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 122L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 124L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 127L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 128L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 129L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 131L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 133L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 134L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 135L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 137L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 141L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 142L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 145L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 150L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 153A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 153B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 153C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 155L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 157A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 157B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 158L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 159F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 161L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 163L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 183W",
-        "status": "active"
-       }
-      ],
-      "label": "Comprehensive courses offered by Ecology and Evolutionary Biology",
-      "notes": "Note: Lab courses may have associated prerequisite or corequisite lecture courses."
+      "type": "course",
+      "code": "BIOE 117L",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "METX 100L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "METX 135L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CRSN 152",
-        "status": "active"
-       }
-      ],
-      "label": "Other Comprehensive Course Options"
+      "type": "course",
+      "code": "BIOE 119L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 120L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 122L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 124L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 127L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 128L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 129L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 131L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 133L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 134L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 135L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 137L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 141L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 142L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 145L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 150L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 151A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 151B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 151C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 151D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 153A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 153B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 153C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 155L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 157A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 157B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 158L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 159F",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 161L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 163L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 183W",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "METX 100L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "METX 135L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CRSN 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIOE 195",
+      "status": "active"
      }
-    ],
-    "notes": "All majors in the biological sciences require completion of a comprehensive requirement. This requirement can be satisfied in one of the following ways:",
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups.",
+  "The page says the requirement is satisfied by ONE of: a passing grade in an independent research or listed field/lab course, or a senior thesis (the file required all of the courses).",
+  "The page: either BIOE 106 or BIOL 105, AND BIOE 107 and BIOE 109 (the file made one choice of BIOE 106 or all the others, counted N of 1)."
  ],
  "courses": [
   {
@@ -1502,6 +1487,11 @@
   },
   {
    "code": "BIOE 183W",
+   "status": "active",
+   "section": "Comprehensive Requirement"
+  },
+  {
+   "code": "BIOE 195",
    "status": "active",
    "section": "Comprehensive Requirement"
   },

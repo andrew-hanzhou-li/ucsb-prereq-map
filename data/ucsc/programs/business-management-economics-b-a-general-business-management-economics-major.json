@@ -309,9 +309,13 @@
      },
      {
       "type": "all",
+      "label": "Upper-division electives",
+      "notes": "Students are required to take five additional courses: one in finance, three in business management and one other economics elective. Students may only use one of ECON 130, ECON 159, ECON 160A, ECON 160B, or ECON 188. No course may satisfy both an elective and another requirement of the major. Either ECON 195 or ECON 199 may fill one of the five electives. ECON 191, 192, 193, 193F may not be used.",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Finance Electives (choose one)",
         "items": [
          {
           "type": "course",
@@ -328,11 +332,24 @@
           "code": "ECON 135",
           "status": "active"
          }
-        ],
-        "label": "Finance Electives (choose one)"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "Business Management Electives (choose three)",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "ECON 130",
+           "ECON 159",
+           "ECON 160A",
+           "ECON 160B",
+           "ECON 188"
+          ]
+         }
+        ],
         "items": [
          {
           "type": "course",
@@ -474,11 +491,24 @@
           "code": "CRWN 152",
           "status": "active"
          }
-        ],
-        "label": "Business Management Electives (choose three)"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Economics Electives (choose one)",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "ECON 130",
+           "ECON 159",
+           "ECON 160A",
+           "ECON 160B",
+           "ECON 188"
+          ]
+         }
+        ],
         "items": [
          {
           "type": "course",
@@ -625,13 +655,9 @@
           "code": "ECON 190",
           "status": "active"
          }
-        ],
-        "label": "Economics Electives (choose one)",
-        "notes": "Courses ECON 191, ECON 192, ECON 193, ECON 193F may not be used to meet major requirements. Either course ECON 195 or ECON 199 may be used to fill one of the five elective upper-division major requirements."
+        ]
        }
-      ],
-      "label": "Upper-division electives",
-      "notes": "Students are required to take five additional courses: one in finance, three in business management and one other economics elective. See the lists below for options. Students may only use one of ECON 130, ECON 159, ECON 160A, ECON 160B, or ECON 188. No course may satisfy both an elective and another requirement of the major."
+      ]
      }
     ],
     "notes": "One quarter of field study is strongly recommended. Participation and credit for course ECON 193 are arranged through the economics field-study coordinator. See above under field-study program description."
@@ -642,6 +668,8 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "notes": "All undergraduate majors must satisfy the campus’ disciplinary communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:",
+    "may_share": true,
     "items": [
      {
       "type": "course",
@@ -653,15 +681,15 @@
       "code": "ECON 197",
       "status": "active"
      }
-    ],
-    "notes": "All undergraduate majors must satisfy the campus’ disciplinary communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:",
-    "may_share": true
+    ]
    }
   },
   {
    "name": "Comprehensive Requirement",
    "requirement": {
     "type": "all",
+    "notes": "Students may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses.",
+    "may_share": true,
     "items": [
      {
       "type": "choose",
@@ -700,11 +728,14 @@
       "code": "ECON 113",
       "status": "active"
      }
-    ],
-    "notes": "Students may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses.",
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists the same courses under the upper-division core and under this requirement (one course satisfies both); the planner counted a course in only one place, so a student would seem to need two different courses.",
+  "The page lists the same courses under the upper-division core and under this requirement (one course satisfies both); the planner counted a course in only one place, so a student would seem to need two different courses.",
+  "The page: one finance, three business management and one other economics elective, each chosen from its list (the file made each list ALL of its courses)."
  ],
  "courses": [
   {

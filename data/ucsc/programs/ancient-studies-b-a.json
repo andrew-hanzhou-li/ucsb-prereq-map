@@ -20,9 +20,11 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Elementary ancient Greek or Latin (or equivalent)",
       "items": [
        {
         "type": "all",
+        "label": "Elementary ancient Greek",
         "items": [
          {
           "type": "course",
@@ -38,6 +40,7 @@
        },
        {
         "type": "all",
+        "label": "Elementary Latin",
         "items": [
          {
           "type": "course",
@@ -48,116 +51,111 @@
           "type": "course",
           "code": "LATN 2",
           "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "count": 1,
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "HIS 5B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 5C",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 50",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 51",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 61",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 62A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HIS 62B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HAVC 50",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HAVC 51",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HAVC 55",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 61M",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 61P",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 61S",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 61X",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 80T",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 80W",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 81A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIT 81D",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "THEA 61A",
-              "status": "active"
-             }
-            ],
-            "notes": "One lower-division survey of ancient history or literature in translation:"
-           }
-          ],
-          "label": "Ancient Studies Survey"
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Ancient Studies Survey",
+      "notes": "One lower-division survey of ancient history or literature in translation.",
+      "items": [
+       {
+        "type": "course",
+        "code": "HIS 5B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 5C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 50",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 51",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 61",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 62A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 62B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 50",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 51",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 55",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 80T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 80W",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 81A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 81D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "THEA 61A",
+        "status": "active"
        }
       ]
      }
@@ -462,58 +460,47 @@
   {
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 2,
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division DC requirement. In ancient studies it is satisfied by two 5-credit upper-division courses in Greek literature (LIT 184B-E) or Latin literature (LIT 186B-D). They may also count toward the upper-division literature or elective requirements.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "LIT 184B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 184C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 184D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 184E",
-        "status": "active"
-       }
-      ],
-      "label": "Greek Literature:"
+      "type": "course",
+      "code": "LIT 184B",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "LIT 186B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 186C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 186D",
-        "status": "active"
-       }
-      ],
-      "label": "Latin Literature:"
+      "type": "course",
+      "code": "LIT 184C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 184D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 184E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 186B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 186C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 186D",
+      "status": "active"
      }
-    ],
-    "notes": "Students of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in ancient studies is satisfied by completing two 5-credit upper-division courses in Greek literature or Latin literature from the following list:",
-    "may_share": true
+    ]
    }
   },
   {
@@ -532,6 +519,10 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page requires the Greek or Latin sequence and, separately, one survey course; the file put the survey inside the Latin option only.",
+  "The page says the DC requirement is two courses in Greek or Latin literature from the list; the file made the Greek and Latin lists all-of (all seven courses)."
  ],
  "courses": [
   {

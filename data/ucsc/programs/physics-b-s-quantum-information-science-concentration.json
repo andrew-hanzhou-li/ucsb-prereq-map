@@ -401,32 +401,38 @@
     "count": 1,
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "PHYS 182",
-        "status": "active"
-       }
-      ],
-      "label": "Either this course:"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHYS 195A",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYS 182",
+          "status": "active"
+         }
+        ],
+        "label": "Either this course:"
        },
        {
-        "type": "course",
-        "code": "PHYS 195B",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYS 195A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 195B",
+          "status": "active"
+         }
+        ],
+        "label": "Or these courses:",
+        "notes": "Students interested in doing a senior thesis should have found a faculty thesis advisor by the beginning of their senior year. They should contact physicsadvising@ucsc.edu or their faculty mentor if they need assistance."
        }
-      ],
-      "label": "Or these courses:",
-      "notes": "Students interested in doing a senior thesis should have found a faculty thesis advisor by the beginning of their senior year. They should contact physicsadvising@ucsc.edu or their faculty mentor if they need assistance."
+      ]
      }
     ],
     "notes": "Students of every major must satisfy the upper-division communication (DC) requirement. Students in the physics major satisfy the DC requirement by completing one of the following options:",

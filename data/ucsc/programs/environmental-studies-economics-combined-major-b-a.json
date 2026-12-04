@@ -277,11 +277,13 @@
    "name": "Electives",
    "requirement": {
     "type": "all",
+    "notes": "Six upper-division elective courses. Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture.",
     "items": [
      {
+      "type": "choose",
       "count": 3,
       "label": "Economics electives",
-      "type": "choose",
+      "notes": "Three courses from the Economics Electives list.",
       "items": [
        {
         "type": "course",
@@ -438,13 +440,15 @@
         "code": "ECON 183",
         "status": "active"
        }
-      ],
-      "notes": "Three courses from the Economics Electives list below"
+      ]
      },
      {
+      "type": "choose",
       "count": 3,
+      "label": "Three courses from ENVS 101-179",
       "limits": [
        {
+        "least": 1,
         "codes": [
          "ENVS 104A",
          "ENVS 104L",
@@ -481,12 +485,10 @@
          "ENVS 168",
          "ENVS 169",
          "ENVS 170"
-        ],
-        "least": 1
+        ]
        }
       ],
-      "notes": "At least one course must be from the list of environmental studies electives in the natural sciences.",
-      "type": "choose",
+      "notes": "At least one course must be from the list of environmental studies electives in the natural sciences (ENVS 104A, 104L, 106A, 107A-C, 108, 108L, BIOE 151A-D, ENVS 120, 122, 123, 130A, 130L, 130C, 131, 133, 135, 142, 160-170 series). None can be an internship, individual study or substitution course.",
       "items": [
        {
         "type": "course",
@@ -824,352 +826,8 @@
         "status": "active"
        }
       ]
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECON 100B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 100N",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 128",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 136",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 138",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 139A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 139B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 159",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 160A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 160B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 161A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 165",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 170",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 175",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 180",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 183",
-        "status": "active"
-       }
-      ],
-      "label": "Economics Electives"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENVS 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 104L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 106A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 161A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 164",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 168",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 170",
-        "status": "active"
-       }
-      ],
-      "label": "Environmental studies electives in the natural sciences",
-      "notes": "None of the three environmental studies upper-division courses can be an environmental studies internship, individual study or substitution course. Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture."
      }
-    ],
-    "notes": "Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture."
+    ]
    }
   },
   {
@@ -1300,6 +958,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page asks for three Economics electives and three ENVS 101-179 courses (one from the natural sciences list); the file also had the two lists as ALL-of groups, which asked for every course on them."
+ ],
  "courses": [
   {
    "code": "AM 11A",
@@ -1322,24 +983,9 @@
    "section": "Lower-Division Courses"
   },
   {
-   "code": "BIOE 151A",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
    "code": "BIOE 151B",
    "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "BIOE 151C",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "BIOE 151D",
-   "status": "active",
-   "section": "Electives"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "CHEM 3A",

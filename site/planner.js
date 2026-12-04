@@ -1314,14 +1314,22 @@ function autoFill(quiet) {
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
       const needs = new Set(requiredNeeds);
+      const mayNeed = new Set();
       for (const [other, option] of choices) {
-        if (other !== set) option.forEach(code => requiredBefore(code).forEach(c => needs.add(c)));
+        if (other !== set) option.forEach(code => {
+          requiredBefore(code).forEach(c => needs.add(c));
+          anyCourses(nodesById[code] && nodesById[code].requires).forEach(c => mayNeed.add(c));
+        });
       }
       // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
-      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.)
+      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.
+      // Then the one that gives more of what's needed as "one of": Santa Cruz's
+      // PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins over MATH 11.)
       const score = option => option.filter(code => needs.has(code)).length;
-      const fits = set.options.filter(option => option !== choices.get(set) && score(option) > score(choices.get(set)))
-        .sort((a, b) => score(b) - score(a))[0];
+      const maybe = option => option.filter(code => mayNeed.has(code)).length;
+      const better = (a, b) => score(a) - score(b) || maybe(a) - maybe(b);
+      const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0)
+        .sort((a, b) => better(b, a))[0];
       // (An option the student already started stays.)
       if (fits && !choices.get(set).some(code => inPlanOrDone(code))) choices.set(set, fits);
     }
@@ -1501,6 +1509,13 @@ function autoFill(quiet) {
   each course once first).
 */
 // The courses a requisite tree needs outright (not one option of a "one of").
+// Every course a requisite names, in "and" or "or" parts.
+function anyCourses(node) {
+  if (!node) return [];
+  if (node.type === "course") return [node.code];
+  return (node.items || []).flatMap(anyCourses);
+}
+
 function andCourses(node) {
   if (!node) return [];
   if (node.type === "course") return [node.code];

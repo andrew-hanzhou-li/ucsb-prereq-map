@@ -539,6 +539,56 @@ def options_node(options, kinds):
 # 4. Blocks -> sections
 # ---------------------------------------------------------------------------
 
+def without_single_option_choices(node):
+    """A choice of N over a single option can't be met when N > 1; it comes
+    from a sentence translated inside a choice ("CHOOSE 3 of" one group of
+    "two LALS courses and one politics course"). The choice becomes:
+      - the group itself, when the option is an "all" group;
+      - a choice of N over the option's own items, when the option is a
+        choice of one ("CHOOSE 5 of" one "CHOOSE 1 of" 40 HAVC courses)."""
+    for i, item in enumerate(node.get("items") or []):
+        node["items"][i] = without_single_option_choices(item)
+    if node.get("type") != "choose":
+        return node
+    options = [i for i in node["items"] if i.get("type") != "text"]
+    if len(options) != 1 or node.get("count", 1) <= 1:
+        return node
+    only = options[0]
+    kept = {k: node[k] for k in ("label", "notes", "optional", "may_share") if node.get(k)}
+    if only.get("type") == "all":
+        return dict(only, **kept)
+    if only.get("type") == "choose" and only.get("count") == 1 and len(only.get("items") or []) >= node["count"]:
+        merged = dict(only, **kept)
+        merged["count"] = node["count"]
+        for key in ("limits", "min_units"):
+            if node.get(key):
+                merged[key] = node[key]
+        return merged
+    return node
+
+
+def with_or_headings(node):
+    """A group headed "Or ..." ("Either six courses in the regular track" /
+    "Or three courses in the Spanish for Heritage Speakers track", "Or a
+    thesis") is another way to meet the item before it: the two (or more)
+    become a choice of one."""
+    if not node or not node.get("items"):
+        return node
+    items, joined = [], set()
+    for item in node["items"]:
+        item = with_or_headings(item)
+        if re.match(r"Or\b", item.get("label") or "") and items:
+            if id(items[-1]) in joined:
+                items[-1]["items"].append(item)
+            else:
+                items[-1] = {"type": "choose", "count": 1, "items": [items[-1], item]}
+                joined.add(id(items[-1]))
+        else:
+            items.append(item)
+    node["items"] = items
+    return node
+
+
 def sections_of(rows, catalog, display, prose):
     """A block's sections: the highest headings under the wrappers."""
     rows = [r for r in rows if not (r["kind"] == "heading" and r["text"].lower().rstrip(":") in WRAPPERS)]
@@ -563,7 +613,7 @@ def sections_of(rows, catalog, display, prose):
             narrative.extend(r["text"] for r in part if r["kind"] == "text")
             return
         top = groups_of(part, catalog, (display, name), prose)
-        node = node_of(top)
+        node = with_or_headings(node_of(top))
         if node is None:
             return
         if node.get("type") not in ("all", "choose", "units") or node.get("label"):
@@ -667,6 +717,8 @@ def main():
                         result["narrative"].append(requirement["notes"])
                     continue
                 davis.without_text_only_choices({"items": [requirement]})
+                requirement = without_single_option_choices(requirement)
+                section["requirement"] = requirement
                 davis.without_text_ids(requirement)
                 kept.append(section)
             result["sections"] = kept

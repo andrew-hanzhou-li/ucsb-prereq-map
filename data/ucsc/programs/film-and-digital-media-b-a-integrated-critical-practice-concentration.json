@@ -75,9 +75,12 @@
      },
      {
       "type": "all",
+      "label": "One course from each of the following five groups",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 1",
         "items": [
          {
           "type": "course",
@@ -94,11 +97,12 @@
           "code": "FILM 132B",
           "status": "active"
          }
-        ],
-        "label": "Group 1:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 2",
         "items": [
          {
           "type": "course",
@@ -110,11 +114,12 @@
           "code": "FILM 134B",
           "status": "active"
          }
-        ],
-        "label": "Group 2:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 3",
         "items": [
          {
           "type": "course",
@@ -136,11 +141,12 @@
           "code": "FILM 136D",
           "status": "active"
          }
-        ],
-        "label": "Group 3:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 4",
         "items": [
          {
           "type": "course",
@@ -152,11 +158,12 @@
           "code": "FILM 170B",
           "status": "active"
          }
-        ],
-        "label": "Group 4:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 5",
         "items": [
          {
           "type": "course",
@@ -203,15 +210,13 @@
           "code": "FILM 194S",
           "status": "active"
          }
-        ],
-        "label": "Group 5:"
+        ]
        }
-      ],
-      "label": "One course from each of the following five groups"
+      ]
      },
      {
-      "type": "choose",
-      "count": 2,
+      "type": "all",
+      "label": "Two courses to satisfy the senior comprehensive requirement:",
       "items": [
        {
         "type": "course",
@@ -221,6 +226,7 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Plus one of the following courses:",
         "items": [
          {
           "type": "course",
@@ -249,8 +255,7 @@
          }
         ]
        }
-      ],
-      "label": "Two courses to satisfy the senior comprehensive requirement:"
+      ]
      }
     ]
    }
@@ -477,119 +482,13 @@
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
     "type": "all",
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division DC requirement: one course from each of the two categories. The DC requirement is included within the 13 upper-division courses.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "count": 1,
-        "label": "First category",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 134A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 134B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "count": 1,
-        "label": "Second category",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 194A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 197",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "notes": "The DC requirement is met by passing one course from each of the two following categories:"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "First category",
       "items": [
        {
         "type": "course",
@@ -616,11 +515,12 @@
         "code": "FILM 134B",
         "status": "active"
        }
-      ],
-      "label": "First category"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Second category",
       "items": [
        {
         "type": "course",
@@ -687,22 +587,22 @@
         "code": "FILM 197",
         "status": "active"
        }
-      ],
-      "label": "Second category"
+      ]
      }
-    ],
-    "notes": "Students of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement.",
-    "may_share": true
+    ]
    }
   },
   {
    "name": "Comprehensive Requirement",
    "requirement": {
     "type": "all",
+    "may_share": true,
+    "notes": "Seniors in the integrated critical practice concentration must complete one of the listed courses plus FILM 199. These are the same two courses counted in the upper-division requirements.",
     "items": [
      {
       "type": "choose",
       "count": 1,
+      "label": "One of the following courses",
       "items": [
        {
         "type": "course",
@@ -729,18 +629,21 @@
         "code": "FILM 197",
         "status": "active"
        }
-      ],
-      "notes": "Seniors in the integrated critical practice concentration must complete one of the following courses:"
+      ]
      },
      {
       "type": "course",
       "code": "FILM 199",
       "status": "active"
      }
-    ],
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for one course from each of five groups; the file made each group an all-of list, so every course in it was required.",
+  "The page says one course from each of two categories, included within the 13 upper-division courses; the file also listed both categories as all-of groups.",
+  "The page lists the two senior comprehensive courses in the upper-division list and again in the Comprehensive Requirement: they are the same two courses."
  ],
  "courses": [
   {

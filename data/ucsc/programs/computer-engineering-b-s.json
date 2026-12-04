@@ -255,65 +255,71 @@
         "count": 1,
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "CSE 123A",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CSE 123A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CSE 123B",
+              "status": "active"
+             }
+            ],
+            "label": "Both of the following courses"
            },
            {
-            "type": "course",
-            "code": "CSE 123B",
-            "status": "active"
-           }
-          ],
-          "label": "Both of the following courses"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CSE 129A",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CSE 129A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CSE 129B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CSE 129C",
+              "status": "active"
+             }
+            ],
+            "label": "Or all of the following courses"
            },
            {
-            "type": "course",
-            "code": "CSE 129B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CSE 195",
+              "status": "active"
+             }
+            ],
+            "label": "Or the following course",
+            "notes": "CSE 195 also requires the submission of an approved senior thesis."
            },
            {
-            "type": "course",
-            "code": "CSE 129C",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "ECE 118",
+              "status": "active"
+             }
+            ],
+            "label": "Or the following course",
+            "notes": "May not also be used as a concentration elective."
            }
-          ],
-          "label": "Or all of the following courses"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CSE 195",
-            "status": "active"
-           }
-          ],
-          "label": "Or the following course",
-          "notes": "CSE 195 also requires the submission of an approved senior thesis."
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "ECE 118",
-            "status": "active"
-           }
-          ],
-          "label": "Or the following course",
-          "notes": "May not also be used as a concentration elective."
+          ]
          }
         ],
         "label": "Capstone Requirement",

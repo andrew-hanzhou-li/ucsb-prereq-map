@@ -58,28 +58,20 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 120",
-          "status": "active"
-         }
-        ],
-        "notes": "The core curriculum consists of four courses total: FILM 120, plus one course from three of the following four groups (three total, each from a different group):"
-       }
-      ],
-      "label": "Core Curriculum"
+      "type": "course",
+      "code": "FILM 120",
+      "status": "active"
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 3,
+      "label": "One course from three of the following four groups (three total)",
+      "notes": "The core curriculum is FILM 120 plus one course from each of three of the four groups.",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 1",
         "items": [
          {
           "type": "course",
@@ -96,11 +88,12 @@
           "code": "FILM 132B",
           "status": "active"
          }
-        ],
-        "label": "Group 1:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 2",
         "items": [
          {
           "type": "course",
@@ -112,11 +105,12 @@
           "code": "FILM 134B",
           "status": "active"
          }
-        ],
-        "label": "Group 2:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 3",
         "items": [
          {
           "type": "course",
@@ -138,11 +132,12 @@
           "code": "FILM 136D",
           "status": "active"
          }
-        ],
-        "label": "Group 3:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Group 4",
         "items": [
          {
           "type": "course",
@@ -154,98 +149,93 @@
           "code": "FILM 170B",
           "status": "active"
          }
-        ],
-        "label": "Group 4:"
+        ]
        }
-      ],
-      "label": "One course from three of the following four groups: (three total)"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ANTH 110P",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 165G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 168A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 168F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 168M",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HAVC 141O",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LALS 122",
-          "status": "active"
-         }
-        ],
-        "notes": "Students take at least one course from the following list focusing on non-Western perspectives, races, ethnicities, genders, classes, sexualities, or abilities. The course chosen will satisfy the Diversity Requirement along with its respective category of the Core Curriculum or upper-division elective requirement. Non-FILM courses on this list will count toward the two-course maximum outlined in the Course Substitution Policy. Students may submit a petition to the department to have other courses reviewed to satisfy the diversity requirement. Please send course syllabi to fdmadvising@ucsc.edu for review."
-       }
-      ],
-      "label": "Plus the Diversity Requirement"
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "Diversity Requirement",
+      "may_share": true,
+      "notes": "At least one course focusing on non-Western perspectives, races, ethnicities, genders, classes, sexualities, or abilities. It also counts toward its Core Curriculum group or an upper-division elective. Non-FILM courses count toward the two-course maximum of the Course Substitution Policy.",
+      "items": [
+       {
+        "type": "course",
+        "code": "ANTH 110P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 132A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 132B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 165G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 168A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 168F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FILM 168M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 141O",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LALS 122",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Plus one course from the following to satisfy the senior comprehensive requirement:",
       "items": [
        {
         "type": "course",
@@ -312,8 +302,7 @@
         "code": "FILM 197",
         "status": "active"
        }
-      ],
-      "label": "Plus one course from the following to satisfy the senior comprehensive requirement:"
+      ]
      }
     ]
    }
@@ -528,119 +517,13 @@
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
     "type": "all",
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division DC requirement: one course from each of the two categories. These courses also count toward the Core Curriculum and the senior comprehensive requirement.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "count": 1,
-        "label": "First category",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 132B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 134A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 134B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "count": 1,
-        "label": "Second category",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 194A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 197",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "notes": "The DC requirement is met by passing one course from each of the two following categories:"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "First category",
       "items": [
        {
         "type": "course",
@@ -667,11 +550,12 @@
         "code": "FILM 134B",
         "status": "active"
        }
-      ],
-      "label": "First Category"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Second category",
       "items": [
        {
         "type": "course",
@@ -738,101 +622,93 @@
         "code": "FILM 197",
         "status": "active"
        }
-      ],
-      "label": "Second category:"
+      ]
      }
-    ],
-    "notes": "Students of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement.",
-    "may_share": true
+    ]
    }
   },
   {
    "name": "Comprehensive Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Senior Comprehensive Course",
+    "may_share": true,
+    "notes": "Seniors satisfy the senior comprehensive requirement by completing one of the following senior-level classes. This is the same course as the one counted in the upper-division requirements.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "FILM 194A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 194S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 196C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "FILM 197",
-          "status": "active"
-         }
-        ],
-        "notes": "Seniors in the general film and digital media major satisfy the senior comprehensive requirement by completing one of the following senior-level classes."
-       }
-      ],
-      "label": "Senior Comprehensive Course"
+      "type": "course",
+      "code": "FILM 194A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194F",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194G",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 194S",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 196A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 196B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 196C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "FILM 197",
+      "status": "active"
      }
-    ],
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for FILM 120 plus one course from each of three of four groups; the diversity course also satisfies its core category or elective ('along with its respective category'); the file made the core a choose-1 of four all-of groups.",
+  "The page says the DC requirement is met by passing one course from each of two categories; the file also listed both categories as all-of groups (every course required).",
+  "The page lists the senior comprehensive course both in the upper-division requirements and in the Comprehensive Requirement: it is one course, not two."
  ],
  "courses": [
   {
