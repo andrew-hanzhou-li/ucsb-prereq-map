@@ -596,6 +596,23 @@ function toggleTaken(code) {
   if (selected) showDetails(selected);
 }
 
+// A retired course: the program names it, but the current catalog no longer
+// lists it (Riverside; last_catalog is the newest earlier catalog that did,
+// from old_catalogs.py). It's never planned, but a student who took it before
+// it was retired can mark it taken, and it counts.
+function isRetired(code) {
+  return !!(nodesById[code] && nodesById[code].retired);
+}
+
+function retiredNote(code) {
+  const last = nodesById[code].last_catalog;
+  return '<p class="retired-note"><span class="retired-flag">Retired</span> No longer offered: ' +
+         (last ? "the " + escapeHtml(last) + " catalog was the last to list it. "
+               : "the current catalog doesn't list it. ") +
+         "Took it before it was retired? Mark it taken and it counts. " +
+         "Took the course that replaced it? Mark that course instead.</p>";
+}
+
 function clearTaken() {
   taken = new Set();
   doneChanged();
@@ -1097,7 +1114,8 @@ function boxInnerHtml(code) {
   let html = '<span class="line strong">' + (isDone(code) ? "✓ " : "") + escapeHtml(code) + "</span>" +
              '<span class="line title">' + escapeHtml(course.title || "") + "</span>";
   let tag = "";
-  if (course.status !== "active") tag = "not offered now";
+  if (isRetired(code)) tag = course.last_catalog ? "retired (last listed " + course.last_catalog + ")" : "retired";
+  else if (course.status !== "active") tag = "not offered now";
   else if (course.role === "choice" && partners[code]) tag = "or " + partners[code].join(" or ");
   if (tag) html += '<span class="line tag">' + escapeHtml(tag) + "</span>";
   const twin = onlineTwin(code);
@@ -1112,6 +1130,7 @@ function boxClasses(code) {
   const course = nodesById[code];
   const classes = ["box", "role-" + course.role];
   if (course.status !== "active") classes.push("inactive");
+  if (isRetired(code)) classes.push("retired");
   const progress = progressOf(code);
   if (progress) classes.push(progress);
   return classes.join(" ");
@@ -1535,7 +1554,8 @@ function courseLink(code) {
   const text = (isDone(code) ? "✓ " : "") + escapeHtml(code);
   if (course) {
     let note = "";
-    if (course.status !== "active") note = ' <span class="note">(not offered now)</span>';
+    if (isRetired(code)) note = ' <span class="note retired-word">(retired)</span>';
+    else if (course.status !== "active") note = ' <span class="note">(not offered now)</span>';
     else if (!shown.has(code)) note = ' <span class="note">(not on the map)</span>';
     return '<button type="button" class="course-link" data-code="' + escapeHtml(code) + '">' + text + "</button>" + note;
   }
@@ -1607,31 +1627,38 @@ function showCourse(course) {
   if (course.units) facts.push(escapeHtml(course.units) + " units");
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
   if (facts.length) html += '<p class="facts">' + facts.join(" · ") + "</p>";
+  if (isRetired(course.id)) html += retiredNote(course.id);
 
   if (fromCredit) {
     html += '<p class="credit-note">✓ You have credit for this: ' + escapeHtml(fromCredit) + ".</p>";
   } else {
     html += '<label class="taken-row' + (isTaken ? " is-taken" : "") + '"><input type="checkbox" data-taken="' +
-            escapeHtml(course.id) + '"' + (isTaken ? " checked" : "") + "> I've taken this course</label>";
+            escapeHtml(course.id) + '"' + (isTaken ? " checked" : "") + "> " +
+            (isRetired(course.id) ? "I took this course before it was retired" : "I've taken this course") + "</label>";
   }
   if (!isTaken && !fromCredit && canTakeNext(course)) {
     html += '<p class="ready-note">You\'ve taken the courses this needs' +
             (hasConditions(course.requires) ? ", but check the other conditions below." : ".") + "</p>";
   }
-  if (course.status !== "active") {
+  if (course.status !== "active" && !isRetired(course.id)) {
     html += '<p><span class="flag">Not offered now</span> The catalog lists this course but marks it as not currently offered.</p>';
   }
 
-  html += '<h3><span class="needs-key">Needs</span></h3>';
-  html += course.requires ? '<ul class="tree">' + treeHtml(course.requires) + "</ul>" : "<p>No course prerequisites listed.</p>";
-  if (course.requires && !hasCourses(course.requires)) {
-    html += '<p class="note">No courses are required first, only the condition above.</p>';
-  }
-  if (course.ambiguous) {
-    html += '<p class="note">The catalog wording mixes "and" and "or" without punctuation, so this reading is a best guess. Check the wording below.</p>';
-  }
-  if (course.prereq_text) {
-    html += '<p class="catalog-text">Catalog wording: "' + escapeHtml(course.prereq_text) + '"</p>';
+  if (isRetired(course.id)) {
+    // (It can't be taken now, so what it needed only explains what it was.)
+    if (course.prereq_text) html += '<p class="catalog-text">Prerequisites in the old catalog: "' + escapeHtml(course.prereq_text) + '"</p>';
+  } else {
+    html += '<h3><span class="needs-key">Needs</span></h3>';
+    html += course.requires ? '<ul class="tree">' + treeHtml(course.requires) + "</ul>" : "<p>No course prerequisites listed.</p>";
+    if (course.requires && !hasCourses(course.requires)) {
+      html += '<p class="note">No courses are required first, only the condition above.</p>';
+    }
+    if (course.ambiguous) {
+      html += '<p class="note">The catalog wording mixes "and" and "or" without punctuation, so this reading is a best guess. Check the wording below.</p>';
+    }
+    if (course.prereq_text) {
+      html += '<p class="catalog-text">Catalog wording: "' + escapeHtml(course.prereq_text) + '"</p>';
+    }
   }
   const chain = shown.has(course.id) ? Array.from(ancestorsOf(course.id)).sort(bySortKey) : [];
   const direct = new Set(prereqsOnMap(course.id).map(p => p.from));
@@ -1658,7 +1685,7 @@ function showCourse(course) {
 
   html += "<h3>More</h3><ul>";
   html += '<li><button type="button" class="text-button" data-copy-link>Copy a link to this course</button></li>';
-  html += "<li>" + catalogLinkFor(course.id, course.url) + "</li>";
+  html += "<li>" + catalogLinkFor(course.id, course.url, course.last_catalog) + "</li>";
   if (course.level === "lower") {
     html += '<li><a href="https://assist.org/" target="_blank" rel="noopener">Community college equivalents on ASSIST</a></li>';
   }

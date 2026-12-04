@@ -895,8 +895,15 @@ function slotsAllowed(sectionName) {
 function requirementCourse(code) {
   const info = courseInfo(code);
   let state = '<button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add</button>';
-  if (isDone(code)) state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>";
-  else if (plan.placed[code]) state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>";
+  // (A retired course can't be planned; a student who took it marks it taken.)
+  if (isRetired(code) && !isDone(code)) {
+    state = '<span class="req-retired">retired</span> <button type="button" class="text-button" data-plan-taken="' +
+            escapeHtml(code) + '">I took it</button>';
+  }
+  if (isDone(code)) {
+    state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>" +
+            (isRetired(code) ? ' <span class="req-retired">retired</span>' : "");
+  } else if (plan.placed[code]) state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>";
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
          escapeHtml(code) + "</button></span> " + state;
@@ -1105,7 +1112,11 @@ function showPlanCourse(code) {
   } else {
     html += '<p class="facts">' + unitsOf(code) + " units</p>";
   }
-  html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+  if (isRetired(code)) {
+    html += retiredNote(code);
+  } else {
+    html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+  }
 
   if (isDone(code)) {
     html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
@@ -1125,10 +1136,13 @@ function showPlanCourse(code) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-move="-1">earlier</button> · ' +
             '<button type="button" class="text-button" data-plan-move="1">later</button> · ' +
             '<button type="button" class="text-button" data-plan-remove>remove from plan</button></p>';
+  } else if (isRetired(code)) {
+    html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
+            (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
   } else if (!isDone(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add to plan</button></p>';
   }
-  html += "<p>" + catalogLinkFor(code, info.url) + "</p>";
+  html += "<p>" + catalogLinkFor(code, info.url, (nodesById[code] || {}).last_catalog) + "</p>";
   if (typeof gradeHtml === "function") html += gradeHtml(code);
   setPanel(html, code + "  " + (info.title || ""));
   openSheet();
@@ -2234,6 +2248,8 @@ planEl.area.addEventListener("click", function (event) {
     drawRequirements();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
+  } else if (target.dataset.planTaken) {
+    markRetiredTaken(target.dataset.planTaken);
   } else if (target.dataset.planShow) {
     const id = target.dataset.planShow;
     if ((plan.electives || []).some(e => e.id === id)) showElectiveSlot(id); else showPlanCourse(id);
@@ -2253,6 +2269,17 @@ planEl.area.addEventListener("click", function (event) {
   }
 });
 
+// "I took it" on a retired course: the same mark as the map's "I've taken
+// this course" box, so it counts toward the requirements.
+function markRetiredTaken(code) {
+  if (taken.has(code)) taken.delete(code); else taken.add(code);
+  doneChanged();
+  saveTaken();
+  updateTakenStatus();
+  refreshPlan();
+  showPlanCourse(code);
+}
+
 // The panel's buttons, while the Plan view is open.
 el.panelBody.addEventListener("click", function (event) {
   if (currentView !== "plan") return;
@@ -2267,6 +2294,8 @@ el.panelBody.addEventListener("click", function (event) {
     removeSelected();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
+  } else if (target.dataset.planTaken) {
+    markRetiredTaken(target.dataset.planTaken);
   } else if (target.dataset.planFill) {
     // Fill an elective slot with an actual course, in the same quarter.
     const slot = plan.electives.find(e => e.id === planSelected);
