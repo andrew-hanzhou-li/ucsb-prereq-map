@@ -86,6 +86,8 @@ CAMPUS_PATHS = {
              "courses": os.path.join("data", "ucsc", "raw_courses.json"), "offering_overrides": None, "twins": True},
     "ucr": {"programs": os.path.join("data", "ucr", "programs"), "prereqs": os.path.join("data", "ucr", "prereqs.json"),
             "courses": os.path.join("data", "ucr", "raw_courses.json"), "offering_overrides": None, "twins": True},
+    "uci": {"programs": os.path.join("data", "uci", "programs"), "prereqs": os.path.join("data", "uci", "prereqs.json"),
+            "courses": os.path.join("data", "uci", "raw_courses.json"), "offering_overrides": None, "twins": True},
 }
 MAJORS_DIR = CAMPUS_PATHS["ucsb"]["programs"]
 OUTPUT_DIR = os.path.join("site", "data", "ucsb")

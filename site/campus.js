@@ -32,7 +32,7 @@ function siteLine(campus) {
 const CAMPUSES = [
   { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "ready", hasData: true },
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "ready", hasData: true },
-  { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
+  { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "next", hasData: true },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "ready", hasData: true },
@@ -106,6 +106,14 @@ const CAMPUS_DETAILS = {
     catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CS 010A",
+    examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
+               ["psychology-b-a", "Psychology (B.A.)"]],
+  },
+  // Irvine's catalogue links each course to its search result.
+  uci: {
+    catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "I&C SCI 46",
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },

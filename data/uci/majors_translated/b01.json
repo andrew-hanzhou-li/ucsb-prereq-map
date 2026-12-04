@@ -1,0 +1,3788 @@
+{
+ "programs": [
+  {
+   "id": "accounting-minor",
+   "name": "Accounting Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Business"
+   ],
+   "source": "accounting_minor.txt",
+   "narrative": [
+    "Completion of seven courses.",
+    "With Merage School faculty approval, a student may substitute a maximum of one minor course.",
+    "Students may not receive both the minor in Accounting and the minor in Management."
+   ],
+   "sections": [
+    {
+     "name": "Prerequisite courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "ECON 20A",
+       "MATH 2A",
+       "MGMT 30A",
+       "MGMT 30B"
+      ],
+      "notes": "Prerequisites for enrolling in the upper-division minor courses. Students not taking MGMT 30A and MGMT 30B at UCI must complete MGMT 131A with a minimum grade of B."
+     }
+    },
+    {
+     "name": "Requirements for the Undergraduate Minor in Accounting",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MGMT 131A",
+         "MGMT 131B",
+         "MGMT 132A"
+        ],
+        "label": "A. Three core accounting courses"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "MGMT 133",
+         "MGMT 137",
+         "MGMT 138",
+         "MGMT 194"
+        ],
+        "label": "B. Two accounting elective courses"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "MGMT 133",
+         "MGMT 137",
+         "MGMT 138",
+         "MGMT 194",
+         "MGMT 1",
+         "MGMT 101",
+         "MGMT 102",
+         "MGMT 105",
+         "MGMT 107",
+         "MGMT 109",
+         {
+          "type": "range",
+          "subject": "MGMT",
+          "from": 113,
+          "to": 129
+         },
+         {
+          "type": "range",
+          "subject": "MGMT",
+          "from": 141,
+          "to": 184
+         },
+         "MGMT 189",
+         "MGMT 192",
+         {
+          "type": "course",
+          "code": "MGMT 190",
+          "notes": "Provided topics have not been covered in other accounting courses"
+         }
+        ],
+        "label": "C. Two additional courses",
+        "notes": "Includes the upper-division accounting electives of list B."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "aerospace-engineering-bs",
+   "name": "Aerospace Engineering B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mechanical and Aerospace Engineering"
+   ],
+   "source": "aerospaceengineering_bs.txt",
+   "narrative": [
+    "The nominal Aerospace Engineering program will require 185 units of courses to satisfy all university and major requirements.",
+    "At most an aggregate total of 4 units of 199 or H199 courses may be used to satisfy degree requirements.",
+    "Selection of elective courses must be approved by the student's faculty advisor and the departmental undergraduate advisor."
+   ],
+   "sections": [
+    {
+     "name": "Mathematics and Basic Science Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "CHEM 1A",
+         "ENGR 1A"
+        ]
+       },
+       "CHEM 1LC",
+       {
+        "type": "all",
+        "items": [
+         "MATH 2A",
+         "MATH 2B"
+        ]
+       },
+       "MATH 2D",
+       "MATH 2E",
+       "MATH 3A",
+       "MATH 3D",
+       "PHYSICS 7C",
+       "PHYSICS 7LC",
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 7D",
+         "PHYSICS 7E"
+        ]
+       },
+       "PHYSICS 7LD",
+       "PHYSICS 52A",
+       {
+        "type": "text",
+        "text": "One additional General Education Category II course offered by the Schools of Physical Sciences, Biological Sciences, or Information and Computer Sciences."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Engineering Core Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "ENGR 54",
+       "ENGRMAE 10",
+       "ENGRMAE 30",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENGRMAE 60",
+         "EECS 70A"
+        ]
+       },
+       "ENGRMAE 80",
+       "ENGRMAE 91",
+       "ENGRMAE 106",
+       "ENGRMAE 108",
+       "ENGRMAE 112",
+       "ENGRMAE 130A",
+       "ENGRMAE 130B",
+       "ENGRMAE 130C",
+       "ENGRMAE 136",
+       "ENGRMAE 146",
+       "ENGRMAE 150",
+       "ENGRMAE 150L",
+       "ENGRMAE 157",
+       "ENGRMAE 158",
+       "ENGRMAE 159",
+       "ENGRMAE 170",
+       "ENGRMAE 175"
+      ]
+     }
+    },
+    {
+     "name": "Technical Elective Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "units",
+        "units": 12,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ENGRMAE",
+          "from": 100,
+          "to": 198,
+          "except": [
+           "ENGRMAE 197"
+          ]
+         },
+         {
+          "type": "course",
+          "code": "ENGRMAE 199",
+          "notes": "No more than 4 units of the remaining 8 units of technical electives should come from ENGRMAE 199"
+         },
+         {
+          "type": "all",
+          "items": [
+           "ENGR 7A",
+           "ENGR 7B"
+          ],
+          "notes": "Both must be taken to count as one technical elective"
+         },
+         "STATS 67"
+        ],
+        "limits": [
+         {
+          "most": 4,
+          "codes": [
+           "ENGRMAE 199"
+          ],
+          "units": 4
+         }
+        ],
+        "notes": "At least 4 units must come from ENGRMAE upper-division courses, excluding ENGRMAE 199. ENGR 7A-7B and STATS 67 are exceptions to the upper-division requirement. A core course of Mechanical Engineering cannot count as a technical elective for double majors."
+       },
+       {
+        "type": "text",
+        "text": "Upper-division courses from the Schools of Engineering, Physical Sciences, and Information and Computer Sciences are pre-approved as technical electives. Not allowed: GE 1B upper-division writing courses, ENGRMAE 197 and other co-op/internship courses, any course an ENGRMAE core course lists as an overlap, ENGR 113, ENGR 191, ENGRCEE 170, EECS 160A, MSE 187, CBE 120A, CBE 120B, BME 110A and BME 147. Other schools need Undergraduate Advisor approval."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Engineering Professional Topics Course",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ECON 20A",
+         "ECON 23"
+        ]
+       },
+       "ENGR 190W"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "african-american-studies-ba",
+   "name": "African American Studies B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "African American Studies"
+   ],
+   "source": "africanamericanstudies_ba.txt",
+   "narrative": [
+    "12 courses (48 units) are required for the major.",
+    "A minimum of five upper-division courses required for the major must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Major",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "AFAM 40A",
+         "AFAM 40B",
+         "AFAM 40C"
+        ],
+        "label": "A. Introductory series"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 110,
+            "to": 119
+           }
+          ],
+          "label": "Humanities"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 120,
+            "to": 129
+           }
+          ],
+          "label": "Gender/Sexuality"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 130,
+            "to": 139
+           }
+          ],
+          "label": "History"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 140,
+            "to": 149
+           }
+          ],
+          "label": "Fine Arts"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Social Sciences"
+         }
+        ],
+        "label": "B. Three courses, one from each of three of the five rubrics"
+       },
+       {
+        "type": "choose",
+        "count": 5,
+        "items": [
+         {
+          "type": "range",
+          "subject": "AFAM",
+          "from": 110,
+          "to": 159
+         },
+         "AFAM 163"
+        ],
+        "label": "C. Five additional upper-division electives"
+       },
+       {
+        "type": "all",
+        "items": [
+         "AFAM 162W"
+        ],
+        "label": "D. Complete"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "african-american-studies-minor",
+   "name": "African American Studies Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "African American Studies"
+   ],
+   "source": "africanamericanstudies_minor.txt",
+   "narrative": [
+    "Seven courses (28 units) are required for the minor.",
+    "Four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Minor in African American Studies",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "AFAM 40A",
+         "AFAM 40B",
+         "AFAM 40C"
+        ],
+        "label": "A. Introductory series"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 110,
+            "to": 119
+           }
+          ],
+          "label": "Humanities"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 120,
+            "to": 129
+           }
+          ],
+          "label": "Gender/Sexuality"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 130,
+            "to": 139
+           }
+          ],
+          "label": "History"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 140,
+            "to": 149
+           }
+          ],
+          "label": "Fine Arts"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "AFAM",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Social Sciences"
+         }
+        ],
+        "label": "B. Three courses, one from each of three of the five rubrics"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "range",
+          "subject": "AFAM",
+          "from": 110,
+          "to": 159
+         },
+         "AFAM 163"
+        ],
+        "label": "C. One additional upper-division elective"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "anthropology-ba",
+   "name": "Anthropology B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Anthropology"
+   ],
+   "source": "anthropology_ba.txt",
+   "narrative": [
+    "School Requirements must be met and must include 13 courses (50 units)."
+   ],
+   "sections": [
+    {
+     "name": "Departmental Requirements for the Major",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ANTHRO 2A"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTHRO 2B",
+         "ANTHRO 2C",
+         "ANTHRO 2D"
+        ],
+        "label": "B. Select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTHRO 2B",
+         "ANTHRO 2C",
+         "ANTHRO 2D",
+         {
+          "type": "range",
+          "subject": "ANTHRO",
+          "from": 20,
+          "to": 89
+         }
+        ],
+        "label": "C. Select one",
+        "notes": "2B, 2C or 2D only if not used to satisfy requirement B"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ANTHRO 100A",
+         "ANTHRO 100B",
+         "ANTHRO 101",
+         "ANTHRO 180AW"
+        ],
+        "label": "D. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 6,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ANTHRO",
+          "from": 120,
+          "to": 180
+         }
+        ],
+        "label": "E. Six additional elective courses",
+        "notes": "ANTHRO 180AW may be taken up to three times as topics vary. If used for requirement D, it may not be used toward E. Honors students may use ANTHRO H190A - ANTHRO H190W for two of the six electives."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "anthropology-minor",
+   "name": "Anthropology Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Anthropology"
+   ],
+   "source": "anthropology_minor.txt",
+   "narrative": [
+    "Seven Anthropology courses (28 units)."
+   ],
+   "sections": [
+    {
+     "name": "Anthropology Minor Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ANTHRO 2A"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTHRO 2B",
+         "ANTHRO 2C",
+         "ANTHRO 2D"
+        ],
+        "label": "B. Select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTHRO 30A",
+         "ANTHRO 100B"
+        ],
+        "label": "C. Select one"
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ANTHRO",
+          "from": 120,
+          "to": 179
+         }
+        ],
+        "label": "D. Four courses (16 units)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-and-computational-mathematics-bs",
+   "name": "Applied and Computational Mathematics B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mathematics"
+   ],
+   "source": "appliedandcomputationalmathematics_bs.txt",
+   "narrative": [
+    "All students must meet the University Requirements. School Requirements: None."
+   ],
+   "sections": [
+    {
+     "name": "Core Requirements: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 2A",
+       "MATH 2B",
+       "MATH 2D",
+       "MATH 2E",
+       "MATH 3A",
+       "MATH 3D",
+       "MATH 9",
+       "MATH 13"
+      ],
+      "label": "Core lower-division"
+     }
+    },
+    {
+     "name": "Core Requirements: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 105A",
+         "MATH 105LA"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 105B",
+         "MATH 105LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 121A",
+         "MATH 121B"
+        ]
+       },
+       "MATH 130A",
+       {
+        "type": "all",
+        "items": [
+         "MATH 140A",
+         "MATH 140B"
+        ]
+       }
+      ],
+      "label": "Core upper-division"
+     }
+    },
+    {
+     "name": "Major: Lower-Division",
+     "requirement": {
+      "type": "choose",
+      "count": 3,
+      "items": [
+       "BIO SCI 93",
+       "BIO SCI 94",
+       "BIO SCI 97",
+       "CHEM 1A",
+       "CHEM 1B",
+       "CHEM 1C",
+       "MATH 10",
+       "PHYSICS 7C",
+       "PHYSICS 7D",
+       "PHYSICS 7E",
+       "STATS 7"
+      ],
+      "label": "A. Three lower-division courses"
+     }
+    },
+    {
+     "name": "Major: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "MATH 112A",
+           "MATH 112B"
+          ]
+         },
+         "MATH 115"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "MATH 107",
+           "MATH 107L"
+          ]
+         },
+         "MATH 110A",
+         "MATH 110B",
+         "MATH 112C",
+         "MATH 113A",
+         "MATH 113B",
+         "MATH 117",
+         "MATH 118",
+         "MATH 120A",
+         "MATH 130B",
+         "MATH 130C",
+         "MATH 134A",
+         "MATH 134B",
+         "MATH 140C",
+         "MATH 147",
+         "MATH 176",
+         "MATH 178"
+        ],
+        "label": "B. Three additional upper-division MATH courses"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "COMPSCI 122A",
+         "COMPSCI 161",
+         "COMPSCI 171",
+         "COMPSCI 172B",
+         "COMPSCI 178",
+         "COMPSCI 183",
+         "ECON 100A",
+         "ECON 105A",
+         "ECON 105B",
+         "MGMT 101",
+         "MGMT 105",
+         "MGMT 107",
+         "PHILOS 104",
+         "PHILOS 105A",
+         "PHILOS 105B",
+         "PHYSICS 100",
+         "PHYSICS 111A",
+         "PHYSICS 111B",
+         "PHYSICS 116",
+         "PHYSICS 125A",
+         "PHYSICS 125B",
+         "STATS 110",
+         "STATS 111",
+         "STATS 112",
+         "STATS 120B"
+        ],
+        "label": "C. Two 4-unit upper-division courses outside mathematics",
+        "notes": "Or obtain advanced approval from an Applied and Computational Mathematics advisor for courses outside this list."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-and-computational-mathematics-bs-data-science",
+   "name": "Applied and Computational Mathematics B.S. (Concentration in Data Science)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mathematics"
+   ],
+   "source": "appliedandcomputationalmathematics_bs.txt",
+   "narrative": [
+    "All students must meet the University Requirements. School Requirements: None.",
+    "Admission to a concentration or specialization requires an application and an interview with the faculty advisor; it is not guaranteed. Only one concentration/specialization is allowed.",
+    "Admission requires a GPA of 3.0 in all lower-division and upper-division MATH courses."
+   ],
+   "sections": [
+    {
+     "name": "Core Requirements: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 2A",
+       "MATH 2B",
+       "MATH 2D",
+       "MATH 2E",
+       "MATH 3A",
+       "MATH 3D",
+       "MATH 9",
+       "MATH 13"
+      ],
+      "label": "Core lower-division"
+     }
+    },
+    {
+     "name": "Core Requirements: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 105A",
+         "MATH 105LA"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 105B",
+         "MATH 105LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 121A",
+         "MATH 121B"
+        ]
+       },
+       "MATH 130A",
+       {
+        "type": "all",
+        "items": [
+         "MATH 140A",
+         "MATH 140B"
+        ]
+       }
+      ],
+      "label": "Core upper-division"
+     }
+    },
+    {
+     "name": "Data Science: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 10",
+       "STATS 7",
+       "PHYSICS 7C"
+      ]
+     }
+    },
+    {
+     "name": "Data Science: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "MATH 110A",
+           "MATH 110B"
+          ]
+         },
+         "MATH 130B"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 5,
+        "items": [
+         "MATH 115",
+         "MATH 117",
+         "MATH 118",
+         "MATH 120B",
+         "MATH 130C",
+         "MATH 134A",
+         "MATH 134B",
+         "MATH 140C",
+         "MATH 147",
+         "MATH 162A",
+         "MATH 162B",
+         "MATH 173A",
+         "MATH 173B",
+         "MATH 175",
+         "MATH 176",
+         "MATH 178",
+         "STATS 110",
+         "STATS 111",
+         "COMPSCI 171",
+         "COMPSCI 172B",
+         "COMPSCI 177",
+         "COMPSCI 178",
+         "COMPSCI 179",
+         "COMPSCI 183",
+         "COMPSCI 184A",
+         "COMPSCI 184C"
+        ],
+        "label": "B. Five electives, at least one outside MATH",
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "STATS 110",
+           "STATS 111",
+           "COMPSCI 171",
+           "COMPSCI 172B",
+           "COMPSCI 177",
+           "COMPSCI 178",
+           "COMPSCI 179",
+           "COMPSCI 183",
+           "COMPSCI 184A",
+           "COMPSCI 184C"
+          ]
+         }
+        ],
+        "notes": "Other options may be chosen in consultation with the Data Science concentration advisor."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-and-computational-mathematics-bs-mathematical-finance-and-actuarial-science",
+   "name": "Applied and Computational Mathematics B.S. (Concentration in Mathematical Finance and Actuarial Science)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mathematics"
+   ],
+   "source": "appliedandcomputationalmathematics_bs.txt",
+   "narrative": [
+    "All students must meet the University Requirements. School Requirements: None.",
+    "Admission to a concentration or specialization requires an application and an interview with the faculty advisor; it is not guaranteed. Only one concentration/specialization is allowed.",
+    "Admission requires a GPA of 3.0 in lower-division and upper-division mathematics courses. The department may limit admissions in impacted years."
+   ],
+   "sections": [
+    {
+     "name": "Core Requirements: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 2A",
+       "MATH 2B",
+       "MATH 2D",
+       "MATH 2E",
+       "MATH 3A",
+       "MATH 3D",
+       "MATH 9",
+       "MATH 13"
+      ],
+      "label": "Core lower-division"
+     }
+    },
+    {
+     "name": "Core Requirements: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 105A",
+         "MATH 105LA"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 105B",
+         "MATH 105LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 121A",
+         "MATH 121B"
+        ]
+       },
+       "MATH 130A",
+       {
+        "type": "all",
+        "items": [
+         "MATH 140A",
+         "MATH 140B"
+        ]
+       }
+      ],
+      "label": "Core upper-division"
+     }
+    },
+    {
+     "name": "Mathematical Finance and Actuarial Science: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 10",
+       "STATS 7",
+       "PHYSICS 7C",
+       {
+        "type": "all",
+        "items": [
+         "ECON 20A",
+         "ECON 20B"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Mathematical Finance and Actuarial Science: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 130B",
+         "MATH 130C",
+         "MATH 134A",
+         "MATH 134B",
+         "MATH 134C",
+         "MATH 176"
+        ],
+        "label": "A. Upper-division MATH courses"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "ECON 105A",
+           "ECON 105B",
+           "ECON 105C"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ECON 122A",
+           "ECON 123A"
+          ]
+         },
+         "ECON 132A",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ECON 134A",
+           "ECON 161A"
+          ]
+         }
+        ],
+        "label": "B. Six required upper-division ECON courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-and-computational-mathematics-bs-mathematical-biology",
+   "name": "Applied and Computational Mathematics B.S. (Specialization in Mathematical Biology)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mathematics"
+   ],
+   "source": "appliedandcomputationalmathematics_bs.txt",
+   "narrative": [
+    "All students must meet the University Requirements. School Requirements: None.",
+    "Admission to a concentration or specialization requires an application and an interview with the faculty advisor; it is not guaranteed. Only one concentration/specialization is allowed."
+   ],
+   "sections": [
+    {
+     "name": "Core Requirements: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "MATH 2A",
+       "MATH 2B",
+       "MATH 2D",
+       "MATH 2E",
+       "MATH 3A",
+       "MATH 3D",
+       "MATH 9",
+       "MATH 13"
+      ],
+      "label": "Core lower-division"
+     }
+    },
+    {
+     "name": "Core Requirements: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 105A",
+         "MATH 105LA"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 105B",
+         "MATH 105LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 121A",
+         "MATH 121B"
+        ]
+       },
+       "MATH 130A",
+       {
+        "type": "all",
+        "items": [
+         "MATH 140A",
+         "MATH 140B"
+        ]
+       }
+      ],
+      "label": "Core upper-division"
+     }
+    },
+    {
+     "name": "Mathematical Biology: Lower-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "BIO SCI 93",
+       "BIO SCI 94",
+       "MATH 10"
+      ]
+     }
+    },
+    {
+     "name": "Mathematical Biology: Upper-Division",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "MATH 112A",
+           "MATH 112B"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "MATH 113A",
+           "MATH 113B"
+          ]
+         },
+         "MATH 115"
+        ],
+        "label": "A. Upper-division MATH courses"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "range",
+          "subject": "MATH",
+          "from": 100,
+          "to": 189
+         }
+        ],
+        "label": "B. Three elective courses",
+        "notes": "At least two must be MATH courses numbered 100-189. The third may be a MATH course numbered 100-189 or a 4-unit upper-division Biological Sciences course with advance approval by the Mathematical Biology advisor."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-physics-bs",
+   "name": "Applied Physics B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Physics and Astronomy"
+   ],
+   "source": "appliedphysics_bs.txt",
+   "narrative": [
+    "Students may not double major in Physics and Applied Physics.",
+    "All students must meet the University Requirements. School Requirements: None."
+   ],
+   "sections": [
+    {
+     "name": "A. Core courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 2A",
+         "MATH 5A"
+        ]
+       },
+       "MATH 2B",
+       {
+        "type": "all",
+        "items": [
+         "MATH 2D",
+         "MATH 2E"
+        ]
+       },
+       "MATH 3A",
+       "MATH 3D",
+       "PHYSICS 50",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYSICS 61A",
+         "PHYSICS 51A"
+        ]
+       },
+       "PHYSICS 111A",
+       "PHYSICS 112A",
+       "PHYSICS 113A",
+       "PHYSICS 115A"
+      ]
+     }
+    },
+    {
+     "name": "B. Physics series",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 7C",
+         "PHYSICS 7LC",
+         "PHYSICS 7D",
+         "PHYSICS 7LD",
+         "PHYSICS 7E"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 3A",
+         "PHYSICS 3B",
+         "PHYSICS 3LB",
+         "PHYSICS 3C",
+         "PHYSICS 3LC"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "C. Programming",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 53",
+       "I&C SCI 45C",
+       "MATH 9",
+       "EECS 10",
+       "EECS 12"
+      ]
+     }
+    },
+    {
+     "name": "D. Thermal",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 60",
+       "CHEM 1C",
+       "ENGRMAE 91"
+      ]
+     }
+    },
+    {
+     "name": "E. Lower-division laboratory (6 units)",
+     "requirement": {
+      "type": "units",
+      "units": 6,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 52A",
+         "PHYSICS 52B",
+         "PHYSICS 52C"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 1LC",
+         "CHEM 1LD"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M2LA",
+         "CHEM M2LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 51LB",
+         "CHEM 51LC"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M52LA",
+         "CHEM M52LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "ENGR 7A",
+         "ENGR 7B"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "EECS 70LA",
+         "EECS 70LB"
+        ]
+       }
+      ],
+      "notes": "Any combination of these courses."
+     }
+    },
+    {
+     "name": "F. Upper-division laboratory (8 units)",
+     "requirement": {
+      "type": "units",
+      "units": 8,
+      "items": [
+       "PHYSICS 106W",
+       "PHYSICS 120",
+       "PHYSICS 121W",
+       "PHYSICS 139",
+       "PHYSICS 193",
+       "PHYSICS 196C"
+      ],
+      "notes": "Or one approved upper-division laboratory course outside of Physics."
+     }
+    },
+    {
+     "name": "G. Writing communication (2 units)",
+     "requirement": {
+      "type": "units",
+      "units": 2,
+      "items": [
+       "PHYSICS 194",
+       "PHY SCI 139W",
+       "EDUC 143BW"
+      ],
+      "notes": "Or an alternate upper-division writing course with department approval. PHYSICS 194 does not satisfy the University's upper-division writing requirement."
+     }
+    },
+    {
+     "name": "H. Electives (32 units)",
+     "requirement": {
+      "type": "units",
+      "units": 32,
+      "items": [
+       {
+        "type": "range",
+        "subject": "PHYSICS",
+        "from": 100,
+        "to": 150
+       },
+       "PHYSICS 20",
+       "PHYSICS 61B",
+       "PHYSICS H90"
+      ],
+      "limits": [
+       {
+        "most": 8,
+        "codes": [
+         "PHYSICS 20",
+         "PHYSICS 61B",
+         "PHYSICS H90"
+        ],
+        "units": 8
+       }
+      ],
+      "notes": "32 additional units of coherently-related electives. Up to eight units may be lower-division physics such as PHYSICS 20, 61B or H90. Graduate physics courses (PHYSICS 200-299) need Undergraduate Advisor approval. Other physics and non-physics combinations may be approved by the Physics Department Undergraduate Committee or be pre-approved as a formal Concentration or Specialization."
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-physics-bs-biomedical-physics",
+   "name": "Applied Physics B.S. (Concentration in Biomedical Physics)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Physics and Astronomy"
+   ],
+   "source": "appliedphysics_bs.txt",
+   "narrative": [
+    "Students may not double major in Physics and Applied Physics.",
+    "All students must meet the University Requirements. School Requirements: None."
+   ],
+   "sections": [
+    {
+     "name": "A. Core courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 2A",
+         "MATH 5A"
+        ]
+       },
+       "MATH 2B",
+       {
+        "type": "all",
+        "items": [
+         "MATH 2D",
+         "MATH 2E"
+        ]
+       },
+       "MATH 3A",
+       "MATH 3D",
+       "PHYSICS 50",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYSICS 61A",
+         "PHYSICS 51A"
+        ]
+       },
+       "PHYSICS 111A",
+       "PHYSICS 112A",
+       "PHYSICS 113A",
+       "PHYSICS 115A"
+      ]
+     }
+    },
+    {
+     "name": "B. Physics series",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 7C",
+         "PHYSICS 7LC",
+         "PHYSICS 7D",
+         "PHYSICS 7LD",
+         "PHYSICS 7E"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 3A",
+         "PHYSICS 3B",
+         "PHYSICS 3LB",
+         "PHYSICS 3C",
+         "PHYSICS 3LC"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "C. Programming",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 53",
+       "I&C SCI 45C",
+       "MATH 9",
+       "EECS 10",
+       "EECS 12"
+      ]
+     }
+    },
+    {
+     "name": "D. Thermal",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 60",
+       "CHEM 1C",
+       "ENGRMAE 91"
+      ]
+     }
+    },
+    {
+     "name": "E. Lower-division laboratory (6 units)",
+     "requirement": {
+      "type": "units",
+      "units": 6,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 52A",
+         "PHYSICS 52B",
+         "PHYSICS 52C"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 1LC",
+         "CHEM 1LD"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M2LA",
+         "CHEM M2LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 51LB",
+         "CHEM 51LC"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M52LA",
+         "CHEM M52LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "ENGR 7A",
+         "ENGR 7B"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "EECS 70LA",
+         "EECS 70LB"
+        ]
+       }
+      ],
+      "notes": "Any combination of these courses."
+     }
+    },
+    {
+     "name": "F. Upper-division laboratory (8 units)",
+     "requirement": {
+      "type": "units",
+      "units": 8,
+      "items": [
+       "PHYSICS 106W",
+       "PHYSICS 120",
+       "PHYSICS 121W",
+       "PHYSICS 139",
+       "PHYSICS 193",
+       "PHYSICS 196C"
+      ],
+      "notes": "Or one approved upper-division laboratory course outside of Physics."
+     }
+    },
+    {
+     "name": "G. Writing communication (2 units)",
+     "requirement": {
+      "type": "units",
+      "units": 2,
+      "items": [
+       "PHYSICS 194",
+       "PHY SCI 139W",
+       "EDUC 143BW"
+      ],
+      "notes": "Or an alternate upper-division writing course with department approval. PHYSICS 194 does not satisfy the University's upper-division writing requirement."
+     }
+    },
+    {
+     "name": "H. Electives (32 units)",
+     "requirement": {
+      "type": "units",
+      "units": 32,
+      "items": [
+       {
+        "type": "range",
+        "subject": "PHYSICS",
+        "from": 100,
+        "to": 150
+       },
+       "PHYSICS 20",
+       "PHYSICS 61B",
+       "PHYSICS H90"
+      ],
+      "limits": [
+       {
+        "most": 8,
+        "codes": [
+         "PHYSICS 20",
+         "PHYSICS 61B",
+         "PHYSICS H90"
+        ],
+        "units": 8
+       }
+      ],
+      "notes": "32 additional units of coherently-related electives. Up to eight units may be lower-division physics such as PHYSICS 20, 61B or H90. Graduate physics courses (PHYSICS 200-299) need Undergraduate Advisor approval. Other physics and non-physics combinations may be approved by the Physics Department Undergraduate Committee or be pre-approved as a formal Concentration or Specialization."
+     }
+    },
+    {
+     "name": "Concentration in Biomedical Physics",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "BIO SCI 97",
+         "BIO SCI 98",
+         "BIO SCI 99"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 1A",
+         "CHEM 1B",
+         "CHEM 1C"
+        ],
+        "label": "B. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ],
+        "label": "C. Select one"
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 51A",
+         "CHEM 51B"
+        ],
+        "label": "D. Complete"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-physics-bs-engineering-physics",
+   "name": "Applied Physics B.S. (Concentration in Engineering Physics)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Physics and Astronomy"
+   ],
+   "source": "appliedphysics_bs.txt",
+   "narrative": [
+    "Students may not double major in Physics and Applied Physics.",
+    "All students must meet the University Requirements. School Requirements: None."
+   ],
+   "sections": [
+    {
+     "name": "A. Core courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 2A",
+         "MATH 5A"
+        ]
+       },
+       "MATH 2B",
+       {
+        "type": "all",
+        "items": [
+         "MATH 2D",
+         "MATH 2E"
+        ]
+       },
+       "MATH 3A",
+       "MATH 3D",
+       "PHYSICS 50",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHYSICS 61A",
+         "PHYSICS 51A"
+        ]
+       },
+       "PHYSICS 111A",
+       "PHYSICS 112A",
+       "PHYSICS 113A",
+       "PHYSICS 115A"
+      ]
+     }
+    },
+    {
+     "name": "B. Physics series",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 7C",
+         "PHYSICS 7LC",
+         "PHYSICS 7D",
+         "PHYSICS 7LD",
+         "PHYSICS 7E"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 3A",
+         "PHYSICS 3B",
+         "PHYSICS 3LB",
+         "PHYSICS 3C",
+         "PHYSICS 3LC"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "C. Programming",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 53",
+       "I&C SCI 45C",
+       "MATH 9",
+       "EECS 10",
+       "EECS 12"
+      ]
+     }
+    },
+    {
+     "name": "D. Thermal",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PHYSICS 60",
+       "CHEM 1C",
+       "ENGRMAE 91"
+      ]
+     }
+    },
+    {
+     "name": "E. Lower-division laboratory (6 units)",
+     "requirement": {
+      "type": "units",
+      "units": 6,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHYSICS 52A",
+         "PHYSICS 52B",
+         "PHYSICS 52C"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 1LC",
+         "CHEM 1LD"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M2LA",
+         "CHEM M2LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 51LB",
+         "CHEM 51LC"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM M52LA",
+         "CHEM M52LB"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "ENGR 7A",
+         "ENGR 7B"
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         "EECS 70LA",
+         "EECS 70LB"
+        ]
+       }
+      ],
+      "notes": "Any combination of these courses."
+     }
+    },
+    {
+     "name": "F. Upper-division laboratory (8 units)",
+     "requirement": {
+      "type": "units",
+      "units": 8,
+      "items": [
+       "PHYSICS 106W",
+       "PHYSICS 120",
+       "PHYSICS 121W",
+       "PHYSICS 139",
+       "PHYSICS 193",
+       "PHYSICS 196C"
+      ],
+      "notes": "Or one approved upper-division laboratory course outside of Physics."
+     }
+    },
+    {
+     "name": "G. Writing communication (2 units)",
+     "requirement": {
+      "type": "units",
+      "units": 2,
+      "items": [
+       "PHYSICS 194",
+       "PHY SCI 139W",
+       "EDUC 143BW"
+      ],
+      "notes": "Or an alternate upper-division writing course with department approval. PHYSICS 194 does not satisfy the University's upper-division writing requirement."
+     }
+    },
+    {
+     "name": "Concentration in Engineering Physics: Electives (32 units)",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "units",
+        "units": 32,
+        "items": [
+         "EECS 70A",
+         {
+          "type": "all",
+          "items": [
+           "EECS 70B",
+           "EECS 70LB"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "EECS 170A",
+           "EECS 170LA"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "EECS 170B",
+           "EECS 170LB"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "EECS 170C",
+           "EECS 170LC"
+          ]
+         },
+         "EECS 174",
+         "EECS 188",
+         "ENGRMAE 120",
+         "ENGRMAE 130A",
+         "ENGRMAE 147"
+        ],
+        "notes": "32 units of coherently related electives, at least 24 of them from courses in the Henry Samueli School of Engineering. Students may propose any sequence for approval by the Department Undergraduate Advisor. The listed courses are pre-approved."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "archaeology-minor",
+   "name": "Archaeology Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Art History",
+    "Anthropology"
+   ],
+   "source": "archaeology_minor.txt",
+   "narrative": [
+    "Seven courses (28 units) are required for the minor. At least four courses (16 units) must be upper-division.",
+    "Four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Minor in Archaeology",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ANTHRO 2C"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ART HIS 40A",
+         "ART HIS 42D",
+         "ART HIS 46",
+         "ANTHRO 141A"
+        ],
+        "label": "B. Select one"
+       },
+       {
+        "type": "choose",
+        "count": 5,
+        "items": [
+         "ART HIS 40A",
+         "ART HIS 42D",
+         "ART HIS 46",
+         "ANTHRO 141A",
+         "ANTHRO 48",
+         "ANTHRO 147",
+         "ANTHRO 147A",
+         "ANTHRO 147B",
+         "ANTHRO 148",
+         {
+          "type": "course",
+          "code": "ANTHRO 149",
+          "notes": "Course must be on an approved topic"
+         },
+         "ANTHRO 162B",
+         {
+          "type": "course",
+          "code": "ANTHRO 169",
+          "notes": "Course must be on an approved topic"
+         },
+         "ART HIS 100",
+         "ART HIS 103",
+         "ART HIS 107",
+         "ART HIS 155A",
+         {
+          "type": "course",
+          "code": "ART HIS 181",
+          "notes": "Course must be on an approved topic"
+         },
+         {
+          "type": "course",
+          "code": "ART HIS 198",
+          "notes": "Course must be on an approved topic"
+         }
+        ],
+        "label": "C. Five additional elective courses chosen from Areas B or C",
+        "limits": [
+         {
+          "most": 3,
+          "codes": [
+           "ANTHRO 141A",
+           "ANTHRO 48",
+           "ANTHRO 147",
+           "ANTHRO 147A",
+           "ANTHRO 147B",
+           "ANTHRO 148",
+           "ANTHRO 149",
+           "ANTHRO 162B",
+           "ANTHRO 169"
+          ]
+         },
+         {
+          "most": 3,
+          "codes": [
+           "ART HIS 40A",
+           "ART HIS 42D",
+           "ART HIS 46",
+           "ART HIS 100",
+           "ART HIS 103",
+           "ART HIS 107",
+           "ART HIS 155A",
+           "ART HIS 181",
+           "ART HIS 198"
+          ]
+         }
+        ],
+        "notes": "No more than three of the five electives can be taken from a single department. With the approval of the director of the minor, other relevant courses (for example a field school or digital archaeology training) may satisfy the requirements."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armenian-studies-minor",
+   "name": "Armenian Studies Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "History"
+   ],
+   "source": "armenianstudies_minor.txt",
+   "narrative": [
+    "Seven courses (28 units) are required for the minor.",
+    "Four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Minor in Armenian Studies",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ARMN 1C",
+         "HISTORY 70E",
+         "HISTORY 132D",
+         "HISTORY 132E"
+        ],
+        "label": "A. Complete",
+        "notes": "Students who place above the 1C level must substitute a higher-level Armenian language course or an additional course from Area B."
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "ANTHRO 125X",
+         "COM LIT 100A",
+         "COM LIT 107",
+         "COM LIT 150",
+         "HISTORY 131A",
+         "HISTORY 131B",
+         "HISTORY 132B",
+         "HISTORY 132C",
+         "HISTORY 132H",
+         "INTL ST 102A",
+         "INTL ST 162B",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "INTL ST 165",
+           "POL SCI 158D",
+           "SOC SCI 188A"
+          ],
+          "notes": "Same course under three codes"
+         }
+        ],
+        "label": "B. Select three",
+        "notes": "Courses must have a Middle Eastern or South Caucasian focus. With the approval of the Director, other relevant courses may satisfy the requirements."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "art-ba",
+   "name": "Art B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Art"
+   ],
+   "source": "art_ba.txt",
+   "narrative": [
+    "All students must meet the University Requirements. School Requirements: None."
+   ],
+   "sections": [
+    {
+     "name": "Departmental Requirements for the Major in Art",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ART 1A",
+         "ART 1B",
+         "ART 1C",
+         "ART 9A",
+         "ART 11A"
+        ],
+        "label": "A. Complete the following",
+        "notes": "ART 1A, 1B and 1C are all taken the first year in residence."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ART HIS 40A",
+         "ART HIS 40B",
+         "ART HIS 40C",
+         "ART HIS 42B",
+         "ART HIS 42C",
+         "ART HIS 42D",
+         "ART HIS 42F"
+        ],
+        "label": "B. Select one"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 20,
+            "to": 39
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 40,
+            "to": 70
+           },
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 95,
+            "to": 99
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 71,
+            "to": 94
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 20,
+            "to": 39
+           },
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 40,
+            "to": 70
+           },
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 71,
+            "to": 94
+           },
+           {
+            "type": "range",
+            "subject": "ART",
+            "from": 95,
+            "to": 99
+           }
+          ],
+          "label": "An additional course from the options in C"
+         }
+        ],
+        "label": "C. Select four: one each from ART 20-39, ART 40-70 or 95-99, ART 71-94, plus one more"
+       },
+       {
+        "type": "choose",
+        "count": 6,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ART",
+          "from": 100,
+          "to": 115
+         },
+         {
+          "type": "range",
+          "subject": "ART",
+          "from": 130,
+          "to": 195
+         }
+        ],
+        "label": "D. Six upper-division courses"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ART",
+          "from": 116,
+          "to": 129
+         }
+        ],
+        "label": "E. Two Issues courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "art-history-ba",
+   "name": "Art History B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Art History"
+   ],
+   "source": "arthistory_ba.txt",
+   "narrative": [
+    "14 courses (56 units) are required for the major.",
+    "Five upper-division courses required for the major must be completed successfully at UCI.",
+    "It is strongly recommended that students complete ART HIS 190W before taking ART HIS 198."
+   ],
+   "sections": [
+    {
+     "name": "Departmental Requirements for the Major",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "ART HIS 30",
+         "ART HIS 40A",
+         "ART HIS 40B",
+         "ART HIS 40C",
+         "ART HIS 42B",
+         "ART HIS 42C",
+         "ART HIS 42D",
+         "ART HIS 42F",
+         "ART HIS 44",
+         "ART HIS 46",
+         "ART HIS 55"
+        ],
+        "label": "A. Select three"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 8,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ART HIS",
+            "from": 100,
+            "to": 198
+           }
+          ],
+          "may_share": true,
+          "label": "Eight upper-division Art History courses"
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ART HIS 140",
+             "ART HIS 156",
+             {
+              "type": "range",
+              "subject": "ART HIS",
+              "from": 163,
+              "to": 167
+             }
+            ],
+            "label": "Americas"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ART HIS 100",
+             {
+              "type": "range",
+              "subject": "ART HIS",
+              "from": 103,
+              "to": 140
+             }
+            ],
+            "label": "Europe"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "range",
+              "subject": "ART HIS",
+              "from": 150,
+              "to": 163
+             }
+            ],
+            "label": "Asia"
+           },
+           {
+            "type": "all",
+            "items": [
+             "ART HIS 101"
+            ],
+            "label": "Africa"
+           }
+          ],
+          "label": "Geographical regions: at least one course in three of the four",
+          "may_share": true
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "range",
+              "subject": "ART HIS",
+              "from": 100,
+              "to": 107
+             },
+             "ART HIS 155A"
+            ],
+            "label": "Ancient"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ART HIS 110",
+             "ART HIS 114",
+             "ART HIS 155B"
+            ],
+            "label": "Medieval"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "range",
+              "subject": "ART HIS",
+              "from": 120,
+              "to": 128
+             },
+             "ART HIS 151B",
+             "ART HIS 165A"
+            ],
+            "label": "Early Modern"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ART HIS 134C",
+             "ART HIS 134D",
+             "ART HIS 134E",
+             "ART HIS 145A",
+             "ART HIS 151C",
+             "ART HIS 164A",
+             "ART HIS 164E",
+             "ART HIS 165B",
+             "ART HIS 165C"
+            ],
+            "label": "Modern"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ART HIS 140A",
+             "ART HIS 140B",
+             "ART HIS 145B",
+             "ART HIS 162C",
+             "ART HIS 163",
+             "ART HIS 164B",
+             "ART HIS 164D"
+            ],
+            "label": "Contemporary"
+           }
+          ],
+          "label": "Historical periods: at least one course in each of the five",
+          "may_share": true
+         }
+        ],
+        "label": "B. Eight upper-division Art History courses with regions and periods",
+        "notes": "A course may apply as both one Geographical Region and one Historical Period, but no course may satisfy more than one region or more than one period. Additional courses may be applied via petition with the approval of the Department Chair."
+       },
+       {
+        "type": "all",
+        "items": [
+         "ART HIS 190W"
+        ],
+        "label": "C. Complete"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ART HIS 198",
+          "notes": "Two quarters of ART HIS 198"
+         },
+         {
+          "type": "all",
+          "items": [
+           "ART HIS 196",
+           "ART HIS 198"
+          ],
+          "notes": "One quarter of ART HIS 198"
+         }
+        ],
+        "label": "D. Select one of the following options"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "art-history-minor",
+   "name": "Art History Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Art History"
+   ],
+   "source": "arthistory_minor.txt",
+   "narrative": [
+    "Seven courses (28 units) are required for the minor.",
+    "Four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Departmental Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "ART HIS 30",
+         "ART HIS 40A",
+         "ART HIS 40B",
+         "ART HIS 40C",
+         "ART HIS 42B",
+         "ART HIS 42C",
+         "ART HIS 42D",
+         "ART HIS 42F",
+         "ART HIS 44",
+         "ART HIS 46",
+         "ART HIS 55"
+        ],
+        "label": "A. Select three"
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ART HIS",
+          "from": 100,
+          "to": 198,
+          "except": [
+           "ART HIS 190W"
+          ]
+         }
+        ],
+        "label": "B. Four upper-division Art History courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "asian-american-studies-ba",
+   "name": "Asian American Studies B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Asian American Studies"
+   ],
+   "source": "asianamericanstudies_ba.txt",
+   "narrative": [
+    "12 courses (48 units) are required for the major.",
+    "A minimum of five upper-division courses required for the major must be completed at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Department Requirements for the Major in Asian American Studies",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 50",
+           "ASIANAM 51"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 52",
+           "ASIANAM 53"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 54",
+           "ASIANAM 55"
+          ]
+         }
+        ],
+        "label": "A. Three introductory Asian American Studies core courses"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ASIANAM 100W"
+        ],
+        "label": "B. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ASIANAM",
+            "from": 110,
+            "to": 129
+           }
+          ],
+          "label": "Humanities/Arts"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ASIANAM",
+            "from": 130,
+            "to": 149
+           }
+          ],
+          "label": "Social Science/Social Ecology"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ASIANAM",
+            "from": 151,
+            "to": 160
+           }
+          ],
+          "label": "Asian American Sub-groups"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "ASIANAM",
+            "from": 161,
+            "to": 170
+           }
+          ],
+          "label": "Ethnic/Race/Gender Relations"
+         }
+        ],
+        "label": "C. One course from each area"
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         {
+          "type": "any",
+          "subject": "ASIANAM",
+          "level": "upper"
+         }
+        ],
+        "label": "D. Four additional upper-division electives",
+        "notes": "Students may request, by petition, one lower-division course to count as an elective. It must focus on issues relevant to Asian American Studies."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "asian-american-studies-minor",
+   "name": "Asian American Studies Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Asian American Studies"
+   ],
+   "source": "asianamericanstudies_minor.txt",
+   "narrative": [
+    "Seven courses (28 units) are required for the minor.",
+    "Four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Minor in Asian American Studies",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 50",
+           "ASIANAM 51"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 52",
+           "ASIANAM 53"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ASIANAM 54",
+           "ASIANAM 55"
+          ]
+         }
+        ],
+        "label": "A. Three introductory Asian American Studies core courses"
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ASIANAM",
+          "from": 100,
+          "to": 169
+         },
+         "ASIANAM 199"
+        ],
+        "label": "B. Four upper-division courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "asian-studies-minor",
+   "name": "Asian Studies Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "East Asian Studies"
+   ],
+   "source": "asianstudies_minor.txt",
+   "narrative": [
+    "Eight courses, of which no more than four may be lower-division.",
+    "A maximum overlap of two courses is permitted between this minor and a student's major.",
+    "Four upper-division (or graduate) courses must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the Interdisciplinary Minor in Asian Studies",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "text",
+        "text": "One upper-division History course with a focus on Asia approved by the director.",
+        "label": "A. History"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHINESE 2A",
+           "CHINESE 2B",
+           "CHINESE 2C"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHINESE 103A",
+           "CHINESE 103B",
+           "CHINESE 103C"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "JAPANSE 2A",
+           "JAPANSE 2B",
+           "JAPANSE 2C"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "JAPANSE 103A",
+           "JAPANSE 103B",
+           "JAPANSE 103C"
+          ]
+         },
+         "JAPANSE 104A",
+         {
+          "type": "all",
+          "items": [
+           "KOREAN 2A",
+           "KOREAN 2B",
+           "KOREAN 2C"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "KOREAN 103A",
+           "KOREAN 103B",
+           "KOREAN 103C"
+          ]
+         },
+         "KOREAN 104A",
+         {
+          "type": "all",
+          "items": [
+           "CHINESE 100A",
+           "CHINESE 100B"
+          ],
+          "notes": "Classical Chinese; plus a third quarter of Chinese language study"
+         },
+         {
+          "type": "all",
+          "items": [
+           "JAPANSE 100A",
+           "JAPANSE 100B"
+          ],
+          "notes": "Classical Japanese; plus a third quarter of Japanese language study"
+         },
+         "CHINESE 115"
+        ],
+        "label": "B. Three quarters of course work in one Asian language beyond the first-year level",
+        "notes": "Second-, third- or fourth-year language, classical Chinese or Japanese, or literature courses taught in the original language. Other sequences in Asian languages as available. Placement examinations apply; a student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A - CHINESE 103B."
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         "ART HIS 150",
+         "EAS 55",
+         "EAS 110",
+         "EAS 116",
+         "EAS 155",
+         "EAS 140",
+         "EAS 150",
+         "EAS 170",
+         "INTL ST 176C",
+         "REL STD 120",
+         "POL SCI 142B",
+         "POL SCI 151B"
+        ],
+        "label": "C. Four additional courses",
+        "notes": "At least two must be taken outside the student's major department. The courses must cover at least two Asian countries, one of which is the country of language specialization. No more than two may be lower-division."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bilingual-education-in-asian-languages-minor-japanese-native-and-heritage-speakers",
+   "name": "Bilingual Education in Asian Languages Minor (Japanese Native and Heritage Speakers Track)",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Education"
+   ],
+   "source": "bilingualeducationinasianlanguages_minor.txt",
+   "narrative": [
+    "A higher level language course may be used in place of JAPANSE 103C, KOREAN 103C, and CHINESE 103C; substitutions need approval by the faculty undergraduate director.",
+    "A minimum of four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "EDUC 25",
+         "HUMAN/EDUC 52",
+         "EDUC 151",
+         "EDUC 146"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         "JAPANSE 103C",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "JAPANSE 104A",
+           "JAPANSE 104B"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "EAS 110",
+           "EAS 116",
+           "EAS 117",
+           "EAS 120",
+           "EAS 123",
+           "EAS 126S",
+           "EAS 130",
+           "EAS 140",
+           "EAS 150",
+           "EAS 155",
+           "EAS 160",
+           "EAS 170"
+          ],
+          "label": "One Topics in East Asian Studies course"
+         }
+        ],
+        "label": "B. Japanese track"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bilingual-education-in-asian-languages-minor-korean-native-and-heritage-speakers",
+   "name": "Bilingual Education in Asian Languages Minor (Korean Native and Heritage Speakers Track)",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Education"
+   ],
+   "source": "bilingualeducationinasianlanguages_minor.txt",
+   "narrative": [
+    "A higher level language course may be used in place of JAPANSE 103C, KOREAN 103C, and CHINESE 103C; substitutions need approval by the faculty undergraduate director.",
+    "A minimum of four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "EDUC 25",
+         "HUMAN/EDUC 52",
+         "EDUC 151",
+         "EDUC 146"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         "KOREAN 103C",
+         "KOREAN 104A",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "EAS 110",
+           "EAS 116",
+           "EAS 117",
+           "EAS 120",
+           "EAS 123",
+           "EAS 126S",
+           "EAS 130",
+           "EAS 140",
+           "EAS 150",
+           "EAS 155",
+           "EAS 160",
+           "EAS 170"
+          ],
+          "label": "One Topics in East Asian Studies course"
+         }
+        ],
+        "label": "B. Korean track"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bilingual-education-in-asian-languages-minor-mandarin-native-speakers",
+   "name": "Bilingual Education in Asian Languages Minor (Mandarin Native Speakers Track)",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Education"
+   ],
+   "source": "bilingualeducationinasianlanguages_minor.txt",
+   "narrative": [
+    "A higher level language course may be used in place of JAPANSE 103C, KOREAN 103C, and CHINESE 103C; substitutions need approval by the faculty undergraduate director.",
+    "A minimum of four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "EDUC 25",
+         "HUMAN/EDUC 52",
+         "EDUC 151",
+         "EDUC 146"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHINESE 100A",
+           "CHINESE 100B"
+          ]
+         },
+         "CHINESE 105",
+         "CHINESE 115"
+        ],
+        "label": "B. Mandarin native speakers track"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bilingual-education-in-asian-languages-minor-mandarin-heritage-speakers",
+   "name": "Bilingual Education in Asian Languages Minor (Mandarin Heritage Speakers Track)",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Education"
+   ],
+   "source": "bilingualeducationinasianlanguages_minor.txt",
+   "narrative": [
+    "A higher level language course may be used in place of JAPANSE 103C, KOREAN 103C, and CHINESE 103C; substitutions need approval by the faculty undergraduate director.",
+    "A minimum of four upper-division courses required for the minor must be completed successfully at UCI."
+   ],
+   "sections": [
+    {
+     "name": "Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "EDUC 25",
+         "HUMAN/EDUC 52",
+         "EDUC 151",
+         "EDUC 146"
+        ],
+        "label": "A. Complete"
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHINESE 103C",
+         "CHINESE 104A",
+         "CHINESE 105"
+        ],
+        "label": "B. Mandarin heritage speakers track"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "biochemistry-and-molecular-biology-bs",
+   "name": "Biochemistry and Molecular Biology B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Biological Sciences"
+   ],
+   "source": "biochemistryandmolecularbiology_bs.txt",
+   "narrative": [
+    "Application Process to Declare the Major: open to junior- and senior-level students only; selection by the Biochemistry and Molecular Biology Faculty Board.",
+    "Double majors within the School of Biological Sciences or with Public Health Sciences, Biomedical Engineering: Premedical, Nursing Science, or Pharmaceutical Sciences are not permitted."
+   ],
+   "sections": [
+    {
+     "name": "Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "BIO SCI M114",
+         "BIO SCI M116"
+        ],
+        "label": "A. Required Major Courses"
+       },
+       {
+        "type": "all",
+        "items": [
+         "BIO SCI M114L",
+         "BIO SCI M116L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI M118L",
+           "BIO SCI M121L",
+           "BIO SCI M128L",
+           {
+            "type": "course",
+            "code": "BIO SCI 199",
+            "notes": "Study in Biological Science Research; approved by the Biochemistry and Molecular Biology Faculty Board"
+           }
+          ]
+         }
+        ],
+        "label": "B. Upper-Division Laboratories"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "items": [
+           "BIO SCI M119",
+           "BIO SCI M121",
+           "BIO SCI M121L",
+           "BIO SCI M122",
+           "BIO SCI M123",
+           "BIO SCI M124A",
+           "BIO SCI M124B",
+           "BIO SCI M125",
+           "BIO SCI M128L",
+           "BIO SCI M131",
+           "BIO SCI M133",
+           "BIO SCI M137",
+           "BIO SCI M143",
+           "BIO SCI M144",
+           "BIO SCI M153",
+           "BIO SCI M155",
+           "BIO SCI M180"
+          ],
+          "label": "Select three"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI D137",
+           "BIO SCI D145",
+           "BIO SCI M119",
+           "BIO SCI M121",
+           "BIO SCI M121L",
+           "BIO SCI M122",
+           "BIO SCI M123",
+           "BIO SCI M124A",
+           "BIO SCI M124B",
+           "BIO SCI M125",
+           "BIO SCI M128L",
+           "BIO SCI M131",
+           "BIO SCI M133",
+           "BIO SCI M137",
+           "BIO SCI M143",
+           "BIO SCI M144",
+           "BIO SCI M153",
+           "BIO SCI M155",
+           "BIO SCI M180",
+           "BIO SCI M190",
+           "CHEM 128",
+           "CHEM 132A",
+           "CHEM 132B",
+           "CHEM 132C",
+           "PHRMSCI 170A",
+           "PHRMSCI 171"
+          ],
+          "label": "Select one"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "items": [
+           "BIO SCI D103",
+           "BIO SCI D104",
+           "BIO SCI D111L",
+           "BIO SCI D120",
+           "BIO SCI D124",
+           "BIO SCI D130",
+           "BIO SCI D132",
+           "BIO SCI D133",
+           "BIO SCI D135",
+           "BIO SCI D137",
+           "BIO SCI D139",
+           "BIO SCI D142",
+           "BIO SCI D145",
+           "BIO SCI E106",
+           "BIO SCI E106L",
+           "BIO SCI E109",
+           "BIO SCI E112L",
+           "BIO SCI E115L",
+           "BIO SCI E118",
+           "BIO SCI E119",
+           "BIO SCI E120",
+           "BIO SCI E126",
+           "BIO SCI E127",
+           "BIO SCI E128",
+           "BIO SCI E131L",
+           "BIO SCI E132",
+           "BIO SCI E133",
+           "BIO SCI E134",
+           "BIO SCI E136",
+           "BIO SCI E137",
+           "BIO SCI E138",
+           "BIO SCI E139",
+           "BIO SCI E140L",
+           "BIO SCI E145",
+           "BIO SCI E147",
+           "BIO SCI E150",
+           "BIO SCI E152",
+           "BIO SCI E153",
+           "BIO SCI E154",
+           "BIO SCI E155",
+           "BIO SCI E160L",
+           "BIO SCI E166L",
+           "BIO SCI E168",
+           "BIO SCI E179",
+           "BIO SCI E179L",
+           "BIO SCI E183",
+           "BIO SCI E184",
+           "BIO SCI E186L",
+           "BIO SCI E187",
+           "BIO SCI E189",
+           "BIO SCI M119",
+           "BIO SCI M121",
+           "BIO SCI M121L",
+           "BIO SCI M122",
+           "BIO SCI M123",
+           "BIO SCI M124A",
+           "BIO SCI M124B",
+           "BIO SCI M125",
+           "BIO SCI M131",
+           "BIO SCI M133",
+           "BIO SCI M137",
+           "BIO SCI M143",
+           "BIO SCI M144",
+           "BIO SCI M153",
+           "BIO SCI M155",
+           "BIO SCI M180",
+           "BIO SCI N110",
+           "BIO SCI N113L",
+           "BIO SCI N115A",
+           "BIO SCI N115B",
+           "BIO SCI N117",
+           "BIO SCI N119",
+           "BIO SCI N120A",
+           "BIO SCI N120B",
+           "BIO SCI N120C",
+           "BIO SCI N121",
+           "BIO SCI N122",
+           "BIO SCI N124",
+           "BIO SCI N125",
+           "BIO SCI N127",
+           "BIO SCI N128",
+           "BIO SCI N131",
+           "BIO SCI N138",
+           "BIO SCI N147",
+           "BIO SCI N152",
+           "BIO SCI N153",
+           "BIO SCI N158",
+           "BIO SCI N160",
+           "BIO SCI N164",
+           "BIO SCI N165",
+           "BIO SCI N170",
+           "BIO SCI N172",
+           "BIO SCI N173",
+           "BIO SCI N174",
+           "BIO SCI N176",
+           "BIO SCI N182",
+           "CHEM 128",
+           "CHEM 132A",
+           "CHEM 132B",
+           "CHEM 132C",
+           "PHRMSCI 170A",
+           "PHRMSCI 171"
+          ],
+          "label": "Select two four-unit courses"
+         }
+        ],
+        "label": "C. Upper-Division Biology Electives",
+        "notes": "No course may be used to satisfy more than one requirement."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bioinformatics-minor",
+   "name": "Bioinformatics Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Information and Computer Sciences"
+   ],
+   "source": "bioinformatics_minor.txt",
+   "narrative": [
+    "This program is currently not admitting students.",
+    "A maximum of two courses may be taken Pass/Not Pass toward a minor."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the minor",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "I&C SCI 31",
+       "I&C SCI 32",
+       "I&C SCI 33",
+       "BIO SCI 93",
+       "COMPSCI 184A",
+       "COMPSCI 184C",
+       "COMPSCI 189"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "biological-sciences-bs",
+   "name": "Biological Sciences B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Biological Sciences"
+   ],
+   "source": "biologicalsciences_bs.txt",
+   "narrative": [
+    "Double majors within the School of Biological Sciences or with Public Health Sciences, Biomedical Engineering: Premedical, Nursing Science, or Pharmaceutical Sciences are not permitted."
+   ],
+   "sections": [
+    {
+     "name": "Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "BIO SCI D103",
+         "BIO SCI D104",
+         "BIO SCI E106",
+         "BIO SCI E109",
+         "BIO SCI M122",
+         "BIO SCI N110"
+        ],
+        "label": "A. Required Major Courses: select three",
+        "notes": "These courses may not be used to satisfy more than one requirement."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "BIO SCI D111L",
+         "BIO SCI E106L",
+         "BIO SCI E112L",
+         "BIO SCI E115L",
+         "BIO SCI E131L",
+         "BIO SCI E140L",
+         "BIO SCI E160L",
+         "BIO SCI E166L",
+         "BIO SCI E179L",
+         "BIO SCI E186L",
+         "BIO SCI M114L",
+         "BIO SCI M116L",
+         "BIO SCI M118L",
+         "BIO SCI M121L",
+         "BIO SCI M128L",
+         "BIO SCI N113L",
+         "BIO SCI N123L"
+        ],
+        "label": "B. Upper-Division Laboratories: select two",
+        "notes": "One laboratory can be satisfied with completion of Excellence in Research in the Biological Sciences."
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         "BIO SCI D103",
+         "BIO SCI D104",
+         "BIO SCI D111L",
+         "BIO SCI D120",
+         "BIO SCI D124",
+         "BIO SCI D130",
+         "BIO SCI D132",
+         "BIO SCI D133",
+         "BIO SCI D135",
+         "BIO SCI D137",
+         "BIO SCI D139",
+         "BIO SCI D142",
+         "BIO SCI D145",
+         "BIO SCI D190",
+         "BIO SCI E106",
+         "BIO SCI E106L",
+         "BIO SCI E109",
+         "BIO SCI E112L",
+         "BIO SCI E115L",
+         "BIO SCI E118",
+         "BIO SCI E119",
+         "BIO SCI E120",
+         "BIO SCI E126",
+         "BIO SCI E127",
+         "BIO SCI E128",
+         "BIO SCI E131L",
+         "BIO SCI E132",
+         "BIO SCI E133",
+         "BIO SCI E134",
+         "BIO SCI E136",
+         "BIO SCI E137",
+         "BIO SCI E138",
+         "BIO SCI E139",
+         "BIO SCI E140L",
+         "BIO SCI E145",
+         "BIO SCI E147",
+         "BIO SCI E150",
+         "BIO SCI E152",
+         "BIO SCI E153",
+         "BIO SCI E154",
+         "BIO SCI E155",
+         "BIO SCI E160L",
+         "BIO SCI E166L",
+         "BIO SCI E168",
+         "BIO SCI E179",
+         "BIO SCI E179L",
+         "BIO SCI E183",
+         "BIO SCI E184",
+         "BIO SCI E186L",
+         "BIO SCI E187",
+         "BIO SCI E189",
+         "BIO SCI M114",
+         "BIO SCI M116",
+         "BIO SCI M119",
+         "BIO SCI M121",
+         "BIO SCI M121L",
+         "BIO SCI M122",
+         "BIO SCI M123",
+         "BIO SCI M124A",
+         "BIO SCI M124B",
+         "BIO SCI M125",
+         "BIO SCI M131",
+         "BIO SCI M133",
+         "BIO SCI M137",
+         "BIO SCI M143",
+         "BIO SCI M144",
+         "BIO SCI M153",
+         "BIO SCI M155",
+         "BIO SCI M180",
+         "BIO SCI N110",
+         "BIO SCI N113L",
+         "BIO SCI N115A",
+         "BIO SCI N115B",
+         "BIO SCI N117",
+         "BIO SCI N119",
+         "BIO SCI N120A",
+         "BIO SCI N120B",
+         "BIO SCI N120C",
+         "BIO SCI N121",
+         "BIO SCI N122",
+         "BIO SCI N124",
+         "BIO SCI N125",
+         "BIO SCI N127",
+         "BIO SCI N128",
+         "BIO SCI N131",
+         "BIO SCI N138",
+         "BIO SCI N147",
+         "BIO SCI N152",
+         "BIO SCI N153",
+         "BIO SCI N158",
+         "BIO SCI N160",
+         "BIO SCI N164",
+         "BIO SCI N165",
+         "BIO SCI N170",
+         "BIO SCI N172",
+         "BIO SCI N173",
+         "BIO SCI N174",
+         "BIO SCI N176",
+         "BIO SCI N182",
+         "CHEM 132A",
+         "CHEM 132B",
+         "CHEM 132C",
+         "PHRMSCI 170A",
+         "PHRMSCI 170B",
+         "PHRMSCI 171",
+         "PHRMSCI 173",
+         "PHRMSCI 174",
+         "PHRMSCI 177"
+        ],
+        "label": "C. Upper-Division Biology Electives: select four upper-division, four-unit courses",
+        "notes": "Cognitive Sciences/Biological Sciences double majors may use COGS 112A - COGS 112C to partially satisfy this requirement."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "biological-sciences-minor",
+   "name": "Biological Sciences Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Biological Sciences"
+   ],
+   "source": "biologicalsciences_minor.txt",
+   "narrative": [
+    "Nine courses are required, no more than two of which may be taken Pass/Not Pass.",
+    "A minimum of six courses required for the minor must be completed at UCI.",
+    "Students in any major within the School of Biological Sciences, or majoring in Public Health Sciences, Biomedical Engineering: Premedical, Nursing Science, or Pharmaceutical Sciences may not minor in Biological Sciences."
+   ],
+   "sections": [
+    {
+     "name": "Requirements for the minor",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "BIO SCI 93",
+         "BIO SCI 94",
+         "BIO SCI 97",
+         "BIO SCI 98",
+         "BIO SCI 99"
+        ],
+        "label": "A. Select three"
+       },
+       {
+        "type": "choose",
+        "count": 6,
+        "items": [
+         "BIO SCI 6",
+         "BIO SCI 8",
+         "BIO SCI 9B",
+         "BIO SCI 9K",
+         "BIO SCI 11",
+         "BIO SCI 17",
+         "BIO SCI 23",
+         "BIO SCI 25",
+         "BIO SCI 35",
+         "BIO SCI 36",
+         "BIO SCI 37",
+         "BIO SCI 38",
+         "BIO SCI 41",
+         "BIO SCI 45",
+         "BIO SCI 48",
+         "BIO SCI 70",
+         "BIO SCI 75",
+         "BIO SCI H90",
+         "BIO SCI 93",
+         "BIO SCI H93",
+         "BIO SCI 94",
+         "BIO SCI H94",
+         "BIO SCI 97",
+         "BIO SCI H97",
+         "BIO SCI 98",
+         "BIO SCI 99",
+         "BIO SCI D103",
+         "BIO SCI D104",
+         "BIO SCI E106",
+         "BIO SCI E106L",
+         "BIO SCI E109",
+         "BIO SCI N110",
+         "BIO SCI D111L",
+         "BIO SCI E112L",
+         "BIO SCI N113L",
+         "BIO SCI M114",
+         "BIO SCI E115L",
+         "BIO SCI N115A",
+         "BIO SCI N115B",
+         "BIO SCI M116",
+         "BIO SCI E117A",
+         "BIO SCI E117B",
+         "BIO SCI E117C",
+         "BIO SCI N117",
+         "BIO SCI E118",
+         "BIO SCI E119",
+         "BIO SCI M119",
+         "BIO SCI N119",
+         "BIO SCI D120",
+         "BIO SCI E120",
+         "BIO SCI N120A",
+         "BIO SCI N120B",
+         "BIO SCI N120C",
+         "BIO SCI M121",
+         "BIO SCI M121L",
+         "BIO SCI N121",
+         "BIO SCI M122",
+         "BIO SCI N122",
+         "BIO SCI M123",
+         "BIO SCI N123L",
+         "BIO SCI D124",
+         "BIO SCI M124A",
+         "BIO SCI M124B",
+         "BIO SCI N124",
+         "BIO SCI M125",
+         "BIO SCI N125",
+         "BIO SCI E126",
+         "BIO SCI E127",
+         "BIO SCI N127",
+         "BIO SCI E128",
+         "BIO SCI N128",
+         "BIO SCI D130",
+         "BIO SCI E131L",
+         "BIO SCI M131",
+         "BIO SCI N131",
+         "BIO SCI D132",
+         "BIO SCI E132",
+         "BIO SCI D133",
+         "BIO SCI E133",
+         "BIO SCI M133",
+         "BIO SCI E134",
+         "BIO SCI D135",
+         "BIO SCI E136",
+         "BIO SCI D137",
+         "BIO SCI E137",
+         "BIO SCI M137",
+         "BIO SCI E138",
+         "BIO SCI N138",
+         "BIO SCI D139",
+         "BIO SCI E139",
+         "BIO SCI E140L",
+         "BIO SCI D142",
+         "BIO SCI M143",
+         "BIO SCI M144",
+         "BIO SCI D145",
+         "BIO SCI E145",
+         "BIO SCI E147",
+         "BIO SCI N147",
+         "BIO SCI E150",
+         "BIO SCI E152",
+         "BIO SCI N152",
+         "BIO SCI E153",
+         "BIO SCI M153",
+         "BIO SCI N153",
+         "BIO SCI E154",
+         "BIO SCI E155",
+         "BIO SCI M155",
+         "BIO SCI N158",
+         "BIO SCI E160L",
+         "BIO SCI N160",
+         "BIO SCI N164",
+         "BIO SCI N165",
+         "BIO SCI E166L",
+         "BIO SCI E168",
+         "BIO SCI N170",
+         "BIO SCI N172",
+         "BIO SCI N173",
+         "BIO SCI N174",
+         "BIO SCI N176",
+         "BIO SCI E179",
+         "BIO SCI E179L",
+         "BIO SCI M180",
+         "BIO SCI N182",
+         "BIO SCI E183",
+         "BIO SCI E184",
+         "BIO SCI E186L",
+         "BIO SCI E187",
+         "BIO SCI E189",
+         "BIO SCI D190"
+        ],
+        "label": "B. Select six three- or four-unit courses",
+        "notes": "Three- or four-unit courses from BIO SCI 5-H90 (excluding 14 and 46), 93-99, and D103-D190, E106-E190, M114-M190, N110-N190. Three courses must be upper-division. Courses used for group A may not also be used for group B."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
