@@ -197,7 +197,11 @@ def with_twins_joined(node, catalog):
             return [item["code"]]
         if item.get("type") == "choose" and item.get("count") == 1 and \
                 all(i.get("type") == "course" for i in item["items"]) and not item.get("label"):
-            return [i["code"] for i in item["items"]]
+            # (Only a group of twins: "HIST 130A or HIST 130B" is two courses,
+            # and RLST 135A and RLST 135B, their twins, don't join it.)
+            codes = [i["code"] for i in item["items"]]
+            if all(b in ((catalog.get(a) or {}).get("cross_listed") or []) for a in codes for b in codes if a != b):
+                return codes
         return None
 
     groups = []     # [codes, items] or [None, [item]]
