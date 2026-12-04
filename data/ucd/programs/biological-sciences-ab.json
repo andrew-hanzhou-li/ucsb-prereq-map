@@ -543,12 +543,141 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose course(s) for a minimum total of six hours/week of laboratory or field work from the list of courses below:"
-       },
-       {
-        "type": "text",
-        "text": "Choose two with three hours lab or field work/week:"
+        "count": 1,
+        "label": "At least 6 hours/week of laboratory or field work",
+        "notes": "A course may fulfill both the lab and a depth topic requirement.",
+        "type": "choose",
+        "items": [
+         {
+          "count": 2,
+          "label": "Two courses with 3 hours lab or field work per week",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 180A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 180B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MCB 185",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MMG 103L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 100L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 101L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 121L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 116",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 119",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 1,
+          "label": "One course with 6 hours lab or field work per week",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIS 180L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 112L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 114",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EXB 106L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MMG 107L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MMG 181L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MCB 120L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MCB 140L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MCB 160L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 148",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "course",
@@ -616,12 +745,8 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Other courses with approval of the faculty advisor."
-       },
-       {
-        "type": "text",
-        "text": "Choose one with six hours lab or field work/week; a course may fulfill both the lab and a depth topic requirement:"
+        "text": "Other courses with approval of the faculty advisor.",
+        "type": "text"
        },
        {
         "type": "course",
@@ -694,8 +819,8 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Other courses with approval of the Faculty Advisor."
+        "text": "Other courses with approval of the Faculty Advisor.",
+        "type": "text"
        }
       ],
       "label": "Laboratory Requirement"

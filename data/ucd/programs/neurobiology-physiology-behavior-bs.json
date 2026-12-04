@@ -114,10 +114,6 @@
           ]
          },
          {
-          "type": "text",
-          "text": "Choose the 008 series or 118 series or 128 series & 129 A-B:"
-         },
-         {
           "type": "all",
           "items": [
            {
@@ -302,12 +298,9 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "text",
-          "text": "Students may be able to complete their Physics requirement by blending the PHY 007 & PHY 009 series. For more details about how to do so and course placement, students will need to follow up with the PHY department. Students will also need to follow up with a BASC advisor to discuss their plans. 4"
          }
-        ]
+        ],
+        "notes": "Students may be able to complete their Physics requirement by blending the PHY 007 & PHY 009 series. For more details about how to do so and course placement, students will need to follow up with the PHY department. Students will also need to follow up with a BASC advisor to discuss their plans. 4"
        }
       ],
       "label": "Physics"
@@ -399,8 +392,21 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Choose 3 units of laboratory work from the track-specific list:"
+      "notes": "from the track-specific list",
+      "type": "units",
+      "units": 3,
+      "items": [
+       {
+        "type": "course",
+        "code": "NPB 100L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 101L",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "all",
@@ -466,15 +472,15 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "All students must do a minimum of four depth electives: three Track-Specific Depth Electives, and one Additional Depth Elective. At least two of these electives must be upper division NPB or EXB courses. 5"
+      "text": "All students must do a minimum of four depth electives: three Track-Specific Depth Electives, and one Additional Depth Elective. At least two of these electives must be upper division NPB or EXB courses.",
+      "type": "text"
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose three Track-Specific Depth Electives from one of the following:"
+        "text": "Choose three Track-Specific Depth Electives from one of the following:",
+        "type": "text"
        }
       ],
       "label": "Track-Specific Depth Electives"

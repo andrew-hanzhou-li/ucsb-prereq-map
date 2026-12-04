@@ -81,8 +81,52 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Choose one elective course in each of the following categories:"
+        "type": "all",
+        "items": [
+         {
+          "count": 1,
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "POR 159",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "POR 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "POR 163",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 1,
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "HIS 159",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "HIS 163A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "HIS 163B",
+            "status": "active"
+           }
+          ]
+         }
+        ],
+        "notes": "Choose one elective course in each of the following categories:"
        }
       ]
      },
@@ -127,16 +171,9 @@
         "type": "course",
         "code": "HIS 163B",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "Note: Consult a departmental advisor if any of these courses are to be taken abroad."
-       },
-       {
-        "type": "text",
-        "text": "Note: Additional courses may count toward the minor with prior approval by a departmental advisor."
        }
-      ]
+      ],
+      "notes": "Note: Consult a departmental advisor if any of these courses are to be taken abroad. Note: Additional courses may count toward the minor with prior approval by a departmental advisor."
      }
     ]
    }

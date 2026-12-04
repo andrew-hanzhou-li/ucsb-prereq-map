@@ -16,8 +16,224 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Choose one course from four of the following areas:"
+      "count": 4,
+      "label": "Four of the six areas, one course from each",
+      "type": "choose",
+      "items": [
+       {
+        "count": 1,
+        "label": "(1) The Ancient World",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 172A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 172B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 175",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "label": "(2) Asia",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 154",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 163A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 163B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 163C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 164",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "label": "(3) The Middle Ages to 1700",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 178B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 178C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 179B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "label": "(4) Western Art 1700 to 1900",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 182",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 183A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 183B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 188C",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "label": "(5) World Art 20th Century to the Present",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 163D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 183C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 185",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 186",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 189",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "label": "(6) Art & Issues Across Chronologies",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 120A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 181",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AHI 188A",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "notes": "Choose one course from four of the following areas:"
      },
      {
       "type": "all",
@@ -154,10 +370,6 @@
       "label": "(4) Western Art 1700 to 1900"
      },
      {
-      "type": "text",
-      "text": "(5) World Art 20 th Century to the Present"
-     },
-     {
       "type": "course",
       "code": "AHI 122",
       "status": "active"
@@ -232,18 +444,368 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Choose any additional upper division Art History (AHI) course or seminar."
-     },
-     {
-      "type": "text",
-      "text": "Art History (AHI) courses."
+      "count": 1,
+      "label": "Additional upper division Art History course or seminar",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "AHI 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 163A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 163B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 163C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 163D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 172A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 172B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 176A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 176B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 176C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 178B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 178C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 179B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 183A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 183B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 183C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 188A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 188B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 188C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 190L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AHI 199",
+        "status": "active"
+       }
+      ],
+      "notes": "Choose any additional upper division Art History (AHI) course or seminar."
      }
     ]
    }
   }
  ],
  "courses": [
+  {
+   "code": "AHI 100",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 101",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 102",
+   "status": "active",
+   "section": "Elective"
+  },
   {
    "code": "AHI 110",
    "status": "active",
@@ -275,9 +837,29 @@
    "section": "Five Upper Division Courses"
   },
   {
+   "code": "AHI 148",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 150",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 151",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
    "code": "AHI 152",
    "status": "active",
    "section": "Five Upper Division Courses"
+  },
+  {
+   "code": "AHI 153",
+   "status": "active",
+   "section": "Elective"
   },
   {
    "code": "AHI 154",
@@ -298,6 +880,11 @@
    "code": "AHI 157",
    "status": "active",
    "section": "Five Upper Division Courses"
+  },
+  {
+   "code": "AHI 158",
+   "status": "active",
+   "section": "Elective"
   },
   {
    "code": "AHI 163A",
@@ -350,6 +937,26 @@
    "section": "Five Upper Division Courses"
   },
   {
+   "code": "AHI 176A",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 176B",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 176C",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 177",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
    "code": "AHI 178B",
    "status": "active",
    "section": "Five Upper Division Courses"
@@ -363,6 +970,11 @@
    "code": "AHI 179B",
    "status": "active",
    "section": "Five Upper Division Courses"
+  },
+  {
+   "code": "AHI 180",
+   "status": "active",
+   "section": "Elective"
   },
   {
    "code": "AHI 181",
@@ -390,6 +1002,11 @@
    "section": "Five Upper Division Courses"
   },
   {
+   "code": "AHI 184",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
    "code": "AHI 185",
    "status": "active",
    "section": "Five Upper Division Courses"
@@ -400,9 +1017,19 @@
    "section": "Five Upper Division Courses"
   },
   {
+   "code": "AHI 187",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
    "code": "AHI 188A",
    "status": "active",
    "section": "Five Upper Division Courses"
+  },
+  {
+   "code": "AHI 188B",
+   "status": "active",
+   "section": "Elective"
   },
   {
    "code": "AHI 188C",
@@ -413,6 +1040,91 @@
    "code": "AHI 189",
    "status": "active",
    "section": "Five Upper Division Courses"
+  },
+  {
+   "code": "AHI 190A",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190B",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190C",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190D",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190E",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190F",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190G",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190H",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190I",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190J",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190K",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 190L",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 192",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 194HA",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 194HB",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 198",
+   "status": "active",
+   "section": "Elective"
+  },
+  {
+   "code": "AHI 199",
+   "status": "active",
+   "section": "Elective"
   }
  ]
 }

@@ -676,8 +676,16 @@ def main():
             "narrative": narrative_of(parts), "sections": sections,
         }
         file_stem = shared.file_name(display)[:-5]
+        kept = []
         for section in result["sections"]:
-            section["requirement"] = with_translations(section["requirement"], catalog, hand, misses)
+            requirement = with_translations(section["requirement"], catalog, hand, misses)
+            # (A section that was only a note goes to the program's notes; one that was
+            # only a heading the other sections already show goes.)
+            if requirement.get("type") == "note":
+                result["narrative"].append(requirement["text"])
+            elif requirement.get("type") != "drop":
+                kept.append(dict(section, requirement=requirement))
+        result["sections"] = kept
         with_section_choices(result, choices.get(file_stem), catalog)
         for section in result["sections"]:
             without_text_ids(section["requirement"])

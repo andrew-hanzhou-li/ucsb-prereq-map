@@ -87,8 +87,8 @@
       "label": "Choose 0-27 units"
      },
      {
-      "type": "text",
-      "text": "OR the equivalent."
+      "text": "OR the equivalent.",
+      "type": "text"
      }
     ]
    }
@@ -208,10 +208,6 @@
         "type": "choose",
         "count": 3,
         "items": [
-         {
-          "type": "text",
-          "text": "Courses counted in the Core Subject Matter cannot fulfill this requirement."
-         },
          {
           "type": "course",
           "code": "GER 101A",
@@ -402,17 +398,14 @@
           "code": "GER 185",
           "status": "active"
          }
-        ]
+        ],
+        "notes": "Courses counted in the Core Subject Matter cannot fulfill this requirement."
        },
        {
         "type": "choose",
         "count": 2,
-        "notes": "Choose two additional courses from above (a) or from the list below:",
+        "notes": "Choose two additional courses from above (a) or from the list below: Courses counted in the Core Subject Matter cannot fulfill this requirement.",
         "items": [
-         {
-          "type": "text",
-          "text": "Courses counted in the Core Subject Matter cannot fulfill this requirement."
-         },
          {
           "type": "course",
           "code": "COM 138",
@@ -587,13 +580,10 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "text",
-        "text": "The 40 upper division total units may include units earned in the Education Abroad Program."
        }
       ],
-      "label": "Electives"
+      "label": "Electives",
+      "notes": "The 40 upper division total units may include units earned in the Education Abroad Program."
      }
     ]
    }

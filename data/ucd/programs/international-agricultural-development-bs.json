@@ -370,32 +370,216 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Three sequenced quarters (15 units) of courses in one foreign language:"
-     },
-     {
-      "type": "text",
-      "text": "• SPA 001 or SPA 001V or SPA 001Y & SPA 002 or SPA 002V or SPA 002Y & SPA 003 or SPA 003V or SPA 003Y OR SPA 001A or SPA 001S in combination with other courses to complete 15 units."
-     },
-     {
-      "type": "text",
-      "text": "• FRE 001 or FRE 001Y & FRE 002 or FRE 002Y & FRE 003 or FRE 003Y , or FRE 001A ."
-     },
-     {
-      "type": "text",
-      "text": "• CHN 001 , CHN 002 , CHN 003 ."
-     },
-     {
-      "type": "text",
-      "text": "• POR 001 , POR 002 , POR 003 or POR 001A ."
-     },
-     {
-      "type": "text",
-      "text": "Or received a score of 5, 4, or 3 on a foreign language Advanced Placement examination (except Latin)"
-     },
-     {
-      "type": "text",
-      "text": "Or received a score of 550 on the SATII: Subject Test will also satisfy this requirement."
+      "count": 1,
+      "notes": "Three sequenced quarters (15 units) of courses in one foreign language",
+      "type": "choose",
+      "items": [
+       {
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "SPA 001",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 001V",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 001Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "SPA 002",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 002V",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 002Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "SPA 003",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 003V",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "SPA 003Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "text": "SPA 001A or SPA 001S in combination with other courses to complete 15 units",
+          "type": "text"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "FRE 001",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "FRE 001Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "FRE 002",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "FRE 002Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "FRE 003",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "FRE 003Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "FRE 001A",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHN 001",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHN 002",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHN 003",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "POR 001",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "POR 002",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "POR 003",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "POR 001A",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "text": "Passing a foreign language proficiency examination",
+        "type": "text"
+       },
+       {
+        "text": "A score of 5, 4, or 3 on a foreign language Advanced Placement examination (except Latin)",
+        "type": "text"
+       },
+       {
+        "text": "A score of 550 on the SATII: Subject Test",
+        "type": "text"
+       }
+      ]
      }
     ]
    }
@@ -403,15 +587,8 @@
   {
    "name": "Internship Requirement",
    "requirement": {
-    "type": "text",
-    "text": "Students must complete at least 4 units of internship. Internships can be chosen in consultation with an advisor. Internship requirement waived for students enrolled in the UC Education Abroad Program."
-   }
-  },
-  {
-   "name": "Areas of Specialization",
-   "requirement": {
-    "type": "text",
-    "text": "Choose one:"
+    "text": "Students must complete at least 4 units of internship. Internships can be chosen in consultation with an advisor. Internship requirement waived for students enrolled in the UC Education Abroad Program.",
+    "type": "text"
    }
   },
   {
@@ -645,8 +822,8 @@
           "type": "all",
           "items": [
            {
-            "type": "text",
-            "text": "Courses selected in consultation with an advisor."
+            "text": "Courses selected in consultation with an advisor.",
+            "type": "text"
            }
           ],
           "label": "Restricted Electives"
@@ -820,8 +997,8 @@
           "type": "all",
           "items": [
            {
-            "type": "text",
-            "text": "Courses selected in consultation with an advisor."
+            "text": "Courses selected in consultation with an advisor.",
+            "type": "text"
            }
           ],
           "label": "Restricted Electives"
@@ -934,8 +1111,8 @@
           "type": "all",
           "items": [
            {
-            "type": "text",
-            "text": "Courses selected in consultation with an advisor."
+            "text": "Courses selected in consultation with an advisor.",
+            "type": "text"
            }
           ],
           "label": "Restricted Electives"
@@ -1079,8 +1256,8 @@
           "type": "all",
           "items": [
            {
-            "type": "text",
-            "text": "Courses selected in consultation with an advisor."
+            "text": "Courses selected in consultation with an advisor.",
+            "type": "text"
            }
           ],
           "label": "Restricted Electives"
@@ -1264,6 +1441,21 @@
    "code": "CHE 002B",
    "status": "active",
    "section": "Option (choose one)"
+  },
+  {
+   "code": "CHN 001",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "CHN 002",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "CHN 003",
+   "status": "active",
+   "section": "Foreign Language Requirement"
   },
   {
    "code": "CRD 001",
@@ -1486,6 +1678,41 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "FRE 001",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 001A",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 001Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 002",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 002Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 003",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "FRE 003Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
    "code": "HYD 124",
    "status": "active",
    "section": "Option (choose one)"
@@ -1651,6 +1878,26 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "POR 001",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "POR 001A",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "POR 002",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "POR 003",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
    "code": "SOC 001",
    "status": "active",
    "section": "Option (choose one)"
@@ -1674,6 +1921,51 @@
    "code": "SOC 170",
    "status": "active",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "SPA 001",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 001V",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 001Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 002",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 002V",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 002Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 003",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 003V",
+   "status": "active",
+   "section": "Foreign Language Requirement"
+  },
+  {
+   "code": "SPA 003Y",
+   "status": "active",
+   "section": "Foreign Language Requirement"
   },
   {
    "code": "SSC 010",

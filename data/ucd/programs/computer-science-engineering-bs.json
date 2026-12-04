@@ -133,8 +133,72 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Choose a series option (must complete one full series in entirety; mixing of courses between series is not allowed):"
+        "count": 1,
+        "notes": "Must complete one full series in entirety; mixing of courses between series is not allowed",
+        "type": "choose",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECS 036A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECS 036B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECS 036C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "ECS 032A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECS 032AV",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECS 036A",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "ECS 032B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECS 032C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECS 034",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "all",
@@ -425,8 +489,404 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose a minimum of four courses and a minimum of 15 units 1"
+        "count": 4,
+        "limits": [
+         {
+          "codes": [
+           "ECS 192",
+           "ECS 197T",
+           "ECS 199",
+           "ECS 199FB"
+          ],
+          "most": 1
+         },
+         {
+          "codes": [
+           "ECN 122",
+           "LIN 127",
+           "LIN 177",
+           "MAT 135A",
+           "MAT 135B",
+           "PSC 120",
+           "STA 131A",
+           "STA 131B",
+           "STA 142A",
+           "STA 142B",
+           "STS 115"
+          ],
+          "most": 1
+         }
+        ],
+        "min_units": 15,
+        "notes": "ECS 120-189; one approved 3-5 unit course from ECS 192/197T/199/199FB; EEC 171, EEC 180; at most one from the restricted list (ECN 122; LIN 127, 177; MAT 135A, 135B; PSC 120; STA 131A, 131B, 142A, 142B; STS 115). No course can count as both a required course and a computer science elective.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECS 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 122A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 122B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 129",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 132",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 140A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 140B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 152A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 152B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 152C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 153",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 153A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 153B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 153C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 154A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 154B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 164",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 165A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 165B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 174",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 175",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 177",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 178",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 179",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 180",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 188",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 189N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 197T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 199",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECS 199FB",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EEC 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EEC 180",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECN 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIN 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIN 177",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 135A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 135B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PSC 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 131A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 131B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 142A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 142B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STS 115",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Computer Science Electives"
@@ -597,8 +1057,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Passing the Upper Division Composition Exam."
+          "text": "Passing the Upper Division Composition Exam.",
+          "type": "text"
          }
         ]
        }
@@ -644,6 +1104,11 @@
    "code": "COM 004",
    "status": "active",
    "section": "Lower Division Required Courses"
+  },
+  {
+   "code": "ECN 122",
+   "status": "active",
+   "section": "Upper Division Required Courses"
   },
   {
    "code": "ECS 020",
@@ -706,12 +1171,52 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ECS 122B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 124",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 127",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 129",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 130",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ECS 132",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
   {
    "code": "ECS 140A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 140B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 142",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 145",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
@@ -726,7 +1231,32 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ECS 152B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 152C",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 153",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ECS 153A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 153B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 153C",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
@@ -741,12 +1271,177 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ECS 158",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ECS 160",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ECS 161",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 162",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 163",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 164",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 165A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 165B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 166",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 170",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 171",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 172",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 173",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 174",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 175",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 177",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 178",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 179",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 180",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ECS 188",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189C",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189D",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189E",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189F",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189G",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189H",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189I",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189J",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189K",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189L",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189M",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 189N",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 192",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
@@ -761,12 +1456,37 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ECS 197T",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 199",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ECS 199FB",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "EEC 100",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "EEC 171",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "EEC 172",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "EEC 180",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
@@ -789,6 +1509,16 @@
    "code": "ENL 003V",
    "status": "active",
    "section": "Lower Division Required Courses"
+  },
+  {
+   "code": "LIN 127",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "LIN 177",
+   "status": "active",
+   "section": "Upper Division Required Courses"
   },
   {
    "code": "MAT 021A",
@@ -836,6 +1566,16 @@
    "section": "Lower Division Required Courses"
   },
   {
+   "code": "MAT 135A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "MAT 135B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "NAS 005",
    "status": "active",
    "section": "Lower Division Required Courses"
@@ -864,6 +1604,36 @@
    "code": "PHY 009D",
    "status": "active",
    "section": "Lower Division Required Courses"
+  },
+  {
+   "code": "PSC 120",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "STA 131A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "STA 131B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "STA 142A",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "STA 142B",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "STS 115",
+   "status": "active",
+   "section": "Upper Division Required Courses"
   },
   {
    "code": "UWP 001",

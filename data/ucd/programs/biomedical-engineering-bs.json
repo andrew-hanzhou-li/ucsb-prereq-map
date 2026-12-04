@@ -20,10 +20,6 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students are encouraged to adhere carefully to all prerequisite requirements. The instructor is authorized to drop students from a course for which stated prerequisites have not been completed."
-     },
-     {
       "type": "all",
       "items": [
        {
@@ -325,7 +321,8 @@
       ],
       "label": "Biomedical Engineering"
      }
-    ]
+    ],
+    "notes": "Students are encouraged to adhere carefully to all prerequisite requirements. The instructor is authorized to drop students from a course for which stated prerequisites have not been completed."
    }
   },
   {
@@ -433,13 +430,10 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "text",
-        "text": "Science & Engineering Electives are to be selected in consultation with a staff or faculty advisor."
        }
       ],
-      "label": "Biomedical Engineering"
+      "label": "Biomedical Engineering",
+      "notes": "Science & Engineering Electives are to be selected in consultation with a staff or faculty advisor."
      },
      {
       "type": "all",
@@ -502,12 +496,25 @@
         "label": "To be chosen according to specialization"
        },
        {
-        "type": "text",
-        "text": "Any letter graded upper division course in the Biological Sciences, Chemistry or Physics that is designated as Science & Engineering topical breadth."
+        "text": "Any letter graded upper division course in the Biological Sciences, Chemistry or Physics that is designated as Science & Engineering topical breadth.",
+        "type": "text"
        },
        {
-        "type": "text",
-        "text": "With the approval of the Biomedical Engineering Undergraduate Committee; 4 units:"
+        "notes": "With the approval of the Biomedical Engineering Undergraduate Committee",
+        "type": "units",
+        "units": 4,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIM 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIM 199",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -532,8 +539,21 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "With the approval of the Biomedical Engineering Undergraduate Committee; 4 units:"
+        "notes": "With the approval of the Biomedical Engineering Undergraduate Committee",
+        "type": "units",
+        "units": 4,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIM 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIM 199",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -550,10 +570,6 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "text",
-        "text": "No more than 4 units allowed from lower division coursework."
        },
        {
         "type": "course",
@@ -876,7 +892,8 @@
         "status": "active"
        }
       ],
-      "label": "Engineering Electives"
+      "label": "Engineering Electives",
+      "notes": "No more than 4 units allowed from lower division coursework."
      },
      {
       "type": "all",
@@ -975,8 +992,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Passing the Upper Division Composition Exam."
+          "text": "Passing the Upper Division Composition Exam.",
+          "type": "text"
          }
         ]
        }

@@ -229,10 +229,6 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Choose a series; students in Marine Ecology & Organismal Biology focus area must take MAT 017A - MAT 017B - MAT 017C or MAT 021A - MAT 021B . 3"
-         },
-         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -273,7 +269,8 @@
            }
           ]
          }
-        ]
+        ],
+        "notes": "Choose a series; students in Marine Ecology & Organismal Biology focus area must take MAT 017A - MAT 017B - MAT 017C or MAT 021A - MAT 021B . 3"
        },
        {
         "type": "all",
@@ -617,12 +614,9 @@
        }
       ],
       "label": "Marine Ecology & Organismal Biology Focus Area Only"
-     },
-     {
-      "type": "text",
-      "text": "Courses cannot be utilized to fulfill multiple requirements, with the exception that any Bodega Marine Laboratory course simultaneously fulfills the field requirement below and ETX 127 / NUT 127 may satisfy both a course and the Research Requirement."
      }
-    ]
+    ],
+    "notes": "Courses cannot be utilized to fulfill multiple requirements, with the exception that any Bodega Marine Laboratory course simultaneously fulfills the field requirement below and ETX 127 / NUT 127 may satisfy both a course and the Research Requirement."
    }
   },
   {
@@ -631,20 +625,301 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Complete at least four courses from one category below, totaling at least 12 units."
-     },
-     {
-      "type": "text",
-      "text": "Coastal Environmental Processes; College of Agricultural & Environmental Sciences; Environmental Science & Policy"
-     },
-     {
-      "type": "text",
-      "text": "Marine Ecology & Organismal Biology; College of Biological Sciences; Evolution & Ecology"
-     },
-     {
-      "type": "text",
-      "text": "Oceans & the Earth System; College of Letters & Science; Earth & Planetary Sciences"
+      "count": 1,
+      "label": "Focus Area",
+      "notes": "Complete at least four courses from one category, totaling at least 12 units.",
+      "type": "choose",
+      "items": [
+       {
+        "count": 4,
+        "label": "Coastal Environmental Processes",
+        "min_units": 12,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 121A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 121B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 102A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 153",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 157",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 4,
+        "label": "Marine Ecology & Organismal Biology",
+        "min_units": 12,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 100V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 120L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 130",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "count": 4,
+        "label": "Oceans & the Earth System",
+        "min_units": 12,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 107L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 109L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SAS 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 154",
+          "status": "active"
+         }
+        ]
+       }
+      ]
      }
     ]
    }
@@ -652,8 +927,129 @@
   {
    "name": "Breadth Requirement",
    "requirement": {
-    "type": "text",
-    "text": "Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units."
+    "count": 2,
+    "label": "Breadth Requirement",
+    "min_units": 6,
+    "notes": "One course from each category that is not the student's chosen Focus Area, totaling at least 6 units.",
+    "type": "choose",
+    "items": [
+     {
+      "count": 1,
+      "label": "Coastal Environmental Processes",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "ATM 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHE 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 157",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "count": 1,
+      "label": "Marine Ecology & Organismal Biology",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIS 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 127",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "count": 1,
+      "label": "Oceans & the Earth System",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "ATM 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 154",
+        "status": "active"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -663,15 +1059,58 @@
     "count": 1,
     "items": [
      {
-      "type": "text",
-      "text": "The Field Requirement provides exposure to field techniques, experimental design, and the marine environment itself. It is highly recommended that students fulfill this requirement by residence at Bodega Marine Laboratory for one or more courses. Bodega Marine Laboratory courses may simultaneously fulfill an additional requirement in categories above"
+      "text": "The Field Requirement provides exposure to field techniques, experimental design, and the marine environment itself. It is highly recommended that students fulfill this requirement by residence at Bodega Marine Laboratory for one or more courses. Bodega Marine Laboratory courses may simultaneously fulfill an additional requirement in categories above",
+      "type": "text"
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Alternatively, students may fulfill the Field Requirement by taking two of the following courses; these courses cannot fulfill multiple requirements:"
+        "count": 2,
+        "notes": "Alternative to residence at Bodega Marine Laboratory; these courses cannot fulfill multiple requirements.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ESP 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 151L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 109L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 102L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 157",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -737,8 +1176,8 @@
   {
    "name": "Internship/Research",
    "requirement": {
-    "type": "text",
-    "text": "A research or internship project under any department’s 192/199 course as long as it’s marine-related, educational, and upper division. ETX 127 / NUT 127 may satisfy both a course and the Research Requirement."
+    "text": "A research or internship project under any department’s 192/199 course as long as it’s marine-related, educational, and upper division. ETX 127 / NUT 127 may satisfy both a course and the Research Requirement.",
+    "type": "text"
    }
   },
   {
@@ -1308,12 +1747,12 @@
   {
    "code": "ANS 131",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ATM 116",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ATM 120",
@@ -1323,17 +1762,17 @@
   {
    "code": "ATM 121A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ATM 121B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ATM 158",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "BIO 001",
@@ -1413,7 +1852,7 @@
   {
    "code": "BIS 124",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "CHE 002A",
@@ -1458,7 +1897,7 @@
   {
    "code": "CHE 100",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "CHE 118A",
@@ -1513,27 +1952,27 @@
   {
    "code": "EPS 107",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 107L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 108",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 109",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 109L",
    "status": "active",
-   "section": "Field Requirement"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 116",
@@ -1543,12 +1982,12 @@
   {
    "code": "EPS 140",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 144",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EPS 150A",
@@ -1568,12 +2007,12 @@
   {
    "code": "ESM 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESM 121",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 100",
@@ -1588,7 +2027,7 @@
   {
    "code": "ESP 121",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 123",
@@ -1598,7 +2037,7 @@
   {
    "code": "ESP 124",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 150A",
@@ -1613,7 +2052,7 @@
   {
    "code": "ESP 152",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 155",
@@ -1628,22 +2067,22 @@
   {
    "code": "ESP 161",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 162",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 166",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ESP 169",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ETX 101",
@@ -1653,17 +2092,17 @@
   {
    "code": "ETX 102A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ETX 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "ETX 127",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EVE 012",
@@ -1703,22 +2142,22 @@
   {
    "code": "EVE 112L",
    "status": "active",
-   "section": "Field Requirement"
+   "section": "Focus Area"
   },
   {
    "code": "EVE 114",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "EVE 115",
    "status": "active",
-   "section": "Field Requirement"
+   "section": "Focus Area"
   },
   {
    "code": "EVE 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "GEL 109",
@@ -1758,22 +2197,22 @@
   {
    "code": "HYD 134",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "HYD 141",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "HYD 143",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "HYD 144",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "HYD 146",
@@ -1873,7 +2312,7 @@
   {
    "code": "SAS 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "STA 100",
@@ -1893,47 +2332,47 @@
   {
    "code": "WFC 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 120L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 121",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 122",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 130",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 144",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 153",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 154",
    "status": "active",
-   "section": "Requirements"
+   "section": "Focus Area"
   },
   {
    "code": "WFC 157",
    "status": "active",
-   "section": "Field Requirement"
+   "section": "Focus Area"
   }
  ]
 }

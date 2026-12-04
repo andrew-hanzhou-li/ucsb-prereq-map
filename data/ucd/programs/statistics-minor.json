@@ -54,8 +54,26 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Additional preparatory courses will be needed based on the course prerequisites listed in the catalog. At minimum, calculus at the level of MAT 016C or 017C or 019C or 021C is required."
+          "count": 1,
+          "notes": "Calculus at the level of MAT 016C, 017C, 019C or 021C is required; additional preparatory courses may be needed for course prerequisites",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021C",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
@@ -65,10 +83,6 @@
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": ""
-       },
        {
         "type": "course",
         "code": "STA 106",
@@ -194,6 +208,21 @@
   }
  ],
  "courses": [
+  {
+   "code": "MAT 017C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 019C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 021C",
+   "status": "active",
+   "section": "Requirements"
+  },
   {
    "code": "STA 013",
    "status": "active",

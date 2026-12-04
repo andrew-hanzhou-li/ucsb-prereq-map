@@ -42,8 +42,8 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Courses selected for the Biodiversity and Advanced Ecology or Evolution sections must add up to at least 10 units."
+        "text": "Courses selected for the Biodiversity and Advanced Ecology or Evolution sections must add up to at least 10 units.",
+        "type": "text"
        }
       ]
      },
@@ -242,8 +242,42 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Choose EVE 180A or ENT 180A & EVE 180B or ENT 180B :"
+          "type": "all",
+          "items": [
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "EVE 180A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ENT 180A",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "EVE 180B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ENT 180B",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose EVE 180A or ENT 180A & EVE 180B or ENT 180B :"
          },
          {
           "type": "course",
@@ -263,8 +297,8 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Laboratory or field course: At least one of the courses taken to fulfill these requirements must include a 6-hour per week laboratory or field component or two courses with a 3-hour per week laboratory or field component."
+        "text": "Laboratory or field course: At least one of the courses taken to fulfill these requirements must include a 6-hour per week laboratory or field component or two courses with a 3-hour per week laboratory or field component.",
+        "type": "text"
        }
       ],
       "label": "Advanced Ecology or Evolution"
@@ -276,6 +310,16 @@
  "courses": [
   {
    "code": "ENT 103",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ENT 180A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ENT 180B",
    "status": "active",
    "section": "Requirements"
   },

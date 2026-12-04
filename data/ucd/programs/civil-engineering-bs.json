@@ -411,10 +411,6 @@
         ]
        },
        {
-        "type": "text",
-        "text": "If both ENG 102 & ENG 105 are completed, the additional 4 units will be considered towards the ECI elective requirement."
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -441,7 +437,8 @@
         "status": "active"
        }
       ],
-      "label": "Engineering"
+      "label": "Engineering",
+      "notes": "If both ENG 102 & ENG 105 are completed, the additional 4 units will be considered towards the ECI elective requirement."
      },
      {
       "type": "all",
@@ -496,13 +493,8 @@
        {
         "type": "choose",
         "count": 1,
-        "notes": "Choose one course from five of the following group options:",
-        "items": [
-         {
-          "type": "text",
-          "text": "To satisfy Geotechnical & Water Resources breadth area groups, both lecture and lab courses must be completed."
-         }
-        ]
+        "notes": "Choose one course from five of the following group options: To satisfy Geotechnical & Water Resources breadth area groups, both lecture and lab courses must be completed.",
+        "items": []
        }
       ],
       "label": "Civil & Environmental Engineering Breadth"
@@ -623,8 +615,213 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose two courses from two of the following group options selected from Civil & Environmental Engineering Breadth:"
+        "count": 2,
+        "notes": "Choose two courses from each of two of the group options",
+        "type": "choose",
+        "items": [
+         {
+          "count": 2,
+          "label": "Construction Engineering & Management",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 133",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 137",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 179",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 183",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Environment",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 140B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 140CN",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 149N",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Geotechnical",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 173",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 179",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Structures",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 133",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 134",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 138",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Transportation",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 179",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Water Resources",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 155",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ],
       "label": "Civil & Environmental Engineering Depth"
@@ -834,21 +1031,17 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Civil & Environmental Engineering electives may include any upper division, letter-graded Civil & Environmental Engineering courses; e.g., not already used towards the ECI breadth, ECI depth, and Numerical Methods requirements."
+        "text": "Civil & Environmental Engineering electives may include any upper division, letter-graded Civil & Environmental Engineering courses; e.g., not already used towards the ECI breadth, ECI depth, and Numerical Methods requirements.",
+        "type": "text"
        }
       ],
       "label": "Civil & Environmental Engineering Electives 2"
      },
      {
       "type": "all",
-      "items": [
-       {
-        "type": "text",
-        "text": "No additional units are necessary as students can count these as competency and another major requirement."
-       }
-      ],
-      "label": "Civil Engineering Competency Requirement"
+      "items": [],
+      "label": "Civil Engineering Competency Requirement",
+      "notes": "No additional units are necessary as students can count these as competency and another major requirement."
      },
      {
       "type": "choose",
@@ -933,28 +1126,40 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Internship or Relevant Work Experience; minimum ECI 192 , 1 unit."
+        "type": "course",
+        "code": "ECI 192",
+        "status": "active",
+        "notes": "Internship or Relevant Work Experience; minimum ECI 192 , 1 unit."
        },
        {
-        "type": "text",
-        "text": "Research experience with faculty member; minimum ECI 199 , 1 quarter."
+        "type": "course",
+        "code": "ECI 199",
+        "status": "active",
+        "notes": "Research experience with faculty member; minimum ECI 199 , 1 quarter."
        },
        {
-        "type": "text",
-        "text": "Participation in an Engineering Student Professional Organization in a design or project team (American Society of Civil Engineering competition teams, Engineers Without Borders projects, Construction Engineering and Management Teams, etc.); minimum 1 unit of ECI 198 units."
+        "type": "course",
+        "code": "ECI 198",
+        "status": "active",
+        "notes": "Participation in an Engineering Student Professional Organization in a design or project team (American Society of Civil Engineering competition teams, Engineers Without Borders projects, Construction Engineering and Management Teams, etc.); minimum 1 unit of ECI 198 units."
        },
        {
-        "type": "text",
-        "text": "ECI 191A : Advocating for Equity in Engineering; 10 weeks, 1 unit."
+        "type": "course",
+        "code": "ECI 191A",
+        "status": "active",
+        "notes": "ECI 191A : Advocating for Equity in Engineering; 10 weeks, 1 unit."
        },
        {
-        "type": "text",
-        "text": "ECI 191B : Construction Engineering & Management Seminar; 10 weeks, 1 unit."
+        "type": "course",
+        "code": "ECI 191B",
+        "status": "active",
+        "notes": "ECI 191B : Construction Engineering & Management Seminar; 10 weeks, 1 unit."
        },
        {
-        "type": "text",
-        "text": "ECI 191C : CEE Career Development Seminar; 10 weeks, 1 unit"
+        "type": "course",
+        "code": "ECI 191C",
+        "status": "active",
+        "notes": "ECI 191C : CEE Career Development Seminar; 10 weeks, 1 unit"
        }
       ],
       "label": "Career Development Competency; complete one of the following:"
@@ -1032,8 +1237,8 @@
       "status": "active"
      },
      {
-      "type": "text",
-      "text": "Passing the Upper Division Composition Exam."
+      "text": "Passing the Upper Division Composition Exam.",
+      "type": "text"
      }
     ]
    }
@@ -1321,12 +1526,42 @@
    "section": "Upper Division Requirements"
   },
   {
+   "code": "ECI 191A",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ECI 191B",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ECI 191C",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ECI 192",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
    "code": "ECI 193A",
    "status": "active",
    "section": "Upper Division Requirements"
   },
   {
    "code": "ECI 193B",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ECI 198",
+   "status": "active",
+   "section": "Upper Division Requirements"
+  },
+  {
+   "code": "ECI 199",
    "status": "active",
    "section": "Upper Division Requirements"
   },

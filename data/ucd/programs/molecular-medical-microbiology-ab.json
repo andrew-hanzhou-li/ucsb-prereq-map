@@ -78,10 +78,6 @@
         ]
        },
        {
-        "type": "text",
-        "text": "and one of:"
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -420,12 +416,22 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose at least one course from each of the areas of study below:"
-       },
-       {
-        "type": "text",
-        "text": "1. Microbial Genetics"
+        "count": 1,
+        "label": "Microbial Genetics",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 170",
+          "status": "active"
+         }
+        ],
+        "notes": "1. Microbial Genetics"
        },
        {
         "type": "course",
@@ -465,8 +471,37 @@
         ]
        },
        {
-        "type": "text",
-        "text": "2. Virology or Immunology"
+        "count": 1,
+        "label": "Virology or Immunology",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMI 188A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMI 188B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PMI 126",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PMI 128",
+          "status": "active"
+         }
+        ],
+        "notes": "2. Virology or Immunology"
        },
        {
         "type": "choose",
@@ -507,12 +542,8 @@
        {
         "type": "units",
         "units": 6,
-        "notes": "Choose at least 6 additional units from the list below:",
+        "notes": "Choose at least 6 additional units from the list below: Upper division Microbiology courses not used in satisfaction of any other requirement.",
         "items": [
-         {
-          "type": "text",
-          "text": "Upper division Microbiology courses not used in satisfaction of any other requirement."
-         },
          {
           "type": "course",
           "code": "BIS 104",
@@ -671,17 +702,10 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "text",
-        "text": "No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category."
-       },
-       {
-        "type": "text",
-        "text": "Note: Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
        }
       ],
-      "label": "Areas of Study"
+      "label": "Areas of Study",
+      "notes": "No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Note: Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
      }
     ]
    }

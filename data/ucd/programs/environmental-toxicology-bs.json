@@ -140,8 +140,72 @@
           ]
          },
          {
-          "type": "text",
-          "text": "Choose CHE 118 series or CHE 128 series & CHE 129A or CHE 103 series:"
+          "count": 1,
+          "label": "CHE 118 series, CHE 128 series with CHE 129A, or CHE 103 series",
+          "type": "choose",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 118A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 118B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 118C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 128A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 128B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 128C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 129A",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 103A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 103B",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose CHE 118 series or CHE 128 series & CHE 129A or CHE 103 series:"
          },
          {
           "type": "all",
@@ -416,8 +480,8 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Satisfaction of the General Education requirement to include courses selected with advisor's approval to complement the major; courses in agricultural economics, environmental studies, political science, psychology, and sociology are particularly recommended."
+        "text": "Satisfaction of the General Education requirement to include courses selected with advisor's approval to complement the major; courses in agricultural economics, environmental studies, political science, psychology, and sociology are particularly recommended.",
+        "type": "text"
        }
       ],
       "label": "Upper Division Writing"
@@ -506,8 +570,63 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Choose ETX 127 or two others:"
+          "count": 1,
+          "label": "ETX 127 or two others",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ETX 127",
+            "status": "active"
+           },
+           {
+            "count": 2,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "ETX 104",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 120",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 128",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 131",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 138",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ETX 146",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose ETX 127 or two others:"
          },
          {
           "type": "course",
@@ -573,8 +692,8 @@
         "notes": "Choose three-four courses:",
         "items": [
          {
-          "type": "text",
-          "text": "Electives selected for area of Emphasis with faculty advisor's approval with 6 unit combined maximum of 190, 192, 198, and 199; see department website for details."
+          "text": "Electives selected for area of Emphasis with faculty advisor's approval with 6 unit combined maximum of 190, 192, 198, and 199; see department website for details.",
+          "type": "text"
          }
         ]
        }

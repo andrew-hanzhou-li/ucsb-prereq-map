@@ -19,10 +19,6 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Completing UWP 001 or UWP 001V or UWP 001Y and CMN 001 or CMN 001V will simultaneously satisfy the College English Composition Requirement."
-     },
-     {
       "type": "choose",
       "count": 1,
       "items": [
@@ -59,7 +55,8 @@
        }
       ]
      }
-    ]
+    ],
+    "notes": "Completing UWP 001 or UWP 001V or UWP 001Y and CMN 001 or CMN 001V will simultaneously satisfy the College English Composition Requirement."
    }
   },
   {
@@ -249,10 +246,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Students graduating with this major are required to attain at least a C average (2.000) in all courses taken at the university in depth and area of specialization subject matter."
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -284,7 +277,8 @@
          }
         ]
        }
-      ]
+      ],
+      "notes": "Students graduating with this major are required to attain at least a C average (2.000) in all courses taken at the university in depth and area of specialization subject matter."
      },
      {
       "type": "all",
@@ -315,10 +309,6 @@
        {
         "type": "all",
         "items": [
-         {
-          "type": "text",
-          "text": "Choose WFC 100 or WFC 101 & WFC 101L or WFC 102 & WFC 102L :"
-         },
          {
           "type": "course",
           "code": "WFC 100",
@@ -452,18 +442,11 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Choose one of the four Areas of Specialization:"
-     },
-     {
-      "type": "text",
-      "text": "No course may be used to simultaneously satisfy the Depth Subject Matter and the Area of Specialization."
-     },
-     {
-      "type": "text",
-      "text": "No course may be used to simultaneously satisfy two Area of Specialization requirements."
+      "text": "Choose one of the four Areas of Specialization:",
+      "type": "text"
      }
-    ]
+    ],
+    "notes": "No course may be used to simultaneously satisfy the Depth Subject Matter and the Area of Specialization. No course may be used to simultaneously satisfy two Area of Specialization requirements."
    }
   },
   {
@@ -618,12 +601,9 @@
         "status": "active"
        }
       ]
-     },
-     {
-      "type": "text",
-      "text": "Note: Students interested in certification as a Wildlife Biologist from The Wildlife Society should consider additional courses in plant sciences and statistics."
      }
-    ]
+    ],
+    "notes": "Note: Students interested in certification as a Wildlife Biologist from The Wildlife Society should consider additional courses in plant sciences and statistics."
    }
   },
   {
@@ -648,10 +628,6 @@
         "type": "choose",
         "count": 1,
         "items": [
-         {
-          "type": "text",
-          "text": "EVE 112 & EVE 112L or EVE 114 :"
-         },
          {
           "type": "choose",
           "count": 1,
@@ -681,8 +657,107 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Choose three courses including at least one course from each of the following two groups:"
+        "count": 3,
+        "limits": [
+         {
+          "codes": [
+           "ANS 118",
+           "ESM 100",
+           "EPS 116",
+           "EPS 150C",
+           "ESP 151",
+           "ESP 151L",
+           "ESP 152",
+           "EVE 115",
+           "HYD 143",
+           "WFC 119"
+          ],
+          "least": 1
+         },
+         {
+          "codes": [
+           "ESP 161",
+           "ESP 162",
+           "ESP 169",
+           "HYD 150"
+          ],
+          "least": 1
+         }
+        ],
+        "notes": "At least one course from each of the two groups: (a) Aquatic Systems, (b) Water Policy/Law",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 151L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 150",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -811,10 +886,6 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Note that this Areas of Specialization recommends additional preparatory courses; prerequisites for admission to Veterinary Medicine vary among schools and students should confirm the specific requirements of the school(s) to which they wish to apply."
-         },
-         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -829,10 +900,6 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "text",
-          "text": "Choose ( BIS 102 or BIS 102V ) & BIS 103 or ABI 102 & ABI 103 :"
          },
          {
           "type": "choose",
@@ -860,7 +927,8 @@
            }
           ]
          }
-        ]
+        ],
+        "notes": "Note that this Areas of Specialization recommends additional preparatory courses; prerequisites for admission to Veterinary Medicine vary among schools and students should confirm the specific requirements of the school(s) to which they wish to apply."
        },
        {
         "type": "all",
@@ -1092,8 +1160,8 @@
   {
    "name": "Requirements",
    "requirement": {
-    "type": "text",
-    "text": "Students may, with prior approval of their advisor and the curriculum committee, design their own individualized specialization within the major. The specialization will consist of at least four upper division courses with a coherent theme."
+    "text": "Students may, with prior approval of their advisor and the curriculum committee, design their own individualized specialization within the major. The specialization will consist of at least four upper division courses with a coherent theme.",
+    "type": "text"
    }
   }
  ],

@@ -223,8 +223,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Other upper division composition course. May overlap with college composition requirement; may be satisfied by passing the English Composition Exam."
+          "text": "Other upper division composition course. May overlap with college composition requirement; may be satisfied by passing the English Composition Exam.",
+          "type": "text"
          }
         ]
        }
@@ -235,8 +235,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose one lower division resource science course and one lower division social science/humanities course in consultation with advisor; minimum 6 units."
+        "text": "Choose one lower division resource science course and one lower division social science/humanities course in consultation with advisor; minimum 6 units.",
+        "type": "text"
        }
       ],
       "label": "Lower Division Restricted Electives"
@@ -380,8 +380,8 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Internship or research; must be approved by major advisor."
+        "text": "Internship or research; must be approved by major advisor.",
+        "type": "text"
        }
       ],
       "label": "Soil Science"
@@ -390,8 +390,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "In consultation with an advisor, choose three upper division courses in the areas of resource sciences and social sciences/humanities; at least one course must come from each of these two areas; minimum 9 units."
+        "text": "In consultation with an advisor, choose three upper division courses in the areas of resource sciences and social sciences/humanities; at least one course must come from each of these two areas; minimum 9 units.",
+        "type": "text"
        }
       ],
       "label": "Upper Division Restricted Electives"
@@ -404,13 +404,8 @@
    "requirement": {
     "type": "choose",
     "count": 1,
-    "items": [
-     {
-      "type": "text",
-      "text": "No course may be used to satisfy more than one requirement."
-     }
-    ],
-    "notes": "Floriculture/Nursery Option Plant Biodiversity/Restoration Option Urban Landscape Management Option"
+    "items": [],
+    "notes": "Floriculture/Nursery Option Plant Biodiversity/Restoration Option Urban Landscape Management Option No course may be used to satisfy more than one requirement."
    }
   },
   {
@@ -629,8 +624,87 @@
           "label": "(b) Choose one"
          },
          {
-          "type": "text",
-          "text": "(c) Choose one additional class from section a or b."
+          "count": 1,
+          "label": "One additional class from section a or b",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ESM 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ESP 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 155",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 144",
+            "status": "active"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PLS 147",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PLS 147L",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "PLS 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 156",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 157",
+            "status": "active"
+           }
+          ],
+          "notes": "(c) Choose one additional class from section a or b."
          }
         ],
         "label": "Requirements"

@@ -13,7 +13,8 @@
   "The major requirements below are in addition to meeting University Degree Requirements & College Degree Requirements ; unless otherwise noted. The minimum number of units required for the Animal Science Bachelor of Science is 116.",
   "ANS 001 will be waived for junior transfer students.",
   "ANS 041, ANS 041L will be waived for junior transfer students.",
-  "Course(s) discontinued; see your advisor for course options."
+  "Course(s) discontinued; see your advisor for course options.",
+  "The program of study must be approved in advance by your faculty advisor. Courses must be taken for a letter grade."
  ],
  "sections": [
   {
@@ -239,13 +240,10 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "text",
-        "text": "Note: Some professional and graduate schools may require additional preparatory subject matter; consult the Advising Center."
        }
       ],
-      "label": "Mathematics; choose a series:"
+      "label": "Mathematics; choose a series:",
+      "notes": "Note: Some professional and graduate schools may require additional preparatory subject matter; consult the Advising Center."
      }
     ]
    }
@@ -347,8 +345,32 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "For Companion & Captive, Disciplinary Focus-Behavior, Disciplinary Focus-Biochemistry, Disciplinary Focus-Genetics, Disciplinary Focus-Nutrition, Disciplinary Focus-Physiology, Equine Science, Laboratory Animals, and Livestock & Dairy specializations: must take two from the following list:"
+        "count": 2,
+        "label": "Integrative Animal Biology restricted electives",
+        "notes": "For Companion & Captive, Disciplinary Focus (Behavior, Biochemistry, Genetics, Nutrition, Physiology), Equine Science, Laboratory Animals, and Livestock & Dairy specializations",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 130",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -371,8 +393,31 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "For Aquatic Animal specialization; must take two from the following list:"
+        "count": 2,
+        "notes": "For Aquatic Animal specialization",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 120",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -395,8 +440,31 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "For Avian Sciences & Poultry specializations; must take two from the following list:"
+        "count": 2,
+        "notes": "For Avian Sciences & Poultry specializations",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AVS 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 130",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -502,13 +570,6 @@
    }
   },
   {
-   "name": "Area of Specialization",
-   "requirement": {
-    "type": "text",
-    "text": "The program of study must be approved in advance by your faculty advisor. Courses must be taken for a letter grade."
-   }
-  },
-  {
    "name": "Specialization (choose one)",
    "requirement": {
     "type": "choose",
@@ -527,8 +588,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (8 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -548,8 +609,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (9 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -574,8 +635,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (4 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -587,9 +648,8 @@
       "label": "Disciplinary Focus―Behavior Specialization",
       "items": [
        {
-        "type": "text",
-        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses.",
-        "label": "Requirements"
+        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses. (12 units)",
+        "type": "text"
        }
       ]
      },
@@ -598,9 +658,8 @@
       "label": "Disciplinary Focus―Biochemistry Specialization",
       "items": [
        {
-        "type": "text",
-        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses.",
-        "label": "Requirements"
+        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses. (12 units)",
+        "type": "text"
        }
       ]
      },
@@ -609,9 +668,8 @@
       "label": "Disciplinary Focus―Genetics Specialization",
       "items": [
        {
-        "type": "text",
-        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses.",
-        "label": "Requirements"
+        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses. (12 units)",
+        "type": "text"
        }
       ]
      },
@@ -620,9 +678,8 @@
       "label": "Disciplinary Focus―Nutrition Specialization",
       "items": [
        {
-        "type": "text",
-        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses.",
-        "label": "Requirements"
+        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses. (12 units)",
+        "type": "text"
        }
       ]
      },
@@ -631,9 +688,8 @@
       "label": "Disciplinary Focus―Physiology Specialization",
       "items": [
        {
-        "type": "text",
-        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses.",
-        "label": "Requirements"
+        "text": "Select upper division units with approval from your faculty advisor, to form a coherent series of courses. (12 units)",
+        "type": "text"
        }
       ]
      },
@@ -655,8 +711,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (5 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -681,8 +737,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (4 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -718,8 +774,8 @@
           ]
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (3-4 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"
@@ -744,8 +800,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses."
+          "text": "Select additional upper division units with approval from your faculty advisor, to form a coherent series of courses. (5 units)",
+          "type": "text"
          }
         ],
         "label": "Requirements"

@@ -282,10 +282,6 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Choose the 118 series or CHE 128 series & 129 A-B:"
-         },
-         {
           "type": "all",
           "items": [
            {
@@ -437,10 +433,6 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose STA 100 or 130A & 130B:"
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -473,8 +465,8 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose at least 6 additional units"
+        "text": "Choose at least 6 additional units from the Restricted Electives list below",
+        "type": "text"
        }
       ],
       "label": "Restricted Electives"
@@ -512,8 +504,116 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "BIS, 027A, 027, any upper division 100-199, except 101, 101D, 102, 103, 104, 105 5"
+        "count": 1,
+        "notes": "BIS 027A, or any upper division BIS course except those listed",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 027A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 101V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 102V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 106",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 122P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 180L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 181",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 183",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 183V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 185L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 194H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 197T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 199",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -521,8 +621,206 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "CHE any upper division 100-199, except 107AB, 108, 110ABC, 197T"
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 103A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 103B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 118A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 118B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 118C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 124A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 124B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 124C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 124L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 128A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 128B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 128C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 129A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 129B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 129C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 130A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 130B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 130C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 194HA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 194HB",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 194HC",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 195",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 197",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 199",
+          "status": "active"
+         }
+        ],
+        "notes": "CHE any upper division 100-199, except 107AB, 108, 110ABC, 197T"
        },
        {
         "type": "course",
@@ -758,8 +1056,296 @@
         "label": "MMG, any upper division 100-199, except tutoring 197T"
        },
        {
-        "type": "text",
-        "text": "NPB, any upper division 100-199, except 102 & tutoring 197T"
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "NPB 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 100L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 102Q",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 106",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 108Y",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 110A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 110B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 110C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 113",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 121L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 124L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 128",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 132",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 139",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 154",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 165",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 180C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 190C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 194HA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 194HB",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 194HC",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 199",
+          "status": "active"
+         }
+        ],
+        "notes": "NPB, any upper division 100-199, except 102 & tutoring 197T"
        },
        {
         "type": "course",
@@ -855,14 +1441,11 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Upper division courses (unless otherwise noted) in biochemistry and molecular biology or other fields relevant to a student’s interest chosen in consultation with the Biochemistry and Molecular Biology faculty major advisor and BASC advisor."
-       },
-       {
-        "type": "text",
-        "text": "No more than 3 units of variable-unit courses (numbered 192, 193, or 199) may be used for credit in this category. Note: Although a course might be listed in more than one category, that course may satisfy only one requirement in the entire major."
+        "text": "Upper division courses (unless otherwise noted) in biochemistry and molecular biology or other fields relevant to a student’s interest chosen in consultation with the Biochemistry and Molecular Biology faculty major advisor and BASC advisor.",
+        "type": "text"
        }
-      ]
+      ],
+      "notes": "No more than 3 units of variable-unit courses (numbered 192, 193, or 199) may be used for credit in this category. Note: Although a course might be listed in more than one category, that course may satisfy only one requirement in the entire major."
      }
     ]
    }
@@ -920,6 +1503,11 @@
    "section": "Preparatory Subject Matter"
   },
   {
+   "code": "BIS 027A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "BIS 101",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -948,6 +1536,96 @@
    "code": "BIS 104",
    "status": "active",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 106",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 107",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 122",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 122P",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 123",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 124",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 133",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 160",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 180L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 181",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 183",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 183V",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 185L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 194H",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 197T",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "BIS 199",
+   "status": "active",
+   "section": "Requirements"
   },
   {
    "code": "CHE 002A",
@@ -980,6 +1658,31 @@
    "section": "Preparatory Subject Matter"
   },
   {
+   "code": "CHE 100",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 103A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 103B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 104",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 105",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "CHE 107A",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -1005,6 +1708,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "CHE 115",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "CHE 118A",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -1018,6 +1726,41 @@
    "code": "CHE 118C",
    "status": "active",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "CHE 121",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 122",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 124A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 124B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 124C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 124L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 125",
+   "status": "active",
+   "section": "Requirements"
   },
   {
    "code": "CHE 128A",
@@ -1043,6 +1786,96 @@
    "code": "CHE 129B",
    "status": "active",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "CHE 129C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 130A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 130B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 130C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 131",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 135",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 145",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 150",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 155",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 168",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 194HA",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 194HB",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 194HC",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 195",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 197",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHE 199",
+   "status": "active",
+   "section": "Requirements"
   },
   {
    "code": "ECH 140",
@@ -1311,6 +2144,291 @@
   },
   {
    "code": "MMI 188B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 100",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 100L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 101",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 101D",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 101L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 101V",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 102Q",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 103",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 106",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 107",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 108Y",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 109",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 110A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 110B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 110C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 113",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 114",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 116",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 117",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 118",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 119",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 121",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 121L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 123",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 124",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 124L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 128",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 130",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 132",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 133",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 134",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 136",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 139",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 140",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 143",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 150",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 152",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 154",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 157",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 159",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 162",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 163",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 165",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 166",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 167",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 168",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 169",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 171",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 173",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 180C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 190C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 194HA",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 194HB",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 194HC",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "NPB 199",
    "status": "active",
    "section": "Requirements"
   },

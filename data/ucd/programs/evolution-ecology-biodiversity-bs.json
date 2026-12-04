@@ -65,8 +65,52 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Choose CHE 002 series or CHE 004 series:"
+          "count": 1,
+          "label": "CHE 002 series or CHE 004 series",
+          "type": "choose",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 002A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 002B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 002C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 004A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 004B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 004C",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose CHE 002 series or CHE 004 series:"
          },
          {
           "type": "all",
@@ -109,8 +153,47 @@
           ]
          },
          {
-          "type": "text",
-          "text": "Choose CHE 008 series or CHE 118 series:"
+          "count": 1,
+          "label": "CHE 008 series or CHE 118 series",
+          "type": "choose",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 008A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 008B",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 118A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 118B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 118C",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose CHE 008 series or CHE 118 series:"
          },
          {
           "type": "all",
@@ -160,8 +243,52 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Choose MAT 017 series or MAT 021 series:"
+          "count": 1,
+          "label": "MAT 017 series or MAT 021 series",
+          "type": "choose",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose MAT 017 series or MAT 021 series:"
          },
          {
           "type": "all",
@@ -343,19 +470,198 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose additional upper division restricted electives in biological science relevant to the student's interest chosen in consultation with a BASC advisor to achieve a total of 39 or more units. At least one of the courses taken to fulfill these requirements must include laboratory or field components in applying skills to real research scenarios. Students must meet at least 6 hours per week of laboratory and field components through their restricted electives."
+        "text": "Choose additional upper division restricted electives in biological science relevant to the student's interest chosen in consultation with a BASC advisor to achieve a total of 39 or more units. At least one of the courses taken to fulfill these requirements must include laboratory or field components in applying skills to real research scenarios. Students must meet at least 6 hours per week of laboratory and field components through their restricted electives.",
+        "type": "text"
        },
        {
-        "type": "text",
-        "text": "Include at least one course from the Biodiversity area of study and two courses from the Advanced Evolution & Ecology areas of study below."
-       },
-       {
-        "type": "text",
-        "text": "Note: A maximum of 4 units of variable-unit courses (numbered 192, 198, 199) may be applied to upper division elective unit requirements, but not to the upper division laboratory requirement. Courses numbered 197T are not applicable to the upper division elective unit requirement."
+        "label": "One Biodiversity course and two Advanced Evolution & Ecology courses",
+        "type": "all",
+        "items": [
+         {
+          "count": 1,
+          "label": "Biodiversity area of study",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ENT 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 114",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MMG 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEM 110",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 116",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 148",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 110",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 134",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "count": 2,
+          "label": "Advanced Evolution & Ecology area of study",
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 109",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 114",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 115",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 119",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 125",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 180A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 180B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 181",
+            "status": "active"
+           }
+          ]
+         }
+        ],
+        "notes": "Include at least one course from the Biodiversity area of study and two courses from the Advanced Evolution & Ecology areas of study below."
        }
       ],
-      "label": "Areas of Study"
+      "label": "Areas of Study",
+      "notes": "Note: A maximum of 4 units of variable-unit courses (numbered 192, 198, 199) may be applied to upper division elective unit requirements, but not to the upper division laboratory requirement. Courses numbered 197T are not applicable to the upper division elective unit requirement."
      }
     ]
    }
@@ -536,8 +842,42 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Choose EVE 180A or ENT 180A & EVE 180B or ENT 180B :"
+          "type": "all",
+          "items": [
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "EVE 180A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ENT 180A",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "count": 1,
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "EVE 180B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ENT 180B",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "notes": "Choose EVE 180A or ENT 180A & EVE 180B or ENT 180B :"
          },
          {
           "type": "course",
@@ -672,6 +1012,16 @@
   {
    "code": "ENT 107",
    "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ENT 180A",
+   "status": "active",
+   "section": "Area of Study (choose one)"
+  },
+  {
+   "code": "ENT 180B",
+   "status": "active",
    "section": "Area of Study (choose one)"
   },
   {
@@ -692,112 +1042,112 @@
   {
    "code": "EVE 102",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 103",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 104",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 107",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 109",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 111",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 112",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 113",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 114",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 115",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 117",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 119",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 120",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 125",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 127",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 131",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 147",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 161",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 175",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 180A",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 180B",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "EVE 181",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MAT 017A",
@@ -832,12 +1182,12 @@
   {
    "code": "MMG 180",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "NEM 110",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "PHY 007A",
@@ -857,17 +1207,17 @@
   {
    "code": "PLB 116",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "PLB 148",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "PLS 147",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "STA 100",
@@ -887,22 +1237,22 @@
   {
    "code": "WFC 110",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "WFC 111",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "WFC 120",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "WFC 134",
    "status": "active",
-   "section": "Area of Study (choose one)"
+   "section": "Depth Subject Matter"
   }
  ]
 }

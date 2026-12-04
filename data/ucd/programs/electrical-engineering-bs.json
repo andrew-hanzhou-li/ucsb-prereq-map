@@ -319,10 +319,6 @@
         ]
        },
        {
-        "type": "text",
-        "text": "Choose one:"
-       },
-       {
         "type": "course",
         "code": "ENG 160",
         "status": "inactive"
@@ -339,22 +335,19 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose at least eight courses for a minimum of 32 units:"
-       },
-       {
-        "type": "text",
-        "text": "After completion of the upper division elective requirement (at least 8 courses, 2 core, 2 with labs, 1 project) any units in excess of 32 will count toward the Technical Elective requirement."
+        "text": "Choose at least eight courses for a minimum of 32 units (two core electives, two design electives with laboratory, one senior design project; remaining electives from upper division Electrical & Computer Engineering courses)",
+        "type": "text"
        }
       ],
-      "label": "Upper Division Electives"
+      "label": "Upper Division Electives",
+      "notes": "After completion of the upper division elective requirement (at least 8 courses, 2 core, 2 with labs, 1 project) any units in excess of 32 will count toward the Technical Elective requirement."
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Choose 9 units"
+        "text": "Choose 9 units of Technical Electives from the lists below",
+        "type": "text"
        }
       ],
       "label": "Technical Electives"
@@ -526,8 +519,8 @@
           "status": "active"
          },
          {
-          "type": "text",
-          "text": "Passing the Upper Division Composition Exam."
+          "text": "Passing the Upper Division Composition Exam.",
+          "type": "text"
          }
         ]
        }
@@ -542,10 +535,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "A maximum of one course appearing on both the Core Elective list and the Design Laboratory Elective list may be counted in both categories."
-     },
      {
       "type": "course",
       "code": "EEC 110B",
@@ -598,7 +587,8 @@
       ],
       "label": "Only one of the following may be used"
      }
-    ]
+    ],
+    "notes": "A maximum of one course appearing on both the Core Elective list and the Design Laboratory Elective list may be counted in both categories."
    }
   },
   {
@@ -607,12 +597,97 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "A maximum of one course appearing on both the Core Elective list and the Design Electives with Laboratory list may be counted in both categories."
-     },
-     {
-      "type": "text",
-      "text": "Choose at least two Design Electives with Laboratory:"
+      "count": 2,
+      "notes": "At least two Design Electives with Laboratory",
+      "type": "choose",
+      "items": [
+       {
+        "type": "course",
+        "code": "EEC 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 132A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 132B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 132C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 146A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 146B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EEC 180",
+        "status": "active"
+       },
+       {
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "EEC 157B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EEC 157BY",
+          "status": "active"
+         }
+        ]
+       }
+      ]
      },
      {
       "type": "course",
@@ -703,13 +778,8 @@
      {
       "type": "choose",
       "count": 1,
-      "notes": "Choose at least one Senior Design Project course:",
-      "items": [
-       {
-        "type": "text",
-        "text": "All Senior Design Project courses are also considered Design Electives with Laboratory may be counted in both categories simultaneously. Both A & B need to be taken to receive credit for the Senior Design Project."
-       }
-      ]
+      "notes": "Choose at least one Senior Design Project course: All Senior Design Project courses are also considered Design Electives with Laboratory may be counted in both categories simultaneously. Both A & B need to be taken to receive credit for the Senior Design Project.",
+      "items": []
      },
      {
       "type": "course",
@@ -782,8 +852,8 @@
       "status": "active"
      },
      {
-      "type": "text",
-      "text": "The remaining electives may be any letter-graded upper division Electrical & Computer Engineering course not used to satisfy another major requirement or the following ECS courses:"
+      "text": "The remaining electives may be any letter-graded upper division Electrical & Computer Engineering course not used to satisfy another major requirement or the following ECS courses: ECS 150, ECS 152B, ECS 163, ECS 175, ECS 171, ECS 177, ECS 178",
+      "type": "text"
      },
      {
       "type": "course",
@@ -820,7 +890,8 @@
       "code": "ECS 178",
       "status": "active"
      }
-    ]
+    ],
+    "notes": "A maximum of one course appearing on both the Core Elective list and the Design Electives with Laboratory list may be counted in both categories."
    }
   },
   {
@@ -831,10 +902,6 @@
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "After completion of the upper division elective requirement (at least 8 courses, 2 core, 2 with labs, 1 project) any units in excess of 32 will count toward the technical elective requirement."
-       },
        {
         "type": "course",
         "code": "CHE 002B",
@@ -849,19 +916,244 @@
         "type": "course",
         "code": "ENG 045",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "A maximum of 6 units for any combination of engineering courses numbered 190C, 192, 198, and 199 may be used."
        }
-      ]
+      ],
+      "notes": "After completion of the upper division elective requirement (at least 8 courses, 2 core, 2 with labs, 1 project) any units in excess of 32 will count toward the technical elective requirement. A maximum of 6 units for any combination of engineering courses numbered 190C, 192, 198, and 199 may be used."
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Any upper division course. 5"
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 108V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 115A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 115B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 119A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 119B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 127A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 127B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 127C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 129",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 135B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 146",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 147",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 150B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 165",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 167V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 168V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 180",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 185A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 185B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 189",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 194",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 199",
+          "status": "active"
+         }
+        ],
+        "notes": "Any upper division course. 5"
        }
       ],
       "label": "Mathematics"
@@ -870,8 +1162,231 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Any upper division course. 6"
+        "count": 1,
+        "notes": "PHY 116A-C restricted to 1 unit of technical elective",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 104B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 104C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 105A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 105B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 105C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 108L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 110A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 110B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 110C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 110L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 112L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 115A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 115B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 115L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 122A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 122B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 129A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 130A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 130B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 140A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 140B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 153",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 154",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 185",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 190",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 194HA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 194HB",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 199",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Physics"
@@ -880,8 +1395,121 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
-        "text": "Any upper division course. 7"
+        "count": 1,
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "STA 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 130B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 131A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 131B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 131C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 138",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 141A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 141B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 141C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 142A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 142B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 190X",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 194HA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 194HB",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 199",
+          "status": "active"
+         }
+        ],
+        "notes": "Any upper division course. 7"
        }
       ],
       "label": "Statistics"
@@ -1554,6 +2182,231 @@
    "section": "Lower Division Required Courses"
   },
   {
+   "code": "MAT 107",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 108",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 108V",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 111",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 114",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 115A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 115B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 116",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 118A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 118B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 118C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 119A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 119B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 124",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 127A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 127B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 127C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 128A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 128B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 128C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 129",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 133",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 135B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 141",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 145",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 146",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 147",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 148",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 150A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 150B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 150C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 165",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 167",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 167V",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 168",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 168V",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 170",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 180",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 185A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 185B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 189",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 194",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "MAT 199",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "MGT 011A",
    "status": "active",
    "section": "Requirements"
@@ -1632,6 +2485,336 @@
    "code": "PHY 009D",
    "status": "active",
    "section": "Lower Division Required Courses"
+  },
+  {
+   "code": "PHY 102",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 104A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 104B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 104C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 105A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 105B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 105C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 108",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 108L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 110A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 110B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 110C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 110L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 112",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 112L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 115A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 115B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 115L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 117",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 118",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 122A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 122B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 123",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 129A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 130A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 130B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 140A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 140B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 150",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 151",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 152",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 153",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 154",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 155",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 156",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 157",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 158",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 185",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 190",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 194HA",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 194HB",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "PHY 199",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 109",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 130B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 131A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 131B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 131C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 135",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 137",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 138",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 141A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 141B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 141C",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 142A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 142B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 144",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 145",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 160",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 190X",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 192",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 194HA",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 194HB",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 198",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "STA 199",
+   "status": "active",
+   "section": "Requirements"
   },
   {
    "code": "UWP 001",
