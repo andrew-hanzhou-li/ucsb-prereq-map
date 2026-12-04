@@ -69,6 +69,15 @@ def test_readings(parser):
             "(CHEM 008C[C-] & CHEM 08LC[C-]) | (CHEM 08HC[C-] & CHEM 08HLC[C-])",
         "BIOL 005C, CHEM 001C or CHEM 01HC, CHEM 008B or CHEM 08HB":
             "BIOL 005C & (CHEM 001C | CHEM 01HC) & (CHEM 008B | CHEM 08HB)",
+        "CHEM 001B with a grade of C- or better or CHEM 01HB with a grade of C- or better; CHEM 01LB with a grade of C- "
+        "or better or CHEM 1HLB with a grade of C- or better or CHEM 002B with a grade of C- or better, CHEM 02LB with "
+        "a grade of C- or better":
+            "(CHEM 001B[C-] | CHEM 01HB[C-]) & (CHEM 01LB[C-] | CHEM 1HLB[C-] | (CHEM 002B[C-] & CHEM 02LB[C-]))",
+        "SPN 101A, SPN 101B or SPN 109A, SPN 109B; or consent of instructor":
+            "(SPN 101A & SPN 101B) | (SPN 109A & SPN 109B) | @consent",
+        "One of the following: PHYS 002B or PHYS 02HB with B- or better, PHYS 040C or PHYS 040HC with a C- or better, "
+        "PHYS 041B with a C- or better, or consent of instructor":
+            "PHYS 002B[B-] | PHYS 02HB[B-] | PHYS 040C[C-] | PHYS 040HC[C-] | PHYS 041B[C-] | @consent",
         "BUS 133 with a grade of C- or better; 2 of the following: BUS 106, ECON 134, BUS 132":
             "BUS 133[C-] & ((BUS 106 & ECON 134) | (BUS 106 & BUS 132) | (ECON 134 & BUS 132))",
         # Conditions.

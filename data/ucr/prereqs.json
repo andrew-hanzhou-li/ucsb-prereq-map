@@ -24281,23 +24281,28 @@
         "min_grade": "C-"
        },
        {
-        "type": "course",
-        "code": "CHEM 002B",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 002B",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 02LB",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "CHEM 02LB",
-      "concurrent": false,
-      "min_grade": "C-"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -65795,33 +65800,43 @@
         "min_grade": null
        },
        {
-        "type": "course",
-        "code": "SPN 101A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
         "type": "or",
         "items": [
          {
-          "type": "course",
-          "code": "SPN 101B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "and",
+          "items": [
+           {
+            "type": "course",
+            "code": "SPN 101A",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "SPN 101B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "SPN 109A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "and",
+          "items": [
+           {
+            "type": "course",
+            "code": "SPN 109A",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "SPN 109B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "SPN 109B",
-        "concurrent": false,
-        "min_grade": null
        }
       ]
      },
@@ -65833,7 +65848,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -85224,49 +85239,34 @@
     "type": "or",
     "items": [
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHYS 002B",
-          "concurrent": false,
-          "min_grade": "B-"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 02HB",
-          "concurrent": false,
-          "min_grade": "B-"
-         }
-        ]
-       },
-       {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHYS 040C",
-          "concurrent": false,
-          "min_grade": "C-"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 040HC",
-          "concurrent": false,
-          "min_grade": "C-"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PHYS 041B",
-        "concurrent": false,
-        "min_grade": "C-"
-       }
-      ]
+      "type": "course",
+      "code": "PHYS 002B",
+      "concurrent": false,
+      "min_grade": "B-"
+     },
+     {
+      "type": "course",
+      "code": "PHYS 02HB",
+      "concurrent": false,
+      "min_grade": "B-"
+     },
+     {
+      "type": "course",
+      "code": "PHYS 040C",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
+      "code": "PHYS 040HC",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
+      "code": "PHYS 041B",
+      "concurrent": false,
+      "min_grade": "C-"
      },
      {
       "type": "condition",
@@ -85276,7 +85276,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -101006,33 +101006,43 @@
         "min_grade": null
        },
        {
-        "type": "course",
-        "code": "SPN 101A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
         "type": "or",
         "items": [
          {
-          "type": "course",
-          "code": "SPN 101B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "and",
+          "items": [
+           {
+            "type": "course",
+            "code": "SPN 101A",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "SPN 101B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "SPN 109A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "and",
+          "items": [
+           {
+            "type": "course",
+            "code": "SPN 109A",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "SPN 109B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "SPN 109B",
-        "concurrent": false,
-        "min_grade": null
        }
       ]
      },
@@ -101044,7 +101054,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -101134,21 +101144,21 @@
         "min_grade": null
        },
        {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "SPN 101B",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "SPN 109A",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "SPN 101B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "SPN 109A",
+        "concurrent": false,
+        "min_grade": null
        },
        {
         "type": "course",
@@ -101166,7 +101176,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -101399,21 +101409,21 @@
         "min_grade": null
        },
        {
-        "type": "or",
-        "items": [
-         {
-          "type": "course",
-          "code": "SPN 101B",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "SPN 109A",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
+        "type": "course",
+        "code": "SPN 101B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "SPN 109A",
+        "concurrent": false,
+        "min_grade": null
        },
        {
         "type": "course",
@@ -101431,7 +101441,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -101817,33 +101827,43 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "SPN 101A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "SPN 101B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "SPN 101A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "SPN 101B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "SPN 109A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "SPN 109A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "SPN 109B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "SPN 109B",
-      "concurrent": false,
-      "min_grade": null
      },
      {
       "type": "condition",
@@ -101858,7 +101878,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {

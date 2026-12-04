@@ -711,6 +711,21 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes every section of Computer Science B.S.", got and all(got), got)
+    # Environmental Sciences: an "at least 16 units of ENSC/ENTX" list with
+    # cross-listed twins (ENSC 103 / ENTX 103) and a pair of "one of"s
+    # (BCH 110A/110HA and BCH 110B/110HB).
+    ucr_open("environmental-sciences-b-a-b-s")
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        const i = graph.major.sections.findIndex(s => s.name.startsWith('2. Upper-division electives'));
+        const p = withAllocation(() => progress(graph.major.sections[i].requirement, 's' + i));
+        return [p.have >= p.need, !!(plan.placed['ENSC 103'] && plan.placed['ENTX 103'])]; }""")
+    check("ucr: Auto-fill completes Environmental Sciences's 20 elective units, and doesn't plan both ENSC 103 and its twin ENTX 103", got == [True, False], got)
+    # Mathematics: the department's Natural Sciences sequence shares
+    # CHEM 001A-C with the Chemistry option.
+    ucr_open("mathematics-b-s-applied-mathematics-chemistry-option")
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
+    check("ucr: Auto-fill completes Applied Mathematics (Chemistry option); the Natural Sciences sequence shares its courses", got and all(got), got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucr.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)

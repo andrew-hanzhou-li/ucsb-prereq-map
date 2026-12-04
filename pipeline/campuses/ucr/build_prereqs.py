@@ -199,11 +199,15 @@ def riverside_words(text):
     def one_of(m):
         grade, items = m.group(1), m.group(2)
         pieces = [p for p in re.split(r"\s*,\s*(?:or\s+)?|\s+or\s+(?=[A-Z]{2,5} \d)", items) if p.strip()]
+        # ("..., PHYS 041B with a C- or better, or consent of instructor": the last choice is consent.)
+        consent = len(pieces) > 1 and re.fullmatch(r"(?i)(?:the\s+)?consent\s+of\s+(?:the\s+)?instructor\.?", pieces[-1].strip())
+        if consent:
+            pieces = pieces[:-1]
         if not all(re.match(C + r"\b", p.strip()) for p in pieces):
             return m.group(0)
         if grade:
             pieces = [p if re.search(r"(?i)\bbetter\b", p) else p + " with a grade of " + grade + " or better" for p in pieces]
-        return "(" + " or ".join(pieces) + ")"
+        return "(" + " or ".join(pieces) + ")" + ("; or consent of instructor" if consent else "")
     text = re.sub(r"(?i:\bone\s+of\s+the\s+following(?:\s+courses)?)(?i:\s+with\s+a\s+grade\s+of\s+(" + GRADE + r")\s+or\s+better)?\s*[:;]\s*([^;]+)",
                   one_of, text)
     text = re.sub(r"\b(" + C + r")\s+with\s+(" + GRADE + r")\s+or\s+better\b", r"\1 with a grade of \2 or better", text)
@@ -227,6 +231,31 @@ def riverside_words(text):
         found = re.findall(pair, m.group(0))
         return "(" + " or ".join("(%s and %s)" % (a, b) for a, b in found) + ")"
     text = chain.sub(pairs, text)
+    # "CHEM 01LB or CHEM 1HLB or CHEM 002B, CHEM 02LB": after a run of labs,
+    # a lecture with its own lab is one more choice (not "(... or 002B) and 02LB").
+    def lab_of(lecture, lab_code):
+        subject, number = lecture.split(" ")
+        lab_subject, lab_number = lab_code.split(" ")
+        found = re.match(r"^0*(\d+)([A-Z]*)$", number)
+        return bool(found) and subject == lab_subject and \
+            re.sub(r"^0+", "", lab_number) == found.group(1) + "L" + found.group(2)
+
+    def last_pair(m):
+        if not lab_of(re.match(C, m.group(2)).group(0), re.match(C, m.group(3)).group(0)):
+            return m.group(0)
+        return "%s or (%s and %s)" % (m.group(1), m.group(2), m.group(3))
+    text = re.sub(r"\b(" + lab + marks + r")\s+or\s+" + pair, last_pair, text)
+    # "SPN 101A, SPN 101B or SPN 109A, SPN 109B": one two-quarter sequence or another.
+    two = r"(" + C + marks + r")\s*,\s*(" + C + marks + r")"
+
+    def sequences(m):
+        found = re.findall(two, m.group(0))
+        for a, b in found:
+            first, second = re.match(C, a).group(0), re.match(C, b).group(0)
+            if first[:-1] != second[:-1] or not first[-1].isalpha() or ord(second[-1]) != ord(first[-1]) + 1:
+                return m.group(0)
+        return "(" + " or ".join("(%s and %s)" % (a, b) for a, b in found) + ")"
+    text = re.sub(r"\b" + two + r"(?:\s+or\s+" + two + r")+\b", sequences, text)
     text = re.sub(r"(?i)\bsufficient\s+for\s+placement\s+into\s+" + CODE_RUN + r"(?:\s+or\s+higher)?", "sufficient for placement", text)
     # "placement into WRIT 003 by the University Writing Program's Writing Placement Process (WPP)".
     text = re.sub(r"(?i)\bplacement\s+into\s+" + CODE_RUN + r"\s+(?:by|through|via|on)\s+[^;.]*", "placement by exam", text)
