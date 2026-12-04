@@ -1,21 +1,19 @@
 {
- "id": "chemical-and-environmental-engineering__chemical-engineering-bs",
+ "id": "chemistry__chemical-engineering-bs",
  "name": "Chemical Engineering B.S.",
  "type": "BS",
  "kind": "major",
  "departments": [
-  "Chemical and Environmental Engineering"
+  "Chemistry"
  ],
  "catalog_year": "2026-27",
- "source": "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf#page=203",
+ "source": "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf#page=204",
  "pages": [
-  203,
   204
  ],
  "narrative": [
-  "The Chemical Engineering major and the Environmental Engineering major use the following requirements to satisfy the college's Natural Sciences and Mathematics breadth requirement.",
-  "A sample program is available from the Student Affairs Office in the College of Engineering.",
-  "Students must choose either a Biochemical Engineering, Chemical Engineering or Nanotechnology option."
+  "Students must choose either a Biochemical Engineering, Chemical Engineering or Nanotechnology option.",
+  "The major uses BIOL 005A/05LA, CHEM 001A-C with labs and MATH 008B or 009A toward the college's Natural Sciences and Mathematics breadth requirement."
  ],
  "sections": [
   {
@@ -24,14 +22,19 @@
     "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "BIOL 005A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIOL 05LA",
-      "status": "active"
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOL 005A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 05LA",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "all",
@@ -258,34 +261,39 @@
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "CHE 130",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 130",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "ENVE 130",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "CHE 160A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVE 160A",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 160A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 160A",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -349,52 +357,34 @@
           "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "BIEN 140A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CEE 140A",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "BIEN 140A",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "BIEN 159",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CEE 159",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CEE 140A",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "BIOL 121",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCBL 121",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "BIEN 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CEE 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCBL 121",
+          "status": "active"
          },
          {
           "type": "course",
@@ -426,74 +416,70 @@
       ]
      },
      {
-      "type": "units",
-      "units": 16,
+      "type": "all",
       "label": "Chemical Engineering option (16 units)",
-      "limits": [
-       {
-        "most": 1,
-        "codes": [
-         "CEE 125",
-         "CEE 135"
-        ]
-       }
-      ],
-      "notes": "Sixteen units of technical electives chosen from CEE 125 or CEE 135, CEE 132, CHE 102, CHE 131, CHE 136, CHE 171, ENVE 120, ENVE 133, ENVE 134, ENVE 138",
       "items": [
        {
-        "type": "course",
-        "code": "CEE 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CEE 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CEE 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 136",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVE 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVE 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVE 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVE 138",
-        "status": "active"
+        "type": "units",
+        "units": 16,
+        "label": "Technical electives (16 units)",
+        "items": [
+         {
+          "type": "course",
+          "code": "CEE 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CEE 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CEE 132",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVE 138",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
