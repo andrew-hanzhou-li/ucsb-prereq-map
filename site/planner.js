@@ -1345,19 +1345,22 @@ function autoFill(quiet) {
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
       const needs = new Set(requiredNeeds);
-      const mayNeed = new Set();
+      const mayNeed = [];
       for (const [other, option] of choices) {
         if (other !== set) option.forEach(code => {
           requiredBefore(code).forEach(c => needs.add(c));
-          anyCourses(nodesById[code] && nodesById[code].requires).forEach(c => mayNeed.add(c));
+          const named = anyCourses(nodesById[code] && nodesById[code].requires);
+          if (named.length) mayNeed.push(new Set(named));
         });
       }
       // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
       // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.
-      // Then the one that gives more of what's needed as "one of": Santa Cruz's
-      // PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins over MATH 11.)
+      // Then the one that more of the chosen courses name in their requisites:
+      // Santa Cruz's PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins
+      // over MATH 11. Courses count, not names: UCSD's upper-division math names
+      // "MATH 20C or 31BH", which both calculus series give.)
       const score = option => option.filter(code => needs.has(code)).length;
-      const maybe = option => option.filter(code => mayNeed.has(code)).length;
+      const maybe = option => mayNeed.filter(named => option.some(code => named.has(code))).length;
       const better = (a, b) => score(a) - score(b) || maybe(a) - maybe(b);
       const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0)
         .sort((a, b) => better(b, a))[0];
