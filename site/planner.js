@@ -277,7 +277,13 @@ function metAt(node, index, self, relaxed) {
   if (!options.length) return true;
   const available = options.filter(plannable);
   if (!available.length) return relaxed;
-  return available.some(option => metAt(option, index, self, false));
+  // (An option the student has planned or done is the way in: a retired
+  // option beside it doesn't meet the "one of" by itself. Irvine's CHEM 51A
+  // needs CHEM 1C, H2C, M2C or M3C; H2C and M3C are retired, and with M2C
+  // planned, CHEM 51A waits for it.)
+  const chosen = available.filter(option => coursesIn(option).length &&
+                                            coursesIn(option).every(c => inPlanOrDone(c) && !retired(c)));
+  return (chosen.length ? chosen : available).some(option => metAt(option, index, self, false));
 }
 
 // The prerequisites not met for a course where it's planned, as words:
@@ -1576,6 +1582,7 @@ function autoFill(quiet) {
     repairOrder();
   }
   if (placed) repairOrder();
+  pullLateCourses();
   if (!quiet) say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course.");
   planChanged();
 }
@@ -1765,6 +1772,114 @@ function chainAfter(code) {
 
 // A safety pass: a course that still sits before a prerequisite placed
 // later (a full quarter can push a prerequisite back) is placed again.
+/*
+  A course Auto-fill put after the regular years, because the quarters it
+  is offered in were full when its turn came, moves back when a course in
+  one of those quarters can move to a later quarter with room. Riverside's
+  CS 168 (Fall only) went to year 5 while Spring of year 4 was empty; CS 152
+  moves to that Spring and CS 168 takes its Fall. When its prerequisites
+  stop it, they are pulled back first, the same way, up to four deep
+  (Irvine's CHEM 145A waits on CHEM 132A-C, which wait on CHEM 5). A move
+  is kept only if no course's prerequisites stop being met. Elective slots
+  past the regular years then move to a regular quarter with room, and
+  empty years go.
+*/
+function pullLateCourses() {
+  const regularYears = plan.firstYear === 3 ? 2 : 4;
+  const lastRegular = plan.firstYear + regularYears - 1;
+  const yearOf = slot => Number(slot.split("-")[0]);
+  const auto = plan.auto || {};
+  const flagged = () => Object.keys(plan.placed).filter(c => missingPrereqs(c).length).sort().join("|");
+  const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U");
+  const movable = c => auto[c] && !isDone(c) && !concurrentPartners(c).length;
+  const fits = (code, slot) => offeredIn(code, slot.q) && slot.year >= placementYear(code) &&
+    quarterUnits(slot.id, code) + unitsOf(code) <= plan.cap && metAt(courseInfo(code).requires, slotIndex(slot.id), code, true);
+  let before = "";
+
+  // Put `code` in `slot`, moving one other course of that quarter to a
+  // later regular quarter if there's no room.
+  function putIn(code, slot) {
+    const from = plan.placed[code];
+    if (fits(code, slot)) {
+      plan.placed[code] = slot.id;
+      if (flagged() === before) return true;
+      plan.placed[code] = from;
+      return false;
+    }
+    const others = Object.keys(plan.placed).filter(c => plan.placed[c] === slot.id && c !== code && movable(c));
+    for (const other of others) {
+      for (const later of regular.filter(s => slotIndex(s.id) > slotIndex(slot.id))) {
+        plan.placed[other] = later.id;            // (moved first, so its units leave the quarter)
+        if (fits(other, later) && fits(code, slot)) {
+          plan.placed[code] = slot.id;
+          if (flagged() === before) return true;
+          plan.placed[code] = from;
+        }
+        plan.placed[other] = slot.id;
+      }
+    }
+    return false;
+  }
+
+  // The planned courses that keep a requisite from being met by quarter
+  // number i: in a "one of", those of the option already planned (CHEM 5,
+  // of "CHEM 5 or MATH 3A and a programming course").
+  function blockingCourses(node, i, self) {
+    if (!node || metAt(node, i, self, true)) return [];
+    if (node.type === "course") return node.code !== self && plan.placed[node.code] && !isDone(node.code) ? [node.code] : [];
+    if (node.type === "and") return node.items.flatMap(item => blockingCourses(item, i, self));
+    if (node.type === "or") {
+      const planned = node.items.find(o => hasCourses(o) && coursesIn(o).every(c => inPlanOrDone(c)));
+      return planned ? blockingCourses(planned, i, self) : [];
+    }
+    return [];
+  }
+
+  // Move `code` to a regular quarter before quarter number `limit`.
+  function pullBefore(code, limit, depth) {
+    const requires = courseInfo(code).requires;
+    for (const slot of regular) {
+      const i = slotIndex(slot.id);
+      if (i >= limit) break;
+      if (!offeredIn(code, slot.q) || slot.year < placementYear(code)) continue;
+      const saved = Object.assign({}, plan.placed);
+      if (!metAt(requires, i, code, true)) {
+        const blocking = blockingCourses(requires, i, code);
+        if (!depth || !blocking.length || !blocking.every(c => movable(c) && pullBefore(c, i, depth - 1)) ||
+            !metAt(requires, i, code, true)) {
+          plan.placed = saved;
+          continue;
+        }
+      }
+      if (putIn(code, slot)) return true;
+      plan.placed = saved;
+    }
+    return false;
+  }
+
+  const late = Object.keys(plan.placed).filter(c => movable(c) && yearOf(plan.placed[c]) > lastRegular)
+    .sort((a, b) => slotIndex(plan.placed[a]) - slotIndex(plan.placed[b]));
+  for (const code of late) {
+    before = flagged();
+    const saved = Object.assign({}, plan.placed);
+    if (!pullBefore(code, slotIndex(plan.placed[code]), 4) || flagged() !== before) plan.placed = saved;
+  }
+  // Elective slots past the regular years: to the regular quarter from year
+  // 3 with the most room.
+  for (const entry of plan.electives || []) {
+    if (yearOf(entry.slot) <= lastRegular || entry.repeat) continue;
+    let best = null;
+    for (const slot of planSlots()) {
+      if (slot.year > lastRegular || slot.q === "U" || slot.year < Math.min(3, lastRegular)) continue;
+      const used = quarterUnits(slot.id);
+      if (used + slotUnits(entry) <= plan.cap && (best === null || used < quarterUnits(best.id))) best = slot;
+    }
+    if (best) entry.slot = best.id;
+  }
+  const used = Object.values(plan.placed).concat((plan.electives || []).map(e => e.slot));
+  while (plan.years > regularYears && !used.some(slot => yearOf(slot) === plan.firstYear + plan.years - 1)) plan.years -= 1;
+}
+
 function repairOrder() {
   for (let round = 0; round < 4; round++) {
     let moved = false;

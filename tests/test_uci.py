@@ -54,6 +54,13 @@ def test_readings(parser):
         # A corequisite is taken in the same quarter; named twice, it's one course that may be concurrent.
         "(BIO SCI 100 or BIO SCI 108) and BIO SCI E106. Corequisite: BIO SCI E106": "(BIO SCI 100 | BIO SCI 108) & BIO SCI E106*",
         "ECON 100B. Corequisite: ECON 100C or ECON 105C": "ECON 100B & (ECON 100C* | ECON 105C*)",
+        # A corequisite that is one option of a "one of" is that option, taken in the same
+        # quarter (CHEM 51A): not a second course, which put the CHEM 1 series in M2-series plans.
+        "(CHEM 1C with a minimum grade of C- or CHEM M2C with a minimum grade of C-) and (CHEM 1LD with a minimum grade "
+        "of C- or CHEM M2LB with a minimum grade of C-). Corequisite: CHEM 1LD":
+            "(CHEM 1C[C-] | CHEM M2C[C-]) & (CHEM 1LD*[C-] | CHEM M2LB[C-])",
+        "MATH 3A and (CHEM 132A or PHYSICS 113A). Corequisite: CHEM 132A": "MATH 3A & (CHEM 132A* | PHYSICS 113A)",
+        "CHEM 1B or CHEM M2B. Corequisite: CHEM 1B or CHEM M2B": "CHEM 1B* | CHEM M2B*",
         # "Placement ... is also accepted" is another way to meet everything before it.
         "ARABIC 1B with a minimum grade of C or ARABIC S1AB with a minimum grade of C. Placement is also accepted":
             "ARABIC 1B[C] | ARABIC S1AB[C] | @exam",

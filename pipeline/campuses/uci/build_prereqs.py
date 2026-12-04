@@ -253,13 +253,34 @@ class Reader:
 
 def merged_concurrent(node):
     """In an "and", X and X* together are X*: a course named as a prerequisite
-    and again as a corequisite may be taken before or in the same quarter."""
+    and again as a corequisite may be taken before or in the same quarter.
+    So is a corequisite that is one option of a "one of" in the prerequisite:
+    CHEM 51A needs "(CHEM 1LD or CHEM H2LB or CHEM M2LB)", corequisite CHEM
+    1LD, which is that option taken in the same quarter, not a second
+    course (a student on the CHEM M2 series doesn't take CHEM 1LD)."""
     if node is None or node["type"] not in ("and", "or"):
         return node
     items = [merged_concurrent(i) for i in node["items"]]
     if node["type"] == "and":
         both = {i["code"] for i in items if i["type"] == "course" and i.get("concurrent")}
         items = [i for i in items if not (i["type"] == "course" and not i.get("concurrent") and i["code"] in both)]
+        # (The same "one of" as prerequisite and corequisite, CHEM M2LB's "CHEM
+        # 1B or H2B or M2B", is one "one of" that may be taken in the same quarter.)
+        def course_set(i, concurrent):
+            if i["type"] != "or" or not all(c["type"] == "course" and bool(c.get("concurrent")) == concurrent for c in i["items"]):
+                return None
+            return frozenset(c["code"] for c in i["items"])
+        either = {course_set(i, True) for i in items} - {None}
+        items = [i for i in items if course_set(i, False) not in either or course_set(i, False) is None]
+        # (Only a "one of" of courses: "GERMAN 2C or an exam score; corequisite
+        # GERMAN 2C" keeps the corequisite, as the labels read it.)
+        options = {c["code"] for i in items if i["type"] == "or" and all(c["type"] == "course" for c in i["items"])
+                   for c in i["items"]}
+        taken_with = {i["code"] for i in items if i["type"] == "course" and i.get("concurrent") and i["code"] in options}
+        if taken_with:
+            items = [i for i in items if not (i["type"] == "course" and i["code"] in taken_with)]
+            items = [dict(i, items=[dict(c, concurrent=True) if c["code"] in taken_with else c for c in i["items"]])
+                     if i["type"] == "or" and all(c["type"] == "course" for c in i["items"]) else i for i in items]
     return items[0] if len(items) == 1 else dict(node, items=items)
 
 
