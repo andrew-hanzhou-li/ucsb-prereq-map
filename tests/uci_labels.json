@@ -1,0 +1,2112 @@
+{
+ "about": [
+  "UC Irvine prerequisite labels: each course's catalogue 'Prerequisite:' text (2026-27 catalogue, catalogue.uci.edu), with any 'Corequisite:' line added at the end as '. Corequisite: ...', and its prerequisite tree in pipeline/notation.py's notation, written from the text by two labelers each, using the labeling guide. The answers were generated with AI, not written by a person.",
+  "Each group has 67 random courses with prerequisite text ('random') and 33 from BIO SCI, CHEM, COMPSCI, I&C SCI, IN4MATX, MATH, PHYSICS, ECON, STATS, EECS, ENGRMAE, ENGRCEE, MGMT, CBE and BME ('major'), seed 20261205.",
+  "Agreement: tuning 100/100, heldout 98/100, final 98/100. Every disagreement was a course named both as a prerequisite and as a corequisite, settled as one course that may be taken concurrently (X*). The two labelers are the same model with the same guide, so agreement is weaker evidence than two people would give.",
+  "Scores, each taken once before the reader was changed for that group: tuning 95/100 at the first run; heldout 94/100; final 98/100 exactly right (98/100 course logic) against the guide as first written.",
+  "After the final score, the catalogue as a whole showed that where 'and' and 'or' are mixed with no brackets at the top of a line, Irvine means 'or' to bind tighter (ECON 15: 'MATH 2A or AP ... and (MATH 2B or AP ...)' = (MATH 2A | @exam) & (MATH 2B | @exam)); the guide had said the opposite. Five labels were rewritten by hand for this (ECON 15, MATH 173A, COGS 106, ECON 134A, ECON 132A). The frozen reader scores 95/100 on the final set against the rewritten labels (random 64/67, major 31/33): that is the number to quote. Inside brackets, 'and' binds tighter (COMPSCI 115).",
+  "Settled: HUMAN H1BS and HUMAN 1BS ('A or B or C with a minimum grade of C') put the grade on C only, as written; a grade of P or S is not written."
+ ],
+ "courses": [
+  {
+   "code": "COGS 124S",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4 or COGS 9A",
+   "expected": "@exam | COGS 7A | COGS 9A | PSY 9"
+  },
+  {
+   "code": "ENGRCEE 130L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Corequisite: ENGRCEE 130",
+   "expected": "ENGRCEE 130*"
+  },
+  {
+   "code": "BME 120",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "(BME 60B or EECS 10 or EECS 12 or ENGRCEE 20 or ENGRMAE 10) and MATH 3D and PHYSICS 7D",
+   "expected": "(BME 60B | EECS 10 | EECS 12 | ENGRCEE 20 | ENGRMAE 10) & MATH 3D & PHYSICS 7D"
+  },
+  {
+   "code": "GERMAN 103",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GERMAN 2C with a minimum grade of C or German Language and Culture with a minimum score of 4. Corequisite: GERMAN 2C",
+   "expected": "(@exam | GERMAN 2C[C]) & GERMAN 2C*"
+  },
+  {
+   "code": "SWE 117",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SWE 43 and I&C SCI 33",
+   "expected": "I&C SCI 33 & SWE 43"
+  },
+  {
+   "code": "ENGRMAE 145",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENGRMAE 52 and (ENGRMAE 80 or ENGRCEE 80 or ENGR 80) and (MATH 3A or I&C SCI 6N)",
+   "expected": "(ENGR 80 | ENGRCEE 80 | ENGRMAE 80) & (I&C SCI 6N | MATH 3A) & ENGRMAE 52"
+  },
+  {
+   "code": "SOCIOL 158CW",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "MSE 142",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENGR 54 and MSE 165C",
+   "expected": "ENGR 54 & MSE 165C"
+  },
+  {
+   "code": "BIO SCI E134",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI M122",
+   "expected": "BIO SCI M122"
+  },
+  {
+   "code": "KOREAN 104A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "KOREAN 103A with a minimum grade of C or KOREAN 103B with a minimum grade of C or KOREAN 103C with a minimum grade of C",
+   "expected": "KOREAN 103A[C] | KOREAN 103B[C] | KOREAN 103C[C]"
+  },
+  {
+   "code": "MUSIC 145W",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MUSIC 39A and MUSIC 39B. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & MUSIC 39A & MUSIC 39B"
+  },
+  {
+   "code": "LSCI 20",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "LSCI 3",
+   "expected": "LSCI 3"
+  },
+  {
+   "code": "ECON 146D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "(ECON 100A or ECON 105A) and (ECON 100B or ECON 105B)",
+   "expected": "(ECON 100A | ECON 105A) & (ECON 100B | ECON 105B)"
+  },
+  {
+   "code": "AC ENG 22A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Placement into AC ENG 22A is required",
+   "expected": "@exam"
+  },
+  {
+   "code": "SOCIOL 10C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCIOL 10B or ANTHRO 10B",
+   "expected": "ANTHRO 10B | SOCIOL 10B"
+  },
+  {
+   "code": "MATH 134B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 130A with a minimum grade of C-",
+   "expected": "MATH 130A[C-]"
+  },
+  {
+   "code": "MSE 175",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENGR 54",
+   "expected": "ENGR 54"
+  },
+  {
+   "code": "PSY 115D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Recommended: PSY 9 or COGS 7A or COGS 9B or PSY 21",
+   "expected": "-"
+  },
+  {
+   "code": "RUSSIAN 1B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "RUSSIAN 1A with a minimum grade of C. Placement into RUSSIAN 1B is also accepted",
+   "expected": "@exam | RUSSIAN 1A[C]"
+  },
+  {
+   "code": "PHRMSCI 142",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI 98 and BIO SCI 99 and PHRMSCI 120",
+   "expected": "BIO SCI 98 & BIO SCI 99 & PHRMSCI 120"
+  },
+  {
+   "code": "DANCE 132B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "DANCE 132A",
+   "expected": "DANCE 132A"
+  },
+  {
+   "code": "BIO SCI E152",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI 98 and BIO SCI 99",
+   "expected": "BIO SCI 98 & BIO SCI 99"
+  },
+  {
+   "code": "SOC SCI 194A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "BME 136",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYSICS 7E or PHYSICS 3C",
+   "expected": "PHYSICS 3C | PHYSICS 7E"
+  },
+  {
+   "code": "SWE 141",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "(I&C SCI 45C with a minimum grade of C or I&C SCI 45J with a minimum grade of C) and (STATS 7 or STATS 67 or MGMT 7 or AP Statistics with a minimum score of 3)",
+   "expected": "(@exam | MGMT 7 | STATS 67 | STATS 7) & (I&C SCI 45C[C] | I&C SCI 45J[C])"
+  },
+  {
+   "code": "BIO SCI M125",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "HUMAN H1BS",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "HUMAN 1AS or HUMAN H1AS or HUMAN 1AES with a minimum grade of C. Satisfaction of the UC Entry Level Writing requirement. Corequisite: HUMAN 1B",
+   "expected": "(HUMAN 1AES[C] | HUMAN 1AS | HUMAN H1AS) & @exam & HUMAN 1B*"
+  },
+  {
+   "code": "MATH H140A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 2E with a minimum grade of A and MATH 3A and MATH 13 with a minimum grade of A and MATH 121A with a minimum grade of A and MATH 140A with a minimum grade of A",
+   "expected": "MATH 121A[A] & MATH 13[A] & MATH 140A[A] & MATH 2E[A] & MATH 3A"
+  },
+  {
+   "code": "IN4MATX 151",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SWE 43 or GDIM 61",
+   "expected": "GDIM 61 | SWE 43"
+  },
+  {
+   "code": "MATH 105LB",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Corequisite: MATH 105B",
+   "expected": "MATH 105B*"
+  },
+  {
+   "code": "KOREAN 1A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Placement into KOREAN 1A",
+   "expected": "@exam"
+  },
+  {
+   "code": "MUSIC 16B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MUSIC 16A with a minimum grade of C-",
+   "expected": "MUSIC 16A[C-]"
+  },
+  {
+   "code": "ECON 15B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECON 15A",
+   "expected": "ECON 15A"
+  },
+  {
+   "code": "MGMT 134",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MGMT 30B",
+   "expected": "MGMT 30B"
+  },
+  {
+   "code": "CHC/LAT 152B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PUBHLTH 1 or PUBHLTH 2 or CHC/LAT 61 or CHC/LAT 62 or CHC/LAT 63",
+   "expected": "CHC/LAT 61 | CHC/LAT 62 | CHC/LAT 63 | PUBHLTH 1 | PUBHLTH 2"
+  },
+  {
+   "code": "POL SCI 190W",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "NUR SCI 119",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI M115 with a minimum grade of C and BIO SCI D170 with a minimum grade of C and PHRMSCI 120 with a minimum grade of C and PHRMSCI 120L with a minimum grade of C. Corequisite: NUR SCI 108W, NUR SCI 109A",
+   "expected": "BIO SCI D170[C] & BIO SCI M115[C] & NUR SCI 108W* & NUR SCI 109A* & PHRMSCI 120L[C] & PHRMSCI 120[C]"
+  },
+  {
+   "code": "DANCE 155B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "DANCE 155A",
+   "expected": "DANCE 155A"
+  },
+  {
+   "code": "EECS 112",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EECS 31L",
+   "expected": "EECS 31L"
+  },
+  {
+   "code": "NUR SCI 179AW",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "NUR SCI 172 with a minimum grade of C and NUR SCI 173 with a minimum grade of C. Corequisite: NUR SCI 174, NUR SCI 176",
+   "expected": "NUR SCI 172[C] & NUR SCI 173[C] & NUR SCI 174* & NUR SCI 176*"
+  },
+  {
+   "code": "MUSIC 140",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MUSIC 39A and MUSIC 39B. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & MUSIC 39A & MUSIC 39B"
+  },
+  {
+   "code": "BME 135",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYSICS 3C or PHYSICS 7D",
+   "expected": "PHYSICS 3C | PHYSICS 7D"
+  },
+  {
+   "code": "ENGLISH 103",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "CHC/LAT 189",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "PHYSICS 3A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 2A or MATH 5A or AP Calculus AB with a minimum score of 3 or AP Calculus AB Subscore with a minimum score of 3. Corequisite: MATH 2A or MATH 5A",
+   "expected": "(@exam | @exam | MATH 2A | MATH 5A) & (MATH 2A* | MATH 5A*)"
+  },
+  {
+   "code": "FRENCH 2C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "FRENCH 2B with a minimum grade of C",
+   "expected": "FRENCH 2B[C]"
+  },
+  {
+   "code": "KOREAN S1AB",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Placement into KOREAN 1A or KOREAN 1B",
+   "expected": "@exam"
+  },
+  {
+   "code": "MUSIC 142W",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MUSIC 39A and MUSIC 39B. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & MUSIC 39A & MUSIC 39B"
+  },
+  {
+   "code": "SPANISH 3",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPANISH 2C with a minimum grade of C- or SPANISH S2BC with a minimum grade of C or AP Spanish Language Exam with a minimum score of 4. Placement into SPANISH 3 is also accepted",
+   "expected": "(@exam | SPANISH 2C[C-] | SPANISH S2BC[C]) | @exam"
+  },
+  {
+   "code": "CHEM H180B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHEM H180A",
+   "expected": "CHEM H180A"
+  },
+  {
+   "code": "ECON 15",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 2A or AP Calculus AB with a minimum score of 3 or AP Calculus BC with a minimum score of 3 or AP Calculus AB Subscore with a minimum score of 3 and (MATH 2B or AP Calculus BC with a minimum score of 4)",
+   "expected": "(@exam | MATH 2A) & (@exam | MATH 2B)"
+  },
+  {
+   "code": "ENGRCEE 163",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENGRCEE 160",
+   "expected": "ENGRCEE 160"
+  },
+  {
+   "code": "SOCECOL 195CW",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCECOL 195B. Acceptance to Advanced Field Study required. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & @restriction & SOCECOL 195B"
+  },
+  {
+   "code": "ARABIC 2A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ARABIC 1C with a minimum grade of C or ARABIC S1BC with a minimum grade of C. Placement into ARABIC 2A is also accepted",
+   "expected": "(ARABIC 1C[C] | ARABIC S1BC[C]) | @exam"
+  },
+  {
+   "code": "FLM&MDA 161",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "BIO SCI D133",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI D103 or BIO SCI D104",
+   "expected": "BIO SCI D103 | BIO SCI D104"
+  },
+  {
+   "code": "COGS 177F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "(PSY 9 or COGS 7A or COGS 9C) and PSY 102C and (PSY 161C or CRM/LAW C160). Interview required",
+   "expected": "(COGS 7A | COGS 9C | PSY 9) & (CRM/LAW C160 | PSY 161C) & @exam & PSY 102C"
+  },
+  {
+   "code": "FLM&MDA 101C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "FRENCH 102D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "FRENCH 2C with a minimum grade of C or FRENCH 2BC with a minimum grade of C or FRENCH S2BC with a minimum grade of C or French Language and Culture with a minimum score of 4. Corequisite: FRENCH 2C or FRENCH 2BC or FRENCH S2BC",
+   "expected": "(@exam | FRENCH 2BC[C] | FRENCH 2C[C] | FRENCH S2BC[C]) & (FRENCH 2BC* | FRENCH 2C* | FRENCH S2BC*)"
+  },
+  {
+   "code": "NUR SCI 175",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "NUR SCI 174 with a minimum grade of C and NUR SCI 176 with a minimum grade of C and NUR SCI 179AW with a minimum grade of C. Corequisite: NUR SCI 171, NUR SCI 179B",
+   "expected": "NUR SCI 171* & NUR SCI 174[C] & NUR SCI 176[C] & NUR SCI 179AW[C] & NUR SCI 179B*"
+  },
+  {
+   "code": "ECON 133",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECON 100A or ECON 105A",
+   "expected": "ECON 100A | ECON 105A"
+  },
+  {
+   "code": "COGS H101C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "COGS H101B with a minimum grade of C-",
+   "expected": "COGS H101B[C-]"
+  },
+  {
+   "code": "CHEM 145A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHEM 132A and CHEM 132B and CHEM 132C",
+   "expected": "CHEM 132A & CHEM 132B & CHEM 132C"
+  },
+  {
+   "code": "PSY 155C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Recommended: PSY 9 or COGS 7A or COGS 9C or PSY 22",
+   "expected": "-"
+  },
+  {
+   "code": "DRAMA 130",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "DRAMA 30A and DRAMA 30B and DRAMA 30C with an average grade of B or better. For transfer students: one year of beginning acting with an average grade of B or better",
+   "expected": "@other & DRAMA 30A & DRAMA 30B & DRAMA 30C"
+  },
+  {
+   "code": "PHYSICS H196C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYSICS H196B",
+   "expected": "PHYSICS H196B"
+  },
+  {
+   "code": "BIO SCI E184",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIO SCI E106",
+   "expected": "BIO SCI E106"
+  },
+  {
+   "code": "BIO SCI E179",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 94 or BIO SCI H94",
+   "expected": "BIO SCI 94 | BIO SCI H94"
+  },
+  {
+   "code": "BIO SCI E137",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 97 or BIO SCI H97",
+   "expected": "BIO SCI 97 | BIO SCI H97"
+  },
+  {
+   "code": "MATH 173A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(MATH 2B or MATH 5B or AP Calculus BC with a minimum score of 4) and (MATH 3A and MATH 13) or (I&C SCI 6B and I&C SCI 6D)",
+   "expected": "(@exam | MATH 2B | MATH 5B) & ((MATH 13 & MATH 3A) | (I&C SCI 6B & I&C SCI 6D))"
+  },
+  {
+   "code": "COMPSCI 112",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "I&C SCI 46 with a minimum grade of C and (MATH 3A with a minimum grade of C or I&C SCI 6N with a minimum grade of C)",
+   "expected": "(I&C SCI 6N[C] | MATH 3A[C]) & I&C SCI 46[C]"
+  },
+  {
+   "code": "COMPSCI 147",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "I&C SCI 33",
+   "expected": "I&C SCI 33"
+  },
+  {
+   "code": "ECON 141D",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 122A or ECON 123A",
+   "expected": "ECON 122A | ECON 123A"
+  },
+  {
+   "code": "ECON 152A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "One course in general science, anthropology, economics, geography, or sociology",
+   "expected": "@other"
+  },
+  {
+   "code": "EECS 114",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EECS 40",
+   "expected": "EECS 40"
+  },
+  {
+   "code": "BIO SCI N128",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "BIO SCI M155",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 98",
+   "expected": "BIO SCI 98"
+  },
+  {
+   "code": "BIO SCI N125",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "CHEM 193",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 14 or PHY SCI 5",
+   "expected": "BIO SCI 14 | PHY SCI 5"
+  },
+  {
+   "code": "MATH 13",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 2A or MATH 5A or I&C SCI 6D or AP Calculus AB with a minimum score of 3 or AP Calculus BC with a minimum score of 3 or AP Calculus AB Subscore with a minimum score of 3",
+   "expected": "@exam | @exam | @exam | I&C SCI 6D | MATH 2A | MATH 5A"
+  },
+  {
+   "code": "ECON 128",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 123A",
+   "expected": "ECON 123A"
+  },
+  {
+   "code": "ENGRMAE 151A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ENGRMAE 106 and ENGRMAE 150. Corequisite: ENGRMAE 145",
+   "expected": "ENGRMAE 106 & ENGRMAE 145* & ENGRMAE 150"
+  },
+  {
+   "code": "BIO SCI N110",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 99 (may be taken concurrently)",
+   "expected": "BIO SCI 99*"
+  },
+  {
+   "code": "EECS 50",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EECS 70A",
+   "expected": "EECS 70A"
+  },
+  {
+   "code": "PHYSICS 7E",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYSICS 7C and MATH 2B",
+   "expected": "MATH 2B & PHYSICS 7C"
+  },
+  {
+   "code": "BIO SCI 193B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 193A",
+   "expected": "BIO SCI 193A"
+  },
+  {
+   "code": "ENGRCEE 150L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(ENGRCEE 30 with a minimum grade of C- or ENGRMAE 30 with a minimum grade of C- or ENGR 30 with a minimum grade of C-) and ENGRCEE 150. Corequisite: ENGRCEE 150",
+   "expected": "(ENGR 30[C-] | ENGRCEE 30[C-] | ENGRMAE 30[C-]) & ENGRCEE 150*"
+  },
+  {
+   "code": "ECON 148",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(ANTHRO 10A and ANTHRO 10B and ANTHRO 10C) or (SOCIOL 10A and SOCIOL 10B and SOCIOL 10C) or (SOC SCI 10A and SOC SCI 10B and SOC SCI 10C) or (MATH 2A and MATH 2B and (STATS 7 or MGMT 7) or (STATS 120A and STATS 120B and STATS 120C) or (ECON 15 or ECON 15B or MATH 130B)",
+   "expected": "((MGMT 7 | STATS 7) & MATH 2A & MATH 2B) | (ANTHRO 10A & ANTHRO 10B & ANTHRO 10C) | (ECON 15 | ECON 15B | MATH 130B) | (SOC SCI 10A & SOC SCI 10B & SOC SCI 10C) | (SOCIOL 10A & SOCIOL 10B & SOCIOL 10C) | (STATS 120A & STATS 120B & STATS 120C)"
+  },
+  {
+   "code": "ECON 105C",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 105B",
+   "expected": "ECON 105B"
+  },
+  {
+   "code": "BIO SCI M118L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI 99 and (BIO SCI 100 or BIO SCI 108)",
+   "expected": "(BIO SCI 100 | BIO SCI 108) & BIO SCI 99"
+  },
+  {
+   "code": "BIO SCI 98",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(BIO SCI 97 or BIO SCI H97) and (CHEM 1C with a minimum grade of C- or CHEM M2C with a minimum grade of C- or CHEM H2C with a minimum grade of C-)",
+   "expected": "(BIO SCI 97 | BIO SCI H97) & (CHEM 1C[C-] | CHEM H2C[C-] | CHEM M2C[C-])"
+  },
+  {
+   "code": "ENGRCEE 130",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ENGRCEE 150 and ENGRCEE 170. Corequisite: ENGRCEE 130L",
+   "expected": "ENGRCEE 130L* & ENGRCEE 150 & ENGRCEE 170"
+  },
+  {
+   "code": "PHYSICS 2",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 2A or MATH 5A or AP Calculus AB with a minimum score of 3 or AP Calculus BC with a minimum score of 3. Corequisite: MATH 2A or MATH 5A",
+   "expected": "(@exam | @exam | MATH 2A | MATH 5A) & (MATH 2A* | MATH 5A*)"
+  },
+  {
+   "code": "CHEM 152",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(CHEM 1C or CHEM M3C or CHEM H2C or CHEM M2C) and (CHEM M3LC or CHEM H2LC)",
+   "expected": "(CHEM 1C | CHEM H2C | CHEM M2C | CHEM M3C) & (CHEM H2LC | CHEM M3LC)"
+  },
+  {
+   "code": "MATH 117",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 3D and MATH 140A",
+   "expected": "MATH 140A & MATH 3D"
+  },
+  {
+   "code": "COMPSCI 121",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "(I&C SCI 45C with a minimum grade of C or I&C SCI 45J with a minimum grade of C) and (STATS 7 or STATS 67 or MGMT 7 or AP Statistics with a minimum score of 3)",
+   "expected": "(@exam | MGMT 7 | STATS 67 | STATS 7) & (I&C SCI 45C[C] | I&C SCI 45J[C])"
+  },
+  {
+   "code": "ECON 167",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 105A",
+   "expected": "ECON 100A | ECON 105A"
+  },
+  {
+   "code": "EECS 125",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "EECS 55 and EECS 145 and EECS 12. Recommended: EECS 114",
+   "expected": "EECS 12 & EECS 145 & EECS 55"
+  },
+  {
+   "code": "BIO SCI N172",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIO SCI N110 or BIO SCI N115A",
+   "expected": "BIO SCI N110 | BIO SCI N115A"
+  },
+  {
+   "code": "CHEM 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CHEM 107",
+   "expected": "CHEM 107"
+  },
+  {
+   "code": "COGS 120H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "(COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4) or (COGS 9A and COGS 9B)",
+   "expected": "(@exam | COGS 7A | PSY 9) | (COGS 9A & COGS 9B)"
+  },
+  {
+   "code": "GDIM 163",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "GDIM 27 with a minimum grade of C and GDIM 33 with a minimum grade of C and GDIM 51 and GDIM 61",
+   "expected": "GDIM 27[C] & GDIM 33[C] & GDIM 51 & GDIM 61"
+  },
+  {
+   "code": "SWE 113",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "I&C SCI 33 with a minimum grade of C and SWE 43 with a minimum grade of C",
+   "expected": "I&C SCI 33[C] & SWE 43[C]"
+  },
+  {
+   "code": "UNI STU H30C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "UNI STU H30B with a minimum grade of C",
+   "expected": "UNI STU H30B[C]"
+  },
+  {
+   "code": "FLM&MDA 120B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FLM&MDA 120A. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & FLM&MDA 120A"
+  },
+  {
+   "code": "SOC SCI 193A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC SCI 70C or SOCIOL 63. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "(SOC SCI 70C | SOCIOL 63) & @other"
+  },
+  {
+   "code": "COGS 112LE",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Corequisite: COGS 112E",
+   "expected": "COGS 112E*"
+  },
+  {
+   "code": "EDUC 191",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EDUC 160",
+   "expected": "EDUC 160"
+  },
+  {
+   "code": "VIETMSE 1C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "VIETMSE 1B with a minimum grade of C or VIETMSE S1AB with a minimum grade of C. Placement into VIETMSE 1C is also accepted",
+   "expected": "(VIETMSE 1B[C] | VIETMSE S1AB[C]) | @exam"
+  },
+  {
+   "code": "CHC/LAT 159",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "UNI AFF 1C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "UNI AFF 1B",
+   "expected": "UNI AFF 1B"
+  },
+  {
+   "code": "LSCI 151S",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LSCI 3 or SPANISH 113B",
+   "expected": "LSCI 3 | SPANISH 113B"
+  },
+  {
+   "code": "MUSIC 199",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Undergraduate or graduate advisor approval required",
+   "expected": "@consent"
+  },
+  {
+   "code": "MED HUM 137",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "RUSSIAN 2C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "RUSSIAN 2B with a minimum grade of C. Placement into RUSSIAN 2C is also accepted",
+   "expected": "@exam | RUSSIAN 2B[C]"
+  },
+  {
+   "code": "PSY 152C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Recommended: PSY 9 or COGS 7A or COGS 9C or PSY 22",
+   "expected": "-"
+  },
+  {
+   "code": "FLM&MDA 75",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the UC Entry Level Writing requirement",
+   "expected": "@exam"
+  },
+  {
+   "code": "PUBHLTH 2",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PUBHLTH 1",
+   "expected": "PUBHLTH 1"
+  },
+  {
+   "code": "DANCE 34",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DANCE 30A and DANCE 30B and DANCE 30C",
+   "expected": "DANCE 30A & DANCE 30B & DANCE 30C"
+  },
+  {
+   "code": "PSY 136H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Recommended: PSY 9 or COGS 7A or COGS 9C or PSY 22",
+   "expected": "-"
+  },
+  {
+   "code": "LSCI 149",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "POL SCI H180D",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Only open to students in the Political Science Honors Program",
+   "expected": "@restriction"
+  },
+  {
+   "code": "EARTHSS 51",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Corequisite: CHEM 1C",
+   "expected": "CHEM 1C*"
+  },
+  {
+   "code": "CHC/LAT 168",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "LSCI 195A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Permission of faculty advisor. If this is not the same faculty member as the course instructor, the faculty advisor will coordinate with the course instructor when it comes to assessing the student’s research process at the end of each quarter",
+   "expected": "@consent"
+  },
+  {
+   "code": "DRAMA 126",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the lower-division writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "COGS 150",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LSCI 3 and (LSCI 51 or COGS 56L)",
+   "expected": "(COGS 56L | LSCI 51) & LSCI 3"
+  },
+  {
+   "code": "FLM&MDA 101A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "PUBHLTH 101",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "STATS 7 or STATS 8 or PUBHLTH 7A or AP Statistics with a minimum score of 3",
+   "expected": "@exam | PUBHLTH 7A | STATS 7 | STATS 8"
+  },
+  {
+   "code": "PUBHLTH H192B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PUBHLTH H192A. Corequisite: PUBHLTH 199",
+   "expected": "PUBHLTH 199* & PUBHLTH H192A"
+  },
+  {
+   "code": "GERMAN 1BC",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "GERMAN 1AB with a minimum grade of C or GERMAN 1B with a minimum grade of C or GERMAN S1AB with a minimum grade of C. Placement into GERMAN 1BC is also accepted",
+   "expected": "(GERMAN 1AB[C] | GERMAN 1B[C] | GERMAN S1AB[C]) | @exam"
+  },
+  {
+   "code": "INTL ST 183CW",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "PHRMSCI 177L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHEM 51A and CHEM 51B and CHEM 51C and (BIO SCI 98 or CHEM 128). Corequisite: PHRMSCI 177 or CHEM 177",
+   "expected": "(BIO SCI 98 | CHEM 128) & (CHEM 177* | PHRMSCI 177*) & CHEM 51A & CHEM 51B & CHEM 51C"
+  },
+  {
+   "code": "PUBHLTH 159",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PUBHLTH 1",
+   "expected": "PUBHLTH 1"
+  },
+  {
+   "code": "SOC SCI 172AW",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "SOCECOL 189",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSCI 192B",
+   "expected": "PSCI 192B"
+  },
+  {
+   "code": "FRENCH S2BC",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FRENCH S2AB with a minimum grade of C or FRENCH 2B with a minimum grade of C",
+   "expected": "FRENCH 2B[C] | FRENCH S2AB[C]"
+  },
+  {
+   "code": "SPANISH 130C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SPANISH 3 or SPANISH 3H or AP Spanish Literature Exam with a minimum score of 4. Placement into SPANISH 101A is also accepted",
+   "expected": "(@exam | SPANISH 3 | SPANISH 3H) | @exam"
+  },
+  {
+   "code": "COGS 130N",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4 or COGS 9A",
+   "expected": "@exam | COGS 7A | COGS 9A | PSY 9"
+  },
+  {
+   "code": "CRM/LAW C184",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECON 122A or ECON 123A",
+   "expected": "ECON 122A | ECON 123A"
+  },
+  {
+   "code": "PERSIAN 2B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PERSIAN 2A with a minimum grade of C. Placement into PERSIAN 2B is also accepted",
+   "expected": "@exam | PERSIAN 2A[C]"
+  },
+  {
+   "code": "FRENCH 116",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FRENCH 2C with a minimum grade of C or FRENCH 2BC with a minimum grade of C or FRENCH S2BC with a minimum grade of C or French Language and Culture with a minimum score of 4",
+   "expected": "@exam | FRENCH 2BC[C] | FRENCH 2C[C] | FRENCH S2BC[C]"
+  },
+  {
+   "code": "MUSIC 25B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUSIC 25A",
+   "expected": "MUSIC 25A"
+  },
+  {
+   "code": "EARTHSS 124",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EARTHSS 55 or EARTHSS 40C or (PHYSICS 3A and PHYSICS 3B and PHYSICS 3C) or (PHYSICS 7C and PHYSICS 7E)",
+   "expected": "(PHYSICS 3A & PHYSICS 3B & PHYSICS 3C) | (PHYSICS 7C & PHYSICS 7E) | EARTHSS 40C | EARTHSS 55"
+  },
+  {
+   "code": "COGS 112LC",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Corequisite: COGS 112C",
+   "expected": "COGS 112C*"
+  },
+  {
+   "code": "CHC/LAT 124W",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "EDUC 120B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EDUC 120A or PSCI 192X or PSCI 184S",
+   "expected": "EDUC 120A | PSCI 184S | PSCI 192X"
+  },
+  {
+   "code": "NUR SCI 121B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "NUR SCI 109B with a minimum grade of C and NUR SCI 117 with a minimum grade of C and NUR SCI 121A with a minimum grade of C. Corequisite: NUR SCI 101, NUR SCI 128",
+   "expected": "NUR SCI 101* & NUR SCI 109B[C] & NUR SCI 117[C] & NUR SCI 121A[C] & NUR SCI 128*"
+  },
+  {
+   "code": "MSE 176",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "(CBE 110 or MSE 165C) and (MSE 141 or MSE 69)",
+   "expected": "(CBE 110 | MSE 165C) & (MSE 141 | MSE 69)"
+  },
+  {
+   "code": "FLM&MDA 117B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FLM&MDA 117A. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & FLM&MDA 117A"
+  },
+  {
+   "code": "LSCI 155",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LSCI 3 and (LSCI 51 or COGS 56L)",
+   "expected": "(COGS 56L | LSCI 51) & LSCI 3"
+  },
+  {
+   "code": "SOC SCI 183CW",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "ENGR 196W",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Completion of at least 4 units of Individual Research in Engineering. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "EARTHSS 190B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIO SCI 191A or SOCECOL 186A or EARTHSS 190A",
+   "expected": "BIO SCI 191A | EARTHSS 190A | SOCECOL 186A"
+  },
+  {
+   "code": "JAPANSE 104B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "JAPANSE 103C",
+   "expected": "JAPANSE 103C"
+  },
+  {
+   "code": "ENGR 1A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "AP Chemistry with a minimum score of 3 or SAT Subject Chemistry with a minimum score of 600 or SAT Mathematics with a minimum score of 600 or ACT Mathematics with a minimum score of 27. A score of 85 or higher on the Engineering Chemistry Placement Exam (fee required) is also accepted",
+   "expected": "@exam | @exam | @exam | @exam | @exam"
+  },
+  {
+   "code": "DANCE 153A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DANCE 152C with a minimum grade of B+",
+   "expected": "DANCE 152C[B+]"
+  },
+  {
+   "code": "EECS 22",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EECS 10 or EECS 20",
+   "expected": "EECS 10 | EECS 20"
+  },
+  {
+   "code": "SOCECOL 186B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIO SCI 191A or SOCECOL 186A or EARTHSS 190A",
+   "expected": "BIO SCI 191A | EARTHSS 190A | SOCECOL 186A"
+  },
+  {
+   "code": "FLM&MDA 85",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfaction of the UC Entry Level Writing requirement",
+   "expected": "@exam"
+  },
+  {
+   "code": "ENGRMAE 30",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MATH 2D and PHYSICS 7C. Corequisite: MATH 2D",
+   "expected": "MATH 2D* & PHYSICS 7C"
+  },
+  {
+   "code": "CBE 161",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CBE 110 and CBE 160 and (CHEM 1C or CHEM H2C) and MATH 3D",
+   "expected": "(CHEM 1C | CHEM H2C) & CBE 110 & CBE 160 & MATH 3D"
+  },
+  {
+   "code": "PHRMSCI 163",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "UNI STU 197C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "UNI STU 197B",
+   "expected": "UNI STU 197B"
+  },
+  {
+   "code": "ECON 145E",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECON 100A or ECON 105A",
+   "expected": "ECON 100A | ECON 105A"
+  },
+  {
+   "code": "BIO SCI E140L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "(BIO SCI 100 or BIO SCI 108) and BIO SCI E106. Corequisite: BIO SCI E106",
+   "expected": "(BIO SCI 100 | BIO SCI 108) & BIO SCI E106*"
+  },
+  {
+   "code": "IN4MATX 162",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "I&C SCI 10 with a minimum grade of C or I&C SCI 31 with a minimum grade of C or I&C SCI H32 with a minimum grade of C or GDIM 31 with a minimum grade of C",
+   "expected": "GDIM 31[C] | I&C SCI 10[C] | I&C SCI 31[C] | I&C SCI H32[C]"
+  },
+  {
+   "code": "COMPSCI 137",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(COMPSCI 132 or EECS 148) and I&C SCI 45J",
+   "expected": "(COMPSCI 132 | EECS 148) & I&C SCI 45J"
+  },
+  {
+   "code": "MATH 2BX",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Corequisite: MATH 2B",
+   "expected": "MATH 2B*"
+  },
+  {
+   "code": "CHEM 177L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHEM 51A and CHEM 51B and CHEM 51C and (BIO SCI 98 or CHEM 128). Corequisite: PHRMSCI 177 or CHEM 177",
+   "expected": "(BIO SCI 98 | CHEM 128) & (CHEM 177* | PHRMSCI 177*) & CHEM 51A & CHEM 51B & CHEM 51C"
+  },
+  {
+   "code": "CBE 195",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "BIO SCI N120B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI N120A",
+   "expected": "BIO SCI N120A"
+  },
+  {
+   "code": "COMPSCI 141",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(I&C SCI 51 with a minimum grade of C or EECS 31 with a minimum grade of C) and I&C SCI 46 with a minimum grade of C",
+   "expected": "(EECS 31[C] | I&C SCI 51[C]) & I&C SCI 46[C]"
+  },
+  {
+   "code": "MATH 115",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 112A",
+   "expected": "MATH 112A"
+  },
+  {
+   "code": "MATH 175",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(MATH 2B or MATH 5B or AP Calculus BC with a minimum score of 4) and MATH 13 with a minimum grade of C-",
+   "expected": "(@exam | MATH 2B | MATH 5B) & MATH 13[C-]"
+  },
+  {
+   "code": "BIO SCI E154",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI 97",
+   "expected": "BIO SCI 97"
+  },
+  {
+   "code": "MATH 107",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 3D and MATH 105B. Corequisite: MATH 107L",
+   "expected": "MATH 105B & MATH 107L* & MATH 3D"
+  },
+  {
+   "code": "BME 112",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BME 60B and BME 60C and BME 110A",
+   "expected": "BME 110A & BME 60B & BME 60C"
+  },
+  {
+   "code": "EECS 170LB",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "EECS 170A and EECS 170LA. Corequisite: EECS 170B",
+   "expected": "EECS 170A & EECS 170B* & EECS 170LA"
+  },
+  {
+   "code": "PHYSICS 3LB",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYSICS 3A or AP Physics C: Mechanics with a minimum score of 5",
+   "expected": "@exam | PHYSICS 3A"
+  },
+  {
+   "code": "IN4MATX H198",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "ECON 190BW",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON H190A. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & ECON H190A"
+  },
+  {
+   "code": "MATH 105LA",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Corequisite: MATH 105A",
+   "expected": "MATH 105A*"
+  },
+  {
+   "code": "BIO SCI M114",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "COMPSCI 142B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "COMPSCI 142A",
+   "expected": "COMPSCI 142A"
+  },
+  {
+   "code": "CBE 150A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CBE 110 and CBE 120C and CBE 130",
+   "expected": "CBE 110 & CBE 120C & CBE 130"
+  },
+  {
+   "code": "CHEM 1C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHEM 1B with a minimum grade of C-. Corequisite: CHEM 1LC",
+   "expected": "CHEM 1B[C-] & CHEM 1LC*"
+  },
+  {
+   "code": "ENGRMAE 130C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ENGRMAE 130B",
+   "expected": "ENGRMAE 130B"
+  },
+  {
+   "code": "PHYSICS 191",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYSICS 7C and PHYSICS 7D and PHYSICS 7E",
+   "expected": "PHYSICS 7C & PHYSICS 7D & PHYSICS 7E"
+  },
+  {
+   "code": "ENGRMAE 118",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ENGRMAE 115",
+   "expected": "ENGRMAE 115"
+  },
+  {
+   "code": "BME 180A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(BME 60B or ENGRMAE 10 or EECS 10) and (BME 60C or ENGRMAE 52 or EECS 31L) and (BME 140 or ENGRMAE 106 or EECS 170B) and BME 179. BME 180A, BME 180B, and BME 180C must be taken in the same academic year",
+   "expected": "(BME 140 | EECS 170B | ENGRMAE 106) & (BME 60B | EECS 10 | ENGRMAE 10) & (BME 60C | EECS 31L | ENGRMAE 52) & BME 179"
+  },
+  {
+   "code": "I&C SCI 53",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "I&C SCI 46 with a minimum grade of C and I&C SCI 51 with a minimum grade of C",
+   "expected": "I&C SCI 46[C] & I&C SCI 51[C]"
+  },
+  {
+   "code": "BIO SCI 193C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI 193B",
+   "expected": "BIO SCI 193B"
+  },
+  {
+   "code": "ENGRMAE 80",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 2D and PHYSICS 7C",
+   "expected": "MATH 2D & PHYSICS 7C"
+  },
+  {
+   "code": "PHYSICS 61B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYSICS 61A or PHYSICS 51A",
+   "expected": "PHYSICS 51A | PHYSICS 61A"
+  },
+  {
+   "code": "ENGRCEE 150",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ENGRCEE 30 with a minimum grade of C- or ENGRMAE 30 with a minimum grade of C- or ENGR 30 with a minimum grade of C-",
+   "expected": "ENGR 30[C-] | ENGRCEE 30[C-] | ENGRMAE 30[C-]"
+  },
+  {
+   "code": "EECS 70B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "(BME 60B or EECS 10 or EECS 12 or I&C SCI 31 or ENGRCEE 20 or ENGRMAE 10) and EECS 70A. Corequisite: EECS 70LB",
+   "expected": "(BME 60B | EECS 10 | EECS 12 | ENGRCEE 20 | ENGRMAE 10 | I&C SCI 31) & EECS 70A & EECS 70LB*"
+  },
+  {
+   "code": "ENGRMAE 157",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ENGR 150 or ENGRCEE 150 or ENGRMAE 150",
+   "expected": "ENGR 150 | ENGRCEE 150 | ENGRMAE 150"
+  },
+  {
+   "code": "BIO SCI 197",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI 94",
+   "expected": "BIO SCI 94"
+  },
+  {
+   "code": "BIO SCI D135",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIO SCI D103",
+   "expected": "BIO SCI D103"
+  },
+  {
+   "code": "COGS 160D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4 or (COGS 9A and COGS 9B) or BIO SCI 35 or BIO SCI N110 or BIO SCI N115A",
+   "expected": "(COGS 9A & COGS 9B) | @exam | BIO SCI 35 | BIO SCI N110 | BIO SCI N115A | COGS 7A | PSY 9"
+  },
+  {
+   "code": "LSCI 195C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Permission of faculty advisor. If this is not the same faculty member as the course instructor, the faculty advisor will coordinate with the course instructor when it comes to assessing the student’s research process at the end of each quarter",
+   "expected": "@consent"
+  },
+  {
+   "code": "FLM&MDA 101E",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "WRITING 90",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "WRITING 30 or WRITING 31",
+   "expected": "WRITING 30 | WRITING 31"
+  },
+  {
+   "code": "LIT JRN 21",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "PUBHLTH 148",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PUBHLTH 1 and PUBHLTH 2",
+   "expected": "PUBHLTH 1 & PUBHLTH 2"
+  },
+  {
+   "code": "AFAM 162W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "SOC SCI 193CW",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOC SCI 193B",
+   "expected": "SOC SCI 193B"
+  },
+  {
+   "code": "COGS 173A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTHRO 2A or COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4 or (COGS 9A and COGS 9B)",
+   "expected": "(COGS 9A & COGS 9B) | @exam | ANTHRO 2A | COGS 7A | PSY 9"
+  },
+  {
+   "code": "LATIN 103",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LATIN 100",
+   "expected": "LATIN 100"
+  },
+  {
+   "code": "DRAMA 50J",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "DRAMA 10",
+   "expected": "DRAMA 10"
+  },
+  {
+   "code": "FRENCH 140",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FRENCH 2C with a minimum grade of C or FRENCH 2BC with a minimum grade of C or FRENCH S2BC with a minimum grade of C or French Language and Culture with a minimum score of 4",
+   "expected": "@exam | FRENCH 2BC[C] | FRENCH 2C[C] | FRENCH S2BC[C]"
+  },
+  {
+   "code": "RUSSIAN 190",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "RUSSIAN 2C (may be taken concurrently)",
+   "expected": "RUSSIAN 2C*"
+  },
+  {
+   "code": "JAPANSE 1C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "JAPANSE 1B with a minimum grade of C or JAPANSE S1AB with a minimum grade of C. Placement into JAPANSE 1C is also accepted",
+   "expected": "(JAPANSE 1B[C] | JAPANSE S1AB[C]) | @exam"
+  },
+  {
+   "code": "LPS 105C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LSCI 145B or LPS 105B or PHILOS 105B",
+   "expected": "LPS 105B | LSCI 145B | PHILOS 105B"
+  },
+  {
+   "code": "VIETMSE 2A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "VIETMSE 1C with a minimum grade of C and VIETMSE S1BC with a minimum grade of C. Placement into VIETMSE 2A is also accepted",
+   "expected": "(VIETMSE 1C[C] & VIETMSE S1BC[C]) | @exam"
+  },
+  {
+   "code": "ROTC 21",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Corequisite: ROTC 10L",
+   "expected": "ROTC 10L*"
+  },
+  {
+   "code": "FRENCH 1B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FRENCH 1A with a minimum grade of C",
+   "expected": "FRENCH 1A[C]"
+  },
+  {
+   "code": "COGS 122J",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(COGS 7A or PSY 9 or AP Psychology Exam with a minimum score of 4) or COGS 9A or COGS 9B",
+   "expected": "(@exam | COGS 7A | PSY 9) | COGS 9A | COGS 9B"
+  },
+  {
+   "code": "EDUC 158",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(PHY SCI 105 or BIO SCI 101) and EDUC 55 and EDUC 143AW and EDUC 143BW and EDUC 148. Corequisite: EDUC 109",
+   "expected": "(BIO SCI 101 | PHY SCI 105) & EDUC 109* & EDUC 143AW & EDUC 143BW & EDUC 148 & EDUC 55"
+  },
+  {
+   "code": "SOCIOL 173W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "CHINESE 1B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHINESE 1A with a minimum grade of C. Placement into CHINESE 1B is also accepted",
+   "expected": "@exam | CHINESE 1A[C]"
+  },
+  {
+   "code": "LSCI 106M",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LSCI 151 with a minimum grade of A-",
+   "expected": "LSCI 151[A-]"
+  },
+  {
+   "code": "KOREAN 2C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "KOREAN 2B with a minimum grade of C. Placement into KOREAN 2C is also accepted",
+   "expected": "@exam | KOREAN 2B[C]"
+  },
+  {
+   "code": "FLM&MDA 120A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FLM&MDA 85. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & FLM&MDA 85"
+  },
+  {
+   "code": "EARTHSS 177W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(EARTHSS 51 and EARTHSS 53 and EARTHSS 55) or (EARTHSS 70A and EARTHSS 70B). Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "((EARTHSS 51 & EARTHSS 53 & EARTHSS 55) | (EARTHSS 70A & EARTHSS 70B)) & @other"
+  },
+  {
+   "code": "FLM&MDA 113",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FLM&MDA 85. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & FLM&MDA 85"
+  },
+  {
+   "code": "FRENCH 102B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FRENCH 2C with a minimum grade of C or FRENCH 2BC with a minimum grade of C or FRENCH S2BC with a minimum grade of C or French Language and Culture with a minimum score of 4. Corequisite: FRENCH 2C or FRENCH 2BC or FRENCH S2BC",
+   "expected": "(@exam | FRENCH 2BC[C] | FRENCH 2C[C] | FRENCH S2BC[C]) & (FRENCH 2BC* | FRENCH 2C* | FRENCH S2BC*)"
+  },
+  {
+   "code": "INTL ST 104BW",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "LSCI 119",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "COGS 10B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COGS 10A with a minimum grade of C-",
+   "expected": "COGS 10A[C-]"
+  },
+  {
+   "code": "ART 131",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ART 40",
+   "expected": "ART 40"
+  },
+  {
+   "code": "PHRMSCI 177",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 51A and CHEM 51B and CHEM 51C and (BIO SCI 98 or CHEM 128). Recommended: BIO SCI 99",
+   "expected": "(BIO SCI 98 | CHEM 128) & CHEM 51A & CHEM 51B & CHEM 51C"
+  },
+  {
+   "code": "DRAMA 50E",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "DRAMA 10 (may be taken concurrently)",
+   "expected": "DRAMA 10*"
+  },
+  {
+   "code": "PUBHLTH 107",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PUBHLTH 101",
+   "expected": "PUBHLTH 101"
+  },
+  {
+   "code": "SOCECOL H190B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOCECOL H190A",
+   "expected": "SOCECOL H190A"
+  },
+  {
+   "code": "SWE 124",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(COMPSCI 132 or EECS 148) and I&C SCI 45J",
+   "expected": "(COMPSCI 132 | EECS 148) & I&C SCI 45J"
+  },
+  {
+   "code": "PERSIAN 1A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Placement into PERSIAN 1A",
+   "expected": "@exam"
+  },
+  {
+   "code": "SOC SCI 197",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "COGS 106",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COGS 14M or COGS 14P or I&C SCI 31 and ((COGS 10B with a minimum grade of C- and COGS 10C with a minimum grade of C-) or STATS 110)",
+   "expected": "(COGS 14M | COGS 14P | I&C SCI 31) & ((COGS 10B[C-] & COGS 10C[C-]) | STATS 110)"
+  },
+  {
+   "code": "PSY 143H",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Recommended: PSY 9 or COGS 7A or COGS 9C or PSY 22",
+   "expected": "-"
+  },
+  {
+   "code": "ANTHRO 10B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOCIOL 10A or ANTHRO 10A",
+   "expected": "ANTHRO 10A | SOCIOL 10A"
+  },
+  {
+   "code": "CHC/LAT 139",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "ART 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ART 40 and ART 9A",
+   "expected": "ART 40 & ART 9A"
+  },
+  {
+   "code": "ITALIAN 2A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ITALIAN 1C with a minimum grade of C or ITALIAN 1BC with a minimum grade of C or ITALIAN S1BC with a minimum grade of C or ITALIAN 1BCSP with a minimum grade of C. Placement into ITALIAN 2A is also accepted",
+   "expected": "(ITALIAN 1BCSP[C] | ITALIAN 1BC[C] | ITALIAN 1C[C] | ITALIAN S1BC[C]) | @exam"
+  },
+  {
+   "code": "COGS 109W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COGS 10A with a minimum grade of C-. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other & COGS 10A[C-]"
+  },
+  {
+   "code": "DRAMA 143B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "DRAMA 142. Audition required",
+   "expected": "@exam & DRAMA 142"
+  },
+  {
+   "code": "COGS 112C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COGS 112BW and COGS 112LB. Corequisite: COGS 112LC",
+   "expected": "COGS 112BW & COGS 112LB & COGS 112LC*"
+  },
+  {
+   "code": "ENGRMAE 152",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(ENGRMAE 150 or ENGR 150) and ENGRMAE 120",
+   "expected": "(ENGR 150 | ENGRMAE 150) & ENGRMAE 120"
+  },
+  {
+   "code": "COMPSCI 122C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COMPSCI 122A and (I&C SCI 53 or COMPSCI 143A)",
+   "expected": "(COMPSCI 143A | I&C SCI 53) & COMPSCI 122A"
+  },
+  {
+   "code": "FRENCH S2AB",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FRENCH 1C with a minimum grade of C or FRENCH 1BC with a minimum grade of C or FRENCH S1BC with a minimum grade of C. Placement into FRENCH S2AB is also accepted",
+   "expected": "(FRENCH 1BC[C] | FRENCH 1C[C] | FRENCH S1BC[C]) | @exam"
+  },
+  {
+   "code": "BIO SCI N190",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIO SCI N110 or BIO SCI N115A",
+   "expected": "BIO SCI N110 | BIO SCI N115A"
+  },
+  {
+   "code": "ECON 144B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(ECON 20A or AP Economics Micro with a minimum score of 4) and (ECON 20B or AP Economics Macro with a minimum score of 4). Recommended: ECON 100A",
+   "expected": "(@exam | ECON 20A) & (@exam | ECON 20B)"
+  },
+  {
+   "code": "PHYSICS 121W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(PHYSICS 51B or PHYSICS 61B or PHYSICS 61C) and (PHYSICS 52C or PHYSICS 193) and (PHYSICS 194 or EDUC 143BW). Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "(EDUC 143BW | PHYSICS 194) & (PHYSICS 193 | PHYSICS 52C) & (PHYSICS 51B | PHYSICS 61B | PHYSICS 61C) & @other"
+  },
+  {
+   "code": "PUBHLTH 198",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PUBHLTH 1",
+   "expected": "PUBHLTH 1"
+  },
+  {
+   "code": "HUMAN 1BS",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "HUMAN 1AS or HUMAN H1AS or HUMAN 1AES with a minimum grade of C. Satisfaction of the UC Entry Level Writing requirement. Corequisite: HUMAN 1B",
+   "expected": "(HUMAN 1AES[C] | HUMAN 1AS | HUMAN H1AS) & @exam & HUMAN 1B*"
+  },
+  {
+   "code": "ENGLISH 100",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Three courses selected from ENGLISH 8, ENGLISH 9, ENGLISH 10, ENGLISH 11, ENGLISH 12, ENGLISH 15, ENGLISH 16, ENGLISH 17, LIT JRN 20, LIT JRN 21",
+   "expected": "@other"
+  },
+  {
+   "code": "ECON 134A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(ECON 100A and ECON 100B and ECON 100C) or (ECON 105A and ECON 105B and ECON 105C) and (ECON 15 or ECON 15B or MATH 130B or STATS 120B)",
+   "expected": "((ECON 100A & ECON 100B & ECON 100C) | (ECON 105A & ECON 105B & ECON 105C)) & (ECON 15 | ECON 15B | MATH 130B | STATS 120B)"
+  },
+  {
+   "code": "MATH 147",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 140B (may be taken concurrently)",
+   "expected": "MATH 140B*"
+  },
+  {
+   "code": "MATH H140B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH H140A with a minimum grade of C-",
+   "expected": "MATH H140A[C-]"
+  },
+  {
+   "code": "STATS 170A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "STATS 68 and SWE 43 and COMPSCI 122A and COMPSCI 178 and I&C SCI 46 and STATS 111. Corequisite: STATS 111",
+   "expected": "COMPSCI 122A & COMPSCI 178 & I&C SCI 46 & STATS 111* & STATS 68 & SWE 43"
+  },
+  {
+   "code": "ANTHRO H190C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTHRO H190B and ANTHRO 199. Anthropology Honors ONLY. Corequisite: ANTHRO 199",
+   "expected": "@restriction & ANTHRO 199* & ANTHRO H190B"
+  },
+  {
+   "code": "BIO SCI 101",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PHY SCI 5 or BIO SCI 14",
+   "expected": "BIO SCI 14 | PHY SCI 5"
+  },
+  {
+   "code": "BIO SCI M116",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIO SCI 99",
+   "expected": "BIO SCI 99"
+  },
+  {
+   "code": "MATH 105B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 105A. Corequisite: MATH 105LB",
+   "expected": "MATH 105A & MATH 105LB*"
+  },
+  {
+   "code": "CBE 183",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "(CBE 110 or MSE 165C) and (MSE 141 or MSE 69)",
+   "expected": "(CBE 110 | MSE 165C) & (MSE 141 | MSE 69)"
+  },
+  {
+   "code": "MATH 195W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 120A with a minimum grade of C- or MATH 121A with a minimum grade of C- or MATH 140A with a minimum grade of C-. Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "(MATH 120A[C-] | MATH 121A[C-] | MATH 140A[C-]) & @other"
+  },
+  {
+   "code": "IN4MATX 164",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "PHYSICS H196A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Corequisite: PHYSICS 194",
+   "expected": "PHYSICS 194*"
+  },
+  {
+   "code": "BME 60C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BME 1 (may be taken concurrently)",
+   "expected": "BME 1*"
+  },
+  {
+   "code": "ECON 113",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(ECON 15 or ECON 15B or STATS 120B or MATH 130B) and (ECON 100A or ECON 105A)",
+   "expected": "(ECON 100A | ECON 105A) & (ECON 15 | ECON 15B | MATH 130B | STATS 120B)"
+  },
+  {
+   "code": "BIO SCI E132",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIO SCI 94 or BIO SCI H94",
+   "expected": "BIO SCI 94 | BIO SCI H94"
+  },
+  {
+   "code": "MGMT 191W",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Satisfactory completion of the Lower-Division Writing requirement",
+   "expected": "@other"
+  },
+  {
+   "code": "CHEM M52LC",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 51B with a minimum grade of C- and (CHEM M52LB with a minimum grade of C- or CHEM H52LB with a minimum grade of C-). Corequisite: CHEM 51C",
+   "expected": "(CHEM H52LB[C-] | CHEM M52LB[C-]) & CHEM 51B[C-] & CHEM 51C*"
+  },
+  {
+   "code": "PHYSICS 134A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHYSICS 52A",
+   "expected": "PHYSICS 52A"
+  },
+  {
+   "code": "I&C SCI 32",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "I&C SCI 31 with a minimum grade of C",
+   "expected": "I&C SCI 31[C]"
+  },
+  {
+   "code": "PHYSICS 138",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHYSICS 111A and PHYSICS 61C",
+   "expected": "PHYSICS 111A & PHYSICS 61C"
+  },
+  {
+   "code": "BIO SCI M131",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIO SCI M121 or BIO SCI M122 or BIO SCI M124A or BIO SCI M124B or BIO SCI M143",
+   "expected": "BIO SCI M121 | BIO SCI M122 | BIO SCI M124A | BIO SCI M124B | BIO SCI M143"
+  },
+  {
+   "code": "CHEM 132B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(CHEM 132A with a minimum grade of C- or CBE 40C) and (PHYSICS 7D or PHYSICS 7E)",
+   "expected": "(CBE 40C | CHEM 132A[C-]) & (PHYSICS 7D | PHYSICS 7E)"
+  },
+  {
+   "code": "ECON 132A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "(ECON 122A or ECON 123A) and (ECON 100A and ECON 100B and ECON 100C) or (ECON 105A and ECON 105B and ECON 105C) or (MATH 130A and STATS 120A and STATS 120B and STATS 120C) or MATH 130B or MATH 133A. Corequisite: ECON 100C or ECON 105C",
+   "expected": "(ECON 122A | ECON 123A) & ((ECON 100A & ECON 100B & ECON 100C) | (ECON 105A & ECON 105B & ECON 105C) | (MATH 130A & STATS 120A & STATS 120B & STATS 120C) | MATH 130B | MATH 133A) & (ECON 100C* | ECON 105C*)"
+  },
+  {
+   "code": "STATS 140",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "STATS 120C and (MATH 3A or I&C SCI 6N)",
+   "expected": "(I&C SCI 6N | MATH 3A) & STATS 120C"
+  },
+  {
+   "code": "ECON 25",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 20A",
+   "expected": "ECON 20A"
+  },
+  {
+   "code": "MATH 107L",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Corequisite: MATH 107",
+   "expected": "MATH 107*"
+  },
+  {
+   "code": "MATH 162A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 2E and MATH 3D",
+   "expected": "MATH 2E & MATH 3D"
+  },
+  {
+   "code": "CBE 130",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CBE 40B with a minimum grade of C- and CBE 40C with a minimum grade of C-",
+   "expected": "CBE 40B[C-] & CBE 40C[C-]"
+  },
+  {
+   "code": "MATH 180B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 180A",
+   "expected": "MATH 180A"
+  },
+  {
+   "code": "COMPSCI 190",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisites vary",
+   "expected": "-"
+  },
+  {
+   "code": "PHYSICS 7C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Recommended: PHYS 2 or (MATH 2D and (CHEM 1C or CHEM H2C or CHEM M3C) or CHEM M2C) or AP Physics C: Mechanics or AP Physics C: Electricity and Magnetism or SAT Mathematics or ACT Mathematics or passing score on self-assessment test. PHYS 2 with a grade of C or better. AP Physics C: Mechanics with a minimum score of 4. AP Physics C: Electricity and Magnetism with a minimum score of 4. SAT Mathematics with a minimum score of 650. ACT Mathematics with a minimum score of 27. Students are recommended to take a self-assessment test provided by the UCI Department of Physics and Astronomy. If the student can fairly easily answer at least 75 percent of the questions with a calculator, but no other help, then the student is ready to take Physics 7C and should enroll in it if they have completed one year of high school physics and are Math 2B ready (or have credit for Math 2B). Corequisite: MATH 2B",
+   "expected": "MATH 2B*"
+  },
+  {
+   "code": "COMPSCI 115",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "I&C SCI 6B with a minimum grade of C and (I&C SCI 6N with a minimum grade of C or MATH 3A with a minimum grade of C) and (STATS 67 with a minimum grade of C or (STATS 7 with a minimum grade of C or AP Statistics with a minimum score of 3) and STATS 120A with a minimum grade of C) and I&C SCI 51 with a minimum grade of C and (SWE 43 with a minimum grade of C or IN4MATX 43 with a minimum grade of C)",
+   "expected": "(((@exam | STATS 7[C]) & STATS 120A[C]) | STATS 67[C]) & (I&C SCI 6N[C] | MATH 3A[C]) & (IN4MATX 43[C] | SWE 43[C]) & I&C SCI 51[C] & I&C SCI 6B[C]"
+  },
+  {
+   "code": "ENGRCEE 80",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 2D and PHYSICS 7C",
+   "expected": "MATH 2D & PHYSICS 7C"
+  },
+  {
+   "code": "ENGRCEE 151A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ENGRCEE 150 or ENGRMAE 150",
+   "expected": "ENGRCEE 150 | ENGRMAE 150"
+  },
+  {
+   "code": "STATS 110",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "STATS 7 or STATS 8 or STATS 67 or AP Statistics with a minimum score of 3 or (STATS 120A and STATS 120B and STATS 120C)",
+   "expected": "(STATS 120A & STATS 120B & STATS 120C) | @exam | STATS 67 | STATS 7 | STATS 8"
+  },
+  {
+   "code": "ENGRCEE 171",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ENGRCEE 170",
+   "expected": "ENGRCEE 170"
+  },
+  {
+   "code": "EECS 176",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "EECS 170A",
+   "expected": "EECS 170A"
+  },
+  {
+   "code": "BIO SCI E139",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIO SCI E109 or PHRMSCI 120",
+   "expected": "BIO SCI E109 | PHRMSCI 120"
+  },
+  {
+   "code": "CHEM 180",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 100S (may be taken concurrently)",
+   "expected": "CHEM 100S*"
+  },
+  {
+   "code": "PHYSICS 52C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHYSICS 51A or PHYSICS 61A",
+   "expected": "PHYSICS 51A | PHYSICS 61A"
+  },
+  {
+   "code": "CHEM H180C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM H180B",
+   "expected": "CHEM H180B"
+  },
+  {
+   "code": "BIO SCI E133",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIO SCI E106",
+   "expected": "BIO SCI E106"
+  },
+  {
+   "code": "BIO SCI H94",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIO SCI H93",
+   "expected": "BIO SCI H93"
+  }
+ ]
+}

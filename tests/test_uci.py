@@ -1,0 +1,119 @@
+"""
+test_uci.py: checks on UC Irvine's prerequisite reader.
+
+    py tests/test_uci.py
+
+Each case is a real catalogue line whose reading went wrong once, or a kind
+of line that only Irvine writes. Needs data/uci/raw_courses.json (from
+extract.py) for Irvine's subject codes. The last check scores the reader on
+tests/uci_labels.json.
+"""
+
+import importlib.util
+import json
+import os
+import sys
+
+sys.path.insert(0, "pipeline")
+
+from measure import without_repeats              # noqa: E402
+from notation import to_notation                  # noqa: E402
+
+# (Loaded by its path: the other campuses have a build_prereqs module too.)
+_spec = importlib.util.spec_from_file_location(
+    "uci_build_prereqs", os.path.join("pipeline", "campuses", "uci", "build_prereqs.py"))
+build_prereqs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(build_prereqs)
+
+passed = failed = 0
+
+
+def check(name, condition, detail=""):
+    global passed, failed
+    if condition:
+        passed += 1
+    else:
+        failed += 1
+        print("FAIL: %s %s" % (name, detail))
+
+
+def same(a, b):
+    """The same answer, the way measure.py compares them."""
+    return without_repeats(a) == without_repeats(b)
+
+
+def test_readings(parser):
+    cases = {
+        # Brackets, grades and AP scores, as the Registrar writes them.
+        "I&C SCI 6D with a minimum grade of C and (MATH 3A with a minimum grade of C or I&C SCI 6N with a minimum grade of C) "
+        "and (MATH 2B with a minimum grade of C or AP Calculus BC with a minimum score of 4) and I&C SCI 46 with a minimum grade of C":
+            "I&C SCI 6D[C] & (MATH 3A[C] | I&C SCI 6N[C]) & (MATH 2B[C] | @exam) & I&C SCI 46[C]",
+        # "(may be taken concurrently)" comes before the grade.
+        "FRENCH 2C (may be taken concurrently) with a minimum grade of C or French Language and Culture with a minimum score of 4":
+            "FRENCH 2C*[C] | @exam",
+        # A corequisite is taken in the same quarter; named twice, it's one course that may be concurrent.
+        "(BIO SCI 100 or BIO SCI 108) and BIO SCI E106. Corequisite: BIO SCI E106": "(BIO SCI 100 | BIO SCI 108) & BIO SCI E106*",
+        "ECON 100B. Corequisite: ECON 100C or ECON 105C": "ECON 100B & (ECON 100C* | ECON 105C*)",
+        # "Placement ... is also accepted" is another way to meet everything before it.
+        "ARABIC 1B with a minimum grade of C or ARABIC S1AB with a minimum grade of C. Placement is also accepted":
+            "ARABIC 1B[C] | ARABIC S1AB[C] | @exam",
+        "Placement into KOREAN 1A or KOREAN 1B": "@exam",
+        # Unbracketed: "or" binds tighter at the top of a line, "and" inside brackets.
+        "MATH 2A or AP Calculus AB with a minimum score of 3 or AP Calculus BC with a minimum score of 3 and "
+        "(MATH 2B or AP Calculus BC with a minimum score of 4)": "(MATH 2A | @exam) & (MATH 2B | @exam)",
+        "I&C SCI 6B with a minimum grade of C and (STATS 67 with a minimum grade of C or (STATS 7 with a minimum grade of C "
+        "or AP Statistics with a minimum score of 3) and STATS 120A with a minimum grade of C)":
+            "I&C SCI 6B[C] & (STATS 67[C] | ((STATS 7[C] | @exam) & STATS 120A[C]))",
+        # A bare number takes the subject before it.
+        "(ENGLISH 101W or WRITING 101W) and (ENGLISH 100 and 102A) or (ENGLISH 102A and 102B)":
+            "(ENGLISH 101W | WRITING 101W) & ((ENGLISH 100 & ENGLISH 102A) | (ENGLISH 102A & ENGLISH 102B))",
+        # Sentences: writing requirements, advice, notes and counts.
+        "ART 81A. Satisfactory completion of the Lower-Division Writing requirement": "ART 81A & @other",
+        "HISTORY 40A. Satisfaction of the UC Entry Level Writing requirement": "HISTORY 40A & @exam",
+        "Recommended: A passing score on the Pre-Calculus Self-Assessment exam. Not for students with a score of 3 or higher "
+        "on the AP Calc AB exam": "-",
+        "Prerequisites vary": "-",
+        "Two quarters of EARTHSS 199. Satisfactory completion of the Lower-Division Writing requirement": "@other",
+        "BME 180A. BME 180A, BME 180B, and BME 180C must be taken in the same academic year": "BME 180A",
+        "Undergraduate or graduate advisor approval required": "@consent",
+        "PSCI 192B": "PSCI 192B",
+        "SOCECOL 195B. Acceptance to Advanced Field Study required": "SOCECOL 195B & @restriction",
+    }
+    for text, expected in cases.items():
+        got = to_notation(build_prereqs.parse(parser, text)["requires"])
+        check("reading of %r" % text, same(got, expected), "got " + got)
+    got = build_prereqs.parse(parser, "COMPSCI 161", "COMPSCI 161")["requires"]
+    check("a course doesn't require itself", got is None, got)
+
+
+# Exactly right, by (group, set), when these tests were written (out of 67
+# random and 33 major per group). measure.py --campus uci prints the current
+# numbers; raise these when the reader gets better.
+SCORE_FLOOR = {
+    ("tuning", "random"): 67, ("tuning", "major"): 33,
+    ("heldout", "random"): 67, ("heldout", "major"): 33,
+    ("final", "random"): 67, ("final", "major"): 33,
+}
+
+
+def test_labels(parser):
+    with open(os.path.join("tests", "uci_labels.json"), encoding="utf-8") as f:
+        labels = json.load(f)["courses"]
+    check("uci_labels.json has 300 courses", len(labels) == 300, len(labels))
+    right = {}
+    for label in labels:
+        got = to_notation(build_prereqs.parse(parser, label["prereq_text"], label["code"])["requires"])
+        key = (label["group"], label["set"])
+        right[key] = right.get(key, 0) + same(got, label["expected"])
+    for key, floor in SCORE_FLOOR.items():
+        check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")
+    with open(os.path.join("data", "uci", "raw_courses.json"), encoding="utf-8") as f:
+        uci_parser = build_prereqs.make_parser(json.load(f)["courses"])
+    test_readings(uci_parser)
+    test_labels(uci_parser)
+    print("%d checks passed, %d failed" % (passed, failed))
+    sys.exit(1 if failed else 0)
