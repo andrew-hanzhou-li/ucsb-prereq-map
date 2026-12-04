@@ -22,13 +22,13 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Berkeley | live, semesters | final4 94/100 | 123 majors + 123 minors | 123/123 |
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
-| Irvine, Merced, Riverside | "later" in `site/campus.js` | not started | | |
+| Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
+| Irvine, Merced | "later" in `site/campus.js` | not started | | |
 
-Campus order after Santa Cruz (from the survey in `docs/PLAN-all-uc.md`):
+Remaining campuses (from the survey in `docs/PLAN-all-uc.md`):
 - **Irvine:** the official catalogue refuses automated requests from the cloud. Courses could come from the Registrar's prerequisite pages and the Anteater API, but majors need the official catalogue.
-- **Riverside:** the catalog is a PDF only.
 - **Merced:** blocked by an AWS web application firewall (WAF) that answers with a browser challenge. A headless-browser workaround was refused by the safety check; do not try to get around it.
-- **Andrew has not chosen the next campus.** Ask him.
+- **Both remaining campuses are blocked.** Ask Andrew what to do next.
 
 ## 3. Standing rules (from Andrew; binding)
 
@@ -102,10 +102,10 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 
 ```bash
 # Python suites (CI runs these)
-python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py
+python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1646 checks as of 2026-12-04 (Santa Cruz)
+python3 tests/test_site.py 8765          # 1653 checks as of 2026-12-04 (Riverside)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
@@ -116,6 +116,12 @@ python3 pipeline/campuses/ucsc/build_prereqs.py
 python3 pipeline/campuses/ucsc/build_majors.py && python3 pipeline/campuses/ucsc/build_majors.py --unfixed
 python3 pipeline/campuses/ucsc/check_fixes.py data/ucsc/section_choices.json
 python3 pipeline/build_graph.py --campus ucsc
+# Riverside rebuild (PDF text first only when the PDF changes)
+python3 pipeline/campuses/ucr/pdf_text.py && python3 pipeline/campuses/ucr/extract.py && python3 pipeline/campuses/ucr/program_text.py
+python3 pipeline/campuses/ucr/build_prereqs.py
+python3 pipeline/campuses/ucr/build_majors.py && python3 pipeline/campuses/ucr/build_majors.py --unfixed
+python3 pipeline/campuses/ucr/check_fixes.py data/ucr/section_choices.json
+python3 pipeline/build_graph.py --campus ucr
 ```
 
 - **Playwright:** pass `executable_path="/opt/pw-browsers/chromium"` to `launch()` (the pre-installed browser). If `launch()` asks for a headless shell version that isn't there, link it: `ln -s /opt/pw-browsers/chromium_headless_shell-<have> /opt/pw-browsers/chromium_headless_shell-<wanted>`.
@@ -199,6 +205,33 @@ python3 pipeline/build_graph.py --campus ucsc
 - **Tried and reverted:** making a retired course in a requisite's "one of" stop counting as met. It showed real gaps, but most came from other campuses' requisite misreadings (UCSD "CHEM 43A, 143A, 43AM or 143AM" read as "and"). Fix those per campus first.
 - **Check:** final sweeps (`sweep_s12_*`) have no new short, flagged or late majors on any campus; flagged went down at UCSB (8 to 7), Berkeley (12 to 9) and Davis (15 to 8).
 
+## 8c. UC Riverside: details (finished 2026-12-04)
+
+- **Source:** the 2026-27 General Catalog PDF (`data/ucr/raw/catalog.pdf`, 653 pages) and the Banner schedule Fall 2024 to Fall 2026 (`data/ucr/raw/schedule/`, quarters offered). Codes are zero-padded ("CS 010A", "MATH 09HA", "CHEM 1HLA"). Each course links to its PDF page (`#page=N`).
+- **PDF text:** `pdf_text.py` cuts columns; from page 111 on, the standard gutters x=206 and x=392 when few words cross them. `extract.py`: 3815 courses. `program_text.py`: one text per department (`data/ucr/program_text/`).
+- **Requisites:** `build_prereqs.py` (Davis-style reader plus Riverside rules: lecture-and-lab pairs, two-quarter sequence pairs, "one of the following: ..., or consent", "2 of the following"). Frozen final 89/100 exact.
+- **Programs:** prose, so all were translated by Sonnet agents (`data/ucr/majors_translated/bNN.json`; re-translations `rN.json` win by name), guide `data/ucr/TRANSLATE.md`, check `check_translations.py`. `build_majors.py` maps codes to the catalog's (topics segments, extra zeros, "TFDP 198" to TFDP 198I, cross-list aliases), writes unit caps as `{"most": N, "units": true}`, joins cross-listed twins in a choice list (only true twin groups), flattens a "one of" in a "one of".
+- **Hand fixes:** `data/ucr/section_choices.json` (55 programs): Davis `replace`/`remove`, Berkeley `edits`, and `shared` (section names whose requirement gets `may_share`). Write fixes against `data/ucr/raw/unfixed/`.
+- **Audits:**
+
+  | Round | Programs | Requirements correct | Misleading problems |
+  |---|---|---|---|
+  | First | all | 1970/1996 (98.7%) | 17 |
+  | Second | all 232 | 1861/1899 (98.0%) | 31 |
+  | Third | 66 changed | 612/619 | 5 |
+  | Fourth | 10 changed | 87/90 | 1 |
+  | Fifth | 3 changed | 22/22 | 0 |
+
+- **Known limits:** retired required courses with no successor (SOC 003, TFDP 020, CS 009P, MATH 008B, BUS 124A/B, CPLT 141, ...); Summer-only courses (GEO 102B, GSST 001 per the schedule) placed only with summers; text rules with no list. Judgement fixes: Biomedical CHEM 112A-C also takes CHEM 008A-C with labs, STAT 100A also takes STAT 010.
+- **Site tests added:** quarters and footer; PDF page links; CS 111 requisite; CHEM honors lecture-lab pair; Auto-fill completes Computer Science B.S.; Environmental Sciences electives (twins, paired one-ofs); Applied Math Chemistry option (shared sections).
+
+## 8d. Planner changes made during Riverside (all campuses)
+
+- The plan panel's catalog link uses the course's own `url` (`courseInfo().url`).
+- An "at least" limit doesn't plan a course whose "one of" item a twin already meets.
+- A list whose items include a pair of "one of"s ("both BCH 110A/110HA and BCH 110B/110HB") counts as a list to fill (`oneOfCourses()`).
+- **Check:** sweeps `sweep_s14_*` are unchanged from `sweep_s13_*` on the six other campuses.
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.
@@ -213,6 +246,7 @@ These are in the session scratchpad:
 - `mine/merge_fixes.py` (merge audit outputs into `section_choices.json`; an entry replaces a program's whole entry);
 - `mine/rebatch.py`;
 - `ucd_audit/AUDIT.md` and `REAUDIT.md`, `ucsc_audit2/AUDIT.md` and `REAUDIT.md` (the audit guides). Tell audit agents to write only their output file: one overwrote a scratch script once;
+- `ucr_tools/packets.py`, `ucr_tools/merge_round.py` (per-program merge of audit outputs), `ucr_tools/dbg.py <stem>` (one major's Auto-fill shortfall), `ucr_audit*/REAUDIT.md`;
 - `sweep_flag.py <out> <campus>` (Auto-fill sweep, server on port 8766) and `sweep_sum.py` (compare two sweeps).
 
 Rewrite them from these notes if they are gone. `docs/PLAN-all-uc.md` and this file are the durable record.
