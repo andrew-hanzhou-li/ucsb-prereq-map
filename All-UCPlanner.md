@@ -21,13 +21,13 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | UCLA | live | 289/300 (96.3%) | 145 majors | 140/145 |
 | Berkeley | live, semesters | final4 94/100 | 123 majors + 123 minors | 123/123 |
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
-| Irvine, Merced, Riverside, Santa Cruz | "later" in `site/campus.js` | not started | | |
+| Santa Cruz | live 2026-12-04 (branch `ucsc`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
+| Irvine, Merced, Riverside | "later" in `site/campus.js` | not started | | |
 
-Campus order after Davis (from the survey in `docs/PLAN-all-uc.md`):
+Campus order after Santa Cruz (from the survey in `docs/PLAN-all-uc.md`):
 - **Irvine:** the official catalogue refuses automated requests from the cloud. Courses could come from the Registrar's prerequisite pages and the Anteater API, but majors need the official catalogue.
-- **Santa Cruz:** SmartCatalog.
 - **Riverside:** the catalog is a PDF only.
-- **Merced:** blocked by a web application firewall (WAF).
+- **Merced:** blocked by an AWS web application firewall (WAF) that answers with a browser challenge. A headless-browser workaround was refused by the safety check; do not try to get around it.
 - **Andrew has not chosen the next campus.** Ask him.
 
 ## 3. Standing rules (from Andrew; binding)
@@ -102,18 +102,23 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 
 ```bash
 # Python suites (CI runs these)
-python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py
+python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1641 checks as of 2026-12-04
+python3 tests/test_site.py 8765          # 1646 checks as of 2026-12-04 (Santa Cruz)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
 python3 pipeline/build_graph.py --campus ucd
 python3 pipeline/measure.py --campus ucd --quiet
+# Santa Cruz rebuild (--unfixed writes data/ucsc/raw/unfixed/, which check_fixes.py reads)
+python3 pipeline/campuses/ucsc/build_prereqs.py
+python3 pipeline/campuses/ucsc/build_majors.py && python3 pipeline/campuses/ucsc/build_majors.py --unfixed
+python3 pipeline/campuses/ucsc/check_fixes.py data/ucsc/section_choices.json
+python3 pipeline/build_graph.py --campus ucsc
 ```
 
-- **Playwright:** pass `executable_path="/opt/pw-browsers/chromium"` to `launch()` (the pre-installed browser).
+- **Playwright:** pass `executable_path="/opt/pw-browsers/chromium"` to `launch()` (the pre-installed browser). If `launch()` asks for a headless shell version that isn't there, link it: `ln -s /opt/pw-browsers/chromium_headless_shell-<have> /opt/pw-browsers/chromium_headless_shell-<wanted>`.
 - **Git fetch:** the clone's fetch refspec covers only some branches. Add one when a branch has no tracking ref, for example `git config --add remote.origin.fetch '+refs/heads/ucd:refs/remotes/origin/ucd'`.
 
 ## 7. UC Davis: details (finished 2026-12-04)
@@ -163,6 +168,37 @@ python3 pipeline/measure.py --campus ucd --quiet
 - **Unit minimums:** it keeps a course that counts toward a list's `min_units`, even before the count of places rises.
 - **Check:** sweeps of UCSB, UCSD, UCLA and Berkeley are unchanged by these two changes.
 
+## 8a. UC Santa Cruz: details (finished 2026-12-04)
+
+- **Source:** SmartCatalog catalog.ucsc.edu (`pipeline/campuses/ucsc/fetch.py`, `extract.py`). Codes are not zero-padded ("CSE 101"). Most courses are 5 credits. 509 courses list quarters; `offered` must use full names ("Fall", not "F": codes broke Auto-fill).
+- **Requisites:** `build_prereqs.py` is the Davis reader plus Santa Cruz rules, read per sentence. Labels: `tests/ucsc_labels.json`. Frozen final set 91/100 exact, 93/100 logic (the honest number).
+- **Converter** (`build_majors.py`):
+  - Program pages: h2 blocks (one file per concentration); h3/h4 sections; h5/h6 groups or choice headings. Table rows code | title | credits; "Either these courses / or these courses" option rows; p/li rows of words.
+  - Heading counts ("Two of the following", "from N of the"), "One course in/from each of the following" = all, "Or ..." headings join the item before into a choice, a choice of N over one option is tidied.
+  - Translated choices drop following sibling lists whose codes they name (`without_lists_named_twice`).
+  - DC and comprehensive sections and groups get `may_share` (after the hand fixes), unless the fix entry has `not_shared`.
+  - Rows of words: `data/ucsc/majors_translated.json` (1216 entries, checked by `check_translations.py`, guide `data/ucsc/TRANSLATE.md`).
+- **Hand fixes:** `data/ucsc/section_choices.json` (98 programs), the Davis `replace`/`remove` format plus Berkeley `edits` and `not_shared`. Write fixes against `data/ucsc/raw/unfixed/<stem>.json` (`build_majors.py --unfixed`).
+- **Audits:**
+
+  | Round | Programs | Requirements correct | Misleading problems |
+  |---|---|---|---|
+  | First | all 141 | 1305/1477 (88%) | 170 |
+  | Second | all 141 | 1554/1586 (98.0%) | 17 |
+  | Third | 19 changed | 215/223 | 6 |
+  | Fourth | 6 changed | 73/73 | 0 |
+
+- **Known limits:** listed in `docs/PLAN-all-uc.md` (text rules with no list, repeatable courses counted once, a few inexpressible rules, Biology B.A. physics choice unclear on the page). Sweep: 98/98 complete; 2 flagged (Marine Biology OCEA 101 wants MATH 16B/19B beside the chosen calculus; Robotics PHYS 133).
+- **Site tests added:** quarters and footer; CSE 101 requisite; SOCY 105A-B in the core and the DC (sharing); Psychology "one in each subfield"; Auto-fill puts SOCY 3A in Fall.
+
+## 8b. Planner changes made during Santa Cruz (all campuses)
+
+- **Term cap per campus:** `CAMPUS_DETAILS.<c>.termCap` (`defaultTermCap()`); 19 at Santa Cruz, 16 elsewhere.
+- **Concurrent pairs:** `concurrentPartners()` places lectures and labs that require each other as concurrent (PHYS 5B and 5M) in the same term.
+- **"One of" tie-break:** in the agreement round, after `score`, an option wins if it serves every requisite of the other chosen courses that the current option serves, and more (Chemistry's MATH 19 over MATH 11); never an honors option over a regular one (UCSD MATH 31AH-CH).
+- **Tried and reverted:** making a retired course in a requisite's "one of" stop counting as met. It showed real gaps, but most came from other campuses' requisite misreadings (UCSD "CHEM 43A, 143A, 43AM or 143AM" read as "and"). Fix those per campus first.
+- **Check:** final sweeps (`sweep_s12_*`) have no new short, flagged or late majors on any campus; flagged went down at UCSB (8 to 7), Berkeley (12 to 9) and Davis (15 to 8).
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.
@@ -173,10 +209,10 @@ python3 pipeline/measure.py --campus ucd --quiet
 ## 10. Scratch tools (session-only; lost when the container goes)
 
 These are in the session scratchpad:
-- `mine/ucd_outline.py` (outline and page rows);
+- `mine/ucd_outline.py` (outline and page rows); `ucsc_tools/packets.py <out_dir> <prefix> <size> [stem ...]` (Santa Cruz audit packets);
 - `mine/merge_fixes.py` (merge audit outputs into `section_choices.json`; an entry replaces a program's whole entry);
 - `mine/rebatch.py`;
-- `ucd_audit/AUDIT.md` and `REAUDIT.md` (the audit guides);
+- `ucd_audit/AUDIT.md` and `REAUDIT.md`, `ucsc_audit2/AUDIT.md` and `REAUDIT.md` (the audit guides). Tell audit agents to write only their output file: one overwrote a scratch script once;
 - `sweep_flag.py <out> <campus>` (Auto-fill sweep, server on port 8766) and `sweep_sum.py` (compare two sweeps).
 
 Rewrite them from these notes if they are gone. `docs/PLAN-all-uc.md` and this file are the durable record.
