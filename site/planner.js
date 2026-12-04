@@ -1470,8 +1470,16 @@ function autoFill(quiet) {
           const quarters = (nodesById[code] || {}).offered || [];
           return quarters.length && quarters.every(q => q === "Summer") ? 1 : 0;
         };
-        const ordered = limit.codes.map((code, k) => [code, k])
-          .sort((a, b) => (summerOnly(a[0]) - summerOnly(b[0])) || (unmet(a[0]) - unmet(b[0])) || (a[1] - b[1]))
+        // (Then the one that fits earliest: UCLA's A&O SCI 101 is Fall only and
+        // 5 units, and every Fall is nearly full, while A&O SCI 102 fits now.)
+        const fitsAt = code => {
+          if (inPlanOrDone(code) || !nodesById[code]) return Infinity;
+          const slot = earliestSlot(code, 0, concurrentPartners(code));
+          return slot ? slotIndex(slot) : Infinity;
+        };
+        const ordered = limit.codes.map((code, k) => [code, k, fitsAt(code)])
+          .sort((a, b) => (summerOnly(a[0]) - summerOnly(b[0])) || (unmet(a[0]) - unmet(b[0])) ||
+                          (a[2] - b[2]) || (a[1] - b[1]))
           .map(pair => pair[0]);
         for (const code of ordered) {
           if (countedHere(limit) >= limit.least) break;

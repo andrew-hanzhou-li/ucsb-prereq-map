@@ -93,7 +93,17 @@ def with_slash_codes(node, catalog):
         return prefixed_range(node, catalog)
     out = dict(node)
     if "items" in node:
-        out["items"] = [with_slash_codes(i, catalog) for i in node["items"]]
+        items = []
+        for item in node["items"]:
+            made = with_slash_codes(item, catalog)
+            # (A lettered range in a list to choose from joins that list: "three
+            # of BIO SCI N110-N190" is three of those courses, not one.)
+            if isinstance(item, dict) and item.get("type") == "range" and item.get("prefix") and \
+                    node.get("type") in ("choose", "units") and not made.get("label"):
+                items.extend(made["items"])
+            else:
+                items.append(made)
+        out["items"] = items
     return out
 
 

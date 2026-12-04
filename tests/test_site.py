@@ -727,6 +727,48 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes Applied Mathematics (Chemistry option); the Natural Sciences sequence shares its courses", got and all(got), got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucr.plan')")
+
+    # UC Irvine: codes with "&" and spaces (I&C SCI 46), lectures and labs
+    # taken together, honors courses numbered H32, and lists that hold a
+    # choice of series.
+    def uci_open(major):
+        ucsd.goto(SITE + "#uci/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+
+    def uci_complete():
+        return ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+            return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
+
+    uci_open("computer-science-and-engineering-b-s")
+    check("uci: Irvine opens without ?preview and plans in quarters",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Winter,Spring,Summer" and
+          "UC Irvine General Catalogue" in ucsd.inner_text("#footer-catalog"))
+    got = ucsd.evaluate("catalogLinkFor('I&C SCI 46', courseInfo('I&C SCI 46').url)")
+    check("uci: a course links to its catalogue entry", "catalogue.uci.edu/search/?P=I%26C%20SCI%2046" in got, got)
+    got = ucsd.evaluate("""() => { plan.placed = {'I&C SCI 33': '1-F', 'I&C SCI 45C': '1-W', 'I&C SCI 46': '1-S', 'I&C SCI 6B': '1-F', 'I&C SCI 6D': '1-W',
+                                                'MATH 2B': '1-W', 'COMPSCI 161': '2-F'}; plan.electives = [];
+                                   const all = missingPrereqs('COMPSCI 161');
+                                   delete plan.placed['I&C SCI 46'];
+                                   return [all, missingPrereqs('COMPSCI 161').length > 0]; }""")
+    check("uci: COMPSCI 161's requisite is met (I&C SCI 46, 6B, 6D, MATH 2B), and not without I&C SCI 46", got == [[], True], got)
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        const terms = Object.values(plan.placed).map(t => +t.split('-')[0]);
+        return [plan.placed['I&C SCI 31'] || '', plan.placed['I&C SCI H32'] || '', plan.placed['PHYSICS 7D'] === plan.placed['PHYSICS 7LD'], Math.max(...terms)]; }""")
+    check("uci: Auto-fill plans the regular I&C SCI 31-33 (not honors H32), PHYSICS 7D with its lab 7LD, all in four years",
+          got[0] and not got[1] and got[2] and got[3] <= 4, got)
+    # Cognitive Sciences: "select six" from a list that holds "PHYSICS 3A-3C
+    # or PHYSICS 7C-7E" as one item.
+    uci_open("cognitive-sciences-b-s")
+    got = uci_complete()
+    check("uci: Auto-fill completes Cognitive Sciences (a list of six with a choice of series in it)", got and all(got), got)
+    # Materials Science: MSE 165A-B-C then 189A (Fall, Winter, Spring, Fall)
+    # starts early enough for four years.
+    uci_open("materials-science-and-engineering-b-s")
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        return [plan.placed['MSE 189A'] || '', Math.max(...Object.values(plan.placed).map(t => +t.split('-')[0]))]; }""")
+    check("uci: Auto-fill fits Materials Science's MSE 165A-C and 189A-C chain in four years", got[0] and got[1] <= 4, got)
+    ucsd.evaluate("localStorage.removeItem('prereq.uci.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)

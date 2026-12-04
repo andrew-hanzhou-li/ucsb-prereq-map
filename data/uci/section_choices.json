@@ -99,44 +99,118 @@
       "type": "choose",
       "count": 2,
       "items": [
-       {
-        "type": "range",
-        "subject": "BIO SCI",
-        "from": 103,
-        "to": 190,
-        "prefix": "D",
-        "except": [
-         "BIO SCI N120A",
-         "BIO SCI N120B",
-         "BIO SCI N120C"
-        ]
-       },
-       {
-        "type": "range",
-        "subject": "BIO SCI",
-        "from": 106,
-        "to": 190,
-        "prefix": "E"
-       },
-       {
-        "type": "range",
-        "subject": "BIO SCI",
-        "from": 114,
-        "to": 190,
-        "prefix": "M"
-       },
-       {
-        "type": "range",
-        "subject": "BIO SCI",
-        "from": 110,
-        "to": 190,
-        "prefix": "N",
-        "except": [
-         "BIO SCI N120A",
-         "BIO SCI N120B",
-         "BIO SCI N120C"
-        ]
-       },
+       "BIO SCI D103",
+       "BIO SCI D104",
+       "BIO SCI E106",
+       "BIO SCI E106L",
+       "BIO SCI E107",
+       "BIO SCI E109",
+       "BIO SCI N110",
+       "BIO SCI D111L",
+       "BIO SCI E112L",
+       "BIO SCI D113",
+       "BIO SCI N113L",
+       "BIO SCI D114",
+       "BIO SCI M114",
+       "BIO SCI M114L",
+       "BIO SCI E115L",
+       "BIO SCI M115",
+       "BIO SCI N115A",
+       "BIO SCI N115B",
+       "BIO SCI M116",
+       "BIO SCI M116L",
+       "BIO SCI E117A",
+       "BIO SCI E117B",
+       "BIO SCI E117C",
+       "BIO SCI N117",
+       "BIO SCI E118",
+       "BIO SCI M118L",
+       "BIO SCI E119",
+       "BIO SCI M119",
+       "BIO SCI N119",
+       "BIO SCI D120",
+       "BIO SCI E120",
+       "BIO SCI M121",
+       "BIO SCI M121L",
+       "BIO SCI N121",
+       "BIO SCI M122",
+       "BIO SCI N122",
+       "BIO SCI M123",
+       "BIO SCI N123L",
+       "BIO SCI D124",
+       "BIO SCI M124A",
+       "BIO SCI M124B",
+       "BIO SCI N124",
+       "BIO SCI M125",
+       "BIO SCI N125",
+       "BIO SCI E126",
+       "BIO SCI E127",
+       "BIO SCI N127",
+       "BIO SCI E128",
+       "BIO SCI M128L",
+       "BIO SCI N128",
+       "BIO SCI D130",
+       "BIO SCI E131L",
+       "BIO SCI M131",
+       "BIO SCI N131",
+       "BIO SCI D132",
+       "BIO SCI E132",
+       "BIO SCI D133",
+       "BIO SCI E133",
+       "BIO SCI M133",
+       "BIO SCI E134",
+       "BIO SCI D135",
+       "BIO SCI E136",
+       "BIO SCI D137",
+       "BIO SCI E137",
+       "BIO SCI M137",
+       "BIO SCI E138",
+       "BIO SCI N138",
+       "BIO SCI D139",
+       "BIO SCI E139",
+       "BIO SCI E140L",
+       "BIO SCI D142",
+       "BIO SCI M143",
+       "BIO SCI M144",
+       "BIO SCI D145",
+       "BIO SCI E145",
+       "BIO SCI E147",
+       "BIO SCI N147",
+       "BIO SCI E150",
+       "BIO SCI E152",
+       "BIO SCI N152",
+       "BIO SCI E153",
+       "BIO SCI M153",
+       "BIO SCI N153",
+       "BIO SCI E154",
+       "BIO SCI E155",
+       "BIO SCI M155",
+       "BIO SCI N158",
+       "BIO SCI E160L",
+       "BIO SCI N160",
+       "BIO SCI N164",
+       "BIO SCI N165",
+       "BIO SCI E166L",
+       "BIO SCI E168",
+       "BIO SCI D170",
+       "BIO SCI N170",
+       "BIO SCI N172",
+       "BIO SCI N173",
+       "BIO SCI N174",
+       "BIO SCI N176",
+       "BIO SCI E179",
+       "BIO SCI E179L",
+       "BIO SCI M180",
+       "BIO SCI N182",
+       "BIO SCI E183",
+       "BIO SCI E184",
+       "BIO SCI E186L",
+       "BIO SCI E187",
+       "BIO SCI E189",
+       "BIO SCI D190",
+       "BIO SCI E190",
+       "BIO SCI M190",
+       "BIO SCI N190",
        "PHRMSCI 170A",
        "PHRMSCI 170B",
        "PHRMSCI 171",
@@ -146,7 +220,7 @@
       ],
       "notes": "Two four-unit courses. Psychology/Biological Sciences double majors may use PSYCH 112A-112C to partially satisfy this requirement."
      },
-     "why": "The page says: select two four-unit courses from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding N120A-C), PHRMSCI 170A/170B/171/173/174 or CHEM 177; the file also admitted BIO SCI 105, 108, 190."
+     "why": "The page says: select two four-unit courses from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding N120A-C), PHRMSCI 170A/170B/171/173/174 or CHEM 177; the earlier fix made each letter range a pick-one group, so a student could not take two D courses (written as one flat list of courses)."
     }
    ]
   },
@@ -373,18 +447,17 @@
           ]
          },
          {
-          "type": "choose",
-          "count": 6,
+          "type": "units",
+          "units": 24,
           "items": [
            {
             "type": "range",
             "subject": "GREEK",
             "from": 100,
             "to": 104
-           },
-           "GREEK 120"
+           }
           ],
-          "notes": "Six upper-division courses in GREEK 100-104, 120 (topics courses may repeat)."
+          "notes": "Six upper-division courses in GREEK 100-104, 120 (topics courses may repeat). GREEK 120 is not in the current catalogue. Six courses, 24 units: the catalogue has only GREEK 100, 103 and 104, each repeatable as topics vary; the planner counts a repeated course once, so this list can't be shown complete."
          },
          {
           "type": "choose",
@@ -414,8 +487,8 @@
           ]
          },
          {
-          "type": "choose",
-          "count": 6,
+          "type": "units",
+          "units": 24,
           "items": [
            {
             "type": "range",
@@ -424,7 +497,7 @@
             "to": 104
            }
           ],
-          "notes": "Six upper-division courses in LATIN 100-104 (topics courses may repeat)."
+          "notes": "Six upper-division courses in LATIN 100-104 (topics courses may repeat). Six courses, 24 units: the catalogue has only LATIN 100, 103 and 104, each repeatable as topics vary; the planner counts a repeated course once, so this list can't be shown complete."
          },
          {
           "type": "choose",
@@ -443,7 +516,7 @@
        }
       ]
      },
-     "why": "The page says: Greek Focus = CLASSIC 36A-C plus six upper-division GREEK 100-104/120 and three LATIN 100-104; Latin Focus = CLASSIC 37A-C plus six LATIN 100-104 and three GREEK 100-104."
+     "why": "The page says six upper-division courses in GREEK 100-104, 120; GREEK 120 is not in the catalogue, so only the existing GREEK 100-104 courses can be listed. Written as 24 units (six courses), not a count the planner would cut to the three courses that exist."
     }
    ]
   },
@@ -479,17 +552,43 @@
       "count": 3,
       "label": "C. Upper-Division Biology Electives",
       "items": [
-       {
-        "type": "range",
-        "subject": "BIO SCI",
-        "from": 118,
-        "to": 190,
-        "prefix": "E"
-       }
+       "BIO SCI E118",
+       "BIO SCI E119",
+       "BIO SCI E120",
+       "BIO SCI E126",
+       "BIO SCI E127",
+       "BIO SCI E128",
+       "BIO SCI E131L",
+       "BIO SCI E132",
+       "BIO SCI E133",
+       "BIO SCI E134",
+       "BIO SCI E136",
+       "BIO SCI E137",
+       "BIO SCI E138",
+       "BIO SCI E139",
+       "BIO SCI E140L",
+       "BIO SCI E145",
+       "BIO SCI E147",
+       "BIO SCI E150",
+       "BIO SCI E152",
+       "BIO SCI E153",
+       "BIO SCI E154",
+       "BIO SCI E155",
+       "BIO SCI E160L",
+       "BIO SCI E166L",
+       "BIO SCI E168",
+       "BIO SCI E179",
+       "BIO SCI E179L",
+       "BIO SCI E183",
+       "BIO SCI E184",
+       "BIO SCI E186L",
+       "BIO SCI E187",
+       "BIO SCI E189",
+       "BIO SCI E190"
       ],
       "notes": "Three four-unit courses from BIO SCI E118 to E190; any combination of ecology, evolution and physiology."
      },
-     "why": "The page says: select three four-unit courses from BIO SCI E118-E190 (E courses only)."
+     "why": "The page says: select three four-unit courses from BIO SCI E118-E190; the built file had count 1 because a count over one range item was reduced to 1."
     }
    ]
   },
@@ -504,12 +603,6 @@
       "label": "D. Four upper-division courses",
       "items": [
        "DRAMA 100",
-       "DRAMA 101A",
-       "DRAMA 101B",
-       "DRAMA 101C",
-       "DRAMA 101D",
-       "DRAMA 101E",
-       "DRAMA 101S",
        "DRAMA 103",
        "DRAMA 103W",
        "DRAMA 109",
@@ -566,7 +659,7 @@
       ],
       "notes": "Excluding DRAMA 101, DRAMA 198, and 199. DRAMA 80 may count in this category."
      },
-     "why": "The page says: four upper-division courses, excluding DRAMA 101, 198 and 199."
+     "why": "The page says: four upper-division courses (excluding DRAMA 101, DRAMA 198, and 199; DRAMA 80 may count); the earlier list still held DRAMA 101A-E and 101S."
     }
    ]
   },
@@ -859,8 +952,7 @@
           "to": 190,
           "prefix": "N"
          }
-        ],
-        "notes": "BIO SCI N110-N190 (N-prefix courses)."
+        ]
        },
        {
         "type": "choose",
@@ -900,7 +992,7 @@
        }
       ]
      },
-     "why": "The page says: select three of BIO SCI N110-N190, and one four-unit course from D103-D190, E106-E190, M114-M190, N110-N190."
+     "why": "The page says: 'Select three of the following: BIO SCI N110-N190' and 'select one four-unit course from D103-D190, E106-E190, M114-M190, N110-N190'."
     }
    ]
   },
@@ -2751,6 +2843,9 @@
      },
      "why": "The page says 'Four units of DRAMA 101 (Theater Production)'; the catalogue lists DRAMA 101 only as DRAMA 101A-E and 101S."
     }
+   ],
+   "shared": [
+    "Choreography Specialization"
    ]
   },
   "dance-b-f-a-specialization-in-performance": {
@@ -2772,6 +2867,470 @@
       "notes": "Four units of DRAMA 101 (Theater Production) must be taken during the first year in residence. The catalogue lists DRAMA 101 as six variable-unit courses: 101A Costume, 101B Scenic, 101C Lighting, 101D Stage Management, 101E Audio, 101S Theatre Management."
      },
      "why": "The page says 'Four units of DRAMA 101 (Theater Production)'; the catalogue lists DRAMA 101 only as DRAMA 101A-E and 101S."
+    }
+   ]
+  },
+  "accounting-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the Undergraduate Minor in Accounting",
+     "label": "C. Two additional courses",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "C. Two additional courses",
+      "items": [
+       "MGMT 133",
+       "MGMT 137",
+       "MGMT 138",
+       "MGMT 194",
+       "MGMT 1",
+       "MGMT 101",
+       "MGMT 102",
+       "MGMT 105",
+       "MGMT 107",
+       "MGMT 109",
+       {
+        "type": "range",
+        "subject": "MGMT",
+        "from": 113,
+        "to": 129
+       },
+       {
+        "type": "range",
+        "subject": "MGMT",
+        "from": 141,
+        "to": 184
+       },
+       "MGMT 189",
+       "MGMT 192",
+       "MGMT 190"
+      ],
+      "notes": "Includes the upper-division accounting electives of list B. MGMT 190 only if its topics are not covered in other accounting courses."
+     },
+     "why": "The page lists for C: the list B courses, MGMT 1, 101, 102, 105, 107, 109, 113-129, 141-184, 189, 192 and 190 (approved topics)."
+    }
+   ]
+  },
+  "comparative-literature-b-a-specialization-in-critical-theory": {
+   "shared": [
+    "Specialization in Critical Theory"
+   ]
+  },
+  "comparative-literature-b-a-specialization-in-translation-studies": {
+   "shared": [
+    "Specialization in Translation Studies"
+   ]
+  },
+  "environmental-science-and-policy-b-a-specialization-in-geographic-information-systems": {
+   "shared": [
+    "GIS Specialization"
+   ]
+  },
+  "environmental-and-earth-system-science-b-s-specialization-in-environmental-data-science": {
+   "shared": [
+    "Specialization in Environmental Data Science"
+   ]
+  },
+  "environmental-and-earth-system-science-b-s-specialization-in-geographic-information-system": {
+   "shared": [
+    "Specialization in Geographic Information System (GIS)"
+   ]
+  },
+  "european-studies-b-a-specialization-in-italian-studies": {
+   "shared": [
+    "Specialization in Italian Studies"
+   ]
+  },
+  "european-studies-b-a-specialization-in-russian-studies": {
+   "shared": [
+    "Specialization in Russian Studies"
+   ]
+  },
+  "physics-b-s-concentration-in-philosophy-of-physics": {
+   "replace": [
+    {
+     "section": "Philosophy of Physics: Requirements",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "LPS 40",
+         "LPS 60",
+         "SOC SCI H1G",
+         "LPS H125"
+        ],
+        "notes": "Or another approved Campuswide Honors course."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "LPS 30",
+         "LPS 104",
+         {
+          "type": "all",
+          "items": [
+           "LPS 105A",
+           "LPS 105B",
+           "LPS 105C"
+          ]
+         },
+         "MATH 150"
+        ]
+       },
+       "LPS 31",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "LPS 104",
+         {
+          "type": "all",
+          "items": [
+           "LPS 105A",
+           "LPS 105B",
+           "LPS 105C"
+          ]
+         },
+         "LPS 140",
+         "MATH 150"
+        ]
+       },
+       "PHYSICS 113B",
+       {
+        "type": "all",
+        "label": "Select three Philosophy of Physics courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "LPS 141B",
+          "optional": true
+         },
+         {
+          "type": "course",
+          "code": "LPS 141D",
+          "optional": true
+         },
+         {
+          "type": "text",
+          "text": "Select three from: LPS 141B, LPS 141D, or other approved Philosophy of Physics courses."
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page says 'Select three from the following: LPS 141B, LPS 141D, or other approved Philosophy of Physics course', so neither is individually required."
+    }
+   ]
+  },
+  "psychology-b-s": {
+   "edits": [
+    {
+     "section": "E. Upper-Division Electives",
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "COGS 198",
+        "COGS 199"
+       ]
+      }
+     ],
+     "why": "The page says: no more than one of the courses may be numbered 190-199."
+    }
+   ]
+  },
+  "drama-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the minor",
+     "label": "G. Two Drama electives",
+     "node": {
+      "type": "all",
+      "label": "G. Two Drama electives",
+      "notes": "Two Drama electives, one of which must be upper division (100-199).",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One upper-division (100-199)",
+        "items": [
+         {
+          "type": "any",
+          "subject": "DRAMA",
+          "level": "upper"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more Drama elective",
+        "items": [
+         {
+          "type": "any",
+          "subject": "DRAMA",
+          "level": "lower"
+         },
+         {
+          "type": "any",
+          "subject": "DRAMA",
+          "level": "upper"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page says: select two Drama electives, one of which must be upper division (100-199)."
+    }
+   ]
+  },
+  "economics-b-a": {
+   "replace": [
+    {
+     "section": "Departmental Requirements for the Major in Economics",
+     "label": "C. Six additional ECON",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "C. Six additional ECON courses",
+      "items": [
+       "ECON 100A",
+       "ECON 100B",
+       "ECON 100C",
+       "ECON 105A",
+       "ECON 105B",
+       "ECON 105C",
+       "ECON 107",
+       "ECON 113",
+       "ECON 115",
+       "ECON 116",
+       "ECON 122A",
+       "ECON 122B",
+       "ECON 122CW",
+       "ECON 123A",
+       "ECON 123B",
+       "ECON 123CW",
+       "ECON 125",
+       "ECON 126",
+       "ECON 127",
+       "ECON 127W",
+       "ECON 128",
+       "ECON 129",
+       "ECON 131A",
+       "ECON 132A",
+       "ECON 133",
+       "ECON 134A",
+       "ECON 134B",
+       "ECON 135",
+       "ECON 137W",
+       "ECON 139",
+       "ECON 140",
+       "ECON 140E",
+       "ECON 141D",
+       "ECON 142A",
+       "ECON 142CW",
+       "ECON 144A",
+       "ECON 144B",
+       "ECON 145E",
+       "ECON 145FW",
+       "ECON 145L",
+       "ECON 146A",
+       "ECON 146B",
+       "ECON 146D",
+       "ECON 147B",
+       "ECON 148",
+       "ECON 149",
+       "ECON 151A",
+       "ECON 151B",
+       "ECON 152A",
+       "ECON 153W",
+       "ECON 154",
+       "ECON 155",
+       "ECON 157",
+       "ECON 161A",
+       "ECON 161B",
+       "ECON 161D",
+       "ECON 162",
+       "ECON 163",
+       "ECON 164AW",
+       "ECON 164C",
+       "ECON 165",
+       "ECON 166",
+       "ECON 167",
+       "ECON 169",
+       "ECON 190",
+       "ECON 190BW",
+       "ECON 199",
+       "ECON H190A",
+       "ECON 1",
+       "ECON 11",
+       "ECON 12",
+       "ECON 13",
+       "ECON 15",
+       "ECON 15A",
+       "ECON 15B",
+       "ECON 17",
+       "ECON 20A",
+       "ECON 20B",
+       "ECON 23",
+       "ECON 25",
+       "ECON H80"
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ECON 1",
+         "ECON 11",
+         "ECON 12",
+         "ECON 13",
+         "ECON 15",
+         "ECON 15A",
+         "ECON 15B",
+         "ECON 17",
+         "ECON 20A",
+         "ECON 20B",
+         "ECON 23",
+         "ECON 25",
+         "ECON H80"
+        ]
+       },
+       {
+        "most": 3,
+        "codes": [
+         "ECON 190",
+         "ECON 190BW",
+         "ECON 199",
+         "ECON H190A"
+        ]
+       }
+      ],
+      "notes": "One of which may be lower-division. A maximum of three four-unit courses from ECON 190-199 may count toward the major."
+     },
+     "why": "The page says: six additional ECON courses, one of which may be lower-division; at most three courses from ECON 190-199."
+    }
+   ]
+  },
+  "education-sciences-b-a": {
+   "replace": [
+    {
+     "section": "Upper-Division Requirements (20 units)",
+     "label": "H. Five additional",
+     "node": {
+      "type": "choose",
+      "count": 5,
+      "label": "H. Five additional elective Education courses (20 units)",
+      "notes": "At least 12 units must be upper-division (numbered 100-199). Excludes EDUC 109, 143AW, 143BW, 148, 158. A maximum of 4 units for any repeatable Education course (e.g., EDUC 198, EDUC 199) may be used.",
+      "items": [
+       "EDUC 100",
+       "EDUC 101",
+       "EDUC 104D",
+       "EDUC 104E",
+       "EDUC 106",
+       "EDUC 107",
+       "EDUC 108",
+       "EDUC 120A",
+       "EDUC 120B",
+       "EDUC 122A",
+       "EDUC 122B",
+       "EDUC 122C",
+       "EDUC 124",
+       "EDUC 126",
+       "EDUC 127B",
+       "EDUC 128",
+       "EDUC 130",
+       "EDUC 131",
+       "EDUC 132",
+       "EDUC 134",
+       "EDUC 137",
+       "EDUC 138",
+       "EDUC 140",
+       "EDUC 142",
+       "EDUC 143",
+       "EDUC 144",
+       "EDUC 145",
+       "EDUC 146",
+       "EDUC 147",
+       "EDUC 149",
+       "EDUC 150",
+       "EDUC 151",
+       "EDUC 153",
+       "EDUC 154",
+       "EDUC 156",
+       "EDUC 157",
+       "EDUC 159",
+       "EDUC 160",
+       "EDUC 161",
+       "EDUC 170",
+       "EDUC 173",
+       "EDUC 174",
+       "EDUC 176",
+       "EDUC 179W",
+       "EDUC 180",
+       "EDUC 181A",
+       "EDUC 190",
+       "EDUC 191",
+       "EDUC 193",
+       "EDUC 198",
+       "EDUC 199",
+       "EDUC 10",
+       "EDUC 15",
+       "EDUC 25",
+       "EDUC 30",
+       "EDUC 40",
+       "EDUC 50",
+       "EDUC 52",
+       "EDUC 55",
+       "EDUC 70",
+       "EDUC 80"
+      ],
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "EDUC 10",
+         "EDUC 15",
+         "EDUC 25",
+         "EDUC 30",
+         "EDUC 40",
+         "EDUC 50",
+         "EDUC 52",
+         "EDUC 55",
+         "EDUC 70",
+         "EDUC 80"
+        ]
+       }
+      ]
+     },
+     "why": "The page says: five additional elective Education courses (20 units), at least 12 units upper-division (100-199), so at most two lower-division courses."
+    },
+    {
+     "section": "Upper-Division Requirements (20 units)",
+     "label": "I. Practicum",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "I. Practicum Requirement (80 hours total)",
+      "notes": "80 hours of field experience or research in an education setting in conjunction with one or more of these courses. A maximum of 4 units of EDUC 198 or EDUC 199 can be used.",
+      "items": [
+       "EDUC 100",
+       "EDUC 101",
+       "EDUC 132",
+       "EDUC 147",
+       "EDUC 160",
+       "EDUC 161",
+       "EDUC 191",
+       "EDUC 198",
+       "EDUC 199"
+      ],
+      "may_share": true
+     },
+     "why": "The page says the 80 practicum hours are completed 'in conjunction with' the listed courses, so the course may also count in another group; the practicum adds no 17th course (16 courses are A-H)."
     }
    ]
   }

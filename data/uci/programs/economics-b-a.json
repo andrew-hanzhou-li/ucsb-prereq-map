@@ -85,7 +85,36 @@
       "type": "choose",
       "count": 6,
       "label": "C. Six additional ECON courses",
-      "notes": "One of which may be lower-division.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ECON 1",
+         "ECON 11",
+         "ECON 12",
+         "ECON 13",
+         "ECON 15",
+         "ECON 15A",
+         "ECON 15B",
+         "ECON 17",
+         "ECON 20A",
+         "ECON 20B",
+         "ECON 23",
+         "ECON 25",
+         "ECON H80"
+        ]
+       },
+       {
+        "most": 3,
+        "codes": [
+         "ECON 190",
+         "ECON 190BW",
+         "ECON 199",
+         "ECON H190A"
+        ]
+       }
+      ],
+      "notes": "One of which may be lower-division. A maximum of three four-unit courses from ECON 190-199 may count toward the major.",
       "items": [
        {
         "type": "course",
@@ -502,6 +531,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: six additional ECON courses, one of which may be lower-division; at most three courses from ECON 190-199."
  ],
  "courses": [
   {
