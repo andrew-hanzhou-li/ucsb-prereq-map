@@ -31,7 +31,7 @@ function siteLine(campus) {
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
   { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "ready", hasData: true },
-  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "next" },
+  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "next", hasData: true },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
@@ -83,6 +83,13 @@ const CAMPUS_DETAILS = {
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
     examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
                ["data-science-ba", "Data Science (B.A.)"]],
+  },
+  ucd: {
+    catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "ECS 036A",
+    examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
+               ["psychology-ab", "Psychology (A.B.)"]],
   },
 };
 
