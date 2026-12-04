@@ -21,7 +21,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | UCLA | live | 289/300 (96.3%) | 145 majors | 140/145 |
 | Berkeley | live, semesters | final4 94/100 | 123 majors + 123 minors | 123/123 |
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
-| Santa Cruz | live 2026-12-04 (branch `ucsc`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
+| Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
 | Irvine, Merced, Riverside | "later" in `site/campus.js` | not started | | |
 
 Campus order after Santa Cruz (from the survey in `docs/PLAN-all-uc.md`):
