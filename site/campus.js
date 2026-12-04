@@ -268,7 +268,9 @@ function escapeCampusText(text) {
   return String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
-const STATUS_TEXT = { ready: "Ready", preview: "Preview", next: "Coming next", later: "" };
+// (A campus that can be picked says nothing: its name is a link. Andrew,
+// 2026-12-04: no "Ready" label.)
+const STATUS_TEXT = { ready: "", preview: "Preview", next: "Coming next", later: "" };
 
 // `note`: shown above the list, e.g. when a link asked for a campus that
 // isn't ready yet.

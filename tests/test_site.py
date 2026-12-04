@@ -298,8 +298,8 @@ def check_campuses(p):
     ucsd.wait_for_timeout(400)
     check("the site is called Stepwise, with its planning line on the campus screen",
           ucsd.inner_text("#home-link") == "Stepwise" and "Plan your degree" in ucsd.inner_text("#campus-line"))
-    check("campus: UC Berkeley, UC Davis, UC San Diego, UC Santa Cruz and UCLA can be picked and say Ready",
-          ucsd.locator(".campus-row a.campus-name").count() == 6 and "Los Angeles" in ucsd.inner_text("#campus-screen") and
+    check("campus: UC Berkeley, UC Davis, UC San Diego, UC Santa Cruz and UCLA can be picked, with no \"Ready\" label",
+          ucsd.locator(".campus-row a.campus-name").count() == 6 and "Ready" not in ucsd.inner_text("#campus-list") and "Los Angeles" in ucsd.inner_text("#campus-screen") and
           "Santa Cruz" in ucsd.inner_text("#campus-screen") and
           "Davis" in ucsd.inner_text("#campus-screen") and
           "Berkeley" in ucsd.inner_text("#campus-screen") and
