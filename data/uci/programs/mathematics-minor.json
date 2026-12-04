@@ -43,13 +43,8 @@
       "type": "choose",
       "count": 5,
       "label": "B. Select five additional four-unit courses in MATH numbered 77-189",
-      "notes": "Plus the associated lab, where applicable.",
+      "notes": "Plus the associated lab, where applicable (the lab is taken with its lecture and is not a course of its own).",
       "items": [
-       {
-        "type": "course",
-        "code": "MATH 99",
-        "status": "active"
-       },
        {
         "type": "course",
         "code": "MATH 105A",
@@ -62,22 +57,7 @@
        },
        {
         "type": "course",
-        "code": "MATH 105LA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 105LB",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 107L",
         "status": "active"
        },
        {
@@ -272,11 +252,6 @@
        },
        {
         "type": "course",
-        "code": "MATH 184L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH H140A",
         "status": "active"
        },
@@ -296,14 +271,12 @@
    }
   }
  ],
+ "overrides_applied": [
+  "Page: 'Select five additional four-unit courses in MATH (plus the associated lab, where applicable) numbered 77-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses."
+ ],
  "courses": [
   {
    "code": "MATH 13",
-   "status": "active",
-   "section": "Requirements for the minor"
-  },
-  {
-   "code": "MATH 99",
    "status": "active",
    "section": "Requirements for the minor"
   },
@@ -318,22 +291,7 @@
    "section": "Requirements for the minor"
   },
   {
-   "code": "MATH 105LA",
-   "status": "active",
-   "section": "Requirements for the minor"
-  },
-  {
-   "code": "MATH 105LB",
-   "status": "active",
-   "section": "Requirements for the minor"
-  },
-  {
    "code": "MATH 107",
-   "status": "active",
-   "section": "Requirements for the minor"
-  },
-  {
-   "code": "MATH 107L",
    "status": "active",
    "section": "Requirements for the minor"
   },
@@ -524,11 +482,6 @@
   },
   {
    "code": "MATH 184",
-   "status": "active",
-   "section": "Requirements for the minor"
-  },
-  {
-   "code": "MATH 184L",
    "status": "active",
    "section": "Requirements for the minor"
   },

@@ -332,13 +332,207 @@
   {
    "name": "Computational Physics: upper-division electives",
    "requirement": {
-    "type": "choose",
-    "count": 3,
-    "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. Students in the computational track can use one of these courses to satisfy the major requirement.",
+    "type": "all",
+    "label": "Upper-division electives and total of six",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 3,
+      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. Students in the computational track can use one of these courses to satisfy the major requirement.",
       "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 105A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 105B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 105LA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 105LB",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 107L",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "EARTHSS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRMAE 185",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 2,
+      "label": "Additional electives (six in all)",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "I&C SCI 31",
+         "I&C SCI 32",
+         "I&C SCI H32",
+         "I&C SCI 33",
+         "EECS 10",
+         "EECS 12",
+         "EECS 20",
+         "EECS 22",
+         "ENGRCEE 20",
+         "ENGRCEE 21",
+         "MATH 9",
+         "MATH 10",
+         "PHYSICS 53",
+         "STATS 6",
+         "STATS 7",
+         "STATS 8",
+         "STATS 67",
+         "ENGRCEE 11"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "STATS 6",
+         "STATS 7",
+         "STATS 8",
+         "STATS 67",
+         "ENGRCEE 11"
+        ]
+       }
+      ],
+      "notes": "A total of six elective courses are required: up to three lower-division (one a programming course) and at least three upper-division. At most one Probability and Statistics course.",
+      "items": [
+       {
+        "type": "course",
+        "code": "I&C SCI 31",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI 32",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI H32",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI 33",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 10",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 12",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 20",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 22",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 20",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 21",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 9",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 10",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 53",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STATS 6",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STATS 7",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STATS 8",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STATS 67",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 11",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "MATH 105A",
@@ -348,12 +542,7 @@
         "type": "course",
         "code": "MATH 105B",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "MATH 105LA",
@@ -363,12 +552,7 @@
         "type": "course",
         "code": "MATH 105LB",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "MATH 107",
@@ -378,27 +562,30 @@
         "type": "course",
         "code": "MATH 107L",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EARTHSS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMPSCI 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRMAE 185",
+        "status": "active"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "EARTHSS 116",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "COMPSCI 166",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ENGRMAE 185",
-      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division."
  ],
  "courses": [
   {

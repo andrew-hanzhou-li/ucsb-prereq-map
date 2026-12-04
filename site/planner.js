@@ -1294,6 +1294,12 @@ function onlyDepartmentMaps() {
   return currentPrograms.length > 0 && currentPrograms.every(p => p.kind === "department");
 }
 
+// An honors course: its title says so ("Honors Calculus"), or its number
+// starts with H (Irvine's I&C SCI H32 and MATH H2A, Berkeley's MATH H1B).
+function isHonors(code) {
+  return /honors/i.test((nodesById[code] || {}).title || "") || / H\d/.test(code);
+}
+
 function autoFill(quiet) {
   if (onlyDepartmentMaps()) return;
   const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
@@ -1314,7 +1320,7 @@ function autoFill(quiet) {
     // (An honors sequence such as MATH 31AH-BH-CH is shorter than the
     // regular one but isn't what most students take.)
     const started = option => option.some(code => inPlanOrDone(code));
-    const honors = option => option.filter(code => /honors/i.test((nodesById[code] || {}).title || "")).length;
+    const honors = option => option.filter(isHonors).length;
     // (And one taught in Fall, Winter or Spring: UCSD's POLI 30 ran only in
     // summer lately, while POLI 30D runs all year.)
     const regular = option => option.every(code => {
@@ -1363,7 +1369,7 @@ function autoFill(quiet) {
       // and never an honors option over a regular one: UCSD's MATH 31AH-CH is
       // named beside the regular series everywhere, and alone by a few courses.)
       const serves = option => mayNeed.map(named => option.some(code => named.has(code)));
-      const honorsIn = option => option.filter(code => /honors/i.test((nodesById[code] || {}).title || "")).length;
+      const honorsIn = option => option.filter(isHonors).length;
       const maybe = (a, b) => {
         if (honorsIn(a) !== honorsIn(b)) return 0;
         const sa = serves(a), sb = serves(b);
@@ -1433,7 +1439,9 @@ function autoFill(quiet) {
         node.items.every(item => item.type === "course" || item.type === "text" ||
                                  ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course" ||
                                    // ("both BCH 110A/110HA and BCH 110B/110HB": a pair of "one of"s.)
-                                   (item.type === "all" && oneOfCourses(c)))));
+                                   (item.type === "all" && oneOfCourses(c)) ||
+                                   // ("PHYSICS 3A-3C or PHYSICS 7C-7E" as one item of a list: a choice of series.)
+                                   (item.type === "choose" && c.type === "all" && c.items.every(d => d.type === "course")))));
       // (A choice between lists, "one of two 6-course concentrations", isn't
       // a list itself: its first list is filled instead.)
       const met = () => { const p = progress(node, key); return p.have >= p.need; };
@@ -1454,7 +1462,18 @@ function autoFill(quiet) {
       };
       for (const limit of node.limits || []) {
         if (limit.least === undefined) continue;
-        for (const code of limit.codes) {
+        // (Courses whose prerequisites are planned already, and that run in
+        // the regular year, first: of MSE's technical electives, BME 110B
+        // waits on BME 60B and 110A, while MSE 141 can be taken now.)
+        const unmet = code => (plannable((nodesById[code] || {}).requires) ? 0 : 1);
+        const summerOnly = code => {
+          const quarters = (nodesById[code] || {}).offered || [];
+          return quarters.length && quarters.every(q => q === "Summer") ? 1 : 0;
+        };
+        const ordered = limit.codes.map((code, k) => [code, k])
+          .sort((a, b) => (summerOnly(a[0]) - summerOnly(b[0])) || (unmet(a[0]) - unmet(b[0])) || (a[1] - b[1]))
+          .map(pair => pair[0]);
+        for (const code of ordered) {
           if (countedHere(limit) >= limit.least) break;
           if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
           // (A course whose "one of" item is met already, by a cross-listed
@@ -1617,7 +1636,12 @@ function pickCourses(node, key) {
   // list; a group ("all of") is one option, taken whole.
   const options = node.items.flatMap(function (item) {
     if (item.type === "course") return item.code ? [[item.code]] : [];
-    if (item.type === "choose") return item.items.filter(c => c.type === "course" && c.code).map(c => [c.code]);
+    if (item.type === "choose") return item.items.flatMap(function (c) {
+      if (c.type === "course") return c.code ? [[c.code]] : [];
+      // (A series in a "one of": the series is one option, taken whole.)
+      if (c.type === "all" && c.items.every(d => d.type === "course" && d.code)) return [c.items.map(d => d.code)];
+      return [];
+    });
     if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? c.items[0].code : c.code)];
     return [];
   });
@@ -1676,18 +1700,59 @@ function pickCourses(node, key) {
 */
 function prerequisiteOrder(codes) {
   const inList = new Set(codes);
-  const seen = new Set();
+  // (A lecture and its lab that require each other, PHYSICS 7D and 7LD, are
+  // taken together: neither waits for the other.)
+  const needs = new Map(codes.map(code => [code, coursesIn(nodesById[code].requires)
+    .filter(c => inList.has(c) && c !== code && !coursesIn(nodesById[c].requires).includes(code))]));
+  // Each round takes, of the courses whose listed prerequisites are in the
+  // order, the one with the longest chain of the map's courses waiting on it
+  // (chainAfter); then by the map's column, then code. MSE 165A comes before
+  // MSE 165B, 165C and 189A (Fall, Winter, Spring, Fall), so it goes in
+  // before a course nothing waits on, and the chain starts early.
   const order = [];
-  function visit(code) {
-    if (seen.has(code)) return;
-    seen.add(code);
-    for (const need of coursesIn(nodesById[code].requires)) {
-      if (inList.has(need)) visit(need);
-    }
-    order.push(code);
+  const done = new Set();
+  const rank = (a, b) => (chainAfter(b) - chainAfter(a)) || (nodesById[a].column - nodesById[b].column) || bySortKey(a, b);
+  let left = codes.slice();
+  while (left.length) {
+    let ready = left.filter(code => needs.get(code).every(c => done.has(c)));
+    if (!ready.length) ready = left;        // (a loop: the map has none, but be safe)
+    const next = ready.sort(rank)[0];
+    order.push(next);
+    done.add(next);
+    left = left.filter(code => code !== next);
   }
-  codes.sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b)).forEach(visit);
   return order;
+}
+
+// The longest chain of courses on the map that need a course, one after
+// another (PHYSICS 7D: ENGRMAE 60, then 106, then 151A, then 151B: 4).
+// Counted over the whole map, not only the courses being placed, since the
+// courses that wait on it may be added later. Kept per map.
+let chainCache = { graph: null, lengths: new Map() };
+function chainAfter(code) {
+  if (chainCache.graph !== graph) {
+    const waiting = new Map();
+    Object.values(nodesById).forEach(function (node) {
+      coursesIn(node.requires).forEach(function (need) {
+        if (need === node.id) return;
+        if (!waiting.has(need)) waiting.set(need, []);
+        waiting.get(need).push(node.id);
+      });
+    });
+    chainCache = { graph: graph, lengths: new Map(), waiting: waiting };
+  }
+  const lengths = chainCache.lengths;
+  const waiting = chainCache.waiting;
+  function walk(c, trail) {
+    if (lengths.has(c)) return lengths.get(c);
+    if (trail.has(c)) return 0;
+    trail.add(c);
+    const n = (waiting.get(c) || []).reduce((most, next) => Math.max(most, 1 + walk(next, trail)), 0);
+    trail.delete(c);
+    lengths.set(c, n);
+    return n;
+  }
+  return walk(code, new Set());
 }
 
 // A safety pass: a course that still sits before a prerequisite placed

@@ -87,7 +87,7 @@ def with_slash_codes(node, catalog):
             parts = ["%s %s" % (s.strip(), number) for s in subjects.split("/")]
             if all(p in catalog for p in parts):
                 kept = {k: node[k] for k in ("label", "notes", "optional") if node.get(k)}
-                return dict({"type": "choose", "count": 1, "items": parts}, **kept)
+                return dict({"type": "choose", "count": 1, "items": [{"type": "course", "code": p} for p in parts]}, **kept)
         return node
     if node.get("type") == "range" and node.get("prefix"):
         return prefixed_range(node, catalog)
@@ -110,7 +110,7 @@ def prefixed_range(node, catalog):
                 node.get("from", 0) <= int(found.group(2)) <= node.get("to", -1) and code not in skip:
             codes.append(code)
     kept = {k: node[k] for k in ("label", "notes", "optional") if node.get(k)}
-    return dict({"type": "choose", "count": 1, "items": sorted(codes, key=shared.sort_key)}, **kept)
+    return dict({"type": "choose", "count": 1, "items": [{"type": "course", "code": c} for c in sorted(codes, key=shared.sort_key)]}, **kept)
 
 
 def main():

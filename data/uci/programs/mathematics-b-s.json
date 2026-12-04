@@ -192,6 +192,7 @@
       "type": "choose",
       "count": 5,
       "label": "B. Five additional four-unit MATH lecture courses numbered 100-189",
+      "notes": "Four-unit lecture courses only; a laboratory (MATH 105LA/LB, 107L, 184L) goes with its lecture and is not a course of its own.",
       "items": [
        {
         "type": "course",
@@ -205,22 +206,7 @@
        },
        {
         "type": "course",
-        "code": "MATH 105LA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 105LB",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 107L",
         "status": "active"
        },
        {
@@ -375,11 +361,6 @@
        },
        {
         "type": "course",
-        "code": "MATH 184L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH H140A",
         "status": "active"
        },
@@ -398,6 +379,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page: 'Five additional four-unit MATH lecture courses numbered 100-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses."
  ],
  "courses": [
   {
@@ -471,22 +455,7 @@
    "section": "Upper-Division Requirements (Pure Mathematics)"
   },
   {
-   "code": "MATH 105LA",
-   "status": "active",
-   "section": "Upper-Division Requirements (Pure Mathematics)"
-  },
-  {
-   "code": "MATH 105LB",
-   "status": "active",
-   "section": "Upper-Division Requirements (Pure Mathematics)"
-  },
-  {
    "code": "MATH 107",
-   "status": "active",
-   "section": "Upper-Division Requirements (Pure Mathematics)"
-  },
-  {
-   "code": "MATH 107L",
    "status": "active",
    "section": "Upper-Division Requirements (Pure Mathematics)"
   },
@@ -677,11 +646,6 @@
   },
   {
    "code": "MATH 184",
-   "status": "active",
-   "section": "Upper-Division Requirements (Pure Mathematics)"
-  },
-  {
-   "code": "MATH 184L",
    "status": "active",
    "section": "Upper-Division Requirements (Pure Mathematics)"
   },

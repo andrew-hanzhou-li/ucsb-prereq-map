@@ -365,13 +365,18 @@
      {
       "type": "choose",
       "count": 3,
-      "notes": "Requires four courses, at least one course each from three of the four options; the fourth course may come from any of the options.",
+      "label": "One course each from three of the four options",
       "items": [
        {
-        "type": "course",
-        "code": "ENGRCEE 123",
-        "status": "active",
-        "label": "Option 1"
+        "type": "all",
+        "label": "Option 1",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENGRCEE 123",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -470,10 +475,100 @@
         ]
        }
       ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Fourth course from any option",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENGRCEE 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 151B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 178",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: requires four courses, at least one course each from three of the four options (the fourth may come from any)."
  ],
  "courses": [
   {

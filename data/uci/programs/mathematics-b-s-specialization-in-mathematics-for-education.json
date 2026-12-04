@@ -166,6 +166,7 @@
       "type": "choose",
       "count": 2,
       "label": "Two additional four-unit MATH courses numbered 100-189",
+      "notes": "Four-unit courses only; laboratories do not count as courses.",
       "items": [
        {
         "type": "course",
@@ -174,17 +175,7 @@
        },
        {
         "type": "course",
-        "code": "MATH 105LB",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 107L",
         "status": "active"
        },
        {
@@ -366,6 +357,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "Page: 'Plus two additional four-unit MATH courses numbered 100-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses."
+ ],
  "courses": [
   {
    "code": "MATH 2A",
@@ -428,17 +422,7 @@
    "section": "C. Specialization courses"
   },
   {
-   "code": "MATH 105LB",
-   "status": "active",
-   "section": "C. Specialization courses"
-  },
-  {
    "code": "MATH 107",
-   "status": "active",
-   "section": "C. Specialization courses"
-  },
-  {
-   "code": "MATH 107L",
    "status": "active",
    "section": "C. Specialization courses"
   },

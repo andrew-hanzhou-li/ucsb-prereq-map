@@ -43,7 +43,37 @@
       "type": "choose",
       "count": 5,
       "label": "B. Five SOCIOL courses",
-      "notes": "No more than two may be lower-division (SOCIOL 2-79); upper-division courses are SOCIOL 112-199 (page also lists 121-179). Cannot count SOCIOL 2 or SOCIOL 3 if used to complete section A.",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "SOCIOL 2",
+         "SOCIOL 3",
+         "SOCIOL 10A",
+         "SOCIOL 10B",
+         "SOCIOL 10C",
+         "SOCIOL 19",
+         "SOCIOL 29",
+         "SOCIOL 31",
+         "SOCIOL 39",
+         "SOCIOL 41",
+         "SOCIOL 43",
+         "SOCIOL 44",
+         "SOCIOL 51",
+         "SOCIOL 52",
+         "SOCIOL 56",
+         "SOCIOL 59",
+         "SOCIOL 62",
+         "SOCIOL 63",
+         "SOCIOL 64",
+         "SOCIOL 68",
+         "SOCIOL 68A",
+         "SOCIOL 69",
+         "SOCIOL 79"
+        ]
+       }
+      ],
+      "notes": "No more than two may be lower-division (SOCIOL 2-79). Upper-division is SOCIOL 112-199. Cannot count SOCIOL 2 or SOCIOL 3 if used for section A.",
       "items": [
        {
         "type": "course",
@@ -450,6 +480,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: select five SOCIOL courses, no more than two lower-division (SOCIOL 2-79), upper-division SOCIOL 112-199 (so SOCIOL 110 is not listed)."
  ],
  "courses": [
   {

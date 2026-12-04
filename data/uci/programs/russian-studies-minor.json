@@ -36,7 +36,18 @@
       "type": "units",
       "units": 16,
       "label": "Upper-division courses",
-      "notes": "A maximum of four units may be chosen from courses devoted in part to Russian themes: HISTORY 114, HISTORY 126B, and POL SCI 142D.",
+      "limits": [
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "HISTORY 114",
+         "HISTORY 126B",
+         "POL SCI 142D"
+        ]
+       }
+      ],
+      "notes": "A maximum of four units may be chosen from HISTORY 114, HISTORY 126B and POL SCI 142D (courses devoted in part to Russian themes).",
       "items": [
        {
         "type": "course",
@@ -70,12 +81,30 @@
         "code": "POL SCI 159",
         "status": "active",
         "notes": "Special Topics in Comparative Politics, when topics are related to Russia"
+       },
+       {
+        "type": "course",
+        "code": "HISTORY 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HISTORY 126B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POL SCI 142D",
+        "status": "active"
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says sixteen units of upper-division courses; a maximum of four units may come from HISTORY 114, HISTORY 126B and POL SCI 142D."
  ],
  "courses": [
   {
@@ -84,7 +113,22 @@
    "section": "Requirements for the minor"
   },
   {
+   "code": "HISTORY 114",
+   "status": "active",
+   "section": "Requirements for the minor"
+  },
+  {
+   "code": "HISTORY 126B",
+   "status": "active",
+   "section": "Requirements for the minor"
+  },
+  {
    "code": "HISTORY 190",
+   "status": "active",
+   "section": "Requirements for the minor"
+  },
+  {
+   "code": "POL SCI 142D",
    "status": "active",
    "section": "Requirements for the minor"
   },
