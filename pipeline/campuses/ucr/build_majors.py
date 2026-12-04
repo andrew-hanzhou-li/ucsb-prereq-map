@@ -89,6 +89,11 @@ def catalog_code(code, catalog, topics, aliases):
         if number.startswith("0" * zeros) and re.match(r"^\d+[A-Z]+$", number) and \
                 "%s %s" % (subject, number[zeros:]) in catalog:
             return "%s %s" % (subject, number[zeros:])
+    # "TFDP 198" for the internship TFDP 198I, when the catalog has no
+    # other course of that number with a letter.
+    lettered = [c for c in catalog if re.fullmatch(re.escape(code) + r"[A-Z]", c)]
+    if len(lettered) == 1 and lettered[0].endswith("I"):
+        return lettered[0]
     return aliases.get(code, code)
 
 
