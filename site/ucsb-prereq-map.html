@@ -1122,7 +1122,7 @@ const CAMPUSES = [
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "later" },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsb", name: "UC Santa Barbara", short: "Santa Barbara", terms: "Quarters", status: "ready" },
-  { id: "ucsc", name: "UC Santa Cruz", short: "Santa Cruz", terms: "Quarters", status: "later" },
+  { id: "ucsc", name: "UC Santa Cruz", short: "Santa Cruz", terms: "Quarters", status: "ready", hasData: true },
 ];
 
 // What differs between campuses in the site's words and links.
@@ -1134,6 +1134,8 @@ const CAMPUSES = [
 //                 majors, plus a course map for each department
 //   examples      [address, name] for the front page's "For example"
 //   transcript    the student record the transcript reader understands (none: no reader)
+//   termCap       the most units a new plan puts in one term (16 when not given;
+//                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
   ucsb: {
     catalog: "UCSB General Catalog", catalogHome: "https://catalog.ucsb.edu/",
@@ -1175,10 +1177,22 @@ const CAMPUS_DETAILS = {
     examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
                ["psychology-ab", "Psychology (A.B.)"]],
   },
+  ucsc: {
+    catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101", termCap: 19,
+    examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
+               ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
+  },
 };
 
 function campusDetails() {
   return CAMPUS_DETAILS[CAMPUS] || CAMPUS_DETAILS.ucsb;
+}
+
+// The most units a new plan puts in one term.
+function defaultTermCap() {
+  return campusDetails().termCap || 16;
 }
 
 // "This course in the UCSB General Catalog", linked. `url` is the course's
@@ -1497,7 +1511,7 @@ function emptyPlan() {
     years: 4,
     startYear: defaultStartYear(),
     summer: false,
-    cap: 16,            // most units to place in one quarter
+    cap: defaultTermCap(),   // most units to place in one term (campus.js)
     placed: {},
     units: {},
     grades: {},
@@ -3854,7 +3868,7 @@ creditEl.box.addEventListener("click", function (event) {
     2. the course is usually offered that quarter. The catalog lists this for
        only about 115 courses; the rest are assumed Fall, Winter and Spring.
        Summer is used only if "Plan summer quarters" is ticked.
-    3. the quarter stays under the unit cap (16 by default).
+    3. the quarter stays under the unit cap (16 by default; 19 at Santa Cruz).
   So ECON 1 -> Fall, ECON 2 (needs ECON 1) -> Winter, ECON 10A -> Spring.
 
   The catalog has no sample four-year plans in its data, and there's no
@@ -4216,28 +4230,57 @@ function firstOpenIndex() {
   its earliest year (placementYear), and the quarter stays under the unit
   cap. null if no quarter in the plan fits.
 */
-function earliestSlot(code, fromIndex) {
+function earliestSlot(code, fromIndex, partners) {
   const slots = planSlots();
-  const units = unitsOf(code);
-  const requires = courseInfo(code).requires;
-  const firstYear = placementYear(code);
+  const together = [code].concat(partners || []);
+  const units = together.reduce((sum, c) => sum + unitsOf(c), 0);
   for (let i = Math.max(fromIndex || 0, firstOpenIndex()); i < slots.length; i++) {
-    if (slots[i].year < firstYear) continue;
-    if (!offeredIn(code, slots[i].q)) continue;
+    if (together.some(c => slots[i].year < placementYear(c) || !offeredIn(c, slots[i].q))) continue;
     if (quarterUnits(slots[i].id, code) + units > plan.cap) continue;
-    if (!metAt(requires, i, code, true)) continue;
+    if (!together.every(c => metAt(courseInfo(c).requires, i, c, true))) continue;
     return slots[i].id;
   }
   return null;
+}
+
+/*
+  Courses that must be taken with this one, and that need it in turn: PHYS
+  5B requires concurrent PHYS 5M, and PHYS 5M requires concurrent PHYS 5B.
+  Placed one at a time, each waits for the other and the pair drifts later
+  each time the plan is repaired; so they are placed together.
+*/
+function concurrentPartners(code) {
+  const partners = [];
+  (function walk(node) {
+    if (!node) return;
+    if (node.type === "and") return node.items.forEach(walk);
+    if (node.type !== "course" || !node.concurrent || node.code === code || inPlanOrDone(node.code)) return;
+    if (!nodesById[node.code] && !courseInfo(node.code).title) return;
+    const back = courseInfo(node.code).requires;
+    let mutual = false;
+    (function find(n) {
+      if (!n || mutual) return;
+      if (n.type === "course") { if (n.code === code && n.concurrent) mutual = true; return; }
+      if (n.type === "and") n.items.forEach(find);
+    })(back);
+    if (mutual) partners.push(node.code);
+  })(courseInfo(code).requires);
+  return partners;
 }
 
 // Put a course in its earliest quarter, adding years if the plan is full.
 // Returns the quarter, or null.
 function placeCourse(code) {
   const yearsBefore = plan.years;
-  let slot = earliestSlot(code);
+  let partners = concurrentPartners(code);
+  let slot = earliestSlot(code, 0, partners);
   while (!slot && plan.years + plan.firstYear - 1 < MAX_YEARS) {
     plan.years += 1;
+    slot = earliestSlot(code, 0, partners);
+  }
+  if (!slot && partners.length) {
+    // (The pair fits nowhere together: the course goes on its own.)
+    partners = [];
     slot = earliestSlot(code);
   }
   if (!slot) {
@@ -4246,11 +4289,13 @@ function placeCourse(code) {
     plan.years = yearsBefore;
     return null;
   }
-  plan.placed[code] = slot;
-  delete (plan.auto || {})[code];          // auto-fill marks its own afterwards
-  const info = courseInfo(code);
-  plan.info = plan.info || {};
-  plan.info[code] = { title: info.title, units: info.units, offered: info.offered };
+  [code].concat(partners).forEach(c => {
+    plan.placed[c] = slot;
+    delete (plan.auto || {})[c];           // auto-fill marks its own afterwards
+    const info = courseInfo(c);
+    plan.info = plan.info || {};
+    plan.info[c] = { title: info.title, units: info.units, offered: info.offered };
+  });
   return slot;
 }
 
@@ -5151,14 +5196,35 @@ function autoFill(quiet) {
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
       const needs = new Set(requiredNeeds);
+      const mayNeed = [];
       for (const [other, option] of choices) {
-        if (other !== set) option.forEach(code => requiredBefore(code).forEach(c => needs.add(c)));
+        if (other !== set) option.forEach(code => {
+          requiredBefore(code).forEach(c => needs.add(c));
+          const named = anyCourses(nodesById[code] && nodesById[code].requires);
+          if (named.length) mayNeed.push(new Set(named));
+        });
       }
       // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
-      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.)
+      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.
+      // Then the one that more of the chosen courses name in their requisites:
+      // Santa Cruz's PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins
+      // over MATH 11.)
       const score = option => option.filter(code => needs.has(code)).length;
-      const fits = set.options.filter(option => option !== choices.get(set) && score(option) > score(choices.get(set)))
-        .sort((a, b) => score(b) - score(a))[0];
+      // (Only when it serves every course the other option serves, and more;
+      // and never an honors option over a regular one: UCSD's MATH 31AH-CH is
+      // named beside the regular series everywhere, and alone by a few courses.)
+      const serves = option => mayNeed.map(named => option.some(code => named.has(code)));
+      const honorsIn = option => option.filter(code => /honors/i.test((nodesById[code] || {}).title || "")).length;
+      const maybe = (a, b) => {
+        if (honorsIn(a) !== honorsIn(b)) return 0;
+        const sa = serves(a), sb = serves(b);
+        if (sa.every((x, i) => x || !sb[i]) && sa.some((x, i) => x && !sb[i])) return 1;
+        if (sb.every((x, i) => x || !sa[i]) && sb.some((x, i) => x && !sa[i])) return -1;
+        return 0;
+      };
+      const better = (a, b) => score(a) - score(b) || maybe(a, b);
+      const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0)
+        .sort((a, b) => better(b, a))[0];
       // (An option the student already started stays.)
       if (fits && !choices.get(set).some(code => inPlanOrDone(code))) choices.set(set, fits);
     }
@@ -5338,6 +5404,13 @@ function autoFill(quiet) {
   each course once first).
 */
 // The courses a requisite tree needs outright (not one option of a "one of").
+// Every course a requisite names, in "and" or "or" parts.
+function anyCourses(node) {
+  if (!node) return [];
+  if (node.type === "course") return [node.code];
+  return (node.items || []).flatMap(anyCourses);
+}
+
 function andCourses(node) {
   if (!node) return [];
   if (node.type === "course") return [node.code];
@@ -5639,7 +5712,7 @@ function unpackPlan(text) {
       years: Math.min(MAX_YEARS, Math.max(1, Number(data.y) || 4)),
       startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
       summer: Boolean(data.u),
-      cap: Number(data.c) || 16,
+      cap: Number(data.c) || defaultTermCap(),
       placed: placed,
       units: units,
       // (A third entry is a repeated course: [key, slot, "MUS A 42"].)
