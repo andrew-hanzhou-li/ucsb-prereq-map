@@ -4,7 +4,8 @@ output, or data/ucsc/section_choices.json) before they are merged.
 
     python pipeline/campuses/ucsc/check_fixes.py <file.json>
 
-For each program: its file exists; each "replace" names a section the file
+For each program (its file as build_majors.py --unfixed writes it, when
+that has been run; otherwise the file in data/ucsc/programs): its file exists; each "replace" names a section the file
 has (unless "new": true) and, with a label, a group found by that label (a
 label not found in an "all" section would ADD the node: reported, so that a
 mistyped label doesn't double a group); each node passes the checks of
@@ -40,7 +41,11 @@ def main():
     fixes = data.get("fixes") or data.get("programs") or {}
     problems = []
     for stem, spec in fixes.items():
-        path = os.path.join(ROOT, "data", "ucsc", "programs", stem + ".json")
+        # (The file without the hand fixes, when build_majors.py --unfixed made it:
+        # a fix applies to that, not to the file a fix already changed.)
+        path = os.path.join(ROOT, "data", "ucsc", "raw", "unfixed", stem + ".json")
+        if not os.path.exists(path):
+            path = os.path.join(ROOT, "data", "ucsc", "programs", stem + ".json")
         if not os.path.exists(path):
             problems.append("%s: no such program file" % stem)
             continue

@@ -1,7 +1,7 @@
 """
 build_majors.py (UC Santa Cruz): one file per bachelor's degree and minor.
 
-    python pipeline/campuses/ucsc/build_majors.py
+    python pipeline/campuses/ucsc/build_majors.py [--unfixed]
 
 Reads   data/ucsc/raw/programs/*.html          (from fetch.py)
         data/ucsc/raw_courses.json             (from extract.py)
@@ -57,6 +57,9 @@ TRANSLATED = os.path.join("data", "ucsc", "majors_translated.json")
 SECTION_CHOICES = os.path.join("data", "ucsc", "section_choices.json")
 PROSE_OUT = os.path.join("data", "ucsc", "majors_prose.json")
 OUTPUT_DIR = os.path.join("data", "ucsc", "programs")
+# (--unfixed: the files without the hand fixes, for check_fixes.py, which
+# checks a fix against the file it applies to.)
+UNFIXED_DIR = os.path.join("data", "ucsc", "raw", "unfixed")
 CATALOG_YEAR = "2026-27"
 
 
@@ -664,17 +667,19 @@ def main():
         for entry in hand.values():
             if entry["node"].get("type") in ("choose", "units"):
                 entry["node"]["_translated"] = True
+    unfixed = "--unfixed" in sys.argv
+    output_dir = UNFIXED_DIR if unfixed else OUTPUT_DIR
     choices = {}
-    if os.path.exists(SECTION_CHOICES):
+    if os.path.exists(SECTION_CHOICES) and not unfixed:
         with open(SECTION_CHOICES, encoding="utf-8") as f:
             choices = json.load(f)["programs"]
     with_section_choices = davis.berkeley_corrections()
     TWINS.update(twins_of(catalog))
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    for old in os.listdir(OUTPUT_DIR):
+    os.makedirs(output_dir, exist_ok=True)
+    for old in os.listdir(output_dir):
         if old.endswith(".json"):
-            os.remove(os.path.join(OUTPUT_DIR, old))
+            os.remove(os.path.join(output_dir, old))
 
     index, prose, misses, skipped = [], [], [], []
     for name in sorted(os.listdir(RAW_DIR)):
@@ -744,13 +749,14 @@ def main():
                 "courses": len(statuses), "inactive": statuses.count("inactive"), "unresolved": 0,
             }
             index.append(entry)
-            with open(os.path.join(OUTPUT_DIR, entry["file"]), "w", encoding="utf-8") as f:
+            with open(os.path.join(output_dir, entry["file"]), "w", encoding="utf-8") as f:
                 json.dump(result, f, indent=1, ensure_ascii=False)
 
-    with open(PROSE_OUT, "w", encoding="utf-8") as f:
-        json.dump(misses, f, indent=1, ensure_ascii=False)
+    if not unfixed:
+        with open(PROSE_OUT, "w", encoding="utf-8") as f:
+            json.dump(misses, f, indent=1, ensure_ascii=False)
     index.sort(key=lambda e: e["name"])
-    with open(os.path.join(OUTPUT_DIR, "index.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(output_dir, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"catalog_year": CATALOG_YEAR, "majors": index}, f, indent=1, ensure_ascii=False)
     for kind in ("major", "minor"):
         print("%ss written: %d" % (kind.capitalize(), sum(1 for e in index if e["kind"] == kind)))
