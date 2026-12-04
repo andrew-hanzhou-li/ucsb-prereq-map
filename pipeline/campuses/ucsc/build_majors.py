@@ -539,6 +539,16 @@ def options_node(options, kinds):
 # 4. Blocks -> sections
 # ---------------------------------------------------------------------------
 
+def with_shared_groups(node):
+    """The same for a DC or comprehensive group inside a section
+    ("Disciplinary Communication (DC) Requirement" under Electrical
+    Engineering's "Course Requirements")."""
+    if SHARED_SECTIONS.search(node.get("label") or "") and node.get("type") != "course":
+        node["may_share"] = True
+    for item in node.get("items") or []:
+        with_shared_groups(item)
+
+
 def without_single_option_choices(node):
     """A choice of N over a single option can't be met when N > 1; it comes
     from a sentence translated inside a choice ("CHOOSE 3 of" one group of
@@ -709,6 +719,7 @@ def main():
             for section in result["sections"]:
                 if SHARED_SECTIONS.search(section["name"]):
                     section["requirement"]["may_share"] = True
+                with_shared_groups(section["requirement"])
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]

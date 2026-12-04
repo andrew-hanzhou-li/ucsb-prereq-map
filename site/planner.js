@@ -17,7 +17,7 @@
     2. the course is usually offered that quarter. The catalog lists this for
        only about 115 courses; the rest are assumed Fall, Winter and Spring.
        Summer is used only if "Plan summer quarters" is ticked.
-    3. the quarter stays under the unit cap (16 by default).
+    3. the quarter stays under the unit cap (16 by default; 19 at Santa Cruz).
   So ECON 1 -> Fall, ECON 2 (needs ECON 1) -> Winter, ECON 10A -> Spring.
 
   The catalog has no sample four-year plans in its data, and there's no
@@ -379,28 +379,57 @@ function firstOpenIndex() {
   its earliest year (placementYear), and the quarter stays under the unit
   cap. null if no quarter in the plan fits.
 */
-function earliestSlot(code, fromIndex) {
+function earliestSlot(code, fromIndex, partners) {
   const slots = planSlots();
-  const units = unitsOf(code);
-  const requires = courseInfo(code).requires;
-  const firstYear = placementYear(code);
+  const together = [code].concat(partners || []);
+  const units = together.reduce((sum, c) => sum + unitsOf(c), 0);
   for (let i = Math.max(fromIndex || 0, firstOpenIndex()); i < slots.length; i++) {
-    if (slots[i].year < firstYear) continue;
-    if (!offeredIn(code, slots[i].q)) continue;
+    if (together.some(c => slots[i].year < placementYear(c) || !offeredIn(c, slots[i].q))) continue;
     if (quarterUnits(slots[i].id, code) + units > plan.cap) continue;
-    if (!metAt(requires, i, code, true)) continue;
+    if (!together.every(c => metAt(courseInfo(c).requires, i, c, true))) continue;
     return slots[i].id;
   }
   return null;
+}
+
+/*
+  Courses that must be taken with this one, and that need it in turn: PHYS
+  5B requires concurrent PHYS 5M, and PHYS 5M requires concurrent PHYS 5B.
+  Placed one at a time, each waits for the other and the pair drifts later
+  each time the plan is repaired; so they are placed together.
+*/
+function concurrentPartners(code) {
+  const partners = [];
+  (function walk(node) {
+    if (!node) return;
+    if (node.type === "and") return node.items.forEach(walk);
+    if (node.type !== "course" || !node.concurrent || node.code === code || inPlanOrDone(node.code)) return;
+    if (!nodesById[node.code] && !courseInfo(node.code).title) return;
+    const back = courseInfo(node.code).requires;
+    let mutual = false;
+    (function find(n) {
+      if (!n || mutual) return;
+      if (n.type === "course") { if (n.code === code && n.concurrent) mutual = true; return; }
+      if (n.type === "and") n.items.forEach(find);
+    })(back);
+    if (mutual) partners.push(node.code);
+  })(courseInfo(code).requires);
+  return partners;
 }
 
 // Put a course in its earliest quarter, adding years if the plan is full.
 // Returns the quarter, or null.
 function placeCourse(code) {
   const yearsBefore = plan.years;
-  let slot = earliestSlot(code);
+  let partners = concurrentPartners(code);
+  let slot = earliestSlot(code, 0, partners);
   while (!slot && plan.years + plan.firstYear - 1 < MAX_YEARS) {
     plan.years += 1;
+    slot = earliestSlot(code, 0, partners);
+  }
+  if (!slot && partners.length) {
+    // (The pair fits nowhere together: the course goes on its own.)
+    partners = [];
     slot = earliestSlot(code);
   }
   if (!slot) {
@@ -409,11 +438,13 @@ function placeCourse(code) {
     plan.years = yearsBefore;
     return null;
   }
-  plan.placed[code] = slot;
-  delete (plan.auto || {})[code];          // auto-fill marks its own afterwards
-  const info = courseInfo(code);
-  plan.info = plan.info || {};
-  plan.info[code] = { title: info.title, units: info.units, offered: info.offered };
+  [code].concat(partners).forEach(c => {
+    plan.placed[c] = slot;
+    delete (plan.auto || {})[c];           // auto-fill marks its own afterwards
+    const info = courseInfo(c);
+    plan.info = plan.info || {};
+    plan.info[c] = { title: info.title, units: info.units, offered: info.offered };
+  });
   return slot;
 }
 
@@ -1817,7 +1848,7 @@ function unpackPlan(text) {
       years: Math.min(MAX_YEARS, Math.max(1, Number(data.y) || 4)),
       startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
       summer: Boolean(data.u),
-      cap: Number(data.c) || 16,
+      cap: Number(data.c) || defaultTermCap(),
       placed: placed,
       units: units,
       // (A third entry is a repeated course: [key, slot, "MUS A 42"].)

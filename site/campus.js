@@ -50,6 +50,8 @@ const CAMPUSES = [
 //                 majors, plus a course map for each department
 //   examples      [address, name] for the front page's "For example"
 //   transcript    the student record the transcript reader understands (none: no reader)
+//   termCap       the most units a new plan puts in one term (16 when not given;
+//                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
   ucsb: {
     catalog: "UCSB General Catalog", catalogHome: "https://catalog.ucsb.edu/",
@@ -94,7 +96,7 @@ const CAMPUS_DETAILS = {
   ucsc: {
     catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
     courseUrl: null,
-    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101",
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101", termCap: 19,
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
   },
@@ -102,6 +104,11 @@ const CAMPUS_DETAILS = {
 
 function campusDetails() {
   return CAMPUS_DETAILS[CAMPUS] || CAMPUS_DETAILS.ucsb;
+}
+
+// The most units a new plan puts in one term.
+function defaultTermCap() {
+  return campusDetails().termCap || 16;
 }
 
 // "This course in the UCSB General Catalog", linked. `url` is the course's

@@ -114,7 +114,7 @@ function emptyPlan() {
     years: 4,
     startYear: defaultStartYear(),
     summer: false,
-    cap: 16,            // most units to place in one quarter
+    cap: defaultTermCap(),   // most units to place in one term (campus.js)
     placed: {},
     units: {},
     grades: {},
