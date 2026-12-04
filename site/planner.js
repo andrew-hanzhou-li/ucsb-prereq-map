@@ -1357,11 +1357,18 @@ function autoFill(quiet) {
       // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.
       // Then the one that more of the chosen courses name in their requisites:
       // Santa Cruz's PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins
-      // over MATH 11. Courses count, not names: UCSD's upper-division math names
-      // "MATH 20C or 31BH", which both calculus series give.)
+      // over MATH 11.)
       const score = option => option.filter(code => needs.has(code)).length;
-      const maybe = option => mayNeed.filter(named => option.some(code => named.has(code))).length;
-      const better = (a, b) => score(a) - score(b) || maybe(a) - maybe(b);
+      // (Only when it serves every course the other option serves, and more:
+      // UCSD's MATH 31AH-CH is named alone by a few honors-track courses.)
+      const serves = option => mayNeed.map(named => option.some(code => named.has(code)));
+      const maybe = (a, b) => {
+        const sa = serves(a), sb = serves(b);
+        if (sa.every((x, i) => x || !sb[i]) && sa.some((x, i) => x && !sb[i])) return 1;
+        if (sb.every((x, i) => x || !sa[i]) && sb.some((x, i) => x && !sa[i])) return -1;
+        return 0;
+      };
+      const better = (a, b) => score(a) - score(b) || maybe(a, b);
       const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0)
         .sort((a, b) => better(b, a))[0];
       // (An option the student already started stays.)
