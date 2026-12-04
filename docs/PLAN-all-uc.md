@@ -347,4 +347,4 @@ Sources: the 2026-27 General Catalogue (catalogue.uci.edu, CourseLeaf). It refus
   - a course pushed past the regular years moves back when a course in an earlier quarter of its season can move later, pulling its prerequisites back first, up to four deep (Riverside's CS 168, Irvine's CHEM 145A);
   - an option of a "one of" that the student planned or did counts over a retired option beside it;
   - a required course brings its outright prerequisites even when they were options of a list that Auto-fill chose another course for (Irvine's DANCE 163 before DANCE 164).
-  Sweep: SWEEP_PLACEHOLDER
+  Sweep (`sweep_s20_*`): all 148 Irvine majors complete; 1 late (Computer Engineering, above); 1 flagged (Dance B.F.A. Performance: DANCE 156A wants DANCE 155C, in a technique choice the page leaves unclear). Against the sweeps before these changes (`sweep_s17_*`), no campus has a new short, flagged or late major. Late plans went down at UCLA (2 to 1), Berkeley (3 to 1), Davis (1 to 0) and Riverside (11 to 9). Flagged went down at UCSD (9 to 8) and UCLA (6 to 4).

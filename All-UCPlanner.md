@@ -23,7 +23,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
 | Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
-| Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | IRVINE_SWEEP |
+| Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | 148/148 (1 late: Computer Engineering's Fall-only chain) |
 | Merced | "later" in `site/campus.js` | not started | | |
 
 Remaining campus:
@@ -105,7 +105,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1653 checks as of 2026-12-04 (Riverside)
+python3 tests/test_site.py 8765          # 1659 checks as of 2026-12-04 (Irvine)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
@@ -264,7 +264,7 @@ python3 pipeline/build_graph.py --campus uci
 - `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go.
 - `metAt()`: an option of a "one of" that is planned or done counts over a retired option beside it (narrower than the reverted 8b change).
 - Auto-fill's missing-prerequisite step adds a required course's outright prerequisites even when they were skipped options of a list (DANCE 163 for DANCE 164).
-- **Check:** SWEEP_CHECK
+- **Check:** sweeps `sweep_s20_*` against `sweep_s17_*`: no new short, flagged or late major on any campus; late down at UCLA (2 to 1), Berkeley (3 to 1), Davis (1 to 0), Riverside (11 to 9); flagged down at UCSD (9 to 8), UCLA (6 to 4).
 
 ## 9. Earlier campuses: short notes
 
