@@ -106,56 +106,57 @@
       "label": "Biological Science"
      },
      {
-      "type": "choose",
-      "count": 2,
+      "type": "all",
+      "label": "Chemistry; choose 002 series & 008 series or 118 series",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 002A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 002B",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "CHE 002A",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 008A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 008B",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "CHE 002B",
+        "status": "active"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Organic chemistry series",
         "items": [
          {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 008A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 008B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 118A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "all",
@@ -758,7 +759,8 @@
  ],
  "overrides_applied": [
   "The page says 'Mathematics; choose a series' (MAT 016, 017, 019 or 021 pair) and then 'Choose one' of PLS 120 or STA 100; the series are alternatives, not all required.",
-  "The page gives three lists, one per specialization group, each 'must take two from the following list'; only one list applies to a student."
+  "The page gives three lists, one per specialization group, each 'must take two from the following list'; only one list applies to a student.",
+  "The page lists CHE 002A & 002B, then AND CHE 008A & 008B, OR CHE 118A & 118B (16-18 units): the 002 series is required plus one organic series; the outline allowed any two of the three pairs."
  ],
  "courses": [
   {

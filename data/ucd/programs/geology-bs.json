@@ -1104,75 +1104,31 @@
       "label": "Upper Division Electives"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Capstone",
+      "notes": "Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses with the consent of the thesis advisor and an undergraduate advisor. The decision to undertake a thesis in lieu of a summer field course must be declared by the end of the spring term of a student's junior year.",
       "items": [
        {
+        "type": "course",
+        "code": "EPS 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 110C",
+        "status": "active"
+       },
+       {
         "type": "choose",
-        "count": 2,
+        "count": 1,
+        "label": "Senior thesis (counts as one course)",
         "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "EPS 110A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS 110A",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "EPS 110B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS 110B",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "EPS 110C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EPS 110C",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "EPS 194A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GEL 194B",
-            "status": "inactive"
-           }
-          ]
-         },
          {
           "type": "all",
           "items": [
@@ -1193,21 +1149,6 @@
           "items": [
            {
             "type": "course",
-            "code": "GEL 194HA",
-            "status": "inactive"
-           },
-           {
-            "type": "course",
-            "code": "GEL 194HB",
-            "status": "inactive"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
             "code": "EPS 194HA",
             "status": "active"
            },
@@ -1220,13 +1161,14 @@
          }
         ]
        }
-      ],
-      "label": "Capstone",
-      "notes": "Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses with the consent of the thesis advisor and an undergraduate advisor. The decision to undertake a thesis in lieu of a summer field course must be declared by the end of the spring term of a student’s junior year."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses'."
  ],
  "courses": [
   {
@@ -1646,11 +1588,6 @@
   },
   {
    "code": "GEL 192",
-   "status": "inactive",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "GEL 194B",
    "status": "inactive",
    "section": "Depth Subject Matter"
   },

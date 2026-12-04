@@ -155,77 +155,26 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Mathematics",
+      "notes": "Choose MAT 017 series or MAT 021 series.",
       "items": [
        {
         "type": "all",
         "items": [
          {
-          "count": 1,
-          "label": "MAT 017 series or MAT 021 series",
-          "type": "choose",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "MAT 017A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MAT 017B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MAT 017C",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "MAT 021A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MAT 021B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MAT 021C",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose MAT 017 series or MAT 021 series:"
+          "type": "course",
+          "code": "MAT 017A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 017A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 017B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 017C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MAT 017B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 017C",
+          "status": "active"
          }
         ]
        },
@@ -249,8 +198,7 @@
          }
         ]
        }
-      ],
-      "label": "Mathematics"
+      ]
      },
      {
       "type": "all",
@@ -607,7 +555,8 @@
  ],
  "overrides_applied": [
   "The page asks for 'Choose CHE 002 series or CHE 004 series' and 'Choose CHE 008 series or CHE 118 series'; the file mixes the series so one organic series alone, or three series together, is demanded.",
-  "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone."
+  "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone.",
+  "The page says 'Choose MAT 017 series or MAT 021 series'; the file nested the choice twice."
  ],
  "courses": [
   {

@@ -603,9 +603,9 @@
          },
          {
           "type": "units",
-          "units": 12,
+          "units": 14,
           "label": "Approved Major Electives",
-          "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework; each course may be used for only one requirement. 3-unit core courses need extra elective units.",
+          "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework; each course may be used for only one requirement. 3-unit core courses need extra elective units. The page's unit column for this group is 14 (Depth subtotal 49-51).",
           "items": [
            {
             "type": "course",
@@ -1325,7 +1325,9 @@
             ]
            },
            {
-            "type": "all",
+            "type": "choose",
+            "count": 1,
+            "label": "Option 2",
             "items": [
              {
               "type": "course",
@@ -1333,20 +1335,14 @@
               "status": "active"
              },
              {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "BIO 002",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "BIO 003",
-                "status": "active"
-               }
-              ]
+              "type": "course",
+              "code": "BIO 002",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIO 003",
+              "status": "active"
              }
             ]
            },
@@ -2182,7 +2178,7 @@
   }
  ],
  "overrides_applied": [
-  "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required."
+  "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required. Biological Emphasis electives are 14 units on the page (not 12). Quantitative Biology Option 2 is BIO 001 OR (if prerequisites are met) BIO 002 or BIO 003, one course, not BIO 001 plus another."
  ],
  "courses": [
   {

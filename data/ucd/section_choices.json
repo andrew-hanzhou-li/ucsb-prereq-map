@@ -3032,6 +3032,79 @@
       "notes": "Taken in consecutive quarters (Winter and Spring of the final year)."
      },
      "why": "The page says 'Senior Design Capstone; choose (1) series' (8 units); the file requires all three series."
+    },
+    {
+     "section": "Upper Division Required Courses",
+     "label": "Restricted Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "course",
+        "code": "ENG 188"
+       },
+       {
+        "type": "course",
+        "code": "EMS 180"
+       },
+       {
+        "type": "course",
+        "code": "EMS 182"
+       },
+       {
+        "type": "course",
+        "code": "EME 134"
+       },
+       {
+        "type": "course",
+        "code": "EME 152"
+       },
+       {
+        "type": "course",
+        "code": "EME 161"
+       },
+       {
+        "type": "course",
+        "code": "EME 163"
+       },
+       {
+        "type": "course",
+        "code": "EME 164"
+       },
+       {
+        "type": "course",
+        "code": "ENG 122"
+       },
+       {
+        "type": "course",
+        "code": "EME 121"
+       },
+       {
+        "type": "course",
+        "code": "EME 139"
+       },
+       {
+        "type": "course",
+        "code": "EME 150B"
+       },
+       {
+        "type": "course",
+        "code": "EME 151"
+       },
+       {
+        "type": "course",
+        "code": "EME 154"
+       },
+       {
+        "type": "course",
+        "code": "EME 171"
+       }
+      ],
+      "label": "Restricted Electives",
+      "notes": "EME 121, EME 139, EME 150B, EME 151, EME 154, EME 171 and ENG 122 may also be chosen if not used to satisfy other degree requirements."
+     },
+     "why": "The page's Restricted Electives (choose two, footnote 1) says 'Students may also choose from EME 121, EME 139, EME 150B, EME 151, EME 154, EME 171, ENG 122 if these courses are not used in satisfaction of other degree requirements.'"
     }
    ]
   },
@@ -4132,7 +4205,8 @@
           "code": "BIS 105"
          }
         ],
-        "label": "1) Genetics, Molecular Biology or Biochemistry"
+        "label": "1) Genetics, Molecular Biology or Biochemistry",
+        "may_share": true
        },
        {
         "type": "units",
@@ -4175,7 +4249,8 @@
           "code": "NPB 123"
          }
         ],
-        "label": "2) Animal Physiology, Behavior or Development"
+        "label": "2) Animal Physiology, Behavior or Development",
+        "may_share": true
        },
        {
         "type": "units",
@@ -4198,7 +4273,8 @@
           "code": "PLP 148"
          }
         ],
-        "label": "3) Microbiology"
+        "label": "3) Microbiology",
+        "may_share": true
        },
        {
         "type": "units",
@@ -4229,7 +4305,8 @@
           "code": "PLB 126"
          }
         ],
-        "label": "4) Plant Biology"
+        "label": "4) Plant Biology",
+        "may_share": true
        },
        {
         "type": "units",
@@ -4304,17 +4381,186 @@
           "code": "PLB 148"
          }
         ],
-        "label": "5) Evolution & Ecology"
+        "label": "5) Evolution & Ecology",
+        "may_share": true
        },
        {
-        "type": "text",
-        "text": "Additional courses (if necessary) from the above numbered groups to reach 18 units in all."
+        "type": "units",
+        "units": 18,
+        "label": "At least 18 units in all",
+        "notes": "Additional courses (if necessary) from the five numbered groups to reach 18 units. Courses also count toward their numbered group.",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 101"
+         },
+         {
+          "type": "course",
+          "code": "BIS 101V"
+         },
+         {
+          "type": "course",
+          "code": "BIS 102"
+         },
+         {
+          "type": "course",
+          "code": "BIS 102V"
+         },
+         {
+          "type": "course",
+          "code": "BIS 105"
+         },
+         {
+          "type": "course",
+          "code": "EVE 107"
+         },
+         {
+          "type": "course",
+          "code": "MCB 150"
+         },
+         {
+          "type": "course",
+          "code": "NPB 100"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101V"
+         },
+         {
+          "type": "course",
+          "code": "NPB 102"
+         },
+         {
+          "type": "course",
+          "code": "NPB 107"
+         },
+         {
+          "type": "course",
+          "code": "NPB 117"
+         },
+         {
+          "type": "course",
+          "code": "NPB 123"
+         },
+         {
+          "type": "course",
+          "code": "MMG 102"
+         },
+         {
+          "type": "course",
+          "code": "MMG 162"
+         },
+         {
+          "type": "course",
+          "code": "MMG 170"
+         },
+         {
+          "type": "course",
+          "code": "PLP 148"
+         },
+         {
+          "type": "course",
+          "code": "PLB 105"
+         },
+         {
+          "type": "course",
+          "code": "PLB 111"
+         },
+         {
+          "type": "course",
+          "code": "PLB 112"
+         },
+         {
+          "type": "course",
+          "code": "PLB 113"
+         },
+         {
+          "type": "course",
+          "code": "PLB 116"
+         },
+         {
+          "type": "course",
+          "code": "PLB 126"
+         },
+         {
+          "type": "course",
+          "code": "BIS 122"
+         },
+         {
+          "type": "course",
+          "code": "ESP 100"
+         },
+         {
+          "type": "course",
+          "code": "EVE 100"
+         },
+         {
+          "type": "course",
+          "code": "EVE 100V"
+         },
+         {
+          "type": "course",
+          "code": "EVE 101"
+         },
+         {
+          "type": "course",
+          "code": "EVE 105"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112"
+         },
+         {
+          "type": "course",
+          "code": "EVE 115"
+         },
+         {
+          "type": "course",
+          "code": "EVE 131"
+         },
+         {
+          "type": "course",
+          "code": "EVE 138"
+         },
+         {
+          "type": "course",
+          "code": "EVE 140"
+         },
+         {
+          "type": "course",
+          "code": "EVE 147"
+         },
+         {
+          "type": "course",
+          "code": "PLB 117"
+         },
+         {
+          "type": "course",
+          "code": "PLB 119"
+         },
+         {
+          "type": "course",
+          "code": "PLB 127"
+         },
+         {
+          "type": "course",
+          "code": "PLB 143"
+         },
+         {
+          "type": "course",
+          "code": "PLB 148"
+         }
+        ]
        }
       ],
       "label": "At least 3 units from each of five groups, 18 units in all",
       "notes": "Appropriate alternative courses may be used with approval of the faculty advisor."
      },
-     "why": "The page says: complete at least 3 units from each of the five numbered groups to total at least 18 units; the groups are lists to choose from, not all required (and BIS 122 and PLB 143 are listed in group 5)."
+     "why": "The page says: complete at least 3 units from each of the five numbered groups to total at least 18 units (three units in each group is only 15), with additional courses from the groups if necessary to reach 18."
     }
    ]
   },
@@ -4430,14 +4676,18 @@
          "EBS 199",
          "EBS 189A",
          "EBS 189B",
-         "EBS 189C"
+         "EBS 189C",
+         "EBS 189D",
+         "EBS 189E",
+         "EBS 189F",
+         "EBS 189G"
         ]
        }
       ],
       "label": "Biological Systems Engineering Electives",
       "notes": "All upper division Biological Systems Engineering courses not otherwise required, except the EBS 189 series and EBS 199."
      },
-     "why": "The page says: choose a minimum of 4 units from all upper division Biological Systems Engineering courses not otherwise required, with the exception of the EBS 189 series and EBS 199 (so EBS 199 is excluded, not required)."
+     "why": "The page says: choose a minimum of 4 units from all upper division Biological Systems Engineering courses not otherwise required, with the exception of the EBS 189 series (189A-G) and EBS 199."
     },
     {
      "section": "Upper Division Required Courses",
@@ -7300,10 +7550,6 @@
         "items": [
          {
           "type": "course",
-          "code": "MUS 131A"
-         },
-         {
-          "type": "course",
           "code": "MUS 131B"
          },
          {
@@ -7586,7 +7832,7 @@
       ],
       "label": "Music History, Theory & Ethnomusicology Honors Track"
      },
-     "why": "The page lists these as: required core courses; 'Choose 4 units from MUS 121 or MUS 122' (one course); 'MUS 131 Lessons (three quarters)' 6 units chosen from the 131 list; ensembles and electives by units. Plus two quarters of MUS 194H (194HA and 194HB, at least 6 units)."
+     "why": "The page lists these as: required core courses; 'Choose 4 units from MUS 121 or MUS 122' (one course); 'MUS 131 Lessons (three quarters)' 6 units chosen from the 131 list; ensembles and electives by units. Plus two quarters of MUS 194H (194HA and 194HB, at least 6 units). The page's MUS 131 list for this track starts at MUS 131B (no MUS 131A)."
     }
    ]
   },
@@ -7594,52 +7840,127 @@
    "replace": [
     {
      "section": "Requirements",
-     "label": "Restricted Electives",
      "node": {
-      "type": "units",
-      "units": 4,
+      "type": "all",
+      "notes": "Plan in advance to include the required course prerequisites. The minor totals 20 units.",
       "items": [
        {
-        "type": "course",
-        "code": "NUT 105"
+        "type": "choose",
+        "count": 1,
+        "label": "Biochemistry (choose a series)",
+        "items": [
+         {
+          "type": "all",
+          "label": "ABI 102 & ABI 103 (10 units)",
+          "notes": "With this series the required courses already total 20 units; no restricted electives are needed.",
+          "items": [
+           {
+            "type": "course",
+            "code": "ABI 102"
+           },
+           {
+            "type": "course",
+            "code": "ABI 103"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "label": "BIS 102 & BIS 103 (6 units) plus restricted electives",
+          "notes": "With this series add 4 units of restricted electives to reach 20 units.",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIS 102"
+           },
+           {
+            "type": "course",
+            "code": "BIS 103"
+           },
+           {
+            "type": "units",
+            "units": 4,
+            "label": "Restricted Electives",
+            "items": [
+             {
+              "type": "course",
+              "code": "NUT 105"
+             },
+             {
+              "type": "course",
+              "code": "NUT 114"
+             },
+             {
+              "type": "course",
+              "code": "NUT 115"
+             },
+             {
+              "type": "course",
+              "code": "NUT 116A"
+             },
+             {
+              "type": "course",
+              "code": "NUT 116B"
+             },
+             {
+              "type": "course",
+              "code": "NUT 116BY"
+             },
+             {
+              "type": "course",
+              "code": "NUT 117"
+             },
+             {
+              "type": "course",
+              "code": "NUT 120AN"
+             },
+             {
+              "type": "course",
+              "code": "NUT 141"
+             }
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "NUT 114"
+        "type": "all",
+        "label": "Nutrition",
+        "items": [
+         {
+          "type": "course",
+          "code": "NUT 111AY"
+         },
+         {
+          "type": "course",
+          "code": "NUT 111B"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "NUT 115"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116A"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116B"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116BY"
-       },
-       {
-        "type": "course",
-        "code": "NUT 117"
-       },
-       {
-        "type": "course",
-        "code": "NUT 120AN"
-       },
-       {
-        "type": "course",
-        "code": "NUT 141"
+        "type": "all",
+        "label": "Neurobiology, Physiology, & Behavior",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "NPB 101"
+           },
+           {
+            "type": "course",
+            "code": "NPB 101V"
+           }
+          ]
+         }
+        ]
        }
-      ],
-      "label": "Restricted Electives",
-      "notes": "Choose from this list to bring the minor to 20 units in all (0-6 units depending on the biochemistry series; 4 units with BIS 102 & 103)."
+      ]
      },
-     "why": "The page says: Restricted Electives, 0-6 units, chosen from the list (not all nine courses), with the minor totaling 20 units."
+     "why": "The page says the minor must total 20 units and lists restricted electives as 0-6 units: ABI 102 & 103 (10 units) + NUT 111AY & 111B (5) + NPB 101 (5) already equal 20, while BIS 102 & 103 (6 units) leave 4 units of electives."
     }
    ]
   },
@@ -27009,8 +27330,17 @@
         "notes": "Choose two courses from each of two of the group options selected from the Breadth groups."
        },
        {
-        "type": "text",
-        "text": "Civil & Environmental Engineering electives: any upper division, letter-graded Civil & Environmental Engineering courses not already used towards the ECI breadth, ECI depth, and Numerical Methods requirements (12-16 units)."
+        "type": "units",
+        "units": 12,
+        "label": "Civil & Environmental Engineering Electives",
+        "items": [
+         {
+          "type": "any",
+          "subject": "ECI",
+          "level": "upper"
+         }
+        ],
+        "notes": "Any upper division, letter-graded Civil & Environmental Engineering (ECI) courses not already used toward the ECI breadth, ECI depth and Numerical Methods requirements. Can include, but not exceed, a combination of 6 units of ECI 198 and ECI 199."
        },
        {
         "type": "choose",
@@ -27118,7 +27448,7 @@
        }
       ]
      },
-     "why": "Page: Numerical Methods 'choose one'; Breadth 'choose one course from five of the following group options'; Depth 'two courses from two groups'; Design and Career Development competencies 'complete one'; the file requires every course of those groups (and repeats the depth lists as all-required)."
+     "why": "Page: Numerical Methods 'choose one'; Breadth 'choose one course from five of the following group options'; Depth 'two courses from two groups'; Design and Career Development competencies 'complete one'; the file requires every course of those groups (and repeats the depth lists as all-required). The ECI electives (12-16 units; any upper division letter-graded ECI courses) are counted as 12 units instead of left as uncounted text."
     }
    ]
   },
@@ -28321,7 +28651,8 @@
                "SOC 162",
                "SOC 163",
                "SOC 164",
-               "SOC 185"
+               "SOC 185",
+               "SOC 185Y"
               ]
              }
             ]
@@ -28676,6 +29007,58 @@
       "notes": "Take two courses from the list that matches your area of specialization."
      },
      "why": "The page gives three lists, one per specialization group, each 'must take two from the following list'; only one list applies to a student."
+    },
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Chemistry",
+     "node": {
+      "type": "all",
+      "label": "Chemistry; choose 002 series & 008 series or 118 series",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHE 002A"
+       },
+       {
+        "type": "course",
+        "code": "CHE 002B"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Organic chemistry series",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 008A"
+           },
+           {
+            "type": "course",
+            "code": "CHE 008B"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 118A"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page lists CHE 002A & 002B, then AND CHE 008A & 008B, OR CHE 118A & 118B (16-18 units): the 002 series is required plus one organic series; the outline allowed any two of the three pairs."
     }
    ]
   },
@@ -30381,21 +30764,120 @@
           "label": "JPN 198 & 199, or JPN 199 (up to 4 units)"
          },
          {
-          "type": "any",
-          "subject": "CHN",
-          "level": "upper",
-          "except": [
-           "CHN 111",
-           "CHN 112",
-           "CHN 113",
-           "CHN 120",
-           "CHN 150",
-           "CHN 192",
-           "CHN 194H",
-           "CHN 197T",
-           "CHN 198",
-           "CHN 199"
-          ]
+          "type": "course",
+          "code": "CHN 100A"
+         },
+         {
+          "type": "course",
+          "code": "CHN 100B"
+         },
+         {
+          "type": "course",
+          "code": "CHN 101"
+         },
+         {
+          "type": "course",
+          "code": "CHN 103"
+         },
+         {
+          "type": "course",
+          "code": "CHN 104"
+         },
+         {
+          "type": "course",
+          "code": "CHN 105"
+         },
+         {
+          "type": "course",
+          "code": "CHN 106"
+         },
+         {
+          "type": "course",
+          "code": "CHN 107"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109A"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109C"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109D"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109E"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109G"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109H"
+         },
+         {
+          "type": "course",
+          "code": "CHN 109I"
+         },
+         {
+          "type": "course",
+          "code": "CHN 110"
+         },
+         {
+          "type": "course",
+          "code": "CHN 111A"
+         },
+         {
+          "type": "course",
+          "code": "CHN 114"
+         },
+         {
+          "type": "course",
+          "code": "CHN 115"
+         },
+         {
+          "type": "course",
+          "code": "CHN 116"
+         },
+         {
+          "type": "course",
+          "code": "CHN 118"
+         },
+         {
+          "type": "course",
+          "code": "CHN 122"
+         },
+         {
+          "type": "course",
+          "code": "CHN 130"
+         },
+         {
+          "type": "course",
+          "code": "CHN 131"
+         },
+         {
+          "type": "course",
+          "code": "CHN 132"
+         },
+         {
+          "type": "course",
+          "code": "CHN 133"
+         },
+         {
+          "type": "course",
+          "code": "CHN 134"
+         },
+         {
+          "type": "course",
+          "code": "CHN 140"
+         },
+         {
+          "type": "course",
+          "code": "CHN 160"
          },
          {
           "type": "course",
@@ -30436,12 +30918,48 @@
         ],
         "min_units": 12,
         "label": "Choose three; at least 12 units",
-        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor."
+        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor.",
+        "limits": [
+         {
+          "most": 2,
+          "codes": [
+           "CHN 100A",
+           "CHN 100B",
+           "CHN 101",
+           "CHN 103",
+           "CHN 104",
+           "CHN 105",
+           "CHN 106",
+           "CHN 107",
+           "CHN 109A",
+           "CHN 109C",
+           "CHN 109D",
+           "CHN 109E",
+           "CHN 109G",
+           "CHN 109H",
+           "CHN 109I",
+           "CHN 110",
+           "CHN 111A",
+           "CHN 114",
+           "CHN 115",
+           "CHN 116",
+           "CHN 118",
+           "CHN 122",
+           "CHN 130",
+           "CHN 131",
+           "CHN 132",
+           "CHN 133",
+           "CHN 134",
+           "CHN 140",
+           "CHN 160"
+          ]
+         }
+        ]
        }
       ],
       "notes": "Grading: Students may take up to two and no more than two (regular, letter-graded) courses for the major on a P/NP basis."
      },
-     "why": "The page requires seven named courses (28 units) plus 'Choose three; at least 12 units' from the JPN list, where up to two Chinese courses and the related courses are allowed among the options; they are not all required."
+     "why": "The page requires seven named courses (28 units) plus 'Choose three; at least 12 units' from the JPN list, where up to two Chinese courses and the related courses are allowed among the options; they are not all required. It also says 'Up to two (8 units) upper division Chinese courses', so at most two CHN courses may count among the three."
     }
    ]
   },
@@ -32055,6 +32573,133 @@
       "label": "Field Requirement"
      },
      "why": "The page says to fulfill the field requirement by Bodega Marine Laboratory residence OR by taking two of the listed courses; the outline also required all eight listed courses."
+    },
+    {
+     "section": "Breadth Requirement",
+     "new": true,
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "min_units": 6,
+      "label": "Breadth Requirement",
+      "notes": "One course from each category that is not your chosen Focus Area (so two courses), at least 6 units in total.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Coastal Environmental Processes",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 158"
+         },
+         {
+          "type": "course",
+          "code": "CHE 100"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152"
+         },
+         {
+          "type": "course",
+          "code": "ETX 120"
+         },
+         {
+          "type": "course",
+          "code": "ETX 127"
+         },
+         {
+          "type": "course",
+          "code": "HYD 134"
+         },
+         {
+          "type": "course",
+          "code": "HYD 141"
+         },
+         {
+          "type": "course",
+          "code": "WFC 157"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Marine Ecology & Organismal Biology",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 124"
+         },
+         {
+          "type": "course",
+          "code": "ESP 124"
+         },
+         {
+          "type": "course",
+          "code": "EVE 114"
+         },
+         {
+          "type": "course",
+          "code": "EVE 115"
+         },
+         {
+          "type": "course",
+          "code": "EVE 120"
+         },
+         {
+          "type": "course",
+          "code": "ETX 127"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Oceans & the Earth System",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 116"
+         },
+         {
+          "type": "course",
+          "code": "ESP 166"
+         },
+         {
+          "type": "course",
+          "code": "EVE 120"
+         },
+         {
+          "type": "course",
+          "code": "GEL 107"
+         },
+         {
+          "type": "course",
+          "code": "EPS 107"
+         },
+         {
+          "type": "course",
+          "code": "GEL 108"
+         },
+         {
+          "type": "course",
+          "code": "EPS 108"
+         },
+         {
+          "type": "course",
+          "code": "WFC 144"
+         },
+         {
+          "type": "course",
+          "code": "WFC 154"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page's Breadth Requirement says 'Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units'; the outline has no breadth requirement at all."
     }
    ]
   },
@@ -32747,7 +33392,7 @@
            },
            {
             "type": "units",
-            "units": 12,
+            "units": 14,
             "items": [
              {
               "type": "any",
@@ -32863,7 +33508,7 @@
              }
             ],
             "label": "Approved Major Electives",
-            "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework; each course may be used for only one requirement. 3-unit core courses need extra elective units."
+            "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework; each course may be used for only one requirement. 3-unit core courses need extra elective units. The page's unit column for this group is 14 (Depth subtotal 49-51)."
            }
           ],
           "label": "Depth Subject Matter"
@@ -33075,25 +33720,21 @@
               ]
              },
              {
-              "type": "all",
+              "type": "choose",
+              "count": 1,
+              "label": "Option 2",
               "items": [
                {
                 "type": "course",
                 "code": "BIO 001"
                },
                {
-                "type": "choose",
-                "count": 1,
-                "items": [
-                 {
-                  "type": "course",
-                  "code": "BIO 002"
-                 },
-                 {
-                  "type": "course",
-                  "code": "BIO 003"
-                 }
-                ]
+                "type": "course",
+                "code": "BIO 002"
+               },
+               {
+                "type": "course",
+                "code": "BIO 003"
                }
               ]
              },
@@ -33513,7 +34154,7 @@
       ],
       "label": "Emphasis (choose one)"
      },
-     "why": "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required."
+     "why": "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required. Biological Emphasis electives are 14 units on the page (not 12). Quantitative Biology Option 2 is BIO 001 OR (if prerequisites are met) BIO 002 or BIO 003, one course, not BIO 001 plus another."
     }
    ]
   },
@@ -35968,6 +36609,53 @@
       "label": "Biological Science"
      },
      "why": "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone."
+    },
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Mathematics",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 017A"
+         },
+         {
+          "type": "course",
+          "code": "MAT 017B"
+         },
+         {
+          "type": "course",
+          "code": "MAT 017C"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 021A"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021B"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021C"
+         }
+        ]
+       }
+      ],
+      "label": "Mathematics",
+      "notes": "Choose MAT 017 series or MAT 021 series."
+     },
+     "why": "The page says 'Choose MAT 017 series or MAT 021 series'; the file nested the choice twice."
     }
    ],
    "remove": [
@@ -37752,6 +38440,420 @@
       "notes": "Choose one 4-unit course from each area below (20 units)."
      },
      "why": "The page says 'Choose one 4-unit course from each area below' (20 units): Statistics, Economics, Political Science, Sociology, Physical Sciences (AST, CHE, EPS, GEL, PHY, SSC)."
+    },
+    {
+     "section": "Preparatory Subject Matter",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ENL 003"
+           },
+           {
+            "type": "course",
+            "code": "ENL 003V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001Y"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 048"
+           },
+           {
+            "type": "course",
+            "code": "UWP 049"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101Y"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102A"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102B"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102C"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102D"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102E"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102F"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102G"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102H"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102I"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102J"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102K"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102L"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102M"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102N"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102O"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104A"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104AV"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104AY"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104B"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104C"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104D"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104E"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104F"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104FV"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104FY"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104I"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104J"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104T"
+           }
+          ],
+          "label": "One written-expression course"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ENL 003"
+           },
+           {
+            "type": "course",
+            "code": "ENL 003V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001Y"
+           },
+           {
+            "type": "course",
+            "code": "UWP 001V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 048"
+           },
+           {
+            "type": "course",
+            "code": "UWP 049"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101Y"
+           },
+           {
+            "type": "course",
+            "code": "UWP 101V"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102A"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102B"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102C"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102D"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102E"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102F"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102G"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102H"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102I"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102J"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102K"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102L"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102M"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102N"
+           },
+           {
+            "type": "course",
+            "code": "UWP 102O"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104A"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104AV"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104AY"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104B"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104C"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104D"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104E"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104F"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104FV"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104FY"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104I"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104J"
+           },
+           {
+            "type": "course",
+            "code": "UWP 104T"
+           },
+           {
+            "type": "course",
+            "code": "CMN 001"
+           },
+           {
+            "type": "course",
+            "code": "CMN 001V"
+           },
+           {
+            "type": "course",
+            "code": "COM 001"
+           },
+           {
+            "type": "course",
+            "code": "COM 002"
+           },
+           {
+            "type": "course",
+            "code": "COM 003"
+           },
+           {
+            "type": "course",
+            "code": "COM 004"
+           },
+           {
+            "type": "course",
+            "code": "NAS 005"
+           },
+           {
+            "type": "course",
+            "code": "NAS 005V"
+           }
+          ],
+          "label": "One more course: another from the list above, or CMN 001/001V, COM 001-004, NAS 005"
+         }
+        ],
+        "label": "English Writing/Oral Communication",
+        "notes": "Also counts toward English Composition Requirement (8 units)."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001"
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 001"
+         },
+         {
+          "type": "course",
+          "code": "LED 002"
+         },
+         {
+          "type": "course",
+          "code": "LED 003"
+         },
+         {
+          "type": "course",
+          "code": "LED 021"
+         },
+         {
+          "type": "course",
+          "code": "LED 030"
+         },
+         {
+          "type": "course",
+          "code": "LED 050"
+         },
+         {
+          "type": "course",
+          "code": "LED 070"
+         }
+        ],
+        "label": "Environmental Design"
+       }
+      ]
+     },
+     "why": "The page lists 8 units: 'Choose one' course, 'AND one course selected from the courses not selected above, or' CMN 001/001V, COM 001-004, NAS 005."
     }
    ]
   },
@@ -46098,12 +47200,42 @@
        {
         "type": "course",
         "code": "MGT 180"
+       },
+       {
+        "type": "any",
+        "subject": "EEC",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "ENG",
+        "level": "upper",
+        "except": [
+         "ENG 100"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "ECS",
+        "level": "upper",
+        "except": [
+         "ECS 111",
+         "ECS 113",
+         "ECS 115",
+         "ECS 116",
+         "ECS 117",
+         "ECS 132",
+         "ECS 154A",
+         "ECS 154B",
+         "ECS 171",
+         "ECS 188"
+        ]
        }
       ],
       "label": "Technical Electives",
-      "notes": "Choose 9 units. Also allowed per the page footnotes: any upper division engineering course not used for core requirements (see page for exclusions). A maximum of 6 units of engineering courses numbered 190C, 192, 198 and 199 may be used. PHY 116A-C are restricted to 1 unit of technical elective."
+      "notes": "Choose 9 units. Units in excess of the 32 upper division elective units count here, and the page footnote allows any upper division engineering course not used for core requirements (EEC, ENG except ENG 100, and ECS except the courses the footnote excludes are counted here; other engineering subjects need an advisor check). A maximum of 6 units of engineering courses numbered 190C, 192, 198 and 199 may be used. PHY 116A-C are restricted to 1 unit of technical elective."
      },
-     "why": "The page says 'Choose 9 units' from the Technical Electives lists; the file required every course in the lists."
+     "why": "The page says 'Choose 9 units' and that units in excess of 32 upper division elective units count toward Technical Electives, with a footnote allowing 'any upper division engineering course not used in satisfaction of core degree requirements'; the file counted no engineering courses at all."
     }
    ],
    "remove": [
@@ -51934,8 +53066,9 @@
         "units": 8,
         "items": [
          {
-          "type": "text",
-          "text": "Upper division Microbiology courses not used in satisfaction of any other requirement."
+          "type": "any",
+          "subject": "MMG",
+          "level": "upper"
          },
          {
           "type": "course",
@@ -52035,13 +53168,23 @@
          }
         ],
         "label": "Additional units",
-        "notes": "Choose at least 8 additional units from the list below."
+        "notes": "Choose at least 8 additional units from the list below, or other upper division Microbiology (MMG) courses not used in satisfaction of any other requirement. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may count.",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "MMG 192",
+           "MMG 198",
+           "MMG 199"
+          ]
+         }
+        ]
        }
       ],
       "label": "Areas of Study",
       "notes": "Choose at least one course from each of the areas of study. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
      },
-     "why": "The page says 'Choose at least one course from each of the areas of study' (Molecular Microbiology, Virology, Immunology), not every course in each area."
+     "why": "The page says 'Choose at least one course from each of the areas of study' (not every course), and the 8 additional units may be 'Upper division Microbiology courses not used in satisfaction of any other requirement' as well as the listed courses."
     }
    ]
   },
@@ -53478,12 +54621,195 @@
         "label": "Group 5"
        },
        {
-        "type": "text",
-        "text": "Choose six electives in consultation with the student's major advisor (22-24 units). Students may, with the approval of their advisor, choose up to two electives outside the Spanish department in such programs as African American & African Studies, Anthropology, Art History, Chicana/o Studies, Comparative Literature, Education, History, Linguistics and Native American Studies (Latin America/Spain topics). A maximum of 6 units of SPA 199 may count."
+        "type": "choose",
+        "count": 6,
+        "items": [
+         {
+          "type": "any",
+          "subject": "SPA",
+          "level": "upper"
+         },
+         {
+          "type": "course",
+          "code": "AAS 107A"
+         },
+         {
+          "type": "course",
+          "code": "AAS 180"
+         },
+         {
+          "type": "course",
+          "code": "ANT 144"
+         },
+         {
+          "type": "course",
+          "code": "AHI 151"
+         },
+         {
+          "type": "course",
+          "code": "CHI 154"
+         },
+         {
+          "type": "course",
+          "code": "CHI 155"
+         },
+         {
+          "type": "course",
+          "code": "CHI 156"
+         },
+         {
+          "type": "course",
+          "code": "CHI 160"
+         },
+         {
+          "type": "course",
+          "code": "CHI 170"
+         },
+         {
+          "type": "course",
+          "code": "CHI 171"
+         },
+         {
+          "type": "course",
+          "code": "COM 152"
+         },
+         {
+          "type": "course",
+          "code": "COM 165"
+         },
+         {
+          "type": "course",
+          "code": "COM 165S"
+         },
+         {
+          "type": "course",
+          "code": "EDU 151"
+         },
+         {
+          "type": "course",
+          "code": "EDU 152"
+         },
+         {
+          "type": "course",
+          "code": "HIS 159"
+         },
+         {
+          "type": "course",
+          "code": "HIS 160"
+         },
+         {
+          "type": "course",
+          "code": "HIS 164"
+         },
+         {
+          "type": "course",
+          "code": "HIS 166A"
+         },
+         {
+          "type": "course",
+          "code": "HIS 166B"
+         },
+         {
+          "type": "course",
+          "code": "HIS 167"
+         },
+         {
+          "type": "course",
+          "code": "HIS 168"
+         },
+         {
+          "type": "course",
+          "code": "HIS 169A"
+         },
+         {
+          "type": "course",
+          "code": "HIS 169B"
+         },
+         {
+          "type": "course",
+          "code": "LIN 166"
+         },
+         {
+          "type": "course",
+          "code": "NAS 120"
+         },
+         {
+          "type": "course",
+          "code": "NAS 133A"
+         },
+         {
+          "type": "course",
+          "code": "NAS 133B"
+         },
+         {
+          "type": "course",
+          "code": "NAS 184"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "HIS 165"
+           },
+           {
+            "type": "course",
+            "code": "HIS 165V"
+           }
+          ]
+         }
+        ],
+        "label": "Choose six electives",
+        "limits": [
+         {
+          "most": 2,
+          "codes": [
+           "AAS 107A",
+           "AAS 180",
+           "ANT 144",
+           "AHI 151",
+           "CHI 154",
+           "CHI 155",
+           "CHI 156",
+           "CHI 160",
+           "CHI 170",
+           "CHI 171",
+           "COM 152",
+           "COM 165",
+           "COM 165S",
+           "EDU 151",
+           "EDU 152",
+           "HIS 159",
+           "HIS 160",
+           "HIS 164",
+           "HIS 166A",
+           "HIS 166B",
+           "HIS 167",
+           "HIS 168",
+           "HIS 169A",
+           "HIS 169B",
+           "LIN 166",
+           "NAS 120",
+           "NAS 133A",
+           "NAS 133B",
+           "NAS 184",
+           "HIS 165",
+           "HIS 165V"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "SPA 199"
+          ]
+         }
+        ],
+        "notes": "Choose six electives (22-24 units) in consultation with the major advisor. With advisor approval, up to two may be outside the Spanish department (the courses listed on the page). A maximum of 6 units of SPA 199 may count."
        }
       ]
      },
-     "why": "The page says 'Choose one in each of the following five areas' and, separately, 'Choose six electives'; the file nests the six-elective rule inside Group 5."
+     "why": "The page says 'Choose one in each of the following five areas' and, separately, 'Choose six electives' (22-24 units, up to two outside the department); the six electives are a counted group, not a note."
     }
    ],
    "remove": [
@@ -54289,6 +55615,3004 @@
       "notes": "A course used to fulfill a core requirement cannot be used as an advanced elective. With advisor approval, one of STA 194HA, STA 194HB or STA 199 may be used (taken for four units)."
      },
      "why": "The page says 'Only one of STA 141B or STA 141C can be used as an elective' and 'one of STA 194HA or STA 194HB or STA 199 may be used as an elective'."
+    }
+   ]
+  },
+  "jewish-studies-minor": {
+   "replace": [
+    {
+     "section": "Requirements",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "HIS 011"
+         },
+         {
+          "type": "course",
+          "code": "JST 010"
+         },
+         {
+          "type": "course",
+          "code": "RST 012"
+         },
+         {
+          "type": "course",
+          "code": "RST 021"
+         },
+         {
+          "type": "course",
+          "code": "RST 023"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 4,
+        "items": [
+         {
+          "type": "course",
+          "code": "COM 147"
+         },
+         {
+          "type": "course",
+          "code": "ENL 171A"
+         },
+         {
+          "type": "course",
+          "code": "GER 116"
+         },
+         {
+          "type": "course",
+          "code": "GER 117"
+         },
+         {
+          "type": "course",
+          "code": "GER 127",
+          "notes": "Counts only when the course covers a Jewish writer."
+         },
+         {
+          "type": "course",
+          "code": "GER 141"
+         },
+         {
+          "type": "course",
+          "code": "HIS 011"
+         },
+         {
+          "type": "course",
+          "code": "HIS 110",
+          "notes": "Counts only when the topic is Antisemitism & Islamophobia."
+         },
+         {
+          "type": "course",
+          "code": "HIS 112A"
+         },
+         {
+          "type": "course",
+          "code": "HIS 112B"
+         },
+         {
+          "type": "course",
+          "code": "HIS 112C"
+         },
+         {
+          "type": "course",
+          "code": "HIS 113"
+         },
+         {
+          "type": "course",
+          "code": "HIS 142A"
+         },
+         {
+          "type": "course",
+          "code": "HIS 142B"
+         },
+         {
+          "type": "course",
+          "code": "JST 101"
+         },
+         {
+          "type": "course",
+          "code": "JST 110"
+         },
+         {
+          "type": "course",
+          "code": "JST 111"
+         },
+         {
+          "type": "course",
+          "code": "JST 112"
+         },
+         {
+          "type": "course",
+          "code": "JST 120"
+         },
+         {
+          "type": "course",
+          "code": "JST 121"
+         },
+         {
+          "type": "course",
+          "code": "RST 012"
+         },
+         {
+          "type": "course",
+          "code": "RST 102"
+         },
+         {
+          "type": "course",
+          "code": "RST 123"
+         },
+         {
+          "type": "course",
+          "code": "RST 124"
+         },
+         {
+          "type": "course",
+          "code": "RST 125"
+         },
+         {
+          "type": "course",
+          "code": "RST 126"
+         },
+         {
+          "type": "course",
+          "code": "RST 130",
+          "notes": "Counts only when the topic is Doom: The End of the World & After."
+         },
+         {
+          "type": "course",
+          "code": "RST 135"
+         },
+         {
+          "type": "course",
+          "code": "RUS 120",
+          "notes": "Counts only when the topic is Jews in Russian Literature & Culture."
+         },
+         {
+          "type": "course",
+          "code": "POL 135"
+         },
+         {
+          "type": "course",
+          "code": "POL 136"
+         },
+         {
+          "type": "course",
+          "code": "POL 179",
+          "notes": "Counts only when the topic is Israeli Politics."
+         },
+         {
+          "type": "course",
+          "code": "SOC 174"
+         }
+        ],
+        "notes": "Choose four (16 units). Five courses count only for the topics noted."
+       }
+      ]
+     },
+     "why": "The page lists GER 127, HIS 110, RST 130, RUS 120 and POL 179 with conditions such as 'When topic is Antisemitism & Islamophobia'; the file counts them for any topic."
+    }
+   ]
+  },
+  "asian-american-studies-ab": {
+   "replace": [
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Two lower division courses",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "any",
+        "subject": "AAS",
+        "level": "lower",
+        "except": [
+         "AAS 092",
+         "AAS 097T",
+         "AAS 098",
+         "AAS 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "AMS",
+        "level": "lower",
+        "except": [
+         "AMS 092",
+         "AMS 097T",
+         "AMS 098",
+         "AMS 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "CHI",
+        "level": "lower",
+        "except": [
+         "CHI 092",
+         "CHI 097T",
+         "CHI 098",
+         "CHI 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "GSW",
+        "level": "lower",
+        "except": [
+         "GSW 092",
+         "GSW 097T",
+         "GSW 098",
+         "GSW 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "MSA",
+        "level": "lower",
+        "except": [
+         "MSA 092",
+         "MSA 097T",
+         "MSA 098",
+         "MSA 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "NAS",
+        "level": "lower",
+        "except": [
+         "NAS 092",
+         "NAS 097T",
+         "NAS 098",
+         "NAS 099"
+        ]
+       },
+       {
+        "type": "any",
+        "subject": "WMS",
+        "level": "lower",
+        "except": [
+         "WMS 092",
+         "WMS 097T",
+         "WMS 098",
+         "WMS 099"
+        ]
+       }
+      ],
+      "label": "Two lower division courses",
+      "notes": "Choose at least two lower division courses (8 units) from AAS, AMS, CHI, GSW, MSA, NAS or WMS. All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099. MSA courses need departmental approval."
+     },
+     "why": "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units); the file kept this counted rule only in a note."
+    }
+   ]
+  },
+  "landscape-architecture-bs": {
+   "replace": [
+    {
+     "section": "Depth Subject Matter",
+     "label": "Landscape Architecture",
+     "node": {
+      "type": "all",
+      "label": "Landscape Architecture",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 119"
+         },
+         {
+          "type": "course",
+          "code": "LDA 119"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 120"
+         },
+         {
+          "type": "course",
+          "code": "ABT 150"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "LED 160"
+       },
+       {
+        "type": "course",
+        "code": "LED 161"
+       },
+       {
+        "type": "course",
+        "code": "LED 170"
+       },
+       {
+        "type": "course",
+        "code": "LED 171"
+       },
+       {
+        "type": "course",
+        "code": "LED 182"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 183"
+         },
+         {
+          "type": "course",
+          "code": "LDA 183"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "LED 184"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 190"
+         },
+         {
+          "type": "course",
+          "code": "LDA 190"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161."
+    }
+   ]
+  },
+  "sustainability-in-the-built-environment-minor": {
+   "replace": [
+    {
+     "section": "Requirements",
+     "node": {
+      "type": "all",
+      "notes": "May include 1-3 units of ECI 198, by approval of advisor.",
+      "items": [
+       {
+        "type": "course",
+        "code": "ECI 123"
+       },
+       {
+        "type": "units",
+        "units": 14,
+        "label": "At least 14 units from the three core thematic areas",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 116"
+         },
+         {
+          "type": "course",
+          "code": "DES 127A"
+         },
+         {
+          "type": "course",
+          "code": "DES 127AV"
+         },
+         {
+          "type": "course",
+          "code": "DES 127B"
+         },
+         {
+          "type": "course",
+          "code": "DES 156"
+         },
+         {
+          "type": "course",
+          "code": "ECI 040"
+         },
+         {
+          "type": "course",
+          "code": "ECI 140A"
+         },
+         {
+          "type": "course",
+          "code": "ECI 140B"
+         },
+         {
+          "type": "course",
+          "code": "ECI 149N"
+         },
+         {
+          "type": "course",
+          "code": "ECI 155"
+         },
+         {
+          "type": "course",
+          "code": "ECI 163"
+         },
+         {
+          "type": "course",
+          "code": "ECI 165"
+         },
+         {
+          "type": "course",
+          "code": "ENG 188"
+         },
+         {
+          "type": "course",
+          "code": "ETX 101"
+         },
+         {
+          "type": "course",
+          "code": "LED 140"
+         },
+         {
+          "type": "course",
+          "code": "ANT 101"
+         },
+         {
+          "type": "course",
+          "code": "ANT 104N"
+         },
+         {
+          "type": "course",
+          "code": "CRD 142"
+         },
+         {
+          "type": "course",
+          "code": "CRD 149"
+         },
+         {
+          "type": "course",
+          "code": "CRD 154"
+         },
+         {
+          "type": "course",
+          "code": "CRD 158"
+         },
+         {
+          "type": "course",
+          "code": "CRD 172"
+         },
+         {
+          "type": "course",
+          "code": "LED 003"
+         },
+         {
+          "type": "course",
+          "code": "PLS 162"
+         },
+         {
+          "type": "course",
+          "code": "ARE 175"
+         },
+         {
+          "type": "course",
+          "code": "ARE 176"
+         },
+         {
+          "type": "course",
+          "code": "ESP 161"
+         },
+         {
+          "type": "course",
+          "code": "ESP 162"
+         },
+         {
+          "type": "course",
+          "code": "ESP 171"
+         },
+         {
+          "type": "course",
+          "code": "ESP 173"
+         },
+         {
+          "type": "course",
+          "code": "PLS 150"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Engineering & Science",
+        "may_share": true,
+        "notes": "Choose at least one, 3 or 4 unit course. Also counts toward the 14 units.",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 116"
+         },
+         {
+          "type": "course",
+          "code": "DES 127A"
+         },
+         {
+          "type": "course",
+          "code": "DES 127AV"
+         },
+         {
+          "type": "course",
+          "code": "DES 127B"
+         },
+         {
+          "type": "course",
+          "code": "DES 156"
+         },
+         {
+          "type": "course",
+          "code": "ECI 040"
+         },
+         {
+          "type": "course",
+          "code": "ECI 140A"
+         },
+         {
+          "type": "course",
+          "code": "ECI 140B"
+         },
+         {
+          "type": "course",
+          "code": "ECI 149N"
+         },
+         {
+          "type": "course",
+          "code": "ECI 155"
+         },
+         {
+          "type": "course",
+          "code": "ECI 163"
+         },
+         {
+          "type": "course",
+          "code": "ECI 165"
+         },
+         {
+          "type": "course",
+          "code": "ENG 188"
+         },
+         {
+          "type": "course",
+          "code": "ETX 101"
+         },
+         {
+          "type": "course",
+          "code": "LED 140"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Social Context",
+        "may_share": true,
+        "notes": "Choose at least one, 3 or 4 unit course. Also counts toward the 14 units.",
+        "items": [
+         {
+          "type": "course",
+          "code": "ANT 101"
+         },
+         {
+          "type": "course",
+          "code": "ANT 104N"
+         },
+         {
+          "type": "course",
+          "code": "CRD 142"
+         },
+         {
+          "type": "course",
+          "code": "CRD 149"
+         },
+         {
+          "type": "course",
+          "code": "CRD 154"
+         },
+         {
+          "type": "course",
+          "code": "CRD 158"
+         },
+         {
+          "type": "course",
+          "code": "CRD 172"
+         },
+         {
+          "type": "course",
+          "code": "LED 003"
+         },
+         {
+          "type": "course",
+          "code": "PLS 162"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Policy & Economics",
+        "may_share": true,
+        "notes": "Choose at least one, 4 unit course. Also counts toward the 14 units.",
+        "items": [
+         {
+          "type": "course",
+          "code": "ARE 175"
+         },
+         {
+          "type": "course",
+          "code": "ARE 176"
+         },
+         {
+          "type": "course",
+          "code": "ESP 161"
+         },
+         {
+          "type": "course",
+          "code": "ESP 162"
+         },
+         {
+          "type": "course",
+          "code": "ESP 171"
+         },
+         {
+          "type": "course",
+          "code": "ESP 173"
+         },
+         {
+          "type": "course",
+          "code": "PLS 150"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page says: ECI 123 plus at least 14 units of coursework from the three thematic areas, at least one course from each area (total 18 units); one course per area is only 10-12 units."
+    }
+   ]
+  },
+  "geology-bs": {
+   "replace": [
+    {
+     "section": "Depth Subject Matter",
+     "label": "Capstone",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "course",
+        "code": "EPS 110A"
+       },
+       {
+        "type": "course",
+        "code": "EPS 110B"
+       },
+       {
+        "type": "course",
+        "code": "EPS 110C"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "EPS 194A"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194B"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "EPS 194HA"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HB"
+           }
+          ]
+         }
+        ],
+        "label": "Senior thesis (counts as one course)"
+       }
+      ],
+      "label": "Capstone",
+      "notes": "Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses with the consent of the thesis advisor and an undergraduate advisor. The decision to undertake a thesis in lieu of a summer field course must be declared by the end of the spring term of a student's junior year."
+     },
+     "why": "The page says 'Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses'."
+    }
+   ]
+  },
+  "german-ab": {
+   "replace": [
+    {
+     "section": "Depth Subject Matter",
+     "label": "Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "course",
+          "code": "GER 101A"
+         },
+         {
+          "type": "course",
+          "code": "GER 101B"
+         },
+         {
+          "type": "course",
+          "code": "GER 103"
+         },
+         {
+          "type": "course",
+          "code": "GER 104"
+         },
+         {
+          "type": "course",
+          "code": "GER 105"
+         },
+         {
+          "type": "course",
+          "code": "GER 112"
+         },
+         {
+          "type": "course",
+          "code": "GER 113"
+         },
+         {
+          "type": "course",
+          "code": "GER 114"
+         },
+         {
+          "type": "course",
+          "code": "GER 115"
+         },
+         {
+          "type": "course",
+          "code": "GER 116"
+         },
+         {
+          "type": "course",
+          "code": "GER 117"
+         },
+         {
+          "type": "course",
+          "code": "GER 118A"
+         },
+         {
+          "type": "course",
+          "code": "GER 118B"
+         },
+         {
+          "type": "course",
+          "code": "GER 118C"
+         },
+         {
+          "type": "course",
+          "code": "GER 118E"
+         },
+         {
+          "type": "course",
+          "code": "GER 119"
+         },
+         {
+          "type": "course",
+          "code": "GER 120"
+         },
+         {
+          "type": "course",
+          "code": "GER 121"
+         },
+         {
+          "type": "course",
+          "code": "GER 122"
+         },
+         {
+          "type": "course",
+          "code": "GER 123"
+         },
+         {
+          "type": "course",
+          "code": "GER 124"
+         },
+         {
+          "type": "course",
+          "code": "GER 125"
+         },
+         {
+          "type": "course",
+          "code": "GER 126"
+         },
+         {
+          "type": "course",
+          "code": "GER 127"
+         },
+         {
+          "type": "course",
+          "code": "GER 129"
+         },
+         {
+          "type": "course",
+          "code": "GER 131"
+         },
+         {
+          "type": "course",
+          "code": "GER 132"
+         },
+         {
+          "type": "course",
+          "code": "GER 133"
+         },
+         {
+          "type": "course",
+          "code": "GER 134"
+         },
+         {
+          "type": "course",
+          "code": "GER 141"
+         },
+         {
+          "type": "course",
+          "code": "GER 142"
+         },
+         {
+          "type": "course",
+          "code": "GER 143"
+         },
+         {
+          "type": "course",
+          "code": "GER 144"
+         },
+         {
+          "type": "course",
+          "code": "GER 165E"
+         },
+         {
+          "type": "course",
+          "code": "GER 168"
+         },
+         {
+          "type": "course",
+          "code": "GER 176A"
+         },
+         {
+          "type": "course",
+          "code": "GER 185"
+         }
+        ],
+        "label": "Three electives from the German list (a)",
+        "notes": "Courses counted in the Core Subject Matter cannot fulfill this requirement."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "GER 101A"
+         },
+         {
+          "type": "course",
+          "code": "GER 101B"
+         },
+         {
+          "type": "course",
+          "code": "GER 103"
+         },
+         {
+          "type": "course",
+          "code": "GER 104"
+         },
+         {
+          "type": "course",
+          "code": "GER 105"
+         },
+         {
+          "type": "course",
+          "code": "GER 112"
+         },
+         {
+          "type": "course",
+          "code": "GER 113"
+         },
+         {
+          "type": "course",
+          "code": "GER 114"
+         },
+         {
+          "type": "course",
+          "code": "GER 115"
+         },
+         {
+          "type": "course",
+          "code": "GER 116"
+         },
+         {
+          "type": "course",
+          "code": "GER 117"
+         },
+         {
+          "type": "course",
+          "code": "GER 118A"
+         },
+         {
+          "type": "course",
+          "code": "GER 118B"
+         },
+         {
+          "type": "course",
+          "code": "GER 118C"
+         },
+         {
+          "type": "course",
+          "code": "GER 118E"
+         },
+         {
+          "type": "course",
+          "code": "GER 119"
+         },
+         {
+          "type": "course",
+          "code": "GER 120"
+         },
+         {
+          "type": "course",
+          "code": "GER 121"
+         },
+         {
+          "type": "course",
+          "code": "GER 122"
+         },
+         {
+          "type": "course",
+          "code": "GER 123"
+         },
+         {
+          "type": "course",
+          "code": "GER 124"
+         },
+         {
+          "type": "course",
+          "code": "GER 125"
+         },
+         {
+          "type": "course",
+          "code": "GER 126"
+         },
+         {
+          "type": "course",
+          "code": "GER 127"
+         },
+         {
+          "type": "course",
+          "code": "GER 129"
+         },
+         {
+          "type": "course",
+          "code": "GER 131"
+         },
+         {
+          "type": "course",
+          "code": "GER 132"
+         },
+         {
+          "type": "course",
+          "code": "GER 133"
+         },
+         {
+          "type": "course",
+          "code": "GER 134"
+         },
+         {
+          "type": "course",
+          "code": "GER 141"
+         },
+         {
+          "type": "course",
+          "code": "GER 142"
+         },
+         {
+          "type": "course",
+          "code": "GER 143"
+         },
+         {
+          "type": "course",
+          "code": "GER 144"
+         },
+         {
+          "type": "course",
+          "code": "GER 165E"
+         },
+         {
+          "type": "course",
+          "code": "GER 168"
+         },
+         {
+          "type": "course",
+          "code": "GER 176A"
+         },
+         {
+          "type": "course",
+          "code": "GER 185"
+         },
+         {
+          "type": "course",
+          "code": "COM 138"
+         },
+         {
+          "type": "course",
+          "code": "COM 140"
+         },
+         {
+          "type": "course",
+          "code": "COM 141"
+         },
+         {
+          "type": "course",
+          "code": "COM 142"
+         },
+         {
+          "type": "course",
+          "code": "COM 147"
+         },
+         {
+          "type": "course",
+          "code": "ECN 110B"
+         },
+         {
+          "type": "course",
+          "code": "ECN 110BY"
+         },
+         {
+          "type": "course",
+          "code": "ECN 116"
+         },
+         {
+          "type": "course",
+          "code": "ECN 160A"
+         },
+         {
+          "type": "course",
+          "code": "ECN 160AY"
+         },
+         {
+          "type": "course",
+          "code": "ECN 162"
+         },
+         {
+          "type": "course",
+          "code": "ECN 162Y"
+         },
+         {
+          "type": "course",
+          "code": "FMS 142"
+         },
+         {
+          "type": "course",
+          "code": "FMS 176A"
+         },
+         {
+          "type": "course",
+          "code": "FMS 176B"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "HIS 142A"
+           },
+           {
+            "type": "course",
+            "code": "HIS 142B"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "HIS 144A"
+           },
+           {
+            "type": "course",
+            "code": "HIS 144B"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "MUS 110A"
+         },
+         {
+          "type": "course",
+          "code": "MUS 110C"
+         },
+         {
+          "type": "course",
+          "code": "MUS 110D"
+         },
+         {
+          "type": "course",
+          "code": "MUS 110E"
+         },
+         {
+          "type": "course",
+          "code": "PHI 170"
+         },
+         {
+          "type": "course",
+          "code": "PHI 175"
+         },
+         {
+          "type": "course",
+          "code": "POL 117"
+         },
+         {
+          "type": "course",
+          "code": "POL 118C"
+         },
+         {
+          "type": "course",
+          "code": "POL 137"
+         },
+         {
+          "type": "course",
+          "code": "POL 147D"
+         }
+        ],
+        "label": "Two additional courses from list (a) or the list below",
+        "notes": "Choose two additional courses from above (a) or from the list below. Courses counted in the Core Subject Matter cannot fulfill this requirement."
+       }
+      ],
+      "label": "Electives",
+      "notes": "The 40 upper division total units may include units earned in the Education Abroad Program."
+     },
+     "why": "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two."
+    }
+   ]
+  },
+  "cinema-digital-media-ab": {
+   "replace": [
+    {
+     "section": "Depth Subject Matter",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "items": [
+       {
+        "type": "course",
+        "code": "CDM 150"
+       },
+       {
+        "type": "course",
+        "code": "CDM 151"
+       },
+       {
+        "type": "course",
+        "code": "CTS 150"
+       },
+       {
+        "type": "course",
+        "code": "FMS 127"
+       },
+       {
+        "type": "course",
+        "code": "ART 114A"
+       },
+       {
+        "type": "course",
+        "code": "ART 114B"
+       },
+       {
+        "type": "course",
+        "code": "ART 114C"
+       },
+       {
+        "type": "course",
+        "code": "ART 117"
+       },
+       {
+        "type": "course",
+        "code": "CDM 100"
+       },
+       {
+        "type": "course",
+        "code": "CDM 101"
+       },
+       {
+        "type": "course",
+        "code": "CDM 103"
+       },
+       {
+        "type": "course",
+        "code": "CDM 104"
+       },
+       {
+        "type": "course",
+        "code": "CDM 105"
+       },
+       {
+        "type": "course",
+        "code": "CDM 107"
+       },
+       {
+        "type": "course",
+        "code": "CDM 108"
+       },
+       {
+        "type": "course",
+        "code": "CDM 111"
+       },
+       {
+        "type": "course",
+        "code": "CDM 112"
+       },
+       {
+        "type": "course",
+        "code": "CDM 113"
+       },
+       {
+        "type": "course",
+        "code": "CDM 116"
+       },
+       {
+        "type": "course",
+        "code": "CDM 117"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 121"
+         },
+         {
+          "type": "course",
+          "code": "CDM 121V"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 122"
+         },
+         {
+          "type": "course",
+          "code": "CDM 122V"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 123"
+       },
+       {
+        "type": "course",
+        "code": "CDM 125"
+       },
+       {
+        "type": "course",
+        "code": "CDM 130"
+       },
+       {
+        "type": "course",
+        "code": "CDM 131"
+       },
+       {
+        "type": "course",
+        "code": "CDM 135"
+       },
+       {
+        "type": "course",
+        "code": "CDM 136"
+       },
+       {
+        "type": "course",
+        "code": "CDM 137"
+       },
+       {
+        "type": "course",
+        "code": "CDM 172"
+       },
+       {
+        "type": "course",
+        "code": "CDM 174"
+       },
+       {
+        "type": "course",
+        "code": "CDM 175"
+       },
+       {
+        "type": "course",
+        "code": "CDM 173"
+       },
+       {
+        "type": "course",
+        "code": "CDM 177"
+       },
+       {
+        "type": "course",
+        "code": "CDM 178"
+       },
+       {
+        "type": "course",
+        "code": "CDM 192"
+       },
+       {
+        "type": "course",
+        "code": "CDM 198"
+       },
+       {
+        "type": "course",
+        "code": "CDM 199"
+       },
+       {
+        "type": "course",
+        "code": "CTS 116"
+       },
+       {
+        "type": "course",
+        "code": "CTS 124E"
+       },
+       {
+        "type": "course",
+        "code": "TCS 112"
+       },
+       {
+        "type": "course",
+        "code": "TCS 175"
+       },
+       {
+        "type": "course",
+        "code": "CDM 156"
+       },
+       {
+        "type": "course",
+        "code": "CDM 155"
+       },
+       {
+        "type": "course",
+        "code": "CDM 158"
+       },
+       {
+        "type": "course",
+        "code": "CDM 160"
+       },
+       {
+        "type": "course",
+        "code": "CDM 162"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 163"
+         },
+         {
+          "type": "course",
+          "code": "CDM 163V"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 165A"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165AS"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165B"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165C"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165D"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165E"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165F"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165G"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165H"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165I"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165K"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165O"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165P"
+       },
+       {
+        "type": "course",
+        "code": "CDM 166"
+       },
+       {
+        "type": "course",
+        "code": "CDM 167"
+       },
+       {
+        "type": "course",
+        "code": "CDM 171"
+       },
+       {
+        "type": "course",
+        "code": "CDM 189"
+       },
+       {
+        "type": "course",
+        "code": "CDM 190"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101"
+       },
+       {
+        "type": "course",
+        "code": "CTS 146A"
+       },
+       {
+        "type": "course",
+        "code": "FMS 120"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121S"
+       },
+       {
+        "type": "course",
+        "code": "FMS 129"
+       },
+       {
+        "type": "course",
+        "code": "FMS 142"
+       },
+       {
+        "type": "course",
+        "code": "FMS 176A"
+       },
+       {
+        "type": "course",
+        "code": "TCS 155"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "TCS 159"
+         },
+         {
+          "type": "course",
+          "code": "CDM 159"
+         }
+        ]
+       }
+      ],
+      "label": "Four additional courses",
+      "min_units": 16,
+      "notes": "Choose four additional courses, chosen from the lists above, for a total of at least 16 units. A given course can only fulfill one requirement."
+     },
+     "why": "The page says 'Choose four additional courses, chosen from the lists above, for a total of at least 16 units' (depth subtotal 36-37 = 4-5 + 8 + 8 + 16); the file kept it as uncounted text, so the planner would show the depth section finished 16 units early."
+    }
+   ]
+  },
+  "materials-science-minor": {
+   "replace": [
+    {
+     "section": "Requirements",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "EMS 160"
+       },
+       {
+        "type": "course",
+        "code": "EMS 162"
+       },
+       {
+        "type": "course",
+        "code": "EMS 164"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EMS 172"
+         },
+         {
+          "type": "course",
+          "code": "EMS 174"
+         }
+        ]
+       },
+       {
+        "type": "units",
+        "units": 4,
+        "label": "Additional upper division EMS coursework",
+        "items": [
+         {
+          "type": "any",
+          "subject": "EMS",
+          "level": "upper"
+         }
+        ],
+        "notes": "Choose an additional 4 units of upper division letter graded Material Science & Engineering (EMS) coursework."
+       }
+      ]
+     },
+     "why": "The page says 'Choose an additional 4 units of upper division letter graded Material Science & Engineering (EMS) coursework'; the file wraps the EMS list in 'choose 1', so units from two courses cannot be added up."
+    }
+   ]
+  },
+  "statistics-bs": {
+   "replace": [
+    {
+     "section": "Track (choose one)",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 021A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 019A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 017A"
+               }
+              ]
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 021B"
+               },
+               {
+                "type": "course",
+                "code": "MAT 019B"
+               },
+               {
+                "type": "course",
+                "code": "MAT 017B"
+               }
+              ]
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 021C"
+               },
+               {
+                "type": "course",
+                "code": "MAT 019C"
+               },
+               {
+                "type": "course",
+                "code": "MAT 017C"
+               }
+              ]
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 022A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 067"
+               },
+               {
+                "type": "course",
+                "code": "MAT 027A"
+               },
+               {
+                "type": "course",
+                "code": "BIS 027A"
+               }
+              ]
+             }
+            ],
+            "label": "Mathematics"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "ECS 032A"
+               },
+               {
+                "type": "course",
+                "code": "ECS 032AV"
+               },
+               {
+                "type": "course",
+                "code": "ECS 036A"
+               }
+              ]
+             }
+            ],
+            "label": "Computer Science Engineering"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 013"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013Y"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 032"
+               },
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 035A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 035B"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 100"
+               }
+              ],
+              "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+             }
+            ],
+            "label": "Statistics"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "text",
+              "text": "Two introductory courses serving as the prerequisites to the chosen Domain Emphasis (7-8 units); see the Domain Emphasis requirement."
+             }
+            ],
+            "label": "Domain Emphasis Prerequisites",
+            "notes": "Note: Additional coursework beyond this requirement may be needed to fulfill the Domain Emphasis prerequisites."
+           }
+          ],
+          "label": "Preparatory Subject Matter"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 106"
+               },
+               {
+                "type": "course",
+                "code": "STA 108"
+               },
+               {
+                "type": "course",
+                "code": "STA 130A"
+               },
+               {
+                "type": "course",
+                "code": "STA 130B"
+               },
+               {
+                "type": "course",
+                "code": "STA 138"
+               },
+               {
+                "type": "course",
+                "code": "STA 141A"
+               }
+              ],
+              "label": "Statistics"
+             }
+            ],
+            "label": "Core Coursework"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 3,
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 104"
+               },
+               {
+                "type": "course",
+                "code": "STA 135"
+               },
+               {
+                "type": "course",
+                "code": "STA 137"
+               },
+               {
+                "type": "course",
+                "code": "STA 141B"
+               },
+               {
+                "type": "course",
+                "code": "STA 141C"
+               },
+               {
+                "type": "course",
+                "code": "STA 144"
+               },
+               {
+                "type": "course",
+                "code": "STA 145"
+               },
+               {
+                "type": "course",
+                "code": "STA 160"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 168"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168V"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 194HA"
+               },
+               {
+                "type": "course",
+                "code": "STA 194HB"
+               },
+               {
+                "type": "course",
+                "code": "STA 199"
+               }
+              ],
+              "limits": [
+               {
+                "most": 1,
+                "codes": [
+                 "STA 141B",
+                 "STA 141C"
+                ]
+               },
+               {
+                "most": 1,
+                "codes": [
+                 "STA 194HA",
+                 "STA 194HB",
+                 "STA 199"
+                ]
+               }
+              ],
+              "notes": "Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+             }
+            ],
+            "label": "Advanced Electives"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "text",
+              "text": "Domain Emphasis: choose four upper division courses outside of statistics (12-16 units). A list of pre-approved elective courses (Pre-Approved Applied AB Electives) is on the catalog page."
+             }
+            ],
+            "label": "Domain Emphasis"
+           }
+          ],
+          "label": "Depth Subject Matter"
+         }
+        ],
+        "label": "Applied Statistics Track",
+        "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021D"
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 022A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 067"
+               },
+               {
+                "type": "course",
+                "code": "MAT 027A"
+               },
+               {
+                "type": "course",
+                "code": "BIS 027A"
+               }
+              ]
+             }
+            ],
+            "label": "Mathematics"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "ECS 032A"
+               },
+               {
+                "type": "course",
+                "code": "ECS 032AV"
+               },
+               {
+                "type": "course",
+                "code": "ECS 036A"
+               }
+              ]
+             }
+            ],
+            "label": "Computer Science Engineering"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 013"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013Y"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 032"
+               },
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 035A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 035B"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 100"
+               }
+              ],
+              "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+             }
+            ],
+            "label": "Statistics"
+           }
+          ],
+          "label": "Preparatory Subject Matter"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 106"
+               },
+               {
+                "type": "course",
+                "code": "STA 108"
+               },
+               {
+                "type": "course",
+                "code": "STA 131A"
+               },
+               {
+                "type": "course",
+                "code": "STA 131B"
+               },
+               {
+                "type": "course",
+                "code": "STA 131C"
+               },
+               {
+                "type": "course",
+                "code": "STA 138"
+               }
+              ],
+              "label": "Statistics"
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 108"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 108V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 127C"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "MAT 127A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 127B"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 167"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 167V"
+                 }
+                ]
+               }
+              ],
+              "label": "Mathematics"
+             }
+            ],
+            "label": "Core Coursework"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 3,
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 104"
+               },
+               {
+                "type": "course",
+                "code": "STA 135"
+               },
+               {
+                "type": "course",
+                "code": "STA 137"
+               },
+               {
+                "type": "course",
+                "code": "STA 141A"
+               },
+               {
+                "type": "course",
+                "code": "STA 141B"
+               },
+               {
+                "type": "course",
+                "code": "STA 141C"
+               },
+               {
+                "type": "course",
+                "code": "STA 142A"
+               },
+               {
+                "type": "course",
+                "code": "STA 142B"
+               },
+               {
+                "type": "course",
+                "code": "STA 144"
+               },
+               {
+                "type": "course",
+                "code": "STA 145"
+               },
+               {
+                "type": "course",
+                "code": "STA 160"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 168"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168V"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 194HA"
+               },
+               {
+                "type": "course",
+                "code": "STA 194HB"
+               },
+               {
+                "type": "course",
+                "code": "STA 199"
+               }
+              ],
+              "limits": [
+               {
+                "most": 1,
+                "codes": [
+                 "STA 141B",
+                 "STA 141C"
+                ]
+               },
+               {
+                "most": 1,
+                "codes": [
+                 "STA 194HA",
+                 "STA 194HB",
+                 "STA 199"
+                ]
+               }
+              ],
+              "notes": "Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+             }
+            ],
+            "label": "Advanced Electives"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "text",
+              "text": "One upper division course approved by faculty advisor (3-4 units). A list of pre-approved electives is on the catalog page."
+             }
+            ],
+            "label": "Related Elective Course"
+           }
+          ],
+          "label": "Depth Subject Matter"
+         }
+        ],
+        "label": "General Statistics Track",
+        "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021D"
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 022A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 067"
+               },
+               {
+                "type": "course",
+                "code": "MAT 027A"
+               },
+               {
+                "type": "course",
+                "code": "BIS 027A"
+               }
+              ]
+             }
+            ],
+            "label": "Mathematics"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "ECS 032A"
+               },
+               {
+                "type": "course",
+                "code": "ECS 032AV"
+               },
+               {
+                "type": "course",
+                "code": "ECS 036A"
+               }
+              ]
+             }
+            ],
+            "label": "Computer Science Engineering",
+            "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B."
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 013"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013Y"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 032"
+               },
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 035A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 035B"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 100"
+               }
+              ],
+              "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+             }
+            ],
+            "label": "Statistics"
+           }
+          ],
+          "label": "Preparatory Subject Matter"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 106"
+               },
+               {
+                "type": "course",
+                "code": "STA 108"
+               },
+               {
+                "type": "course",
+                "code": "STA 131A"
+               },
+               {
+                "type": "course",
+                "code": "STA 131B"
+               },
+               {
+                "type": "course",
+                "code": "STA 131C"
+               },
+               {
+                "type": "course",
+                "code": "STA 141A"
+               },
+               {
+                "type": "course",
+                "code": "STA 142A"
+               },
+               {
+                "type": "course",
+                "code": "STA 142B"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 144"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 145"
+                 }
+                ]
+               }
+              ],
+              "label": "Statistics"
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 167"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 167V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168V"
+                 }
+                ]
+               }
+              ],
+              "label": "Mathematics"
+             }
+            ],
+            "label": "Core Coursework"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 3,
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 104"
+               },
+               {
+                "type": "course",
+                "code": "STA 135"
+               },
+               {
+                "type": "course",
+                "code": "STA 137"
+               },
+               {
+                "type": "course",
+                "code": "STA 138"
+               },
+               {
+                "type": "course",
+                "code": "STA 141B"
+               },
+               {
+                "type": "course",
+                "code": "STA 141C"
+               },
+               {
+                "type": "course",
+                "code": "STA 144"
+               },
+               {
+                "type": "course",
+                "code": "STA 145"
+               },
+               {
+                "type": "course",
+                "code": "MAT 127A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 128A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 170"
+               },
+               {
+                "type": "course",
+                "code": "ECS 119"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "ECS 122A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 117"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "ECS 158"
+               },
+               {
+                "type": "course",
+                "code": "ECS 163"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "ECS 165A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 116"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "ECS 170"
+               },
+               {
+                "type": "course",
+                "code": "ECS 174"
+               },
+               {
+                "type": "course",
+                "code": "STA 194HA"
+               },
+               {
+                "type": "course",
+                "code": "STA 194HB"
+               },
+               {
+                "type": "course",
+                "code": "STA 199"
+               }
+              ],
+              "limits": [
+               {
+                "most": 1,
+                "codes": [
+                 "STA 194HA",
+                 "STA 194HB",
+                 "STA 199"
+                ]
+               }
+              ],
+              "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+             }
+            ],
+            "label": "Advanced Electives",
+            "notes": "Note : A course used to fulfill a core requirement cannot be used as an elective."
+           }
+          ],
+          "label": "Depth Subject Matter"
+         }
+        ],
+        "label": "Machine Learning Track",
+        "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021D"
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 022A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 067"
+               },
+               {
+                "type": "course",
+                "code": "MAT 027A"
+               },
+               {
+                "type": "course",
+                "code": "BIS 027A"
+               }
+              ]
+             }
+            ],
+            "label": "Mathematics"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "ECS 032A"
+               },
+               {
+                "type": "course",
+                "code": "ECS 032AV"
+               },
+               {
+                "type": "course",
+                "code": "ECS 036A"
+               }
+              ]
+             }
+            ],
+            "label": "Computer Science Engineering",
+            "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B."
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 013"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 013Y"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 032"
+               },
+               {
+                "type": "all",
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 035A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 035B"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 100"
+               }
+              ],
+              "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+             }
+            ],
+            "label": "Statistics"
+           }
+          ],
+          "label": "Preparatory Subject Matter"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 106"
+               },
+               {
+                "type": "course",
+                "code": "STA 108"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 131A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 130A"
+                 }
+                ]
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 131B"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 130B"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 135"
+               },
+               {
+                "type": "course",
+                "code": "STA 141A"
+               },
+               {
+                "type": "course",
+                "code": "STA 141B"
+               },
+               {
+                "type": "course",
+                "code": "STA 141C"
+               },
+               {
+                "type": "course",
+                "code": "STA 160"
+               }
+              ],
+              "label": "Statistics"
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "STA 142A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "STA 142B"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 111"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 171"
+                 }
+                ]
+               }
+              ],
+              "label": "Machine Learning"
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "MAT 167"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 167V"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168"
+                 },
+                 {
+                  "type": "course",
+                  "code": "MAT 168V"
+                 }
+                ]
+               }
+              ],
+              "label": "Mathematics"
+             }
+            ],
+            "label": "Core Coursework"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "choose",
+              "count": 2,
+              "items": [
+               {
+                "type": "course",
+                "code": "STA 104"
+               },
+               {
+                "type": "course",
+                "code": "STA 137"
+               },
+               {
+                "type": "course",
+                "code": "STA 138"
+               },
+               {
+                "type": "course",
+                "code": "STA 142A"
+               },
+               {
+                "type": "course",
+                "code": "STA 142B"
+               },
+               {
+                "type": "course",
+                "code": "STA 144"
+               },
+               {
+                "type": "course",
+                "code": "STA 145"
+               },
+               {
+                "type": "course",
+                "code": "MAT 128A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 170"
+               },
+               {
+                "type": "course",
+                "code": "ECS 119"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "ECS 122A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 117"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "ECS 158"
+               },
+               {
+                "type": "course",
+                "code": "ECS 163"
+               },
+               {
+                "type": "choose",
+                "count": 1,
+                "items": [
+                 {
+                  "type": "course",
+                  "code": "ECS 165A"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ECS 116"
+                 }
+                ]
+               },
+               {
+                "type": "course",
+                "code": "STA 194HA"
+               },
+               {
+                "type": "course",
+                "code": "STA 194HB"
+               },
+               {
+                "type": "course",
+                "code": "STA 199"
+               }
+              ],
+              "limits": [
+               {
+                "most": 1,
+                "codes": [
+                 "STA 194HA",
+                 "STA 194HB",
+                 "STA 199"
+                ]
+               }
+              ],
+              "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+             }
+            ],
+            "label": "Advanced Electives",
+            "notes": "Note : A course used to fulfill a core requirement cannot be used as an advanced elective."
+           }
+          ],
+          "label": "Depth Subject Matter"
+         }
+        ],
+        "label": "Statistical Data Science Track",
+        "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+       }
+      ]
+     },
+     "why": "Page: 'Only one of STA 141B or STA 141C can be used as an elective' (Applied and General tracks) and 'one of STA 194HA or STA 194HB or STA 199 may be used' (all tracks) are limits the file left as notes; the Applied track's 'Domain Emphasis: Choose four upper division courses outside of statistics' (12-16 units) was kept only in a note, not as a requirement."
     }
    ]
   }

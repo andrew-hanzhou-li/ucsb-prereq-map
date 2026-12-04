@@ -21,12 +21,15 @@
      {
       "type": "all",
       "label": "Applied Statistics Track",
+      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major.",
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Mathematics",
           "items": [
            {
             "type": "choose",
@@ -117,11 +120,11 @@
              }
             ]
            }
-          ],
-          "label": "Mathematics"
+          ]
          },
          {
           "type": "all",
+          "label": "Computer Science Engineering",
           "items": [
            {
             "type": "choose",
@@ -144,15 +147,16 @@
              }
             ]
            }
-          ],
-          "label": "Computer Science Engineering"
+          ]
          },
          {
           "type": "all",
+          "label": "Statistics",
           "items": [
            {
             "type": "choose",
             "count": 1,
+            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended.",
             "items": [
              {
               "type": "choose",
@@ -200,34 +204,34 @@
               "code": "STA 100",
               "status": "active"
              }
-            ],
-            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+            ]
            }
-          ],
-          "label": "Statistics"
+          ]
          },
          {
           "type": "all",
+          "label": "Domain Emphasis Prerequisites",
+          "notes": "Note: Additional coursework beyond this requirement may be needed to fulfill the Domain Emphasis prerequisites.",
           "items": [
            {
-            "text": "Two introductory courses serving as the prerequisites to the chosen Domain Emphasis; see Domain Emphasis section, below.",
-            "type": "text"
+            "type": "text",
+            "text": "Two introductory courses serving as the prerequisites to the chosen Domain Emphasis (7-8 units); see the Domain Emphasis requirement."
            }
-          ],
-          "label": "Domain Emphasis Prerequisites",
-          "notes": "Note: Additional coursework beyond this requirement may be needed to fulfill the Domain Emphasis prerequisites."
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Core Coursework",
           "items": [
            {
             "type": "all",
+            "label": "Statistics",
             "items": [
              {
               "type": "course",
@@ -259,18 +263,35 @@
               "code": "STA 141A",
               "status": "active"
              }
-            ],
-            "label": "Statistics"
+            ]
            }
-          ],
-          "label": "Core Coursework"
+          ]
          },
          {
           "type": "all",
+          "label": "Advanced Electives",
           "items": [
            {
             "type": "choose",
             "count": 3,
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "STA 141B",
+               "STA 141C"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "STA 194HA",
+               "STA 194HB",
+               "STA 199"
+              ]
+             }
+            ],
+            "notes": "Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units.",
             "items": [
              {
               "type": "course",
@@ -343,28 +364,36 @@
               "code": "STA 199",
               "status": "active"
              }
-            ],
-            "notes": "Only one of STA 141B or STA 141C can be used as an elective. Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+            ]
            }
-          ],
-          "label": "Advanced Electives"
+          ]
+         },
+         {
+          "type": "all",
+          "label": "Domain Emphasis",
+          "items": [
+           {
+            "type": "text",
+            "text": "Domain Emphasis: choose four upper division courses outside of statistics (12-16 units). A list of pre-approved elective courses (Pre-Approved Applied AB Electives) is on the catalog page."
+           }
+          ]
          }
-        ],
-        "label": "Depth Subject Matter",
-        "notes": "Choose four upper division courses outside of statistics: Pre-Approved Applied AB Electives A list of pre-approved elective courses can be found at:"
+        ]
        }
-      ],
-      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+      ]
      },
      {
       "type": "all",
       "label": "General Statistics Track",
+      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major.",
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Mathematics",
           "items": [
            {
             "type": "course",
@@ -412,11 +441,11 @@
              }
             ]
            }
-          ],
-          "label": "Mathematics"
+          ]
          },
          {
           "type": "all",
+          "label": "Computer Science Engineering",
           "items": [
            {
             "type": "choose",
@@ -439,15 +468,16 @@
              }
             ]
            }
-          ],
-          "label": "Computer Science Engineering"
+          ]
          },
          {
           "type": "all",
+          "label": "Statistics",
           "items": [
            {
             "type": "choose",
             "count": 1,
+            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended.",
             "items": [
              {
               "type": "choose",
@@ -495,23 +525,23 @@
               "code": "STA 100",
               "status": "active"
              }
-            ],
-            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+            ]
            }
-          ],
-          "label": "Statistics"
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Core Coursework",
           "items": [
            {
             "type": "all",
+            "label": "Statistics",
             "items": [
              {
               "type": "course",
@@ -543,11 +573,11 @@
               "code": "STA 138",
               "status": "active"
              }
-            ],
-            "label": "Statistics"
+            ]
            },
            {
             "type": "all",
+            "label": "Mathematics",
             "items": [
              {
               "type": "choose",
@@ -596,18 +626,35 @@
                }
               ]
              }
-            ],
-            "label": "Mathematics"
+            ]
            }
-          ],
-          "label": "Core Coursework"
+          ]
          },
          {
           "type": "all",
+          "label": "Advanced Electives",
           "items": [
            {
             "type": "choose",
             "count": 3,
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "STA 141B",
+               "STA 141C"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "STA 194HA",
+               "STA 194HB",
+               "STA 199"
+              ]
+             }
+            ],
+            "notes": "Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units.",
             "items": [
              {
               "type": "course",
@@ -695,37 +742,36 @@
               "code": "STA 199",
               "status": "active"
              }
-            ],
-            "notes": "Only one of STA 141B or STA 141C can be used as an elective. Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+            ]
            }
-          ],
-          "label": "Advanced Electives"
+          ]
          },
          {
           "type": "all",
+          "label": "Related Elective Course",
           "items": [
            {
-            "text": "One upper division course approved by faculty advisor. A list of pre-approved electives can be found at:",
-            "type": "text"
+            "type": "text",
+            "text": "One upper division course approved by faculty advisor (3-4 units). A list of pre-approved electives is on the catalog page."
            }
-          ],
-          "label": "Related Elective Course"
+          ]
          }
-        ],
-        "label": "Depth Subject Matter"
+        ]
        }
-      ],
-      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+      ]
      },
      {
       "type": "all",
       "label": "Machine Learning Track",
+      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major.",
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Mathematics",
           "items": [
            {
             "type": "course",
@@ -773,11 +819,12 @@
              }
             ]
            }
-          ],
-          "label": "Mathematics"
+          ]
          },
          {
           "type": "all",
+          "label": "Computer Science Engineering",
+          "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B.",
           "items": [
            {
             "type": "choose",
@@ -800,16 +847,16 @@
              }
             ]
            }
-          ],
-          "label": "Computer Science Engineering",
-          "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B ."
+          ]
          },
          {
           "type": "all",
+          "label": "Statistics",
           "items": [
            {
             "type": "choose",
             "count": 1,
+            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended.",
             "items": [
              {
               "type": "choose",
@@ -857,23 +904,23 @@
               "code": "STA 100",
               "status": "active"
              }
-            ],
-            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+            ]
            }
-          ],
-          "label": "Statistics"
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Core Coursework",
           "items": [
            {
             "type": "all",
+            "label": "Statistics",
             "items": [
              {
               "type": "course",
@@ -931,11 +978,11 @@
                }
               ]
              }
-            ],
-            "label": "Statistics"
+            ]
            },
            {
             "type": "all",
+            "label": "Mathematics",
             "items": [
              {
               "type": "choose",
@@ -963,18 +1010,29 @@
                }
               ]
              }
-            ],
-            "label": "Mathematics"
+            ]
            }
-          ],
-          "label": "Core Coursework"
+          ]
          },
          {
           "type": "all",
+          "label": "Advanced Electives",
+          "notes": "Note : A course used to fulfill a core requirement cannot be used as an elective.",
           "items": [
            {
             "type": "choose",
             "count": 3,
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "STA 194HA",
+               "STA 194HB",
+               "STA 199"
+              ]
+             }
+            ],
+            "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units.",
             "items": [
              {
               "type": "course",
@@ -1103,28 +1161,26 @@
               "code": "STA 199",
               "status": "active"
              }
-            ],
-            "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+            ]
            }
-          ],
-          "label": "Advanced Electives",
-          "notes": "Note : A course used to fulfill a core requirement cannot be used as an elective."
+          ]
          }
-        ],
-        "label": "Depth Subject Matter"
+        ]
        }
-      ],
-      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+      ]
      },
      {
       "type": "all",
       "label": "Statistical Data Science Track",
+      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major.",
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Mathematics",
           "items": [
            {
             "type": "course",
@@ -1172,11 +1228,12 @@
              }
             ]
            }
-          ],
-          "label": "Mathematics"
+          ]
          },
          {
           "type": "all",
+          "label": "Computer Science Engineering",
+          "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B.",
           "items": [
            {
             "type": "choose",
@@ -1199,16 +1256,16 @@
              }
             ]
            }
-          ],
-          "label": "Computer Science Engineering",
-          "notes": "Note: Additional coursework in Python is strongly recommended; e.g., ECS 032B ."
+          ]
          },
          {
           "type": "all",
+          "label": "Statistics",
           "items": [
            {
             "type": "choose",
             "count": 1,
+            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended.",
             "items": [
              {
               "type": "choose",
@@ -1256,23 +1313,23 @@
               "code": "STA 100",
               "status": "active"
              }
-            ],
-            "notes": "STA 013 or STA 013V or STA 013Y NOT recommended."
+            ]
            }
-          ],
-          "label": "Statistics"
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Core Coursework",
           "items": [
            {
             "type": "all",
+            "label": "Statistics",
             "items": [
              {
               "type": "course",
@@ -1341,11 +1398,11 @@
               "code": "STA 160",
               "status": "active"
              }
-            ],
-            "label": "Statistics"
+            ]
            },
            {
             "type": "all",
+            "label": "Machine Learning",
             "items": [
              {
               "type": "choose",
@@ -1373,11 +1430,11 @@
                }
               ]
              }
-            ],
-            "label": "Machine Learning"
+            ]
            },
            {
             "type": "all",
+            "label": "Mathematics",
             "items": [
              {
               "type": "choose",
@@ -1405,18 +1462,29 @@
                }
               ]
              }
-            ],
-            "label": "Mathematics"
+            ]
            }
-          ],
-          "label": "Core Coursework"
+          ]
          },
          {
           "type": "all",
+          "label": "Advanced Electives",
+          "notes": "Note : A course used to fulfill a core requirement cannot be used as an advanced elective.",
           "items": [
            {
             "type": "choose",
             "count": 2,
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "STA 194HA",
+               "STA 194HB",
+               "STA 199"
+              ]
+             }
+            ],
+            "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units.",
             "items": [
              {
               "type": "course",
@@ -1525,22 +1593,20 @@
               "code": "STA 199",
               "status": "active"
              }
-            ],
-            "notes": "With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+            ]
            }
-          ],
-          "label": "Advanced Electives",
-          "notes": "Note : A course used to fulfill a core requirement cannot be used as an advanced elective."
+          ]
          }
-        ],
-        "label": "Depth Subject Matter"
+        ]
        }
-      ],
-      "notes": "Minimum 2.0 GPA in UC Davis courses used in the major. Minimum 2.0 GPA in Upper Division UC Davis courses used in the major."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page: 'Only one of STA 141B or STA 141C can be used as an elective' (Applied and General tracks) and 'one of STA 194HA or STA 194HB or STA 199 may be used' (all tracks) are limits the file left as notes; the Applied track's 'Domain Emphasis: Choose four upper division courses outside of statistics' (12-16 units) was kept only in a note, not as a requirement."
  ],
  "courses": [
   {

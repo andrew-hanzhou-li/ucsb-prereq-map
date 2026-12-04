@@ -16,51 +16,104 @@
    "name": "Requirements",
    "requirement": {
     "type": "all",
+    "notes": "Plan in advance to include the required course prerequisites. The minor totals 20 units.",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Biochemistry (choose a series)",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
+        "label": "ABI 102 & ABI 103 (10 units)",
+        "notes": "With this series the required courses already total 20 units; no restricted electives are needed.",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "ABI 102",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ABI 103",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "ABI 102",
+          "status": "active"
          },
          {
-          "type": "all",
+          "type": "course",
+          "code": "ABI 103",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "BIS 102 & BIS 103 (6 units) plus restricted electives",
+        "notes": "With this series add 4 units of restricted electives to reach 20 units.",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 103",
+          "status": "active"
+         },
+         {
+          "type": "units",
+          "units": 4,
+          "label": "Restricted Electives",
           "items": [
            {
             "type": "course",
-            "code": "BIS 102",
+            "code": "NUT 105",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "BIS 103",
+            "code": "NUT 114",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 115",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 116A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 116B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 116BY",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 117",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 120AN",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NUT 141",
             "status": "active"
            }
           ]
          }
         ]
        }
-      ],
-      "label": "Biochemistry"
+      ]
      },
      {
       "type": "all",
+      "label": "Nutrition",
       "items": [
        {
         "type": "course",
@@ -72,11 +125,11 @@
         "code": "NUT 111B",
         "status": "active"
        }
-      ],
-      "label": "Nutrition"
+      ]
      },
      {
       "type": "all",
+      "label": "Neurobiology, Physiology, & Behavior",
       "items": [
        {
         "type": "choose",
@@ -94,69 +147,14 @@
          }
         ]
        }
-      ],
-      "label": "Neurobiology, Physiology, & Behavior"
-     },
-     {
-      "type": "units",
-      "units": 4,
-      "label": "Restricted Electives",
-      "notes": "Choose from this list to bring the minor to 20 units in all (0-6 units depending on the biochemistry series; 4 units with BIS 102 & 103).",
-      "items": [
-       {
-        "type": "course",
-        "code": "NUT 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 116BY",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 120AN",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NUT 141",
-        "status": "active"
-       }
       ]
      }
-    ],
-    "notes": "Plan in advance to include the required course prerequisites."
+    ]
    }
   }
  ],
  "overrides_applied": [
-  "The page says: Restricted Electives, 0-6 units, chosen from the list (not all nine courses), with the minor totaling 20 units."
+  "The page says the minor must total 20 units and lists restricted electives as 0-6 units: ABI 102 & 103 (10 units) + NUT 111AY & 111B (5) + NPB 101 (5) already equal 20, while BIS 102 & 103 (6 units) leave 4 units of electives."
  ],
  "courses": [
   {
