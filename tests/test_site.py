@@ -633,6 +633,57 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
                                    return missingPrereqs('ECS 140A'); }""")
     check("ucd: ECS 036C meets a requisite written as 'ECS 034 or 036C'", got == [], got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucd.plan')")
+
+    # UC Santa Cruz: quarters by name, DC and comprehensive sections that
+    # share courses with the major, "one course in each" subfield, and a
+    # requisite of four parts.
+    def ucsc_open(major):
+        ucsd.goto(SITE + "#ucsc/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+
+    def ucsc_progress(major, section, label, courses):
+        ucsc_open(major)
+        return ucsd.evaluate("""([section, label, courses]) => {
+          plan.placed = {}; plan.electives = []; plan.units = {};
+          let key = null, node = null;
+          graph.major.sections.forEach((s, i) => {
+            if (s.name !== section) return;
+            (function walk(n, k) {
+              if (!node && (label === null || n.label === label)) { key = k; node = n; }
+              (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+            })(s.requirement, 's' + i);
+          });
+          courses.forEach((c, i) => { plan.placed[c] = (1 + Math.floor(i / 3)) + '-' + 'FWS'[i % 3]; });
+          const p = withAllocation(() => progress(node, key));
+          return [p.have, p.need];
+        }""", [section, label, courses])
+
+    ucsc_open("computer-science-b-s")
+    check("ucsc: Santa Cruz opens without ?preview and plans in quarters",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Winter,Spring,Summer" and
+          "UC Santa Cruz General Catalog" in ucsd.inner_text("#footer-catalog"))
+    got = ucsd.evaluate("""() => { plan.placed = {'CSE 12': '1-F', 'CSE 13S': '1-W', 'CSE 16': '1-S', 'CSE 30': '1-S', 'MATH 19B': '1-W', 'CSE 101': '2-F'}; plan.electives = [];
+                                   const all = missingPrereqs('CSE 101');
+                                   delete plan.placed['MATH 19B'];
+                                   return [all, missingPrereqs('CSE 101').length > 0]; }""")
+    check("ucsc: CSE 101's four-part requisite is met, and not without its math course", got == [[], True], got)
+    # SOCY 105A-B are the upper-division core and also the DC requirement.
+    sociology = "sociology-b-a-general-sociology-major"
+    got = [ucsc_progress(sociology, "Upper-Division Courses", "Upper-division core courses:", ["SOCY 105A", "SOCY 105B"]),
+           ucsc_progress(sociology, "Disciplinary Communication (DC) Requirement", None, ["SOCY 105A", "SOCY 105B"])]
+    check("ucsc: SOCY 105A-B count in the core and in the DC requirement", got == [[2, 2], [2, 2]], got)
+    # "One course in each of the following subfields": all three.
+    subfields = "One course in each of the following subfields (three courses):"
+    psychology = "psychology-b-a-general-psychology-major"
+    got = [ucsc_progress(psychology, "Upper-Division Courses", subfields, ["PSYC 102", "PSYC 120", "PSYC 140B"]),
+           ucsc_progress(psychology, "Upper-Division Courses", subfields, ["PSYC 102", "PSYC 103", "PSYC 104"])]
+    check("ucsc: Psychology needs one course in each of three subfields", got[0] == [3, 3] and got[1][0] < 3, got)
+    # A course taught only in Fall is planned in a Fall quarter.
+    ucsc_open(sociology)
+    got = ucsd.evaluate("() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true); return plan.placed['SOCY 3A'] || ''; }")
+    check("ucsc: Auto-fill plans SOCY 3A (Fall only) in a Fall quarter", got.endswith("-F"), got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucsc.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)

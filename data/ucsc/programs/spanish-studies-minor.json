@@ -18,41 +18,70 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Lower-division language",
       "items": [
        {
-        "type": "course",
-        "code": "SPAN 1",
-        "status": "active"
+        "type": "all",
+        "label": "Regular track (six courses)",
+        "notes": "Or equivalent proficiency. SPAN 5M may substitute for SPAN 5.",
+        "items": [
+         {
+          "type": "course",
+          "code": "SPAN 1",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPAN 2",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPAN 3",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPAN 4",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPAN 5",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPAN 6",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "SPAN 2",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPAN 3",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPAN 4",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPAN 5",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPAN 6",
-        "status": "active"
+        "type": "all",
+        "label": "Spanish for Heritage Speakers track (three courses)",
+        "notes": "Or equivalent proficiency",
+        "items": [
+         {
+          "type": "course",
+          "code": "SPHS 4",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPHS 5",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPHS 6",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Either six courses in the regular track",
-      "notes": "Or equivalent proficiency. SPAN 5M may substitute for SPAN 5."
+      ]
      },
      {
       "type": "all",
@@ -411,6 +440,9 @@
     "notes": "There are a total of 25 upper-division credits required for the Spanish studies minor. Four required Spanish studies core courses (20 credits total), in addition to one upper-division Spanish studies elective course (5 credits total):"
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Either six courses in the regular track' or 'Or three courses in the SPHS track'; the file required both tracks."
  ],
  "courses": [
   {

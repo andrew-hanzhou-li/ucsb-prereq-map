@@ -278,12 +278,10 @@
   {
    "name": "Elective Ensembles/Performance Practice Workshops",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 3,
+    "notes": "Take three quarters of any of these courses. All except MUSC 74, MUSC 20C, MUSC 71 and MUSC 167R may be repeated for credit. These cannot double-count with the modular ensemble/workshop requirements. Graduate course MUSC 267 is also listed.",
     "items": [
-     {
-      "text": "Take three quarters of any of the following courses. All courses except MUSC 74, MUSC 20C, MUSC 71, and MUSC 167R may be repeated for credit, and can count toward multiple elective requirements if repeated.",
-      "type": "text"
-     },
      {
       "type": "course",
       "code": "MUSC 1C",
@@ -479,26 +477,14 @@
       "code": "MUSC 168",
       "status": "active"
      }
-    ],
-    "notes": "These courses cannot double-count with modular ensemble/workshop requirements. However, you can take repeatable courses enough times to count for both modular and elective requirements."
+    ]
    }
   },
   {
    "name": "Graduate-Level Research Requirement",
    "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "text": "Students in the Global Musics concentration are also required to take one graduate-level course. Students may select from a range of courses focused on developing research skills, or seminars providing cross-cultural foundations in social and music theory (MUSC 200, MUSC 203G, MUSC 253A-D, MUSC 253S).",
-      "type": "text"
-     },
-     {
-      "type": "course",
-      "code": "MUSC 105S",
-      "status": "active"
-     }
-    ],
-    "notes": "MUSC 200 cannot be double counted if taken to satisfy the Research Project option within the Comprehensive Requirement."
+    "type": "text",
+    "text": "Take one graduate-level course: MUSC 200, MUSC 203G, MUSC 253A, 253B, 253C, 253D or MUSC 253S (graduate courses are not planned here). MUSC 200 cannot be double counted if used for the Research Project capstone option."
    }
   },
   {
@@ -576,15 +562,19 @@
   {
    "name": "Comprehensive Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Senior capstone (choose one option)",
+    "notes": "Two-part requirement: one listed course plus an independent study with the faculty advisor. Option A is the research project; option B is the creative portfolio project.",
     "items": [
      {
       "type": "all",
+      "label": "A) Research Project",
+      "notes": "15-25 page paper: MUSC 195A (Senior Thesis) taken concurrently with one listed research course. Graduate course MUSC 200 is also listed. MUSC 200 cannot be double counted if taken for the Graduate-Level Research Requirement.",
       "items": [
        {
-        "count": 1,
-        "notes": "Research option: one of these courses, taken concurrently with MUSC 195A (Senior Thesis). Graduate course MUSC 200 is also listed. The capstone is either the research project option or the creative portfolio option.",
         "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
@@ -684,22 +674,16 @@
         ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MUSC 195A",
-          "status": "active"
-         }
-        ],
-        "label": "Take concurrently with selected course above"
+        "type": "course",
+        "code": "MUSC 195A",
+        "status": "active"
        }
-      ],
-      "label": "Research Project",
-      "notes": "MUSC 200 cannot be double counted if taken to satisfy the Graduate-Level Research Requirement."
+      ]
      },
      {
       "type": "all",
+      "label": "B) Creative Portfolio Project",
+      "notes": "Choose one listed course; take MUSC 196A concurrently. It cannot double count with modular electives unless repeatable and taken more than once. Graduate course MUSC 203H is also listed.",
       "items": [
        {
         "type": "choose",
@@ -785,28 +769,24 @@
           "code": "MUSC 199",
           "status": "active"
          }
-        ],
-        "notes": "Choose one of the following courses. This course cannot double count with modular electives, unless the course is repeatable for credit and is taken more than once."
+        ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MUSC 196A",
-          "status": "active"
-         }
-        ],
-        "label": "Take concurrently with selected course above"
+        "type": "course",
+        "code": "MUSC 196A",
+        "status": "active"
        }
-      ],
-      "label": "Creative Portfolio Project"
+      ]
      }
     ],
-    "notes": "The senior comprehensive requirement (capstone) is a two-part requirement that is satisfied by 1) enrollment in one of the course listed below, and 2) an independent study course with your faculty advisor. The options for senior capstones focus in two areas: A) research project, or B) creative portfolio project. A) The research project option requires a 15-25 page research paper, which is accomplished by taking the independent study course MUSC 195A (Senior Thesis) with their faculty advisor, concurrently with one of the listed research courses. B) The creative portfolio option typically requires either a senior composition project or composition recital, both accompanied by a 7-10 page short thesis. If a student chooses to do the creative portfolio options, they must concurrently enroll in the independent study course MUSC 196A (Global Musics Capstone) with their faculty advisor.",
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page: 'Take three quarters of any of the following courses'; not all of them.",
+  "The page requires one graduate course from MUSC 200, 203G, 253A-D, 253S; undergraduate MUSC 105S is not a requirement.",
+  "The page: the capstone is 'either' the research project option 'or' the creative portfolio option, not both."
  ],
  "courses": [
   {

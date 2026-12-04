@@ -194,6 +194,23 @@
    "requirement": {
     "type": "choose",
     "count": 3,
+    "limits": [
+     {
+      "least": 1,
+      "codes": [
+       "PHYS 150",
+       "PHYS 152"
+      ]
+     },
+     {
+      "most": 1,
+      "codes": [
+       "PHYS 110B",
+       "PHYS 139A"
+      ]
+     }
+    ],
+    "notes": "At least one must be PHYS 150 or PHYS 152. At most one course can be taken from PHYS 110B and PHYS 139A. BME 205 has several prerequisites which are not major requirements.",
     "items": [
      {
       "type": "course",
@@ -225,8 +242,7 @@
       "code": "EART 124",
       "status": "active"
      }
-    ],
-    "notes": "Complete three courses chosen from the following, of which at least one must be PHYS 150 or PHYS 152. At most one course can be taken from PHYS 110B and PHYS 139A. BME 205 has several prerequisites which are not major requirements. This concentration is not intended for students who wish to go to graduate school in physics. A student who wishes to do so should take PHYS 139A, PHYS 139B, PHYS 110B and PHYS 116B, as part of the major requirements or in addition to them."
+    ]
    }
   },
   {
@@ -280,6 +296,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says three courses from the list, at least one PHYS 150 or PHYS 152, and at most one from PHYS 110B and PHYS 139A."
  ],
  "courses": [
   {

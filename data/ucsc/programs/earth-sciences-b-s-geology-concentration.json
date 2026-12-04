@@ -245,37 +245,55 @@
       "status": "active"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Geology Elective: One of the following",
+      "notes": "Where the lab course follows a lecture course the pair of courses counts as a single course.",
       "items": [
        {
-        "type": "course",
-        "code": "EART 100",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 100L",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EART 100L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 101L",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EART 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EART 101L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EART 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EART 140L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 140L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -283,18 +301,21 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "EART 146",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EART 146L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 146",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 146L",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Geology Elective: One of the following:",
-      "notes": "Where the lab course follows a lecture course the pair of courses counts as a single course."
+      ]
      }
     ]
    }
@@ -786,6 +807,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Geology Elective: One of the following'; the file required all nine courses."
  ],
  "courses": [
   {

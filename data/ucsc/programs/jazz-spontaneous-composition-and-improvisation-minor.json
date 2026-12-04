@@ -90,37 +90,27 @@
       "notes": "Students who fail a section of MUSC 31 do not have to repeat the failed section, so long as they: 1) have passed the associated section of MUSC 30; 2) have passed their final quarter of MUSC 31 (i.e. fall 31, related to MUSC 30A); 3) have passed at least half of their total required sections of 31 (i.e., one section for the jazz minor track) Any student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering."
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Lower-Division Theory and Improvisation",
+      "notes": "Take one of MUSC 20C or MUSC 74, or two quarters of MUSC 3.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MUSC 20C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 74",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MUSC 20C",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MUSC 3",
-          "status": "active"
-         }
-        ],
-        "label": "Or two quarters of the following course"
+        "type": "course",
+        "code": "MUSC 74",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 3",
+        "status": "active"
        }
-      ],
-      "label": "Lower-Division Theory and Improvisation"
+      ]
      }
     ]
    }
@@ -244,12 +234,11 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Jazz Ensembles",
+      "notes": "Take three quarters of MUSC 3 and/or MUSC 164 (repeatable). If two quarters of MUSC 3 replace MUSC 74 or MUSC 20C, only one more jazz ensemble quarter is needed. Contact the instructors for audition information.",
       "items": [
-       {
-        "text": "Take three quarters of MUSC 3 and/or MUSC 164. If a student elects to take two quarters of MUSC 3 instead of MUSC 74 or MUSC 20C, they are only required to do one additional quarter of a jazz ensemble, plus the three quarters of elective ensembles.",
-        "type": "text"
-       },
        {
         "type": "course",
         "code": "MUSC 3",
@@ -260,9 +249,7 @@
         "code": "MUSC 164",
         "status": "active"
        }
-      ],
-      "label": "Jazz Ensembles",
-      "notes": "Contact the instructors of these ensembles directly for audition information."
+      ]
      }
     ]
    }
@@ -270,12 +257,10 @@
   {
    "name": "Elective Ensembles",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 3,
+    "notes": "Three elective ensembles (quarters) from this list, in addition to the three jazz ensemble quarters. Ensembles may be repeated for credit.",
     "items": [
-     {
-      "text": "In addition to the three quarters of a jazz-focused ensemble, students pursuing this minor must take three elective ensembles. Students may repeat any of the ensembles listed for credit.",
-      "type": "text"
-     },
      {
       "type": "course",
       "code": "MUSC 1C",
@@ -399,6 +384,11 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page: take one of MUSC 20C / MUSC 74, 'Or two quarters of the following course' MUSC 3; these are alternatives.",
+  "The page: 'Take three quarters of MUSC 3 and/or MUSC 164'; one or the other, not both.",
+  "The page: 'students pursuing this minor must take three elective ensembles' from the list; not all."
  ],
  "courses": [
   {

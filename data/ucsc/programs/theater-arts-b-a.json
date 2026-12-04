@@ -613,7 +613,9 @@
       "label": "Plus two studio courses chosen from:"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Plus two history/theory/critical studies courses, chosen from:",
       "items": [
        {
         "type": "course",
@@ -795,8 +797,7 @@
         "code": "ARTG 143",
         "status": "active"
        }
-      ],
-      "label": "Plus two history/theory/critical studies courses, chosen from:"
+      ]
      },
      {
       "type": "all",
@@ -868,30 +869,9 @@
       "label": "Plus this comprehensive requirement course:"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "THEA 55B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "THEA 190",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "THEA 198",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "THEA 199",
-        "status": "active"
-       }
-      ],
-      "label": "The following courses DO NOT satisfy theater arts major requirements:"
+      "type": "text",
+      "label": "The following courses DO NOT satisfy theater arts major requirements:",
+      "text": "These do not count: THEA 55B, THEA 190, THEA 198, THEA 199."
      }
     ],
     "notes": "Eight upper-division courses must be taken as part of the major, as specified here: One or both classes used to fulfill the upper-division elective requirements may be chosen from any of the courses listed in the upper-division studio section, the upper-division history/theory/critical studies section, or the Production Requirement section (excluding the lower-division THEA 55A and THEA 56R) as long as they are not being used to fulfill another requirement (unless they are repeatable for credit, in which case they may be used more than once)."
@@ -930,7 +910,403 @@
     ],
     "may_share": true
    }
+  },
+  {
+   "name": "Upper-Division Electives",
+   "requirement": {
+    "type": "choose",
+    "count": 2,
+    "label": "Plus two upper-division elective courses:",
+    "notes": "One or both may come from the upper-division studio, history/theory/critical studies or Production Requirement lists, if not used for another requirement (unless repeatable). Upper-division production courses may fulfill the Production Requirement and one of the two electives.",
+    "items": [
+     {
+      "type": "course",
+      "code": "THEA 103",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 106",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 114",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 115A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 115B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 117A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 119",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 126",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 126M",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 131A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 131B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 131C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 131L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 135",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 136",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 141",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 145R",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 157",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 158",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 159",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 134",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 137",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 140",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 180",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 100A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 100B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 100C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 100W",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 104",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 108",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 113",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 116A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161M",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161P",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161Q",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161R",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161S",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161T",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161U",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 161Y",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 163A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 163E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 163G",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 163H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 163K",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 164",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 165",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 166",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 167",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 168",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 138",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 139",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ARTG 143",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 137",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 137A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 139",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 151",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 151A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 151I",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "THEA 155",
+      "status": "active"
+     }
+    ]
+   }
   }
+ ],
+ "overrides_applied": [
+  "The page: 'Plus two history/theory/critical studies courses, chosen from'; a choice of two, not all.",
+  "The page requires 'two upper-division elective courses' (eight upper-division courses in all); the file has none.",
+  "The page: 'The following courses DO NOT satisfy theater arts major requirements'; they are not required."
  ],
  "courses": [
   {
@@ -1615,21 +1991,6 @@
   },
   {
    "code": "THEA 185",
-   "status": "active",
-   "section": "Upper-Division Courses"
-  },
-  {
-   "code": "THEA 190",
-   "status": "active",
-   "section": "Upper-Division Courses"
-  },
-  {
-   "code": "THEA 198",
-   "status": "active",
-   "section": "Upper-Division Courses"
-  },
-  {
-   "code": "THEA 199",
    "status": "active",
    "section": "Upper-Division Courses"
   }

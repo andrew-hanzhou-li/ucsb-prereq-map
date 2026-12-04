@@ -184,35 +184,45 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Upper-Division Core",
       "items": [
        {
-        "type": "course",
-        "code": "ECE 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 101L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 171L",
-        "status": "active"
+        "type": "all",
+        "label": "All of the following",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 101L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 171L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "or all of the following",
+        "notes": "ECE 141 may not count toward both the core requirement and the elective requirement.",
         "items": [
          {
           "type": "course",
@@ -254,25 +264,26 @@
           "code": "PHYS 133",
           "status": "active"
          }
-        ],
-        "label": "or all of the following:",
-        "notes": "ECE 141 may not count toward the core requirement and the elective requirement."
+        ]
        }
-      ],
-      "label": "Upper-Division Core"
+      ]
      },
      {
       "type": "all",
+      "label": "Electives",
+      "notes": "If a course has a required lab, students must pass the lecture and lab to use the lab credits toward the 15 credits. ECE 183 can be taken with approval of the undergraduate director.",
       "items": [
        {
-        "text": "Plus at least 15 additional credits of upper-division or graduate courses from the lists below. All of the upper-division electives must come from the same concentration.",
-        "type": "text"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose one concentration",
+        "notes": "All of the upper-division electives must come from the same concentration.",
         "items": [
          {
-          "type": "all",
+          "type": "units",
+          "units": 15,
+          "label": "Communications Signal Processing Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
           "items": [
            {
             "type": "course",
@@ -343,30 +354,19 @@
             "type": "course",
             "code": "ECE 198",
             "status": "active"
-           }
-          ],
-          "label": "Electrical and Computer Engineering",
-          "notes": "(ECE 130 and ECE 230, ECE 141 and ECE 241, and ECE 153 and ECE 250 are undergraduate and graduate courses taught in conjunction, and only one can be taken for this program.) Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course."
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "course",
             "code": "CSE 150",
             "status": "active"
            }
-          ],
-          "label": "Computer Science and Engineering"
-         }
-        ],
-        "label": "Communications Signal Processing Concentration"
-       },
-       {
-        "type": "all",
-        "items": [
+          ]
+         },
          {
-          "type": "all",
+          "type": "units",
+          "units": 15,
+          "label": "Control and Signal Processing Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
           "items": [
            {
             "type": "course",
@@ -452,30 +452,19 @@
             "type": "course",
             "code": "ECE 198",
             "status": "active"
-           }
-          ],
-          "label": "Electrical and Computer Engineering",
-          "notes": "Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course. (ECE 130 and ECE 230, and ECE 172 and ECE 221 are undergraduate and graduate courses taught in conjunction, and only one can be taken for this program.)"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "course",
             "code": "CSE 150",
             "status": "active"
            }
-          ],
-          "label": "Computer Science and Engineering"
-         }
-        ],
-        "label": "Control and Signal Processing Concentration"
-       },
-       {
-        "type": "all",
-        "items": [
+          ]
+         },
          {
-          "type": "all",
+          "type": "units",
+          "units": 15,
+          "label": "Electronics and Photonics Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
           "items": [
            {
             "type": "course",
@@ -642,356 +631,358 @@
             "code": "ECE 198",
             "status": "active"
            }
-          ],
-          "label": "Electrical and Computer Engineering",
-          "notes": "Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course. (ECE 130 and ECE 230, ECE 141 and ECE 241, and ECE 172 and ECE 221 are undergraduate and graduate courses taught in conjunction, and only one can be taken for this program.)"
+          ]
+         },
+         {
+          "type": "units",
+          "units": 15,
+          "label": "Power and Energy Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 130L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 135L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 149",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 157L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 172",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 173",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 174",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 175L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 177L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 180J",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 181J",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 185",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 193",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 198",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "units",
+          "units": 15,
+          "label": "Robotics and Automation Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 115",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 149",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 193",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 198",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "units",
+          "units": 15,
+          "label": "Digital Hardware Concentration",
+          "notes": "Each of ECE 183, ECE 193 and ECE 198 can be taken only once as an elective. Graduate-level courses on the page are not listed here.",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 130L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 135L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 149",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 167",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 172",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 193",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 198",
+            "status": "active"
+           }
+          ]
          }
-        ],
-        "label": "Electronics and Photonics Concentration"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ECE 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 130L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 135L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 149",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 157",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 157L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 167",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 172",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 173",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 174",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 175",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 175L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 178",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 180J",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 181J",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 183",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 193",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 198",
-          "status": "active"
-         }
-        ],
-        "label": "Power and Energy Concentration",
-        "notes": "Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course. (ECE 130 and ECE 230, ECE 141 and ECE 241, and ECE 172 and ECE 221 are undergraduate and graduate courses taught in conjunction, and only one can be taken for this program.)"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ECE 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 149",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 183",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 193",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 198",
-          "status": "active"
-         }
-        ],
-        "label": "Robotics and Automation Concentration",
-        "notes": "Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course."
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ECE 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 130L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 135L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 149",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 167",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 172",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 183",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 193",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 198",
-          "status": "active"
-         }
-        ],
-        "label": "Digital Hardware Concentration",
-        "notes": "Each of ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course. (ECE 130 and ECE 230, ECE 141 and ECE 241, and ECE 172 and ECE 221 are undergraduate and graduate courses taught in conjunction, and only one can be taken for this program.)"
+        ]
        }
-      ],
-      "label": "Electives",
-      "notes": "If a course has a required lab, students must pass the lecture and lab in order to use the lab credits to fulfill the 15-credit requirement for the minor. ECE 183 can be taken as an elective course with an approval of the undergraduate director."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page offers 'All of the following' OR 'all of the following' (second list adds ECE 141 and PHYS 116A/116C/133); the file required both lists.",
+  "The page says 'at least 15 additional credits ... from the lists below. All of the upper-division electives must come from the same concentration'; the file required every course of every concentration."
  ],
  "courses": [
   {

@@ -343,16 +343,18 @@
      },
      {
       "type": "all",
+      "label": "Electives",
+      "notes": "Four elective courses in all; at least three from the chosen concentration's list (Electronics/Optics, or Communications, Signals and Systems). Lecture/lab combinations count as one course. Each of ECE 183, ECE 193 and ECE 198 can be taken only once. ECE 183 needs approval of the undergraduate director. No course may be counted twice.",
       "items": [
        {
-        "text": "In addition to completing the courses required for both concentrations, electrical engineering majors must complete four elective courses chosen from the lists below. Students pursuing the Electronics/Optics concentration must choose at least three courses from the Electronics/Optics courses listed below. Students pursuing the Communications, Signals and Systems concentration must choose at least three courses from the Communication and Signals courses listed below.",
-        "type": "text"
+        "type": "text",
+        "text": "Four electives: at least three from one concentration's list. One of the four must be a design elective (ECE 118, ECE 121, ECE 157 & ECE 157L, ECE 167 or ECE 173), taken before ECE 129A."
        },
        {
+        "type": "choose",
         "count": 1,
         "label": "Design elective",
-        "notes": "This course must be taken before the first capstone course ECE 129A.",
-        "type": "choose",
+        "notes": "Must be taken before the first capstone course ECE 129A.",
         "items": [
          {
           "type": "course",
@@ -392,10 +394,15 @@
         ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Concentration electives",
+        "notes": "Choose a concentration, then two more courses from its list (besides the design elective).",
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 2,
+          "label": "Electronics/Optics Concentration Courses",
           "items": [
            {
             "type": "course",
@@ -546,30 +553,18 @@
             "type": "course",
             "code": "ECE 198",
             "status": "active"
-           }
-          ],
-          "label": "Electrical and Computer Engineering"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "course",
             "code": "PHYS 137",
             "status": "active"
            }
-          ],
-          "label": "Physics",
-          "notes": "[(ECE 130 and ECE 230), (ECE 141 and ECE 241), and (ECE 172 and ECE 221) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193, and ECE 198 courses can be taken only once as an elective course."
-         }
-        ],
-        "label": "Electronics/Optics Concentration Courses"
-       },
-       {
-        "type": "all",
-        "items": [
+          ]
+         },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 2,
+          "label": "Communications, Signals, Systems Concentration Courses",
           "items": [
            {
             "type": "course",
@@ -650,34 +645,205 @@
             "type": "course",
             "code": "ECE 198",
             "status": "active"
-           }
-          ],
-          "label": "Electrical and Computer Engineering"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "course",
             "code": "CSE 150",
             "status": "active"
            }
-          ],
-          "label": "Computer Science and Engineering",
-          "notes": "[(ECE 130 and ECE 230), (ECE 152 and ECE 252), (ECE 141 and ECE 241), and (ECE 153 and ECE 250) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement. The senior-year curriculum enables students to pursue independent study with a faculty member. Electrical engineering students are encouraged to take advantage of the opportunity to work within a faculty member’s research group as part of their educational experience. Internship programs with local industry are also available. Lecture/lab combinations count as one course. Each of the ECE 183, ECE 193 and ECE 198 courses can be taken only once as an elective course."
+          ]
          }
-        ],
-        "label": "Communications, Signals, Systems Concentration Courses"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more elective",
+        "notes": "Any course from either concentration list.",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 130L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 157L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 175",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 175L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 176",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 176L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 177",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 177L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 178",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 180J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 183",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 185",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 193",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 153",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 150",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Electives",
-      "notes": "Certain graduate-level courses as well as those courses taught in conjunction with graduate courses may also be used to fulfill an elective requirement as listed below. No course may be counted twice. ECE 183 can be taken as an elective course with an approval of the undergraduate director."
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Disciplinary Communication (DC) Requirement",
+      "notes": "Students in all majors must satisfy that major's upper-division DC requirement; here it is the senior capstone sequence.",
       "items": [
        {
         "type": "all",
+        "label": "Either these three courses",
         "items": [
          {
           "type": "course",
@@ -694,20 +860,16 @@
           "code": "ECE 129C",
           "status": "active"
          }
-        ],
-        "label": "Either these three courses:"
+        ]
        },
        {
         "type": "all",
+        "label": "Or these two courses",
+        "notes": "10 credits of the senior thesis course ECE 195 (two quarters) must be completed for this option.",
         "items": [
          {
           "type": "course",
           "code": "ECE 129A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 195",
           "status": "active"
          },
          {
@@ -715,36 +877,44 @@
           "code": "ECE 195",
           "status": "active"
          }
-        ],
-        "label": "Or these two courses:",
-        "notes": "10 credits for the senior thesis course, ECE-195 \"> ECE 195, must be completed for this option."
+        ]
        }
-      ],
-      "label": "Disciplinary Communication (DC) Requirement"
+      ]
      },
      {
       "type": "all",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Project Course",
+        "notes": "One capstone design course that spans three quarters, or ECE 129A plus 10 credits of ECE 195 (senior thesis).",
         "items": [
          {
-          "type": "course",
-          "code": "ECE 129A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 129B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 129C",
-          "status": "active"
+          "type": "all",
+          "label": "Either these three courses",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 129A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 129B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 129C",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "all",
+          "label": "Or these two courses",
+          "notes": "10 credits of the senior thesis course ECE 195 (two quarters) must be completed for this option.",
           "items": [
            {
             "type": "course",
@@ -755,19 +925,10 @@
             "type": "course",
             "code": "ECE 195",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECE 195",
-            "status": "active"
            }
-          ],
-          "label": "Or complete the following courses:",
-          "notes": "10 credits for the senior thesis course, ECE 195, must be completed for this option."
+          ]
          }
-        ],
-        "label": "Project Course",
-        "notes": "These senior-level courses encompass an in-depth project, including analysis, design, testing, and documentation, requiring students to call upon knowledge acquired throughout their undergraduate studies. Students must complete one capstone design course that spans three quarters. Current course choices include the following:"
+        ]
        },
        {
         "type": "all",
@@ -786,6 +947,11 @@
     "notes": "Complete the following requirements. Some courses may be satisfied via exam credit."
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for four electives, at least three from one concentration's list; the file required every course of both lists.",
+  "The page says 'Either these three courses [ECE 129A-C]' OR 'these two courses [ECE 129A, ECE 195 x2]'; the file required both options.",
+  "The page lists the three-quarter capstone 'Or complete the following courses' (ECE 129A, ECE 195); these are alternatives, the file required both."
  ],
  "courses": [
   {

@@ -253,9 +253,9 @@
     "type": "all",
     "items": [
      {
-      "count": 5,
-      "notes": "Five additional 5-credit or more upper-division electives. Any course from the additional approved electives list also counts.",
       "type": "choose",
+      "count": 5,
+      "notes": "One of these five courses must also satisfy the comprehensive requirement. Suggested focus courses: Digital Technology for Networking (CSE 118, 151+151L, 156+156L, 157, 167, 183); Internet Software Technology (CSE 115A, 117, 119, 130, 165, 180, 181, 182, 186, 187; not both CSE 180 and 182). Lecture-lab combinations count as one course.",
       "items": [
        {
         "type": "course",
@@ -632,119 +632,14 @@
         "code": "CSE 195",
         "status": "active",
         "notes": "Only if not used for the DC requirement."
+       },
+       {
+        "type": "text",
+        "text": "Any course from the additional approved electives list, or any CSE course (5 credits or more) numbered 201-279."
        }
       ]
-     },
-     {
-      "text": "Any course from the additional approved electives list.",
-      "type": "text"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "CSE 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 151L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 156L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 157",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 183",
-        "status": "active"
-       }
-      ],
-      "label": "Digital Technology for Networking Focus",
-      "notes": "Students wishing to focus on digital technology for networking should consider including among their courses the following (lecture-lab combinations are counted as one course): CSE 157 has additional prerequisites."
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "CSE 115A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 119",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 165",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 180",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 181",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 186",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 187",
-        "status": "active"
-       }
-      ],
-      "label": "Internet Software Technology Focus",
-      "notes": "Students wishing to focus on Internet software technology should consider including among their courses the following: CSE 115A, CSE 117, CSE 157, and CSE 181 have additional prerequisites. Students may not receive credit for both CSE 180 and CSE 182."
      }
-    ],
-    "notes": "Five additional 5-credit or more, upper-division electives, and associated laboratories are required. One of these five courses should also be used to satisfy the comprehensive requirement below. See comprehensive requirement below for courses which satisfy that requirement. Students are encouraged to discuss their interests and elective choices with their faculty advisors. Students may use the following lists to focus their studies in a particular area. Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
+    ]
    }
   },
   {
@@ -848,6 +743,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says five additional electives; the two 'Focus' lists are advice ('should consider'), not required courses."
  ],
  "courses": [
   {
@@ -993,7 +891,7 @@
   {
    "code": "CSE 115A",
    "status": "active",
-   "section": "Five additional upper-division or graduate electives"
+   "section": "Comprehensive Requirement"
   },
   {
    "code": "CSE 115B",

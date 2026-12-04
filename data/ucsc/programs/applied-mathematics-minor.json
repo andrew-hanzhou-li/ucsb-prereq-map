@@ -19,6 +19,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Basic calculus sequence:",
       "items": [
        {
         "type": "choose",
@@ -82,56 +83,80 @@
          }
         ]
        }
-      ],
-      "label": "Basic calculus sequence:"
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "Plus one of the following sequences",
+      "notes": "The combination of AM 10 plus MATH 24 or the combination of MATH 21 plus AM 20 also fulfills the requirement. Students who complete MATH 21 and MATH 24 or PHYS 116A are strongly recommended to complete the MATLAB self-paced tutorial.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "AM 10",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 20",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 21",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MATH 24",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "AM 10",
+          "status": "active"
          },
          {
           "type": "course",
-          "code": "PHYS 116A",
+          "code": "AM 20",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 21",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 24",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "PHYS 116A",
+        "status": "active"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "AM 10",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 24",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 21",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "AM 20",
           "status": "active"
          }
         ]
        }
-      ],
-      "notes": "Note: The combination of AM 10 plus MATH 24 or the combination of MATH 21 plus AM 20 also fulfills the requirement. Students who complete MATH-21 \"> MATH 21 and MATH-24 \"> MATH 24 or PHYS-116A \"> PHYS 116A are strongly recommended to complete the MATLAB self-paced tutorial."
+      ]
      }
     ]
    }
@@ -140,217 +165,192 @@
    "name": "Upper Division Courses",
    "requirement": {
     "type": "all",
+    "notes": "One course from each category: Mathematical Methods, Dynamical Systems, Introduction to Numerical Methods, Partial Differential Equations; plus one applied mathematics elective.",
     "items": [
+     {
+      "type": "course",
+      "code": "AM 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "AM 114",
+      "status": "active"
+     },
      {
       "type": "choose",
       "count": 1,
+      "label": "Introduction to Numerical Methods",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AM 100",
-          "status": "active"
-         }
-        ],
-        "label": "Mathematical Methods"
+        "type": "course",
+        "code": "AM 147",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AM 114",
-          "status": "active"
-         }
-        ],
-        "label": "Dynamical Systems"
+        "type": "course",
+        "code": "PHYS 115",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AM 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 148",
-          "status": "active"
-         }
-        ],
-        "label": "Introduction to Numerical Methods"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AM 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 116C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 107",
-          "status": "active"
-         }
-        ],
-        "label": "Partial Differential Equations"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "expanded_from": "any",
-          "items": [
-           {
-            "type": "course",
-            "code": "AM 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 115",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 129",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 148",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 160",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 170A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 170B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 178A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 180",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 195",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "AM 198F",
-            "status": "active"
-           }
-          ],
-          "notes": "Any 5-credit upper-division (100-199) or graduate (200-299) AM course that is not already listed in the categories above. Independent studies (AM 198), AM 200, 211, and the 280 series and above may not be used."
-         },
-         {
-          "type": "course",
-          "code": "CSE 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 103A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 121A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 105",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 139A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 139B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 171",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 132",
-          "status": "active"
-         }
-        ],
-        "label": "Plus One Applied Mathematics Elective from the Following List",
-        "notes": "Students may also propose other electives which use applied mathematical methods, subject to approval by the department."
+        "type": "course",
+        "code": "MATH 148",
+        "status": "active"
        }
-      ],
-      "label": "Complete one course from each of the following categories"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Partial Differential Equations",
+      "items": [
+       {
+        "type": "course",
+        "code": "AM 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 116C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 107",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Plus One Applied Mathematics Elective from the Following List",
+      "notes": "Any 5-credit upper-division (100-199) or graduate AM course not already used in the categories above. AM 198, AM 200, AM 211 and the AM 280 series and above may not be used. Students may also propose other electives which use applied mathematical methods, subject to approval by the department.",
+      "items": [
+       {
+        "type": "course",
+        "code": "AM 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 170A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 170B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 178A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AM 195",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CSE 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 103A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 121A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 139A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 139B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 132",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The note says 'The combination of AM 10 plus MATH 24 or the combination of MATH 21 plus AM 20 also fulfills the requirement'.",
+  "The page says 'Complete one course from each of the following categories' plus one elective; the file chose one of five groups."
  ],
  "courses": [
   {
@@ -435,11 +435,6 @@
   },
   {
    "code": "AM 195",
-   "status": "active",
-   "section": "Upper Division Courses"
-  },
-  {
-   "code": "AM 198F",
    "status": "active",
    "section": "Upper Division Courses"
   },

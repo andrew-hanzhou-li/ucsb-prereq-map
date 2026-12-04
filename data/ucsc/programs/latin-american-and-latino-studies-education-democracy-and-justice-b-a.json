@@ -254,13 +254,37 @@
       "label": "Three EDUC Courses"
      },
      {
-      "type": "choose",
-      "count": 2,
+      "type": "all",
+      "label": "Two LALS Courses",
+      "notes": "Two 5-credit LALS electives numbered 101-190; at least one taught in Spanish.",
       "items": [
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "range",
+        "label": "Spanish-language LALS course",
+        "notes": "At least one elective must be taught in Spanish; these LALS courses are taught primarily in Spanish.",
+        "items": [
+         {
+          "type": "course",
+          "code": "LALS 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LALS 157",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LALS 183",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more LALS elective",
         "items": [
          {
           "type": "course",
@@ -492,33 +516,9 @@
           "code": "LALS 190G",
           "status": "active"
          }
-        ],
-        "notes": "Two 5-credit LALS electives numbered 101-190."
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "LALS 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LALS 157",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LALS 183",
-          "status": "active"
-         }
-        ],
-        "label": "Spanish language LALS courses",
-        "notes": "At least one elective must be taught in Spanish. The following LALS courses are taught primarily in Spanish. Pre-approved outside electives and study abroad courses taught in Spanish may be approved to satisfy the Spanish-language elective requirement. Contact the LALS advisor for more information."
+        ]
        }
-      ],
-      "label": "Two LALS Courses"
+      ]
      }
     ],
     "notes": "Up to three elective substitutions are allowed (with department approval) if the student completes an education abroad program. Students must work with the undergraduate advisors on course substitution petitions. One elective course must be taught in Spanish."
@@ -630,6 +630,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page requires two LALS electives (101-190) of which at least one is Spanish-language, not all three Spanish courses."
  ],
  "courses": [
   {

@@ -174,113 +174,75 @@
      {
       "type": "choose",
       "count": 2,
+      "label": "Lower-Division Electives",
+      "notes": "Two lower-division electives from the page's lists (EART/ECE/PHYS, CSE/ECE, ECON/STAT, mathematical biology). Lecture/lab combinations count as one course (STAT 7 with STAT 7L, STAT 17 with STAT 17L; associated labs are required only when the lecture requires them). PHYS 15A may replace PHYS 5A and PHYS 15C may replace PHYS 5C.",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHYS 5A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 5B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 5C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASTR 21",
-          "status": "active"
-         }
-        ],
-        "label": "EART, ECE, PHYS lower-division electives",
-        "notes": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C. Students interested in EART, ECE, PHYS upper-division electives should consider taking some of the following PHYS lower-division electives. Several of these courses have corequisite lab courses. Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture."
+        "type": "course",
+        "code": "PHYS 5A",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CSE 30",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CSE 40",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 9",
-          "status": "active"
-         }
-        ],
-        "label": "CSE or ECE lower-division electives",
-        "notes": "Students interested in CSE or ECE upper-division electives should consider taking some of the following CSE or ECE lower-division electives (in addition to possible PHYS electives):"
+        "type": "course",
+        "code": "PHYS 5B",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ECON 1",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECON 2",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 7",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 7L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 17",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STAT 17L",
-          "status": "active"
-         }
-        ],
-        "label": "ECON and STAT lower-division electives",
-        "notes": "Students interested in ECON or STAT upper-division electives should consider taking some of the following ECON or STAT lower-division electives. Note that lecture/lab combinations count as one course. STAT 17 (and associated lab STAT 17L) are strongly recommended for students wishing to take upper-division electives in economics."
+        "type": "course",
+        "code": "PHYS 5C",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "BIOL 20A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20C",
-          "status": "active"
-         }
-        ],
-        "label": "Lower-division electives for mathematical biology",
-        "notes": "Students interested in mathematical biology (in particular AM 115) should consider taking some of the following BIOL or BIOE lower-division electives:"
+        "type": "course",
+        "code": "ASTR 21",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CSE 30",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CSE 40",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 9",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 1",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 2",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 7",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STAT 17",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 20A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 20C",
+        "status": "active"
        }
-      ],
-      "label": "Lower-Division Electives",
-      "notes": "Students are required to take two lower-division electives from the following list, in preparation for the upper-division electives they are later required to take. Students are encouraged to plan ahead carefully in consultation with undergraduate advising in making their selection."
+      ]
      },
      {
       "type": "all",
@@ -855,10 +817,14 @@
      },
      {
       "type": "all",
+      "label": "Comprehensive Requirement",
+      "may_share": true,
+      "notes": "AM 170A also satisfies the DC requirement.",
       "items": [
        {
-        "count": 1,
         "type": "choose",
+        "count": 1,
+        "notes": "Students satisfy the senior comprehensive requirement by completing the capstone course sequence: AM 170A and AM 170B, or AM 170A and AM 195.",
         "items": [
          {
           "type": "all",
@@ -890,16 +856,18 @@
            }
           ]
          }
-        ],
-        "notes": "Students satisfy the senior comprehensive requirement by completing the capstone course sequence:"
+        ]
        }
-      ],
-      "label": "Comprehensive Requirement"
+      ]
      }
     ],
     "notes": "Course requirements are divided into foundational lower-division courses and advanced upper-division courses. Some courses may be satisfied via exam credit."
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Students are required to take two lower-division electives from the following list'; the file chose 2 whole groups of courses.",
+  "The page says AM 170A satisfies the DC requirement and is also in both capstone sequences, so it must count once for both."
  ],
  "courses": [
   {
@@ -1558,17 +1526,7 @@
    "section": "Requirements"
   },
   {
-   "code": "STAT 7L",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
    "code": "STAT 17",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "STAT 17L",
    "status": "active",
    "section": "Requirements"
   },

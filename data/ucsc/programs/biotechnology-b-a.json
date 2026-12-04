@@ -17,25 +17,36 @@
     "items": [
      {
       "type": "all",
+      "label": "Chemistry",
+      "notes": "CHEM 3A is recommended.",
       "items": [
        {
-        "type": "course",
-        "code": "CHEM 3A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 4A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 4AL",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 3A",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 4A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4AL",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
-      ],
-      "label": "Chemistry",
-      "notes": "CHEM 3A is recommended."
+      ]
      },
      {
       "type": "all",
@@ -267,6 +278,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page gives 'CHEM 3A OR CHEM 4A + CHEM 4AL'; the file required all three."
  ],
  "courses": [
   {

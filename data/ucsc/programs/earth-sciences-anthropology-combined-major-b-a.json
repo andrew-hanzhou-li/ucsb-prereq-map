@@ -35,6 +35,7 @@
      {
       "type": "choose",
       "count": 1,
+      "notes": "EART 5, EART 10, EART 20, and the corresponding labs are interchangeable.",
       "items": [
        {
         "type": "all",
@@ -79,8 +80,7 @@
           "code": "EART 20L",
           "status": "active"
          }
-        ],
-        "notes": "EART 5, EART 10, EART 20, and the corresponding labs are interchangeable."
+        ]
        }
       ]
      },
@@ -89,14 +89,19 @@
       "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "MATH 11A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 11B",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 11A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 11B",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "all",
@@ -118,26 +123,27 @@
      {
       "type": "choose",
       "count": 5,
+      "label": "Plus five lower-division science courses",
+      "notes": "Choose five courses from the list. A lab with its lecture counts as one course. Count courses from the CHEM 3 series or the CHEM 4 series, not both. CHEM 3B and CHEM 3C taken fall 2026 or later include the lab; before that, CHEM 3BL and CHEM 3CL are also needed.",
       "items": [
        {
-        "type": "choose",
-        "count": 5,
+        "type": "course",
+        "code": "BIOL 20A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 20B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 20C",
+        "status": "active"
+       },
+       {
+        "type": "all",
         "items": [
-         {
-          "type": "course",
-          "code": "BIOL 20A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20C",
-          "status": "active"
-         },
          {
           "type": "course",
           "code": "PHYS 6A",
@@ -147,7 +153,12 @@
           "type": "course",
           "code": "PHYS 6L",
           "status": "active"
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
          {
           "type": "course",
           "code": "PHYS 6B",
@@ -157,53 +168,55 @@
           "type": "course",
           "code": "PHYS 6M",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C",
-          "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 4AL",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 4B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 4BL",
-            "status": "active"
-           }
-          ],
-          "notes": "Students may count courses either from the CHEM 3 series or the CHEM 4 series, but they may not count both."
          }
-        ],
-        "notes": "Students choose five courses from the following list. Where the lab course follows a lecture course, the lab must be taken. The pair of courses counts as a single course. CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHEM 3A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 3B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 3C",
+        "status": "active"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 4A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4AL",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 4B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4BL",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Plus five lower-division science courses"
+      ]
      }
     ]
    }
@@ -579,111 +592,94 @@
   {
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "notes": "Courses may simultaneously satisfy both the DC requirement and an upper-division Earth sciences or anthropology elective.",
     "items": [
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "EART 189A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EART 189B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "EART 191",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EART 191C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EART 191D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EART 195",
-          "status": "active"
-         }
-        ]
-       }
-      ]
-     },
      {
       "type": "all",
       "items": [
        {
         "type": "course",
-        "code": "ANTH 194C",
+        "code": "EART 189A",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "ANTH 194H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194U",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194V",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 194Y",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 196L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 196T",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 196U",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 196W",
+        "code": "EART 189B",
         "status": "active"
        }
-      ],
-      "label": "Or one course from this list:",
-      "notes": "Courses may simultaneously satisfy both the DC requirement and the upper-division Earth sciences or anthropology elective requirement."
+      ]
+     },
+     {
+      "type": "course",
+      "code": "EART 191",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EART 191C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EART 191D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EART 195",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194U",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 194Y",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 196L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 196T",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 196U",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTH 196W",
+      "status": "active"
      }
     ],
     "may_share": true
@@ -805,6 +801,10 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page pairs MATH 11A with 11B (OR MATH 19A with 19B), and says a lab with its lecture counts as one of the five science courses; the file let 11A or 11B alone count, listed PHYS 6A/6L separately, and merged CHEM 4A-4BL into one course.",
+  "The page says students fulfill one of two options (EART option or one ANTH 194/196 course); the file required both and all ten ANTH courses."
  ],
  "courses": [
   {

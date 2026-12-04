@@ -221,95 +221,106 @@
       "label": "Upper-Division History and Culture"
      },
      {
-      "type": "all",
-      "items": [
+      "type": "choose",
+      "count": 2,
+      "label": "Core and Elective Theory",
+      "limits": [
        {
-        "type": "choose",
-        "count": 2,
-        "items": [
-         {
-          "type": "course",
-          "code": "MUSC 150A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150J",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150K",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150N",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150P",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150R",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 150Z",
-          "status": "active"
-         }
-        ],
-        "notes": "Take two of the following courses. At least one of the courses must be MUSC 150A, 150B, 150C, 150K, 150T, or 150X."
+        "least": 1,
+        "codes": [
+         "MUSC 150A",
+         "MUSC 150B",
+         "MUSC 150C",
+         "MUSC 150K",
+         "MUSC 150T",
+         "MUSC 150X"
+        ]
        }
       ],
-      "label": "Core and Elective Theory"
+      "notes": "Take two of these courses. At least one must be MUSC 150A, 150B, 150C, 150K, 150T or 150X.",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSC 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150R",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 150Z",
+        "status": "active"
+       }
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 6,
+      "label": "Performing Ensembles",
+      "notes": "Performing ensembles every quarter in the B.M. program: at least 6 quarters (transfer students) or 9 quarters (frosh). All ensembles are 2 credits and may be repeated; at most one ensemble per quarter counts. Approval for two in one quarter: music@ucsc.edu.",
       "items": [
        {
         "type": "course",
@@ -411,12 +422,13 @@
         "code": "MUSC 168",
         "status": "active"
        }
-      ],
-      "label": "Performing Ensembles",
-      "notes": "Students must participate in performing ensembles for every quarter they are in the B.M. program, for a minimum of six (6) quarters (for transfer students), and nine (9) quarters (for frosh students). All ensembles are 2 credits each and may be repeated for credit. A maximum of one ensemble per quarter can be counted toward fulfillment of the total requirement. If two ensembles in one quarter need to be taken to meet time to degree plans approval can be requested to the department Curriculum Committee by email to music@ucsc.edu."
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Individual Applied Lessons",
+      "notes": "Applied lessons with UCSC faculty every quarter in the B.M. program: at least 6 quarters (transfer) or 9 quarters (frosh); the courses may be repeated. The lessons carry an additional fee; concurrent enrollment in an appropriate ensemble is required.",
       "items": [
        {
         "type": "course",
@@ -443,9 +455,7 @@
         "code": "MUSC 162",
         "status": "active"
        }
-      ],
-      "label": "Individual Applied Lessons",
-      "notes": "Students must take applied lessons with UCSC faculty for every quarter they are in the B.M. program, for a minimum of six (6) quarters (for transfer students), and nine (9) quarters (for frosh students). Students can contact the applied instrument instructor of their primary instrument to arrange an audition prior to the start of the quarter. Applied instrument instructor emails are listed on the department website. The lessons carry an additional course fee. Concurrent enrollment in an appropriate ensemble is required. Consult the Music Student Handbook for more details. Students should work with the applied instructor of their primary instrument to determine which of the courses listed would be appropriate."
+      ]
      },
      {
       "type": "all",
@@ -546,6 +556,11 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page: 'At least one of the courses must be MUSC 150A, 150B, 150C, 150K, 150T, or 150X.'",
+  "The page: ensembles for every quarter, minimum six (transfer) or nine (frosh) quarters; the listed courses are options, not all required.",
+  "The page: applied lessons every quarter, minimum six or nine quarters; the listed courses are options to repeat, not all required."
  ],
  "courses": [
   {

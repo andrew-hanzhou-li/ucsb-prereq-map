@@ -188,7 +188,9 @@
       "notes": "CHEM 3B and 3C taken Fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to Fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Lower-Division Breadth Requirement (Choose One)",
       "items": [
        {
         "type": "course",
@@ -330,8 +332,7 @@
         "code": "SPAN 5M",
         "status": "active"
        }
-      ],
-      "label": "Lower-Division Breadth Requirement (Choose One)"
+      ]
      }
     ]
    }
@@ -402,59 +403,76 @@
    "name": "STEM Elective (Choose One):",
    "requirement": {
     "type": "all",
+    "notes": "A number of UC Online courses are approved for substitution; see a GCH B.S. advisor.",
     "items": [
      {
-      "type": "course",
-      "code": "BIOE 118",
-      "status": "active"
+      "type": "choose",
+      "count": 1,
+      "label": "STEM Elective (Choose One)",
+      "notes": "Enrollment in METX 135 requires concurrent enrollment in METX 135L.",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOE 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "METX 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "METX 133",
+        "status": "active"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "METX 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "METX 135L",
+          "status": "active"
+         }
+        ]
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIOL 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIOL 105",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIOL 117",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHEM 169",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHEM 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "METX 100",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "METX 133",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "METX 135",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "METX 135L",
-      "status": "active"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Non-STEM Electives (Choose two)",
+      "notes": "Students may petition for substitution of elective courses.",
       "items": [
        {
         "type": "course",
@@ -781,12 +799,9 @@
         "code": "SOCY 161",
         "status": "active"
        }
-      ],
-      "label": "Non-STEM Electives (Choose two):",
-      "notes": "Students may petition for substitution of elective courses."
+      ]
      }
-    ],
-    "notes": "Enrollment in METX 135 requires concurrent enrollment in METX 135L. A number of courses offered by UC Online are relevant to the GCH B.S. and have been approved for substitution of major requirements. Please see a GCH B.S. advisor for a current list of these courses."
+    ]
    }
   },
   {
@@ -809,6 +824,10 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page heading says 'Lower-Division Breadth Requirement (Choose One)'; the file made all 28 courses required.",
+  "The page says 'STEM Elective (Choose One)' and 'Non-STEM Electives (Choose two)'; the file required all 10 STEM courses and the nested non-STEM list as ALL."
  ],
  "courses": [
   {

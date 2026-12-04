@@ -231,6 +231,8 @@
      },
      {
       "type": "all",
+      "label": "Physics",
+      "notes": "One of PHYS 5A or PHYS 15A, and PHYS 5L, PHYS 5B and PHYS 5M.",
       "items": [
        {
         "type": "choose",
@@ -245,26 +247,25 @@
           "type": "course",
           "code": "PHYS 15A",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 5L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 5B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 5M",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "PHYS 5L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 5B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 5M",
+        "status": "active"
        }
-      ],
-      "label": "Physics"
+      ]
      }
     ]
    }
@@ -571,12 +572,14 @@
     "type": "all",
     "items": [
      {
+      "type": "choose",
       "count": 1,
       "label": "Senior capstone",
-      "type": "choose",
+      "notes": "Complete one of the four options. BME 185 is a prerequisite for all of them. Option 4 (Senior Thesis) is three quarters of BME 195 (5 credits each); a thesis proposal and permission code are required.",
       "items": [
        {
         "type": "all",
+        "label": "Option 1: BME Team Design",
         "items": [
          {
           "type": "course",
@@ -597,6 +600,8 @@
        },
        {
         "type": "all",
+        "label": "Option 2: iGEM",
+        "notes": "Permission code required. Only students selected for the iGEM team in fall of their junior year may register.",
         "items": [
          {
           "type": "course",
@@ -621,23 +626,37 @@
         ]
        },
        {
-        "type": "course",
-        "code": "BME 129C",
-        "status": "active"
+        "type": "all",
+        "label": "Option 3: Bioinformatics Capstone",
+        "notes": "BME 205, BME 230A and BME 129C. We recommend an additional programming course such as CSE 30.",
+        "items": [
+         {
+          "type": "text",
+          "text": "BME 205 and BME 230A (graduate courses, not in the planner)"
+         },
+         {
+          "type": "course",
+          "code": "BME 129C",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
         "code": "BME 195",
         "status": "active"
        }
-      ],
-      "notes": "To complete the senior capstone requirement, biomolecular engineering concentration students must complete one of the following options:"
+      ]
      }
     ],
     "notes": "All biomolecular engineering concentration students must complete a senior capstone project as a group project, as a series of Advanced Bioinformatics courses, or as an individual senior thesis doing research in a faculty laboratory. Note that the Technical Writing requirement is a prerequisite for all the capstone options, including the senior thesis. Students pursuing the senior thesis option must write a two-page thesis proposal and seek approval of their project from the undergraduate director in the quarter preceding the independent study courses, typically spring quarter of the third year. Students are responsible for ensuring that they meet the prerequisites for whichever capstone they choose.",
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page needs one of PHYS 5A/PHYS 15A AND PHYS 5L, PHYS 5B, PHYS 5M ('Either one of these courses ... AND ...').",
+  "Option 3 needs BME 205, BME 230A and BME 129C; the file listed BME 129C alone."
  ],
  "courses": [
   {

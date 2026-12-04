@@ -9,10 +9,65 @@
  "catalog_year": "2026-27",
  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/politics/politics-ba",
  "narrative": [
-  "Students complete two courses numbered POLI 1 through POLI 70, as a foundation for continued success in the politics major and as a requirement to declare the major. These courses are normally taken during the student's first year.",
   "Students of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement for politics majors is satisfied by completing any three of the four required core courses. The politics core course list is detailed above in the major requirements."
  ],
  "sections": [
+  {
+   "name": "Lower-Division Courses",
+   "requirement": {
+    "type": "choose",
+    "count": 2,
+    "label": "Two lower-division politics courses",
+    "notes": "Two courses numbered POLI 1 through POLI 70, required to declare the major.",
+    "items": [
+     {
+      "type": "course",
+      "code": "POLI 1",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 3",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 4",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 17",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 20",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 21",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 60",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 61",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLI 70",
+      "status": "active"
+     }
+    ]
+   }
+  },
   {
    "name": "Upper-Division Courses",
    "requirement": {
@@ -21,429 +76,435 @@
      {
       "type": "choose",
       "count": 4,
-      "items": [
+      "label": "Four upper-division politics core courses.",
+      "limits": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "POLI 105A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105D",
-          "status": "active"
-         }
-        ],
-        "label": "Theory"
+        "most": 2,
+        "codes": [
+         "POLI 105A",
+         "POLI 105B",
+         "POLI 105C",
+         "POLI 105D"
+        ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "POLI 120A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120C",
-          "status": "active"
-         }
-        ],
-        "label": "U.S. Politics"
+        "most": 2,
+        "codes": [
+         "POLI 120A",
+         "POLI 120B",
+         "POLI 120C"
+        ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "POLI 140A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140E",
-          "status": "active"
-         }
-        ],
-        "label": "Comparative"
+        "most": 2,
+        "codes": [
+         "POLI 140A",
+         "POLI 140C",
+         "POLI 140D",
+         "POLI 140E"
+        ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "POLI 160A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160D",
-          "status": "active"
-         }
-        ],
-        "label": "Global Politics/International Relations"
+        "most": 2,
+        "codes": [
+         "POLI 160A",
+         "POLI 160B",
+         "POLI 160C",
+         "POLI 160D"
+        ]
        }
       ],
-      "label": "Four upper-division politics core courses.",
-      "notes": "The following four groups of courses constitute the core of the politics major. Four courses are required: two courses from one group, one course from a second group, and one course from a third group. In general, upper-division courses are not recommended for frosh. This requirement also satisfies the disciplinary communication requirement."
+      "notes": "Four courses from the Theory, U.S. Politics, Comparative and Global Politics/International Relations groups: two courses from one group, one course from a second group, and one course from a third group.",
+      "items": [
+       {
+        "type": "course",
+        "code": "POLI 105A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160D",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "choose",
       "count": 4,
+      "label": "Four upper-division politics electives",
+      "notes": "Four additional courses selected from POLI 100 - POLI 189.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "expanded_from": "range",
-        "items": [
-         {
-          "type": "course",
-          "code": "POLI 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 105D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 106",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 111A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 120C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 122",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 128",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 129",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 134",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 140E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 144",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 155",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 160D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 161",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 166",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 167",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 168",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 169",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 172",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 174",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 175",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 184",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POLI 189",
-          "status": "active"
-         }
-        ],
-        "notes": "Four additional courses selected from POLI 100 - POLI 189."
+        "type": "course",
+        "code": "POLI 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 105D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 111A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 120C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 160D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POLI 189",
+        "status": "active"
        }
-      ],
-      "label": "Four upper-division politics electives"
+      ]
      }
     ]
    }
@@ -908,7 +969,56 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page requires two courses numbered POLI 1 through POLI 70; the file had no lower-division section.",
+  "The page says four core courses (two from one group, one from each of two others) and four electives from POLI 100-189; the file required four whole groups and counted four electives from a single choice."
+ ],
  "courses": [
+  {
+   "code": "POLI 1",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 3",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 4",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 17",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 20",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 21",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 60",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 61",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "POLI 70",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
   {
    "code": "POLI 100",
    "status": "active",

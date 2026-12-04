@@ -18,52 +18,65 @@
     "type": "all",
     "items": [
      {
-      "type": "choose",
-      "count": 2,
+      "type": "all",
+      "label": "Mathematics (2 Courses)",
+      "notes": "Math placement is required for one or more of the foundational courses.",
       "items": [
        {
-        "type": "course",
-        "code": "AM 11A",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "One of the following",
+        "items": [
+         {
+          "type": "course",
+          "code": "AM 11A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 11A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 19A",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MATH 11A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 20A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 19A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "AM 11B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 11B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 19B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 20B",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "Plus one of the following",
+        "items": [
+         {
+          "type": "course",
+          "code": "AM 11B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 11B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 19B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20B",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Mathematics (2 Courses)",
-      "notes": "Math placement is required for one or more of the foundational courses for this minor. For more information, please review the Math Placement website."
+      ]
      },
      {
       "type": "all",
@@ -140,71 +153,93 @@
       "label": "Mathematics (1 Course)"
      },
      {
-      "type": "all",
-      "items": [
+      "type": "choose",
+      "count": 4,
+      "label": "Electives (4 Courses)",
+      "limits": [
        {
-        "type": "choose",
-        "count": 4,
-        "items": [
-         {
-          "type": "course",
-          "code": "CSE 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CSE 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CSE 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECON 100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECON 100M",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECON 100B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECON 100N",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "TIM 172A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "TIM 172B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "TIM 175",
-          "status": "active"
-         }
-        ],
-        "notes": "Strongly recommend TIM 172A or TIM 175 as one of the four electives. Either CSE 180 or CSE 182 Either ECON 100A or ECON 100M Either ECON 100B or ECON 100N"
+        "most": 1,
+        "codes": [
+         "CSE 180",
+         "CSE 182"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "ECON 100A",
+         "ECON 100M"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "ECON 100B",
+         "ECON 100N"
+        ]
        }
       ],
-      "label": "Electives (4 Courses)"
+      "notes": "Strongly recommend TIM 172A or TIM 175. Either CSE 180 or CSE 182; either ECON 100A or ECON 100M; either ECON 100B or ECON 100N.",
+      "items": [
+       {
+        "type": "course",
+        "code": "CSE 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CSE 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CSE 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 100M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECON 100N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TIM 172A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TIM 172B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TIM 175",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists one first-course group and a plus-one second-course group.",
+  "The page says four courses from the list, with either/or pairs."
  ],
  "courses": [
   {

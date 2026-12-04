@@ -784,20 +784,23 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "notes": "Students in every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in legal studies is satisfied by completing one of the following two options.",
     "items": [
      {
       "type": "all",
+      "label": "Senior Seminar",
       "items": [
        {
         "type": "course",
         "code": "LGST 196",
         "status": "active"
        }
-      ],
-      "label": "Senior Seminar"
+      ]
      },
      {
       "type": "all",
+      "label": "Senior Thesis (two or three quarters)",
+      "notes": "Two or three quarters: LGST 195C is taken only for a three-quarter thesis.",
       "items": [
        {
         "type": "course",
@@ -812,13 +815,12 @@
        {
         "type": "course",
         "code": "LGST 195C",
-        "status": "active"
+        "status": "active",
+        "optional": true
        }
-      ],
-      "label": "Senior Thesis (two or three quarters)"
+      ]
      }
     ],
-    "notes": "Students in every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in legal studies is satisfied by completing one of the following two options:",
     "may_share": true
    }
   },
@@ -827,21 +829,23 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "notes": "A senior thesis is a minimum of 50 pages with substantial research content, supervised by a legal studies faculty member or affiliate.",
     "items": [
      {
       "type": "all",
+      "label": "Senior Capstone",
       "items": [
        {
         "type": "course",
         "code": "LGST 196",
         "status": "active"
        }
-      ],
-      "label": "Senior Capstone",
-      "notes": "The capstone is designed to provide an interdisciplinary integration of themes related to the study of law and includes a substantial writing requirement."
+      ]
      },
      {
       "type": "all",
+      "label": "Senior Thesis (2-3 quarters).",
+      "notes": "Two or three quarters: LGST 195C is taken only for a three-quarter thesis.",
       "items": [
        {
         "type": "course",
@@ -856,17 +860,19 @@
        {
         "type": "course",
         "code": "LGST 195C",
-        "status": "active"
+        "status": "active",
+        "optional": true
        }
-      ],
-      "label": "Senior Thesis (2-3 quarters).",
-      "notes": "Completion of a senior thesis of a minimum of 50 pages with substantial research content, supervised by a legal studies faculty member or affiliate. A cumulative UC GPA of 3.6 is strongly recommended, though not required. In rare circumstances, exceptions can be made pending approval of the proposed professor."
+      ]
      }
     ],
-    "notes": "Students can satisfy the senior comprehensive requirement in the legal studies major by successfully completing one of the following two options:",
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says the senior thesis is two or three quarters; the file required all of LGST 195A, B and C.",
+  "The page says 'Senior Thesis (2-3 quarters)'; the file required all three of LGST 195A-C."
  ],
  "courses": [
   {

@@ -237,7 +237,24 @@
   {
    "name": "Electives",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 3,
+    "label": "Three electives",
+    "limits": [
+     {
+      "most": 2,
+      "codes": [
+       "AM 107",
+       "AM 114",
+       "AM 147",
+       "BME 118",
+       "STAT 108",
+       "STAT 131",
+       "STAT 132"
+      ]
+     }
+    ],
+    "notes": "Chosen from MATH 101-190 or the approved list from other departments; at most two of the three from other departments. Lecture/lab combinations count as one course.",
     "items": [
      {
       "type": "course",
@@ -246,7 +263,27 @@
      },
      {
       "type": "course",
+      "code": "MATH 103A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 103B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 105A",
+      "status": "active"
+     },
+     {
+      "type": "course",
       "code": "MATH 105B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 105C",
       "status": "active"
      },
      {
@@ -257,6 +294,26 @@
      {
       "type": "course",
       "code": "MATH 107",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 111A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 111B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 111T",
       "status": "active"
      },
      {
@@ -276,12 +333,52 @@
      },
      {
       "type": "course",
+      "code": "MATH 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
       "code": "MATH 118",
       "status": "active"
      },
      {
       "type": "course",
       "code": "MATH 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 121A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 121B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 125",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 128A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 128B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 129",
       "status": "active"
      },
      {
@@ -311,7 +408,17 @@
      },
      {
       "type": "course",
+      "code": "MATH 145L",
+      "status": "active"
+     },
+     {
+      "type": "course",
       "code": "MATH 148",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MATH 148L",
       "status": "active"
      },
      {
@@ -340,48 +447,41 @@
       "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "AM 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "AM 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "AM 147",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STAT 132",
-        "status": "active"
-       }
-      ],
-      "label": "Approved Elective Courses from Other Departments:"
+      "type": "course",
+      "code": "AM 107",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "AM 114",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "AM 147",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STAT 108",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STAT 131",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STAT 132",
+      "status": "active"
      }
-    ],
-    "notes": "Three Electives are Required. Elective courses are chosen from MATH courses numbered 101-190 or the approved list from other departments. Courses must be 5 credits or more, and only two of the three courses can be from the approved list of courses from other departments. Lecture and lab combinations count as a single course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits. Recommended electives from the Mathematics Department are below. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits."
+    ]
    }
   },
   {
@@ -436,6 +536,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says three electives, from MATH 101-190 or the approved list from other departments, at most two from other departments; the file made every listed course required."
  ],
  "courses": [
   {
@@ -534,12 +637,22 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "MATH 103B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "MATH 105A",
    "status": "active",
    "section": "Upper-Division Courses"
   },
   {
    "code": "MATH 105B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "MATH 105C",
    "status": "active",
    "section": "Electives"
   },
@@ -562,6 +675,11 @@
    "code": "MATH 111A",
    "status": "active",
    "section": "Upper-Division Courses"
+  },
+  {
+   "code": "MATH 111B",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "MATH 111T",
@@ -604,6 +722,11 @@
    "section": "Upper-Division Courses"
   },
   {
+   "code": "MATH 121B",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "MATH 124",
    "status": "active",
    "section": "Upper-Division Courses"
@@ -617,6 +740,11 @@
    "code": "MATH 128A",
    "status": "active",
    "section": "Upper-Division Courses"
+  },
+  {
+   "code": "MATH 128B",
+   "status": "active",
+   "section": "Electives"
   },
   {
    "code": "MATH 129",
@@ -649,7 +777,17 @@
    "section": "Electives"
   },
   {
+   "code": "MATH 145L",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
    "code": "MATH 148",
+   "status": "active",
+   "section": "Electives"
+  },
+  {
+   "code": "MATH 148L",
    "status": "active",
    "section": "Electives"
   },

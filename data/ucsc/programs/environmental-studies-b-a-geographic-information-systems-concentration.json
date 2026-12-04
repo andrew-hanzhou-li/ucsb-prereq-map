@@ -258,20 +258,313 @@
    "name": "Electives",
    "requirement": {
     "type": "all",
+    "notes": "Four upper-division electives in all: at least one natural-sciences course and at least one social-sciences course among them. Strongly recommended: at least one GIS-related internship.",
     "items": [
      {
-      "count": 4,
+      "type": "choose",
+      "count": 1,
+      "label": "Natural sciences elective",
+      "notes": "At least one course must be from the list of courses based in the natural sciences.",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENVS 104A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 104L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 106A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 107A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 107B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 107C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 108L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 130A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 130L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 130C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 161A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 162L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 163L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 167L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 170",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Social sciences elective",
+      "notes": "At least one course must be from the list of courses based in the social sciences.",
+      "items": [
+       {
+        "type": "course",
+        "code": "ENVS 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 130B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENVS 178",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 2,
+      "label": "Other upper-division electives",
       "limits": [
        {
+        "most": 1,
         "codes": [
          "ENVS 183A",
          "ENVS 195A"
-        ],
-        "most": 1
+        ]
        }
       ],
-      "notes": "Four 5-credit or more upper-division electives; ENVS 183A and ENVS 195A cannot both be taken. Lecture/lab combinations count as one course.",
-      "type": "choose",
+      "notes": "5-credit or more upper-division electives from ENVS 101-179, ENVS 183A and ENVS 195A (not both 183A and 195A). Lecture/lab combinations count as one course; labs are required only when required by the lecture.",
       "items": [
        {
         "type": "course",
@@ -617,590 +910,30 @@
         "type": "course",
         "code": "ENVS 195A",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151D",
+        "status": "active"
        }
       ]
-     },
-     {
-      "count": 1,
-      "label": "Natural sciences elective",
-      "type": "choose",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENVS 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 104L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 106A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 161A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 164",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 168",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 170",
-        "status": "active"
-       }
-      ],
-      "notes": "At least one course must be from the list below of courses based in the natural sciences"
-     },
-     {
-      "count": 1,
-      "label": "Social sciences elective",
-      "type": "choose",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENVS 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 147",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 149",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 154",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 158",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 165",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 174",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 178",
-        "status": "active"
-       }
-      ],
-      "notes": "At least one course must be from the list below of courses based in the social sciences"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENVS 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 104L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 106A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 107C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 151D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 161A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 162L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 164",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 168",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 170",
-        "status": "active"
-       }
-      ],
-      "label": "Environmental studies electives based on natural sciences:",
-      "notes": "Lecture/Lab combinations count as one course. Associated labs are required only when required by the lecture."
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENVS 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 147",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 149",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 154",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 158",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 165",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 174",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 178",
-        "status": "active"
-       }
-      ],
-      "label": "Environmental studies electives based on the social sciences:"
      }
-    ],
-    "notes": "A list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog. A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website. In addition to coursework, it is strongly recommended that students complete at least one internship related to GIS applications environmental problem-solving (either upper- or lower-division)."
+    ]
    }
   },
   {
@@ -1302,6 +1035,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says four electives (one natural-sciences and one social-sciences course among them); the file required every course of both lists on top of four."
  ],
  "courses": [
   {

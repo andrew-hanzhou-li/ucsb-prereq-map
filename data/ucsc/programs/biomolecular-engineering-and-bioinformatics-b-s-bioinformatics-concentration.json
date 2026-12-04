@@ -514,28 +514,42 @@
     "type": "all",
     "items": [
      {
+      "type": "choose",
       "count": 1,
       "label": "Senior capstone",
-      "type": "choose",
+      "notes": "Complete one of the two options. BME 185 is a prerequisite for both. Option 2 (Senior Thesis) is three quarters of BME 195 (5 credits each); a thesis proposal and permission code are required.",
       "items": [
        {
-        "type": "course",
-        "code": "BME 129C",
-        "status": "active"
+        "type": "all",
+        "label": "Option 1: Bioinformatics Capstone",
+        "notes": "BME 205, BME 230A and BME 129C. We recommend an additional programming course such as CSE 30.",
+        "items": [
+         {
+          "type": "text",
+          "text": "BME 205 and BME 230A (graduate courses, not in the planner)"
+         },
+         {
+          "type": "course",
+          "code": "BME 129C",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
         "code": "BME 195",
         "status": "active"
        }
-      ],
-      "notes": "All bioinformatics concentration students must complete a senior capstone project through one of the following options."
+      ]
      }
     ],
     "notes": "Note that the Technical Writing requirement BME 185 is a prerequisite for all capstone options. Students are responsible for ensuring that they meet the prerequisites for whichever capstone they choose.",
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "Option 1 needs BME 205, BME 230A and BME 129C; the file listed BME 129C alone."
  ],
  "courses": [
   {

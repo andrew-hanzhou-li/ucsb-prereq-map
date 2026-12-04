@@ -372,32 +372,9 @@
       "notes": "Students may substitute one upper-division non-English literature course (numbered LIT 182-189) studied in the original language for LIT 102. Such a course may not fulfill any other major requirements. Students must successfully complete the language proficiency requirement before enrolling in LIT 102."
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "count": 1,
-        "notes": "Comprehensive requirement: one creative project senior seminar (LIT 190V or LIT 190W) or a senior essay (LIT 195C).",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "LIT 190V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 190W",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 195C",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Plus the Comprehensive requirement"
+      "type": "text",
+      "label": "Plus the Comprehensive requirement",
+      "text": "Comprehensive requirement: one senior seminar (LIT 190V or 190W) or senior essay (LIT 195C); see the Comprehensive Requirement section."
      },
      {
       "type": "all",
@@ -2012,11 +1989,13 @@
    "name": "Creative Writing Intensive Option",
    "requirement": {
     "type": "all",
+    "optional": true,
     "items": [
      {
-      "count": 2,
-      "notes": "Intensive option: two additional upper-division electives in non-English literature.",
       "type": "choose",
+      "count": 2,
+      "label": "Intensive option: two non-English literature electives",
+      "notes": "Only for students taking the intensive option.",
       "items": [
        {
         "type": "course",
@@ -2459,45 +2438,6 @@
    }
   },
   {
-   "name": "Senior Seminar",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "count": 1,
-      "notes": "Creative writing senior seminars are offered only during spring quarter.",
-      "type": "choose",
-      "items": [
-       {
-        "type": "course",
-        "code": "LIT 190V",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIT 190W",
-        "status": "active"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "name": "Independent Senior Thesis",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "LIT 195C",
-      "status": "active"
-     }
-    ],
-    "notes": "Students considering an independent senior essay must arrange for sponsorship and support of Senate Faculty appointed in the Department of Literature and affiliated with the Creative Writing Concentration before beginning writing and enrolling in LIT 195C. An independent senior essay (not written in a senior seminar) should be an original work of creative or creative-critical writing comparable length to a senior creative project or longer. Requires enrollment in:"
-   }
-  },
-  {
    "name": "Comprehensive Requirement",
    "requirement": {
     "type": "all",
@@ -2529,6 +2469,10 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says students wishing the intensive option take two additional non-English electives; it is optional.",
+  "The page repeats the comprehensive requirement under Comprehensive Requirement; counting it twice would require two courses."
  ],
  "courses": [
   {
@@ -4369,12 +4313,12 @@
   {
    "code": "LIT 190V",
    "status": "active",
-   "section": "Upper-Division Requirements"
+   "section": "Comprehensive Requirement"
   },
   {
    "code": "LIT 190W",
    "status": "active",
-   "section": "Upper-Division Requirements"
+   "section": "Comprehensive Requirement"
   },
   {
    "code": "LIT 190X",
@@ -4384,7 +4328,7 @@
   {
    "code": "LIT 195C",
    "status": "active",
-   "section": "Upper-Division Requirements"
+   "section": "Comprehensive Requirement"
   }
  ]
 }

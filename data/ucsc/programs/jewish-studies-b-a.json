@@ -271,12 +271,11 @@
   {
    "name": "Electives",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 4,
+    "label": "Electives",
+    "notes": "Four additional Jewish studies courses of the student's choice, three of which must be 5-credit upper-division courses. The first courses listed are electives only; additional language, lower-division core or upper-division core courses may also be used.",
     "items": [
-     {
-      "text": "Four additional Jewish studies courses of the student's choice, three of which must be 5-credit upper-division courses.",
-      "type": "text"
-     },
      {
       "type": "course",
       "code": "HIS 2A",
@@ -391,9 +390,208 @@
       "type": "course",
       "code": "MUSC 81P",
       "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HEBR 1",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HEBR 2",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HEBR 3",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HEBR 4",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HEBR 80",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "YIDD 1",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "YIDD 2",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "YIDD 3",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 74",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 74A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 74B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 61J",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 75",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 76",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 155",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 163B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 172A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 172B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 178E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185I",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185J",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185K",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185M",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 185O",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HAVC 135E",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LGST 114",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LGST 115",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 118A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164G",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 164J",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 181A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PHIL 148",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIT 181B",
+      "status": "active"
      }
-    ],
-    "notes": "The following courses are electives only. However, students may also satisfy the elective requirement by taking additional language, lower-division core, or upper-division core courses from the Jewish Studies curriculum listed above."
+    ]
    }
   },
   {
@@ -483,85 +681,81 @@
   {
    "name": "Comprehensive Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Comprehensive exit requirement",
+    "may_share": true,
+    "notes": "An approved exit seminar or senior thesis. The same course also meets the DC requirement.",
     "items": [
      {
-      "count": 1,
-      "label": "Comprehensive exit requirement",
-      "notes": "An approved exit seminar or senior thesis.",
       "type": "choose",
+      "count": 1,
+      "label": "Exit seminar",
       "items": [
        {
-        "count": 1,
-        "label": "Exit seminar",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "HIS 190G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 194L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 194V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196M",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196N",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 190Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "HIS 190G",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "JWST 195A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "JWST 195B",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "HIS 194L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 190Y",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "all",
+      "label": "Thesis (two quarters)",
+      "items": [
+       {
+        "type": "course",
+        "code": "JWST 195A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "JWST 195B",
+        "status": "active"
        }
       ]
      }
-    ],
-    "may_share": true
+    ]
    }
   },
   {
@@ -569,6 +763,7 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "may_share": true,
     "items": [
      {
       "type": "course",
@@ -613,6 +808,11 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says four additional Jewish studies courses; the listed courses are electives only, and language or core courses may also count. The file made all 23 required.",
+  "The page gives the same exit seminar or thesis for the DC and comprehensive requirements, so one course counts for both.",
+  "The page says one course from this list; these courses are also language, core or upper-division courses, so the course counts for both."
  ],
  "courses": [
   {

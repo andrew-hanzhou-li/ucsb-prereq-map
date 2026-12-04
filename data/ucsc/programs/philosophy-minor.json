@@ -198,201 +198,224 @@
      {
       "type": "choose",
       "count": 4,
-      "items": [
+      "label": "Plus four upper-division electives:",
+      "limits": [
        {
-        "type": "choose",
-        "count": 1,
-        "expanded_from": "range",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHIL 100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 100B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 100C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 100D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 106",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 122",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 126",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 144",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 190",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHIL 199F",
-          "status": "active"
-         }
-        ],
-        "notes": "Take four 5-credit courses numbered PHIL 100A or above, excluding PHIL 195A, 195B, and 199."
+        "least": 1,
+        "codes": [
+         "PHIL 100D",
+         "PHIL 118",
+         "PHIL 142",
+         "PHIL 143",
+         "PHIL 144",
+         "PHIL 147",
+         "PHIL 148",
+         "PHIL 152",
+         "PHIL 153"
+        ]
        },
        {
-        "text": "At least one must be in value theory and two in metaphysics and/or epistemology (see Philosophy B.A. course requirements for a list of courses that satisfy these requirements).",
-        "type": "text"
+        "least": 2,
+        "codes": [
+         "PHIL 106",
+         "PHIL 113",
+         "PHIL 114",
+         "PHIL 121",
+         "PHIL 122",
+         "PHIL 124",
+         "PHIL 125",
+         "PHIL 126",
+         "PHIL 127",
+         "PHIL 133",
+         "PHIL 135"
+        ]
        }
       ],
-      "label": "Plus four upper-division electives:",
-      "notes": "The course satisfying the history of philosophy requirement cannot be counted toward the four upper-division electives. PHIL 100D may simultaneously satisfy both the history of philosophy and value theory requirement, however, four additional electives must still be completed."
+      "notes": "Four 5-credit courses numbered PHIL 100A or above, excluding PHIL 195A, 195B and 199. At least one must be in value theory and two in metaphysics and/or epistemology (lists on the Philosophy B.A. page). The history course cannot count here; PHIL 100D may count for both, but four additional electives are still needed.",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHIL 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 199F",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page: 'Take four 5-credit courses numbered PHIL 100A or above'; at least one value theory and two metaphysics/epistemology; the file's choose 4 of 2 items cannot be met."
  ],
  "courses": [
   {

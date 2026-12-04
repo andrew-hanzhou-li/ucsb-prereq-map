@@ -1343,8 +1343,10 @@
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
+      "units": 10,
+      "label": "Two quarters of study from one of the following:",
+      "notes": "PSYC 193I is equivalent to two quarters of field study and satisfies the Advanced Requirement in its entirety.",
       "items": [
        {
         "type": "course",
@@ -1354,6 +1356,11 @@
        {
         "type": "course",
         "code": "PSYC 193I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSYC 193S",
         "status": "active"
        },
        {
@@ -1390,15 +1397,8 @@
         "type": "course",
         "code": "PSYC 195C",
         "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSYC 193S",
-        "status": "active"
        }
-      ],
-      "label": "Two quarters of study from one of the following:",
-      "notes": "PSYC 193I is equivalent to two quarters of field study and will satisfy the Advanced Requirement in its entirety."
+      ]
      },
      {
       "type": "choose",
@@ -6139,6 +6139,9 @@
     "notes": "Eleven upper-division courses are required for the intensive major:"
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says two quarters of study; PSYC 193I (10 credits) satisfies it alone."
  ],
  "courses": [
   {
