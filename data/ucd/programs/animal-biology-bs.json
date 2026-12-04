@@ -166,6 +166,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Mathematics; choose a series:",
       "items": [
        {
         "type": "all",
@@ -227,8 +228,7 @@
          }
         ]
        }
-      ],
-      "label": "Mathematics"
+      ]
      },
      {
       "type": "all",
@@ -254,35 +254,29 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Statistics; choose one:",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "STA 013",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 013V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 013Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "STA 013",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 013V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 013Y",
+        "status": "active"
        },
        {
         "type": "course",
         "code": "STA 100",
         "status": "active"
        }
-      ],
-      "label": "Statistics"
+      ]
      }
     ]
    }
@@ -503,6 +497,10 @@
     "type": "text"
    }
   }
+ ],
+ "overrides_applied": [
+  "The page heading reads 'Mathematics; choose a series:' with MAT 016, 017 and 021 series as alternatives (9-12 units), not all three.",
+  "The page heading reads 'Statistics; choose one:' (4 units): STA 013 (or 013V/013Y) or STA 100, not both."
  ],
  "courses": [
   {

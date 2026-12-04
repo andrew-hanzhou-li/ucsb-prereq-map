@@ -61,11 +61,13 @@
       "label": "Biological Science *"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "CHE 002 series or CHE 004 series",
         "items": [
          {
           "type": "all",
@@ -86,12 +88,7 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -111,7 +108,14 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "CHE 008 series or CHE 118 series or CHE 128 series & CHE 129A-129B",
+        "items": [
          {
           "type": "all",
           "items": [
@@ -126,48 +130,23 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
          },
-         {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 118C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
          {
           "type": "all",
           "items": [
            {
             "type": "course",
-            "code": "CHE 128A",
+            "code": "CHE 118A",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "CHE 128B",
+            "code": "CHE 118B",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "CHE 128C",
+            "code": "CHE 118C",
             "status": "active"
            }
           ]
@@ -176,21 +155,45 @@
           "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "CHE 129A",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 128A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 128B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 128C",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "CHE 129B",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHE 129A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHE 129B",
+              "status": "active"
+             }
+            ]
            }
           ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "choose",
@@ -306,6 +309,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -338,14 +342,34 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "BIS 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -602,6 +626,10 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page has two separate rules: 'Choose CHE 002 series or CHE 004 series' and 'Choose CHE 008 series or CHE 118 series or CHE 128 series & CHE 129A - CHE 129B'; the file offers one combined choice, so 002 alone or 118 alone looks sufficient.",
+  "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone."
+ ],
  "courses": [
   {
    "code": "BIO 001",
@@ -645,6 +673,16 @@
   },
   {
    "code": "BIS 101V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
    "status": "active",
    "section": "Depth Subject Matter"
   },

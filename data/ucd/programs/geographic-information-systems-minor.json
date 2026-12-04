@@ -49,7 +49,10 @@
   {
    "name": "Elective Courses; choose 5 units:",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 5,
+    "label": "Elective Courses; choose 5 units",
+    "notes": "ABT 181N and ABT 182 count here only if not chosen above.",
     "items": [
      {
       "type": "course",
@@ -104,6 +107,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Elective Courses; choose 5 units' (5 units from the list), not every listed course."
  ],
  "courses": [
   {

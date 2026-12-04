@@ -56,11 +56,13 @@
       "label": "Biological Science"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 002 series or 004 series",
         "items": [
          {
           "type": "all",
@@ -76,13 +78,7 @@
             "status": "active"
            }
           ]
-         }
-        ],
-        "label": "Choose the 002 series or 004 series"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -97,69 +93,58 @@
             "status": "active"
            }
           ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "008 series",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 008A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 008A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 008B",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "008 series"
+          "type": "course",
+          "code": "CHE 008B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose one",
+        "items": [
+         {
+          "type": "course",
+          "code": "STA 013",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "STA 013",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013V",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013Y",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "course",
-            "code": "STA 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 120",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "STA 013V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 013Y",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 120",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "choose",
@@ -176,7 +161,8 @@
         "status": "active"
        }
       ],
-      "label": "Recommended"
+      "label": "Recommended",
+      "optional": true
      }
     ]
    }
@@ -290,11 +276,17 @@
         "status": "active"
        }
       ],
-      "label": "Recommended"
+      "label": "Recommended",
+      "optional": true
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists the 002-or-004 series, the 008 series (6 units) and 'Choose one' statistics (4 units) as separate requirements; only the 002/004 series is an either/or.",
+  "The page puts CHE 002C / 004C under a 'Recommended' subheader and does not count it in the 34-unit subtotal.",
+  "The page puts EVE 100 and PLB/PLP 148 under a 'Recommended' subheader; the 41-42 unit depth subtotal does not include them."
  ],
  "courses": [
   {

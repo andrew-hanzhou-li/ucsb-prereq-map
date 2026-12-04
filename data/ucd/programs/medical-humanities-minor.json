@@ -13,7 +13,10 @@
   {
    "name": "Required Courses",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 8,
+    "label": "Required Courses",
+    "notes": "Choose 8 units (two courses) from this list.",
     "items": [
      {
       "type": "course",
@@ -21,20 +24,14 @@
       "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "CHI 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHI 114V",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "CHI 114",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CHI 114V",
+      "status": "active"
      },
      {
       "type": "course",
@@ -72,23 +69,20 @@
   {
    "name": "Electives",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 12,
+    "label": "Electives",
+    "notes": "Choose 12 units (three courses) from this list.",
     "items": [
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "ANT 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STS 121",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "ANT 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STS 121",
+      "status": "active"
      },
      {
       "type": "course",
@@ -116,20 +110,14 @@
       "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "NAS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NAS 123V",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "NAS 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NAS 123V",
+      "status": "active"
      },
      {
       "type": "course",
@@ -147,20 +135,14 @@
       "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "RST 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STS 120",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "RST 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STS 120",
+      "status": "active"
      },
      {
       "type": "course",
@@ -188,20 +170,14 @@
       "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "STS 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STS 101V",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "STS 101",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STS 101V",
+      "status": "active"
      },
      {
       "type": "course",
@@ -221,6 +197,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The header says 'Required Courses | 8' units and the total is 20 units; eight listed courses cannot all be required, so 8 units are chosen from the list.",
+  "The header says 'Electives | 12' units (total 20 units); the file required all of the electives."
  ],
  "courses": [
   {

@@ -23,200 +23,158 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "PSC 001",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PSC 001V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PSC 001Y",
-            "status": "active"
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "label": "Psychology 1"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 012Y",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "STA 013",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013Y",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "STA 100",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Statistics 1"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 041",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 041V",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Research Methods 1"
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Psychology",
       "items": [
        {
         "type": "course",
-        "code": "BIS 010",
+        "code": "PSC 001",
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ANT 001",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANT 001Y",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "MCB 010",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NPB 010",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 001V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 001Y",
+        "status": "active"
        }
-      ],
-      "label": "Option 1"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Statistics",
       "items": [
        {
         "type": "course",
-        "code": "BIO 001",
+        "code": "PSC 012Y",
         "status": "active"
        },
+       {
+        "type": "course",
+        "code": "STA 013",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 013V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 013Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 100",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Research Methods",
+      "items": [
+       {
+        "type": "course",
+        "code": "PSC 041",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 041V",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Biology; choose an option",
+      "items": [
        {
         "type": "all",
+        "label": "Option 1",
         "items": [
+         {
+          "type": "course",
+          "code": "BIS 010",
+          "status": "active"
+         },
          {
           "type": "choose",
           "count": 1,
           "items": [
            {
             "type": "course",
-            "code": "BIO 002",
+            "code": "ANT 001",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "BIO 003",
+            "code": "MCB 010",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 010",
             "status": "active"
            }
           ]
          }
-        ],
-        "label": "OR, if prerequisites are met, choose"
-       }
-      ],
-      "label": "Option 2"
-     },
-     {
-      "type": "all",
-      "items": [
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Option 2",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "status": "active"
+         }
+        ]
+       },
        {
         "type": "course",
         "code": "BIS 002A",
         "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "all",
+      "optional": true,
+      "label": "Recommended, not required",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001L",
+        "status": "active"
        },
        {
-        "type": "all",
-        "optional": true,
-        "items": [
-         {
-          "type": "course",
-          "code": "BIO 001L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIO 002L",
-          "status": "active"
-         }
-        ],
-        "label": "Recommended, not required"
+        "type": "course",
+        "code": "BIO 002L",
+        "status": "active"
        }
-      ],
-      "label": "Option 3"
+      ]
      }
     ]
    }
@@ -227,27 +185,23 @@
     "type": "all",
     "items": [
      {
-      "text": "Choose two courses each from two of the following Core Groups and one course each from the remaining two Core Groups. Total upper division units should equal at least 40 units between core group courses and major elective courses.",
-      "type": "text"
+      "type": "text",
+      "text": "Choose two courses each from two of the following Core Groups and one course each from the remaining two Core Groups. Total upper division units should equal at least 40 units between core group courses and major elective courses."
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Core Group A: Perception, Cognition, & Cognitive Neuroscience",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 100Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 100Y",
+        "status": "active"
        },
        {
         "type": "course",
@@ -279,11 +233,12 @@
         "code": "PSC 136",
         "status": "active"
        }
-      ],
-      "label": "Core Group A: Perception, Cognition, & Cognitive Neuroscience"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Core Group B: Psychobiology",
       "items": [
        {
         "type": "course",
@@ -335,27 +290,22 @@
         "code": "PSC 159",
         "status": "active"
        }
-      ],
-      "label": "Core Group B: Psychobiology"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Core Group C: Social/Personality",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 151V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 151V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -363,20 +313,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 154V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 154V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -403,52 +347,47 @@
         "code": "PSC 168",
         "status": "active"
        }
-      ],
-      "label": "Core Group C: Social/Personality"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Core Group D: Developmental",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140Y",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100AV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100BV",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100AV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100BV",
+        "status": "active"
        },
        {
         "type": "course",
@@ -480,8 +419,220 @@
         "code": "PSC 148",
         "status": "active"
        }
-      ],
-      "label": "Core Group D: Developmental"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 2,
+      "label": "Second course from two of the four Core Groups",
+      "notes": "The two extra courses must come from two different Core Groups (two courses each from two groups, one each from the other two).",
+      "items": [
+       {
+        "type": "course",
+        "code": "PSC 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 100Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 159",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 151V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 154V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100AV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 100BV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 148",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
@@ -489,688 +640,498 @@
   {
    "name": "Approved Major Electives",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 18,
+    "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework. Each course may only be used to satisfy one Psychology major requirement; the same course cannot be used for multiple requirements.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "count": 1,
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 100Y",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 103A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 103B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 106",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 122",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 124L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 126",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 134",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 137",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 139",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140Y",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 150V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 151V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 154V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 155",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 157",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 158",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 159",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 161",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 168",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 169",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 175",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 180A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 180B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 180C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 180D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 190",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 190X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 194HA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 194HB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 199",
-          "status": "active"
-         }
-        ],
-        "notes": "Any upper division Psychology (PSC) course(s), except PSC 197T, including:"
-       },
-       {
-        "text": "Any course listed in the Core Groups above that you are not using to fulfill a Core Group requirement, plus:",
-        "type": "text"
-       },
-       {
-        "type": "course",
-        "code": "PSC 103A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 103B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 104",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 124L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 138",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 139",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 150V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PSC 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 155",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 157",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 170",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 175",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 180A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 180B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 180C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 180D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 185",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 190",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 192",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 194HA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 194HB",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 198",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 199",
-        "status": "active"
-       }
-      ],
-      "label": "Approved Psychology Electives"
+      "type": "course",
+      "code": "PSC 100",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "AAS 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANT 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHI 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHI 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHI 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHI 123",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "CMN 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 120V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "CMN 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CNS 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EXB 102",
-        "status": "inactive"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "HDE 100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100AV",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "HDE 100B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 100BV",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "HDE 100C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HDE 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HDE 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LIN 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 168",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 170",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOC 126",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOC 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOC 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOC 171",
-        "status": "active"
-       }
-      ],
-      "label": "Additional Non-Psychology Elective Options"
+      "type": "course",
+      "code": "PSC 100Y",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 101",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 103A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 103B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 104",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 106",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 107",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 113",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 124L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 125",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 126",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 131",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 132",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 133",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 134",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 135",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 136",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 137",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 138",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 139",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 140",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 140V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 140Y",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 141",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 143",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 145",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 146",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 148",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 150",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 150V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 151",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 151V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 153",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 154",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 154V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 155",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 156",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 157",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 158",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 159",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 161",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 162",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 165",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 168",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 169",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 170",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 175",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 180A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 180B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 180C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 180D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 182",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 185",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 190",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 190X",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 192",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 194HA",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 194HB",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 198",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PSC 199",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "AAS 141",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANT 132",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CHI 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CHI 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CHI 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CHI 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CMN 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CMN 120V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CMN 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CNS 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EXB 102",
+      "status": "inactive"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100AV",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100BV",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 163",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIN 171",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NPB 102",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NPB 168",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 170",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOC 126",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOC 135",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOC 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOC 171",
+      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Biology; choose an option' with Option 1, Option 2 (BIO 001, or BIO 002/003 if prerequisites are met) and Option 3 (BIS 002A); BIO 001L and 002L are 'Recommended, not required'.",
+  "The page says 'Choose two courses each from two of the following Core Groups and one course each from the remaining two Core Groups.'",
+  "The page says 'Additional units to achieve a total of 40 units of approved upper division major elective coursework' (subtotal 18 units) from any upper division PSC course except 197T or the listed non-Psychology options."
  ],
  "courses": [
   {
@@ -1181,11 +1142,6 @@
   {
    "code": "ANT 001",
    "status": "active",
-   "section": "Preparatory Subject Matter"
-  },
-  {
-   "code": "ANT 001Y",
-   "status": "inactive",
    "section": "Preparatory Subject Matter"
   },
   {

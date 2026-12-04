@@ -47,12 +47,13 @@
       "label": "Calculus"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Linear Algebra & Proof-Writing: choose one option",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one option: (a) (b) (c)",
+        "type": "all",
+        "label": "(a)",
         "items": [
          {
           "type": "course",
@@ -74,7 +75,13 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "(b)",
+        "items": [
          {
           "type": "course",
           "code": "MAT 027A",
@@ -95,19 +102,20 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "MAT 067",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "MAT 067",
+        "status": "active"
        }
-      ],
-      "label": "Linear Algebra & Proof-Writing 1"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "MATLAB (0-1 unit)",
       "items": [
        {
         "type": "course",
@@ -115,11 +123,10 @@
         "status": "active"
        },
        {
-        "text": "Equivalent MATLAB knowledge.",
-        "type": "text"
+        "type": "text",
+        "text": "Equivalent MATLAB knowledge."
        }
-      ],
-      "label": "MATLAB"
+      ]
      },
      {
       "type": "all",
@@ -144,19 +151,20 @@
       "label": "Differential Equations"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Plans: physics or statistics course",
+      "notes": "Plan 1 (General Mathematics) requires PHY 009A. Plan 2 (Mathematics for Secondary Teaching) takes any one of these.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PHY 009A",
-          "status": "active"
-         }
-        ],
-        "notes": "Plan I: General Mathematics Plan 2: Mathematics for Secondary Teaching"
+        "type": "course",
+        "code": "PHY 007A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHY 009A",
+        "status": "active"
        },
        {
         "type": "choose",
@@ -164,49 +172,32 @@
         "items": [
          {
           "type": "course",
-          "code": "PHY 007A",
+          "code": "STA 013",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PHY 009A",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "STA 013",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013Y",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "STA 032",
+          "code": "STA 013V",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "STA 100",
+          "code": "STA 013Y",
           "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "STA 032",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 100",
+        "status": "active"
        }
-      ],
-      "label": "Plans"
+      ]
      },
      {
       "type": "all",
@@ -886,6 +877,11 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one option': (a) MAT 022A and MAT 108, (b) MAT 027A and MAT 108, or (c) MAT 067 alone; the file lets MAT 022A or MAT 108 alone count.",
+  "The page lists MAT 022AL with 'Equivalent MATLAB knowledge' as the other way, and notes students can learn it on their own or in ENG 006.",
+  "The page lists PHY 009A under Plan 1 and 'Choose one' of PHY 007A, PHY 009A, STA 013, STA 032, STA 100 under Plan 2: one course, by plan, not both."
  ],
  "courses": [
   {

@@ -20,11 +20,12 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Biological Science (choose a series)",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -40,173 +41,107 @@
           "type": "course",
           "code": "BIO 003",
           "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "status": "active"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "all",
+      "label": "Chemistry",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Chemistry (choose a series)",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 002A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 002B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 002C",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "all",
           "items": [
            {
             "type": "course",
-            "code": "BIS 002A",
+            "code": "CHE 002AH",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "BIS 002B",
+            "code": "CHE 002BH",
             "status": "active"
            },
            {
             "type": "course",
-            "code": "BIS 002C",
+            "code": "CHE 002CH",
             "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 003A",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "CHE 003B",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "CHE 003C",
+            "status": "inactive"
            }
           ]
          }
         ]
-       }
-      ],
-      "label": "Biological Science"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Organic chemistry: CHE 118 series, CHE 128 series with CHE 129A, or CHE 103 series",
         "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 002A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002C",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 002AH",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002BH",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002CH",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 003A",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "CHE 003B",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "CHE 003C",
-              "status": "inactive"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "count": 1,
-          "label": "CHE 118 series, CHE 128 series with CHE 129A, or CHE 103 series",
-          "type": "choose",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 118A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 118B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 118C",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 128A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 128B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 128C",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 129A",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 103A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 103B",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose CHE 118 series or CHE 128 series & CHE 129A or CHE 103 series:"
-         },
          {
           "type": "all",
           "items": [
@@ -226,51 +161,50 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 128A",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CHE 128B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 128A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 128B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 128C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 129A",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHE 128C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 129A",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 103A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 103B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 103A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 103B",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "all",
@@ -538,150 +472,93 @@
       "label": "Biological Science"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Environmental Toxicology",
       "items": [
        {
-        "type": "all",
+        "type": "course",
+        "code": "ETX 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 102A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 102B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 103A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 103B",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "ETX 127 or two others",
         "items": [
-         {
-          "type": "course",
-          "code": "ETX 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 102A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 102B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 103A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 103B",
-          "status": "active"
-         },
-         {
-          "count": 1,
-          "label": "ETX 127 or two others",
-          "type": "choose",
-          "items": [
-           {
-            "type": "course",
-            "code": "ETX 127",
-            "status": "active"
-           },
-           {
-            "count": 2,
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "ETX 104",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 120",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 128",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 130",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 131",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 135",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 138",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ETX 146",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose ETX 127 or two others:"
-         },
          {
           "type": "course",
           "code": "ETX 127",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ETX 104",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "ETX 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 128",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETX 146",
-          "status": "active"
+          "type": "choose",
+          "count": 2,
+          "items": [
+           {
+            "type": "course",
+            "code": "ETX 104",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 128",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ETX 146",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Environmental Toxicology"
+      ]
      },
      {
       "type": "all",
@@ -703,6 +580,11 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose a series': BIO 001, 002, 003 OR BIS 002A, 002B, 002C; the file lets one BIO course alone count.",
+  "The page lists two chemistry requirements: a general chemistry series (15 units) and then 'Choose CHE 118 series or CHE 128 series & CHE 129A or CHE 103 series'; the file made the organic series stray alternatives to the whole chemistry requirement.",
+  "The page says 'Choose ETX 127 or two others' after the five required ETX courses; the file also requires ETX 127 and offers the elective list as an alternative to the whole core."
  ],
  "courses": [
   {

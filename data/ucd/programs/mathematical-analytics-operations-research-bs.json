@@ -49,36 +49,15 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Linear Algebra & Proof-Writing",
+      "notes": "Choose one option: (a) MAT 022A + MAT 108/108V, or MAT/BIS 027A + MAT 108/108V; or (b) MAT 067.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one option: (a)",
+        "type": "all",
         "items": [
          {
           "type": "course",
           "code": "MAT 022A",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 108",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 108V",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "MAT 027A",
           "status": "active"
          },
          {
@@ -104,17 +83,37 @@
         "items": [
          {
           "type": "course",
-          "code": "MAT 067",
+          "code": "MAT 027A",
           "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 108",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 108V",
+            "status": "active"
+           }
+          ]
          }
-        ],
-        "label": "(b)"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "MAT 067",
+        "status": "active"
        }
-      ],
-      "label": "Linear Algebra & Proof-Writing"
+      ]
      },
      {
       "type": "all",
+      "label": "MATLAB",
       "items": [
        {
         "type": "course",
@@ -122,11 +121,10 @@
         "status": "active"
        },
        {
-        "text": "Equivalent MATLAB knowledge. 1",
-        "type": "text"
+        "type": "text",
+        "text": "Basic knowledge of MATLAB is required; learn it on your own, in ENG 006, or in MAT 022AL (1 unit, may be taken concurrently)."
        }
-      ],
-      "label": "MATLAB"
+      ]
      },
      {
       "type": "all",
@@ -330,208 +328,153 @@
      },
      {
       "type": "all",
+      "label": "B. Enrichment Courses",
       "items": [
        {
         "type": "choose",
         "count": 2,
+        "label": "1. Enrichment A",
+        "notes": "MAT 111 - MAT 185B, excluding MAT 180, the core courses and any course used as the capstone; or the listed STA courses. MAT 167 or MAT 128B can be used.",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "expanded_from": "range",
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 111",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 114",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 115A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 115B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 118A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 118B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 118C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 119A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 119B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 124",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 128A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 128B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 128C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 129",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 135A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 135B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 141",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 145",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 146",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 147",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 148",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 150A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 150B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 150C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 165",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 167",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 167V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 168",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 168V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 170",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 180",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 185A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 185B",
-            "status": "active"
-           }
-          ],
-          "notes": "MAT 111 - MAT 185B 3"
+          "type": "course",
+          "code": "MAT 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 115A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 115B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 118C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 119A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 119B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 128C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 129",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 146",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 147",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 150B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 165",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 167",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 167V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 185A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 185B",
+          "status": "active"
          },
          {
           "type": "course",
@@ -568,6 +511,7 @@
        {
         "type": "choose",
         "count": 2,
+        "label": "2. Enrichment B",
         "items": [
          {
           "type": "choose",
@@ -654,8 +598,7 @@
          }
         ]
        }
-      ],
-      "label": "B. Enrichment Courses"
+      ]
      },
      {
       "type": "all",
@@ -732,6 +675,11 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one option': (a) MAT 022A plus MAT 108 (or MAT/BIS 027A plus MAT 108) or (b) MAT 067; the file let one course from option (a) finish the group.",
+  "MAT 022AL is listed as '0-1' units with 'Equivalent MATLAB knowledge', and the note says MATLAB can be learned on your own or in ENG 006; the file required MAT 022AL.",
+  "Enrichment A is 'Choose two' from any MAT 111-185B course (excluding MAT 180, core courses, capstone) or listed STA courses; the file allowed only one MAT course in total and included MAT 180 and core courses."
  ],
  "courses": [
   {

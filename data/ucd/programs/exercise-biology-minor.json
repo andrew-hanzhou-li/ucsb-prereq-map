@@ -18,6 +18,7 @@
      {
       "type": "units",
       "units": 15,
+      "label": "Exercise Biology courses",
       "items": [
        {
         "type": "course",
@@ -57,10 +58,10 @@
       ]
      },
      {
-      "label": "Additional 3 upper division units",
-      "notes": "From the Exercise Biology list above or the courses listed here; or other approved course.",
       "type": "units",
       "units": 3,
+      "label": "Additional 3 upper division units",
+      "notes": "From the Exercise Biology list above or the courses listed here; or other approved course.",
       "items": [
        {
         "type": "course",
@@ -124,55 +125,9 @@
        },
        {
         "type": "course",
-        "code": "NPB 101",
+        "code": "CHA 101",
         "status": "active"
        },
-       {
-        "type": "course",
-        "code": "NPB 101V",
-        "status": "active"
-       },
-       {
-        "text": "Other approved course",
-        "type": "text"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "BIS 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIS 101V",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "BIS 104",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIS 105",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 106",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
        {
         "type": "course",
         "code": "NPB 101",
@@ -188,6 +143,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose at least 15 units' from the EXB list and 'an additional 3 upper division units from either the previous list ... or from' a second list; the second list is not all required."
  ],
  "courses": [
   {
@@ -207,6 +165,11 @@
   },
   {
    "code": "BIS 105",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "CHA 101",
    "status": "active",
    "section": "Requirements"
   },

@@ -22,9 +22,12 @@
    "name": "Choose five courses from those listed below; one course must be from each of three areas:",
    "requirement": {
     "type": "all",
+    "label": "Five courses, at least one from each of the three areas",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "(a) History",
       "items": [
        {
         "type": "course",
@@ -66,11 +69,12 @@
         "code": "HIS 185B",
         "status": "active"
        }
-      ],
-      "label": "(a) History"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "(b) Philosophy",
       "items": [
        {
         "type": "course",
@@ -92,11 +96,12 @@
         "code": "PHI 111",
         "status": "active"
        }
-      ],
-      "label": "(b) Philosophy"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "(c) Science & Technology Studies",
       "items": [
        {
         "type": "course",
@@ -123,12 +128,106 @@
         "code": "STS 180",
         "status": "active"
        }
-      ],
-      "label": "(c) Science & Technology Studies"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 2,
+      "label": "Two more courses from any of the three areas",
+      "items": [
+       {
+        "type": "course",
+        "code": "HIS 135A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 135B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 138A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 139A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 139B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STS 130A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STS 130B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STS 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STS 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STS 180",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose five courses from those listed below; one course must be from each of three areas' (20 units)."
  ],
  "courses": [
   {

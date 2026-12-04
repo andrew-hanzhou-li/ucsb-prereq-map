@@ -18,32 +18,25 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "LDA 010",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "LED 010",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "LDA 010",
+        "status": "inactive"
        },
        {
-        "text": "Choose at least one course from three areas:",
-        "type": "text"
+        "type": "course",
+        "code": "LED 010",
+        "status": "active"
        }
       ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Human Geography",
       "items": [
        {
         "type": "course",
@@ -101,14 +94,15 @@
         "status": "active"
        },
        {
-        "text": "OR other upper division courses approved by the advisor",
-        "type": "text"
+        "type": "text",
+        "text": "Or other upper division courses approved by the advisor"
        }
-      ],
-      "label": "Human Geography"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Physical Geography",
       "items": [
        {
         "type": "course",
@@ -151,14 +145,15 @@
         "status": "active"
        },
        {
-        "text": "OR other upper division courses approved by the advisor",
-        "type": "text"
+        "type": "text",
+        "text": "Or other upper division courses approved by the advisor"
        }
-      ],
-      "label": "Physical Geography"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Methods in Geography",
       "items": [
        {
         "type": "course",
@@ -181,21 +176,21 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "LED 150",
-        "status": "active"
-       },
-       {
-        "text": "Other upper division courses approved by the advisor.",
-        "type": "text"
+        "type": "text",
+        "text": "Other upper division courses approved by the advisor"
        }
-      ],
-      "label": "Methods in Geography"
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Complete 17 units of upper division courses in total, with at least one course from each of the three areas above (the three courses above count toward the 17)."
      }
-    ],
-    "notes": "Select a maximum of 4 units of 192 (Internship) or 199 (Research) in any appropriate department."
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose at least one course from three areas' (17 units); the file required every course in all three area lists."
  ],
  "courses": [
   {
@@ -290,11 +285,6 @@
   },
   {
    "code": "LED 010",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "LED 150",
    "status": "active",
    "section": "Requirements"
   },

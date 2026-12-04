@@ -39,11 +39,13 @@
     "type": "all",
     "items": [
      {
-      "text": "Students are required to complete 4 units from each of the following four categories; all courses are 4 units except where noted:",
-      "type": "text"
+      "type": "text",
+      "text": "Students are required to complete 4 units from each of the following four categories; all courses are 4 units except where noted."
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Ethics & Values",
       "items": [
        {
         "type": "course",
@@ -80,11 +82,12 @@
         "code": "PSC 175",
         "status": "active"
        }
-      ],
-      "label": "Ethics & Values"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Communication, Interpersonal Relationships & Human Dynamics",
       "items": [
        {
         "type": "course",
@@ -92,20 +95,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "CMN 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 136V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "CMN 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 136V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -118,20 +115,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 151V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 151V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -139,41 +130,29 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "SOC 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 132V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "SOC 132",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 104A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AY",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "SOC 132V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104AV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104AY",
+        "status": "active"
        },
        {
         "type": "course",
@@ -196,31 +175,26 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 104F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FY",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "UWP 104F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104FV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104FY",
+        "status": "active"
        }
-      ],
-      "label": "Communication, Interpersonal Relationships & Human Dynamics"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Organization Structure & Cultures",
       "items": [
        {
         "type": "course",
@@ -258,26 +232,21 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "WMS 140",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "GSW 140",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "WMS 140",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GSW 140",
+        "status": "active"
        }
-      ],
-      "label": "Organization Structure & Cultures"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Multiculturalism, the Global Community & Social Change",
       "items": [
        {
         "type": "course",
@@ -319,12 +288,14 @@
         "code": "POL 130",
         "status": "active"
        }
-      ],
-      "label": "Multiculturalism, the Global Community & Social Change"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page: 'Students are required to complete 4 units from each of the following four categories' (15-16 units total); the file requires every listed course in each category."
  ],
  "courses": [
   {

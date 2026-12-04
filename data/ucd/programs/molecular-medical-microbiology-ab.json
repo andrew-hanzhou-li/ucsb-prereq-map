@@ -102,11 +102,13 @@
       "label": "Biological Science 1"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 002 series or 004 series",
         "items": [
          {
           "type": "all",
@@ -122,13 +124,7 @@
             "status": "active"
            }
           ]
-         }
-        ],
-        "label": "Choose the 002 series or 004 series"
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -143,52 +139,52 @@
             "status": "active"
            }
           ]
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 008 series or 118 series",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 008A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 008B",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "all",
           "items": [
            {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 008A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 008B",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "CHE 118A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118C",
+            "status": "active"
            }
-          ],
-          "label": "Choose the 008 series or 118 series"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 118C",
-          "status": "active"
+          ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "all",
@@ -290,6 +286,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -317,14 +314,34 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "BIS 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -414,12 +431,19 @@
      },
      {
       "type": "all",
+      "label": "Areas of Study",
+      "notes": "Choose at least one course from each of the areas of study. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major.",
       "items": [
        {
+        "type": "choose",
         "count": 1,
         "label": "Microbial Genetics",
-        "type": "choose",
         "items": [
+         {
+          "type": "course",
+          "code": "MMG 115",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "MMG 115",
@@ -429,52 +453,29 @@
           "type": "course",
           "code": "MMG 170",
           "status": "active"
-         }
-        ],
-        "notes": "1. Microbial Genetics"
-       },
-       {
-        "type": "course",
-        "code": "MIC 150",
-        "status": "inactive"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
+         },
          {
           "type": "course",
-          "code": "MMG 115",
+          "code": "MMG 170",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MMG 115",
-          "status": "active"
+          "code": "MIC 150",
+          "status": "inactive"
          }
         ]
        },
        {
         "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MMG 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MMG 170",
-          "status": "active"
-         }
-        ]
-       },
-       {
         "count": 1,
         "label": "Virology or Immunology",
-        "type": "choose",
         "items": [
+         {
+          "type": "course",
+          "code": "MMG 162",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "MMG 162",
@@ -500,49 +501,13 @@
           "code": "PMI 128",
           "status": "active"
          }
-        ],
-        "notes": "2. Virology or Immunology"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MMG 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MMG 162",
-          "status": "active"
-         }
         ]
-       },
-       {
-        "type": "course",
-        "code": "MMI 188A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MMI 188B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PMI 126",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PMI 128",
-        "status": "active"
        },
        {
         "type": "units",
         "units": 6,
-        "notes": "Choose at least 6 additional units from the list below: Upper division Microbiology courses not used in satisfaction of any other requirement.",
+        "label": "Additional units",
+        "notes": "Choose at least 6 additional units from the list below: upper division Microbiology courses not used in satisfaction of any other requirement.",
         "items": [
          {
           "type": "course",
@@ -600,36 +565,24 @@
           "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MMG 172",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MMG 172",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MMG 172",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MMG 175",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MMG 175",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MMG 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 175",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 175",
+          "status": "active"
          },
          {
           "type": "course",
@@ -703,13 +656,16 @@
          }
         ]
        }
-      ],
-      "label": "Areas of Study",
-      "notes": "No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Note: Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page has two separate rules: 'Choose the 002 series or 004 series' (10 units) and 'Choose the 008 series or 118 series'; the file lets the 002 series alone or the 118 series alone count.",
+  "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone.",
+  "The page says 'Choose at least one course from each of the areas of study' (Microbial Genetics; Virology or Immunology); the file also lists those courses as all required."
  ],
  "courses": [
   {
@@ -764,6 +720,16 @@
   },
   {
    "code": "BIS 101V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
    "status": "active",
    "section": "Depth Subject Matter"
   },

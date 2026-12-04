@@ -16,9 +16,29 @@
     "type": "all",
     "items": [
      {
-      "notes": "One approved lower division course may also be used",
       "type": "units",
       "units": 20,
+      "label": "Upper division JPN courses",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "JPN 010",
+         "JPN 025",
+         "JPN 050"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "JPN 192",
+         "JPN 197T",
+         "JPN 198",
+         "JPN 199"
+        ]
+       }
+      ],
+      "notes": "All upper division JPN courses (language and literature in translation) count. One approved lower division course (JPN 010, 025 or 050) may also be used. Only 4 units from JPN 192, 197T, 198, 199 may be applied. For details, consult the undergraduate advisor.",
       "items": [
        {
         "type": "course",
@@ -269,13 +289,7 @@
         "type": "course",
         "code": "JPN 199",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "count": 1,
-      "type": "choose",
-      "items": [
+       },
        {
         "type": "course",
         "code": "JPN 010",
@@ -291,61 +305,23 @@
         "code": "JPN 050",
         "status": "active"
        }
-      ],
-      "notes": "One approved lower division course may also be used:"
+      ]
      },
      {
-      "type": "course",
-      "code": "JPN 010",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "JPN 025",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "JPN 050",
-      "status": "active"
-     },
-     {
-      "text": "In addition, students must demonstrate their language proficiency, normally through completion of JPN 006.",
-      "type": "text"
+      "type": "text",
+      "text": "In addition, students must demonstrate their language proficiency, normally through completion of JPN 006."
      },
      {
       "type": "course",
       "code": "JPN 006",
       "status": "active"
-     },
-     {
-      "text": "Only 4 units from JPN 192, JPN 197T, JPN 198, JPN 199 may be applied to the minor.",
-      "type": "text"
-     },
-     {
-      "type": "course",
-      "code": "JPN 192",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "JPN 197T",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "JPN 198",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "JPN 199",
-      "status": "active"
      }
-    ],
-    "notes": "For details, consult the undergraduate advisor."
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for 20 units of upper division JPN, 'One approved lower division course may also be used' and 'Only 4 units from' JPN 192/197T/198/199; the file required JPN 010, 025, 050, 192, 197T, 198 and 199 outright."
  ],
  "courses": [
   {

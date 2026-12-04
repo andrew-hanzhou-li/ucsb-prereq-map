@@ -20,6 +20,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Calculus",
       "items": [
        {
         "type": "course",
@@ -41,16 +42,16 @@
         "code": "MAT 021D",
         "status": "active"
        }
-      ],
-      "label": "Calculus"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Linear Algebra & Proof-Writing",
+      "notes": "Choose one option: (a) MAT 022A with MAT 108 or 108V; (b) MAT 027A with MAT 108 or 108V; (c) MAT 067.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one option: (a) (b) (c)",
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -72,7 +73,12 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
          {
           "type": "course",
           "code": "MAT 027A",
@@ -93,19 +99,19 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "MAT 067",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "MAT 067",
+        "status": "active"
        }
-      ],
-      "label": "Linear Algebra & Proof-Writing"
+      ]
      },
      {
       "type": "all",
+      "label": "MATLAB 1",
       "items": [
        {
         "type": "course",
@@ -113,14 +119,14 @@
         "status": "active"
        },
        {
-        "text": "Equivalent MATLAB knowledge.",
-        "type": "text"
+        "type": "text",
+        "text": "Equivalent MATLAB knowledge."
        }
-      ],
-      "label": "MATLAB 1"
+      ]
      },
      {
       "type": "all",
+      "label": "Differential Equations",
       "items": [
        {
         "type": "choose",
@@ -138,11 +144,11 @@
          }
         ]
        }
-      ],
-      "label": "Differential Equations"
+      ]
      },
      {
       "type": "all",
+      "label": "Programming",
       "items": [
        {
         "type": "choose",
@@ -165,11 +171,13 @@
         "code": "ENG 006",
         "status": "active"
        }
-      ],
-      "label": "Programming"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Choose one two-quarter sequence",
+      "notes": "Biological Science, Chemistry, Economics, Physics or Statistics sequence; Statistics may also be other applied preparatory courses approved by your advisor.",
       "items": [
        {
         "type": "all",
@@ -200,13 +208,7 @@
           "status": "active"
          }
         ]
-       }
-      ],
-      "label": "Biological Science"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "all",
         "items": [
@@ -221,56 +223,49 @@
           "status": "active"
          }
         ]
-       }
-      ],
-      "label": "Chemistry"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "ECN 001A",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ECN 001A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECN 001AV",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECN 001AY",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ECN 001AV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 001AY",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ECN 001B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECN 001BV",
+            "status": "active"
+           }
+          ]
          }
         ]
        },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ECN 001B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 001BV",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Economics"
-     },
-     {
-      "type": "all",
-      "items": [
        {
         "type": "all",
         "items": [
@@ -285,13 +280,7 @@
           "status": "active"
          }
         ]
-       }
-      ],
-      "label": "Physics"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "all",
         "items": [
@@ -306,13 +295,8 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "text": "Other applied preparatory courses approved by your advisor.",
-        "type": "text"
        }
-      ],
-      "label": "Statistics"
+      ]
      }
     ]
    }
@@ -386,11 +370,12 @@
      },
      {
       "type": "all",
+      "label": "B. Enrichment Courses",
       "items": [
        {
-        "count": 2,
-        "notes": "MAT 111 - MAT 185B; excluding MAT 180, core courses, and courses being used as a capstone",
         "type": "choose",
+        "count": 2,
+        "notes": "MAT 111 - MAT 185B; excluding MAT 180, core courses, and courses being used as a capstone.",
         "items": [
          {
           "type": "course",
@@ -434,32 +419,12 @@
          },
          {
           "type": "course",
-          "code": "MAT 119A",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "MAT 119B",
           "status": "active"
          },
          {
           "type": "course",
           "code": "MAT 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 127A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 127B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 127C",
           "status": "active"
          },
          {
@@ -485,11 +450,6 @@
          {
           "type": "course",
           "code": "MAT 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 135A",
           "status": "active"
          },
          {
@@ -520,11 +480,6 @@
          {
           "type": "course",
           "code": "MAT 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150A",
           "status": "active"
          },
          {
@@ -569,20 +524,15 @@
          },
          {
           "type": "course",
-          "code": "MAT 185A",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "MAT 185B",
           "status": "active"
          }
         ]
        },
        {
-        "count": 1,
-        "notes": "approved upper division course outside the Department of Mathematics with extensive use of mathematics; consult a math advisor",
         "type": "choose",
+        "count": 1,
+        "notes": "Approved upper division course outside the Department of Mathematics with extensive use of mathematics; consult a math advisor.",
         "items": [
          {
           "type": "course",
@@ -688,6 +638,11 @@
           "type": "course",
           "code": "EVE 102",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 150A",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -800,229 +755,8 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "ATM 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ATM 121A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ATM 121B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ATM 128",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ARE 106",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 110A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 110B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 110C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EEC 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EEC 130B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECH 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECN 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECN 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 122A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EME 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 150A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GEL 150A",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "LIN 177",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 104B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 104C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 105A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 105B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 110A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 110B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 110C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 115A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 115B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 116A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 116B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 103A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PSC 103B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 131B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 131C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141C",
-        "status": "active"
        }
-      ],
-      "label": "B. Enrichment Courses"
+      ]
      },
      {
       "type": "all",
@@ -1099,6 +833,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one two-quarter sequence' (8-10 units) with Biological Science, Chemistry, Economics, Physics and Statistics as the alternatives, and 'Choose one option (a)(b)(c)' for Linear Algebra & Proof-Writing.",
+  "The page says '2. Choose one approved upper division course outside the Department of Mathematics' from a list; the file requires every listed course."
  ],
  "courses": [
   {

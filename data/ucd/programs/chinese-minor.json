@@ -16,9 +16,21 @@
     "type": "all",
     "items": [
      {
-      "notes": "Language courses and literature in translation courses both count",
       "type": "units",
       "units": 20,
+      "label": "Upper division Chinese (CHN) courses",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "CHN 009",
+         "CHN 010",
+         "CHN 011",
+         "CHN 050"
+        ]
+       }
+      ],
+      "notes": "All upper division CHN courses (language and literature in translation) count; one approved lower division course (CHN 009, 010, 011 or 050) may also be used. Only 4 units from CHN 192, 197T, 198, 199 may be applied to the minor. For details, consult the undergraduate advisor.",
       "items": [
        {
         "type": "course",
@@ -219,14 +231,7 @@
         "type": "course",
         "code": "CHN 199",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "count": 1,
-      "notes": "One approved lower division course may also be used",
-      "type": "choose",
-      "items": [
+       },
        {
         "type": "course",
         "code": "CHN 009",
@@ -250,28 +255,10 @@
       ]
      },
      {
-      "type": "course",
-      "code": "CHN 009",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 010",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 011",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 050",
-      "status": "active"
-     },
-     {
       "type": "choose",
       "count": 1,
+      "label": "Language proficiency",
+      "notes": "Students must demonstrate language proficiency, normally through completion of one of these.",
       "items": [
        {
         "type": "course",
@@ -284,31 +271,13 @@
         "status": "active"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "CHN 192",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 197T",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 198",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 199",
-      "status": "active"
      }
-    ],
-    "notes": "Only 4 units from the following may be applied to the minor: For details, consult the undergraduate advisor."
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 20 units of upper division CHN courses, 'One approved lower division course may also be used', and proficiency 'normally through completion of' CHN 003BL or CHN 006; only 4 units from CHN 192/197T/198/199 count."
  ],
  "courses": [
   {

@@ -33,6 +33,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Choose one",
       "items": [
        {
         "type": "course",
@@ -59,41 +60,198 @@
      {
       "type": "choose",
       "count": 2,
-      "notes": "Choose two-four upper division elective courses from the Wildlife, Fish & Conservation Biology curriculum; excluding:",
+      "min_units": 5,
+      "label": "Upper division electives",
+      "notes": "Choose two-four upper division elective courses from the Wildlife, Fish & Conservation Biology curriculum (5-16 units), excluding WFC 190, 191, 192, 195, 197T, 198, 199.",
       "items": [
        {
         "type": "course",
-        "code": "WFC 190",
+        "code": "WFC 100",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 191",
+        "code": "WFC 101",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 192",
+        "code": "WFC 101L",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 195",
+        "code": "WFC 102",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 197T",
+        "code": "WFC 102L",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 198",
+        "code": "WFC 103",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "WFC 199",
+        "code": "WFC 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 110L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 111L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 120L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 134L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 155L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 168",
         "status": "active"
        }
       ]
@@ -102,9 +260,37 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'Choose two-four upper division elective courses from the Wildlife, Fish & Conservation Biology curriculum; excluding' the listed courses, so the listed courses are exclusions, not the options."
+ ],
  "courses": [
   {
    "code": "WFC 100",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 101",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 101L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 102",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 102L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 103",
    "status": "active",
    "section": "Requirements"
   },
@@ -114,7 +300,22 @@
    "section": "Requirements"
   },
   {
+   "code": "WFC 110L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "WFC 111",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 111L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 119",
    "status": "active",
    "section": "Requirements"
   },
@@ -124,7 +325,77 @@
    "section": "Requirements"
   },
   {
+   "code": "WFC 120L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 121",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 122",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 124",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 125",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 126",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 130",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "WFC 134",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 134L",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 135",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 136",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 137",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 141",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 144",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 150",
    "status": "active",
    "section": "Requirements"
   },
@@ -134,42 +405,52 @@
    "section": "Requirements"
   },
   {
+   "code": "WFC 152",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "WFC 153",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
    "code": "WFC 154",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 190",
+   "code": "WFC 155",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 191",
+   "code": "WFC 155L",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 192",
+   "code": "WFC 156",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 195",
+   "code": "WFC 157",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 197T",
+   "code": "WFC 158",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 198",
+   "code": "WFC 160",
    "status": "active",
    "section": "Requirements"
   },
   {
-   "code": "WFC 199",
+   "code": "WFC 168",
    "status": "active",
    "section": "Requirements"
   }

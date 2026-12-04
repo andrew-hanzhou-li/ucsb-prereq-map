@@ -418,12 +418,16 @@
    }
   },
   {
-   "name": "Requirements",
+   "name": "Specialization (choose one or two)",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Specialization Area",
+    "notes": "Choose one or two areas of specialization (16 units each); a second area is optional. All specialization courses must be taken for a letter grade.",
     "items": [
      {
       "type": "all",
+      "label": "Accounting",
       "items": [
        {
         "type": "course",
@@ -445,20 +449,12 @@
         "code": "MGT 170",
         "status": "active"
        }
-      ],
-      "label": "Complete all:"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
+      ]
+     },
      {
       "type": "choose",
       "count": 4,
+      "label": "Finance",
       "items": [
        {
         "type": "course",
@@ -511,20 +507,12 @@
         "code": "ECN 164",
         "status": "active"
        }
-      ],
-      "label": "Choose four"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
+      ]
+     },
      {
       "type": "choose",
       "count": 4,
+      "label": "Marketing & Business Analytics",
       "items": [
        {
         "type": "course",
@@ -567,20 +555,12 @@
          }
         ]
        }
-      ],
-      "label": "Choose four"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
+      ]
+     },
      {
       "type": "choose",
       "count": 4,
+      "label": "Strategy & Management",
       "items": [
        {
         "type": "course",
@@ -628,12 +608,14 @@
         "code": "ECN 122",
         "status": "active"
        }
-      ],
-      "label": "Choose four"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one or two areas of specialization'; Accounting is 'Complete all', the other three areas are 'Choose four'. The file required all four areas and every course in them."
  ],
  "courses": [
   {
@@ -659,17 +641,17 @@
   {
    "code": "ARE 107",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ARE 136",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ARE 139",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ARE 171",
@@ -679,12 +661,12 @@
   {
    "code": "ARE 172",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ARE 173",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 001A",
@@ -734,47 +716,47 @@
   {
    "code": "ECN 106",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 106Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 121B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 122",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 135",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 135Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 142",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 142Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ECN 164",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "ENL 003",
@@ -859,17 +841,17 @@
   {
    "code": "MGT 103",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 105",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 107",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 120",
@@ -884,17 +866,17 @@
   {
    "code": "MGT 141",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 143",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 145",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 150",
@@ -904,22 +886,22 @@
   {
    "code": "MGT 151",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 153",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 155",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 159",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 160",
@@ -929,22 +911,22 @@
   {
    "code": "MGT 161",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 163",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 165",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 170",
    "status": "active",
-   "section": "Requirements"
+   "section": "Specialization (choose one or two)"
   },
   {
    "code": "MGT 180",

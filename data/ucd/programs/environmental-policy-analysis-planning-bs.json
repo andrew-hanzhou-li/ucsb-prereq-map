@@ -829,6 +829,8 @@
      },
      {
       "type": "all",
+      "label": "Recommended, Not Required",
+      "optional": true,
       "items": [
        {
         "type": "course",
@@ -850,8 +852,7 @@
         "code": "ESM 186",
         "status": "active"
        }
-      ],
-      "label": "Recommended, Not Required"
+      ]
      }
     ],
     "notes": "Students must take these units on a letter grade basis, and must attain an overall grade point average of 2.000 or higher in the Depth Subject Matter courses."
@@ -868,94 +869,83 @@
       "label": "City & Regional Planning Specialization",
       "items": [
        {
-        "type": "all",
+        "type": "course",
+        "code": "ESP 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 172",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose one",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "ESP 171",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 172",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "ECI 165",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ECI 165",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 163",
-            "status": "active"
-           }
-          ],
-          "label": "Choose one"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "AHI 168",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 149",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 152",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 156",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 171",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 173",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 174",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ETX 110",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "POL 100",
-            "status": "active"
-           }
-          ],
-          "label": "Choose one"
+          "type": "course",
+          "code": "ESP 163",
+          "status": "active"
          }
-        ],
-        "label": "Environmental Science & Policy"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose one:",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHI 168",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CRD 149",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CRD 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CRD 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CRD 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 173",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 174",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POL 100",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -1672,6 +1662,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page subheader says 'Recommended, Not Required'; the file counts these four courses as required.",
+  "Page: ESP 171 and ESP 172 required, then 'Choose one' (ECI 165 / ESP 163) and 'Choose one:' (2-5 units) from the list; the file requires all of them."
  ],
  "courses": [
   {

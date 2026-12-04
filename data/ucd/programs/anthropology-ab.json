@@ -769,6 +769,7 @@
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "choose",
@@ -778,11 +779,6 @@
             "type": "course",
             "code": "ANT 001",
             "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ANT 001Y",
-            "status": "inactive"
            }
           ]
          },
@@ -799,7 +795,7 @@
          {
           "type": "choose",
           "count": 2,
-          "notes": "Choose two lower division sociocultural courses:",
+          "notes": "Choose two lower division sociocultural courses",
           "items": [
            {
             "type": "course",
@@ -838,14 +834,74 @@
            }
           ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
-          "type": "all",
+          "type": "course",
+          "code": "ANT 100",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "notes": "Choose two upper division area-focus sociocultural track courses",
+          "items": [
+           {
+            "type": "course",
+            "code": "ANT 133",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 143A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 146N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 148A",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 8,
+          "label": "Eight additional upper division courses",
+          "notes": "Option (1): eight additional upper division anthropology courses (32 units). Option (2): eight additional upper division courses that may combine six sociocultural track courses (ANT 100-148A except 101, 102, 128A) with either 8 units of upper division Study Abroad credit or two related courses in a single discipline (AAS, AMS, ART, AHI, CHI, CLA, CMN, COM, CDM, CRD, DES, ECN, EAS, ENL, GSW, HIS, HMR, LIN, MSA, MUS, NAS, NAC, PHI, POL, PSC, RST, STS, SOC, WMS). Up to 4 units may be ANT 192, 194H, 198 or 199; two courses may be in the evolutionary track.",
           "items": [
            {
             "type": "course",
@@ -853,86 +909,13 @@
             "status": "active"
            },
            {
-            "type": "choose",
-            "count": 2,
-            "notes": "Choose two upper division area-focus sociocultural track courses:",
-            "items": [
-             {
-              "type": "course",
-              "code": "ANT 133",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 140A",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "ANT 140B",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "ANT 141",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 142",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 143A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 144",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 145",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 146N",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 147",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ANT 148A",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "ANT 101",
+            "status": "active"
            },
            {
-            "type": "choose",
-            "count": 1,
-            "notes": "Choose one of the following two options; see list below identifying upper division sociocultural courses; see list above identifying evolutionary track courses: (1) Eight additional upper division anthropology courses 1",
-            "items": [
-             {
-              "text": "(2) Eight additional upper division courses that may combine six sociocultural track courses and either a) 8 units of upper division Study Abroad credit or b) two related courses in a single academic discipline; including but not limited to: AAS, AMS, ART, AHI, AAS, CHI, CLA, CMN, COM, CDM, CRD, DES, ECN, EAS, ENL, GSW, HIS, HMR, LIN, MSA, MUS, NAS, NAC, PHI, POL, PSC, RST, STS, SOC, WMS.",
-              "type": "text"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
             "type": "course",
-            "code": "ANT 100",
+            "code": "ANT 102",
             "status": "active"
            },
            {
@@ -1012,6 +995,11 @@
            },
            {
             "type": "course",
+            "code": "ANT 128A",
+            "status": "active"
+           },
+           {
+            "type": "course",
             "code": "ANT 129",
             "status": "active"
            },
@@ -1077,24 +1065,13 @@
            },
            {
             "type": "course",
-            "code": "ANT 140B",
-            "status": "inactive"
+            "code": "ANT 140",
+            "status": "active"
            },
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "ANT 141C",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "ANT 141",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "ANT 141",
+            "status": "active"
            },
            {
             "type": "course",
@@ -1130,13 +1107,195 @@
             "type": "course",
             "code": "ANT 148A",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 152",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 153",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 154A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 154C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 154CL",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 155",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 156A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 156B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 157",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 157L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 158",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 159",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 172",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 174",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 181L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 183",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 184",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 185",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 187",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 188",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 191",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 192",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 194H",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 197T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 198",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ANT 199",
+            "status": "active"
            }
-          ],
-          "label": "Sociocultural Track Upper Division Courses",
-          "notes": "Note: Sociocultural track courses at the upper division level are those with numbers from 100 to 148A, with the exception of 101, 102, and 128A. Area-focus sociocultural track courses are those that refer in their titles to one or more peoples or regions of the world."
+          ]
          }
-        ],
-        "label": "Depth Subject Matter"
+        ]
        }
       ]
      },
@@ -1843,6 +2002,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it."
+ ],
  "courses": [
   {
    "code": "ANT 001",
@@ -2316,6 +2478,36 @@
   },
   {
    "code": "ANT 188",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 191",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 192",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 194H",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 197T",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 198",
+   "status": "active",
+   "section": "Emphasis (choose one)"
+  },
+  {
+   "code": "ANT 199",
    "status": "active",
    "section": "Emphasis (choose one)"
   },

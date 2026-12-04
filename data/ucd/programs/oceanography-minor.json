@@ -21,6 +21,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Oceanography",
       "items": [
        {
         "type": "course",
@@ -37,6 +38,7 @@
      {
       "type": "choose",
       "count": 2,
+      "label": "Choose two",
       "items": [
        {
         "type": "course",
@@ -78,10 +80,26 @@
       ]
      },
      {
-      "notes": "Additional courses from above and/or this list to reach at least 18 total units for the minor",
       "type": "units",
       "units": 8,
+      "label": "Additional courses to reach at least 18 total units",
+      "notes": "Choose additional courses from above and/or from the following list to reach at least 18 total units for the minor.",
       "items": [
+       {
+        "type": "course",
+        "code": "ESP 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 150C",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "ATM 121A",
@@ -153,112 +171,13 @@
         "status": "active"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "ATM 121A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ATM 121B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ATM 158",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ESP 124",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ESP 152",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ETX 120",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ETX 127",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EVE 106",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "EVE 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EVE 114",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EVE 115",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "EPS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 108",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "GEL 109",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EPS 109",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "GEL 152",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "WFC 120",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "WFC 157",
-      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units' (8 units); the outline also listed every course of the pool as required."
  ],
  "courses": [
   {
@@ -327,11 +246,6 @@
    "section": "Requirements"
   },
   {
-   "code": "EVE 106",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
    "code": "EVE 112",
    "status": "active",
    "section": "Requirements"
@@ -347,17 +261,7 @@
    "section": "Requirements"
   },
   {
-   "code": "GEL 109",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
    "code": "GEL 116N",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "GEL 152",
    "status": "inactive",
    "section": "Requirements"
   },

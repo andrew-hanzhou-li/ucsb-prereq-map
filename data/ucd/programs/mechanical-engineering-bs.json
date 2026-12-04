@@ -183,7 +183,7 @@
      {
       "type": "choose",
       "count": 1,
-      "notes": "a grade of C- or better is required",
+      "label": "Lower Division Composition/Writing; choose one; a grade of C- or better is required:",
       "items": [
        {
         "type": "course",
@@ -258,8 +258,7 @@
          }
         ]
        }
-      ],
-      "label": "Lower Division Composition/Writing"
+      ]
      },
      {
       "type": "all",
@@ -396,7 +395,10 @@
       "label": "Mechanical Engineering"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Senior Design Capstone; choose one series",
+      "notes": "Taken in consecutive quarters (Winter and Spring of the final year).",
       "items": [
        {
         "type": "all",
@@ -443,8 +445,7 @@
          }
         ]
        }
-      ],
-      "label": "Senior Design Capstone; choose (1) series; 2"
+      ]
      },
      {
       "type": "all",
@@ -680,6 +681,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page subheader says 'Lower Division Composition/Writing; choose one; a grade of C- or better is required' (4 units); the file requires all of them.",
+  "The page says 'Senior Design Capstone; choose (1) series' (8 units); the file requires all three series."
  ],
  "courses": [
   {

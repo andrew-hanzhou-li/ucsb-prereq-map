@@ -88,7 +88,21 @@
       "label": "Required Core Courses"
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 8,
+      "label": "Electives; 8-9 units minimum to fulfill 20 units total",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "STA 013",
+         "STA 013V",
+         "STA 013Y",
+         "STA 100"
+        ]
+       }
+      ],
+      "notes": "8-9 units of electives to reach 20 units total. Only one lower division course and one study abroad course may be used.",
       "items": [
        {
         "type": "course",
@@ -244,18 +258,8 @@
        },
        {
         "type": "course",
-        "code": "ETX 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ETX 102A",
         "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ETX 117",
-        "status": "inactive"
        },
        {
         "type": "course",
@@ -313,20 +317,9 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ABT 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ABT 150",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "ABT 150",
+        "status": "active"
        },
        {
         "type": "course",
@@ -550,13 +543,14 @@
         "code": "VME 158",
         "status": "active"
        }
-      ],
-      "label": "Electives; 8-9 units minimum to fulfill 20 units total",
-      "notes": "Either STA 013 or STA 100 can be used as an elective, not both. Only one lower division course can be used overall to complete the minor.. Only one approved study abroad course can be used as a minor elective."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Electives; 8-9 units minimum to fulfill 20 units total'; the file required every listed elective."
  ],
  "courses": [
   {
@@ -707,11 +701,6 @@
   {
    "code": "ETX 102A",
    "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "ETX 117",
-   "status": "inactive",
    "section": "Requirements"
   },
   {

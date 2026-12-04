@@ -197,16 +197,33 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Biological Science; choose BIS 105 or ( BIS 102 or BIS 102V ) & BIS 103 :",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
+        "type": "course",
+        "code": "BIS 105",
+        "status": "active"
+       },
+       {
+        "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 105",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "BIS 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIS 102V",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -215,8 +232,7 @@
          }
         ]
        }
-      ],
-      "label": "Biological Science; choose BIS 105 or ( BIS 102 or BIS 102V ) & BIS 103 :"
+      ]
      },
      {
       "type": "all",
@@ -337,7 +353,10 @@
         "status": "active"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "In consultation with the advisor, choose three: (6-8)",
+        "notes": "If more than three are taken, the extra courses will count as restricted electives in Area B.",
         "items": [
          {
           "type": "course",
@@ -369,8 +388,7 @@
           "code": "VEN 128L",
           "status": "active"
          }
-        ],
-        "label": "In consultation with the advisor, choose three: (6-8)"
+        ]
        }
       ],
       "label": "Viticulture & Enology",
@@ -382,34 +400,33 @@
   {
    "name": "Restricted Electives",
    "requirement": {
-    "text": "In consultation with advisor, choose 28 units from the following five areas. At least 12 units must be from one of the following areas: (A) Plant Science, (B) Food Science & Microbiology, or (C) Economics & Business",
-    "type": "text"
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
     "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "ABT 142",
-      "status": "active"
+      "type": "text",
+      "text": "At least 12 units must be from one of the following areas: (A) Plant Science, (B) Food Science & Microbiology, or (C) Economics & Business. Language area: maximum 12 units (not counting course 001) of one of French, German, Italian, Portuguese or Spanish, courses taught in English do not count, and at least one course must be Intermediate or Conversational. Internship area: maximum 8 units (12 in exceptional circumstances)."
      },
      {
-      "type": "course",
-      "code": "ABT 150",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ATM 133",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
+      "units": 28,
+      "label": "Restricted Electives",
+      "notes": "In consultation with advisor, choose 28 units from five areas: (A) Plant Science, (B) Food Science & Microbiology, (C) Economics & Business, (D) Language, (E) Internship.",
       "items": [
+       {
+        "type": "course",
+        "code": "ABT 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ABT 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ATM 133",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "BIS 101",
@@ -419,290 +436,227 @@
         "type": "course",
         "code": "BIS 101V",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "BIS 101D",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIT 160",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ENT 110",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HYD 110",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HYD 124",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 126",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NEM 100",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLB 111",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLB 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLB 123",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLB 143",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLP 120",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLS 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLS 157",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLS 158",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLS 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PLS 176",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SSC 100",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SSC 102",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SSC 109",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SSC 118",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 115",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 216",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "VEN 217",
-      "status": "inactive"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
-        "code": "BIS 101",
+        "code": "BIS 101D",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "BIS 101V",
+        "code": "BIT 160",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "BIS 101D",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 102A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 102B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 104",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 104L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 109",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 110",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 110L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FST 127",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 111",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 114",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 219",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "VEN 235",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "MIC 140",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "MIC 150",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "MIC 155L",
-      "status": "inactive"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "ARE 100A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 113",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 118",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 130",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ARE 150",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "ENT 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 126",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NEM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLP 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SSC 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SSC 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SSC 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SSC 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 102A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 102B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 104L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 110L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MIC 140",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "MIC 150",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "MIC 155L",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "ARE 100A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 150",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "ECN 001A",
@@ -717,13 +671,7 @@
         "type": "course",
         "code": "ECN 001AY",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "ECN 001B",
@@ -733,13 +681,7 @@
         "type": "course",
         "code": "ECN 001BV",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "MGT 011A",
@@ -754,26 +696,12 @@
         "type": "course",
         "code": "MGT 011AY",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "MGT 011B",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "MGT 011B",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "FRE 021",
@@ -783,13 +711,7 @@
         "type": "course",
         "code": "FRE 021Y",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "FRE 022",
@@ -799,13 +721,7 @@
         "type": "course",
         "code": "FRE 022Y",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "FRE 023",
@@ -815,33 +731,27 @@
         "type": "course",
         "code": "FRE 023Y",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "GER 011",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "GER 020",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "GER 021",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "GER 022",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "GER 011",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GER 020",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GER 021",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GER 022",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "SPA 021",
@@ -856,13 +766,7 @@
         "type": "course",
         "code": "SPA 021Y",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "course",
         "code": "SPA 022",
@@ -877,23 +781,17 @@
         "type": "course",
         "code": "SPA 022Y",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "SPA 031",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPA 032",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "SPA 031",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPA 032",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "SPA 033",
@@ -903,102 +801,88 @@
         "type": "course",
         "code": "SPA 033V",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 190X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 199",
+        "status": "active"
        }
       ]
      }
     ]
    }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "VEN 190X",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 192",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 198",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 199",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "VEN 290",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "VEN 298",
-      "status": "inactive"
-     }
-    ],
-    "notes": "May be increased to 12 units in exceptional circumstances."
-   }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'choose BIS 105 or (BIS 102 or BIS 102V) & BIS 103'; the file dropped BIS 102/102V from the second option.",
+  "The page says 'In consultation with the advisor, choose three: (6-8)' among six lab courses; the file required all six.",
+  "The page says 'choose 28 units from the following five areas'; the file turned each area's list into an all-required section."
  ],
  "courses": [
   {
    "code": "ABT 142",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ABT 150",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 100A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 112",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 113",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 118",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 130",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 140",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ARE 150",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ATM 133",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIO 002",
@@ -1013,17 +897,27 @@
   {
    "code": "BIS 101",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 101D",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 101V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
+  },
+  {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
+   "status": "active",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "BIS 103",
@@ -1038,7 +932,7 @@
   {
    "code": "BIT 160",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 002A",
@@ -1068,132 +962,132 @@
   {
    "code": "ECN 001A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ECN 001AV",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ECN 001AY",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ECN 001B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ECN 001BV",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ENT 110",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 021",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 021Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 022",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 022Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 023",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FRE 023Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 102A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 102B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 104",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 104L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 109",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 110",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 110L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "FST 127",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "GER 011",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "GER 020",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "GER 021",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "GER 022",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "HYD 110",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "HYD 124",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MAT 016A",
@@ -1218,27 +1112,27 @@
   {
    "code": "MCB 126",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MGT 011A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MGT 011AV",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MGT 011AY",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MGT 011B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MIC 103L",
@@ -1248,17 +1142,17 @@
   {
    "code": "MIC 140",
    "status": "inactive",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MIC 150",
    "status": "inactive",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MIC 155L",
    "status": "inactive",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 102",
@@ -1273,7 +1167,7 @@
   {
    "code": "NEM 100",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PHY 001A",
@@ -1293,27 +1187,27 @@
   {
    "code": "PLB 111",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 112",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 123",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 143",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLP 120",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 002",
@@ -1338,97 +1232,97 @@
   {
    "code": "PLS 154",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 157",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 158",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 171",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 176",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 021",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 021V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 021Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 022",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 022V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 022Y",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 031",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 032",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 033",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SPA 033V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SSC 100",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SSC 102",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SSC 109",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "SSC 118",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "STA 106",
@@ -1468,22 +1362,22 @@
   {
    "code": "VEN 111",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 112",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 114",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 115",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 118",
@@ -1553,57 +1447,27 @@
   {
    "code": "VEN 140",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 190X",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 192",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 198",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "VEN 199",
    "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 216",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 217",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 219",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 235",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 290",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "VEN 298",
-   "status": "inactive",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   }
  ]
 }

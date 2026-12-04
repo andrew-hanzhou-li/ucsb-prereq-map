@@ -29,36 +29,25 @@
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CGS 001",
-            "status": "active"
-           }
-          ],
-          "label": "Cognitive Science:"
+          "type": "course",
+          "code": "CGS 001",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "ECS 020",
-            "status": "active"
-           }
-          ],
-          "label": "Introduction to Mathematical Abstraction"
+          "type": "course",
+          "code": "ECS 020",
+          "status": "active"
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Programming (choose a series)",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
+            "type": "all",
             "items": [
              {
               "type": "choose",
@@ -108,106 +97,96 @@
              }
             ]
            }
-          ],
-          "label": "Programming"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "LIN 001",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 001Y",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "Linguistics"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 017A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 017B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 017C",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 019A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 019B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 019C",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 021A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 021B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 021C",
-                "status": "active"
-               }
-              ]
-             }
-            ]
-           }
-          ],
-          "label": "Calculus"
+          ]
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Linguistics",
+          "items": [
+           {
+            "type": "course",
+            "code": "LIN 001",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIN 001Y",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Calculus (choose a series)",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 019A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C",
+              "status": "active"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Linear Algebra & MATLAB",
           "items": [
            {
             "type": "all",
@@ -229,27 +208,22 @@
             "code": "MAT 027A",
             "status": "active"
            }
-          ],
-          "label": "Linear Algebra & MATLAB"
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PHI 012",
+          "status": "active"
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Philosophy: PHI 013G, or PHI 013 & 013D",
           "items": [
            {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "PHI 012",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 013G",
-              "status": "inactive"
-             }
-            ]
+            "type": "course",
+            "code": "PHI 013G",
+            "status": "inactive"
            },
            {
             "type": "all",
@@ -266,98 +240,83 @@
              }
             ]
            }
-          ],
-          "label": "Philosophy"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Psychology",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "PSC 001",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 001V",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 001Y",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "PSC 001",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 001V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 001Y",
+            "status": "active"
            }
-          ],
-          "label": "Psychology"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Research Methods",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "PSC 041",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 041V",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "PSC 041",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 041V",
+            "status": "active"
            }
-          ],
-          "label": "Research Methods"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Statistics",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "STA 013",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013V",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013Y",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 100",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "STA 013",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013Y",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 100",
+            "status": "active"
            }
-          ],
-          "label": "Statistics"
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Take each of the courses below",
           "items": [
            {
             "type": "choose",
@@ -380,161 +339,92 @@
             "code": "PHI 112",
             "status": "active"
            }
-          ],
-          "label": "Take each of the courses below:"
+          ]
          },
          {
           "type": "all",
+          "label": "Group A: Cognitive Science Topical Courses",
           "items": [
            {
-            "text": "CGS Topical Course: choose one upper division course from this list. 1",
-            "type": "text"
+            "type": "text",
+            "text": "CGS Topical Course: choose one upper division course from this list (see the major worksheet)."
            }
-          ],
-          "label": "Group A: Cognitive Science Topical Courses"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 3,
+          "label": "Group B: Computation (choose three)",
           "items": [
            {
-            "type": "choose",
-            "count": 3,
-            "notes": "Choose three from Group B:",
-            "items": [
-             {
-              "type": "course",
-              "code": "ECS 120",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ECS 170",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ECS 171",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 177",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 133",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "Group B: Computation"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "notes": "Choose one from Group C:",
-            "items": [
-             {
-              "type": "course",
-              "code": "CGS 107",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 175",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 101",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 135",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 139",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 145",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "ECS 120",
+            "status": "active"
            },
            {
-            "count": 1,
-            "label": "Group D or E",
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "PHI 103",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 104",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 129",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 136",
-              "status": "active"
-             },
-             {
-              "count": 1,
-              "type": "choose",
-              "items": [
-               {
-                "type": "course",
-                "code": "LIN 103A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "LIN 103AV",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "LIN 103B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 150",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 182",
-              "status": "active"
-             }
-            ],
-            "notes": "Choose one from Group D or E:"
+            "type": "course",
+            "code": "ECS 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECS 171",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIN 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHI 133",
+            "status": "active"
            }
-          ],
-          "label": "Group C: Neuroscience"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Group C: Neuroscience (choose one)",
+          "items": [
+           {
+            "type": "course",
+            "code": "CGS 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIN 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 139",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 145",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Group D or E (choose one)",
+          "notes": "Group D: Philosophy (PHI 103, 104, 129, 136). Group E: Linguistics (LIN 103A/103AV, 103B, 150, 182).",
           "items": [
            {
             "type": "course",
@@ -555,13 +445,7 @@
             "type": "course",
             "code": "PHI 136",
             "status": "active"
-           }
-          ],
-          "label": "Group D: Philosophy"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "choose",
             "count": 1,
@@ -593,105 +477,98 @@
             "code": "LIN 182",
             "status": "active"
            }
-          ],
-          "label": "Group E: Linguistics"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 4,
+          "label": "Group F: Psychology (choose four)",
+          "notes": "Each class may only be used to satisfy one Cognitive Science major requirement.",
           "items": [
            {
+            "type": "course",
+            "code": "PSC 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 103A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 103B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 124",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 137",
+            "status": "active"
+           },
+           {
             "type": "choose",
-            "count": 4,
-            "notes": "Choose four from Group F:",
+            "count": 1,
             "items": [
              {
               "type": "course",
-              "code": "PSC 101",
+              "code": "PSC 140",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSC 103A",
+              "code": "PSC 140V",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSC 103B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 113",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 121",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 124",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 130",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 131",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 135",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 136",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 137",
-              "status": "active"
-             },
-             {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "PSC 140",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PSC 140V",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PSC 140Y",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "PSC 141",
+              "code": "PSC 140Y",
               "status": "active"
              }
             ]
+           },
+           {
+            "type": "course",
+            "code": "PSC 141",
+            "status": "active"
            }
-          ],
-          "label": "Group F: Psychology"
+          ]
          }
-        ],
-        "label": "Depth Subject Matter 2"
+        ]
        }
       ]
      },
@@ -701,21 +578,17 @@
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CGS 001",
-            "status": "active"
-           }
-          ],
-          "label": "Cognitive Science"
+          "type": "course",
+          "code": "CGS 001",
+          "status": "active"
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Biological Science",
           "items": [
            {
             "type": "all",
@@ -752,6 +625,11 @@
             "items": [
              {
               "type": "course",
+              "code": "BIS 002A",
+              "status": "active"
+             },
+             {
+              "type": "course",
               "code": "BIS 002B",
               "status": "active"
              },
@@ -759,114 +637,99 @@
               "type": "course",
               "code": "BIS 002C",
               "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "BIS 002A",
-              "status": "active"
              }
             ]
            }
-          ],
-          "label": "Biological Science"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "LIN 001",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 001Y",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "Linguistics"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 017A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 017B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 017C",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 019A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 019B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 019C",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "MAT 021A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 021B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "MAT 021C",
-                "status": "active"
-               }
-              ]
-             }
-            ]
-           }
-          ],
-          "label": "Mathematics"
+          ]
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Linguistics",
+          "items": [
+           {
+            "type": "course",
+            "code": "LIN 001",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIN 001Y",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Mathematics (choose a series)",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 019A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019C",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C",
+              "status": "active"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Philosophy: PHI 013G, or PHI 013 & 013D",
           "items": [
            {
             "type": "course",
@@ -888,150 +751,130 @@
              }
             ]
            }
-          ],
-          "label": "Philosophy"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Physics (choose a series)",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
+            "type": "all",
             "items": [
              {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "PHY 007A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PHY 007B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PHY 007C",
-                "status": "active"
-               }
-              ]
+              "type": "course",
+              "code": "PHY 007A",
+              "status": "active"
              },
              {
-              "type": "all",
-              "items": [
-               {
-                "type": "course",
-                "code": "PHY 009A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PHY 009B",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PHY 009C",
-                "status": "active"
-               }
-              ]
+              "type": "course",
+              "code": "PHY 007B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHY 007C",
+              "status": "active"
              }
             ]
-           }
-          ],
-          "label": "Physics"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
-            "type": "choose",
-            "count": 1,
+            "type": "all",
             "items": [
              {
               "type": "course",
-              "code": "PSC 001",
+              "code": "PHY 009A",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSC 001V",
+              "code": "PHY 009B",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSC 001Y",
+              "code": "PHY 009C",
               "status": "active"
              }
             ]
            }
-          ],
-          "label": "Psychology"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Psychology",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "PSC 041",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 041V",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "PSC 001",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 001V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 001Y",
+            "status": "active"
            }
-          ],
-          "label": "Research Methods"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Research Methods",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "STA 013",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013V",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 013Y",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "STA 100",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "PSC 041",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 041V",
+            "status": "active"
            }
-          ],
-          "label": "Statistics"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Statistics",
+          "items": [
+           {
+            "type": "course",
+            "code": "STA 013",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013Y",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 100",
+            "status": "active"
+           }
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Take each of these courses below",
           "items": [
            {
             "type": "course",
@@ -1043,181 +886,112 @@
             "code": "PSC 103A",
             "status": "active"
            }
-          ],
-          "label": "Take each of these courses below:"
+          ]
          },
          {
           "type": "all",
+          "label": "Group A: Cognitive Science Topical Courses",
           "items": [
            {
-            "text": "CGS Topical Course: choose one upper division course from this list. 1",
-            "type": "text"
+            "type": "text",
+            "text": "CGS Topical Course: choose one upper division course from this list (see the major worksheet)."
            }
-          ],
-          "label": "Group A: Cognitive Science Topical Courses"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "label": "Group B: Computation (choose one)",
           "items": [
            {
-            "type": "choose",
-            "count": 1,
-            "notes": "Choose one from Group B:",
-            "items": [
-             {
-              "type": "course",
-              "code": "LIN 177",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "NPB 167",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "Group B: Computation"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "units",
-            "units": 12,
-            "notes": "Choose 12-13 units from Group C:",
-            "items": [
-             {
-              "type": "course",
-              "code": "CGS 107",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 175",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "NPB 161",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "NPB 162",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "NPB 163",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "NPB 164",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "NPB 165",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 101",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 121",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 123",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 135",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 139",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 145",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "LIN 177",
+            "status": "active"
            },
            {
-            "count": 2,
-            "label": "Groups D or E",
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "PHI 103",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 104",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 129",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PHI 136",
-              "status": "active"
-             },
-             {
-              "count": 1,
-              "type": "choose",
-              "items": [
-               {
-                "type": "course",
-                "code": "LIN 103A",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "LIN 103AV",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "LIN 103B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 150",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "LIN 182",
-              "status": "active"
-             }
-            ],
-            "notes": "Choose two from Groups D or E:"
+            "type": "course",
+            "code": "NPB 167",
+            "status": "active"
            }
-          ],
-          "label": "Group C: Neuroscience"
+          ]
          },
          {
-          "type": "all",
+          "type": "units",
+          "units": 12,
+          "label": "Group C: Neuroscience (choose 12-13 units)",
+          "items": [
+           {
+            "type": "course",
+            "code": "CGS 107",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "LIN 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 161",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "NPB 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 163",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 164",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "NPB 165",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 139",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 145",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Groups D or E (choose two)",
+          "notes": "Group D: Philosophy (PHI 103, 104, 129, 136). Group E: Linguistics (LIN 103A/103AV, 103B, 150, 182).",
           "items": [
            {
             "type": "course",
@@ -1238,13 +1012,7 @@
             "type": "course",
             "code": "PHI 136",
             "status": "active"
-           }
-          ],
-          "label": "Group D: Philosophy"
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "choose",
             "count": 1,
@@ -1276,122 +1044,119 @@
             "code": "LIN 182",
             "status": "active"
            }
-          ],
-          "label": "Group E: Linguistics"
+          ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 2,
+          "label": "Group F: Psychology (choose two)",
+          "notes": "Each class may only be used to satisfy one Cognitive Science major requirement.",
           "items": [
            {
             "type": "choose",
-            "count": 2,
-            "notes": "Choose two from Group F:",
+            "count": 1,
             "items": [
              {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "PSC 100",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PSC 100Y",
-                "status": "active"
-               }
-              ]
-             },
-             {
               "type": "course",
-              "code": "PSC 101",
+              "code": "PSC 100",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSC 113",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 121",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 124",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 130",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 131",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 132",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 135",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 136",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PSC 137",
-              "status": "active"
-             },
-             {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "PSC 140",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PSC 140V",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "PSC 140Y",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "PSC 141",
+              "code": "PSC 100Y",
               "status": "active"
              }
             ]
+           },
+           {
+            "type": "course",
+            "code": "PSC 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 113",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 124",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 131",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 132",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 136",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSC 137",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PSC 140",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSC 140V",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSC 140Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "PSC 141",
+            "status": "active"
            }
-          ],
-          "label": "Group F: Psychology"
+          ]
          }
-        ],
-        "label": "Depth Subject Matter 2"
+        ]
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists PHI 012, then 'PHI 013G OR PHI 013 & 013D' (60 prep units), and 'Choose one from Group D or E' (Groups D and E are lists to choose from, not extra requirements).",
+  "The page says 'Choose two from Groups D or E: 8 units'; Groups D and E are menus, not additional required courses."
  ],
  "courses": [
   {

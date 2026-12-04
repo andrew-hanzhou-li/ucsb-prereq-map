@@ -531,15 +531,11 @@
      },
      {
       "type": "all",
+      "label": "Internship",
       "items": [
        {
-        "text": "Must be selected in consultation with master advisor.",
-        "type": "text"
-       },
-       {
-        "type": "course",
-        "code": "PLS 164",
-        "status": "inactive"
+        "type": "text",
+        "text": "Must be selected in consultation with master advisor."
        },
        {
         "type": "course",
@@ -547,57 +543,61 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ENT 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LED 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 135",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "PLS 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 158",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SAS 018",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SSC 109",
-        "status": "active"
+        "type": "all",
+        "optional": true,
+        "label": "Recommended (not required)",
+        "notes": "In addition to the required coursework listed above, students might consider taking some of these courses.",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENT 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LED 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SAS 018",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SSC 109",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Internship",
-      "notes": "In addition to the required coursework listed above, students might consider taking some of the following courses:"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'In addition to the required coursework listed above, students might consider taking some of the following courses', so ENT 107, HYD 124, GIS, PLS 141, 158, 162, SAS 018, SSC 109 are suggestions, not requirements."
  ],
  "courses": [
   {
@@ -893,11 +893,6 @@
   {
    "code": "PLS 163",
    "status": "active",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "PLS 164",
-   "status": "inactive",
    "section": "Depth Subject Matter"
   },
   {

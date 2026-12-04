@@ -307,100 +307,22 @@
       "label": "Biological Science"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Evolution & Ecology",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Evolution",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "EVE 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 100V",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "MMG 102",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MMG 102",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "MMG 162",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MMG 162",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "course",
-            "code": "PLB 148",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLP 120",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ENT 105",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 101",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "EVE 100",
+          "status": "active"
          },
          {
           "type": "course",
-          "code": "BIS 105",
+          "code": "EVE 100V",
           "status": "active"
          }
         ]
@@ -408,7 +330,62 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Choose one",
         "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLP 120",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose one",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENT 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 101",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose BIS 105 or a series",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 105",
+          "status": "active"
+         },
          {
           "type": "all",
           "items": [
@@ -438,12 +415,7 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -458,42 +430,42 @@
             "status": "active"
            }
           ]
+         }
+        ]
+       },
+       {
+        "type": "units",
+        "units": 3,
+        "label": "Choose at least 3 units",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENT 103",
+          "status": "active"
          },
          {
-          "type": "units",
-          "units": 3,
-          "items": [
-           {
-            "type": "course",
-            "code": "ENT 103",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ENT 104",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ENT 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ENT 109",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NEM 110",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "ENT 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENT 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENT 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NEM 110",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Evolution & Ecology"
+      ]
      }
     ]
    }
@@ -677,6 +649,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists under Evolution & Ecology: EVE 100, choose one microbiology/pathology course, choose one ecology course, choose BIS 105 or a series (BIS 102 & 103 / ABI 102 & 103), and at least 3 units from ENT 103-NEM 110; the 'OR's apply only to the BIS 105 / series row."
  ],
  "courses": [
   {

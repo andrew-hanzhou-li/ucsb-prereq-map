@@ -121,6 +121,7 @@
      },
      {
       "type": "all",
+      "label": "Computer Science Engineering",
       "items": [
        {
         "type": "course",
@@ -133,12 +134,14 @@
         "status": "active"
        },
        {
-        "count": 1,
-        "notes": "Must complete one full series in entirety; mixing of courses between series is not allowed",
         "type": "choose",
+        "count": 1,
+        "label": "Programming series",
+        "notes": "Must complete one full series in entirety; mixing of courses between series is not allowed.",
         "items": [
          {
           "type": "all",
+          "label": "(a)",
           "items": [
            {
             "type": "course",
@@ -159,10 +162,11 @@
          },
          {
           "type": "all",
+          "label": "(b)",
           "items": [
            {
-            "count": 1,
             "type": "choose",
+            "count": 1,
             "items": [
              {
               "type": "course",
@@ -199,72 +203,8 @@
           ]
          }
         ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ECS 036A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 036B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 036C",
-          "status": "active"
-         }
-        ],
-        "label": "(a)"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ECS 032A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECS 032AV",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECS 036A",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ECS 032B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 032C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 034",
-          "status": "active"
-         }
-        ],
-        "label": "(b)"
        }
-      ],
-      "label": "Computer Science Engineering"
+      ]
      },
      {
       "type": "all",
@@ -1068,6 +1008,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose a series option (must complete one full series in entirety)': series (a) ECS 036A-C or series (b) ECS 032A/032AV/036A, 032B, 032C, 034."
  ],
  "courses": [
   {

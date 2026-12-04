@@ -24,6 +24,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science 1",
       "items": [
        {
         "type": "all",
@@ -60,14 +61,16 @@
         "code": "BIO 003",
         "status": "active"
        }
-      ],
-      "label": "Biological Science 1"
+      ]
      },
      {
       "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 002 or 004 series",
         "items": [
          {
           "type": "all",
@@ -99,11 +102,12 @@
            }
           ]
          }
-        ],
-        "label": "Choose the 002 or 004 series"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 008 or 118 series",
         "items": [
          {
           "type": "all",
@@ -140,150 +144,128 @@
            }
           ]
          }
-        ],
-        "label": "Choose the 008 or 118 series"
+        ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Mathematics: choose the 017 or 021 series",
       "items": [
        {
         "type": "all",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 017A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 017B",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MAT 017A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 021A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 021B",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MAT 017B",
+          "status": "active"
          }
-        ],
-        "label": "Choose the 017 or 021 series"
-       }
-      ],
-      "label": "Mathematics"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHY 001A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHY 001B",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHY 007A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHY 007B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHY 007C",
-            "status": "active"
-           }
-          ]
-         }
-        ],
-        "label": "Choose the 001 or 007 series"
-       }
-      ],
-      "label": "Physics"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 002C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 004C",
-            "status": "active"
-           }
-          ]
-         }
-        ],
-        "label": "Chemistry"
+        ]
        },
        {
         "type": "all",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 017C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 021C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MAT 021A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021B",
+          "status": "active"
          }
-        ],
-        "label": "Mathematics"
+        ]
        }
-      ],
-      "label": "Recommended"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Physics: choose the 001 or 007 series",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 001A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 001B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 007A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 007B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 007C",
+          "status": "active"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "all",
+      "label": "Recommended",
+      "optional": true,
+      "notes": "Listed under 'Recommended' on the page; not part of the 44-56 unit subtotal.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 002C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 004C",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 017C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021C",
+          "status": "active"
+         }
+        ]
+       }
+      ]
      }
     ]
    }
@@ -540,294 +522,149 @@
       "label": "Plant Physiology or Development:"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Laboratory Requirement",
+      "notes": "A minimum of six hours/week of laboratory or field work. A course may fulfill both the lab and a depth topic requirement. Other courses with approval of the faculty advisor.",
       "items": [
        {
-        "count": 1,
-        "label": "At least 6 hours/week of laboratory or field work",
-        "notes": "A course may fulfill both the lab and a depth topic requirement.",
         "type": "choose",
+        "count": 2,
+        "label": "Two courses with 3 hours lab or field work per week",
         "items": [
          {
-          "count": 2,
-          "label": "Two courses with 3 hours lab or field work per week",
-          "type": "choose",
-          "items": [
-           {
-            "type": "course",
-            "code": "EVE 180A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 180B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCB 185",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MMG 103L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NPB 100L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NPB 101L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NPB 121L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NPB 123",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 117",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 119",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "EVE 180A",
+          "status": "active"
          },
          {
-          "count": 1,
-          "label": "One course with 6 hours lab or field work per week",
-          "type": "choose",
-          "items": [
-           {
-            "type": "course",
-            "code": "BIS 180L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 112L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 114",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EXB 106L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MMG 107L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MMG 181L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCB 120L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCB 140L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCB 160L",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 105",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 127",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 148",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "EVE 180B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCB 185",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 103L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 100L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 121L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NPB 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 119",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "EVE 110",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EVE 140",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EVE 180A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 180B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 185",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MMG 103L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 100L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 101L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 121L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 119",
-        "status": "active"
-       },
-       {
-        "text": "Other courses with approval of the faculty advisor.",
-        "type": "text"
-       },
-       {
-        "type": "course",
-        "code": "BIS 180L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 105",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EVE 106",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EVE 112L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EXB 106L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MMG 107L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MMG 181L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 120L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 140L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 160L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 148",
-        "status": "active"
-       },
-       {
-        "text": "Other courses with approval of the Faculty Advisor.",
-        "type": "text"
+        "type": "choose",
+        "count": 1,
+        "label": "One course with 6 hours lab or field work per week",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 180L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 112L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EXB 106L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 107L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 181L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCB 120L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCB 140L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCB 160L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 148",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Laboratory Requirement"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose the 002 or 004 series', 'Choose the 008 or 118 series', 'Choose the 017 or 021 series', 'Choose the 001 or 007 series' (one series each), and lists the CHE 002C/004C and MAT 017C/021C under 'Recommended'.",
+  "The page says choose two courses with three hours of lab/field work a week, or one with six hours; the listed courses are the choices, not all required."
  ],
  "courses": [
   {
@@ -966,21 +803,6 @@
    "section": "Depth Subject Matter"
   },
   {
-   "code": "EVE 105",
-   "status": "inactive",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "EVE 106",
-   "status": "inactive",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "EVE 110",
-   "status": "inactive",
-   "section": "Depth Subject Matter"
-  },
-  {
    "code": "EVE 112L",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -988,11 +810,6 @@
   {
    "code": "EVE 114",
    "status": "active",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "EVE 140",
-   "status": "inactive",
    "section": "Depth Subject Matter"
   },
   {

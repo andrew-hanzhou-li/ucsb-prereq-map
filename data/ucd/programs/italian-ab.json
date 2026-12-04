@@ -17,6 +17,7 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "label": "Preparatory Subject Matter (0-30 units)",
     "items": [
      {
       "type": "all",
@@ -24,141 +25,159 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Elementary Italian",
         "items": [
          {
-          "type": "course",
-          "code": "ITA 001",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 001",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 001Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 002",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 002Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 003",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 003Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 001Y",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 031",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 031Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 032",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 032Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
          }
         ]
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
+        "label": "Intermediate Italian",
         "items": [
          {
-          "type": "course",
-          "code": "ITA 002",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 021",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 021Y",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 002Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 003",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 022",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 022Y",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 003Y",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 023",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 023Y",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
       ]
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 031",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 031Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 032",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 032Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 021",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 021Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 022",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 022Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 023",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 023Y",
-          "status": "active"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "text": "The equivalent.",
-      "type": "text"
+      "type": "text",
+      "text": "The equivalent."
      }
     ]
    }
@@ -169,60 +188,13 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Core Subject Matter",
       "items": [
        {
         "type": "choose",
-        "count": 2,
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ITA 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 101S",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ITA 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 105",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Core Subject Matter"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "count": 2,
-        "notes": "taught in Italian (100 or higher), including ITA 101-105 when not used to satisfy Core Subject Matter",
-        "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
@@ -232,710 +204,505 @@
          {
           "type": "course",
           "code": "ITA 101S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 104S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 105",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 107S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 108S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 120A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 120B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 121S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 128",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 139B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 145S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 190X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 192S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 194H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 195H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 197T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 197TC",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 198S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 199S",
           "status": "active"
          }
         ]
        },
        {
-        "type": "choose",
-        "count": 1,
-        "expanded_from": "any",
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 101S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 104S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 105",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 107S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 108S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 115D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 120A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 120B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 121S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 128",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 139B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 145S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 190X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 192S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 194H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 195H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 197T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 197TC",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 198S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 199S",
-          "status": "active"
-         }
-        ],
-        "notes": "Italian (ITA) courses."
+        "type": "course",
+        "code": "ITA 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 105",
+        "status": "active"
        }
-      ],
-      "label": "Expanded Subject Matter"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Expanded Subject Matter",
+      "notes": "Upper division courses taught in Italian (100 or higher), including ITA 101-105 when not used to satisfy Core Subject Matter.",
       "items": [
        {
-        "type": "choose",
-        "count": 5,
-        "notes": "Choose five other upper division (100 or higher) Italian courses. Courses in other departments that focus on Italian history, culture, and thought may be counted upon petition to the faculty advisor.",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "expanded_from": "any",
-          "items": [
-           {
-            "type": "course",
-            "code": "ITA 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 101S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 102",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 103",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 104",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 104S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 105",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 107",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 107S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 108",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 108S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 112",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 114",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 115A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 115B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 115C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 115D",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 118",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 119",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 120A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 120B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 121",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 121S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 128",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 131",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 132",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 135",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 136",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 139B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 141",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 142",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 145",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 145S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 150",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 190X",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 192",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 192S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 194H",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 195H",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 197T",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 197TC",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 198",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 198S",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 199",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ITA 199S",
-            "status": "active"
-           }
-          ],
-          "notes": "Italian (ITA) courses."
-         }
-        ]
+        "type": "course",
+        "code": "ITA 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 101S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 104S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 107S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 108S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 120B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 121S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 139B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 145S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 190X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 192S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 194H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 195H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 197T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 197TC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 198S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 199S",
+        "status": "active"
        }
-      ],
-      "label": "Electives"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 5,
+      "label": "Electives",
+      "notes": "Five other upper division (100 or higher) Italian courses. Courses in other departments that focus on Italian history, culture, and thought may be counted upon petition to the faculty advisor.",
+      "items": [
+       {
+        "type": "course",
+        "code": "ITA 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 101S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 104S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 107S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 108S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 115D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 120A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 120B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 121S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 139B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 145S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 190X",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 192S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 194H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 195H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 197T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 197TC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 198S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ITA 199S",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists ITA 001-003 OR ITA 031-032, AND ITA 021-023, OR the equivalent (0-30 units); the file leaves out ITA 021-023 after ITA 001-003.",
+  "The page says 'Choose two additional upper division courses' and 'Choose five other upper division (100 or higher) Italian courses'; the file asks for three expanded courses and offers a single choice for the five electives."
  ],
  "courses": [
   {

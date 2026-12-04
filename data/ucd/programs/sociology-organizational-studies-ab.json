@@ -163,6 +163,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Sociology",
       "items": [
        {
         "type": "choose",
@@ -186,23 +187,6 @@
         "status": "active"
        },
        {
-        "count": 1,
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "SOC 106",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 103",
-          "status": "active"
-         }
-        ],
-        "notes": "Choose one:"
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -223,20 +207,14 @@
         "count": 1,
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CMN 120",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CMN 120V",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CMN 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMN 120V",
+          "status": "active"
          },
          {
           "type": "course",
@@ -244,52 +222,34 @@
           "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CMN 136",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CMN 136V",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CMN 136",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CMN 170",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CMN 170V",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CMN 136V",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CMN 172",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CMN 172V",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CMN 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMN 170V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMN 172",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CMN 172V",
+          "status": "active"
          },
          {
           "type": "course",
@@ -304,14 +264,17 @@
         ]
        },
        {
-        "count": 1,
         "type": "choose",
+        "count": 1,
+        "notes": "Choose five from one of the following tracks; at least three of the five must be from Sociology.",
         "items": [
          {
+          "type": "choose",
           "count": 5,
           "label": "Track 1: Business & Society",
           "limits": [
            {
+            "least": 3,
             "codes": [
              "SOC 103",
              "SOC 138",
@@ -320,11 +283,9 @@
              "SOC 159",
              "SOC 160",
              "SOC 188"
-            ],
-            "least": 3
+            ]
            }
           ],
-          "type": "choose",
           "items": [
            {
             "type": "course",
@@ -469,10 +430,12 @@
           ]
          },
          {
+          "type": "choose",
           "count": 5,
           "label": "Track 2: Public Policy & Social Welfare",
           "limits": [
            {
+            "least": 3,
             "codes": [
              "SOC 103",
              "SOC 104",
@@ -484,11 +447,9 @@
              "SOC 163",
              "SOC 164",
              "SOC 185"
-            ],
-            "least": 3
+            ]
            }
           ],
-          "type": "choose",
           "items": [
            {
             "type": "course",
@@ -634,14 +595,21 @@
             "type": "course",
             "code": "SOC 185",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "SOC 185Y",
+            "status": "active"
            }
           ]
          },
          {
+          "type": "choose",
           "count": 5,
           "label": "Track 3: Nonprofit & Social Movement Organizations",
           "limits": [
            {
+            "least": 3,
             "codes": [
              "SOC 103",
              "SOC 140",
@@ -649,11 +617,9 @@
              "SOC 160",
              "SOC 163",
              "SOC 164"
-            ],
-            "least": 3
+            ]
            }
           ],
-          "type": "choose",
           "items": [
            {
             "type": "course",
@@ -769,15 +735,19 @@
             "type": "course",
             "code": "WMS 187",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GSW 187",
+            "status": "active"
            }
           ]
          },
          {
-          "text": "Track 4: Student-Initiated Track: a combination of five courses from any of the above three themes; at least three courses should be from SOC. Additional courses can also be considered with a SOC undergraduate advisor approval.",
-          "type": "text"
+          "type": "text",
+          "text": "Track 4: Student-Initiated Track: a combination of five courses from any of the above three themes; at least three courses should be from SOC. Additional courses can also be considered with a SOC undergraduate advisor approval."
          }
-        ],
-        "notes": "Choose five from one of the following tracks; at least three of the five must be from Sociology:"
+        ]
        },
        {
         "type": "choose",
@@ -794,20 +764,14 @@
           "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "SOC 132",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "SOC 132V",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "SOC 132",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOC 132V",
+          "status": "active"
          },
          {
           "type": "course",
@@ -827,9 +791,9 @@
         ]
        },
        {
-        "count": 1,
-        "notes": "not already used to fulfill other major requirements",
         "type": "choose",
+        "count": 1,
+        "notes": "One additional elective upper division Sociology course not already used to fulfill other major requirements.",
         "items": [
          {
           "type": "course",
@@ -1158,491 +1122,14 @@
          }
         ]
        }
-      ],
-      "label": "Sociology"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Track (choose one)",
-   "requirement": {
-    "type": "choose",
-    "count": 1,
-    "items": [
-     {
-      "type": "all",
-      "label": "Track 1: Business & Society",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AMS 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 162",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ECN 110B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECN 110BY",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ECN 111B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 121A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 151A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 151B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 185B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 194D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MGT 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 139",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 159",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 188",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "label": "Track 2: Public Policy & Social Welfare",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ARE 147",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ARE 147M",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "CRD 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 158",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 164",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 171",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 172",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 118A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 118C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 143A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 143B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 164",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "SOC 185",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "SOC 185Y",
-            "status": "active"
-           }
-          ]
-         }
-        ],
-        "label": "Requirements"
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "label": "Track 3: Nonprofit & Social Movement Organizations",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHI 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 149",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 158",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 164",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 111B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 185B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 194D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SOC 164",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "WMS 187",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GSW 187",
-            "status": "active"
-           }
-          ]
-         }
-        ],
-        "label": "Requirements"
-       }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page lists 'SOC 106 or STA 103' once (the file asks for it twice) and the tracks are alternatives ('choose five from one of the following tracks')."
  ],
  "courses": [
   {
@@ -1868,7 +1355,7 @@
   {
    "code": "GSW 187",
    "status": "active",
-   "section": "Track (choose one)"
+   "section": "Depth Subject Matter"
   },
   {
    "code": "HIS 185B",

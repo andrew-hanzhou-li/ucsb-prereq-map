@@ -96,38 +96,34 @@
       "label": "Biotechnology"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
         "type": "all",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 002A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002C",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "label": "002 series"
+          "type": "course",
+          "code": "CHE 002A",
+          "status": "active"
          },
+         {
+          "type": "course",
+          "code": "CHE 002B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 002C",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Organic chemistry: 008 series or 118 series or 128 series & 129A",
+        "items": [
          {
           "type": "all",
           "items": [
@@ -142,32 +138,27 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 118A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118C",
+            "status": "active"
+           }
+          ]
          },
-         {
-          "type": "course",
-          "code": "CHE 118C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
          {
           "type": "all",
           "items": [
@@ -185,18 +176,17 @@
             "type": "course",
             "code": "CHE 128C",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 129A",
+            "status": "active"
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "CHE 129A",
-          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "all",
@@ -272,6 +262,7 @@
      },
      {
       "type": "all",
+      "label": "Physics, Statistics & Upper Division Composition",
       "items": [
        {
         "type": "course",
@@ -286,6 +277,7 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Statistics (choose one)",
         "items": [
          {
           "type": "course",
@@ -300,9 +292,10 @@
         ]
        },
        {
-        "count": 1,
-        "label": "Upper division composition",
         "type": "choose",
+        "count": 1,
+        "label": "Upper division composition (choose one)",
+        "notes": "May overlap with the English Composition Requirement; may be waived by passing the upper division composition exam.",
         "items": [
          {
           "type": "course",
@@ -404,130 +397,9 @@
           "code": "UWP 104T",
           "status": "active"
          }
-        ],
-        "notes": "Choose one:"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 101V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 101Y",
-          "status": "active"
-         }
         ]
-       },
-       {
-        "type": "course",
-        "code": "UWP 102A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 102B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 102D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 102E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 102F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 102G",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 104A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AY",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "UWP 104B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 104C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 104D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UWP 104E",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 104F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FY",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "UWP 104T",
-        "status": "active"
        }
-      ],
-      "label": "Physics",
-      "notes": "May overlap with the English Composition Requirement; may be waived by passing the upper division composition exam."
+      ]
      }
     ]
    }
@@ -538,56 +410,58 @@
     "type": "all",
     "items": [
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Biological Science",
       "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "BIS 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "BIS 101V",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "BIS 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIS 105",
-          "status": "active"
-         }
-        ]
-       },
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "BIS 102",
+          "code": "BIS 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 101V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 104",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Biochemistry: BIS 105, or BIS 102/102V & BIS 103, or ABI 102 & ABI 103",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 105",
           "status": "active"
          },
          {
           "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "BIS 102V",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
@@ -595,26 +469,25 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ABI 102",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "ABI 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ABI 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ABI 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -662,10 +535,12 @@
      },
      {
       "type": "all",
+      "label": "Internship or Independent Research",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "notes": "Must be approved by major advisor.",
         "items": [
          {
           "type": "course",
@@ -686,6 +561,9 @@
        },
        {
         "type": "all",
+        "optional": true,
+        "label": "Optional courses",
+        "notes": "The following two courses are optional.",
         "items": [
          {
           "type": "course",
@@ -697,11 +575,9 @@
           "code": "BIT 194H",
           "status": "active"
          }
-        ],
-        "label": "The following two courses are optional"
+        ]
        }
-      ],
-      "label": "Internship or Independent Research"
+      ]
      }
     ]
    }
@@ -2099,6 +1975,12 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists the 002 series (CHE 002A-C) on its own, then 'Choose CHE 008 series or 118 series or 128 series & 129A'.",
+  "The page lists PHY 007A and 007B, then 'Choose one' (PLS 120 or STA 100), then 'Choose one' from the UWP list; the UWP courses are alternatives.",
+  "The page lists BIS 101 (or 101V) and BIS 104, then 'Choose BIS 105, or (BIS 102 or BIS 102V) & BIS 103, or ABI 102 & ABI 103'.",
+  "The page says 'The following two courses are optional' for BIT/PLS 188 and BIT 194H."
  ],
  "courses": [
   {

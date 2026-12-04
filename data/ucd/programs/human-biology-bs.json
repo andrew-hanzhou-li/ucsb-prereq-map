@@ -60,11 +60,13 @@
       "label": "Biological Science 1"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose CHE 002 or CHE 004 series",
         "items": [
          {
           "type": "all",
@@ -85,12 +87,7 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -110,7 +107,14 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Choose CHE 008 or CHE 118 series",
+        "items": [
          {
           "type": "all",
           "items": [
@@ -125,31 +129,30 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 118C",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 118A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118C",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "choose",
@@ -239,6 +242,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -271,14 +275,34 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "BIS 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -373,83 +397,82 @@
   {
    "name": "Restricted Electives",
    "requirement": {
-    "text": "Courses meeting this requirement must come from at least two of the following categories; any cross-listed courses taken will count for only one category; must include at least one approved lab course.",
-    "type": "text"
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
     "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "ANT 153",
-      "status": "active"
+      "type": "text",
+      "text": "Courses must come from at least two of the categories Genetics, Genomics & Development; Physiology & Neurobiology; Origins of Disease & Human Health. Cross-listed courses count for only one category. Must include at least one approved lab course (MCB 160L, MMG 103L, NPB 100L, NPB 101L, MCB 120L)."
      },
      {
-      "type": "course",
-      "code": "BIS 181",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "BIS 183",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EVE 102",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EVE 131",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 121",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 144",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 150",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 162",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 163",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MCB 182",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 132",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 133",
-      "status": "active"
-     },
-     {
-      "type": "all",
+      "type": "units",
+      "units": 15,
+      "label": "Restricted Electives (15-19 units)",
       "items": [
+       {
+        "type": "course",
+        "code": "ANT 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIS 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIS 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 133",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "MCB 160L",
@@ -459,151 +482,127 @@
         "type": "course",
         "code": "MMG 103L",
         "status": "active"
-       }
-      ],
-      "label": "Approved Laboratory Courses"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "EXB 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 106",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 106L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 110",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 124",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 100",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 107",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 109",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 113",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 114",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 130",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 132",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 133",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 134",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 140",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 143",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 152",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 157",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 163",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 165",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 167",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 168",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 172",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "NPB 173",
-      "status": "active"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "EXB 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EXB 106",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EXB 106L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EXB 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EXB 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 172",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "NPB 173",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "NPB 100L",
@@ -613,143 +612,53 @@
         "type": "course",
         "code": "NPB 101L",
         "status": "active"
-       }
-      ],
-      "label": "Approved Laboratory Courses"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "EVE 161",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 106",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 106L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 110",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EXB 124",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MMG 111",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MMG 162",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MMG 172",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "MMG 175",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 107",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 109",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 132",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 134",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 143",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 157",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 168",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NPB 173",
-      "status": "active"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
-        "code": "MCB 120L",
+        "code": "EVE 161",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "MMG 103L",
+        "code": "MMG 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MMG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MMG 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MMG 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 120L",
         "status": "active"
        }
-      ],
-      "label": "Approved Laboratory Courses"
+      ]
      }
     ]
    }
   }
  ],
+ "overrides_applied": [
+  "Page lists two requirements: 'Choose CHE 002 or CHE 004 series' (15 units) AND 'Choose CHE 008 or CHE 118 series'; the file makes them one choice, so general or organic chemistry could be skipped.",
+  "Page: BIS 105 or (BIS 102 or BIS 102V) & BIS 103; the file accepts BIS 103 alone.",
+  "Page: restricted electives total 15-19 units from at least two categories; the file requires every course in all three category lists."
+ ],
  "courses": [
   {
    "code": "ANT 153",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIO 001",
@@ -787,6 +696,16 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "BIS 103",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -804,12 +723,12 @@
   {
    "code": "BIS 181",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 183",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 002A",
@@ -879,7 +798,7 @@
   {
    "code": "EVE 102",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EVE 131",
@@ -889,32 +808,32 @@
   {
    "code": "EVE 161",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EXB 101",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EXB 106",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EXB 106L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EXB 110",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "EXB 124",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MAT 017A",
@@ -949,27 +868,27 @@
   {
    "code": "MCB 120L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 121",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 144",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 150",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 160L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 162",
@@ -979,12 +898,12 @@
   {
    "code": "MCB 163",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MCB 182",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 102",
@@ -994,37 +913,37 @@
   {
    "code": "MMG 103L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 111",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 162",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 172",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "MMG 175",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 100",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 100L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 101",
@@ -1034,7 +953,7 @@
   {
    "code": "NPB 101L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 101V",
@@ -1044,102 +963,102 @@
   {
    "code": "NPB 107",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 109",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 113",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 114",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 130",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 132",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 133",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 134",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 140",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 143",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 152",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 154",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 157",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 163",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 165",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 167",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 168",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 171",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 172",
    "status": "inactive",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 173",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PHY 007A",

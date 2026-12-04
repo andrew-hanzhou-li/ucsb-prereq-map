@@ -15,6 +15,7 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "label": "Preparatory Subject Matter (0-30 units)",
     "items": [
      {
       "type": "all",
@@ -22,141 +23,159 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Elementary Italian",
         "items": [
          {
-          "type": "course",
-          "code": "ITA 001",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 001",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 001Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 002",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 002Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 003",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 003Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 001Y",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 031",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 031Y",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ITA 032",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ITA 032Y",
+              "status": "active"
+             }
+            ]
+           }
+          ]
          }
         ]
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
+        "label": "Intermediate Italian",
         "items": [
          {
-          "type": "course",
-          "code": "ITA 002",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 021",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 021Y",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 002Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 003",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 022",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 022Y",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ITA 003Y",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ITA 023",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ITA 023Y",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
       ]
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 031",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 031Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 032",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 032Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 021",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 021Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 022",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 022Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ITA 023",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ITA 023Y",
-          "status": "active"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "text": "The equivalent.",
-      "type": "text"
+      "type": "text",
+      "text": "The equivalent."
      }
     ]
    }
@@ -449,6 +468,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists ITA 001-003 OR ITA 031-032, AND ITA 021-023, OR the equivalent (0-30 units); the file leaves out ITA 021-023 after ITA 001-003."
  ],
  "courses": [
   {

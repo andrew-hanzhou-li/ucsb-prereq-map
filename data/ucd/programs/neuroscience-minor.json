@@ -25,6 +25,21 @@
      {
       "type": "units",
       "units": 14,
+      "label": "Choose a minimum of 14 units",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "PSC 113",
+         "PSC 121",
+         "PSC 135",
+         "PSC 137",
+         "PHI 103",
+         "HDE 163"
+        ]
+       }
+      ],
+      "notes": "One of PSC 113, PSC 121, PSC 135, PSC 137, PHI 103 or HDE 163 may be completed to reach the unit requirement.",
       "items": [
        {
         "type": "course",
@@ -87,43 +102,6 @@
         "status": "active"
        },
        {
-        "count": 1,
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 137",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHI 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 163",
-          "status": "active"
-         }
-        ],
-        "notes": "One of the following may be completed to reach the unit requirement:"
-       },
-       {
         "type": "course",
         "code": "PSC 113",
         "status": "active"
@@ -158,6 +136,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'One of the following may be completed to reach the unit requirement'; the file also listed all six of those courses individually so any number counted."
  ],
  "courses": [
   {

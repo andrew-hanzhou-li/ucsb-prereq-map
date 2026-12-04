@@ -58,60 +58,14 @@
       "label": "Biological Science"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "CHE 002 series or CHE 004 series",
         "items": [
-         {
-          "count": 1,
-          "label": "CHE 002 series or CHE 004 series",
-          "type": "choose",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 002A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 002C",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 004A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 004B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 004C",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose CHE 002 series or CHE 004 series:"
-         },
          {
           "type": "all",
           "items": [
@@ -151,50 +105,14 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "count": 1,
-          "label": "CHE 008 series or CHE 118 series",
-          "type": "choose",
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 008A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 008B",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "CHE 118A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 118B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "CHE 118C",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose CHE 008 series or CHE 118 series:"
-         },
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "CHE 008 series or CHE 118 series",
+        "items": [
          {
           "type": "all",
           "items": [
@@ -209,31 +127,30 @@
             "status": "active"
            }
           ]
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHE 118A",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CHE 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 118C",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHE 118A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHE 118C",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "choose",
@@ -371,6 +288,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -398,14 +316,34 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "BIS 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -665,243 +603,11 @@
      }
     ]
    }
-  },
-  {
-   "name": "Area of Study (choose one)",
-   "requirement": {
-    "type": "choose",
-    "count": 1,
-    "items": [
-     {
-      "type": "all",
-      "label": "(1) Biodiversity Area of Study",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ENT 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MMG 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NEM 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 134",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "label": "(2) Advanced Evolution & Ecology Area of Study",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "EVE 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 109",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 161",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 175",
-          "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "count": 1,
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "EVE 180A",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENT 180A",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "count": 1,
-            "type": "choose",
-            "items": [
-             {
-              "type": "course",
-              "code": "EVE 180B",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ENT 180B",
-              "status": "active"
-             }
-            ]
-           }
-          ],
-          "notes": "Choose EVE 180A or ENT 180A & EVE 180B or ENT 180B :"
-         },
-         {
-          "type": "course",
-          "code": "EVE 180A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 180B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 181",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
-       }
-      ]
-     }
-    ]
-   }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for 'Choose CHE 002 series or CHE 004 series' and 'Choose CHE 008 series or CHE 118 series'; the file mixes the series so one organic series alone, or three series together, is demanded.",
+  "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone."
  ],
  "courses": [
   {
@@ -941,6 +647,16 @@
   },
   {
    "code": "BIS 101V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -1013,16 +729,6 @@
    "code": "ENT 107",
    "status": "active",
    "section": "Depth Subject Matter"
-  },
-  {
-   "code": "ENT 180A",
-   "status": "active",
-   "section": "Area of Study (choose one)"
-  },
-  {
-   "code": "ENT 180B",
-   "status": "active",
-   "section": "Area of Study (choose one)"
   },
   {
    "code": "EVE 100",

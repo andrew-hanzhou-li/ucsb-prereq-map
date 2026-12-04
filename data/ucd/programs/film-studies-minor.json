@@ -16,18 +16,80 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "CDM 001",
-        "status": "active"
-       }
-      ],
-      "notes": "Choose no more than two from any one category. No more than two courses from a single department or program may be offered in satisfaction of the minor requirements."
+      "type": "course",
+      "code": "CDM 001",
+      "status": "active"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 5,
+      "label": "Five courses from categories (a)-(e)",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "ANT 136",
+         "CDM 166",
+         "CDM 167",
+         "CLA 102",
+         "DRA 115",
+         "ENL 160",
+         "ENL 162",
+         "GSW 162",
+         "WMS 162"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "GER 119",
+         "GER 142",
+         "FMS 142",
+         "FMS 176A",
+         "GER 176A",
+         "FMS 176B",
+         "FRE 122",
+         "ITA 150",
+         "JPN 106",
+         "RUS 129",
+         "FMS 129",
+         "SPA 148"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "AAS 170",
+         "AAS 171",
+         "FMS 120",
+         "GSW 160",
+         "WMS 160",
+         "GSW 164",
+         "WMS 164",
+         "JST 120"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "ART 117",
+         "ART 150"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "AMS 130",
+         "AMS 139",
+         "GSW 139",
+         "ART 150",
+         "CMN 140",
+         "POL 165",
+         "POL 165V"
+        ]
+       }
+      ],
+      "notes": "Choose no more than two from any one category. No more than two courses from a single department or program may be offered in satisfaction of the minor requirements.",
       "items": [
        {
         "type": "course",
@@ -65,27 +127,15 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GSW 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WMS 162",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "(a) Problems & Themes in Cinema"
-     },
-     {
-      "type": "all",
-      "items": [
+        "type": "course",
+        "code": "GSW 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WMS 162",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "GER 119",
@@ -98,7 +148,17 @@
        },
        {
         "type": "course",
+        "code": "FMS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
         "code": "FMS 176A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GER 176A",
         "status": "active"
        },
        {
@@ -128,15 +188,14 @@
        },
        {
         "type": "course",
+        "code": "FMS 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
         "code": "SPA 148",
         "status": "active"
-       }
-      ],
-      "label": "(b) Cinema, Nation & Nationality"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "AAS 170",
@@ -153,48 +212,30 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GSW 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WMS 160",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "GSW 160",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GSW 164",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WMS 164",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "WMS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WMS 164",
+        "status": "active"
        },
        {
         "type": "course",
         "code": "JST 120",
         "status": "active"
-       }
-      ],
-      "label": "(c) Film & Social Identities"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "ART 117",
@@ -204,13 +245,7 @@
         "type": "course",
         "code": "ART 150",
         "status": "active"
-       }
-      ],
-      "label": "(d) Film/Video Production"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "AMS 130",
@@ -223,7 +258,7 @@
        },
        {
         "type": "course",
-        "code": "ART 150",
+        "code": "GSW 139",
         "status": "active"
        },
        {
@@ -232,27 +267,23 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "POL 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "POL 165V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "POL 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "POL 165V",
+        "status": "active"
        }
-      ],
-      "label": "(e) Popular & Visual Culture"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page gives CDM 001 plus 20 units (five courses) from categories (a)-(e), 'Choose no more than two from any one category'; the file requires every course in every category."
  ],
  "courses": [
   {
@@ -336,6 +367,16 @@
    "section": "Film Studies"
   },
   {
+   "code": "FMS 129",
+   "status": "active",
+   "section": "Film Studies"
+  },
+  {
+   "code": "FMS 142",
+   "status": "active",
+   "section": "Film Studies"
+  },
+  {
    "code": "FMS 176A",
    "status": "active",
    "section": "Film Studies"
@@ -357,6 +398,16 @@
   },
   {
    "code": "GER 142",
+   "status": "active",
+   "section": "Film Studies"
+  },
+  {
+   "code": "GER 176A",
+   "status": "active",
+   "section": "Film Studies"
+  },
+  {
+   "code": "GSW 139",
    "status": "active",
    "section": "Film Studies"
   },

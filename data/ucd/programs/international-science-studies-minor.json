@@ -17,51 +17,11 @@
   {
    "name": "Global Issue Course Requirement",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 2,
+    "label": "Global Issue Courses",
+    "notes": "Beyond the courses taken under each track, choose two of the three courses.",
     "items": [
-     {
-      "count": 2,
-      "notes": "Beyond the courses taken under each track",
-      "type": "choose",
-      "items": [
-       {
-        "type": "course",
-        "code": "ATM 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 150",
-        "status": "active"
-       },
-       {
-        "count": 1,
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "ARE 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 115BY",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECN 115BY",
-          "status": "active"
-         }
-        ]
-       }
-      ]
-     },
      {
       "type": "course",
       "code": "ATM 116",
@@ -73,12 +33,32 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "ARE 115B",
-      "status": "active"
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ARE 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 115BY",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECN 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECN 115BY",
+        "status": "active"
+       }
+      ]
      }
-    ],
-    "notes": "Education Abroad Program (EAP) courses."
+    ]
    }
   },
   {
@@ -86,446 +66,224 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "label": "Track (choose one)",
     "items": [
      {
-      "type": "all",
+      "type": "units",
+      "units": 16,
       "label": "(1) Ecological, Environmental, & Energy Studies Track",
+      "notes": "Choose 16-17 units. Education Abroad Program courses taught overseas and relevant international internships count with advisor approval: at most 3 units from EAP courses and 3 units from international internship activities per track.",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "notes": "Choose 16-17 units",
-          "type": "units",
-          "units": 16,
-          "items": [
-           {
-            "type": "course",
-            "code": "ARE 147",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ATM 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ATM 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 121",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 131",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 144",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 144",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 120",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 151",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "EVE 147",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "HYD 143",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "SSC 109",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ANT 103",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "ARE 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ATM 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ATM 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 144",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESP 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESP 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HYD 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SSC 109",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ARE 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ATM 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ATM 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SSC 109",
+        "status": "active"
        }
       ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 16,
       "label": "(2) Policy & Management Focus Track",
+      "notes": "Choose 16-17 units. Education Abroad Program courses taught overseas and relevant international internships count with advisor approval: at most 3 units from EAP courses and 3 units from international internship activities per track.",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "notes": "Choose 16-17 units",
-          "type": "units",
-          "units": 16,
-          "items": [
-           {
-            "type": "course",
-            "code": "ARE 115A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECN 115A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ARE 115B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ARE 115BY",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECN 115B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ECN 115BY",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ARE 138",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 156",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 180",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESP 175",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ARE 175",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "IAD 160",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 160",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "IAD 170",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "IRE 190",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ARE 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ARE 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESP 175",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "IAD 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "IAD 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "IRE 190",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ARE 115A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECN 115A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 115BY",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECN 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECN 115BY",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CRD 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CRD 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARE 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IAD 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IAD 170",
+        "status": "active"
        }
       ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 16,
       "label": "(3) Agriculture, Food, & Fiber Systems Track",
+      "notes": "Choose 16-17 units. Education Abroad Program courses taught overseas and relevant international internships count with advisor approval: at most 3 units from EAP courses and 3 units from international internship activities per track.",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "notes": "Choose 16-17 units",
-          "type": "units",
-          "units": 16,
-          "items": [
-           {
-            "type": "course",
-            "code": "ATM 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 153A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CRD 153B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 121",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ESM 131",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "FST 109",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "HYD 124",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NUT 119A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "NUT 119B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 150",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 160",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "IAD 160",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ANT 103",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "ATM 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 153A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CRD 153B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ESM 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 138",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "FST 109",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HYD 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NUT 119A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NUT 119B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 160",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ATM 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CRD 153A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CRD 153B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FST 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HYD 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUT 119A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NUT 119B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IAD 160",
+        "status": "active"
        }
       ]
      }
@@ -533,12 +291,11 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'choose two out of the three courses listed below' (ATM 116, PLS 150, ARE/ECN 115B); the file also lists all three as required.",
+  "The page says 'Choose one of the following tracks' and under each track 'Choose 16-17 units'; the file also lists every track course as required."
+ ],
  "courses": [
-  {
-   "code": "ANT 103",
-   "status": "inactive",
-   "section": "Track (choose one)"
-  },
   {
    "code": "ARE 115A",
    "status": "active",
@@ -655,11 +412,6 @@
    "section": "Track (choose one)"
   },
   {
-   "code": "EVE 138",
-   "status": "inactive",
-   "section": "Track (choose one)"
-  },
-  {
    "code": "EVE 147",
    "status": "active",
    "section": "Track (choose one)"
@@ -690,22 +442,12 @@
    "section": "Track (choose one)"
   },
   {
-   "code": "IRE 190",
-   "status": "active",
-   "section": "Track (choose one)"
-  },
-  {
    "code": "NUT 119A",
    "status": "active",
    "section": "Track (choose one)"
   },
   {
    "code": "NUT 119B",
-   "status": "active",
-   "section": "Track (choose one)"
-  },
-  {
-   "code": "PLS 144",
    "status": "active",
    "section": "Track (choose one)"
   },

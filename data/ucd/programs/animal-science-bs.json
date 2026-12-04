@@ -158,72 +158,81 @@
       "label": "Chemistry"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Mathematics; choose a series:",
+      "notes": "Note: Some professional and graduate schools may require additional preparatory subject matter; consult the Advising Center.",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Mathematics series",
         "items": [
          {
-          "type": "course",
-          "code": "MAT 016A",
-          "status": "inactive"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 016A",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "MAT 016B",
+            "status": "inactive"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MAT 016B",
-          "status": "inactive"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 017A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MAT 017B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 019A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 019A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MAT 019B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 021A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 021B",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B",
+            "status": "active"
+           }
+          ]
          }
         ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "Statistics",
         "items": [
          {
           "type": "course",
@@ -237,9 +246,7 @@
          }
         ]
        }
-      ],
-      "label": "Mathematics",
-      "notes": "Note: Some professional and graduate schools may require additional preparatory subject matter; consult the Advising Center."
+      ]
      }
     ]
    }
@@ -338,13 +345,15 @@
       "label": "Biology"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Integrative Animal Biology Restricted Electives:",
+      "notes": "Take two courses from the list that matches your area of specialization.",
       "items": [
        {
-        "count": 2,
-        "label": "Integrative Animal Biology restricted electives",
-        "notes": "For Companion & Captive, Disciplinary Focus (Behavior, Biochemistry, Genetics, Nutrition, Physiology), Equine Science, Laboratory Animals, and Livestock & Dairy specializations",
         "type": "choose",
+        "count": 2,
+        "label": "Companion & Captive, Disciplinary Focus (Behavior, Biochemistry, Genetics, Nutrition, Physiology), Equine Science, Laboratory Animals, Livestock & Dairy",
         "items": [
          {
           "type": "course",
@@ -369,29 +378,9 @@
         ]
        },
        {
-        "type": "course",
-        "code": "ANS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANS 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 130",
-        "status": "active"
-       },
-       {
-        "count": 2,
-        "notes": "For Aquatic Animal specialization",
         "type": "choose",
+        "count": 2,
+        "label": "Aquatic Animal",
         "items": [
          {
           "type": "course",
@@ -416,29 +405,9 @@
         ]
        },
        {
-        "type": "course",
-        "code": "ANS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 120",
-        "status": "active"
-       },
-       {
-        "count": 2,
-        "notes": "For Avian Sciences & Poultry specializations",
         "type": "choose",
+        "count": 2,
+        "label": "Avian Sciences & Poultry",
         "items": [
          {
           "type": "course",
@@ -461,29 +430,8 @@
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "ANS 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "AVS 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NPB 130",
-        "status": "active"
        }
-      ],
-      "label": "Integrative Animal Biology Restricted Electives:"
+      ]
      },
      {
       "type": "all",
@@ -807,6 +755,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Mathematics; choose a series' (MAT 016, 017, 019 or 021 pair) and then 'Choose one' of PLS 120 or STA 100; the series are alternatives, not all required.",
+  "The page gives three lists, one per specialization group, each 'must take two from the following list'; only one list applies to a student."
  ],
  "courses": [
   {

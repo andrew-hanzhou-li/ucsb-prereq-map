@@ -29,19 +29,212 @@
      },
      {
       "type": "choose",
-      "count": 4,
-      "notes": "Choose four upper division courses, with the approval of the minor program advisor: Four upper division Atmospheric Science (ATM) courses 1 Three upper division Atmospheric Science (ATM) courses 1 Atmospheric Science (ATM) courses",
+      "count": 1,
+      "label": "Choose four upper division courses, with the approval of the minor program advisor",
+      "notes": "Excluding ATM 192 or ATM 199.",
       "items": [
        {
-        "type": "course",
-        "code": "ESM 131",
-        "status": "active"
+        "type": "choose",
+        "count": 4,
+        "label": "Four upper division Atmospheric Science (ATM) courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 111LY",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 121A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 121B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 128",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 149N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 198",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Three upper division ATM courses and ESM 131",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "items": [
+           {
+            "type": "course",
+            "code": "ATM 110",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 111",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 111LY",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 112",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 115",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 116",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 120",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 121A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 121B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 124",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 128",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 133",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 149N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 150",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 158",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ATM 198",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "ESM 131",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: four upper division ATM courses, OR three upper division ATM courses AND ESM 131 (12-16 units), excluding ATM 192 and ATM 199."
  ],
  "courses": [
   {
@@ -51,6 +244,86 @@
   },
   {
    "code": "ATM 110",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 111",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 111LY",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 112",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 115",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 116",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 120",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 121A",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 121B",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 124",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 128",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 133",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 149N",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 150",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 158",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 160",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ATM 198",
    "status": "active",
    "section": "Requirements"
   },

@@ -73,9 +73,13 @@
      },
      {
       "type": "all",
+      "label": "Core Course List",
       "items": [
        {
-        "type": "all",
+        "type": "units",
+        "units": 4,
+        "label": "Choose additional electives from Core Course list",
+        "notes": "4-8 units; courses already used for the MSA 181A/182A or History requirement do not count twice.",
         "items": [
          {
           "type": "course",
@@ -93,20 +97,9 @@
           "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MSA 131A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CTS 146A",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MSA 131A",
+          "status": "active"
          },
          {
           "type": "course",
@@ -123,36 +116,32 @@
           "code": "MSA 182A",
           "status": "active"
          }
-        ],
-        "label": "Choose additional electives from Core Course list"
+        ]
        },
        {
-        "text": "With prior consultation with an advisor, students can petition in advance the Program Committee to accept:",
-        "type": "text"
+        "type": "text",
+        "text": "With prior consultation with an advisor, students can petition in advance the Program Committee to accept:"
        },
        {
-        "text": "Other elective courses toward the minor program if the content is 50% or more on the Iranian and Persian World. Under no circumstances may more than one lower division course be offered in satisfaction of requirements for the minor.",
-        "type": "text"
+        "type": "text",
+        "text": "Other elective courses toward the minor program if the content is 50% or more on the Iranian and Persian World. Under no circumstances may more than one lower division course be offered in satisfaction of requirements for the minor."
        },
        {
-        "text": "More than 4 units 1 towards the minor program.",
-        "type": "text"
+        "type": "text",
+        "text": "More than 4 units 1 towards the minor program."
        }
-      ],
-      "label": "Core Course List"
+      ]
      }
     ]
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'Choose additional electives from Core Course list: 4-8 units' (minor total 20-24), not every listed course."
+ ],
  "courses": [
   {
    "code": "COM 155",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "CTS 146A",
    "status": "active",
    "section": "Requirements"
   },

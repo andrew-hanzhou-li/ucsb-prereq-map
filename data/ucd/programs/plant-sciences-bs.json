@@ -257,17 +257,18 @@
     "items": [
      {
       "type": "all",
+      "label": "Soil Science",
       "items": [
        {
         "type": "course",
         "code": "SSC 100",
         "status": "active"
        }
-      ],
-      "label": "Soil Science"
+      ]
      },
      {
       "type": "all",
+      "label": "Plant Science",
       "items": [
        {
         "type": "course",
@@ -325,29 +326,121 @@
          }
         ]
        }
-      ],
-      "label": "Plant Science"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "Restricted electives; choose at least two from two different categories",
+      "notes": "Take at least two courses, from two different categories.",
       "items": [
        {
-        "type": "course",
-        "code": "ENH 006",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "Plant Diversity/Evolution/Taxonomy",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENH 006",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 100V",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 127",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLB 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 116",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "Ecology",
         "items": [
          {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ENH 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENH 160L",
+            "status": "active"
+           }
+          ]
+         },
+         {
           "type": "course",
-          "code": "EVE 100",
+          "code": "PLB 117",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "EVE 100V",
+          "code": "PLS 136Y",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PLS 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 147L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLS 150",
           "status": "active"
          }
         ]
@@ -355,123 +448,41 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Pest Management",
         "items": [
          {
           "type": "course",
-          "code": "EVE 127",
+          "code": "ENT 110",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PLB 127",
+          "code": "NEM 100",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PLS 127",
+          "code": "PLB 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLP 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 176",
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "PLB 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 116",
-        "status": "active"
        }
-      ],
-      "label": "Plant Diversity/Evolution/Taxonomy"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ENH 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENH 160L",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 136Y",
-        "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "PLS 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 147L",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PLS 150",
-        "status": "active"
-       }
-      ],
-      "label": "Ecology"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ENT 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NEM 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 119",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLP 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 176",
-        "status": "active"
-       }
-      ],
-      "label": "Pest Management"
+      ]
      }
     ]
    }
@@ -509,7 +520,9 @@
         "label": "Required Major Electives (not included in AOS unit count):"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 4,
+        "label": "Plant & Ecosystem Ecology; choose at least four:",
         "items": [
          {
           "type": "course",
@@ -606,11 +619,12 @@
           "code": "PLS 163",
           "status": "active"
          }
-        ],
-        "label": "Plant & Ecosystem Ecology; choose at least four:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Environmental Analysis, Monitoring, Policy, and Outreach; choose at least one:",
         "items": [
          {
           "type": "course",
@@ -657,8 +671,7 @@
           "code": "PLS 125",
           "status": "active"
          }
-        ],
-        "label": "Environmental Analysis, Monitoring, Policy, and Outreach; choose at least one:"
+        ]
        },
        {
         "type": "course",
@@ -695,7 +708,9 @@
         "label": "Required courses:"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 2,
+        "label": "Production; choose two:",
         "items": [
          {
           "type": "course",
@@ -783,11 +798,12 @@
           "code": "PLS 171",
           "status": "active"
          }
-        ],
-        "label": "Production; choose two:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Advanced Soil Science; choose one:",
         "items": [
          {
           "type": "course",
@@ -809,11 +825,12 @@
           "code": "SSC 109",
           "status": "active"
          }
-        ],
-        "label": "Advanced Soil Science; choose one:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Global Food Systems; choose one:",
         "items": [
          {
           "type": "course",
@@ -830,11 +847,12 @@
           "code": "IAD 010",
           "status": "active"
          }
-        ],
-        "label": "Global Food Systems; choose one:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Pest Management; choose one in addition to core:",
         "items": [
          {
           "type": "course",
@@ -871,11 +889,12 @@
           "code": "VEN 118",
           "status": "active"
          }
-        ],
-        "label": "Pest Management; choose one in addition to core:"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Outreach & Communication; choose one:",
         "items": [
          {
           "type": "course",
@@ -887,8 +906,7 @@
           "code": "EDU 142",
           "status": "active"
          }
-        ],
-        "label": "Outreach & Communication; choose one:"
+        ]
        }
       ]
      },
@@ -913,7 +931,9 @@
         "label": "Required Courses:"
        },
        {
-        "type": "all",
+        "type": "units",
+        "units": 12,
+        "label": "Depth; choose 12 units:",
         "items": [
          {
           "type": "course",
@@ -997,8 +1017,7 @@
           "code": "PLS 125",
           "status": "active"
          }
-        ],
-        "label": "Depth; choose 12 units:"
+        ]
        }
       ]
      },
@@ -1044,6 +1063,7 @@
          {
           "type": "choose",
           "count": 3,
+          "label": "Choose at least three of the following:",
           "items": [
            {
             "type": "course",
@@ -1090,12 +1110,12 @@
             "code": "SSC 112",
             "status": "active"
            }
-          ],
-          "label": "Choose at least three of the following"
+          ]
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Choose one:",
           "items": [
            {
             "type": "course",
@@ -1107,8 +1127,7 @@
             "code": "ESP 179",
             "status": "active"
            }
-          ],
-          "label": "Choose one"
+          ]
          }
         ],
         "label": "Depth"
@@ -1156,7 +1175,9 @@
         "label": "Required courses:"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Production; choose one:",
         "items": [
          {
           "type": "course",
@@ -1239,8 +1260,7 @@
           "code": "PLS 171",
           "status": "active"
          }
-        ],
-        "label": "Production; choose one:"
+        ]
        },
        {
         "type": "all",
@@ -1290,7 +1310,9 @@
         "label": "Required courses:"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "Depth; choose three:",
         "items": [
          {
           "type": "course",
@@ -1327,14 +1349,28 @@
           "code": "TAE 100",
           "status": "active"
          }
-        ],
-        "label": "Depth; choose three:"
+        ]
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Restricted electives; choose at least two from two different categories' (7-10 units); the file required every course in all three categories.",
+  "The page says 'Plant & Ecosystem Ecology; choose at least four' (12-17 units); the file required all 15 courses.",
+  "The page says 'choose at least one' (3-5 units); the file required every course.",
+  "The page says 'Production; choose two' (4-9 units); the file required all of them.",
+  "The page says 'Advanced Soil Science; choose one'; the file required all four.",
+  "The page says 'Global Food Systems; choose one'; the file required all three.",
+  "The page says 'Pest Management; choose one in addition to core'; the file required all seven.",
+  "The page says 'Outreach & Communication; choose one'; the file required both.",
+  "The page says 'Depth; choose 12 units'; the file required all of the listed courses.",
+  "The page says 'Choose at least three of the following' (9-13 units); the file required all nine.",
+  "The page says 'Choose one' (4 units) for ESP 171 or ESP 179; the file required both.",
+  "The page says 'Production; choose one' (2-5 units); the file required all of them.",
+  "The page says 'Depth; choose three' (11-12 units); the file required all seven."
  ],
  "courses": [
   {

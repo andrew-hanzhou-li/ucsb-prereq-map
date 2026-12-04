@@ -381,72 +381,80 @@
       "label": "Management"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Mathematics; choose a series:",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Mathematics; choose a series:",
         "items": [
          {
-          "type": "course",
-          "code": "MAT 016A",
-          "status": "inactive"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 016A",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "MAT 016B",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "MAT 016C",
+            "status": "inactive"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MAT 016B",
-          "status": "inactive"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017C",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MAT 016C",
-          "status": "inactive"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 017A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 017B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 017C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 021A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 021B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 021C",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021C",
+            "status": "active"
+           }
+          ]
          }
         ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "Statistics; choose one",
         "items": [
          {
           "type": "course",
@@ -464,13 +472,12 @@
           "status": "active"
          },
          {
-          "text": "Or other courses in quantitative skills with prior approval of the Master Advisor.",
-          "type": "text"
+          "type": "text",
+          "text": "Or other courses in quantitative skills with prior approval of the Master Advisor."
          }
         ]
        }
-      ],
-      "label": "Mathematics"
+      ]
      }
     ]
    }
@@ -1255,6 +1262,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Mathematics; choose a series:' (MAT 016, 017 or 021 series), then 'Choose one' statistics course; the file required all three calculus series."
  ],
  "courses": [
   {

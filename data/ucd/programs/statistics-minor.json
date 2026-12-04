@@ -17,31 +17,27 @@
     "items": [
      {
       "type": "all",
+      "label": "Preparatory Coursework; not counted towards minor units",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "label": "Choose one",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "STA 013",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013V",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "STA 013Y",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "STA 013",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 013V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 013Y",
+          "status": "active"
          },
          {
           "type": "course",
@@ -52,33 +48,38 @@
           "type": "course",
           "code": "STA 100",
           "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Calculus",
+        "notes": "At minimum, calculus at the level of MAT 016C, 017C, 019C or 021C is required; additional preparatory courses may be needed for course prerequisites.",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 016C",
+          "status": "inactive"
          },
          {
-          "count": 1,
-          "notes": "Calculus at the level of MAT 016C, 017C, 019C or 021C is required; additional preparatory courses may be needed for course prerequisites",
-          "type": "choose",
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 017C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 019C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 021C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "MAT 017C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 019C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021C",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Preparatory Coursework; not counted towards minor units"
+      ]
      },
      {
       "type": "all",
@@ -207,7 +208,15 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says: Choose one of STA 013/032/100, and 'at minimum, calculus at the level of MAT 016C or 017C or 019C or 021C is required' (a separate requirement, not an alternative to the statistics course)."
+ ],
  "courses": [
+  {
+   "code": "MAT 016C",
+   "status": "inactive",
+   "section": "Requirements"
+  },
   {
    "code": "MAT 017C",
    "status": "active",

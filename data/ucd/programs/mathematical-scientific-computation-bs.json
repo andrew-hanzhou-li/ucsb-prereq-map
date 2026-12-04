@@ -96,41 +96,48 @@
      },
      {
       "type": "all",
+      "label": "Linear Algebra & Proof-Writing",
       "items": [
        {
         "type": "choose",
         "count": 1,
-        "notes": "Choose one option: (a) (b)",
+        "label": "Choose one option",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
+          "type": "all",
+          "label": "Option (a)",
           "items": [
            {
-            "type": "course",
-            "code": "MAT 027A",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 027A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 022A",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "MAT 022A",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 108",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 108V",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 108",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 108V",
+              "status": "active"
+             }
+            ]
            }
           ]
          },
@@ -151,13 +158,12 @@
           "status": "active"
          },
          {
-          "text": "Equivalent MATLAB knowledge.",
-          "type": "text"
+          "type": "text",
+          "text": "Equivalent MATLAB knowledge."
          }
         ]
        }
-      ],
-      "label": "Linear Algebra & Proof-Writing"
+      ]
      },
      {
       "type": "all",
@@ -196,6 +202,7 @@
     "items": [
      {
       "type": "all",
+      "label": "A. Core Courses",
       "items": [
        {
         "type": "course",
@@ -237,340 +244,283 @@
         "code": "MAT 150A",
         "status": "active"
        }
-      ],
-      "label": "A. Core Courses"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
+      "label": "B. Enrichment Courses",
+      "notes": "Choose two: MAT 111 - MAT 185B worth at least 4 units each, excluding MAT 180; core major classes cannot be used.",
       "items": [
        {
-        "count": 2,
-        "notes": "worth at least 4 units each",
-        "type": "choose",
+        "type": "course",
+        "code": "MAT 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 115A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 118A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 118B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 118C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 119A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 119B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 135B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 150C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 167V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 168V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 185A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 185B",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "C. Emphasis",
+      "items": [
+       {
+        "type": "all",
+        "label": "Computational & Mathematical Biology Emphasis",
         "items": [
-         {
-          "type": "course",
-          "code": "MAT 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 115A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 118A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 118C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 119A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 119B",
-          "status": "active"
-         },
          {
           "type": "course",
           "code": "MAT 124",
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "MAT 127A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 127B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 127C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 128A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 128B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 128C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 129",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 135A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 135B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 167",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 167V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 168",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 168V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 185A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 185B",
-          "status": "active"
+          "type": "text",
+          "text": "One approved upper division course in Biology; consult a math advisor."
          }
         ]
-       }
-      ],
-      "label": "B. Enrichment Courses"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
+        "label": "Computational & Mathematics Emphasis",
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
-            "code": "MAT 124",
+            "code": "MAT 168",
             "status": "active"
            },
            {
-            "text": "One approved upper division course in Biology; please consult with a math advisor before selecting a course.",
-            "type": "text"
+            "type": "course",
+            "code": "MAT 168V",
+            "status": "active"
            }
-          ],
-          "label": "Computational & Mathematical Biology Emphasis"
+          ]
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "MAT 168",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "MAT 168V",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "text": "One approved upper division course involving extensive computation or theory of computation; please consult with a math advisor before selecting a course.",
-            "type": "text"
-           }
-          ],
-          "label": "Computational & Mathematics Emphasis"
+          "type": "text",
+          "text": "One approved upper division course involving extensive computation or theory of computation; consult a math advisor."
          }
         ]
        }
-      ],
-      "label": "C. Emphasis"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "D. Capstone Course",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MAT 115B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 118B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 119B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 135B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 150C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 185B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 189",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MAT 194",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MAT 115B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 118B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 119B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 135B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 150C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 185B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 194",
+        "status": "active"
        }
-      ],
-      "label": "D. Capstone Course"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one option': (a) linear algebra AND MAT 108, or (b) MAT 067; the file made MAT 108 alone an option.",
+  "The page says the emphasis is 'Choose one' of two emphases (OR between them); the file required both."
  ],
  "courses": [
   {

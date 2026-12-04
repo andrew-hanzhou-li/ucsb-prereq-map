@@ -37,6 +37,8 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Sustainability Requirement; choose one:",
+      "notes": "ECI 133 may be used only once; it may count for the Sustainability Requirement or the Engineering Requirement.",
       "items": [
        {
         "type": "course",
@@ -48,12 +50,13 @@
         "code": "ECI 133",
         "status": "active"
        }
-      ],
-      "label": "Sustainability Requirement"
+      ]
      },
      {
       "type": "choose",
       "count": 2,
+      "label": "Engineering Requirement; choose two:",
+      "notes": "ECI 133 may be used only once.",
       "items": [
        {
         "type": "course",
@@ -85,12 +88,22 @@
         "code": "ECI 183",
         "status": "active"
        }
-      ],
-      "label": "Engineering Requirement"
+      ]
      },
      {
       "type": "choose",
       "count": 2,
+      "label": "Economics & Law Requirement; choose two:",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ARE 018",
+         "MGT 011A"
+        ]
+       }
+      ],
+      "notes": "Students may take only one lower-division course for the minor.",
       "items": [
        {
         "type": "course",
@@ -159,12 +172,16 @@
         "code": "MGT 011A",
         "status": "active"
        }
-      ],
-      "label": "Economics & Law Requirement"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page header says 'Sustainability Requirement; choose one' (4 units); the file required both courses.",
+  "The page header says 'Engineering Requirement; choose two' (8 units); the file required all six.",
+  "The page header says 'Economics & Law Requirement; choose two' (8 units) and 'Students may take only one lower-division course for the minor'; the file required all of them."
  ],
  "courses": [
   {

@@ -51,128 +51,149 @@
   {
    "name": "Elective Courses",
    "requirement": {
-    "type": "all",
-    "items": [
+    "type": "units",
+    "units": 8,
+    "label": "Remaining 8 units may be",
+    "limits": [
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "EDU 114",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 119",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 147",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EDU 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 154",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 155",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 163",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EDU 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 181",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 183",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 185",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 192",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 198",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 199",
-        "status": "active"
-       }
-      ],
-      "label": "Remaining 8 units may be"
+      "most": 1,
+      "codes": [
+       "EDU 192",
+       "CHI 192",
+       "BIS 195A",
+       "BIS 195B",
+       "MAT 197TC",
+       "UWP 197TC"
+      ]
      }
     ],
-    "notes": "Not all courses in the list are 4 units."
-   }
-  },
-  {
-   "name": "Approved Courses Outside of Education",
-   "requirement": {
-    "type": "all",
+    "notes": "Not all courses in the list are 4 units. Includes the approved courses outside of Education. EDU 181 and EDU 183 (4 units) or AED 100 (3 units) may substitute for EDU 100; if EDU 100 is taken, EDU 181, EDU 183 and/or AED 100 may not be taken as electives. Internship (192, 195A or B, 195TC, 197TC), Group Study (198) and Independent Study (199), or a combination, may not exceed 4 units total; elective courses may include only one internship.",
     "items": [
+     {
+      "type": "course",
+      "code": "EDU 114",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 115",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 119",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 147",
+      "status": "inactive"
+     },
+     {
+      "type": "course",
+      "code": "SPA 147",
+      "status": "inactive"
+     },
+     {
+      "type": "course",
+      "code": "EDU 150",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 151",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 154",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 155",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 163",
+      "status": "inactive"
+     },
+     {
+      "type": "course",
+      "code": "EDU 173",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LIN 173",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 181",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GEL 181",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 183",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GEL 183",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 185",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 192",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 198",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EDU 199",
+      "status": "active"
+     },
      {
       "type": "course",
       "code": "AAS 130",
@@ -239,46 +260,29 @@
       "status": "inactive"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "HDE 100A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HDE 100AV",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "HDE 100A",
+      "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "HDE 100B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HDE 100BV",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "HDE 100AV",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HDE 100BV",
+      "status": "active"
      },
      {
       "type": "course",
       "code": "HDE 101",
       "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "LIN 173",
-      "status": "active"
      },
      {
       "type": "course",
@@ -316,36 +320,24 @@
       "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "SPA 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPA 116V",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "SPA 116",
+      "status": "active"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "SPA 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SPA 117V",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "SPA 116V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SPA 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SPA 117V",
+      "status": "active"
      },
      {
       "type": "course",
@@ -361,61 +353,64 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'Remaining 8 units may be:' followed by the course list (and the Approved Courses Outside of Education, subtotal 0 units), i.e. 8 units chosen from the lists."
+ ],
  "courses": [
   {
    "code": "AAS 130",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "AED 100",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "AMS 152",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "BIS 195A",
    "status": "inactive",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "BIS 195B",
    "status": "inactive",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "CHI 102A",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "CHI 102B",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "CHI 102C",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "CHI 132",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "CHI 192",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "ECN 152",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "EDU 100",
@@ -543,109 +538,124 @@
    "section": "Elective Courses"
   },
   {
+   "code": "GEL 181",
+   "status": "active",
+   "section": "Elective Courses"
+  },
+  {
+   "code": "GEL 183",
+   "status": "active",
+   "section": "Elective Courses"
+  },
+  {
    "code": "GEL 185A",
    "status": "inactive",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "GEL 185B",
    "status": "inactive",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "HDE 100A",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "HDE 100AV",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "HDE 100B",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "HDE 100BV",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "HDE 101",
    "status": "inactive",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "LIN 173",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "LIN 180",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "MAT 197TC",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "PSC 130",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "PSC 132",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "PSC 141",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SAS 120",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SOC 124",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SPA 116",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SPA 116V",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SPA 117",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "SPA 117V",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
+  },
+  {
+   "code": "SPA 147",
+   "status": "inactive",
+   "section": "Elective Courses"
   },
   {
    "code": "UWP 104D",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   },
   {
    "code": "UWP 197TC",
    "status": "active",
-   "section": "Approved Courses Outside of Education"
+   "section": "Elective Courses"
   }
  ]
 }

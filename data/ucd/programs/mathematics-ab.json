@@ -48,12 +48,13 @@
       "label": "Calculus"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Linear Algebra & Proof-Writing",
+      "notes": "Choose one option: (a) MAT 022A + MAT 108/108V; (b) MAT/BIS 027A + MAT 108/108V; (c) MAT 067.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one option: (a) (b) (c)",
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -75,7 +76,12 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
          {
           "type": "course",
           "code": "MAT 027A",
@@ -96,19 +102,19 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "MAT 067",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "MAT 067",
+        "status": "active"
        }
-      ],
-      "label": "Linear Algebra & Proof-Writing 1"
+      ]
      },
      {
       "type": "all",
+      "label": "MATLAB",
       "items": [
        {
         "type": "course",
@@ -116,11 +122,10 @@
         "status": "active"
        },
        {
-        "text": "Equivalent MATLAB knowledge.",
-        "type": "text"
+        "type": "text",
+        "text": "Basic knowledge of MATLAB is required; learn it on your own, in ENG 006, or in MAT 022AL (1 unit, may be taken concurrently)."
        }
-      ],
-      "label": "MATLAB"
+      ]
      },
      {
       "type": "all",
@@ -833,6 +838,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one option' of (a) MAT 022A + MAT 108, (b) MAT/BIS 027A + MAT 108, (c) MAT 067; the file let a single course from (a)/(b) finish the group.",
+  "MAT 022AL is listed as '0-1' units with 'Equivalent MATLAB knowledge' and the note says MATLAB can be learned on your own or in ENG 006; the file required MAT 022AL."
  ],
  "courses": [
   {

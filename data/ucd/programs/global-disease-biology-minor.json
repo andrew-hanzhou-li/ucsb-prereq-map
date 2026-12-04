@@ -69,6 +69,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Pathogen/Disease Course; choose one:",
       "items": [
        {
         "type": "course",
@@ -86,20 +87,9 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MMG 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MMG 162",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MMG 162",
+        "status": "active"
        },
        {
         "type": "course",
@@ -116,12 +106,14 @@
         "code": "PMI 128",
         "status": "active"
        }
-      ],
-      "label": "Pathogen/Disease Course"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Pathogen/Disease Course; choose one' (3-4 units) over seven listed courses; the outline made all seven required."
  ],
  "courses": [
   {

@@ -54,16 +54,32 @@
       "label": "Linguistics"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Philosophy",
       "items": [
        {
-        "type": "all",
+        "type": "course",
+        "code": "PHI 012",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "PHI 012",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHI 013",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHI 013D",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -71,24 +87,8 @@
           "status": "inactive"
          }
         ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "PHI 013",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHI 013D",
-          "status": "active"
-         }
-        ]
        }
-      ],
-      "label": "Philosophy"
+      ]
      },
      {
       "type": "all",
@@ -181,6 +181,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Important: Each course may only be used to satisfy one Cognitive Science major requirement; the same course cannot be used for multiple groups.",
       "items": [
        {
         "type": "choose",
@@ -203,75 +204,72 @@
         "code": "PHI 112",
         "status": "active"
        }
-      ],
-      "label": "Important: Each course may only be used to satisfy one Cognitive Science major requirement; the same course cannot be used for multiple groups."
+      ]
      },
      {
       "type": "all",
+      "label": "Group A: Cognitive Science Topical Courses",
       "items": [
        {
-        "text": "CGS Topical Course: choose 1 upper division course from this list.",
-        "type": "text"
+        "type": "text",
+        "text": "CGS Topical Course: choose 1 upper division course from the approved list (see the major worksheet)."
        }
-      ],
-      "label": "Group A: Cognitive Science Topical Courses"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Group B: Computation",
+      "notes": "Choose one from Group B.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one from Group B:",
-        "items": [
-         {
-          "type": "course",
-          "code": "LIN 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHI 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 150V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 151",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "LIN 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 150V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 151",
+        "status": "active"
        }
-      ],
-      "label": "Group B: Computation"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 16,
+      "label": "Concentration Areas",
+      "notes": "Choose 16 units from your choice of two groups from Groups B-F (B Computation, C Neuroscience, D Linguistics, E Philosophy, F Psychology).",
       "items": [
        {
-        "text": "Choose 16 units from your choice of two groups from Groups B-F",
-        "type": "text"
-       }
-      ],
-      "label": "Concentration Areas"
-     },
-     {
-      "type": "all",
-      "items": [
+        "type": "course",
+        "code": "LIN 177",
+        "status": "active"
+       },
        {
-        "text": "Choose 12 additional units from Groups B-G",
-        "type": "text"
-       }
-      ],
-      "label": "CGS Electives"
-     },
-     {
-      "type": "all",
-      "items": [
+        "type": "course",
+        "code": "PHI 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 150V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 151",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "CGS 107",
@@ -296,28 +294,16 @@
         "type": "course",
         "code": "PSC 145",
         "status": "active"
-       }
-      ],
-      "label": "Group C: Neuroscience"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "LIN 103A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIN 103AV",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "LIN 103A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 103AV",
+        "status": "active"
        },
        {
         "type": "course",
@@ -343,13 +329,7 @@
         "type": "course",
         "code": "LIN 173",
         "status": "active"
-       }
-      ],
-      "label": "Group D: Linguistics"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "PHI 103",
@@ -369,13 +349,7 @@
         "type": "course",
         "code": "PHI 136",
         "status": "active"
-       }
-      ],
-      "label": "Group E: Philosophy"
-     },
-     {
-      "type": "all",
-      "items": [
+       },
        {
         "type": "course",
         "code": "PSC 101",
@@ -407,68 +381,207 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSC 140Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 140",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 101",
-          "status": "inactive"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 140V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 101",
+        "status": "inactive"
        }
-      ],
-      "label": "Group F: Psychology"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 12,
+      "label": "CGS Electives",
+      "notes": "Choose 12 additional units from Groups B-G (G is Breadth Electives). PHI 112 is already required and cannot be reused.",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "CMN 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 101V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CMN 101Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "LIN 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 150V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CGS 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 103A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 103AV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 103B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIN 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHI 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 140Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSC 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 101",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CMN 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 101V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 101Y",
+        "status": "active"
        },
        {
         "type": "course",
@@ -478,11 +591,6 @@
        {
         "type": "course",
         "code": "EDU 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EDU 173",
         "status": "active"
        },
        {
@@ -532,11 +640,6 @@
        },
        {
         "type": "course",
-        "code": "PHI 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "PHI 125",
         "status": "active"
        },
@@ -571,20 +674,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSC 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HDE 102",
-          "status": "inactive"
-         }
-        ]
+        "type": "course",
+        "code": "PSC 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HDE 102",
+        "status": "inactive"
        },
        {
         "type": "course",
@@ -606,12 +703,15 @@
         "code": "STA 108",
         "status": "active"
        }
-      ],
-      "label": "Group G: Breadth Electives 2"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page lists PHI 012 as required, then 'PHI 013G OR PHI 013 & 013D'; the file made PHI 012 part of only one alternative.",
+  "Groups C-G are pools: 'Choose 16 units from your choice of two groups from Groups B-F' and 'Choose 12 additional units from Groups B-G'; the file required every course in each group."
  ],
  "courses": [
   {
@@ -656,11 +756,6 @@
   },
   {
    "code": "EDU 110",
-   "status": "active",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "EDU 173",
    "status": "active",
    "section": "Depth Subject Matter"
   },
