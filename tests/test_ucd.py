@@ -72,6 +72,7 @@ def test_readings(parser):
         "( CHE 002B or CHE 002BH ); BIS 002A ; or consent of instructor":
             "((CHE 002B | CHE 002BH) & BIS 002A) | @consent",
         "STA 013 or STA 013Y ; or equivalent of STA 013": "STA 013 | STA 013Y | @other",
+        "ECS 050 ; ECS 020 ; ( ECS 034 or 036C ); ECS 150 recommended": "ECS 050 & ECS 020 & (ECS 034 | ECS 036C)",
         # A comma joins more loosely than "or".
         "MAT 067 or ( MAT 022A or MAT 027A or BIS 027A , ( MAT 108 or MAT 108V ))":
             "MAT 067 | ((MAT 022A | MAT 027A | BIS 027A) & (MAT 108 | MAT 108V))",

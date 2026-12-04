@@ -86,6 +86,8 @@ def tidy(text):
     """Davis's course notes as markers that can't be mistaken for "or":
     "CHE 002B C- or better" -> "CHE 002B [grade:C-]", "(can be concurrent)" -> "[conc]"."""
     text = text.replace("{", "(").replace("}", ")")
+    # "( ECS 034 or 036C )": a bare number takes the subject before it.
+    text = re.sub(r"\b([A-Z]{2,4}) (\d{3}[A-Z]{0,3}) or (\d{3}[A-Z]{0,3})\b", r"\1 \2 or \1 \3", text)
     text = re.sub(r"\s*\(\s*can\s+be\s+(?:taken\s+)?concurrent(?:ly)?\s*\)", " [conc]", text, flags=re.I)
     # "completion or concurrent enrollment in MCB 121" -> "MCB 121 [conc]".
     text = re.sub(r"(?i)\bcompletion\s+(?:of\s+)?or\s+concurrent\s+enrollment\s+in\s+([A-Z]{2,4} \d{3}[A-Z]{0,3})", r"\1 [conc]", text)
