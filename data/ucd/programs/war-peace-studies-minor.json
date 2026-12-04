@@ -16,18 +16,9 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "text": "Choose one or two from each of the following areas",
-        "type": "text"
-       }
-      ],
-      "label": "Restriction",
-      "notes": "No more than two courses from a single department may be offered in satisfaction of the minor requirements."
-     },
-     {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Approaches",
       "items": [
        {
         "type": "course",
@@ -84,11 +75,12 @@
         "code": "SOC 157",
         "status": "active"
        }
-      ],
-      "label": "Approaches"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Northern & Western Regions",
       "items": [
        {
         "type": "course",
@@ -155,11 +147,12 @@
         "code": "POL 131",
         "status": "active"
        }
-      ],
-      "label": "Northern & Western Regions"
+      ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Southern & Eastern Regions",
       "items": [
        {
         "type": "course",
@@ -212,10 +205,10 @@
         "code": "POL 142A",
         "status": "active"
        }
-      ],
-      "label": "Southern & Eastern Regions"
+      ]
      }
-    ]
+    ],
+    "notes": "No more than two courses from a single department may be offered in satisfaction of the minor requirements."
    }
   }
  ],

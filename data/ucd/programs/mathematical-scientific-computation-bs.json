@@ -445,49 +445,56 @@
      },
      {
       "type": "all",
-      "items": [],
-      "label": "C. Emphasis"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "MAT 124",
-        "status": "active"
-       },
-       {
-        "text": "One approved upper division course in Biology; please consult with a math advisor before selecting a course.",
-        "type": "text"
-       }
-      ],
-      "label": "Computational & Mathematical Biology Emphasis"
-     },
-     {
-      "type": "all",
       "items": [
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "MAT 168",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 124",
+            "status": "active"
+           },
+           {
+            "text": "One approved upper division course in Biology; please consult with a math advisor before selecting a course.",
+            "type": "text"
+           }
+          ],
+          "label": "Computational & Mathematical Biology Emphasis"
          },
          {
-          "type": "course",
-          "code": "MAT 168V",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 168",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MAT 168V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "text": "One approved upper division course involving extensive computation or theory of computation; please consult with a math advisor before selecting a course.",
+            "type": "text"
+           }
+          ],
+          "label": "Computational & Mathematics Emphasis"
          }
         ]
-       },
-       {
-        "text": "One approved upper division course involving extensive computation or theory of computation; please consult with a math advisor before selecting a course.",
-        "type": "text"
        }
       ],
-      "label": "Computational & Mathematics Emphasis"
+      "label": "C. Emphasis"
      },
      {
       "type": "all",

@@ -107,40 +107,35 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 2,
       "items": [
        {
         "type": "all",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 002A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 002B",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHE 002A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 008A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 008B",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHE 002B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHE 008A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 008B",
+          "status": "active"
          }
         ]
        },
@@ -160,10 +155,11 @@
         ]
        }
       ],
-      "label": "Chemistry; choose 002 series & 008 series or 118 series:"
+      "label": "Chemistry"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "all",
@@ -242,7 +238,7 @@
         ]
        }
       ],
-      "label": "Mathematics; choose a series:",
+      "label": "Mathematics",
       "notes": "Note: Some professional and graduate schools may require additional preparatory subject matter; consult the Advising Center."
      }
     ]

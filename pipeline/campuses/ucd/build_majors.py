@@ -221,9 +221,17 @@ def choice_of(text):
     rest = found.group(1).strip().rstrip(":.").strip()
     if re.match(r"(?i)^all\b", rest):
         return {"type": "all"}
-    each = re.match(r"(?i)^" + COUNT_WORD + r"\s+(?:course\s+|from\s+)?(?:in|from)\s+each\s+of\s+the\s+following\b", rest)
+    each = re.match(r"(?i)^" + COUNT_WORD + r"\s+(?:[\w-]+\s+){0,3}?(?:in|from)\s+each\s+"
+                    r"(?:of\s+the\s+following|area|category|group)\b", rest)
     if each:
         return {"type": "choose", "count": count_of(each.group(1)), "each": True}
+    # ("Choose one course from five of the following group options": five
+    # of the groups below, one course from each.)
+    from_groups = re.match(r"(?i)^" + COUNT_WORD + r"\s+courses?\s+from\s+(?:each\s+of\s+)?" + COUNT_WORD +
+                           r"\s+of\s+the\s+following\s+(?:group|area|categor)", rest)
+    if from_groups:
+        return {"type": "choose", "count": count_of(from_groups.group(2)),
+                "per_group": count_of(from_groups.group(1)), "notes": text}
     if re.search(r"(?i)\beach\b|\bmaximum\b|\bone\s+(?:category|area|group|field)\b|\bno\s+more\s+than\b|"
                  r"\bhours?\b|\bto\s+complete\b|\bnot\s+(?:used|otherwise)\b", rest):
         return None
@@ -328,7 +336,7 @@ class Block:
             items = [i for s in segments for i in s]
             if self.choice.get("series"):
                 items = series_of(items)
-            node = {k: v for k, v in self.choice.items() if k not in ("series", "each")}
+            node = {k: v for k, v in self.choice.items() if k not in ("series", "each", "per_group")}
             node["items"] = items
             if self.notes:
                 node["notes"] = " ".join([node.get("notes", "")] + self.notes).strip()
@@ -360,10 +368,31 @@ def cleaned(node):
     return node
 
 
+def group_of(text):
+    """A subheader -> a group. One that says its own choice ("Numerical
+    Methods Requirement; choose one:") is that choice, under the words
+    before it."""
+    choice = choice_of(text)
+    if choice is None or choice.get("each") or choice.get("per_group") or choice["type"] == "all":
+        return Block(label=text)
+    label = re.split(r"(?i)\s*;\s*(?:choose|select|complete|take)\b", text)[0].strip(" :;")
+    choice = dict(choice)
+    if choice.get("notes") == without_footnote(text):
+        # (Keep the rest of the words, "a grade of C- or better is required", as notes.)
+        rest = re.split(r"(?i)\s*;\s*(?:choose|select|complete|take)\b[^;]*;?\s*", text, maxsplit=1)
+        choice["notes"] = rest[1].strip(" :") if len(rest) > 1 and rest[1].strip(" :") else None
+        if not choice["notes"]:
+            choice.pop("notes")
+    return Block(label=label or text, choice=choice)
+
+
 def sections_of(rows, catalog, prose, where):
     """The rows of one table -> [{"name", "requirement"}]."""
     sections = []
-    state = {"section": None, "groups": [], "group": None, "choice": None, "each": None}
+    # ("parent": a choice whose options are the indented groups below it,
+    # "outer": the group that choice is in.)
+    state = {"section": None, "groups": [], "group": None, "choice": None, "each": None,
+             "each_indented": False, "each_from": None, "parent": None, "outer": None}
 
     def add_text(block, words):
         """Words: a text node, kept for a hand translation (by its words and where it is)."""
@@ -395,13 +424,36 @@ def sections_of(rows, catalog, prose, where):
         if group is not None:
             node = group.node()
             if node is not None:
-                if state["each"] and group.label:
+                if state["each"] and group.label and group is not state["each_from"]:
                     # ("Choose one in each of the following five areas": this group is one of them.)
                     node = {"type": "choose", "count": state["each"], "label": group.label,
                             "items": node["items"] if node["type"] == "all" else [node]}
-                state["groups"].append(node)
+                parent = state["parent"]
+                if parent is not None:
+                    # (One of the indented groups a choice is made from.)
+                    per_group = parent.choice.get("per_group")
+                    if per_group and node["type"] == "all":
+                        node["type"], node["count"] = "choose", per_group
+                    parent.add(node)
+                else:
+                    state["groups"].append(node)
+
+    def close_parent():
+        """The end of a choice made of indented groups: the choice goes into
+        the group it was in."""
+        parent = state["parent"]
+        if parent is None:
+            return
+        close_group()
+        state["parent"] = None
+        state["group"] = state["outer"]
+        state["outer"] = None
+        node = parent.node()
+        if node is not None:
+            target().add(node)
 
     def close_section():
+        close_parent()
         close_group()
         groups = [g for g in (cleaned(g) for g in state["groups"]) if g is not None]
         state["groups"] = []
@@ -418,9 +470,26 @@ def sections_of(rows, catalog, prose, where):
             close_section()
             state["section"] = text
             continue
+        if state["parent"] is not None and not row["indent"]:
+            close_parent()
         if kind == "subheader":
-            close_group()
-            state["group"] = Block(label=text)
+            open_choice = state["choice"]
+            if row["indent"] and state["parent"] is None and open_choice is not None and \
+                    open_choice.choice and not open_choice.until_comment and \
+                    all(i["type"] == "text" for i in open_choice.items()):
+                # ("Choose a series:" over indented groups: each group is one option.)
+                state["choice"] = None
+                state["parent"] = open_choice
+                state["outer"] = state["group"]
+                state["group"] = None
+            else:
+                close_group()
+            if row["indent"] and state["each"]:
+                state["each_indented"] = True
+            elif not row["indent"] and state["each_indented"]:
+                # (The indented areas of "one in each of the following" have ended.)
+                state["each"], state["each_indented"] = None, False
+            state["group"] = group_of(text)
             continue
         # A row not indented ends a choice made of indented rows (a labeled
         # list ends at the next comment instead).
@@ -452,7 +521,8 @@ def sections_of(rows, catalog, prose, where):
         if choice:
             close_choice()
             if choice.get("each"):
-                state["each"] = choice["count"]
+                # (It applies to the groups after this row, not the one it is in.)
+                state["each"], state["each_from"] = choice["count"], state["group"]
                 continue
             state["choice"] = Block(choice=choice, indent=row["indent"])
             state["choice"].source = plain
@@ -585,6 +655,10 @@ def with_translations(node, catalog, hand, misses):
         for item in (with_translations(i, catalog, hand, misses) for i in node["items"]):
             if item.get("type") == "note":
                 notes.append(item["text"])
+            elif "items" in item and not item["items"]:
+                # (A group left with only notes: its notes move up a level.)
+                if item.get("notes"):
+                    notes.append(item["notes"])
             elif item.get("type") != "drop":
                 items.append(item)
         node["items"] = items
@@ -621,11 +695,20 @@ def narrative_of(parts):
 
 
 def labelled_node(node, label):
-    """The first node under `node` (itself included) whose label starts with `label`."""
-    if (node.get("label") or "").strip().lower().startswith(label.strip().lower()):
+    """The first node under `node` (itself included) whose label starts with
+    `label`; else the first whose label is the start of `label` up to a ";"
+    or ":" (a fix written for "Numerical Methods Requirement; choose one:"
+    finds the group now labeled "Numerical Methods Requirement")."""
+    return _labelled(node, label.strip().lower(), False) or _labelled(node, label.strip().lower(), True)
+
+
+def _labelled(node, wanted, shorter):
+    have = (node.get("label") or "").strip().lower()
+    if have and (wanted.startswith(have) and re.match(r"^\s*[;:]", wanted[len(have):] + ";") if shorter
+                 else have.startswith(wanted)):
         return node
     for item in node.get("items") or []:
-        found = labelled_node(item, label)
+        found = _labelled(item, wanted, shorter)
         if found is not None:
             return found
     return None
@@ -733,8 +816,17 @@ def main():
         result["sections"] = kept
         with_replacements(result, choices.get(file_stem), catalog)
         with_section_choices(result, choices.get(file_stem), catalog)
+        kept = []
         for section in result["sections"]:
-            without_text_ids(section["requirement"])
+            requirement = section["requirement"]
+            if "items" in requirement and not requirement["items"]:
+                # (A section left with only notes: they go to the program's notes.)
+                if requirement.get("notes"):
+                    result["narrative"].append(requirement["notes"])
+                continue
+            without_text_ids(requirement)
+            kept.append(section)
+        result["sections"] = kept
         result["courses"] = shared.course_summary(result)
         statuses = [c["status"] for c in result["courses"]]
         entry = {

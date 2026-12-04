@@ -15,7 +15,8 @@
   "Course(s) discontinued; see your advisor for course options.",
   "Course(s) discontinued; see your advisor for course options.",
   "Course(s) discontinued; see your advisor for course options.",
-  "Course(s) discontinued; see your advisor for course options."
+  "Course(s) discontinued; see your advisor for course options.",
+  "Students must choose courses in the Areas of Specialization that have not been taken in the Depth Subject Matter."
  ],
  "sections": [
   {
@@ -857,14 +858,6 @@
    }
   },
   {
-   "name": "Areas of Specialization",
-   "requirement": {
-    "type": "all",
-    "items": [],
-    "notes": "Students must choose courses in the Areas of Specialization that have not been taken in the Depth Subject Matter."
-   }
-  },
-  {
    "name": "Specialization (choose one)",
    "requirement": {
     "type": "choose",
@@ -893,7 +886,8 @@
           ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -909,7 +903,8 @@
           "label": "Choose one"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -957,7 +952,7 @@
             "status": "active"
            }
           ],
-          "label": "Choose one:"
+          "label": "Choose one"
          }
         ],
         "label": "Environmental Science & Policy"

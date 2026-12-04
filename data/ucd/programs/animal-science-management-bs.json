@@ -206,7 +206,12 @@
           "type": "course",
           "code": "BIO 001L",
           "status": "active"
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
          {
           "type": "course",
           "code": "BIO 002",
@@ -216,13 +221,13 @@
           "type": "course",
           "code": "BIO 002L",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIO 003",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "status": "active"
        },
        {
         "type": "all",
@@ -245,7 +250,7 @@
         ]
        }
       ],
-      "label": "Biological Science; choose one series:"
+      "label": "Biological Science"
      },
      {
       "type": "all",
@@ -376,7 +381,8 @@
       "label": "Management"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "all",
@@ -464,7 +470,7 @@
         ]
        }
       ],
-      "label": "Mathematics; choose a series:"
+      "label": "Mathematics"
      }
     ]
    }

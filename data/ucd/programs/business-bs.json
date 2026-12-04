@@ -412,20 +412,9 @@
       ],
       "label": "Core Courses",
       "notes": "All required core courses must be taken for a letter grade with at least a grade of C-. All core courses must be taken at UC Davis."
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "notes": "Choose one or two areas of specialization from the following options: Accounting Finance Marketing & Business Analytics Strategy & Management All specialization courses must be taken for letter grade.",
-        "items": []
-       }
-      ],
-      "label": "Specialization Area"
      }
-    ]
+    ],
+    "notes": "Choose one or two areas of specialization from the following options: Accounting Finance Marketing & Business Analytics Strategy & Management All specialization courses must be taken for letter grade."
    }
   },
   {
@@ -468,7 +457,8 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 4,
       "items": [
        {
         "type": "course",
@@ -522,7 +512,7 @@
         "status": "active"
        }
       ],
-      "label": "Choose four:"
+      "label": "Choose four"
      }
     ]
    }
@@ -533,7 +523,8 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 4,
       "items": [
        {
         "type": "course",
@@ -577,7 +568,7 @@
         ]
        }
       ],
-      "label": "Choose four:"
+      "label": "Choose four"
      }
     ]
    }
@@ -588,7 +579,8 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 4,
       "items": [
        {
         "type": "course",
@@ -637,7 +629,7 @@
         "status": "active"
        }
       ],
-      "label": "Choose four:"
+      "label": "Choose four"
      }
     ]
    }

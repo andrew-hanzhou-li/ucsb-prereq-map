@@ -166,7 +166,7 @@
         ]
        }
       ],
-      "label": "Choose a series:"
+      "label": "Choose a series"
      },
      {
       "type": "choose",
@@ -1042,7 +1042,8 @@
         "type": "all",
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 3,
           "items": [
            {
             "type": "course",
@@ -1090,10 +1091,11 @@
             "status": "active"
            }
           ],
-          "label": "Choose at least three of the following:"
+          "label": "Choose at least three of the following"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -1106,7 +1108,7 @@
             "status": "active"
            }
           ],
-          "label": "Choose one:"
+          "label": "Choose one"
          }
         ],
         "label": "Depth"

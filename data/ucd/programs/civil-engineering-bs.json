@@ -289,7 +289,9 @@
       "label": "Engineering"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "notes": "a grade of C- or better is required",
       "items": [
        {
         "type": "course",
@@ -365,7 +367,7 @@
         ]
        }
       ],
-      "label": "Lower Division Composition/Writing; choose one; a grade of C- or better is required:"
+      "label": "Lower Division Composition/Writing"
      }
     ]
    }
@@ -462,7 +464,8 @@
       "label": "Civil Engineering"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "course",
@@ -485,16 +488,135 @@
         "status": "active"
        }
       ],
-      "label": "Numerical Methods Requirement; choose one:"
+      "label": "Numerical Methods Requirement"
      },
      {
       "type": "all",
       "items": [
        {
         "type": "choose",
-        "count": 1,
+        "count": 5,
         "notes": "Choose one course from five of the following group options: To satisfy Geotechnical & Water Resources breadth area groups, both lecture and lab courses must be completed.",
-        "items": []
+        "items": [
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 137",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 153",
+            "status": "active"
+           }
+          ],
+          "label": "Construction Engineering & Management",
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 140A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 140B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 149N",
+            "status": "active"
+           }
+          ],
+          "label": "Environment",
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 171",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 171L",
+            "status": "active"
+           }
+          ],
+          "label": "Geotechnical",
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 130",
+            "status": "active"
+           }
+          ],
+          "label": "Structures",
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "ECI 161",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECI 162",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECI 163",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECI 165",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "label": "Transportation",
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECI 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECI 141L",
+            "status": "active"
+           }
+          ],
+          "label": "Water Resources",
+          "count": 1
+         }
+        ]
        }
       ],
       "label": "Civil & Environmental Engineering Breadth"
@@ -503,125 +625,11 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "ECI 137",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 153",
-        "status": "active"
-       }
-      ],
-      "label": "Construction Engineering & Management"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 140A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 140B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 149N",
-        "status": "active"
-       }
-      ],
-      "label": "Environment"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 171L",
-        "status": "active"
-       }
-      ],
-      "label": "Geotechnical"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 130",
-        "status": "active"
-       }
-      ],
-      "label": "Structures"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
         "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ECI 161",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECI 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECI 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECI 165",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "label": "Transportation"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 141L",
-        "status": "active"
-       }
-      ],
-      "label": "Water Resources"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
         "count": 2,
-        "notes": "Choose two courses from each of two of the group options",
-        "type": "choose",
+        "notes": "Choose two courses from two of the following group options selected from Civil & Environmental Engineering Breadth:",
         "items": [
          {
-          "count": 2,
-          "label": "Construction Engineering & Management",
           "type": "choose",
           "items": [
            {
@@ -664,11 +672,11 @@
             "code": "ECI 183",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Construction Engineering & Management",
+          "count": 2
          },
          {
-          "count": 2,
-          "label": "Environment",
           "type": "choose",
           "items": [
            {
@@ -686,11 +694,11 @@
             "code": "ECI 149N",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Environment",
+          "count": 2
          },
          {
-          "count": 2,
-          "label": "Geotechnical",
           "type": "choose",
           "items": [
            {
@@ -713,11 +721,11 @@
             "code": "ECI 179",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Geotechnical",
+          "count": 2
          },
          {
-          "count": 2,
-          "label": "Structures",
           "type": "choose",
           "items": [
            {
@@ -747,14 +755,19 @@
            },
            {
             "type": "course",
+            "code": "ECI 136",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
             "code": "ECI 138",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Structures",
+          "count": 2
          },
          {
-          "count": 2,
-          "label": "Transportation",
           "type": "choose",
           "items": [
            {
@@ -787,11 +800,11 @@
             "code": "ECI 179",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Transportation",
+          "count": 2
          },
          {
-          "count": 2,
-          "label": "Water Resources",
           "type": "choose",
           "items": [
            {
@@ -819,7 +832,9 @@
             "code": "ECI 155",
             "status": "active"
            }
-          ]
+          ],
+          "label": "Water Resources",
+          "count": 2
          }
         ]
        }
@@ -830,218 +845,11 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "ECI 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 137",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 179",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 181",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 183",
-        "status": "active"
-       }
-      ],
-      "label": "Construction Engineering & Management"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 140B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 140CN",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 149N",
-        "status": "active"
-       }
-      ],
-      "label": "Environment"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 175",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 179",
-        "status": "active"
-       }
-      ],
-      "label": "Geotechnical"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 133",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 136",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "ECI 138",
-        "status": "active"
-       }
-      ],
-      "label": "Structures"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 164",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 179",
-        "status": "active"
-       }
-      ],
-      "label": "Transportation"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ECI 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 146",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECI 155",
-        "status": "active"
-       }
-      ],
-      "label": "Water Resources"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
         "text": "Civil & Environmental Engineering electives may include any upper division, letter-graded Civil & Environmental Engineering courses; e.g., not already used towards the ECI breadth, ECI depth, and Numerical Methods requirements.",
         "type": "text"
        }
       ],
       "label": "Civil & Environmental Engineering Electives 2"
-     },
-     {
-      "type": "all",
-      "items": [],
-      "label": "Civil Engineering Competency Requirement",
-      "notes": "No additional units are necessary as students can count these as competency and another major requirement."
      },
      {
       "type": "choose",
@@ -1084,10 +892,11 @@
         ]
        }
       ],
-      "label": "Material Science Competency; complete one of the following options:"
+      "label": "Material Science Competency"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "course",
@@ -1120,10 +929,11 @@
         "status": "active"
        }
       ],
-      "label": "Design Competency; complete one of the following courses:"
+      "label": "Design Competency"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "course",
@@ -1162,9 +972,10 @@
         "notes": "ECI 191C : CEE Career Development Seminar; 10 weeks, 1 unit"
        }
       ],
-      "label": "Career Development Competency; complete one of the following:"
+      "label": "Career Development Competency"
      }
-    ]
+    ],
+    "notes": "No additional units are necessary as students can count these as competency and another major requirement."
    }
   },
   {

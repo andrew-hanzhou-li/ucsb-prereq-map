@@ -59,7 +59,12 @@
           "type": "course",
           "code": "BIO 001L",
           "status": "active"
-         },
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
          {
           "type": "course",
           "code": "BIO 002",
@@ -69,13 +74,13 @@
           "type": "course",
           "code": "BIO 002L",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIO 003",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "status": "active"
        },
        {
         "type": "all",
@@ -98,7 +103,7 @@
         ]
        }
       ],
-      "label": "Biological Sciences; choose a series:"
+      "label": "Biological Sciences"
      },
      {
       "type": "all",
@@ -195,7 +200,8 @@
       "label": "Calculus"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "choose",
@@ -229,7 +235,7 @@
         "status": "active"
        }
       ],
-      "label": "Statistics; choose one:"
+      "label": "Statistics"
      }
     ]
    }
@@ -386,7 +392,8 @@
       "label": "Global Disease Biology"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 2,
       "items": [
        {
         "type": "course",
@@ -435,7 +442,7 @@
         ]
        }
       ],
-      "label": "Pathogen/Disease Courses; choose two:"
+      "label": "Pathogen/Disease Courses"
      }
     ]
    }
