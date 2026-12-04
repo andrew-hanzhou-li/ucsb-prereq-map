@@ -329,8 +329,7 @@
       ]
      },
      {
-      "type": "units",
-      "units": 32,
+      "type": "choose",
       "label": "Upper Division Electives",
       "limits": [
        {
@@ -402,6 +401,8 @@
        }
       ],
       "notes": "At least eight courses and a minimum of 32 units: two Core Electives (EEC 110B, 130B, 140B, 180, EEC 151 or 157A (only one of these two), EEC 160); at least two Design Electives with Laboratory; at least one Senior Design Project (both A and B of a pair; senior design courses also count as Design Electives with Laboratory); remaining electives any letter-graded upper division ECE course not used elsewhere or ECS 150, 152B, 163, 175, 171, 177, 178. At most one course may count in both the Core and Design Laboratory lists. Units beyond 32 count toward Technical Electives. Senior Design pairs: 134A/B, 136A/B, 174AY/BY, 175A/B, 181A/B, 193A/B, 195A/B.",
+      "count": 8,
+      "min_units": 32,
       "items": [
        {
         "type": "course",
@@ -2843,7 +2844,7 @@
  ],
  "overrides_applied": [
   "The page says 'Choose one' (3 units): ENG 160/PHY 160 (discontinued) or ENG 190; the file required both.",
-  "The page says 'Choose at least eight courses for a minimum of 32 units' (two core, two design lab, one senior design project, rest ECE or listed ECS); the file kept only a text note and required whole lists in separate sections.",
+  "The page says 'Choose at least eight courses for a minimum of 32 units' (two core, two design lab, one senior design project, rest ECE or listed ECS); the node now needs eight courses totaling 32 units, not just 32 units, so seven 5-unit courses no longer look complete.",
   "The page says 'Choose 9 units' and that units in excess of 32 upper division elective units count toward Technical Electives, with a footnote allowing 'any upper division engineering course not used in satisfaction of core degree requirements'; the file counted no engineering courses at all."
  ],
  "courses": [

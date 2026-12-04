@@ -146,433 +146,903 @@
   {
    "name": "Depth Subject Matter",
    "requirement": {
-    "type": "choose",
-    "count": 4,
-    "label": "Four additional courses",
-    "min_units": 16,
-    "notes": "Choose four additional courses, chosen from the lists above, for a total of at least 16 units. A given course can only fulfill one requirement.",
+    "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "CDM 150",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 151",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CTS 150",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "FMS 127",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ART 114A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ART 114B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ART 114C",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ART 117",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 100",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 103",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 104",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 105",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 107",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 108",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 111",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 112",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 113",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 116",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 117",
-      "status": "inactive"
-     },
-     {
       "type": "choose",
       "count": 1,
+      "label": "Choose one (4-5 units)",
       "items": [
        {
         "type": "course",
-        "code": "CDM 121",
+        "code": "CDM 150",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 151",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CDM 121V",
+        "code": "CTS 150",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "FMS 127",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "units",
+      "units": 8,
+      "label": "Choose two or more for a total of 8 units",
+      "items": [
+       {
+        "type": "course",
+        "code": "ART 114A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 114B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 114C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 108",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 112",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 116",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 117",
+        "status": "inactive"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 121V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 122V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 124E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 175",
         "status": "active"
        }
       ]
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 2,
+      "label": "Choose two for a total of 8 units",
       "items": [
        {
         "type": "course",
-        "code": "CDM 122",
+        "code": "CDM 151",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CDM 122V",
+        "code": "CDM 156",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 155",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 160",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 162",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 163V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 165A",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165AS",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165B",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165C",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165D",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165F",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165G",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165H",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165I",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165K",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165O",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165P",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 146A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 127",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 176A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 155",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "TCS 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 159",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
      {
-      "type": "course",
-      "code": "CDM 123",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 125",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 130",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 131",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 135",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 136",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 137",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 172",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 174",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 175",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 173",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 177",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 178",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 192",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 198",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 199",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CTS 116",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CTS 124E",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "TCS 112",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "TCS 175",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 156",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 155",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 158",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 160",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 162",
-      "status": "active"
-     },
-     {
       "type": "choose",
-      "count": 1,
+      "count": 4,
+      "min_units": 16,
+      "label": "Four additional courses",
+      "notes": "Choose four additional courses, chosen from the lists above, for a total of at least 16 units. A given course can only fulfill one requirement.",
       "items": [
        {
         "type": "course",
-        "code": "CDM 163",
+        "code": "CDM 150",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 151",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CDM 163V",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "CDM 165A",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165AS",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165B",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165C",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165D",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165E",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165F",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165G",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165H",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165I",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165K",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165O",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 165P",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "CDM 166",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 167",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 171",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 189",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CDM 190",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHN 101",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CTS 146A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 120",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 121",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 121S",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 129",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 142",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "FMS 176A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "TCS 155",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+        "code": "CTS 150",
+        "status": "inactive"
+       },
        {
         "type": "course",
-        "code": "TCS 159",
+        "code": "FMS 127",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CDM 159",
+        "code": "ART 114A",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 114B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 114C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 108",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 112",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 116",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 117",
+        "status": "inactive"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 121V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 122V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 173",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 124E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 155",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 160",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 162",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CDM 163",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 163V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CDM 165A",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165AS",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165B",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165C",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165D",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165F",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165G",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165H",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165I",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165K",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165O",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 165P",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "CDM 166",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CTS 146A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 121S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 129",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "FMS 176A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "TCS 155",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "TCS 159",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CDM 159",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
@@ -581,7 +1051,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose four additional courses, chosen from the lists above, for a total of at least 16 units' (depth subtotal 36-37 = 4-5 + 8 + 8 + 16); the file kept it as uncounted text, so the planner would show the depth section finished 16 units early."
+  "The page's depth requirement is four groups: 'Choose one' (4-5 units), 'Choose two or more for a total of 8 units', 'Choose two for a total of 8 units', and 'Choose four additional courses ... at least 16 units' (subtotal 36-37); the file kept only the last group, so it showed depth done after 4 courses."
  ],
  "courses": [
   {

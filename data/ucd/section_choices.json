@@ -13921,10 +13921,10 @@
       ],
       "units": 20,
       "label": "Upper division Art Studio courses in two of the following areas",
-      "notes": "Area 1 Painting, Drawing, Printmaking; Area 2 Sculpture & Ceramic Sculpture; Area 3 Photography & Video; Area 4 Interdisciplinary. Courses must come from two of the four areas. (Area limits assume 4-unit courses: at most four courses from one area, so 20 units cannot come from a single area.)",
+      "notes": "Area 1 Painting, Drawing, Printmaking; Area 2 Sculpture & Ceramic Sculpture; Area 3 Photography & Video; Area 4 Interdisciplinary. Courses must come from two of the four areas. (Most courses are 5 units, so at most three courses from one area are counted: 20 units cannot come from a single area.)",
       "limits": [
        {
-        "most": 4,
+        "most": 3,
         "codes": [
          "ART 101A",
          "ART 101B",
@@ -13948,7 +13948,7 @@
         ]
        },
        {
-        "most": 4,
+        "most": 3,
         "codes": [
          "ART 142A",
          "ART 142B",
@@ -13966,7 +13966,7 @@
         ]
        },
        {
-        "most": 4,
+        "most": 3,
         "codes": [
          "ART 110A",
          "ART 110B",
@@ -13982,7 +13982,7 @@
         ]
        },
        {
-        "most": 4,
+        "most": 3,
         "codes": [
          "ART 113",
          "ART 138",
@@ -13993,7 +13993,7 @@
        }
       ]
      },
-     "why": "The page says 'Upper division Art Studio courses in two of the following areas' (20 units); the file's flat list let all 20 units come from one area, so cap each area at four courses (4 units each)."
+     "why": "The page says 'Upper division Art Studio courses in two of the following areas' (20 units); almost all of these courses are 5 units, so a cap of four per area still allowed all 20 units from one area; cap at three."
     }
    ]
   },
@@ -29059,6 +29059,81 @@
       ]
      },
      "why": "The page lists CHE 002A & 002B, then AND CHE 008A & 008B, OR CHE 118A & 118B (16-18 units): the 002 series is required plus one organic series; the outline allowed any two of the three pairs."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "label": "Biology",
+     "node": {
+      "type": "all",
+      "label": "Biology",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 101"
+         },
+         {
+          "type": "course",
+          "code": "BIS 101V"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANG 107"
+       },
+       {
+        "type": "course",
+        "code": "ABI 102"
+       },
+       {
+        "type": "course",
+        "code": "ABI 103"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 100"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101"
+         },
+         {
+          "type": "course",
+          "code": "NPB 101V"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANS 104"
+       },
+       {
+        "type": "course",
+        "code": "ANS 150"
+       },
+       {
+        "type": "course",
+        "code": "ANS 170"
+       },
+       {
+        "type": "course",
+        "code": "NUT 115"
+       },
+       {
+        "type": "course",
+        "code": "NUT 141"
+       }
+      ]
+     },
+     "why": "The page lists one physiology row (NPB 101, then 'ANS 100 or NPB 101 or NPB 101V') and the Biology subtotal is 44 units, which equals these courses with ONE physiology course (5 units); the file required NPB 101 plus another physiology course (49 units)."
     }
    ]
   },
@@ -46882,8 +46957,7 @@
      "section": "Upper Division Required Courses",
      "label": "Upper Division Electives",
      "node": {
-      "type": "units",
-      "units": 32,
+      "type": "choose",
       "items": [
        {
         "type": "any",
@@ -46989,9 +47063,11 @@
         ]
        }
       ],
-      "notes": "At least eight courses and a minimum of 32 units: two Core Electives (EEC 110B, 130B, 140B, 180, EEC 151 or 157A (only one of these two), EEC 160); at least two Design Electives with Laboratory; at least one Senior Design Project (both A and B of a pair; senior design courses also count as Design Electives with Laboratory); remaining electives any letter-graded upper division ECE course not used elsewhere or ECS 150, 152B, 163, 175, 171, 177, 178. At most one course may count in both the Core and Design Laboratory lists. Units beyond 32 count toward Technical Electives. Senior Design pairs: 134A/B, 136A/B, 174AY/BY, 175A/B, 181A/B, 193A/B, 195A/B."
+      "notes": "At least eight courses and a minimum of 32 units: two Core Electives (EEC 110B, 130B, 140B, 180, EEC 151 or 157A (only one of these two), EEC 160); at least two Design Electives with Laboratory; at least one Senior Design Project (both A and B of a pair; senior design courses also count as Design Electives with Laboratory); remaining electives any letter-graded upper division ECE course not used elsewhere or ECS 150, 152B, 163, 175, 171, 177, 178. At most one course may count in both the Core and Design Laboratory lists. Units beyond 32 count toward Technical Electives. Senior Design pairs: 134A/B, 136A/B, 174AY/BY, 175A/B, 181A/B, 193A/B, 195A/B.",
+      "count": 8,
+      "min_units": 32
      },
-     "why": "The page says 'Choose at least eight courses for a minimum of 32 units' (two core, two design lab, one senior design project, rest ECE or listed ECS); the file kept only a text note and required whole lists in separate sections."
+     "why": "The page says 'Choose at least eight courses for a minimum of 32 units' (two core, two design lab, one senior design project, rest ECE or listed ECS); the node now needs eight courses totaling 32 units, not just 32 units, so seven 5-unit courses no longer look complete."
     },
     {
      "section": "Upper Division Required Courses",
@@ -56869,359 +56945,745 @@
     {
      "section": "Depth Subject Matter",
      "node": {
-      "type": "choose",
-      "count": 4,
+      "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "CDM 150"
-       },
-       {
-        "type": "course",
-        "code": "CDM 151"
-       },
-       {
-        "type": "course",
-        "code": "CTS 150"
-       },
-       {
-        "type": "course",
-        "code": "FMS 127"
-       },
-       {
-        "type": "course",
-        "code": "ART 114A"
-       },
-       {
-        "type": "course",
-        "code": "ART 114B"
-       },
-       {
-        "type": "course",
-        "code": "ART 114C"
-       },
-       {
-        "type": "course",
-        "code": "ART 117"
-       },
-       {
-        "type": "course",
-        "code": "CDM 100"
-       },
-       {
-        "type": "course",
-        "code": "CDM 101"
-       },
-       {
-        "type": "course",
-        "code": "CDM 103"
-       },
-       {
-        "type": "course",
-        "code": "CDM 104"
-       },
-       {
-        "type": "course",
-        "code": "CDM 105"
-       },
-       {
-        "type": "course",
-        "code": "CDM 107"
-       },
-       {
-        "type": "course",
-        "code": "CDM 108"
-       },
-       {
-        "type": "course",
-        "code": "CDM 111"
-       },
-       {
-        "type": "course",
-        "code": "CDM 112"
-       },
-       {
-        "type": "course",
-        "code": "CDM 113"
-       },
-       {
-        "type": "course",
-        "code": "CDM 116"
-       },
-       {
-        "type": "course",
-        "code": "CDM 117"
-       },
-       {
         "type": "choose",
         "count": 1,
+        "label": "Choose one (4-5 units)",
         "items": [
          {
           "type": "course",
-          "code": "CDM 121"
+          "code": "CDM 150"
          },
          {
           "type": "course",
-          "code": "CDM 121V"
+          "code": "CDM 151"
+         },
+         {
+          "type": "course",
+          "code": "CTS 150"
+         },
+         {
+          "type": "course",
+          "code": "FMS 127"
+         }
+        ]
+       },
+       {
+        "type": "units",
+        "units": 8,
+        "label": "Choose two or more for a total of 8 units",
+        "items": [
+         {
+          "type": "course",
+          "code": "ART 114A"
+         },
+         {
+          "type": "course",
+          "code": "ART 114B"
+         },
+         {
+          "type": "course",
+          "code": "ART 114C"
+         },
+         {
+          "type": "course",
+          "code": "ART 117"
+         },
+         {
+          "type": "course",
+          "code": "CDM 100"
+         },
+         {
+          "type": "course",
+          "code": "CDM 101"
+         },
+         {
+          "type": "course",
+          "code": "CDM 103"
+         },
+         {
+          "type": "course",
+          "code": "CDM 104"
+         },
+         {
+          "type": "course",
+          "code": "CDM 105"
+         },
+         {
+          "type": "course",
+          "code": "CDM 107"
+         },
+         {
+          "type": "course",
+          "code": "CDM 108"
+         },
+         {
+          "type": "course",
+          "code": "CDM 111"
+         },
+         {
+          "type": "course",
+          "code": "CDM 112"
+         },
+         {
+          "type": "course",
+          "code": "CDM 113"
+         },
+         {
+          "type": "course",
+          "code": "CDM 116"
+         },
+         {
+          "type": "course",
+          "code": "CDM 117"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 121"
+           },
+           {
+            "type": "course",
+            "code": "CDM 121V"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 122"
+           },
+           {
+            "type": "course",
+            "code": "CDM 122V"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CDM 123"
+         },
+         {
+          "type": "course",
+          "code": "CDM 125"
+         },
+         {
+          "type": "course",
+          "code": "CDM 130"
+         },
+         {
+          "type": "course",
+          "code": "CDM 131"
+         },
+         {
+          "type": "course",
+          "code": "CDM 135"
+         },
+         {
+          "type": "course",
+          "code": "CDM 136"
+         },
+         {
+          "type": "course",
+          "code": "CDM 137"
+         },
+         {
+          "type": "course",
+          "code": "CDM 172"
+         },
+         {
+          "type": "course",
+          "code": "CDM 174"
+         },
+         {
+          "type": "course",
+          "code": "CDM 175"
+         },
+         {
+          "type": "course",
+          "code": "CDM 173"
+         },
+         {
+          "type": "course",
+          "code": "CDM 177"
+         },
+         {
+          "type": "course",
+          "code": "CDM 178"
+         },
+         {
+          "type": "course",
+          "code": "CDM 192"
+         },
+         {
+          "type": "course",
+          "code": "CDM 198"
+         },
+         {
+          "type": "course",
+          "code": "CDM 199"
+         },
+         {
+          "type": "course",
+          "code": "CTS 116"
+         },
+         {
+          "type": "course",
+          "code": "CTS 124E"
+         },
+         {
+          "type": "course",
+          "code": "TCS 112"
+         },
+         {
+          "type": "course",
+          "code": "TCS 175"
          }
         ]
        },
        {
         "type": "choose",
-        "count": 1,
+        "count": 2,
+        "label": "Choose two for a total of 8 units",
         "items": [
          {
           "type": "course",
-          "code": "CDM 122"
+          "code": "CDM 151"
          },
          {
           "type": "course",
-          "code": "CDM 122V"
+          "code": "CDM 156"
+         },
+         {
+          "type": "course",
+          "code": "CDM 155"
+         },
+         {
+          "type": "course",
+          "code": "CDM 158"
+         },
+         {
+          "type": "course",
+          "code": "CDM 160"
+         },
+         {
+          "type": "course",
+          "code": "CDM 162"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 163"
+           },
+           {
+            "type": "course",
+            "code": "CDM 163V"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CDM 165A"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165AS"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165B"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165C"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165D"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165E"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165F"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165G"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165H"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165I"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165K"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165O"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165P"
+         },
+         {
+          "type": "course",
+          "code": "CDM 166"
+         },
+         {
+          "type": "course",
+          "code": "CDM 167"
+         },
+         {
+          "type": "course",
+          "code": "CDM 171"
+         },
+         {
+          "type": "course",
+          "code": "CDM 172"
+         },
+         {
+          "type": "course",
+          "code": "CDM 189"
+         },
+         {
+          "type": "course",
+          "code": "CDM 190"
+         },
+         {
+          "type": "course",
+          "code": "CDM 198"
+         },
+         {
+          "type": "course",
+          "code": "CHN 101"
+         },
+         {
+          "type": "course",
+          "code": "CTS 146A"
+         },
+         {
+          "type": "course",
+          "code": "FMS 120"
+         },
+         {
+          "type": "course",
+          "code": "FMS 121"
+         },
+         {
+          "type": "course",
+          "code": "FMS 121S"
+         },
+         {
+          "type": "course",
+          "code": "FMS 127"
+         },
+         {
+          "type": "course",
+          "code": "FMS 129"
+         },
+         {
+          "type": "course",
+          "code": "FMS 142"
+         },
+         {
+          "type": "course",
+          "code": "FMS 176A"
+         },
+         {
+          "type": "course",
+          "code": "TCS 155"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "TCS 159"
+           },
+           {
+            "type": "course",
+            "code": "CDM 159"
+           }
+          ]
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "CDM 123"
-       },
-       {
-        "type": "course",
-        "code": "CDM 125"
-       },
-       {
-        "type": "course",
-        "code": "CDM 130"
-       },
-       {
-        "type": "course",
-        "code": "CDM 131"
-       },
-       {
-        "type": "course",
-        "code": "CDM 135"
-       },
-       {
-        "type": "course",
-        "code": "CDM 136"
-       },
-       {
-        "type": "course",
-        "code": "CDM 137"
-       },
-       {
-        "type": "course",
-        "code": "CDM 172"
-       },
-       {
-        "type": "course",
-        "code": "CDM 174"
-       },
-       {
-        "type": "course",
-        "code": "CDM 175"
-       },
-       {
-        "type": "course",
-        "code": "CDM 173"
-       },
-       {
-        "type": "course",
-        "code": "CDM 177"
-       },
-       {
-        "type": "course",
-        "code": "CDM 178"
-       },
-       {
-        "type": "course",
-        "code": "CDM 192"
-       },
-       {
-        "type": "course",
-        "code": "CDM 198"
-       },
-       {
-        "type": "course",
-        "code": "CDM 199"
-       },
-       {
-        "type": "course",
-        "code": "CTS 116"
-       },
-       {
-        "type": "course",
-        "code": "CTS 124E"
-       },
-       {
-        "type": "course",
-        "code": "TCS 112"
-       },
-       {
-        "type": "course",
-        "code": "TCS 175"
-       },
-       {
-        "type": "course",
-        "code": "CDM 156"
-       },
-       {
-        "type": "course",
-        "code": "CDM 155"
-       },
-       {
-        "type": "course",
-        "code": "CDM 158"
-       },
-       {
-        "type": "course",
-        "code": "CDM 160"
-       },
-       {
-        "type": "course",
-        "code": "CDM 162"
        },
        {
         "type": "choose",
-        "count": 1,
+        "count": 4,
+        "min_units": 16,
+        "label": "Four additional courses",
         "items": [
          {
           "type": "course",
-          "code": "CDM 163"
+          "code": "CDM 150"
          },
          {
           "type": "course",
-          "code": "CDM 163V"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "CDM 165A"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165AS"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165B"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165C"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165D"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165E"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165F"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165G"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165H"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165I"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165K"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165O"
-       },
-       {
-        "type": "course",
-        "code": "CDM 165P"
-       },
-       {
-        "type": "course",
-        "code": "CDM 166"
-       },
-       {
-        "type": "course",
-        "code": "CDM 167"
-       },
-       {
-        "type": "course",
-        "code": "CDM 171"
-       },
-       {
-        "type": "course",
-        "code": "CDM 189"
-       },
-       {
-        "type": "course",
-        "code": "CDM 190"
-       },
-       {
-        "type": "course",
-        "code": "CHN 101"
-       },
-       {
-        "type": "course",
-        "code": "CTS 146A"
-       },
-       {
-        "type": "course",
-        "code": "FMS 120"
-       },
-       {
-        "type": "course",
-        "code": "FMS 121"
-       },
-       {
-        "type": "course",
-        "code": "FMS 121S"
-       },
-       {
-        "type": "course",
-        "code": "FMS 129"
-       },
-       {
-        "type": "course",
-        "code": "FMS 142"
-       },
-       {
-        "type": "course",
-        "code": "FMS 176A"
-       },
-       {
-        "type": "course",
-        "code": "TCS 155"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "TCS 159"
+          "code": "CDM 151"
          },
          {
           "type": "course",
-          "code": "CDM 159"
+          "code": "CTS 150"
+         },
+         {
+          "type": "course",
+          "code": "FMS 127"
+         },
+         {
+          "type": "course",
+          "code": "ART 114A"
+         },
+         {
+          "type": "course",
+          "code": "ART 114B"
+         },
+         {
+          "type": "course",
+          "code": "ART 114C"
+         },
+         {
+          "type": "course",
+          "code": "ART 117"
+         },
+         {
+          "type": "course",
+          "code": "CDM 100"
+         },
+         {
+          "type": "course",
+          "code": "CDM 101"
+         },
+         {
+          "type": "course",
+          "code": "CDM 103"
+         },
+         {
+          "type": "course",
+          "code": "CDM 104"
+         },
+         {
+          "type": "course",
+          "code": "CDM 105"
+         },
+         {
+          "type": "course",
+          "code": "CDM 107"
+         },
+         {
+          "type": "course",
+          "code": "CDM 108"
+         },
+         {
+          "type": "course",
+          "code": "CDM 111"
+         },
+         {
+          "type": "course",
+          "code": "CDM 112"
+         },
+         {
+          "type": "course",
+          "code": "CDM 113"
+         },
+         {
+          "type": "course",
+          "code": "CDM 116"
+         },
+         {
+          "type": "course",
+          "code": "CDM 117"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 121"
+           },
+           {
+            "type": "course",
+            "code": "CDM 121V"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 122"
+           },
+           {
+            "type": "course",
+            "code": "CDM 122V"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CDM 123"
+         },
+         {
+          "type": "course",
+          "code": "CDM 125"
+         },
+         {
+          "type": "course",
+          "code": "CDM 130"
+         },
+         {
+          "type": "course",
+          "code": "CDM 131"
+         },
+         {
+          "type": "course",
+          "code": "CDM 135"
+         },
+         {
+          "type": "course",
+          "code": "CDM 136"
+         },
+         {
+          "type": "course",
+          "code": "CDM 137"
+         },
+         {
+          "type": "course",
+          "code": "CDM 172"
+         },
+         {
+          "type": "course",
+          "code": "CDM 174"
+         },
+         {
+          "type": "course",
+          "code": "CDM 175"
+         },
+         {
+          "type": "course",
+          "code": "CDM 173"
+         },
+         {
+          "type": "course",
+          "code": "CDM 177"
+         },
+         {
+          "type": "course",
+          "code": "CDM 178"
+         },
+         {
+          "type": "course",
+          "code": "CDM 192"
+         },
+         {
+          "type": "course",
+          "code": "CDM 198"
+         },
+         {
+          "type": "course",
+          "code": "CDM 199"
+         },
+         {
+          "type": "course",
+          "code": "CTS 116"
+         },
+         {
+          "type": "course",
+          "code": "CTS 124E"
+         },
+         {
+          "type": "course",
+          "code": "TCS 112"
+         },
+         {
+          "type": "course",
+          "code": "TCS 175"
+         },
+         {
+          "type": "course",
+          "code": "CDM 156"
+         },
+         {
+          "type": "course",
+          "code": "CDM 155"
+         },
+         {
+          "type": "course",
+          "code": "CDM 158"
+         },
+         {
+          "type": "course",
+          "code": "CDM 160"
+         },
+         {
+          "type": "course",
+          "code": "CDM 162"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "CDM 163"
+           },
+           {
+            "type": "course",
+            "code": "CDM 163V"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CDM 165A"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165AS"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165B"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165C"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165D"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165E"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165F"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165G"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165H"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165I"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165K"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165O"
+         },
+         {
+          "type": "course",
+          "code": "CDM 165P"
+         },
+         {
+          "type": "course",
+          "code": "CDM 166"
+         },
+         {
+          "type": "course",
+          "code": "CDM 167"
+         },
+         {
+          "type": "course",
+          "code": "CDM 171"
+         },
+         {
+          "type": "course",
+          "code": "CDM 189"
+         },
+         {
+          "type": "course",
+          "code": "CDM 190"
+         },
+         {
+          "type": "course",
+          "code": "CHN 101"
+         },
+         {
+          "type": "course",
+          "code": "CTS 146A"
+         },
+         {
+          "type": "course",
+          "code": "FMS 120"
+         },
+         {
+          "type": "course",
+          "code": "FMS 121"
+         },
+         {
+          "type": "course",
+          "code": "FMS 121S"
+         },
+         {
+          "type": "course",
+          "code": "FMS 129"
+         },
+         {
+          "type": "course",
+          "code": "FMS 142"
+         },
+         {
+          "type": "course",
+          "code": "FMS 176A"
+         },
+         {
+          "type": "course",
+          "code": "TCS 155"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "TCS 159"
+           },
+           {
+            "type": "course",
+            "code": "CDM 159"
+           }
+          ]
          }
-        ]
+        ],
+        "notes": "Choose four additional courses, chosen from the lists above, for a total of at least 16 units. A given course can only fulfill one requirement."
        }
-      ],
-      "label": "Four additional courses",
-      "min_units": 16,
-      "notes": "Choose four additional courses, chosen from the lists above, for a total of at least 16 units. A given course can only fulfill one requirement."
+      ]
      },
-     "why": "The page says 'Choose four additional courses, chosen from the lists above, for a total of at least 16 units' (depth subtotal 36-37 = 4-5 + 8 + 8 + 16); the file kept it as uncounted text, so the planner would show the depth section finished 16 units early."
+     "why": "The page's depth requirement is four groups: 'Choose one' (4-5 units), 'Choose two or more for a total of 8 units', 'Choose two for a total of 8 units', and 'Choose four additional courses ... at least 16 units' (subtotal 36-37); the file kept only the last group, so it showed depth done after 4 courses."
     }
    ]
   },
