@@ -1,0 +1,2113 @@
+{
+ "about": [
+  "UC Riverside prerequisite labels: each course's catalog 'Prerequisite(s):' text (from the 2026-27 General Catalog PDF) and its prerequisite tree in pipeline/notation.py's notation, written by hand from the text (two labelers each, disagreements settled by the labeling guide). The answers were generated with AI, not written by a person.",
+  "Each group has 67 random courses with prerequisite text ('random') and 33 from BCH, BIEN, BIOL, BUS, CEE, CHEM, CS, ECON, EE, MATH, ME, PHYS, PSYC and STAT ('major'), seed 20261204. 'Prerequisite(s): none' is left out.",
+  "Agreement: tuning 98/100, heldout 93/100, final 96/100. The two labelers are the same model with the same guide, so agreement is weaker evidence than two people would give.",
+  "Scores, each taken once before the reader was changed for that group: heldout 96/100 exactly right (96/100 course logic); final 89/100 exactly right (89/100 course logic; random 59/67, major 30/33). The final number is the one to quote; later scores are optimistic, since the misses were then fixed.",
+  "Settled: PHIL 193 ('A; B or consent' = A & (B | @consent)). Heldout and final disagreements were settled by a third pass with the same guide. Before the final score, the guide gained the lecture-and-lab pairs rule ('CHEM 008C, CHEM 08LC or CHEM 08HC, CHEM 08HLC' = (CHEM 008C & CHEM 08LC) | (CHEM 08HC & CHEM 08HLC)), and the four labeled courses it touches were labeled again by two labelers, who agreed.",
+  "Rules: ';' and 'and' join; 'or' chooses, 'and' binds tighter; a comma binds looser than 'or' (a list ending ', or' is a choice); '; or X' after a semicolon is another way to meet everything before it; 'X, may be taken concurrently' and 'concurrent enrollment in X' mark X*; 'X with a grade of C- or better' marks X[C-], and 'A, B with grades of C- or better' marks each; a grade of S is not written; advice and course descriptions are left out; 'restricted to class level standing of ...' is @standing, 'restricted to major(s) ...' and 'admission to ...' @restriction; placement and test scores are @exam; 'or equivalent' and unnamed courses are @other.",
+  "Text kept as the catalog gave it; BIOL 158's line was later cut where its description begins (the catalog has no period there)."
+ ],
+ "courses": [
+  {
+   "code": "PSYC 124",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CBNS 106 with a grade of C- or better; or consent of instructor",
+   "expected": "CBNS 106[C-] | @consent"
+  },
+  {
+   "code": "GER 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GER 101 or GER 103A or GER 103B or consent of instructor",
+   "expected": "GER 101 | GER 103A | GER 103B | @consent"
+  },
+  {
+   "code": "MCS 102I",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "MCS 180",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "AST 138",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ENGL 147",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "EDUC 154",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ANTH 103S",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 001 with a grade of C- or better or ANTH 001H with a grade of B or better or ANTH 001W with a grade of C or better; or consent of instructor",
+   "expected": "(ANTH 001[C-] | ANTH 001H[B] | ANTH 001W[C]) | @consent"
+  },
+  {
+   "code": "GRK 107",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GRK 003 with a grade of “C-” or better or equivalent",
+   "expected": "GRK 003[C-] | @other"
+  },
+  {
+   "code": "HASS 189B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "admission into the Mellon Mays Undergraduate Fellowship Program; restricted to class level standing of junior, or senior",
+   "expected": "@restriction & @standing"
+  },
+  {
+   "code": "PHYS 016",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 005A is recommended",
+   "expected": "-"
+  },
+  {
+   "code": "ME 001LA",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ME 009 with a grade of C- or better; PHYS 040A with a grade of C- or better or PHYS 002A with a grade of C- or better or PHYS 02HA with a grade of B or better or PHYS 040HA with a grade of B or better or PHYS 041A with a grade of C- or better",
+   "expected": "ME 009[C-] & (PHYS 040A[C-] | PHYS 002A[C-] | PHYS 02HA[B] | PHYS 040HA[B] | PHYS 041A[C-])"
+  },
+  {
+   "code": "MATH 151C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 131 with a grade of C- or better; MATH 151B with a grade of C- or better; or equivalent; or consent of instructor",
+   "expected": "(MATH 131[C-] & MATH 151B[C-]) | @other | @consent"
+  },
+  {
+   "code": "AST 162",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHYS 133",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYS 132 and PHYS 156B",
+   "expected": "PHYS 132 & PHYS 156B"
+  },
+  {
+   "code": "DNCE 127",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "RLST 152",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GSST 001 or GSST 001H or GSST 001S or RLST 001 or RLST 001H or RLST 002 or RLST 003 or RLST 005 or RLST 005H or RLST 007 or RLST 007H or RLST 010 or RLST 012 or ETST 012 or RLST 012H or ETST 012H or RLST 014 or RLST 015 or RLST 015H or RLST 024 or HIST 034 or RLST 044 or HIST 044; may be taken in sequence with RLST 153; or consent of instructor",
+   "expected": "(GSST 001 | GSST 001H | GSST 001S | RLST 001 | RLST 001H | RLST 002 | RLST 003 | RLST 005 | RLST 005H | RLST 007 | RLST 007H | RLST 010 | RLST 012 | ETST 012 | RLST 012H | ETST 012H | RLST 014 | RLST 015 | RLST 015H | RLST 024 | HIST 034 | RLST 044 | HIST 044) | @consent"
+  },
+  {
+   "code": "EDUC 179A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, senior, credential only, or masters",
+   "expected": "@standing"
+  },
+  {
+   "code": "CPLT 136",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BPSC 191",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "sophomore or junior standing; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "HISA 168",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "CS 142",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CS 100, CS 141; or equivalent",
+   "expected": "(CS 100 & CS 141) | @other"
+  },
+  {
+   "code": "ENTM 127",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOL 005C; MATH 007B or MATH 009B or MATH 09HB; PHYS 002B or PHYS 02HB; PHYS 02LB or PHYS 02HLB; BCH 100 or BCH 110A or BCH 110HA; STAT 010, or equivalent; or consent of instructor",
+   "expected": "(BIOL 005C & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002B | PHYS 02HB) & (PHYS 02LB | PHYS 02HLB) & (BCH 100 | BCH 110A | BCH 110HA) & (STAT 010 | @other)) | @consent"
+  },
+  {
+   "code": "ENTM 131",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOL 005C, CHEM 001C or CHEM 01HC, CHEM 008B or CHEM 08HB, MATH 005B or MATH 007B or MATH 009B or MATH 09HB, PHYS 002B or PHYS 02HB, PHYS 02LB or PHYS 02HLB, BCH 100 or BCH 100H or BCH 110A or BCH 110HA; or consent of instructor",
+   "expected": "(BIOL 005C & (CHEM 001C | CHEM 01HC) & (CHEM 008B | CHEM 08HB) & (MATH 005B | MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002B | PHYS 02HB) & (PHYS 02LB | PHYS 02HLB) & (BCH 100 | BCH 100H | BCH 110A | BCH 110HA)) | @consent"
+  },
+  {
+   "code": "AST 133",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ART 160",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ART 006/MCS 006",
+   "expected": "ART 006 | MCS 006"
+  },
+  {
+   "code": "ITAL 101A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ITAL 004 with a grade of “C” or better or equivalent",
+   "expected": "ITAL 004[C] | @other"
+  },
+  {
+   "code": "ETST 170",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "ETST 128",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "AHS 157",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "sophomore, junior, or senior standing; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "SEAS 161",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing; knowledge of one Southeast Asian language is recommended",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHIL 159",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "HISE 148A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "POSC 142M",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "POSC 142L",
+   "expected": "POSC 142L"
+  },
+  {
+   "code": "MCS 184",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "LNST 189",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECON 102 or ECON 104A; ECON 103 or ECON 105A",
+   "expected": "(ECON 102 | ECON 104A) & (ECON 103 | ECON 105A)"
+  },
+  {
+   "code": "ME 143",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYS 040A with a grade of C- or better, MATH 031 with a grade of C- or better or ME 018B with a grade of C- or better or CS 30M with a grade of C- or better, MATH 046 with a grade of C- or better; or equivalent",
+   "expected": "(PHYS 040A[C-] & (MATH 031[C-] | ME 018B[C-] | CS 30M[C-]) & MATH 046[C-]) | @other"
+  },
+  {
+   "code": "RLST 193",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ME 120",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EE 005 or EE 030A, EE 030LA; CS 010B, MATH 031 or ME 018B",
+   "expected": "(EE 005 | EE 030A) & EE 030LA & CS 010B & (MATH 031 | ME 018B)"
+  },
+  {
+   "code": "RLST 177",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "RLST 121",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "PBPL 178",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "POSC 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "POSC 010 or POSC 010H or POSC 010W; restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "((POSC 010 | POSC 010H | POSC 010W) & @standing) | @consent"
+  },
+  {
+   "code": "MATH 131",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 010A with a grade of C- or better, may be taken concurrently; MATH 031 with a grade of C- or better; MATH 110 with a grade of C- or better, may be taken concurrently",
+   "expected": "MATH 010A*[C-] & MATH 031[C-] & MATH 110*[C-]"
+  },
+  {
+   "code": "ME 180",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EE 005, MATH 010B; or equivalent; or consent of instructor",
+   "expected": "(EE 005 & MATH 010B) | @other | @consent"
+  },
+  {
+   "code": "BCH 181",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BCH 100 with a grade of C- or better or BCH 100H with a grade of C- or better or BCH 110B with a grade of C- or better or BCH 110HB with a grade of C- or better; or equivalent; or consent of instructor",
+   "expected": "(BCH 100[C-] | BCH 100H[C-] | BCH 110B[C-] | BCH 110HB[C-]) | @other | @consent"
+  },
+  {
+   "code": "EE 168",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CS 120A or EE 120A; or consent of instructor",
+   "expected": "(CS 120A | EE 120A) | @consent"
+  },
+  {
+   "code": "POSC 151",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Restricted to class level standing of Junior, or Senior; Or the consent of instructor; Examines politics in African countries, with a focus on the contemporary period",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BIOL 005C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOL 005A with a grade of C- or better; BIOL 05LA with a grade of C- or better or BIOL 020 with a grade of C- or better; BIOL 005B with a grade of C- or better; MATH 009A with a grade of C- or better or MATH 09HA with a grade of C- or better or MATH 007A with a grade of C- or better; CHEM 001C, may be taken concurrently, CHEM 01LC, may be taken concurrently or CHEM 01HC, may be taken concurrently, CHEM 1HLC, may be taken concurrently or CHEM 002C, may be taken concurrently, CHEM 02LC, may be taken concurrently",
+   "expected": "BIOL 005A[C-] & (BIOL 05LA[C-] | BIOL 020[C-]) & BIOL 005B[C-] & (MATH 009A[C-] | MATH 09HA[C-] | MATH 007A[C-]) & ((CHEM 001C* & CHEM 01LC*) | (CHEM 01HC* & CHEM 1HLC*) | (CHEM 002C* & CHEM 02LC*))"
+  },
+  {
+   "code": "AHS 182",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "sophomore, junior, or senior standing; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "SPN 123G",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPN 110; or consent of instructor",
+   "expected": "SPN 110 | @consent"
+  },
+  {
+   "code": "BIOL 162",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOL 005C with a grade of C- or better or BIOL 100 with a grade of C- or better or ENTM 100 with a grade of C- or better; restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "expected": "((BIOL 005C[C-] | BIOL 100[C-] | ENTM 100[C-]) & @standing) | @consent"
+  },
+  {
+   "code": "CPLT 131",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "PHIL 193",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "two upper-division courses in philosophy; senior standing in Philosophy or Philosophy/Law and Society or consent of instructor",
+   "expected": "@other & (@standing | @consent)"
+  },
+  {
+   "code": "ANTH 142F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 001 or ANTH 001H or ANTH 001W; or consent of instructor",
+   "expected": "(ANTH 001 | ANTH 001H | ANTH 001W) | @consent"
+  },
+  {
+   "code": "RLST 110",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BLKS 193A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BLKS 191A with a grade of C- or better or BLKS 191B with a grade of C- or better; or equivalent; a transdisciplinary research plan must be approved; and consent of instructor",
+   "expected": "(BLKS 191A[C-] | BLKS 191B[C-] | @other) & @other & @consent"
+  },
+  {
+   "code": "SOC 112",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOC 001 or SOC 001H",
+   "expected": "SOC 001 | SOC 001H"
+  },
+  {
+   "code": "MCS 183",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MCS 015; or equivalent",
+   "expected": "MCS 015 | @other"
+  },
+  {
+   "code": "POSC 198I",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "ETST 136",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "TFDP 145",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "TFDP 101 or TFDP 024",
+   "expected": "TFDP 101 | TFDP 024"
+  },
+  {
+   "code": "BLKS 004",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to major(s) Black Study; or consent of instructor",
+   "expected": "@restriction | @consent"
+  },
+  {
+   "code": "MSE 002L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MSE 001 with a grade of C- or better; restricted to major(s) Materials Science and Engineer; or consent of instructor",
+   "expected": "(MSE 001[C-] & @restriction) | @consent"
+  },
+  {
+   "code": "GEO 101A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "GEO 115 with a grade of C- or better; or consent of instructor",
+   "expected": "GEO 115[C-] | @consent"
+  },
+  {
+   "code": "SOC 174",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOC 005 with a grade of C- or better; or consent of instructor",
+   "expected": "SOC 005[C-] | @consent"
+  },
+  {
+   "code": "GBST 003",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of freshman, sophomore, or junior",
+   "expected": "@standing"
+  },
+  {
+   "code": "PSYC 148",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "a grade of “C-” or better in the following courses or consent of instructor: PSYC 001, PSYC 002, PSYC 011, PSYC 012, PSYC 140",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-] & PSYC 140[C-]) | @consent"
+  },
+  {
+   "code": "CS 193",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CS 141; consent of instructor",
+   "expected": "CS 141 & @consent"
+  },
+  {
+   "code": "CS 011",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CS 009A or CS 010A or MATH 005C or MATH 007B or MATH 009B or MATH 09HB",
+   "expected": "CS 009A | CS 010A | MATH 005C | MATH 007B | MATH 009B | MATH 09HB"
+  },
+  {
+   "code": "BCH 110HA",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005A with a grade of C- or better; CHEM 008C with a grade of C- or better, CHEM 08LC with a grade of C- or better or CHEM 08HC with a grade of C- or better, CHEM 08HLC with a grade of C- or better; admission to University Honors",
+   "expected": "BIOL 005A[C-] & ((CHEM 008C[C-] & CHEM 08LC[C-]) | (CHEM 08HC[C-] & CHEM 08HLC[C-])) & @restriction"
+  },
+  {
+   "code": "CS 194",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PSYC 136",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "a grade of “C-” or better in one of the following courses or consent of instructor: CBNS 106, PSYC 110, PSYC 129, PSYC 132, PSYC 134, PSYC 135",
+   "expected": "(CBNS 106[C-] | PSYC 110[C-] | PSYC 129[C-] | PSYC 132[C-] | PSYC 134[C-] | PSYC 135[C-]) | @consent"
+  },
+  {
+   "code": "BUS 125",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BUS 104 or STAT 104; or equivalents",
+   "expected": "(BUS 104 | STAT 104) | @other"
+  },
+  {
+   "code": "BIOL 154",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005C with a grade of C- or better; restricted to class level standing of freshman, sophomore, or junior; or consent of instructor",
+   "expected": "(BIOL 005C[C-] & @standing) | @consent"
+  },
+  {
+   "code": "PHYS 152B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 152A or consent of instructor",
+   "expected": "PHYS 152A | @consent"
+  },
+  {
+   "code": "PSYC 166B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PSYC 001, PSYC 002, PSYC 011, PSYC 012 all with grades of “C-” or better; or consent of instructor",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]) | @consent"
+  },
+  {
+   "code": "BUS 096",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "restricted to major(s) Actuarial Science, Business Administration, Business Analytics",
+   "expected": "@restriction"
+  },
+  {
+   "code": "BUS 186",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BUS 104, BUS 107; or consent of instructor",
+   "expected": "(BUS 104 & BUS 107) | @consent"
+  },
+  {
+   "code": "BIEN 101",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005A; CHEM 008A and CHEM 08LA or CHEM 08HA and CHEM 08HLA; MATH 046",
+   "expected": "BIOL 005A & ((CHEM 008A & CHEM 08LA) | (CHEM 08HA & CHEM 08HLA)) & MATH 046"
+  },
+  {
+   "code": "MATH 005B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 005A with a grade of C- or better",
+   "expected": "MATH 005A[C-]"
+  },
+  {
+   "code": "BCH 183",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BCH 110A or BCH 110HA, BCH 110B or BCH 110HB or BCH 100; or consent of instructor",
+   "expected": "((BCH 110A | BCH 110HA) & (BCH 110B | BCH 110HB | BCH 100)) | @consent"
+  },
+  {
+   "code": "BCH 110C",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BCH 110A or BCH 110HA with a grade of “C-” or better, BIOL 102 or consent of instructor. BCH 110B or BCH 110HB is highly recommended",
+   "expected": "(BCH 110A[C-] | BCH 110HA[C-]) & (BIOL 102 | @consent)"
+  },
+  {
+   "code": "ECON 136",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 107 or consent of instructor",
+   "expected": "ECON 107 | @consent"
+  },
+  {
+   "code": "CHEM 125",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CHEM 005 with a grade of C- or better; PHYS 002C, may be taken concurrently or PHYS 02HC, may be taken concurrently or PHYS 040C, may be taken concurrently or PHYS 040HC, may be taken concurrently; or consent of instructor",
+   "expected": "(CHEM 005[C-] & (PHYS 002C* | PHYS 02HC* | PHYS 040C* | PHYS 040HC*)) | @consent"
+  },
+  {
+   "code": "ME 138",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIEN 105 or ME 113, MATH 046, PHYS 040B or PHYS 040HB",
+   "expected": "(BIEN 105 | ME 113) & MATH 046 & (PHYS 040B | PHYS 040HB)"
+  },
+  {
+   "code": "BUS 131",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BUS 133 or BUS 132; BUS 106 or ECON 134",
+   "expected": "(BUS 133 | BUS 132) & (BUS 106 | ECON 134)"
+  },
+  {
+   "code": "PHYS 195D",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "senior standing; consent of instructor; PHYS 195C",
+   "expected": "@standing & @consent & PHYS 195C"
+  },
+  {
+   "code": "CS 189",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "permission established by computer science faculty; or consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIOL 101",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005A, BIOL 005B, BIOL 005C, STAT 008 or STAT 010 or STAT 011",
+   "expected": "BIOL 005A & BIOL 005B & BIOL 005C & (STAT 008 | STAT 010 | STAT 011)"
+  },
+  {
+   "code": "BCH 197",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "junior status and consent of the instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "CS 106",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CS 011 or MATH 011; CS 061; CS 010C; or consent of instructor",
+   "expected": "((CS 011 | MATH 011) & CS 061 & CS 010C) | @consent"
+  },
+  {
+   "code": "BIOL 174",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005C; BCH 100 or BCH 100H or BCH 110A or BCH 110HA; PHYS 002C or PHYS 02HC; PHYS 02LC or PHYS 02HLC; MATH 007B or MATH 009B or MATH 09HB; STAT 010",
+   "expected": "BIOL 005C & (BCH 100 | BCH 100H | BCH 110A | BCH 110HA) & (PHYS 002C | PHYS 02HC) & (PHYS 02LC | PHYS 02HLC) & (MATH 007B | MATH 009B | MATH 09HB) & STAT 010"
+  },
+  {
+   "code": "BIOL 171B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 005C; BIOL 171A; MATH 007B or MATH 009B or MATH 09HB; PHYS 002B or PHYS 02HB; PHYS 02LB or PHYS 02HLB. BCH 100 or BCH 100H or BCH 110A or BCH 110HA are strongly recommended",
+   "expected": "BIOL 005C & BIOL 171A & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002B | PHYS 02HB) & (PHYS 02LB | PHYS 02HLB)"
+  },
+  {
+   "code": "MATH 149A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 010A with a grade of C- or better; MATH 010B with a grade of C- or better; MATH 046 with a grade of C- or better, may be taken concurrently; MATH 110 with a grade of C- or better, may be taken concurrently",
+   "expected": "MATH 010A[C-] & MATH 010B[C-] & MATH 046*[C-] & MATH 110*[C-]"
+  },
+  {
+   "code": "PHYS 177",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CS 009A or CS 010A or CS 010B; PHYS 002C with a grade of B- or better or PHYS 02HC with a grade of B or better or PHYS 040E with a grade of C- or better or PHYS 041C with a grade of C- or better; or consent of instructor",
+   "expected": "((CS 009A | CS 010A | CS 010B) & (PHYS 002C[B-] | PHYS 02HC[B] | PHYS 040E[C-] | PHYS 041C[C-])) | @consent"
+  },
+  {
+   "code": "PSYC 171",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PSYC 012 with a grade of “C-” or better or consent of instructor",
+   "expected": "PSYC 012[C-] | @consent"
+  },
+  {
+   "code": "PHYS 166",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 156A",
+   "expected": "PHYS 156A"
+  },
+  {
+   "code": "BIEN 175A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIEN 010 with a grade of C- or better; BIEN 130L with a grade of C- or better, BIEN 111 with a grade of C- or better, EE 005 with a grade of C- or better; restricted to class level standing of senior; restricted to major(s) Bioengineering, Bioengineering BS + MS",
+   "expected": "BIEN 010[C-] & BIEN 130L[C-] & BIEN 111[C-] & EE 005[C-] & @standing & @restriction"
+  },
+  {
+   "code": "MATH 165B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 010B with a grade of “C-” or better, MATH 165A with a grade of “C-” or better",
+   "expected": "MATH 010B[C-] & MATH 165A[C-]"
+  },
+  {
+   "code": "EE 105",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EE 020A or MATH 045; EE 020B or MATH 031; EE 030A",
+   "expected": "(EE 020A | MATH 045) & (EE 020B | MATH 031) & EE 030A"
+  },
+  {
+   "code": "AST 163",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "POSC 131",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "PHIL 132",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "VNM 101",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "VNM 005 or equivalent or a sufficiently high test score on the Vietnamese placement examination as determined by the department faculty or consent of instructor",
+   "expected": "VNM 005 | @other | @exam | @consent"
+  },
+  {
+   "code": "ENTM 114",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIOL 005A, BIOL 005B, BIOL 005C; or consent of instructor",
+   "expected": "(BIOL 005A & BIOL 005B & BIOL 005C) | @consent"
+  },
+  {
+   "code": "ME 131",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ME 130",
+   "expected": "ME 130"
+  },
+  {
+   "code": "ART 143",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ART 003, ART 131/ MCS 131",
+   "expected": "ART 003 & (ART 131 | MCS 131)"
+  },
+  {
+   "code": "ETST 175",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ETST 001 or ETST 001H or GSST 010 or GSST 010S; or consent of instructor",
+   "expected": "(ETST 001 | ETST 001H | GSST 010 | GSST 010S) | @consent"
+  },
+  {
+   "code": "CS 179M",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CS 100, CS 111, and CS 170 with grades of “C-” or better; ENGR 180W; 8 additional upper-division units in Computer Science",
+   "expected": "CS 100[C-] & CS 111[C-] & CS 170[C-] & ENGR 180W & @other"
+  },
+  {
+   "code": "AHS 170",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "MATH 138B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MATH 010B with a grade of “C-” or better, MATH 138A with a grade of “C-” or better",
+   "expected": "MATH 010B[C-] & MATH 138A[C-]"
+  },
+  {
+   "code": "AHS 175",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BIOL 121L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIOL 121 with a grade of C- or better or MCBL 121 with a grade of C- or better",
+   "expected": "BIOL 121[C-] | MCBL 121[C-]"
+  },
+  {
+   "code": "ENGL 161",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "SEAS 130",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MCS 001",
+   "expected": "MCS 001"
+  },
+  {
+   "code": "GSST 107",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "HISA 113",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "POSC 168",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ME 116B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ME 116A",
+   "expected": "ME 116A"
+  },
+  {
+   "code": "MCBL 131L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MCBL 131 with a grade of C- or better; restricted to major(s) Microbiology; or consent of instructor",
+   "expected": "(MCBL 131[C-] & @restriction) | @consent"
+  },
+  {
+   "code": "ENGL 127SB",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "a lower-division English course (other than composition); restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "(@other & @standing) | @consent"
+  },
+  {
+   "code": "CS 161",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "EE 120A or CS 120A",
+   "expected": "EE 120A | CS 120A"
+  },
+  {
+   "code": "MUS 164",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "PSYC 191A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "HISE 153",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "CRWT 173",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "RLST 161",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "GSST 001 or GSST 001H or GSST 001S or RLST 001 or RLST 001H or RLST 002 or RLST 003 or RLST 005 or RLST 005H or RLST 007 or RLST 007H or RLST 010 or RLST 012 or ETST 012 or RLST 012H or ETST 012H or RLST 014 or RLST 015 or RLST 015H or RLST 024 or HIST 034 or RLST 044 or HIST 044; or consent of instructor",
+   "expected": "(GSST 001 | GSST 001H | GSST 001S | RLST 001 | RLST 001H | RLST 002 | RLST 003 | RLST 005 | RLST 005H | RLST 007 | RLST 007H | RLST 010 | RLST 012 | ETST 012 | RLST 012H | ETST 012H | RLST 014 | RLST 015 | RLST 015H | RLST 024 | HIST 034 | RLST 044 | HIST 044) | @consent"
+  },
+  {
+   "code": "PHIL 151",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "MCS 133E",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "SOC 145",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing in Ethnic Studies or Sociology; ETST 128/SOC 128 or ETST 128S/SOC128",
+   "expected": "@standing & (ETST 128 | SOC 128 | ETST 128S)"
+  },
+  {
+   "code": "PHIL 195",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "enrollment by request of student with approval of department chair",
+   "expected": "@consent"
+  },
+  {
+   "code": "RLST 111",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "NASC 092",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "LNST 187",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECON 002 or ECON 002H; ECON 003 or ECON 003H; or consent of instructor",
+   "expected": "((ECON 002 | ECON 002H) & (ECON 003 | ECON 003H)) | @consent"
+  },
+  {
+   "code": "MUS 183",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ANTH 176",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "RLST 135B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BPSC 135",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIOL 005C; BCH 100 or BCH 110A or BCH 110HA; or consent of instructor",
+   "expected": "(BIOL 005C & (BCH 100 | BCH 110A | BCH 110HA)) | @consent"
+  },
+  {
+   "code": "BCH 186",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BCH 100 with a grade of C- or better or BCH 100H with a grade of C- or better or BCH 110B with a grade of C- or better or BCH 110HB with a grade of C- or better; BCH 184 with a grade of C- or better; or consent of instructor",
+   "expected": "((BCH 100[C-] | BCH 100H[C-] | BCH 110B[C-] | BCH 110HB[C-]) & BCH 184[C-]) | @consent"
+  },
+  {
+   "code": "SEHE 106S",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "PSYC 160",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSYC 001 with a grade of C- or better; PSYC 002 with a grade of C- or better; PSYC 011 with a grade of C- or better; PSYC 012 with a grade of C- or better",
+   "expected": "PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]"
+  },
+  {
+   "code": "SOC 184",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC 001 with a grade of C- or better or SOC 001H with a grade of C- or better, SOC 004 with a grade of C- or better, SOC 005 with a grade of C- or better",
+   "expected": "(SOC 001[C-] | SOC 001H[C-]) & SOC 004[C-] & SOC 005[C-]"
+  },
+  {
+   "code": "HISA 163A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ETST 168",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSYC 002",
+   "expected": "PSYC 002"
+  },
+  {
+   "code": "AST 136",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "HIST 099W",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "concurrent enrollment in WRIT 040O; WRIT 020 with a grade of C or better or WRIT 020S with a grade of C or better; or consent of instructor",
+   "expected": "(WRIT 040O* & (WRIT 020[C] | WRIT 020S[C])) | @consent"
+  },
+  {
+   "code": "PHIL 121",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHIL 001 or PHIL 001H or PHIL 002 or PHIL 002H or PHIL 003 or PHIL 003H or PHIL 003W or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 007 or PHIL 007H or PHIL 008 or PHIL 008H or PHIL 009 or PHIL 009H or PHIL 010 or PHIL 010H or PHIL 012 or PHIL 030E or PHIL 030F or PHIL 030G or PHIL 030I or PHIL 030J or PHIL 030K or PHIL 030M or PHIL 030N",
+   "expected": "PHIL 001 | PHIL 001H | PHIL 002 | PHIL 002H | PHIL 003 | PHIL 003H | PHIL 003W | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 007 | PHIL 007H | PHIL 008 | PHIL 008H | PHIL 009 | PHIL 009H | PHIL 010 | PHIL 010H | PHIL 012 | PHIL 030E | PHIL 030F | PHIL 030G | PHIL 030I | PHIL 030J | PHIL 030K | PHIL 030M | PHIL 030N"
+  },
+  {
+   "code": "ANTH 115R",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 003 or ANTH 005 or consent of instructor",
+   "expected": "ANTH 003 | ANTH 005 | @consent"
+  },
+  {
+   "code": "ETST 153",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "DNCE 134",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "DNCE 019 (may be taken concurrently) or consent of instructor",
+   "expected": "DNCE 019* | @consent"
+  },
+  {
+   "code": "PHYS 040E",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MATH 046 (may be taken concurrently); PHYS 040D with a grade of “C-” or better",
+   "expected": "MATH 046* & PHYS 040D[C-]"
+  },
+  {
+   "code": "BUS 104",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "STAT 008 or STAT 010; or equivalents; or consent of instructor",
+   "expected": "STAT 008 | STAT 010 | @other | @consent"
+  },
+  {
+   "code": "SOC 002GS",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOC 001 or SOC 001H; or consent of instructor",
+   "expected": "SOC 001 | SOC 001H | @consent"
+  },
+  {
+   "code": "MUS 131C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUS 131B",
+   "expected": "MUS 131B"
+  },
+  {
+   "code": "ECON 173",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECON 002 or ECON 002H; ECON 003 or ECON 003H",
+   "expected": "(ECON 002 | ECON 002H) & (ECON 003 | ECON 003H)"
+  },
+  {
+   "code": "CS 015",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CS 009A with a grade of C- or better",
+   "expected": "CS 009A[C-]"
+  },
+  {
+   "code": "ME 156",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MSE 002A, MSE 002B, MSE 002C or ME 114; ME 110 or MSE 110; restricted to class level standing of senior",
+   "expected": "MSE 002A & MSE 002B & (MSE 002C | ME 114) & (ME 110 | MSE 110) & @standing"
+  },
+  {
+   "code": "ENSC 140",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENSC 101; or consent of instructor",
+   "expected": "ENSC 101 | @consent"
+  },
+  {
+   "code": "SPN 170",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SPN 110",
+   "expected": "SPN 110"
+  },
+  {
+   "code": "MUS 112B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUS 030A, MUS 030B, MUS 030C; or consent of instructor",
+   "expected": "(MUS 030A & MUS 030B & MUS 030C) | @consent"
+  },
+  {
+   "code": "BUS 152",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BUS 103",
+   "expected": "BUS 103"
+  },
+  {
+   "code": "EE 139",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHYS 040C or PHYS 040HC; or equivalent; restricted to class level standing of junior, or senior",
+   "expected": "(PHYS 040C | PHYS 040HC | @other) & @standing"
+  },
+  {
+   "code": "BUS 136",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BUS 133 with a grade of C- or better; 2 of the following: BUS 106, ECON 134, BUS 132",
+   "expected": "BUS 133[C-] & ((BUS 106 & ECON 134) | (BUS 106 & BUS 132) | (ECON 134 & BUS 132))"
+  },
+  {
+   "code": "HISE 121",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ENGL 145",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of sophomore, junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "MUS 134",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUS 010; or consent of instructor",
+   "expected": "MUS 010 | @consent"
+  },
+  {
+   "code": "PHYS 195B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "senior standing; consent of instructor; PHYS 195A",
+   "expected": "@standing & @consent & PHYS 195A"
+  },
+  {
+   "code": "PSYC 155",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "a grade of “C-” or better in the following courses or consent of instructor: PSYC 001, PSYC 002, PSYC 011, PSYC 012, PSYC 150",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-] & PSYC 150[C-]) | @consent"
+  },
+  {
+   "code": "STAT 199H",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "senior standing with major concentration in statistics and with consent of instructor",
+   "expected": "@standing & @restriction & @consent"
+  },
+  {
+   "code": "MATH 144",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 010A with a grade of C- or better; MATH 110 with a grade of C- or better",
+   "expected": "MATH 010A[C-] & MATH 110[C-]"
+  },
+  {
+   "code": "BIOL 117",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 005C, STAT 010; or consent of instructor",
+   "expected": "(BIOL 005C & STAT 010) | @consent"
+  },
+  {
+   "code": "CHEM 001W",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 005A, may be taken concurrently or MATH 006A, may be taken concurrently",
+   "expected": "MATH 005A* | MATH 006A*"
+  },
+  {
+   "code": "PHYS 132",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 010B; MATH 046 (may be taken concurrently); PHYS 130B",
+   "expected": "MATH 010B & MATH 046* & PHYS 130B"
+  },
+  {
+   "code": "ECON 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 103 or ECON 105A",
+   "expected": "ECON 103 | ECON 105A"
+  },
+  {
+   "code": "ME 103",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 046; ME 010 with a grade of C- or better; ME 018B with a grade of C- or better or CS 010B or MATH 031",
+   "expected": "MATH 046 & ME 010[C-] & (ME 018B[C-] | CS 010B | MATH 031)"
+  },
+  {
+   "code": "PSYC 167",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 002",
+   "expected": "PSYC 002"
+  },
+  {
+   "code": "BUS 133",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "STAT 004 with a grade of B or better, BUS 020 with a grade of B or better or STAT 008 with a grade of B or better or STAT 010 with a grade of B or better or ECON 101 with a grade of B or better; ECON 003 with a grade of B or better or ECON 003H with a grade of B or better; ECON 102 with a grade of B or better or ECON 103 with a grade of B or better or ECON 104A with a grade of B or better or ECON 105A with a grade of B or better; or a score of 3 or higher on the Advance Placement exam in Statistics; or consent of instructor",
+   "expected": "(STAT 004[B] & (BUS 020[B] | STAT 008[B] | STAT 010[B] | ECON 101[B]) & (ECON 003[B] | ECON 003H[B]) & (ECON 102[B] | ECON 103[B] | ECON 104A[B] | ECON 105A[B])) | @exam | @consent"
+  },
+  {
+   "code": "ECON 190",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "upper-division standing; consent of instructor and program chair A project to be undertaken under faculty supervision",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "BCH 190",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "upper-division standing and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "BIOL 161A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 005C with a grade of C- or better; CHEM 008A with a grade of C- or better or CHEM 08HA with a grade of C- or better; CHEM 08LA with a grade of C- or better or CHEM 08HLA with a grade of C- or better; MATH 007B with a grade of C- or better or MATH 009B with a grade of C- or better or MATH 09HB with a grade of C- or better; PHYS 002A with a grade of C- or better or PHYS 02HA with a grade of C- or better",
+   "expected": "BIOL 005C[C-] & (CHEM 008A[C-] | CHEM 08HA[C-]) & (CHEM 08LA[C-] | CHEM 08HLA[C-]) & (MATH 007B[C-] | MATH 009B[C-] | MATH 09HB[C-]) & (PHYS 002A[C-] | PHYS 02HA[C-])"
+  },
+  {
+   "code": "BCH 120",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BCH 100 with a grade of C- or better or BCH 100H with a grade of C- or better or BCH 110B with a grade of C- or better or BCH 110HB with a grade of C- or better; or consent of instructor",
+   "expected": "(BCH 100[C-] | BCH 100H[C-] | BCH 110B[C-] | BCH 110HB[C-]) | @consent"
+  },
+  {
+   "code": "BCH 170",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BCH 110C with a grade of C- or better or BCH 110HC with a grade of C- or better or BIOL 107A with a grade of C- or better; or equivalent; or consent of instructor",
+   "expected": "(BCH 110C[C-] | BCH 110HC[C-] | BIOL 107A[C-] | @other) | @consent"
+  },
+  {
+   "code": "ECON 130",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 103 or ECON 105A",
+   "expected": "ECON 103 | ECON 105A"
+  },
+  {
+   "code": "MATH 003",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "a score on the Mathematics Advisory Examination, as determined by the Mathematics Department; restricted to freshman or an approved summer session enrollment; or consent of instructor",
+   "expected": "(@exam & @restriction) | @consent"
+  },
+  {
+   "code": "EE 115",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "EE 110A or EE 111",
+   "expected": "EE 110A | EE 111"
+  },
+  {
+   "code": "STAT 110",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "STAT 011 or STAT 107; or equivalent",
+   "expected": "STAT 011 | STAT 107 | @other"
+  },
+  {
+   "code": "CS 172",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CS 100; CS 111; EE 114 or STAT 155 or STAT 156A or STAT 160A",
+   "expected": "CS 100 & CS 111 & (EE 114 | STAT 155 | STAT 156A | STAT 160A)"
+  },
+  {
+   "code": "PSYC 150",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 001, PSYC 002, PSYC 011, PSYC 012 with grades of “C-” or better; or equivalents; or consent of instructor",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]) | @other | @consent"
+  },
+  {
+   "code": "ME 018A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 009A with a grade of C- or better or MATH 09HA with a grade of C- or better; or equivalent",
+   "expected": "MATH 009A[C-] | MATH 09HA[C-] | @other"
+  },
+  {
+   "code": "BUS 182",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "STAT 008 or STAT 010 or ECON 101",
+   "expected": "STAT 008 | STAT 010 | ECON 101"
+  },
+  {
+   "code": "PHYS 040D",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYS 040C or PHYS 040HC with a grade of “C-” or better or consent of instructor",
+   "expected": "PHYS 040C[C-] | PHYS 040HC[C-] | @consent"
+  },
+  {
+   "code": "BUS 161",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BUS 165B",
+   "expected": "BUS 165B"
+  },
+  {
+   "code": "ECON 111",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 107; or consent of instructor",
+   "expected": "ECON 107 | @consent"
+  },
+  {
+   "code": "BUS 177",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BUS 010",
+   "expected": "BUS 010"
+  },
+  {
+   "code": "CS 197",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "restricted to class level standing of junior, or senior; consent of Computer Science and Engineering undergraduate program advisor; and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "MATH 198I",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "upper-division standing, with at least 12 units of upper-division credits toward the major",
+   "expected": "@standing & @other"
+  },
+  {
+   "code": "BIOL 127",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 005C; MATH 007B or MATH 009B or MATH 09HB; PHYS 002B or PHYS 02HB; PHYS 02LB or PHYS 02HLB; BCH 100 or BCH 110A or BCH 110HA; STAT 010, or equivalent; or consent of instructor",
+   "expected": "(BIOL 005C & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002B | PHYS 02HB) & (PHYS 02LB | PHYS 02HLB) & (BCH 100 | BCH 110A | BCH 110HA) & (STAT 010 | @other)) | @consent"
+  },
+  {
+   "code": "MATH 161C",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 161B with a grade of C- or better",
+   "expected": "MATH 161B[C-]"
+  },
+  {
+   "code": "BUS 174",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BUS 101",
+   "expected": "BUS 101"
+  },
+  {
+   "code": "HNPG 199H",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "HNPG 198H with a grade of B or better; restricted to class level standing of sophomore, junior, or senior; admission to University Honors",
+   "expected": "HNPG 198H[B] & @standing & @restriction"
+  },
+  {
+   "code": "GEO 118",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "GEO 115 with a grade of “C-” or better",
+   "expected": "GEO 115[C-]"
+  },
+  {
+   "code": "ENGL 136A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or lower-division English course (other than composition); or consent of instructor",
+   "expected": "@standing | @other | @consent"
+  },
+  {
+   "code": "CHN 143",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "AST 030 or CHN 030 or CPLT 030 or CHN 104 or CHN 105 or CHN 107 or CHN 108 or AST 142 or CHN 142 or RLST 142 or AST 148 or CHN 148 or CLA 010A or CLA 010B or CLA 010C or CLA 040 or CLA 050 or CLA 100 or CLA 112 or HISE 110 or CPLT 112 or RLST 117 or CLA 114 or CPLT 114 or CLA 120 or CPAC 102 or CLA 102 or CPAC 112 or CLA 113 or HISE 113 or CPAC 121 or CLA 121 or POSC 121 or CPAC 132 or AST 132 or CHN 132 or CLA 132 or CPAC 133 or HISE 114 or CPAC 134 or HIST 110 or CPAC 141 or AST 145 or CHN 141 or CLA 141 or POSC 140; restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "((AST 030 | CHN 030 | CPLT 030 | CHN 104 | CHN 105 | CHN 107 | CHN 108 | AST 142 | CHN 142 | RLST 142 | AST 148 | CHN 148 | CLA 010A | CLA 010B | CLA 010C | CLA 040 | CLA 050 | CLA 100 | CLA 112 | HISE 110 | CPLT 112 | RLST 117 | CLA 114 | CPLT 114 | CLA 120 | CPAC 102 | CLA 102 | CPAC 112 | CLA 113 | HISE 113 | CPAC 121 | CLA 121 | POSC 121 | CPAC 132 | AST 132 | CHN 132 | CLA 132 | CPAC 133 | HISE 114 | CPAC 134 | HIST 110 | CPAC 141 | AST 145 | CHN 141 | CLA 141 | POSC 140) & @standing) | @consent"
+  },
+  {
+   "code": "TFDP 130B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "TFDP 144 or TFDP 153B or TFDP 156A or TFDP 156B; or consent of instructor",
+   "expected": "TFDP 144 | TFDP 153B | TFDP 156A | TFDP 156B | @consent"
+  },
+  {
+   "code": "EE 020A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 005C with a grade of C- or better or MATH 007B with a grade of C- or better or MATH 009B with a grade of C- or better or MATH 09HB with a grade of C- or better; or equivalent; or consent of instructor",
+   "expected": "MATH 005C[C-] | MATH 007B[C-] | MATH 009B[C-] | MATH 09HB[C-] | @other | @consent"
+  },
+  {
+   "code": "GEO 169",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIOL 005C with a grade of “C-” or better or BIOL 010/GEO 003 with a grade of “C-” or better",
+   "expected": "BIOL 005C[C-] | BIOL 010[C-] | GEO 003[C-]"
+  },
+  {
+   "code": "CHEM 005",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 001C with a grade of C- or better, CHEM 01LC with a grade of C- or better or CHEM 01HC with a grade of C- or better, CHEM 1HLC with a grade of C- or better or CHEM 002C with a grade of C- or better, CHEM 02LC with a grade of C- or better",
+   "expected": "(CHEM 001C[C-] & CHEM 01LC[C-]) | (CHEM 01HC[C-] & CHEM 1HLC[C-]) | (CHEM 002C[C-] & CHEM 02LC[C-])"
+  },
+  {
+   "code": "PBPL 101",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PBPL 001; restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "(PBPL 001 & @standing) | @consent"
+  },
+  {
+   "code": "SEAS 167",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "HISE 160",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "AST 147",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "sophomore, junior, or senior standing; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "CHE 175B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHE 175A; senior standing in Chemical Engineering",
+   "expected": "CHE 175A & @standing"
+  },
+  {
+   "code": "CRWT 195",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "consent of department chair",
+   "expected": "@consent"
+  },
+  {
+   "code": "GEO 161",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "one of the following courses with a grade of “C-” or better; GEO 001 or GEO 002 or GEO 009 or GEO 011",
+   "expected": "GEO 001[C-] | GEO 002[C-] | GEO 009[C-] | GEO 011[C-]"
+  },
+  {
+   "code": "BCH 098I",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BCH 096; restricted to major(s) Biochemistry; with an emphasis in Medical Sciences; permission by department",
+   "expected": "BCH 096 & @restriction & @consent"
+  },
+  {
+   "code": "ANTH 102",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTH 003 or ANTH 005; or consent of instructor",
+   "expected": "ANTH 003 | ANTH 005 | @consent"
+  },
+  {
+   "code": "ECON 143",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ECON 003 or ECON 003H; or equivalent; or consent of instructor",
+   "expected": "ECON 003 | ECON 003H | @other | @consent"
+  },
+  {
+   "code": "ANTH 157",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "GRK 141",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "GRK 003 with a grade of C- or better or equivalent",
+   "expected": "GRK 003[C-] | @other"
+  },
+  {
+   "code": "PSYC 122L",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PSYC 122, may be taken concurrently, PSYC 110 or CBNS 106; or consent of instructor",
+   "expected": "(PSYC 122* & (PSYC 110 | CBNS 106)) | @consent"
+  },
+  {
+   "code": "TFDP 185",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "KOR 003",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "KOR 002 with a grade of C- or better; or equivalent",
+   "expected": "KOR 002[C-] | @other"
+  },
+  {
+   "code": "MCS 193",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "senior standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BUS 130",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BUS 104 or BUS 105 or STAT 104",
+   "expected": "BUS 104 | BUS 105 | STAT 104"
+  },
+  {
+   "code": "CRWT 164C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CRWT 164B/TFDP 164B",
+   "expected": "CRWT 164B | TFDP 164B"
+  },
+  {
+   "code": "CHEM 114",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 111 with a grade of “C-” or better or consent of instructor; completion of or concurrent enrollment in CHEM 113",
+   "expected": "(CHEM 111[C-] | @consent) & CHEM 113*"
+  },
+  {
+   "code": "BLKS 145",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ANTH 111",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ETST 191",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "for ETST 191E, ETST 191G, and ETST 191R, and ETST 191S: upper-division standing or consent of instructor; for ETST 191F: ETST 001 or ETST 001H, ETST 005 or ETST 005H; for ETST 191N: ETST 002 or ETST 002H or ETST 008",
+   "expected": "@standing | @consent | ((ETST 001 | ETST 001H) & (ETST 005 | ETST 005H)) | ETST 002 | ETST 002H | ETST 008"
+  },
+  {
+   "code": "PSYC 139",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "a grade of “C-” or better in the following courses or consent of instructor: PSYC 001, PSYC 002, PSYC 011, PSYC 012; PSYC 132 or PSYC 134 or PSYC 135",
+   "expected": "((PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]) | @consent) & (PSYC 132 | PSYC 134 | PSYC 135)"
+  },
+  {
+   "code": "GEO 147",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "GEO 001, GEO 115; or consent of instructor",
+   "expected": "(GEO 001 & GEO 115) | @consent"
+  },
+  {
+   "code": "CHEM 191",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "AST 134",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "PSYC 012",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENGL 001B with a grade of C or better; PSYC 001 with a grade of C- or better; PSYC 002 with a grade of C- or better; PSYC 011 with a grade of C- or better; MATH 004 with a grade of C- or better or MATH 005A with a grade of C- or better or MATH 006A with a grade of C- or better or MATH 006B with a grade of C- or better or MATH 007A with a grade of C- or better or MATH 007B with a grade of C- or better or MATH 009A with a grade of C- or better or MATH 09HA with a grade of B or better or MATH 009B with a grade of C- or better or MATH 09HB with a grade of B or better or MATH 009C with a grade of C- or better or MATH 09HC with a grade of B or better or MATH 010A with a grade of C- or better or MATH 010B with a grade of C- or better or MATH 022 with a grade of C- or better; or equivalent; a score on the Math Advisory Exam sufficient for placement into MATH 005A or MATH 022 or higher; consent of instructor is required for students repeating the course",
+   "expected": "((ENGL 001B[C] & PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & (MATH 004[C-] | MATH 005A[C-] | MATH 006A[C-] | MATH 006B[C-] | MATH 007A[C-] | MATH 007B[C-] | MATH 009A[C-] | MATH 09HA[B] | MATH 009B[C-] | MATH 09HB[B] | MATH 009C[C-] | MATH 09HC[B] | MATH 010A[C-] | MATH 010B[C-] | MATH 022[C-])) | @other) & @exam & @consent"
+  },
+  {
+   "code": "PSYC 096L",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of freshman, or sophomore; and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "SPN 102A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SPN 101B or SPN 109B or equivalent",
+   "expected": "SPN 101B | SPN 109B | @other"
+  },
+  {
+   "code": "HISA 124",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "GEO 144",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 010A, MATH 010B, MATH 046, PHYS 002C or PHYS 02HC or PHYS 040C or PHYS 040HC; or consent of instructor",
+   "expected": "(MATH 010A & MATH 010B & MATH 046 & (PHYS 002C | PHYS 02HC | PHYS 040C | PHYS 040HC)) | @consent"
+  },
+  {
+   "code": "PSYC 130",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PSYC 001, PSYC 002, PSYC 011, PSYC 012 with grades of “C-” or better; or equivalents; or consent of instructor",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]) | @other | @consent"
+  },
+  {
+   "code": "PHIL 144",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PHIL 107 or PHIL 134 or consent of instructor",
+   "expected": "PHIL 107 | PHIL 134 | @consent"
+  },
+  {
+   "code": "AHS 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "PSYC 113",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PSYC 001 with a grade of C- or better, PSYC 002 with a grade of C- or better, PSYC 011 with a grade of C- or better, PSYC 012 with a grade of C- or better; or consent of instructor",
+   "expected": "(PSYC 001[C-] & PSYC 002[C-] & PSYC 011[C-] & PSYC 012[C-]) | @consent"
+  },
+  {
+   "code": "LNST 185",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ECON 102 or ECON 103 or ECON 104A or ECON 105A",
+   "expected": "ECON 102 | ECON 103 | ECON 104A | ECON 105A"
+  },
+  {
+   "code": "MCS 153",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MCS 020; restricted to class level standing of junior, or senior",
+   "expected": "MCS 020 & @standing"
+  },
+  {
+   "code": "SEHE 174",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of junior, or senior; or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "DNCE 171J",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "BUS 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BUS 133 with a grade of C- or better or BUS 132 with a grade of C- or better; BUS 106 or ECON 134",
+   "expected": "(BUS 133[C-] | BUS 132[C-]) & (BUS 106 | ECON 134)"
+  },
+  {
+   "code": "ANTH 105",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "ECON 198I",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Restricted to class level standing of junior, or senior; and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "POSC 132",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing",
+   "expected": "@standing"
+  },
+  {
+   "code": "HASS 090",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "consent of the chair of the Humanities, Arts, and Social Sciences Interdisciplinary Program",
+   "expected": "@consent"
+  },
+  {
+   "code": "GBST 190",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "consent of program chair",
+   "expected": "@consent"
+  },
+  {
+   "code": "CS 130",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CS 100; MATH 031, may be taken concurrently or EE 020B, may be taken concurrently; or consent of instructor",
+   "expected": "(CS 100 & (MATH 031* | EE 020B*)) | @consent"
+  },
+  {
+   "code": "ME 121",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ME 118; ME 120",
+   "expected": "ME 118 & ME 120"
+  },
+  {
+   "code": "SPN 180B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SPN 110",
+   "expected": "SPN 110"
+  },
+  {
+   "code": "DNCE 075B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "DNCE 075A recommended",
+   "expected": "-"
+  },
+  {
+   "code": "GSST 157",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "GSST 001 or GSST 001H or GSST 001S or LGBS 001; or consent of instructor",
+   "expected": "GSST 001 | GSST 001H | GSST 001S | LGBS 001 | @consent"
+  },
+  {
+   "code": "BUS 140",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BUS 106 or ECON 134 or BUS 133",
+   "expected": "BUS 106 | ECON 134 | BUS 133"
+  },
+  {
+   "code": "ENSC 163",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENSC 100; ENSC 101; ENSC 110; MATH 007B or MATH 009B or MATH 09HB; or consent of instructor",
+   "expected": "(ENSC 100 & ENSC 101 & ENSC 110 & (MATH 007B | MATH 009B | MATH 09HB)) | @consent"
+  },
+  {
+   "code": "EDUC 104",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "restricted to class level standing of sophomore, junior, or senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "CHN 046W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ENGL 001B with a grade of C or better",
+   "expected": "ENGL 001B[C]"
+  },
+  {
+   "code": "BIOL 121",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIOL 005A; BIOL 05LA or BIOL 020; BIOL 005B; BIOL 005C; CHEM 001C or CHEM 01HC; MATH 007B or MATH 009B or MATH 09HB; PHYS 002A, may be taken concurrently or PHYS 02HA, may be taken concurrently; PHYS 02LA, may be taken concurrently or PHYS 02HLA, may be taken concurrently; BCH 100, may be taken concurrently or BCH 110A, may be taken concurrently or BCH 110HA, may be taken concurrently; STAT 010; or consent of instructor",
+   "expected": "(BIOL 005A & (BIOL 05LA | BIOL 020) & BIOL 005B & BIOL 005C & (CHEM 001C | CHEM 01HC) & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002A* | PHYS 02HA*) & (PHYS 02LA* | PHYS 02HLA*) & (BCH 100* | BCH 110A* | BCH 110HA*) & STAT 010) | @consent"
+  },
+  {
+   "code": "HISE 152",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "expected": "@standing | @consent"
+  },
+  {
+   "code": "CS 179I",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CS 100 and CS 164 with grades of “C-” or better; ENGR 180W; 8 additional upper-division units in Computer Science",
+   "expected": "CS 100[C-] & CS 164[C-] & ENGR 180W & @other"
+  },
+  {
+   "code": "SPN 165",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SPN 110",
+   "expected": "SPN 110"
+  },
+  {
+   "code": "CS 152",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CS 061; CS 100; CS 111; CS 150",
+   "expected": "CS 061 & CS 100 & CS 111 & CS 150"
+  },
+  {
+   "code": "BIOL 158",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BCH 110C or BCH 100HC or BIOL 107A",
+   "expected": "BCH 110C | BCH 100HC | BIOL 107A"
+  },
+  {
+   "code": "BUS 144",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BUS 107",
+   "expected": "BUS 107"
+  },
+  {
+   "code": "CS 165",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CS 141, CS 153",
+   "expected": "CS 141 & CS 153"
+  },
+  {
+   "code": "CHEM 155",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 150A with a grade of C- or better; restricted to major(s) Chemistry; or consent of instructor",
+   "expected": "(CHEM 150A[C-] & @restriction) | @consent"
+  },
+  {
+   "code": "BUS 179",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BUS 101",
+   "expected": "BUS 101"
+  },
+  {
+   "code": "CHEM 135",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 008A and CHEM 08LA or CHEM 08HA and CHEM 08HLA, CHEM 008B and CHEM 08LB or CHEM 08HB and CHEM 08HLB, or consent of instructor; ENSC 102 recommended",
+   "expected": "(CHEM 008A & CHEM 08LA) | (CHEM 08HA & CHEM 08HLA) | (CHEM 008B & CHEM 08LB) | (CHEM 08HB & CHEM 08HLB) | @consent"
+  },
+  {
+   "code": "EE 111",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "EE 020A or MATH 045; EE 020B or MATH 031; or consent of instructor",
+   "expected": "(((EE 020A | MATH 045) & (EE 020B | MATH 031))) | @consent"
+  },
+  {
+   "code": "BUS 168A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BUS 108 or equivalent",
+   "expected": "BUS 108 | @other"
+  },
+  {
+   "code": "ECON 163",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 101; ECON 104B",
+   "expected": "ECON 101 & ECON 104B"
+  },
+  {
+   "code": "ME 134",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ME 114 or consent of instructor",
+   "expected": "ME 114 | @consent"
+  },
+  {
+   "code": "PSYC 178",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PSYC 002 or SOC 001 or SOC 001H",
+   "expected": "PSYC 002 | SOC 001 | SOC 001H"
+  },
+  {
+   "code": "BIOL 143",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 005C, MATH 007B or MATH 009B or MATH 09HB; PHYS 002C or PHYS 02HC, PHYS 02LC or PHYS 02HLC; BCH 100, may be taken concurrently or BCH 100H, may be taken concurrently or BCH 110A, may be taken concurrently or BCH 110HA, may be taken concurrently; BPSC 104 or BIOL 104; or consent of instructor",
+   "expected": "(BIOL 005C & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002C | PHYS 02HC) & (PHYS 02LC | PHYS 02HLC) & (BCH 100* | BCH 100H* | BCH 110A* | BCH 110HA*) & (BPSC 104 | BIOL 104)) | @consent"
+  },
+  {
+   "code": "CHEM 150B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 150A with a grade of “C-” or better",
+   "expected": "CHEM 150A[C-]"
+  },
+  {
+   "code": "PSYC 125",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CBNS 120/PSYC 120",
+   "expected": "CBNS 120 | PSYC 120"
+  },
+  {
+   "code": "MATH 161B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 161A with a grade of C- or better",
+   "expected": "MATH 161A[C-]"
+  },
+  {
+   "code": "EE 175A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CS 010C or EE 016; CS 120B or EE 120B; restricted to class level standing of senior; restricted to major(s) Computer Engineering, Computer Engineering BS + MS, Electrical Engineering, Electrical Engineering BS + MS; or consent of instructor",
+   "expected": "((CS 010C | EE 016) & (CS 120B | EE 120B) & @standing & @restriction) | @consent"
+  },
+  {
+   "code": "ECON 155",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 102 or ECON 104A",
+   "expected": "ECON 102 | ECON 104A"
+  },
+  {
+   "code": "ECON 181",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 002 or ECON 002H; ECON 003 or ECON 003H",
+   "expected": "(ECON 002 | ECON 002H) & (ECON 003 | ECON 003H)"
+  },
+  {
+   "code": "PHYS 145A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 001C or CHEM 01HC; MATH 010B; MATH 046; one of the following: PHYS 002C or PHYS 02HC with B- or better, PHYS 041C with a C- or better, PHYS 040E with a C- or better",
+   "expected": "(CHEM 001C | CHEM 01HC) & MATH 010B & MATH 046 & (PHYS 002C[B-] | PHYS 02HC[B-] | PHYS 041C[C-] | PHYS 040E[C-])"
+  },
+  {
+   "code": "CS 179F",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CS 153 with a grade of “C-” or better; ENGR 180W; 8 additional upper-division units in Computer Science. CS 160 is recommended",
+   "expected": "CS 153[C-] & ENGR 180W & @other"
+  },
+  {
+   "code": "MATH 151A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 005C with a grade of C- or better or MATH 009C with a grade of C- or better or MATH 09HC with a grade of C- or better; MATH 010B with a grade of C- or better; MATH 110 with a grade of C- or better; or equivalent; or consent of instructor",
+   "expected": "(((MATH 005C[C-] | MATH 009C[C-] | MATH 09HC[C-]) & MATH 010B[C-] & MATH 110[C-]) | @other) | @consent"
+  },
+  {
+   "code": "STAT 198I",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "restricted to class level standing of junior, or senior; and consent of instructor",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "CS 179N",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CS 130 with a grade of C- or better; ENGR 180W; 8 additional upper-division units in Computer Science",
+   "expected": "CS 130[C-] & ENGR 180W & @other"
+  },
+  {
+   "code": "BUS 178",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 102 or ECON 104A",
+   "expected": "ECON 102 | ECON 104A"
+  },
+  {
+   "code": "ME 130",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ME 009, ME 103",
+   "expected": "ME 009 & ME 103"
+  },
+  {
+   "code": "CS 175",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CS 100; restricted to class level standing of junior, or senior",
+   "expected": "CS 100 & @standing"
+  },
+  {
+   "code": "BUS 139",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BUS 133 or BUS 132; BUS 106 or ECON 134",
+   "expected": "(BUS 133 | BUS 132) & (BUS 106 | ECON 134)"
+  },
+  {
+   "code": "BCH 110A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 005A with a grade of “C-” or better; CHEM 008C and CHEM 08LC or CHEM 08HC and CHEM 08HLC with grades of “C-” or better",
+   "expected": "BIOL 005A[C-] & ((CHEM 008C[C-] & CHEM 08LC[C-]) | (CHEM 08HC[C-] & CHEM 08HLC[C-]))"
+  },
+  {
+   "code": "BUS 187",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BUS 119; or consent of instructor",
+   "expected": "BUS 119 | @consent"
+  },
+  {
+   "code": "BIOL 020",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 001A with a grade of C- or better, may be taken concurrently, CHEM 01LA with a grade of C- or better, may be taken concurrently or CHEM 01HA with a grade of C- or better, may be taken concurrently, CHEM 1HLA with a grade of C- or better, may be taken concurrently or CHEM 002A with a grade of C- or better, may be taken concurrently, CHEM 02LA with a grade of C- or better, may be taken concurrently; MATH 009A, may be taken concurrently or MATH 09HA, may be taken concurrently or MATH 007A, may be taken concurrently; restricted to class level standing of freshman",
+   "expected": "((CHEM 001A*[C-] & CHEM 01LA*[C-]) | (CHEM 01HA*[C-] & CHEM 1HLA*[C-]) | (CHEM 002A*[C-] & CHEM 02LA*[C-])) & (MATH 009A* | MATH 09HA* | MATH 007A*) & @standing"
+  },
+  {
+   "code": "BIOL 175",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 005C; BCH 100 or BCH 100H or BCH 110A or BCH 110HA; MATH 007B or MATH 009B or MATH 09HB; PHYS 002C or PHYS 02HC; PHYS 02LC or PHYS 02HLC; STAT 010",
+   "expected": "BIOL 005C & (BCH 100 | BCH 100H | BCH 110A | BCH 110HA) & (MATH 007B | MATH 009B | MATH 09HB) & (PHYS 002C | PHYS 02HC) & (PHYS 02LC | PHYS 02HLC) & STAT 010"
+  },
+  {
+   "code": "ME 174",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ME 009, ME 103 (can be taken concurrently), ME 110, ME 114",
+   "expected": "ME 009 & ME 103* & ME 110 & ME 114"
+  },
+  {
+   "code": "ME 140",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ME 103, ME 113",
+   "expected": "ME 103 & ME 113"
+  }
+ ]
+}

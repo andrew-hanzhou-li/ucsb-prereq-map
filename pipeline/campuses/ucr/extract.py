@@ -33,7 +33,7 @@ OUTPUT = os.path.join("data", "ucr", "raw_courses.json")
 CATALOG_YEAR = "2026-27"
 QUARTERS = ("Fall", "Winter", "Spring", "Summer")
 
-CODE = r"[A-Z]{2,5} \d{3}[A-Z]{0,3}"
+CODE = r"[A-Z]{2,5} (?:\d{3}[A-Z]{0,3}|\d{2}[A-Z]{1,3})"  # "CS 010A", "MATH 09HB", "PHYS 02HLC"
 START = re.compile(r"^(%s)(?: \(([A-Z]-[A-Z])\))? ([A-Z0-9\"'“(].*)$" % CODE)
 # Title, units, then what follows the units: the kinds of class time
 # ("Lecture, 3 hours"), "Prerequisite(s):", "variable", or a sentence.
@@ -131,8 +131,10 @@ def fields_of(code, topics, title, units, text):
         hours = body[:found.start()].strip(" .,;")
         after = body[found.end():]
         # The requisite is one sentence: up to a period before a capital
-        # letter that starts the description ("... CS 012. Covers ...").
-        stop = re.search(r"\.\s+(?=[A-Z][a-z])", after)
+        # letter that starts the description ("... CS 012. Covers ...",
+        # "... consent of instructor. A study of ..."; once with no period at all:
+        # "... BIOL 107A An overview of genome organization").
+        stop = re.search(r"\.\s+(?=[A-Z][a-z]|An?\s)|(?<=\d[A-Z]) (?=(?:An?|The)\s+[a-z]+\s+(?:of|to|on|in)\b)", after)
         # ("Prerequisite(s): none General approach ...": "none" with no period.)
         none = re.match(r"(?i)none\b\.?\s*", after)
         if none:

@@ -1,0 +1,127 @@
+"""
+test_ucr.py: checks on UC Riverside's prerequisite reader.
+
+    py tests/test_ucr.py
+
+Each case is a real catalog line whose reading went wrong once. Needs
+data/ucr/raw_courses.json (from extract.py) for Riverside's subject codes.
+The last check scores the reader on tests/ucr_labels.json.
+"""
+
+import importlib.util
+import json
+import os
+import sys
+
+sys.path.insert(0, "pipeline")
+
+from measure import without_repeats              # noqa: E402
+from notation import to_notation                  # noqa: E402
+
+# (Loaded by its path: the other campuses have a build_prereqs module too.)
+_spec = importlib.util.spec_from_file_location(
+    "ucr_build_prereqs", os.path.join("pipeline", "campuses", "ucr", "build_prereqs.py"))
+build_prereqs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(build_prereqs)
+
+passed = failed = 0
+
+
+def check(name, condition, detail=""):
+    global passed, failed
+    if condition:
+        passed += 1
+    else:
+        failed += 1
+        print("FAIL: %s %s" % (name, detail))
+
+
+def same(a, b):
+    """The same answer, the way measure.py compares them."""
+    return without_repeats(a) == without_repeats(b)
+
+
+def test_readings(parser):
+    cases = {
+        # Grades and concurrency, one course at a time.
+        "MATH 005C with a grade of C- or better or MATH 009C with a grade of C- or better or MATH 09HC with a grade of C- "
+        "or better; MATH 010B with a grade of C- or better; MATH 110 with a grade of C- or better, may be taken "
+        "concurrently; or equivalent; or consent of instructor":
+            "((MATH 005C[C-] | MATH 009C[C-] | MATH 09HC[C-]) & MATH 010B[C-] & MATH 110*[C-]) | @other | @consent",
+        "CS 100, CS 111, and CS 170 with grades of “C-” or better; ENGR 180W; 8 additional upper-division units "
+        "in Computer Science": "CS 100[C-] & CS 111[C-] & CS 170[C-] & ENGR 180W & @other",
+        "BCH 110A or BCH 110HA with a grade of “C-” or better, BIOL 102 or consent of instructor. "
+        "BCH 110B or BCH 110HB is highly recommended": "(BCH 110A[C-] | BCH 110HA[C-]) & (BIOL 102 | @consent)",
+        "MATH 046; ME 010 with a grade of C- or better; ME 018B with a grade of C- or better or CS 010B or MATH 031":
+            "MATH 046 & ME 010[C-] & (ME 018B[C-] | CS 010B | MATH 031)",
+        "a grade of “C-” or better in one of the following courses or consent of instructor: CBNS 106, PSYC 110, PSYC 129":
+            "CBNS 106[C-] | PSYC 110[C-] | PSYC 129[C-] | @consent",
+        "BIOL 005C with a grade of “C-” or better or BIOL 010/GEO 003 with a grade of “C-” or better":
+            "BIOL 005C[C-] | BIOL 010[C-] | GEO 003[C-]",
+        "CHEM 001C or CHEM 01HC; MATH 010B; one of the following: PHYS 002C or PHYS 02HC with B- or better, "
+        "PHYS 041C with a C- or better":
+            "(CHEM 001C | CHEM 01HC) & MATH 010B & (PHYS 002C[B-] | PHYS 02HC[B-] | PHYS 041C[C-])",
+        "concurrent enrollment in WRIT 003; WRIT 001 with a grade of S or better; or placement into WRIT 003 by the "
+        "University Writing Program’s Writing Placement Process (WPP)": "(WRIT 003* & WRIT 001) | @exam",
+        # A lecture with its lab, or another pair.
+        "CHEM 008C with a grade of C- or better, CHEM 08LC with a grade of C- or better or CHEM 08HC with a grade of C- "
+        "or better, CHEM 08HLC with a grade of C- or better":
+            "(CHEM 008C[C-] & CHEM 08LC[C-]) | (CHEM 08HC[C-] & CHEM 08HLC[C-])",
+        "BIOL 005C, CHEM 001C or CHEM 01HC, CHEM 008B or CHEM 08HB":
+            "BIOL 005C & (CHEM 001C | CHEM 01HC) & (CHEM 008B | CHEM 08HB)",
+        "BUS 133 with a grade of C- or better; 2 of the following: BUS 106, ECON 134, BUS 132":
+            "BUS 133[C-] & ((BUS 106 & ECON 134) | (BUS 106 & BUS 132) | (ECON 134 & BUS 132))",
+        # Conditions.
+        "restricted to class level standing of junior, or senior; or consent of instructor": "@standing | @consent",
+        "Restricted to class level standing of sophomore, junior, or senior; Restricted to major(s) Anthropology, "
+        "Art History, History/ Administrative Studies, History/Law and Society; or consent of instructor":
+            "(@standing & @restriction) | @consent",
+        "sophomore, junior, or senior standing; or consent of instructor": "@standing | @consent",
+        "two upper-division courses in philosophy; senior standing in Philosophy or Philosophy/Law and Society or "
+        "consent of instructor": "@other & (@standing | @consent)",
+        "consent of the chair of the Humanities, Arts, and Social Sciences Interdisciplinary Program": "@consent",
+        "Restricted to class level standing of Junior, or Senior; Or the consent of instructor; Examines politics in "
+        "African countries, with a focus on the contemporary period": "@standing | @consent",
+        "MATH 005A is recommended": "-",
+    }
+    for text, expected in cases.items():
+        got = to_notation(build_prereqs.parse(parser, text)["requires"])
+        check("reading of %r" % text, same(got, expected), "got " + got)
+    got = build_prereqs.parse(parser, "CS 100", "CS 100")["requires"]
+    check("a course doesn't require itself", got is None, got)
+    topics = build_prereqs.with_topics_courses(
+        {"type": "or", "items": [{"type": "course", "code": "PHIL 030E"}, {"type": "course", "code": "PHIL 030F"}]}, {"PHIL 030"})
+    check("a topics segment is its topics course", topics == {"type": "course", "code": "PHIL 030"}, topics)
+
+
+# Exactly right, by (group, set), when these tests were written (out of 67
+# random and 33 major per group). measure.py --campus ucr prints the current
+# numbers; raise these when the reader gets better.
+SCORE_FLOOR = {
+    ("tuning", "random"): 67, ("tuning", "major"): 33,
+    ("heldout", "random"): 67, ("heldout", "major"): 33,
+    ("final", "random"): 66, ("final", "major"): 32,
+}
+
+
+def test_labels(parser):
+    with open(os.path.join("tests", "ucr_labels.json"), encoding="utf-8") as f:
+        labels = json.load(f)["courses"]
+    check("ucr_labels.json has 300 courses", len(labels) == 300, len(labels))
+    right = {}
+    for label in labels:
+        got = to_notation(build_prereqs.parse(parser, label["prereq_text"], label["code"])["requires"])
+        key = (label["group"], label["set"])
+        right[key] = right.get(key, 0) + same(got, label["expected"])
+    for key, floor in SCORE_FLOOR.items():
+        check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")
+    with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
+        ucr_parser = build_prereqs.make_parser(json.load(f)["courses"])
+    test_readings(ucr_parser)
+    test_labels(ucr_parser)
+    print("%d checks passed, %d failed" % (passed, failed))
+    sys.exit(1 if failed else 0)
