@@ -1,0 +1,175 @@
+"""
+build_majors.py (UC Riverside): the translated majors and minors as program files.
+
+    python pipeline/campuses/ucr/build_majors.py [--unfixed]
+
+Reads   data/ucr/majors_translated/*.json   the programs, translated from the
+                                            catalog's prose (data/ucr/TRANSLATE.md;
+                                            checked by check_translations.py)
+        data/ucr/raw_courses.json           the catalog's courses (extract.py)
+        data/ucr/section_choices.json       hand fixes from the audits
+Writes  data/ucr/programs/<name>.json       one file per major or minor, in the
+                                            format every campus uses
+        data/ucr/programs/index.json
+
+Riverside's catalog is a PDF whose majors are written as numbered prose
+("1. Lower-division requirements (65 units minimum) a) ENGR 001-I b) CS 010A,
+CS 010B, ..."). There are no tables to read, so every program was translated
+from the text that program_text.py cuts out, in the node format of the other
+campuses. Here the translations are made ready: a course written as a plain
+string becomes a course node with its status, "any"/"range" items become the
+courses they stand for (UC Davis's helper), a segment of a topics course
+("ENGR 001I") becomes the topics course ("ENGR 001"), and the hand fixes are
+applied (Davis's "replace"/"remove" and Berkeley's "edits").
+
+--unfixed writes the files without the hand fixes to data/ucr/raw/unfixed/,
+which is what a hand fix is written against.
+"""
+
+import glob
+import importlib.util
+import json
+import os
+import sys
+
+PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, PIPELINE)
+
+import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
+
+TRANSLATED_DIR = os.path.join("data", "ucr", "majors_translated")
+COURSES = os.path.join("data", "ucr", "raw_courses.json")
+SECTION_CHOICES = os.path.join("data", "ucr", "section_choices.json")
+OUTPUT_DIR = os.path.join("data", "ucr", "programs")
+UNFIXED_DIR = os.path.join("data", "ucr", "raw", "unfixed")
+CATALOG_URL = "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf"
+CATALOG_YEAR = "2026-27"
+DEGREE_NAMES = {"BA": "B.A.", "BS": "B.S.", "BA/BS": "B.A./B.S.", "Minor": "Minor"}
+
+
+def campus_module(campus, name):
+    """Another campus's converter, loaded by its path (every campus has a
+    build_majors module)."""
+    path = os.path.join(PIPELINE, "campuses", campus, "build_majors.py")
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+davis = campus_module("ucd", "ucd_build_majors")
+santa_cruz = campus_module("ucsc", "ucsc_build_majors")
+
+
+def expanded(node, catalog, topics):
+    """Plain-string courses as course nodes; topics segments as their
+    topics course."""
+    if isinstance(node, str):
+        node = {"type": "course", "code": node}
+    if node.get("type") == "course":
+        code = node["code"]
+        if code not in catalog and code[:-1] in topics:
+            node = dict(node, code=code[:-1])
+        return dict(node)
+    out = dict(node)
+    if "items" in node:
+        out["items"] = [expanded(i, catalog, topics) for i in node["items"]]
+    for limit in out.get("limits") or []:
+        limit["codes"] = [c[:-1] if c not in catalog and c[:-1] in topics else c for c in limit["codes"]]
+    return out
+
+
+def without_repeats(node):
+    """A choice that names the same course twice (a topics course reached
+    through two segments: "ENGR 001I or ENGR 001M") names it once."""
+    if "items" not in node:
+        return node
+    items, seen = [], set()
+    for item in (without_repeats(i) for i in node["items"]):
+        key = item.get("code") if item.get("type") == "course" else None
+        if key and key in seen and node.get("type") in ("choose", "units"):
+            continue
+        seen.add(key)
+        items.append(item)
+    node["items"] = items
+    if node.get("type") == "choose" and node.get("count", 1) > len(items):
+        node["count"] = len(items)
+    if node.get("type") == "choose" and len(items) == 1 and node.get("count") == 1:
+        kept = {k: node[k] for k in ("label", "notes", "optional", "may_share") if node.get(k)}
+        return dict(items[0], **kept)
+    return node
+
+
+def main():
+    sys.stdout.reconfigure(errors="replace")
+    with open(COURSES, encoding="utf-8") as f:
+        catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    topics = {c for c, info in catalog.items() if info.get("topics")}
+    unfixed = "--unfixed" in sys.argv
+    output_dir = UNFIXED_DIR if unfixed else OUTPUT_DIR
+    choices = {}
+    if os.path.exists(SECTION_CHOICES) and not unfixed:
+        with open(SECTION_CHOICES, encoding="utf-8") as f:
+            choices = json.load(f)["programs"]
+    with_section_choices = davis.berkeley_corrections()
+
+    os.makedirs(output_dir, exist_ok=True)
+    for old in os.listdir(output_dir):
+        if old.endswith(".json"):
+            os.remove(os.path.join(output_dir, old))
+
+    index, names = [], {}
+    for path in sorted(glob.glob(os.path.join(TRANSLATED_DIR, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            programs = json.load(f)["programs"]
+        for program in programs:
+            department = (program.get("departments") or ["?"])[0]
+            pages = program.get("pages") or []
+            name = program["name"]
+            file_stem = shared.file_name(name)[:-5]
+            if file_stem in names:
+                print("WARNING: %s and %s have the same name %r" % (names[file_stem], path, name))
+                continue
+            names[file_stem] = path
+            result = {
+                "id": shared.file_name(department)[:-5] + "__" + program["id"],
+                "name": name, "type": program["type"], "kind": program["kind"],
+                "departments": program.get("departments") or [], "catalog_year": CATALOG_YEAR,
+                "source": CATALOG_URL + ("#page=%d" % pages[0] if pages else ""),
+                "pages": pages, "narrative": list(program.get("narrative") or []),
+                "sections": [],
+            }
+            for section in program["sections"]:
+                requirement = davis.resolved(expanded(section["requirement"], catalog, topics), catalog)
+                result["sections"].append({"name": section["name"], "requirement": requirement})
+            davis.with_replacements(result, choices.get(file_stem), catalog)
+            with_section_choices(result, choices.get(file_stem), catalog)
+            kept = []
+            for section in result["sections"]:
+                requirement = section["requirement"]
+                davis.without_text_only_choices({"items": [requirement]})
+                requirement = santa_cruz.without_single_option_choices(without_repeats(requirement))
+                section["requirement"] = requirement
+                kept.append(section)
+            result["sections"] = kept
+            result["courses"] = shared.course_summary(result)
+            statuses = [c["status"] for c in result["courses"]]
+            entry = {
+                "id": result["id"], "name": name, "kind": program["kind"], "department": department,
+                "file": file_stem + ".json", "source": result["source"], "structured": True,
+                "courses": len(statuses), "inactive": statuses.count("inactive"), "unresolved": 0,
+            }
+            index.append(entry)
+            with open(os.path.join(output_dir, entry["file"]), "w", encoding="utf-8") as f:
+                json.dump(result, f, indent=1, ensure_ascii=False)
+
+    index.sort(key=lambda e: e["name"])
+    with open(os.path.join(output_dir, "index.json"), "w", encoding="utf-8") as f:
+        json.dump({"catalog_year": CATALOG_YEAR, "majors": index}, f, indent=1, ensure_ascii=False)
+    for kind in ("major", "minor"):
+        print("%ss written: %d" % (kind.capitalize(), sum(1 for e in index if e["kind"] == kind)))
+    print("Courses referenced: %d; not in the catalog %d" % (sum(e["courses"] for e in index), sum(e["inactive"] for e in index)))
+
+
+if __name__ == "__main__":
+    main()

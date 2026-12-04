@@ -90,17 +90,25 @@ def head_of(lines, i):
     return match.group(1), match.group(2) or "", units.group("title").strip(), units.group("units")
 
 
+CATALOG_URL = "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf"
+PAGES = []      # the PDF page of each line clean_lines keeps
+
+
 def clean_lines(text):
-    lines = []
+    lines, page = [], 0
     for line in text.splitlines():
-        if line.startswith("=== page") or PAGE_NUMBER.match(line.strip()):
+        if line.startswith("=== page"):
+            page = int(line.split()[2])
+            continue
+        if PAGE_NUMBER.match(line.strip()):
             continue
         lines.append(line)
+        PAGES.append(page)
     return lines
 
 
 def entries_of(lines):
-    """[(code, topics, title, units, text)] in catalog order."""
+    """[(code, topics, title, units, text, page)] in catalog order."""
     starts = []
     for i in range(len(lines)):
         head = head_of(lines, i)
@@ -113,7 +121,7 @@ def entries_of(lines):
             if HEADING.match(lines[j].strip()):
                 end = j
                 break
-        entries.append(head + (join_lines(lines[i:end]),))
+        entries.append(head + (join_lines(lines[i:end]), PAGES[i]))
     return entries
 
 
@@ -172,7 +180,7 @@ def main():
     lines = clean_lines(open(COLUMNS, encoding="utf-8").read())
     ran = offerings()
     result, seen = [], {}
-    for code, topics, title, units, text in entries_of(lines):
+    for code, topics, title, units, text, page in entries_of(lines):
         subject, number = code.split(" ")
         if number_of(number) >= 200:
             continue
@@ -191,7 +199,7 @@ def main():
             "offered_source": "schedule 2024-26" if quarters else "",
             "prereq_text": prereq, "comments": hours, "description": description,
             "departments": [subject], "cross_listed": cross,
-            "topics": topics, "tags": [], "url": "",
+            "topics": topics, "tags": [], "url": "%s#page=%d" % (CATALOG_URL, page),
         }
         if code in seen:
             # The same course in two departments' lists: keep the longer entry.

@@ -100,6 +100,15 @@ const CAMPUS_DETAILS = {
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
   },
+  // Riverside's catalog is one PDF: each course links to its page in it.
+  ucr: {
+    catalog: "UC Riverside General Catalog",
+    catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CS 010A",
+    examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
+               ["psychology-b-a", "Psychology (B.A.)"]],
+  },
 };
 
 function campusDetails() {
