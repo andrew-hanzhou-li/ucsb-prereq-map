@@ -2428,15 +2428,37 @@
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
     "type": "all",
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division DC requirement. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis; the same course may be the comprehensive requirement.",
     "items": [
      {
       "type": "course",
       "code": "LIT 101",
       "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Senior seminar or thesis",
+      "items": [
+       {
+        "type": "course",
+        "code": "LIT 190V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 190W",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 195C",
+        "status": "active"
+       }
+      ]
      }
-    ],
-    "notes": "Students of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in literature cultivates high-level skills in creative and creative critical writing, as well as effective disciplinary communication in both academic and professional contexts. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis. Together, these courses provide iterative writing instruction and substantial writing practice in literary and cultural analysis.",
-    "may_share": true
+    ]
    }
   },
   {
@@ -2475,7 +2497,8 @@
  "overrides_applied": [
   "The page says students wishing the intensive option take two additional non-English electives; it is optional.",
   "The page repeats the comprehensive requirement under Comprehensive Requirement; counting it twice would require two courses.",
-  "The page says \"Among these seven courses, students fulfill the Distribution Requirements and Advanced Creative Writing Workshops Requirement\", so the three LIT 179 courses are among the seven electives, not extra."
+  "The page says \"Among these seven courses, students fulfill the Distribution Requirements and Advanced Creative Writing Workshops Requirement\", so the three LIT 179 courses are among the seven electives, not extra.",
+  "The page says 'The DC is satisfied by completing LIT 101 and either a senior seminar or thesis'; the file listed only LIT 101."
  ],
  "courses": [
   {
@@ -4316,12 +4339,12 @@
   {
    "code": "LIT 190V",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 190W",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 190X",
@@ -4331,7 +4354,7 @@
   {
    "code": "LIT 195C",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   }
  ]
 }

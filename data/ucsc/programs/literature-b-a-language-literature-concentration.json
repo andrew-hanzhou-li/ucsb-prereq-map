@@ -2346,15 +2346,47 @@
    "name": "Disciplinary Communication (DC) Requirement",
    "requirement": {
     "type": "all",
+    "may_share": true,
+    "notes": "Students of every major must satisfy that major's upper-division DC requirement. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis; the same course may be the comprehensive requirement.",
     "items": [
      {
       "type": "course",
       "code": "LIT 101",
       "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "label": "Senior seminar or thesis",
+      "items": [
+       {
+        "type": "course",
+        "code": "LIT 190U",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 190Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 190AA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 195A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 195B",
+        "status": "active"
+       }
+      ]
      }
-    ],
-    "notes": "Students of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in literature cultivates high-level skills in analytical and critical writing, as well as effective disciplinary communication in both academic and professional contexts. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis. Together, these courses provide iterative writing instruction and substantial writing practice in literary and cultural analysis.",
-    "may_share": true
+    ]
    }
   },
   {
@@ -2403,7 +2435,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says the seven electives must fulfill the Language Literature Requirements and \"One course may fulfill more than one requirement\"; the five language courses are among the seven electives, not extra."
+  "The page says the seven electives must fulfill the Language Literature Requirements and \"One course may fulfill more than one requirement\"; the five language courses are among the seven electives, not extra.",
+  "The page says 'The DC is satisfied by completing LIT 101 and either a senior seminar or thesis'; the file listed only LIT 101."
  ],
  "courses": [
   {
@@ -4204,12 +4237,12 @@
   {
    "code": "LIT 190AA",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 190U",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 190X",
@@ -4219,17 +4252,17 @@
   {
    "code": "LIT 190Y",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 195A",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   },
   {
    "code": "LIT 195B",
    "status": "active",
-   "section": "Comprehensive Requirement"
+   "section": "Disciplinary Communication (DC) Requirement"
   }
  ]
 }

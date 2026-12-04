@@ -273,8 +273,13 @@ function metAt(node, index, self, relaxed) {
   if (hasPlacementOption(node)) return true;
   // "One of": only course options count when there are some. If none of the
   // options is planned or done yet, a relaxed check lets it through.
-  const options = node.items.filter(hasCourses);
-  if (!options.length) return true;
+  // (An option of retired courses only counts when every option is retired:
+  // Santa Cruz's CSE 101 takes "MATH 11B or ... or ECON 11B", and ECON 11B,
+  // gone from the catalog, doesn't stand in for the math course.)
+  const every = node.items.filter(hasCourses);
+  if (!every.length) return true;
+  const current = every.filter(option => !coursesIn(option).every(retired));
+  const options = current.length ? current : every;
   const available = options.filter(plannable);
   if (!available.length) return relaxed;
   return available.some(option => metAt(option, index, self, false));

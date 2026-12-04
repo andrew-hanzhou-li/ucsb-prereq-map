@@ -8464,6 +8464,48 @@
       "may_share": true
      },
      "why": "The page says the seven electives must fulfill the Language Literature Requirements and \"One course may fulfill more than one requirement\"; the five language courses are among the seven electives, not extra."
+    },
+    {
+     "section": "Disciplinary Communication (DC) Requirement",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "LIT 101"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Senior seminar or thesis",
+        "items": [
+         {
+          "type": "course",
+          "code": "LIT 190U"
+         },
+         {
+          "type": "course",
+          "code": "LIT 190Y"
+         },
+         {
+          "type": "course",
+          "code": "LIT 190AA"
+         },
+         {
+          "type": "course",
+          "code": "LIT 195A"
+         },
+         {
+          "type": "course",
+          "code": "LIT 195B"
+         }
+        ]
+       }
+      ],
+      "may_share": true,
+      "notes": "Students of every major must satisfy that major's upper-division DC requirement. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis; the same course may be the comprehensive requirement."
+     },
+     "why": "The page says 'The DC is satisfied by completing LIT 101 and either a senior seminar or thesis'; the file listed only LIT 101."
     }
    ]
   },
@@ -8545,6 +8587,40 @@
       "may_share": true
      },
      "why": "The page says \"Among these seven courses, students fulfill the Distribution Requirements and Advanced Creative Writing Workshops Requirement\", so the three LIT 179 courses are among the seven electives, not extra."
+    },
+    {
+     "section": "Disciplinary Communication (DC) Requirement",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "LIT 101"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Senior seminar or thesis",
+        "items": [
+         {
+          "type": "course",
+          "code": "LIT 190V"
+         },
+         {
+          "type": "course",
+          "code": "LIT 190W"
+         },
+         {
+          "type": "course",
+          "code": "LIT 195C"
+         }
+        ]
+       }
+      ],
+      "may_share": true,
+      "notes": "Students of every major must satisfy that major's upper-division DC requirement. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis; the same course may be the comprehensive requirement."
+     },
+     "why": "The page says 'The DC is satisfied by completing LIT 101 and either a senior seminar or thesis'; the file listed only LIT 101."
     }
    ],
    "remove": [
@@ -10936,7 +11012,8 @@
         "except": [
          "PHIL 195A",
          "PHIL 195B",
-         "PHIL 199"
+         "PHIL 199",
+         "PHIL 199F"
         ]
        }
       ],
@@ -11003,6 +11080,56 @@
       "notes": "The DC requirement in philosophy is met by completing any two from the sequence PHIL 100A, 100B, 100C, 100D (the same two satisfy the history of philosophy requirement)."
      },
      "why": "The page: 'The DC requirement in philosophy is met by completing any two from the sequence'; the file requires all four."
+    },
+    {
+     "section": "Lower-Division Courses",
+     "label": "Plus one lower-division elective",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Plus one lower-division elective:",
+      "items": [
+       {
+        "type": "range",
+        "subject": "PHIL",
+        "from": 1,
+        "to": 98,
+        "except": [
+         "PHIL 7",
+         "PHIL 8",
+         "PHIL 9",
+         "PHIL 12",
+         "PHIL 15"
+        ]
+       }
+      ],
+      "notes": "One 5-credit course numbered PHIL 1-98, with the exception of PHIL 7 and PHIL 8. Transfer students should check Assist.org for articulation agreements."
+     },
+     "why": "The page: 'One 5-credit course numbered PHIL 1-98, with the exception of PHIL 7 and PHIL 8'; the file offered the 2-credit PHIL 12 and PHIL 15 and the required PHIL 9."
+    },
+    {
+     "section": "Upper-Division Courses",
+     "label": "Elective",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Elective",
+      "items": [
+       {
+        "type": "range",
+        "subject": "PHIL",
+        "from": 1,
+        "to": 199,
+        "except": [
+         "PHIL 12",
+         "PHIL 15",
+         "PHIL 199F"
+        ]
+       }
+      ],
+      "notes": "An 11th 5-credit course from any level (lower, upper, or graduate)."
+     },
+     "why": "The page: 'An 11th 5-credit course from any level'; the file offered 2-credit courses."
     }
    ]
   },
@@ -20319,9 +20446,58 @@
         "code": "LIT 61J"
        }
       ],
-      "notes": "Four courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses."
+      "notes": "Four courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses. At least two electives must be upper-division.",
+      "limits": [
+       {
+        "least": 2,
+        "codes": [
+         "HIS 167A",
+         "HIS 167B",
+         "HIS 169",
+         "HIS 172C",
+         "HIS 174",
+         "HIS 176",
+         "HIS 178A",
+         "HIS 178B",
+         "HIS 178C",
+         "HIS 184B",
+         "HIS 190G",
+         "HIS 196E",
+         "HIS 196S",
+         "JWST 199",
+         "LIT 112I",
+         "LIT 160U",
+         "HIS 155",
+         "HIS 163B",
+         "HIS 172A",
+         "HIS 172B",
+         "HIS 178E",
+         "HIS 185C",
+         "HIS 185I",
+         "HIS 185J",
+         "HIS 185K",
+         "HIS 185L",
+         "HIS 185M",
+         "HIS 185O",
+         "HAVC 135E",
+         "LGST 114",
+         "LGST 115",
+         "LIT 118A",
+         "LIT 164A",
+         "LIT 164B",
+         "LIT 164C",
+         "LIT 164D",
+         "LIT 164G",
+         "LIT 164H",
+         "LIT 164J",
+         "LIT 181A",
+         "LIT 181B",
+         "PHIL 148"
+        ]
+       }
+      ]
      },
-     "why": "The page says electives are 'chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements', so extra core courses count; the file allowed only the 33 listed."
+     "why": "The page says electives are 'chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements', so extra core courses count; the file allowed only the 33 listed. It also says 'Two of the electives must be 5-credit upper-division courses', so at least two come from the upper-division codes."
     }
    ]
   },
@@ -20846,6 +21022,195 @@
       "notes": "Two BIOE courses from this group. For 2-credit BIOE labs taken with 5-credit lectures, both courses must be passed to receive one half of the DC requirement. BIOE 117 and BIOE 137 require labs BIOE 117L and BIOE 137L, but these labs are not part of the DC requirement."
      },
      "why": "The page says for 2-credit BIOE labs taken with lectures both must be passed to receive one half of the DC requirement; the file counted lab and lecture as two courses."
+    },
+    {
+     "section": "Upper-Division Courses",
+     "label": "Plus one additional laboratory",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Plus one additional laboratory or field course:",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOE 112L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 114L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 117L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 119L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 120L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 122L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 124L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 127L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 128L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 129L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 131L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 133L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 134L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 135L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 137L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 141L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 142L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 145L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 150L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 155L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 158L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 161L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 163L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 183L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 100L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 101L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 102L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 103L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 104L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 105L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 106L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 107L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 108L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 109L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 115L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 120L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 121L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 122L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 129L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 130L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 186L"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 104B"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 160L"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 161L"
+       }
+      ],
+      "notes": "One upper-division BIOE or BIOL course identified with an \"L\", or BIOL 104B, CHEM 160L or CHEM 161L. Also satisfies the comprehensive requirement. The disciplinary communication requirement can be fulfilled if this is BIOL 103L, BIOL 104B, BIOL 105L, BIOL 106L, BIOL 108L, BIOL 109L, BIOL 115L, BIOL 120L, BIOL 121L, BIOL 122L, BIOL 186L, CHEM 160L or CHEM 161L."
+     },
+     "why": "The page: 'Students choose one upper-division BIOE or BIOL course identified with an \"L\" ... or BIOL 104B, CHEM 160L or CHEM 161L'; the file kept this required course only as text, so it was not counted."
     }
    ]
   },
@@ -21336,7 +21701,34 @@
   "art-design-games-playable-media-b-a": {
    "not_shared": {
     "why": "The page: 'Students satisfy the DC requirement by completing one additional course from the list below. This course may not satisfy another requirement of the major.'"
-   }
+   },
+   "replace": [
+    {
+     "section": "Lower-Division Courses",
+     "label": "History of Art and Visual Culture",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "History of Art and Visual Culture Requirement",
+      "items": [
+       {
+        "type": "range",
+        "subject": "HAVC",
+        "from": 1,
+        "to": 199,
+        "except": [
+         "HAVC 141K",
+         "HAVC 193F",
+         "HAVC 198F",
+         "HAVC 199F"
+        ]
+       }
+      ],
+      "notes": "Complete any one 5-credit History of Art and Visual Culture (HAVC) course. This can be either a lower- or upper-division course."
+     },
+     "why": "The page: 'Complete any one 5-credit History of Art and Visual Culture (HAVC) course'; the file also offered 2-credit HAVC courses."
+    }
+   ]
   }
  }
 }
