@@ -23,12 +23,12 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
 | Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
-| Irvine, Merced | "later" in `site/campus.js` | not started | | |
+| Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | IRVINE_SWEEP |
+| Merced | "later" in `site/campus.js` | not started | | |
 
-Remaining campuses (from the survey in `docs/PLAN-all-uc.md`):
-- **Irvine:** the official catalogue refuses automated requests from the cloud. Courses could come from the Registrar's prerequisite pages and the Anteater API, but majors need the official catalogue.
-- **Merced:** blocked by an AWS web application firewall (WAF) that answers with a browser challenge. A headless-browser workaround was refused by the safety check; do not try to get around it.
-- **Both remaining campuses are blocked.** Ask Andrew what to do next.
+Remaining campus:
+- **Merced:** blocked by an AWS web application firewall (WAF) that answers with a browser challenge. A headless-browser workaround was refused by the safety check; do not try to get around it. A fetch from Andrew's own computer (as for Irvine, branch `local-fetch`) is the way, if he wants it. Ask Andrew what to do next.
+- **Riverside retired courses** (branch `ucr-old-courses`): older catalogs for retired required courses. Andrew approved the plan ("make sure it's clear that the course is retired and differentiated"). Do NOT merge to main until he has seen the results and approved.
 
 ## 3. Standing rules (from Andrew; binding)
 
@@ -102,7 +102,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 
 ```bash
 # Python suites (CI runs these)
-python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py
+python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # 1653 checks as of 2026-12-04 (Riverside)
@@ -122,6 +122,12 @@ python3 pipeline/campuses/ucr/build_prereqs.py
 python3 pipeline/campuses/ucr/build_majors.py && python3 pipeline/campuses/ucr/build_majors.py --unfixed
 python3 pipeline/campuses/ucr/check_fixes.py data/ucr/section_choices.json
 python3 pipeline/build_graph.py --campus ucr
+# Irvine rebuild (raw pages from Andrew's computer: fetch.py on branch local-fetch; terms from Anteater API)
+python3 pipeline/campuses/uci/fetch_terms.py && python3 pipeline/campuses/uci/extract.py && python3 pipeline/campuses/uci/program_text.py
+python3 pipeline/campuses/uci/build_prereqs.py && python3 pipeline/measure.py --campus uci --quiet
+python3 pipeline/campuses/uci/build_majors.py && python3 pipeline/campuses/uci/build_majors.py --unfixed
+python3 pipeline/campuses/uci/check_fixes.py data/uci/section_choices.json
+python3 pipeline/build_graph.py --campus uci
 ```
 
 - **Playwright:** pass `executable_path="/opt/pw-browsers/chromium"` to `launch()` (the pre-installed browser). If `launch()` asks for a headless shell version that isn't there, link it: `ln -s /opt/pw-browsers/chromium_headless_shell-<have> /opt/pw-browsers/chromium_headless_shell-<wanted>`.
@@ -231,6 +237,34 @@ python3 pipeline/build_graph.py --campus ucr
 - An "at least" limit doesn't plan a course whose "one of" item a twin already meets.
 - A list whose items include a pair of "one of"s ("both BCH 110A/110HA and BCH 110B/110HB") counts as a list to fill (`oneOfCourses()`).
 - **Check:** sweeps `sweep_s14_*` are unchanged from `sweep_s13_*` on the six other campuses.
+
+## 8e. UC Irvine: details (finished 2026-12-04)
+
+- **Source:** the 2026-27 General Catalogue (CourseLeaf, catalogue.uci.edu). It refuses cloud requests, so Andrew ran `pipeline/campuses/uci/fetch.py` on his computer (branch `local-fetch`), and the raw pages were unpacked into `data/uci/raw/` (gitignored). Quarters offered: the Schedule of Classes via Anteater API (`fetch_terms.py`, Fall 2024 on; 2,882 of 3,379 courses). Codes are the catalogue's ("I&C SCI 46", "CHEM M2A"), not zero-padded. Course links go to the catalogue's search page.
+- **Requisites:** `build_prereqs.py`. Frozen final 95/100 exact (the honest number). Later fixes: a corequisite that repeats an option of a prerequisite's "one of" (all courses) marks that option concurrent (CHEM 51A "Corequisite: CHEM 1LD"); a "one of" named as both prerequisite and corequisite is one concurrent "one of" (CHEM M2LB).
+- **Programs:** page outlines (`program_text.py`) translated by Sonnet agents (`data/uci/majors_translated/bNN.json`, guide `data/uci/TRANSLATE.md`, check `check_translations.py`). `build_majors.py` loads the Davis, Santa Cruz and Riverside converters by path; adds two-subject row codes ("HUMAN/EDUC 52") as a choice and lettered ranges (`"prefix": "D"`), spliced into their list.
+- **Hand fixes:** `data/uci/section_choices.json` (54 programs), Davis `replace`/`remove`, Berkeley `edits`, Riverside `shared`; written against `data/uci/raw/unfixed/`.
+- **Audits:**
+
+  | Round | Programs | Requirements correct | Misleading problems |
+  |---|---|---|---|
+  | First | all 230 | 2396/2444 (98.0%) | 36 |
+  | Second | all 230 | 2630/2652 (99.2%) | 19 |
+  | Third | 22 changed | 211/212 | 1 |
+  | Fourth | 1 changed | by hand against the page | 0 |
+
+- **Known limits:** repeatable topics courses counted once (Greek, Latin, German); some rules in notes (Global Cultures, Environmental Engineering, Religious Studies); GREEK 120, AFAM 163, ART HIS 140/156, PHYSICS 20 named on pages but not in the catalogue; Computer Engineering B.S. needs a fifth Fall without AP Calculus or summer (EECS 12-20-22-22L-40-114-118 chain).
+- **Site tests added:** quarters and footer; catalogue search links; COMPSCI 161 requisite; CSE (I&C SCI 31 not H32, PHYSICS 7D with 7LD, 4 years); Cognitive Sciences complete; MSE 189A planned. The "campus not ready" checks now use Merced.
+
+## 8f. Planner changes made during Irvine (all campuses)
+
+- A list item that is a choice of series ("PHYSICS 3A-3C or 7C-7E") is filled like a list; H-numbered courses count as honors (`isHonors()`).
+- `prerequisiteOrder()` places the longest chain first (`chainAfter()`, over the whole map), leaving out mutual corequisite pairs.
+- An "at least" limit plans first the courses that fit earliest.
+- `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go.
+- `metAt()`: an option of a "one of" that is planned or done counts over a retired option beside it (narrower than the reverted 8b change).
+- Auto-fill's missing-prerequisite step adds a required course's outright prerequisites even when they were skipped options of a list (DANCE 163 for DANCE 164).
+- **Check:** SWEEP_CHECK
 
 ## 9. Earlier campuses: short notes
 

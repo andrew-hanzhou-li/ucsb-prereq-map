@@ -317,3 +317,34 @@ Sources: the 2026-27 General Catalog, a 653-page PDF (`data/ucr/raw/catalog.pdf`
 - **Audits:** Sonnet audits of each file against the department text (the authority). First audit of all programs: 1970 of 1996 requirements right (98.7%), 17 misleading problems. Second audit of all 232 programs (after the re-translations): 1861 of 1899 right (98.0%), 31 misleading, all fixed. Third check of the 66 changed programs: 612 of 619 right, 5 misleading, fixed. Fourth check of the 10 changed again: 87 of 90 right, 1 misleading (the twin rule had joined HIST 130A/B with RLST 135A/B; the rule now joins only a group of twins), fixed. Fifth check of the 3 changed: 22 of 22 right, none misleading.
 - **Known limits:** required courses that the catalog's course list no longer has, with no clear successor (SOC 003 in all Sociology majors, TFDP 020 in all Theatre tracks, CS 009P, MATH 008B, BUS 124A/B, CPLT 141, and others); Auto-fill can't place them. Summer-only courses (GEO 102B Summer Field Geology, GSST 001 as the schedule shows it) are placed only when summers are planned. Rules with no course list stay text. Some rules are notes only (Black Study "streams", two courses per department in Law and Society). Judgement fixes: Biomedical Sciences's "CHEM 112A-C or equivalent" also takes the current CHEM 008A-C with labs, and "STAT 100A or equivalent" takes STAT 010 (same title); Art History ART 183 is AHS 183.
 - **Planner:** quarters, 16 units. Changes for all campuses: the plan panel links a course to its own catalog page (`courseInfo().url`); an "at least" limit doesn't plan a course whose "one of" item a twin already meets; a list whose items include a pair of "one of"s ("both BCH 110A/110HA and BCH 110B/110HB") is filled like any list. Sweep: 143 of 162 majors complete; the 19 short are short only by retired required courses (17) or Summer-only courses (Geology, Sustainability Studies). 41 flagged, mostly a requisite outside the major (MATH 005A before MATH 007A, a calculus course before BIOL 005C). The other six campuses' sweeps are unchanged by these planner changes.
+
+## UC Irvine (2026-12-04)
+
+Sources: the 2026-27 General Catalogue (catalogue.uci.edu, CourseLeaf). It refuses automated requests from the cloud, so Andrew fetched the pages on his own computer with `pipeline/campuses/uci/fetch.py` (branch `local-fetch`; it reads robots.txt first), and the raw pages were unpacked into `data/uci/raw/` (gitignored). The catalogue lists no terms: the quarters each course ran in, Fall 2024 on, come from the Registrar's Schedule of Classes through the student-run Anteater API (`fetch_terms.py`, `data/uci/raw/terms/`). 2,882 of 3,379 courses have quarters.
+
+- **Courses:** `extract.py` reads 3,379 undergraduate courses from the subject pages. Codes keep the catalogue's spelling ("I&C SCI 46", "CHC/LAT 115C", "CHEM M2A"), not zero-padded. "Concurrent: X" (a course that meets with a graduate twin) is not a corequisite.
+- **Prerequisites:** `build_prereqs.py` reads the Registrar's bracketed wording with grades, AP scores, "(may be taken concurrently)", "Placement ... is also accepted", and corequisites. Scored on `tests/uci_labels.json`: the final set, scored once with the reader frozen, 95/100 exactly right (the honest number). Misreadings found later were fixed. One of them: a corequisite that repeats an option of a prerequisite's "one of" is that option taken in the same quarter, not a second course. CHEM 51A's "Corequisite: CHEM 1LD" had put the whole CHEM 1 series into plans on the CHEM M2 series. And a "one of" named as both prerequisite and corequisite (CHEM M2LB) is one "one of" that may be concurrent. `tests/test_uci.py` keeps real lines that went wrong, plus a score floor.
+- **Majors and minors:** the program pages have course tables, but their counts and rules are prose comment rows. So every page became an outline (`program_text.py`, `data/uci/program_text/`) and was translated by Sonnet passes following `data/uci/TRANSLATE.md`, checked by `check_translations.py`. 148 majors and 82 minors, one file per specialization, emphasis or concentration. `build_majors.py` reuses the Davis, Santa Cruz and Riverside helpers, and also:
+  - splits a two-subject row code that the catalogue lacks ("HUMAN/EDUC 52") into a choice of the two courses;
+  - reads lettered ranges ("BIO SCI D103-D190", `"prefix": "D"`) as the D courses only, and splices them into the list they are in;
+  - links each program to its page.
+- **Hand fixes:** `data/uci/section_choices.json` (54 programs): Davis `replace`/`remove`, Berkeley `edits`, Riverside `shared`. Written against `data/uci/raw/unfixed/` (`build_majors.py --unfixed`), checked by `check_fixes.py`.
+- **Audits** (Sonnet agents, each file against its page outline, the page the authority):
+
+  | Round | Programs | Requirements correct | Misleading problems |
+  |---|---|---|---|
+  | First | all 230 | 2396/2444 (98.0%) | 36 |
+  | Second | all 230 | 2630/2652 (99.2%) | 19 |
+  | Third | 22 changed | 211/212 | 1 (Accounting minor group C) |
+  | Fourth | 1 changed | checked by hand against the page | 0 |
+
+- **Known limits:** a repeatable topics course is counted once (Greek, Latin and German programs that require a topics course several times can't show complete). Some rules are kept in notes (the Global Cultures emphasis split, the Environmental Engineering group split, Religious Studies categories). The pages name a few courses the catalogue doesn't list: GREEK 120, AFAM 163, ART HIS 140/156, PHYSICS 20. Computer Engineering B.S. needs a fifth Fall without AP Calculus or a summer: MATH 2A, then EECS 12, 20, 22, 22L, 40, 114 and 118, with EECS 20, 40 and 118 in Fall only.
+- **Planner:** quarters, 16 units, the catalogue's search page for course links. Changes for all campuses:
+  - a list item that is a choice of series ("PHYSICS 3A-3C or 7C-7E") is filled like any list;
+  - H-numbered honors courses (I&C SCI H32) count as honors;
+  - courses are placed longest chain first (the courses that wait on them, over the whole map), leaving out mutual corequisite pairs;
+  - an "at least" limit plans first the courses that fit earliest;
+  - a course pushed past the regular years moves back when a course in an earlier quarter of its season can move later, pulling its prerequisites back first, up to four deep (Riverside's CS 168, Irvine's CHEM 145A);
+  - an option of a "one of" that the student planned or did counts over a retired option beside it;
+  - a required course brings its outright prerequisites even when they were options of a list that Auto-fill chose another course for (Irvine's DANCE 163 before DANCE 164).
+  Sweep: SWEEP_PLACEHOLDER

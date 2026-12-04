@@ -1550,14 +1550,20 @@ function autoFill(quiet) {
   // prerequisites they need (DESMA 25), a few rounds deep.
   for (let round = 0; round < 3; round++) {
     const missing = new Set();
+    // (`outright`: the course is needed by a course the major requires, with
+    // no "one of" between them.)
+    let outright = false;
     const want = function walk(node) {
       if (!node) return;
       if (node.type === "course") {
         const info = nodesById[node.code];
         // (Not a course of a "one of" option Auto-fill decided against: the
         // Mathematics 31 series when it took Life Sciences 30. That stays
-        // flagged for the student to choose.)
-        if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) && !skip.has(node.code)) {
+        // flagged for the student to choose. But a required course's own
+        // prerequisite is added: Irvine's Dance Choreography requires DANCE
+        // 164, which needs DANCE 163, an option of a list it chose 164 for.)
+        if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) &&
+            (!skip.has(node.code) || outright)) {
           missing.add(node.code);
         }
       } else if (node.type === "and") {
@@ -1567,11 +1573,17 @@ function autoFill(quiet) {
         const options = node.items.filter(hasCourses);
         if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
         const pick = options.find(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        const was = outright;
+        outright = false;
         if (pick) walk(pick);
+        outright = was;
       }
     };
     // (A course already passed needs nothing more: CMPSC 16 passed means no CMPSC 8.)
-    Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => want(nodesById[code] && nodesById[code].requires));
+    Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => {
+      outright = !!nodesById[code] && nodesById[code].role === "required";
+      want(nodesById[code] && nodesById[code].requires);
+    });
     if (!missing.size) break;
     for (const code of prerequisiteOrder(Array.from(missing))) {
       if (placeCourse(code)) {
@@ -1829,7 +1841,7 @@ function pullLateCourses() {
     if (node.type === "course") return node.code !== self && plan.placed[node.code] && !isDone(node.code) ? [node.code] : [];
     if (node.type === "and") return node.items.flatMap(item => blockingCourses(item, i, self));
     if (node.type === "or") {
-      const planned = node.items.find(o => hasCourses(o) && coursesIn(o).every(c => inPlanOrDone(c)));
+      const planned = node.items.find(o => hasCourses(o) && plannable(o));
       return planned ? blockingCourses(planned, i, self) : [];
     }
     return [];
