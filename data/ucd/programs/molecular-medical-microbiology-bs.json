@@ -104,9 +104,12 @@
      },
      {
       "type": "all",
+      "label": "Chemistry",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 002 series or 004 series",
         "items": [
          {
           "type": "all",
@@ -148,11 +151,12 @@
            }
           ]
          }
-        ],
-        "label": "Choose the 002 series or 004 series"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose the 008 series or 118 series",
         "items": [
          {
           "type": "all",
@@ -189,11 +193,9 @@
            }
           ]
          }
-        ],
-        "label": "Choose the 008 series or 118 series"
+        ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "choose",
@@ -311,6 +313,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -331,6 +334,7 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "BIS 105, or (BIS 102 or BIS 102V) and BIS 103",
         "items": [
          {
           "type": "course",
@@ -338,14 +342,34 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "BIS 103",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -457,20 +481,19 @@
      },
      {
       "type": "all",
+      "label": "Areas of Study",
+      "notes": "Choose at least one course from each of the areas of study. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major.",
       "items": [
        {
-        "text": "Choose at least one course from each of the areas of study below",
-        "type": "text"
-       },
-       {
-        "type": "course",
-        "code": "MIC 150",
-        "status": "inactive"
-       },
-       {
         "type": "choose",
         "count": 1,
+        "label": "1. Molecular Microbiology",
         "items": [
+         {
+          "type": "course",
+          "code": "MIC 150",
+          "status": "inactive"
+         },
          {
           "type": "course",
           "code": "MMG 115",
@@ -480,13 +503,7 @@
           "type": "course",
           "code": "MMG 115",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
+         },
          {
           "type": "course",
           "code": "MMG 170",
@@ -502,6 +519,7 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "2. Virology",
         "items": [
          {
           "type": "course",
@@ -512,17 +530,18 @@
           "type": "course",
           "code": "MMG 162",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PMI 128",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "PMI 128",
-        "status": "active"
-       },
-       {
         "type": "choose",
         "count": 1,
+        "label": "3. Immunology",
         "items": [
          {
           "type": "course",
@@ -533,22 +552,23 @@
           "type": "course",
           "code": "MMI 188B",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PMI 126",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "PMI 126",
-        "status": "active"
-       },
-       {
         "type": "units",
         "units": 8,
-        "notes": "Choose at least 8 additional units from the list below:",
+        "label": "Additional units",
+        "notes": "Choose at least 8 additional units from the list below.",
         "items": [
          {
-          "text": "Upper division Microbiology courses not used in satisfaction of any other requirement.",
-          "type": "text"
+          "type": "text",
+          "text": "Upper division Microbiology courses not used in satisfaction of any other requirement."
          },
          {
           "type": "course",
@@ -672,13 +692,16 @@
          }
         ]
        }
-      ],
-      "label": "Areas of Study",
-      "notes": "No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Note: Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose the 002 series or 004 series' and 'Choose the 008 series or 118 series'; the file requires both series in each pair.",
+  "The page says BIS 105 or '(BIS 102 OR BIS 102V) & BIS 103'; the file lets BIS 103 alone replace BIS 105.",
+  "The page says 'Choose at least one course from each of the areas of study' (Molecular Microbiology, Virology, Immunology), not every course in each area."
  ],
  "courses": [
   {
@@ -733,6 +756,16 @@
   },
   {
    "code": "BIS 101V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
    "status": "active",
    "section": "Depth Subject Matter"
   },

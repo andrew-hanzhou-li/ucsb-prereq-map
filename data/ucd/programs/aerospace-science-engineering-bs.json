@@ -334,7 +334,10 @@
       "label": "Required Aerospace Courses"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Senior Design Capstone, choose one series (Winter & Spring Quarter Only)",
+      "notes": "Each series is taken in consecutive quarters, Winter and Spring of the final year.",
       "items": [
        {
         "type": "all",
@@ -366,8 +369,7 @@
          }
         ]
        }
-      ],
-      "label": "Senior Design Capstone, choose one series (Winter & Spring Quarter Only): 4"
+      ]
      },
      {
       "type": "all",
@@ -492,10 +494,12 @@
      },
      {
       "type": "all",
+      "label": "Technical Electives",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "label": "Astronautics Elective",
         "items": [
          {
           "type": "course",
@@ -522,6 +526,8 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "Aeronautics Elective",
+        "notes": "Astronautics list courses may be used here if not used for another requirement.",
         "items": [
          {
           "type": "course",
@@ -534,27 +540,146 @@
           "status": "active"
          },
          {
-          "text": "From the above Astronautics Elective list if not used in satisfaction of other degree requirements.",
-          "type": "text"
+          "type": "course",
+          "code": "EAE 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 143A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 143B",
+          "status": "active"
          }
         ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "Technical Elective",
+        "notes": "From the Aeronautics/Astronautics lists if not used elsewhere; up to 4 units may be any upper division engineering course including ENG 192 or 199 not used for other requirements. ENG 160, ECS 188 and 197T courses cannot be used.",
         "items": [
          {
-          "text": "From the above Aeronautics Elective list if not used in satisfaction of other degree requirements.",
-          "type": "text"
+          "type": "course",
+          "code": "EAE 126",
+          "status": "active"
          },
          {
-          "text": "Up to 4 units may be selected from any upper division engineering course including any engineering 192 or 199 not used in satisfaction of other degree requirements. 1",
-          "type": "text"
+          "type": "course",
+          "code": "EME 139",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 143A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EAE 143B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 104L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 104V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 106",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 180",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 188",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 190",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENG 198",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Technical Electives"
+      ]
      },
      {
       "type": "all",
@@ -629,6 +754,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Senior Design Capstone, choose one series': EAE 130A & 130B, or EAE 143A & 143B; the file requires both series.",
+  "The page lists three 'choose one' electives (Astronautics, Aeronautics, Technical; 12 units); the file's third choice contained only uncounted text."
  ],
  "courses": [
   {
@@ -847,6 +976,11 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ENG 104L",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ENG 104V",
    "status": "active",
    "section": "Upper Division Required Courses"
@@ -857,12 +991,47 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ENG 106",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ENG 108",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ENG 111",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ENG 121",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ENG 122",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ENG 180",
    "status": "active",
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ENG 188",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ENG 190",
+   "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "ENG 198",
    "status": "active",
    "section": "Upper Division Required Courses"
   },

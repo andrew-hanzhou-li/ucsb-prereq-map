@@ -93,17 +93,13 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "text": "32 upper division units; from Core Group A, B, and C, a minimum of 12 units must be taken in one area and 8 units taken in the other two areas; a minimum of 4 units must be completed in Core Group D.",
-        "type": "text"
-       }
-      ],
-      "notes": "Please note that while some courses are listed in multiple groups, a given course can only fulfill one group requirement."
+      "type": "text",
+      "text": "32 upper division units: from Core Groups A, B and C a minimum of 12 units in one area and 8 units in each of the other two; a minimum of 4 units in Group D. A course listed in several groups can fulfill only one group."
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 8,
+      "label": "Group A",
       "items": [
        {
         "type": "course",
@@ -213,11 +209,12 @@
         "code": "CHI 184",
         "status": "active"
        }
-      ],
-      "label": "Group A"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 8,
+      "label": "Group B",
       "items": [
        {
         "type": "choose",
@@ -307,11 +304,12 @@
         "code": "CHI 148",
         "status": "active"
        }
-      ],
-      "label": "Group B"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 8,
+      "label": "Group C",
       "items": [
        {
         "type": "course",
@@ -363,11 +361,13 @@
         "code": "CHI 172",
         "status": "active"
        }
-      ],
-      "label": "Group C"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 4,
+      "label": "Group D",
+      "notes": "Any upper division letter-graded coursework taken abroad also counts.",
       "items": [
        {
         "type": "course",
@@ -445,991 +445,1231 @@
         "count": 1,
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CHI 194HA",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHI 194HB",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHI 194HC",
-            "status": "active"
-           }
-          ]
-         },
-         {
           "type": "course",
-          "code": "CHI 198",
+          "code": "CHI 194HA",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "CHI 199",
+          "code": "CHI 194HB",
           "status": "active"
          },
          {
-          "text": "Any upper division letter-graded coursework taken abroad.",
-          "type": "text"
+          "type": "course",
+          "code": "CHI 194HC",
+          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 199",
+        "status": "active"
        }
-      ],
-      "label": "Group D"
+      ]
      },
      {
-      "type": "all",
+      "type": "units",
+      "units": 4,
+      "label": "Four more units from Group A, B or C (brings one area to 12 units)",
       "items": [
        {
-        "count": 2,
+        "type": "course",
+        "code": "CHI 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 102A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 102B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 102C",
+        "status": "active"
+       },
+       {
         "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "AAS 100",
+          "code": "CHI 110",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "AAS 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 107A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 107B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 107C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 107D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 115V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 145A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 145B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 150A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 150B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 151",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 153",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 155A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 156",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 157",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 163",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 168",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 169",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 171",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 172",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 175A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 175B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 178",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 179",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 181",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 183A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 183B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 190",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 194HA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 194HB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 197T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AAS 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 114",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 131",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 150F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 155",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 189I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 194",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 195",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 197T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 198F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 199FA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 199FB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 108",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 109",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 110A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 110B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 110C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 110D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 118",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 119",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 122",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 123V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 125",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 130A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 130B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 130C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 132",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 133A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 133B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 134",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 157",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 161",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 163V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 171",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 175V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 181",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 181V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 183",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 184",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 188",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 189",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 190",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 191",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 193",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 194HA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 194HB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 195",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 196",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 197TC",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 136",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 138",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 139",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 148",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 158",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 162",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 164",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 174",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 175",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 179",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 180",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 182",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 184",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 185",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 187",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 189",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 190",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 192",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 194HA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 194HB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 197T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 198",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 199",
+          "code": "CHI 110V",
           "status": "active"
          }
-        ],
-        "notes": "Choose two upper division courses from any of the following areas:"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 112",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHI 113",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHI 113V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 148",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHI 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHI 150V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 184",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHI 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHI 110V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 112",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHI 113",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHI 113V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 123",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHI 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHI 141V",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "CHI 145S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 147S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 154",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 172",
+        "status": "active"
        }
-      ],
-      "label": "Comparative Ethnicity/Gender"
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 2,
+      "label": "Comparative Ethnicity/Gender",
+      "notes": "Two upper division courses from AAS, ASA, NAS or GSW.",
+      "items": [
+       {
+        "type": "course",
+        "code": "AAS 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 107A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 107B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 107C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 107D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 115V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 145A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 145B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 151",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 153",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 155A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 156",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 175A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 175B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 178",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 183A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 183B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 197T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AAS 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 150F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 189I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 194",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 195",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 197T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 198F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 199FA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 199FB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 108",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 110C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 110D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 119",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 123V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 124",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 130A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 130B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 130C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 133A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 133B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 157",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 161",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 163V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 165",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 171",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 175V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 181V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 183",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 188",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 191",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 193",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 195",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 196",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 197TC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 136",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 138",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 139",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 158",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 164",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 179",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 182",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 184",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 197T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GSW 199",
+        "status": "active"
+       }
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 32 upper division units from Core Groups A-C (12 in one area, 8 in each of the other two) plus at least 4 units from Group D; the file requires every course in all four groups."
  ],
  "courses": [
   {

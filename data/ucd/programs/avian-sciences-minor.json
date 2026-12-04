@@ -18,104 +18,105 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
+      "label": "Choose one",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "AVS 011",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 013",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 014L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 015L",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "AVS 011",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AVS 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 103",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 121",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 149",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AVS 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NPB 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 136",
-          "status": "active"
-         }
-        ],
-        "label": "Choose remaining units from"
+        "type": "course",
+        "code": "AVS 013",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 014L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 015L",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "units",
+      "units": 15,
+      "label": "Choose remaining units from",
+      "notes": "15-16 units; total for the minor is 17-19 units.",
+      "items": [
+       {
+        "type": "course",
+        "code": "AVS 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 103",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 149",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "AVS 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 136",
+        "status": "active"
        }
       ]
      },
      {
       "type": "all",
+      "label": "Related Courses",
+      "notes": "Listed under 'Related Courses' on the page; the page does not say whether they count toward the units.",
+      "optional": true,
       "items": [
        {
         "type": "course",
@@ -142,12 +143,14 @@
         "code": "NUT 123L",
         "status": "inactive"
        }
-      ],
-      "label": "Related Courses"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: Choose one (AVS 011/013/014L/015L); 'Choose remaining units from' the list (15-16 units); total 17-19 units. Not every listed course is required."
  ],
  "courses": [
   {

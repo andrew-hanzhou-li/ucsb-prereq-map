@@ -46,6 +46,7 @@
      },
      {
       "type": "all",
+      "label": "Physics",
       "items": [
        {
         "type": "all",
@@ -72,8 +73,7 @@
         "code": "PHY 009D",
         "status": "active"
        }
-      ],
-      "label": "Physics"
+      ]
      },
      {
       "type": "all",
@@ -158,6 +158,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Chemistry",
       "items": [
        {
         "type": "course",
@@ -251,9 +252,9 @@
         "status": "active"
        },
        {
-        "notes": "At least 4 additional upper division units in Chemistry (CHE).",
         "type": "units",
         "units": 4,
+        "notes": "At least 4 additional upper division units in Chemistry (CHE) courses, except CHE 107A and CHE 107B.",
         "items": [
          {
           "type": "course",
@@ -278,16 +279,6 @@
          {
           "type": "course",
           "code": "CHE 105",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 107A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHE 107B",
           "status": "active"
          },
          {
@@ -482,40 +473,15 @@
          }
         ]
        }
-      ],
-      "label": "Chemistry"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Recommended",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "CHE 194HA",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHE 194HB",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHE 194HC",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHE 199",
-      "status": "active"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: PHY 009D Modern Physics (may be taken, but not required.); Physics subtotal is 15 units (PHY 009A-C).",
+  "The page footnote says: Except Chemistry CHE 107A & CHE 107B (for the 'at least 4 additional upper division units in Chemistry' rule)."
  ],
  "courses": [
   {
@@ -555,16 +521,6 @@
   },
   {
    "code": "CHE 105",
-   "status": "active",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "CHE 107A",
-   "status": "active",
-   "section": "Depth Subject Matter"
-  },
-  {
-   "code": "CHE 107B",
    "status": "active",
    "section": "Depth Subject Matter"
   },

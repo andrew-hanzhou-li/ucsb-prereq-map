@@ -20,6 +20,7 @@
      {
       "type": "choose",
       "count": 4,
+      "label": "Choose four",
       "items": [
        {
         "type": "choose",
@@ -104,96 +105,104 @@
       ]
      },
      {
-      "text": "Choose additional courses from above and/or from the following list to reach at least 18 total units for the minor.",
-      "type": "text"
-     },
-     {
-      "type": "course",
-      "code": "ECI 175",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ESM 100",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
+      "units": 6,
+      "label": "Additional courses to reach at least 18 total units",
+      "notes": "Choose additional courses from the five above and/or this list to reach at least 18 total units for the minor.",
       "items": [
        {
         "type": "course",
-        "code": "EPS 102",
+        "code": "EPS 131",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "GEL 101",
-        "status": "inactive"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "GEL 116N",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EPS 116",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "GEL 130",
-      "status": "inactive"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "EPS 134",
+        "code": "EPS 160",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "EPS 134",
+        "code": "EPS 161",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "course",
-      "code": "GEL 142",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "GEL 147",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "GEL 149",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "ESP 150A",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
+       {
+        "type": "course",
+        "code": "EPS 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EPS 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECI 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESM 100",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 101",
+          "status": "inactive"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 116N",
+          "status": "inactive"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 134",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "EPS 150A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 150A",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "EPS 150B",
@@ -201,29 +210,17 @@
        },
        {
         "type": "course",
-        "code": "EPS 150B",
+        "code": "HYD 144",
         "status": "active"
        }
       ]
-     },
-     {
-      "type": "course",
-      "code": "GEL 156",
-      "status": "inactive"
-     },
-     {
-      "type": "course",
-      "code": "HYD 144",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HYD 146",
-      "status": "inactive"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course."
  ],
  "courses": [
   {
@@ -248,6 +245,11 @@
   },
   {
    "code": "EPS 134",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "EPS 150A",
    "status": "active",
    "section": "Requirements"
   },
@@ -297,31 +299,6 @@
    "section": "Requirements"
   },
   {
-   "code": "GEL 130",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "GEL 142",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "GEL 147",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "GEL 149",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
-   "code": "GEL 156",
-   "status": "inactive",
-   "section": "Requirements"
-  },
-  {
    "code": "GEL 160",
    "status": "inactive",
    "section": "Requirements"
@@ -329,11 +306,6 @@
   {
    "code": "HYD 144",
    "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "HYD 146",
-   "status": "inactive",
    "section": "Requirements"
   }
  ]

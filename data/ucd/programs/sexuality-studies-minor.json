@@ -35,6 +35,7 @@
      },
      {
       "type": "all",
+      "label": "Electives",
       "items": [
        {
         "type": "choose",
@@ -86,8 +87,7 @@
        {
         "type": "choose",
         "count": 2,
-        "min_units": 18,
-        "notes": "Choose two Field B courses (below) or seminars/individual study by petition to achieve a total of 18-20 units:",
+        "notes": "Choose two Field B courses or seminars/individual study by petition to achieve a total of 18-20 units for the minor.",
         "items": [
          {
           "type": "course",
@@ -153,12 +153,14 @@
          }
         ]
        }
-      ],
-      "label": "Electives"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose two Field B courses ... to achieve a total of 18-20 units' for the whole minor; the file put min_units=18 on the two-course group, which can never reach 18."
  ],
  "courses": [
   {

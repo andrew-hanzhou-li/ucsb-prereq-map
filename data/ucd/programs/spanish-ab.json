@@ -17,11 +17,14 @@
   {
    "name": "Preparatory Subject Matter",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Preparatory Subject Matter",
+    "notes": "All of the SPA 001-024 sequence, OR SPA 031, 032 and 033 (Spanish for Heritage Speakers).",
     "items": [
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Spanish 001-024 sequence",
       "items": [
        {
         "type": "choose",
@@ -48,13 +51,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -80,13 +77,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -112,13 +103,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -144,13 +129,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -176,13 +155,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -198,13 +171,7 @@
           "status": "inactive"
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
+       },
        {
         "type": "choose",
         "count": 1,
@@ -225,33 +192,33 @@
      },
      {
       "type": "all",
+      "label": "Spanish for Heritage Speakers",
       "items": [
        {
         "type": "course",
         "code": "SPA 031",
         "status": "active"
-       }
-      ],
-      "label": "All of the above, OR"
-     },
-     {
-      "type": "course",
-      "code": "SPA 032",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "SPA 033",
-        "status": "active"
        },
        {
         "type": "course",
-        "code": "SPA 033V",
+        "code": "SPA 032",
         "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "SPA 033",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SPA 033V",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
@@ -321,20 +288,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "SPA 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SPA 116V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "SPA 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPA 116V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -396,20 +357,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "SPA 159",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SPA 159Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "SPA 159",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPA 159Y",
+        "status": "active"
        },
        {
         "type": "course",
@@ -424,20 +379,14 @@
       "label": "Group 5",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "SPA 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "SPA 117V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "SPA 117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPA 117V",
+        "status": "active"
        },
        {
         "type": "course",
@@ -459,387 +408,21 @@
         "code": "SPA 177",
         "status": "active"
        }
-      ],
-      "notes": "Choose six electives in consultation with the student’s major advisor: Students may, with the approval of their advisor, choose up to two electives outside the Spanish department"
-     }
-    ]
-   }
-  },
-  {
-   "name": "African American & African Studies",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "AAS 107A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "AAS 180",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Anthropology",
-   "requirement": {
-    "type": "course",
-    "code": "ANT 144",
-    "status": "active"
-   }
-  },
-  {
-   "name": "Art History",
-   "requirement": {
-    "type": "course",
-    "code": "AHI 151",
-    "status": "active"
-   }
-  },
-  {
-   "name": "Chicana/o Studies",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "CHI 154",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHI 155",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHI 156",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHI 160",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHI 170",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CHI 171",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Comparative Literature",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "COM 152",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "COM 165",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "COM 165S",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Education",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "EDU 151",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EDU 152",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "History",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "HIS 159",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 160",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 164",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "HIS 165",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 165V",
-        "status": "active"
-       }
       ]
      },
      {
-      "type": "course",
-      "code": "HIS 166A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 166B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 167",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 168",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 169A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "HIS 169B",
-      "status": "active"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Linguistics",
-   "requirement": {
-    "type": "course",
-    "code": "LIN 166",
-    "status": "active"
-   }
-  },
-  {
-   "name": "Native American Studies",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "course",
-      "code": "NAS 120",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NAS 133A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NAS 133B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "NAS 184",
-      "status": "active"
+      "type": "text",
+      "text": "Choose six electives in consultation with the student's major advisor (22-24 units). Students may, with the approval of their advisor, choose up to two electives outside the Spanish department in such programs as African American & African Studies, Anthropology, Art History, Chicana/o Studies, Comparative Literature, Education, History, Linguistics and Native American Studies (Latin America/Spain topics). A maximum of 6 units of SPA 199 may count."
      }
     ]
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'All of the above, OR' SPA 031 AND SPA 032 AND SPA 033: heritage speakers take that sequence instead of SPA 001-024, not in addition.",
+  "The page says 'Choose one in each of the following five areas' and, separately, 'Choose six electives'; the file nests the six-elective rule inside Group 5."
+ ],
  "courses": [
-  {
-   "code": "AAS 107A",
-   "status": "active",
-   "section": "African American & African Studies"
-  },
-  {
-   "code": "AAS 180",
-   "status": "active",
-   "section": "African American & African Studies"
-  },
-  {
-   "code": "AHI 151",
-   "status": "active",
-   "section": "Art History"
-  },
-  {
-   "code": "ANT 144",
-   "status": "active",
-   "section": "Anthropology"
-  },
-  {
-   "code": "CHI 154",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "CHI 155",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "CHI 156",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "CHI 160",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "CHI 170",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "CHI 171",
-   "status": "active",
-   "section": "Chicana/o Studies"
-  },
-  {
-   "code": "COM 152",
-   "status": "active",
-   "section": "Comparative Literature"
-  },
-  {
-   "code": "COM 165",
-   "status": "active",
-   "section": "Comparative Literature"
-  },
-  {
-   "code": "COM 165S",
-   "status": "active",
-   "section": "Comparative Literature"
-  },
-  {
-   "code": "EDU 151",
-   "status": "active",
-   "section": "Education"
-  },
-  {
-   "code": "EDU 152",
-   "status": "active",
-   "section": "Education"
-  },
-  {
-   "code": "HIS 159",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 160",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 164",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 165",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 165V",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 166A",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 166B",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 167",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 168",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 169A",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "HIS 169B",
-   "status": "active",
-   "section": "History"
-  },
-  {
-   "code": "LIN 166",
-   "status": "active",
-   "section": "Linguistics"
-  },
-  {
-   "code": "NAS 120",
-   "status": "active",
-   "section": "Native American Studies"
-  },
-  {
-   "code": "NAS 133A",
-   "status": "active",
-   "section": "Native American Studies"
-  },
-  {
-   "code": "NAS 133B",
-   "status": "active",
-   "section": "Native American Studies"
-  },
-  {
-   "code": "NAS 184",
-   "status": "active",
-   "section": "Native American Studies"
-  },
   {
    "code": "SPA 001",
    "status": "active",

@@ -15,288 +15,147 @@
   {
    "name": "Requirements",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 18,
+    "limits": [
+     {
+      "least": 1,
+      "codes": [
+       "PLB 105",
+       "PLB 116"
+      ]
+     },
+     {
+      "least": 1,
+      "codes": [
+       "PLB 111",
+       "PLB 112",
+       "PLB 123",
+       "PLP 130"
+      ]
+     },
+     {
+      "least": 1,
+      "codes": [
+       "EVE 100",
+       "EVE 100V",
+       "PLB 117",
+       "PLB 127",
+       "PLB 143"
+      ]
+     },
+     {
+      "least": 1,
+      "codes": [
+       "BIT 160",
+       "PLB 113",
+       "PLB 126",
+       "PLS 152",
+       "PLS 154",
+       "PLS 171",
+       "PLS 172"
+      ]
+     }
+    ],
+    "label": "Upper division units",
+    "notes": "At least one course from each of (a) Anatomy & Morphology, (b) Physiology & Development, (c) Evolution & Ecology, (d) Biochemistry & Molecular Genetics. Only one course used for the minor may be applied toward the major.",
     "items": [
      {
-      "type": "all",
-      "items": [
-       {
-        "limits": [
-         {
-          "codes": [
-           "PLB 105",
-           "PLB 116"
-          ],
-          "least": 1
-         },
-         {
-          "codes": [
-           "PLB 111",
-           "PLB 112",
-           "PLB 123",
-           "PLP 130"
-          ],
-          "least": 1
-         },
-         {
-          "codes": [
-           "EVE 100",
-           "EVE 100V",
-           "PLB 117",
-           "PLB 127"
-          ],
-          "least": 1
-         },
-         {
-          "codes": [
-           "BIT 160",
-           "PLB 113",
-           "PLB 126",
-           "PLS 152",
-           "PLS 154",
-           "PLS 171",
-           "PLS 172"
-          ],
-          "least": 1
-         }
-        ],
-        "notes": "At least one course from each of the four groups (a)-(d)",
-        "type": "units",
-        "units": 18,
-        "items": [
-         {
-          "type": "course",
-          "code": "PLB 105",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 123",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLP 130",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 100V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIT 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 113",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLB 126",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 152",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 154",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 171",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 172",
-          "status": "active"
-         }
-        ]
-       }
-      ],
-      "notes": "Only one course used to satisfy a requirement for the minor may be applied toward a student’s major."
+      "type": "course",
+      "code": "PLB 105",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "EVE 140",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "PLB 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 116",
-        "status": "active"
-       }
-      ],
-      "label": "(a) Anatomy & Morphology"
+      "type": "course",
+      "code": "PLB 116",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "PLB 111",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 112",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLP 130",
-        "status": "active"
-       }
-      ],
-      "label": "(b) Physiology & Development"
+      "type": "course",
+      "code": "PLB 111",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "EVE 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 100V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "PLB 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PLS 127",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 127",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "PLB 143",
-        "status": "active"
-       }
-      ],
-      "label": "(c) Evolution & Ecology"
+      "type": "course",
+      "code": "PLB 112",
+      "status": "active"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "BIT 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 113",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 126",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 154",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 172",
-        "status": "active"
-       }
-      ],
-      "label": "(d) Biochemistry & Molecular Genetics"
+      "type": "course",
+      "code": "PLB 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLP 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EVE 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EVE 100V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLB 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLB 127",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLB 143",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIT 160",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLB 113",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLB 126",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 154",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 171",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 172",
+      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 18 upper division units 'including at least one course from each of the following four groups'; the file also required every course in groups (a)-(d)."
  ],
  "courses": [
   {
@@ -312,16 +171,6 @@
   {
    "code": "EVE 100V",
    "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "EVE 127",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "EVE 140",
-   "status": "inactive",
    "section": "Requirements"
   },
   {
@@ -376,11 +225,6 @@
   },
   {
    "code": "PLP 130",
-   "status": "active",
-   "section": "Requirements"
-  },
-  {
-   "code": "PLS 127",
    "status": "active",
    "section": "Requirements"
   },

@@ -21,6 +21,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Choose one algorithms course",
       "items": [
        {
         "type": "course",
@@ -32,12 +33,12 @@
         "code": "ECS 122A",
         "status": "active"
        }
-      ],
-      "label": "Choose one algorithms course"
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "Choose one bioinformatics course",
       "items": [
        {
         "type": "course",
@@ -49,8 +50,7 @@
         "code": "ECS 129",
         "status": "active"
        }
-      ],
-      "label": "Choose one bioinformatics course"
+      ]
      }
     ]
    }
@@ -58,217 +58,217 @@
   {
    "name": "Electives",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 12,
+    "label": "Choose a minimum of 12 units",
+    "notes": "No course can count as both a required course and an elective in the minor. A minimum GPA of 2.000 is required; no more than one upper-division course may overlap between a major and the minor.",
     "items": [
      {
-      "type": "units",
-      "units": 12,
+      "type": "course",
+      "code": "BIM 117",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "course",
-        "code": "BIM 117",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "BIS 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "BIS 101V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "BIS 104",
+        "code": "BIS 101",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "BIS 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIT 150",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ECS 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 171",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ECS 116",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECS 165A",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ECS 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 122A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 129",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 140A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 158",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 170",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECS 177",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "EVE 100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EVE 100V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "EVE 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MCB 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 141C",
+        "code": "BIS 101V",
         "status": "active"
        }
-      ],
-      "label": "Choose a minimum of 12 units"
+      ]
+     },
+     {
+      "type": "course",
+      "code": "BIS 104",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIS 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BIT 150",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ECS 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECS 171",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ECS 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECS 165A",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "ECS 117",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 122A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 129",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 132",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 140A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 145",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 158",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 160",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 170",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ECS 177",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "EVE 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 100V",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "EVE 101",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EVE 102",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EVE 103",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "EVE 131",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MCB 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MCB 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MCB 182",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STA 130A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STA 141A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STA 141B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STA 141C",
+      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose one algorithms course' (ECS 117 or ECS 122A) and 'Choose one bioinformatics course' (ECS 124 or ECS 129).",
+  "The page says 'Choose a minimum of 12 units' from the elective list, not every course on it."
  ],
  "courses": [
   {

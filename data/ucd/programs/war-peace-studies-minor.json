@@ -13,204 +13,322 @@
   {
    "name": "Requirements",
    "requirement": {
-    "type": "all",
-    "items": [
+    "type": "units",
+    "units": 20,
+    "label": "Choose one or two from each of the following areas",
+    "notes": "Areas: Approaches; Northern & Western Regions; Southern & Eastern Regions. No more than two courses from a single department may be offered in satisfaction of the minor requirements.",
+    "limits": [
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Approaches",
-      "items": [
-       {
-        "type": "course",
-        "code": "ANT 123AN",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANT 126B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COM 157",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHI 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHI 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 123",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOC 157",
-        "status": "active"
-       }
+      "least": 1,
+      "codes": [
+       "ANT 123AN",
+       "ANT 126B",
+       "COM 157",
+       "PHI 115",
+       "PHI 118",
+       "POL 121",
+       "POL 123",
+       "POL 124",
+       "POL 132",
+       "POL 176",
+       "SOC 157"
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Northern & Western Regions",
-      "items": [
-       {
-        "type": "course",
-        "code": "HIS 134A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 138C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 142A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 144A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 144B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 170B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 171B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 174B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NAS 130B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 131",
-        "status": "active"
-       }
+      "most": 2,
+      "codes": [
+       "ANT 123AN",
+       "ANT 126B",
+       "COM 157",
+       "PHI 115",
+       "PHI 118",
+       "POL 121",
+       "POL 123",
+       "POL 124",
+       "POL 132",
+       "POL 176",
+       "SOC 157"
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Southern & Eastern Regions",
-      "items": [
-       {
-        "type": "course",
-        "code": "ANT 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANT 143A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANT 144",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "HIS 165",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 165V",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "HIS 191F",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HIS 194C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NAS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POL 142A",
-        "status": "active"
-       }
+      "least": 1,
+      "codes": [
+       "HIS 134A",
+       "HIS 138C",
+       "HIS 142A",
+       "HIS 143",
+       "HIS 144A",
+       "HIS 144B",
+       "HIS 145",
+       "HIS 170B",
+       "HIS 171B",
+       "HIS 174B",
+       "NAS 130B",
+       "POL 130",
+       "POL 131"
+      ]
+     },
+     {
+      "most": 2,
+      "codes": [
+       "HIS 134A",
+       "HIS 138C",
+       "HIS 142A",
+       "HIS 143",
+       "HIS 144A",
+       "HIS 144B",
+       "HIS 145",
+       "HIS 170B",
+       "HIS 171B",
+       "HIS 174B",
+       "NAS 130B",
+       "POL 130",
+       "POL 131"
+      ]
+     },
+     {
+      "least": 1,
+      "codes": [
+       "ANT 142",
+       "ANT 143A",
+       "ANT 144",
+       "HIS 165",
+       "HIS 165V",
+       "HIS 191F",
+       "HIS 194C",
+       "NAS 120",
+       "POL 142A"
+      ]
+     },
+     {
+      "most": 2,
+      "codes": [
+       "ANT 142",
+       "ANT 143A",
+       "ANT 144",
+       "HIS 165",
+       "HIS 165V",
+       "HIS 191F",
+       "HIS 194C",
+       "NAS 120",
+       "POL 142A"
+      ]
+     },
+     {
+      "most": 2,
+      "codes": [
+       "ANT 123AN",
+       "ANT 126B",
+       "ANT 142",
+       "ANT 143A",
+       "ANT 144"
+      ]
+     },
+     {
+      "most": 2,
+      "codes": [
+       "HIS 134A",
+       "HIS 138C",
+       "HIS 142A",
+       "HIS 143",
+       "HIS 144A",
+       "HIS 144B",
+       "HIS 145",
+       "HIS 170B",
+       "HIS 171B",
+       "HIS 174B",
+       "HIS 165",
+       "HIS 165V",
+       "HIS 191F",
+       "HIS 194C"
+      ]
+     },
+     {
+      "most": 2,
+      "codes": [
+       "POL 121",
+       "POL 123",
+       "POL 124",
+       "POL 132",
+       "POL 176",
+       "POL 130",
+       "POL 131",
+       "POL 142A"
       ]
      }
     ],
-    "notes": "No more than two courses from a single department may be offered in satisfaction of the minor requirements."
+    "items": [
+     {
+      "type": "course",
+      "code": "ANT 123AN",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANT 126B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "COM 157",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PHI 115",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PHI 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 121",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 123",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 124",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 132",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 176",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOC 157",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 134A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 138C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 142A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 143",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 144A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 144B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 145",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 170B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 171B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 174B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NAS 130B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 131",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANT 142",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANT 143A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANT 144",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 165",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 165V",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 191F",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "HIS 194C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NAS 120",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POL 142A",
+      "status": "active"
+     }
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: Choose one or two from each of the following areas (20 units); no more than two courses from a single department."
  ],
  "courses": [
   {

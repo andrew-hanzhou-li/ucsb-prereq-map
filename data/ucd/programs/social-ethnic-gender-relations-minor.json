@@ -17,14 +17,13 @@
     "items": [
      {
       "type": "choose",
-      "count": 1,
-      "min_units": 20,
-      "notes": "Choose one upper division course from five of the following six groups to total 20 units:",
+      "count": 5,
+      "label": "Choose one upper division course from five of the six groups (20 units)",
       "items": [
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "any",
+        "label": "African American & African Studies (AAS)",
         "items": [
          {
           "type": "course",
@@ -311,13 +310,12 @@
           "code": "AAS 199",
           "status": "active"
          }
-        ],
-        "notes": "(1) African American & African Studies (AAS)."
+        ]
        },
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "any",
+        "label": "Asian American Studies (ASA)",
         "items": [
          {
           "type": "course",
@@ -504,13 +502,12 @@
           "code": "ASA 199FB",
           "status": "active"
          }
-        ],
-        "notes": "(2) Asian American Studies (ASA)."
+        ]
        },
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "any",
+        "label": "Chicana/o Studies (CHI)",
         "items": [
          {
           "type": "course",
@@ -817,13 +814,12 @@
           "code": "CHI 199S",
           "status": "active"
          }
-        ],
-        "notes": "(3) Chicana/o Studies (CHI)."
+        ]
        },
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "any",
+        "label": "Gender, Sexuality & Women's Studies",
         "items": [
          {
           "type": "course",
@@ -1000,13 +996,12 @@
           "code": "GSW 199",
           "status": "active"
          }
-        ],
-        "notes": "(4) Gender, Sexuality & Women's Studies."
+        ]
        },
        {
         "type": "choose",
         "count": 1,
-        "expanded_from": "any",
+        "label": "Native American Studies (NAS)",
         "items": [
          {
           "type": "course",
@@ -1293,13 +1288,12 @@
           "code": "NAS 199",
           "status": "active"
          }
-        ],
-        "notes": "(5) Native American Studies (NAS)."
+        ]
        },
        {
-        "count": 1,
-        "notes": "with Domestic Diversity GE designation",
         "type": "choose",
+        "count": 1,
+        "label": "American Studies (AMS), with Domestic Diversity GE designation",
         "items": [
          {
           "type": "course",
@@ -1444,11 +1438,23 @@
         ]
        }
       ]
+     },
+     {
+      "type": "all",
+      "label": "Restriction",
+      "items": [
+       {
+        "type": "text",
+        "text": "No more than one course applied toward the satisfaction of a major may be offered in satisfaction of the minor."
+       }
+      ]
      }
-    ],
-    "notes": "No more than one course applied toward the satisfaction of a major may be offered in satisfaction of the minor."
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: Choose one upper division course from five of the following six groups to total 20 units."
  ],
  "courses": [
   {

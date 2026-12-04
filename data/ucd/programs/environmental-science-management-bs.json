@@ -261,10 +261,12 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "label": "Choose a series",
         "items": [
          {
           "type": "all",
@@ -278,12 +280,7 @@
             "type": "course",
             "code": "BIO 001L",
             "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
+           },
            {
             "type": "course",
             "code": "BIO 002",
@@ -293,13 +290,13 @@
             "type": "course",
             "code": "BIO 002L",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIO 003",
+            "status": "active"
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "BIO 003",
-          "status": "active"
          },
          {
           "type": "all",
@@ -323,8 +320,7 @@
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -372,10 +368,12 @@
      },
      {
       "type": "all",
+      "label": "Chemistry",
       "items": [
        {
         "type": "choose",
         "count": 1,
+        "label": "Choose a series",
         "items": [
          {
           "type": "all",
@@ -412,28 +410,22 @@
        {
         "type": "choose",
         "count": 1,
-        "notes": "Choose one; not required:",
+        "optional": true,
+        "notes": "Choose one; not required. CHE 002C or CHE 002CH recommended, but not required.",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 002C",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 002CH",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHE 002C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 002CH",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Chemistry"
+      ]
      },
      {
       "type": "all",
@@ -801,7 +793,8 @@
         "status": "active"
        }
       ],
-      "label": "Honors Thesis; Optional"
+      "label": "Honors Thesis; Optional",
+      "optional": true
      }
     ]
    }
@@ -1049,163 +1042,13 @@
             ]
            },
            {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "ESM 100",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ESM 121",
-              "status": "active"
-             },
-             {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "ESP 116N",
-                "status": "inactive"
-               },
-               {
-                "type": "course",
-                "code": "EPS 116",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "ESP 152",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HYD 141",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "HYD 143",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "SSC 100",
-              "status": "active"
-             }
-            ],
+            "type": "text",
+            "text": "A—Physical (choose from these for the three environmental science courses; at least one from A and one from B): ESM 100, ESM 121, ESP 116N/EPS 116, ESP 152, HYD 141, HYD 143, SSC 100.",
             "label": "A—Physical"
            },
            {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "ENH 160",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ESM 141",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ESM 144",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ESP 124",
-              "status": "active"
-             },
-             {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "EPS 150C",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "EPS 150C",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "ESP 151",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "ESP 155",
-              "status": "inactive"
-             },
-             {
-              "type": "course",
-              "code": "EVE 115",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EVE 117",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EVE 147",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EVE 149",
-              "status": "inactive"
-             },
-             {
-              "type": "choose",
-              "count": 1,
-              "items": [
-               {
-                "type": "course",
-                "code": "EPS 136",
-                "status": "active"
-               },
-               {
-                "type": "course",
-                "code": "EPS 136",
-                "status": "active"
-               }
-              ]
-             },
-             {
-              "type": "course",
-              "code": "PLS 101",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PLS 130",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "PLS 162",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "WFC 168",
-              "status": "active"
-             }
-            ],
+            "type": "text",
+            "text": "B—Biomes (choose from these for the three environmental science courses; at least one from A and one from B): ENH 160, ESM 141, ESM 144, ESP 124, ESP 150C/EPS 150C, ESP 151, EVE 115, EVE 117, EVE 147, EPS 136, PLS 101, PLS 130, PLS 162, WFC 168.",
             "label": "B—Biomes"
            }
           ],
@@ -1641,6 +1484,7 @@
          {
           "type": "choose",
           "count": 1,
+          "label": "Choose one cross-cutting ecology course",
           "items": [
            {
             "type": "course",
@@ -1723,12 +1567,13 @@
             "code": "WFC 168",
             "status": "active"
            }
-          ],
-          "label": "Choose one cross-cutting ecology course"
+          ]
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Choose one organismal biology course",
+          "notes": "PLB 116 and PLB 119 fulfill both the organismal lecture and lab requirements simultaneously.",
           "items": [
            {
             "type": "course",
@@ -1785,12 +1630,13 @@
             "code": "WFC 134",
             "status": "active"
            }
-          ],
-          "label": "Choose one organismal biology course"
+          ]
          },
          {
           "type": "choose",
           "count": 1,
+          "label": "Complete one lab associated with either the cross-cutting ecology or organismal biology course",
+          "notes": "0-4 units; no separate lab is needed when PLB 116 or PLB 119 is chosen (they fulfill lecture and lab together).",
           "items": [
            {
             "type": "course",
@@ -1837,8 +1683,7 @@
             "code": "WFC 134L",
             "status": "active"
            }
-          ],
-          "label": "Complete one lab associated with either the cross-cutting ecology or organismal biology course"
+          ]
          }
         ],
         "label": "Requirements",
@@ -3206,6 +3051,16 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page says 'Choose a series': BIO 001, 001L, 002, 002L and 003 together, OR BIS 002A, 002B and 002C together; the file offers BIO 001/001L, BIO 002/002L and BIO 003 as separate alternatives.",
+  "The page says 'Choose one; not required' for CHE 002C / CHE 002CH and 'recommended, but not required'.",
+  "The page says 'Choose three environmental science courses, must select at least one from section A and one from section B'; sections A and B are pools, not all-required lists (the choose-three group above already holds them).",
+  "Same: section B is a pool for the 'choose three' rule, not a list of all-required courses.",
+  "The page subheader says 'Choose one cross-cutting ecology course' (3-5 units); the file requires every listed course.",
+  "The page subheader says 'Choose one organismal biology course' (3-5 units); the file requires every listed course.",
+  "The page says 'Complete one lab associated with either the cross-cutting ecology or organismal biology course' (0-4 units); the file requires every listed lab.",
+  "The page heads this group 'Honors Thesis; Optional' (ESM 194H, 0-3 units)."
+ ],
  "courses": [
   {
    "code": "ABT 150",
@@ -3775,11 +3630,6 @@
   {
    "code": "EVE 147",
    "status": "active",
-   "section": "Track (choose one)"
-  },
-  {
-   "code": "EVE 149",
-   "status": "inactive",
    "section": "Track (choose one)"
   },
   {

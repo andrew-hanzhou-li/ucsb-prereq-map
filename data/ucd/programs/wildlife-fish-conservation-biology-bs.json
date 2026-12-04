@@ -303,37 +303,34 @@
       "label": "Evolution & Ecology"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "Wildlife, Fish, & Conservation Biology",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Choose WFC 100 or WFC 101 & 101L or WFC 102 & 102L",
         "items": [
          {
           "type": "course",
           "code": "WFC 100",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "WFC 101",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "WFC 101L",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "WFC 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WFC 101L",
+            "status": "active"
+           }
+          ]
+         },
          {
           "type": "all",
           "items": [
@@ -348,35 +345,35 @@
             "status": "active"
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "WFC 122",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 124",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "WFC 122",
+          "status": "active"
          },
          {
           "type": "course",
-          "code": "WFC 130",
+          "code": "WFC 124",
           "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "WFC 130",
+        "status": "active"
        }
-      ],
-      "label": "Wildlife, Fish, & Conservation Biology"
+      ]
      },
      {
       "type": "all",
+      "label": "Conservation Biology",
       "items": [
        {
         "type": "course",
@@ -386,16 +383,11 @@
        {
         "type": "choose",
         "count": 3,
-        "notes": "Choose three lecture courses and two laboratory (L) courses:",
+        "label": "Three lecture courses",
         "items": [
          {
           "type": "course",
           "code": "WFC 110",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "WFC 110L",
           "status": "active"
          },
          {
@@ -405,12 +397,29 @@
          },
          {
           "type": "course",
-          "code": "WFC 111L",
+          "code": "WFC 120",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "WFC 120",
+          "code": "WFC 134",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Two laboratory (L) courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "WFC 110L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 111L",
           "status": "active"
          },
          {
@@ -420,18 +429,12 @@
          },
          {
           "type": "course",
-          "code": "WFC 134",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "WFC 134L",
           "status": "active"
          }
         ]
        }
-      ],
-      "label": "Conservation Biology"
+      ]
      }
     ]
    }
@@ -439,180 +442,169 @@
   {
    "name": "Restricted Electives",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Choose one of the four Areas of Specialization",
+    "notes": "No course may be used to simultaneously satisfy the Depth Subject Matter and the Area of Specialization. No course may be used to simultaneously satisfy two Area of Specialization requirements.",
     "items": [
      {
-      "text": "Choose one of the four Areas of Specialization:",
-      "type": "text"
-     }
-    ],
-    "notes": "No course may be used to simultaneously satisfy the Depth Subject Matter and the Area of Specialization. No course may be used to simultaneously satisfy two Area of Specialization requirements."
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "(1) Wildlife & Conservation Biology",
+      "notes": "Students interested in certification as a Wildlife Biologist from The Wildlife Society should consider additional courses in plant sciences and statistics.",
       "items": [
        {
-        "type": "course",
-        "code": "WFC 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 168",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 119",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 148",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 144",
-        "status": "active"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "PLS 147",
+          "code": "WFC 151",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "PLS 147L",
+          "code": "WFC 168",
           "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "PLS 178",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 144",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PLS 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 147L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLS 178",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "WFC 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 126",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 168",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
      {
-      "type": "choose",
-      "count": 2,
-      "items": [
-       {
-        "type": "course",
-        "code": "WFC 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 111",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 119",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 124",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 126",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 136",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 137",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 155",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 168",
-        "status": "active"
-       }
-      ]
-     }
-    ],
-    "notes": "Note: Students interested in certification as a Wildlife Biologist from The Wildlife Society should consider additional courses in plant sciences and statistics."
-   }
-  },
-  {
-   "name": "Fish Biology",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
       "type": "all",
+      "label": "(2) Fish Biology",
       "items": [
        {
         "type": "course",
@@ -629,63 +621,60 @@
         "count": 1,
         "items": [
          {
-          "type": "choose",
-          "count": 1,
+          "type": "all",
           "items": [
            {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "EVE 112",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "EVE 112L",
-              "status": "active"
-             }
-            ]
+            "type": "course",
+            "code": "EVE 112",
+            "status": "active"
            },
            {
             "type": "course",
-            "code": "EVE 114",
+            "code": "EVE 112L",
             "status": "active"
            }
           ]
+         },
+         {
+          "type": "course",
+          "code": "EVE 114",
+          "status": "active"
          }
         ]
        },
        {
+        "type": "choose",
         "count": 3,
         "limits": [
          {
+          "least": 1,
           "codes": [
            "ANS 118",
            "ESM 100",
+           "ESP 116N",
            "EPS 116",
+           "ESP 150C",
            "EPS 150C",
            "ESP 151",
            "ESP 151L",
            "ESP 152",
+           "ESP 155",
            "EVE 115",
            "HYD 143",
            "WFC 119"
-          ],
-          "least": 1
+          ]
          },
          {
+          "least": 1,
           "codes": [
            "ESP 161",
            "ESP 162",
            "ESP 169",
            "HYD 150"
-          ],
-          "least": 1
+          ]
          }
         ],
-        "notes": "At least one course from each of the two groups: (a) Aquatic Systems, (b) Water Policy/Law",
-        "type": "choose",
+        "notes": "Choose three courses including at least one course from each of (a) Aquatic Systems and (b) Water Policy/Law.",
         "items": [
          {
           "type": "course",
@@ -698,14 +687,36 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "EPS 116",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "ESP 116N",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "EPS 116",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "EPS 150C",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EPS 150C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EPS 150C",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -721,6 +732,11 @@
           "type": "course",
           "code": "ESP 152",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -763,29 +779,21 @@
      },
      {
       "type": "all",
+      "label": "(3) Wildlife Health",
+      "notes": "This Area of Specialization recommends additional preparatory courses; prerequisites for admission to Veterinary Medicine vary among schools.",
       "items": [
-       {
-        "type": "course",
-        "code": "ANS 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESM 100",
-        "status": "active"
-       },
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "ESP 116N",
-          "status": "inactive"
+          "code": "WFC 151",
+          "status": "active"
          },
          {
           "type": "course",
-          "code": "EPS 116",
+          "code": "WFC 168",
           "status": "active"
          }
         ]
@@ -793,146 +801,34 @@
        {
         "type": "choose",
         "count": 1,
+        "label": "(BIS 102 or BIS 102V) and BIS 103, or ABI 102 and ABI 103",
         "items": [
          {
-          "type": "course",
-          "code": "EPS 150C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "EPS 150C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ESP 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 151L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 155",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "EVE 115",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 119",
-        "status": "active"
-       }
-      ],
-      "label": "(a) Aquatic Systems"
-     },
-     {
-      "type": "all",
-      "items": [
-       {
-        "type": "course",
-        "code": "ESP 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 150",
-        "status": "active"
-       }
-      ],
-      "label": "(b) Water Policy/Law"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "type": "all",
-    "items": [
-     {
-      "type": "choose",
-      "count": 1,
-      "items": [
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
+          "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "WFC 151",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 168",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "BIS 102",
-            "status": "active"
-           },
-           {
-            "type": "all",
+            "type": "choose",
+            "count": 1,
             "items": [
              {
               "type": "course",
-              "code": "BIS 102V",
+              "code": "BIS 102",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "BIS 103",
+              "code": "BIS 102V",
               "status": "active"
              }
             ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 103",
+            "status": "active"
            }
           ]
-         }
-        ],
-        "notes": "Note that this Areas of Specialization recommends additional preparatory courses; prerequisites for admission to Veterinary Medicine vary among schools and students should confirm the specific requirements of the school(s) to which they wish to apply."
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "all",
           "items": [
@@ -947,155 +843,152 @@
             "status": "active"
            }
           ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "WFC 110",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 111",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 119",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 120",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 122",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 124",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 125",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 126",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 134",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 136",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 137",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 151",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 152",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 155",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WFC 168",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ANS 103",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ANS 104",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ANS 170",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "APC 100",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MCB 150",
-            "status": "active"
-           },
-           {
-            "type": "choose",
-            "count": 1,
-            "items": [
-             {
-              "type": "course",
-              "code": "NPB 101",
-              "status": "active"
-             },
-             {
-              "type": "course",
-              "code": "NPB 101V",
-              "status": "active"
-             }
-            ]
-           },
-           {
-            "type": "course",
-            "code": "NPB 140",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "VME 158",
-            "status": "active"
-           }
-          ]
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "all",
-      "items": [
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "WFC 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 126",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 155",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 168",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANS 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANS 104",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANS 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "APC 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCB 150",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "NPB 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NPB 101V",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "NPB 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VME 158",
+          "status": "active"
+         }
+        ]
+       },
        {
         "type": "all",
+        "label": "Additional Preparatory",
         "optional": true,
+        "notes": "Recommended, not required.",
         "items": [
          {
           "type": "choose",
@@ -1148,58 +1041,58 @@
           "code": "PHY 007C",
           "status": "active"
          }
-        ],
-        "label": "Recommended, not required"
+        ]
        }
-      ],
-      "label": "Additional Preparatory"
+      ]
+     },
+     {
+      "type": "text",
+      "text": "(4) Individualized: students may, with prior approval of their advisor and the curriculum committee, design their own individualized specialization within the major. The specialization will consist of at least four upper division courses with a coherent theme."
      }
     ]
    }
-  },
-  {
-   "name": "Requirements",
-   "requirement": {
-    "text": "Students may, with prior approval of their advisor and the curriculum committee, design their own individualized specialization within the major. The specialization will consist of at least four upper division courses with a coherent theme.",
-    "type": "text"
-   }
   }
+ ],
+ "overrides_applied": [
+  "The page lists WFC 122 or WFC 124, and WFC 130, as required for everyone; the file puts them only inside the WFC 102 option.",
+  "The page says 'Choose three lecture courses and two laboratory (L) courses' (five courses); the file says choose 3 of all eight.",
+  "The page says 'Choose one of the four Areas of Specialization'; the file lists the four areas as separate sections that are all needed."
  ],
  "courses": [
   {
    "code": "ABI 102",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ABI 103",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ANS 103",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ANS 104",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "ANS 118",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ANS 170",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "APC 100",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIO 001",
@@ -1244,27 +1137,27 @@
   {
    "code": "BIS 101",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 101V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 102",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 102V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "BIS 103",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 002A",
@@ -1279,7 +1172,7 @@
   {
    "code": "CHE 002C",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 008A",
@@ -1289,17 +1182,17 @@
   {
    "code": "CHE 118A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 118B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CHE 118C",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "CMN 001",
@@ -1314,17 +1207,17 @@
   {
    "code": "EPS 116",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "EPS 150C",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESM 100",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 100",
@@ -1334,42 +1227,42 @@
   {
    "code": "ESP 116N",
    "status": "inactive",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 151",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 151L",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 152",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 155",
    "status": "inactive",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 161",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 162",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "ESP 169",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "EVE 100",
@@ -1389,32 +1282,32 @@
   {
    "code": "EVE 112",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "EVE 112L",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "EVE 114",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "EVE 115",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "HYD 143",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "HYD 150",
    "status": "active",
-   "section": "Fish Biology"
+   "section": "Restricted Electives"
   },
   {
    "code": "MAT 017A",
@@ -1429,17 +1322,17 @@
   {
    "code": "MCB 150",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 101",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 101V",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "NPB 102",
@@ -1449,7 +1342,7 @@
   {
    "code": "NPB 140",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PHY 001A",
@@ -1464,32 +1357,32 @@
   {
    "code": "PHY 007A",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PHY 007B",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PHY 007C",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 117",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 119",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLB 148",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 120",
@@ -1499,27 +1392,27 @@
   {
    "code": "PLS 127",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 144",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 147",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 147L",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "PLS 178",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "STA 100",
@@ -1544,7 +1437,7 @@
   {
    "code": "VME 158",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 010",
@@ -1609,7 +1502,7 @@
   {
    "code": "WFC 119",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 120",
@@ -1634,12 +1527,12 @@
   {
    "code": "WFC 125",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 126",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 130",
@@ -1659,12 +1552,12 @@
   {
    "code": "WFC 136",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 137",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 141",
@@ -1674,12 +1567,12 @@
   {
    "code": "WFC 151",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 152",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 154",
@@ -1689,12 +1582,12 @@
   {
    "code": "WFC 155",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   },
   {
    "code": "WFC 168",
    "status": "active",
-   "section": "Requirements"
+   "section": "Restricted Electives"
   }
  ]
 }

@@ -96,6 +96,7 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Choose EPS 050 & EPS 050L or GEL 050 & GEL 050L or ATM 060",
       "items": [
        {
         "type": "all",
@@ -113,8 +114,7 @@
         ]
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -133,8 +133,7 @@
         "code": "ATM 060",
         "status": "active"
        }
-      ],
-      "label": "Choose EPS 050 & EPS 050L or GEL 050 & GEL 050L or ATM 060 :"
+      ]
      },
      {
       "type": "all",
@@ -548,7 +547,8 @@
      {
       "type": "choose",
       "count": 1,
-      "notes": "a grade of a C- or better is required",
+      "label": "Lower Division Composition/Writing",
+      "notes": "Choose one; a grade of C- or better is required.",
       "items": [
        {
         "type": "course",
@@ -571,60 +571,41 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ENL 003",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENL 003V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "ENL 003",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "NAS 005",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "NAS 005V",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "ENL 003V",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 001",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 001V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 001Y",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "NAS 005",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NAS 005V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 001",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 001V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 001Y",
+        "status": "active"
        }
-      ],
-      "label": "Lower Division Composition/Writing"
+      ]
      }
     ]
    }
@@ -965,6 +946,10 @@
     "notes": "The purpose of these competencies to help us prepare you for your future careers without adding additional units. Unlike other major requirements, you can demonstrate achieving the required competencies, while also meeting your major requirements."
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says: Choose EPS 050 & EPS 050L or GEL 050 & GEL 050L or ATM 060 (each lecture and lab are taken together).",
+  "The page says: Lower Division Composition/Writing; choose one; a grade of a C- or better is required."
  ],
  "courses": [
   {
