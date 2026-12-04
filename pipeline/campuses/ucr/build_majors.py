@@ -108,6 +108,20 @@ def expanded(node, catalog, topics, aliases):
     return out
 
 
+def written_out(fixes, catalog, topics, aliases):
+    """A program's hand fixes with their nodes written out as the
+    translations are (plain-string courses as course nodes)."""
+    if not fixes:
+        return fixes
+    fixes = json.loads(json.dumps(fixes))
+    for fix in fixes.get("replace") or []:
+        fix["node"] = expanded(fix["node"], catalog, topics, aliases)
+    for edit in fixes.get("edits") or []:
+        if edit.get("add"):
+            edit["add"] = [expanded(n, catalog, topics, aliases) for n in edit["add"]]
+    return fixes
+
+
 def without_repeats(node):
     """A choice that names the same course twice (a topics course reached
     through two segments: "ENGR 001I or ENGR 001M") names it once."""
@@ -178,8 +192,9 @@ def main():
             for section in program["sections"]:
                 requirement = davis.resolved(expanded(section["requirement"], catalog, topics, aliases), catalog)
                 result["sections"].append({"name": section["name"], "requirement": requirement})
-            davis.with_replacements(result, choices.get(file_stem), catalog)
-            with_section_choices(result, choices.get(file_stem), catalog)
+            fixes = written_out(choices.get(file_stem), catalog, topics, aliases)
+            davis.with_replacements(result, fixes, catalog)
+            with_section_choices(result, fixes, catalog)
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]
