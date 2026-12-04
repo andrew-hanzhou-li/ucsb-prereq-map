@@ -818,6 +818,94 @@
   "chemistry-b-a": {
    "replace": [
     {
+     "section": "Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOC 100A"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 103"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 122"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 124"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 143"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 144"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 151B"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 156C"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 163C"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 169"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 171"
+       },
+       {
+        "type": "course",
+        "code": "METX 101"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 120"
+       },
+       {
+        "type": "course",
+        "code": "OCEA 121"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 156"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 161"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 180"
+       }
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "BIOC 100A",
+         "CHEM 103"
+        ]
+       }
+      ],
+      "notes": "At least two from the list. Students cannot receive elective credit for both BIOC 100A and CHEM 103. A chemistry graduate course may also count with permission of the instructor and department."
+     },
+     "why": "The page says 'At least two from the following' and 'Students cannot receive elective credit toward the major for both BIOC 100A and CHEM 103'."
+    },
+    {
      "section": "Disciplinary Communication (DC) Requirement",
      "node": {
       "type": "all",
@@ -3057,6 +3145,47 @@
       ]
      },
      "why": "The page says students fulfill one of two options (EART option or one ANTH 194/196 course); the file required both and all ten ANTH courses."
+    },
+    {
+     "section": "Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Earth Sciences Electives",
+        "items": [
+         {
+          "type": "range",
+          "subject": "EART",
+          "from": 100,
+          "to": 199,
+          "except": [
+           "EART 196B",
+           "EART 198"
+          ]
+         }
+        ],
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "EART 199"
+          ]
+         }
+        ],
+        "notes": "Three upper-division Earth sciences courses of 5 or more credits. No more than one quarter of EART 199. Lecture/lab combinations count as one course; if a lecture has a lab, the lab must be passed."
+       },
+       {
+        "type": "text",
+        "label": "Anthropology Electives",
+        "text": "Four upper-division anthropology courses of 5 or more credits, from the archaeology, biological/medical/environmental anthropology, or laboratory methods groups in the Anthropology Department's course list."
+       }
+      ],
+      "notes": "Seven electives: three in Earth sciences and four in anthropology. Courses used for the senior comprehensive cannot also count here."
+     },
+     "why": "The page says 'Students complete seven electives, three in Earth sciences and four in anthropology'; the file kept the four anthropology electives only in a note, so progress showed three electives."
     }
    ]
   },
@@ -7002,6 +7131,330 @@
       ]
      },
      "why": "The page says 'Students must choose either' concentration; the file required both."
+    },
+    {
+     "section": "Electives",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Electives",
+      "items": [
+       {
+        "type": "course",
+        "code": "ANTH 130L"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 130M"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 176B"
+       },
+       {
+        "type": "course",
+        "code": "APLX 101"
+       },
+       {
+        "type": "course",
+        "code": "APLX 102"
+       },
+       {
+        "type": "course",
+        "code": "APLX 103"
+       },
+       {
+        "type": "course",
+        "code": "APLX 105"
+       },
+       {
+        "type": "course",
+        "code": "APLX 112"
+       },
+       {
+        "type": "course",
+        "code": "APLX 113"
+       },
+       {
+        "type": "course",
+        "code": "APLX 115"
+       },
+       {
+        "type": "course",
+        "code": "APLX 116"
+       },
+       {
+        "type": "course",
+        "code": "APLX 122"
+       },
+       {
+        "type": "course",
+        "code": "APLX 124"
+       },
+       {
+        "type": "course",
+        "code": "APLX 135"
+       },
+       {
+        "type": "course",
+        "code": "APLX 138"
+       },
+       {
+        "type": "course",
+        "code": "FMST 115"
+       },
+       {
+        "type": "course",
+        "code": "FMST 175"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 143C"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 160A"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 160B"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 162A"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 162B"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 163"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 191B"
+       },
+       {
+        "type": "course",
+        "code": "LALS 100"
+       },
+       {
+        "type": "course",
+        "code": "LALS 122"
+       },
+       {
+        "type": "course",
+        "code": "LALS 133"
+       },
+       {
+        "type": "course",
+        "code": "LALS 144"
+       },
+       {
+        "type": "course",
+        "code": "LALS 152"
+       },
+       {
+        "type": "course",
+        "code": "LALS 155"
+       },
+       {
+        "type": "course",
+        "code": "LALS 157"
+       },
+       {
+        "type": "course",
+        "code": "LALS 165"
+       },
+       {
+        "type": "course",
+        "code": "LALS 172"
+       },
+       {
+        "type": "course",
+        "code": "LALS 175"
+       },
+       {
+        "type": "course",
+        "code": "LING 182"
+       },
+       {
+        "type": "course",
+        "code": "LIT 155E"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140C"
+       },
+       {
+        "type": "course",
+        "code": "SOCY 156"
+       },
+       {
+        "type": "course",
+        "code": "SOCY 177A"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 130"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 140"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 141"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 142"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 151"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 152"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 153"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 154"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 155"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156A"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156E"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156F"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156J"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156K"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156L"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 156M"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 157"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 158"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188A"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188B"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188E"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188G"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188H"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188I"
+       },
+       {
+        "type": "course",
+        "code": "LIT 188M"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189F"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189G"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189H"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189I"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189L"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189M"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189N"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189O"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189Q"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189S"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189T"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189U"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189V"
+       },
+       {
+        "type": "course",
+        "code": "LIT 189X"
+       }
+      ],
+      "notes": "Choose one course from the list below or from the Languages and Linguistics or Literature and Culture Concentration lists above."
+     },
+     "why": "The page says 'Choose one course from the list below or from the Languages and Linguistics or Literature and Culture Concentration lists above'; the file offered only the 39 listed."
     }
    ]
   },
@@ -7430,6 +7883,102 @@
       "notes": "Two courses from the LIT 185 series or the list. Complete the lower-division Italian sequence first. All LIT 185-series courses also count toward the two courses taught substantially in Italian."
      },
      "why": "The page says to take two courses from the LIT 185 series or the list; LIT 166C and LIT 190A are list options, not extra requirements."
+    },
+    {
+     "section": "Upper-Division Courses",
+     "label": "Courses Taught Substantially in Italian",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "count": 2,
+        "label": "Courses taught substantially in Italian",
+        "notes": "Two courses taught substantially in Italian or with a discussion section in Italian. All LIT 185 series courses count.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ITAL 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ITAL 106",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185O",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185Q",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185Z",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "label": "Courses Taught Substantially in Italian",
+      "notes": "All LIT 185 series courses count toward this requirement, and a list of current 185 series courses are listed below. In some cases, LIT 102 may count toward this requirement after consultation with the Literature advisor.",
+      "may_share": true
+     },
+     "why": "The page asks for five upper-division courses in all, and says \"All LIT 185-series courses count toward the two-course requirement for courses taught substantially in Italian\", so these courses also count toward the culture/literature groups."
     }
    ]
   },
@@ -7473,6 +8022,449 @@
    "remove": [
     "Senior Seminar",
     "Independent Senior Thesis"
+   ],
+   "replace": [
+    {
+     "section": "Upper-Division Requirements",
+     "label": "Language Requirements",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "count": 5,
+        "label": "Literature courses in the language of concentration",
+        "notes": "Five literature courses in the chosen language; they may overlap with the distribution requirements. French: LIT 182; German: LIT 183; Greek: LIT 184; Italian: LIT 185; Latin: LIT 186; Spanish: LIT 188-189 and 190X; Ancient: LIT 181, 184, 186 (at least three in the language studied).",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "LIT 181A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 181H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 182L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 183P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 184E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185J",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185O",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185Q",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 185Z",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 186A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 186B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 186C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 186D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188R",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188Y",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 188Z",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189F",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189G",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189I",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189K",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189N",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189O",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189P",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189Q",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189R",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189U",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189X",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 189Z",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 190X",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "label": "Language Requirements",
+      "notes": "The study of the literature, languages, and cultural practices of ancient civilizations. Students take a minimum of three literature courses in the language they are using to satisfy the language requirement with the remaining two courses in another ancient language or languages. LIT 181 courses should be taken by students studying Arabic. LIT 184 courses should be taken by students studying Greek. LIT 186 courses should be taken by students studying Latin. The study of French and Francophone literatures, languages, and cultural practices of France, Africa, and the Caribbean. The study of the literature, language, and cultural practices of the German-speaking areas of central Europe including Germany, Austria, and Switzerland. The study of the literature, languages, and cultural practices of ancient Greece. The study of Italian literature, language, and cultural practices from the Middle Ages to the present. The study of the literature, languages, and cultural practices of ancient Rome. The study of literatures, language, and cultural practices of Spain, Latin America, and Latino populations in the United States.",
+      "may_share": true
+     },
+     "why": "The page says the seven electives must fulfill the Language Literature Requirements and \"One course may fulfill more than one requirement\"; the five language courses are among the seven electives, not extra."
+    }
    ]
   },
   "literature-b-a-creative-writing-concentration": {
@@ -7514,6 +8506,45 @@
       "text": "Comprehensive requirement: one senior seminar (LIT 190V or 190W) or senior essay (LIT 195C); see the Comprehensive Requirement section."
      },
      "why": "The page repeats the comprehensive requirement under Comprehensive Requirement; counting it twice would require two courses."
+    },
+    {
+     "section": "Upper-Division Requirements",
+     "label": "Advanced Creative Writing Workshop Requirements",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "count": 3,
+        "notes": "Any three courses from the LIT 179 series, in any combination; courses may be repeated.",
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "LIT 179A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 179B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 179C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LIT 179E",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "label": "Advanced Creative Writing Workshop Requirements",
+      "may_share": true
+     },
+     "why": "The page says \"Among these seven courses, students fulfill the Distribution Requirements and Advanced Creative Writing Workshops Requirement\", so the three LIT 179 courses are among the seven electives, not extra."
     }
    ],
    "remove": [
@@ -9124,6 +10155,99 @@
       "text": "These do not count: THEA 55A, THEA 55B, THEA 158, THEA 190, THEA 198, THEA 199."
      },
      "why": "The page: 'The following DO NOT satisfy the dance minor requirements'; they are not required."
+    },
+    {
+     "section": "Upper-Division Courses",
+     "label": "Plus three upper-division elective courses",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "Plus three upper-division elective courses, which may be chosen from the following:",
+      "items": [
+       {
+        "type": "course",
+        "code": "THEA 100A"
+       },
+       {
+        "type": "course",
+        "code": "THEA 124"
+       },
+       {
+        "type": "course",
+        "code": "THEA 137"
+       },
+       {
+        "type": "course",
+        "code": "THEA 137A"
+       },
+       {
+        "type": "course",
+        "code": "THEA 139"
+       },
+       {
+        "type": "course",
+        "code": "THEA 151I"
+       },
+       {
+        "type": "course",
+        "code": "THEA 161D"
+       },
+       {
+        "type": "course",
+        "code": "THEA 131A"
+       },
+       {
+        "type": "course",
+        "code": "THEA 131B"
+       },
+       {
+        "type": "course",
+        "code": "THEA 131C"
+       },
+       {
+        "type": "course",
+        "code": "THEA 131L"
+       },
+       {
+        "type": "course",
+        "code": "THEA 135"
+       },
+       {
+        "type": "course",
+        "code": "THEA 136"
+       },
+       {
+        "type": "course",
+        "code": "ARTG 143"
+       },
+       {
+        "type": "course",
+        "code": "THEA 161R"
+       },
+       {
+        "type": "course",
+        "code": "THEA 164"
+       },
+       {
+        "type": "course",
+        "code": "THEA 165"
+       },
+       {
+        "type": "course",
+        "code": "THEA 166"
+       },
+       {
+        "type": "course",
+        "code": "THEA 167"
+       },
+       {
+        "type": "course",
+        "code": "THEA 168"
+       }
+      ],
+      "notes": "Any upper-division course from the creative practice/cross-cultural techniques or critical studies lists may be an elective (not double counted). THEA 139 is repeatable and may fill up to two electives. Other courses may be used if the department approves in advance."
+     },
+     "why": "The page: 'Any upper-division course listed in the Creative Practice/Cross-Cultural Techniques or Critical Studies sections may be used as an elective (but not double counted)'; those courses were missing from the elective list."
     }
    ]
   },
@@ -9851,6 +10975,34 @@
       "notes": "Six 5-credit courses numbered PHIL 100A or above, excluding PHIL 195A, 195B and 199. At least one must be in value theory (PHIL 100D, 118, 142, 143, 144, 147, 148, 152, 153) and two in metaphysics and/or epistemology (PHIL 106, 113, 114, 121, 122, 124, 125, 126, 127, 133, 135). The two history-of-philosophy courses cannot count here; PHIL 100D may count for both history and value theory, but six additional electives are still needed."
      },
      "why": "The page: 'Take six 5-credit courses numbered PHIL 100A or above'; at least one value theory and two metaphysics/epistemology; the file's choose 6 of 3 mixed groups cannot be met."
+    },
+    {
+     "section": "Disciplinary Communication (DC) Requirement",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "Disciplinary Communication (DC) Requirement",
+      "items": [
+       {
+        "type": "course",
+        "code": "PHIL 100A"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100B"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100C"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 100D"
+       }
+      ],
+      "notes": "The DC requirement in philosophy is met by completing any two from the sequence PHIL 100A, 100B, 100C, 100D (the same two satisfy the history of philosophy requirement)."
+     },
+     "why": "The page: 'The DC requirement in philosophy is met by completing any two from the sequence'; the file requires all four."
     }
    ]
   },
@@ -16270,6 +17422,62 @@
       "notes": "Seniors satisfy the senior comprehensive requirement by completing one of the following senior-level classes. This is the same course as the one counted in the upper-division requirements."
      },
      "why": "The page lists the senior comprehensive course both in the upper-division requirements and in the Comprehensive Requirement: it is one course, not two."
+    },
+    {
+     "section": "Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 5,
+        "label": "Upper-division electives",
+        "items": [
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 145,
+          "to": 145
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 150,
+          "to": 159
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 160,
+          "to": 169
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 170,
+          "to": 179
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 180,
+          "to": 189,
+          "except": [
+           "FILM 185F"
+          ]
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 130,
+          "to": 136
+         }
+        ],
+        "notes": "Any combination of critical studies (FILM 145, FILM 160, FILM 180 series), production (FILM 150, FILM 170 series) and additional core curriculum courses (FILM 130/132/134/136, taken after the respective core requirement is satisfied). FILM 185F (two credits) is excluded. A maximum of two upper-division electives may be taken in another department or at another institution if pre-approved by the Film and Digital Media Department."
+       }
+      ]
+     },
+     "why": "The page allows critical studies (FILM 145, 160, 180 series) and production (FILM 150, 170 series) courses; the file listed only the single codes FILM 160 and FILM 180 and left out series members such as FILM 160H, 162, 165A-G, 168, 151, 152 and 171-179."
     }
    ]
   },
@@ -18692,6 +19900,1443 @@
      "why": "The page says the DC requirement is two courses in Greek or Latin literature from the list; the file made the Greek and Latin lists all-of (all seven courses)."
     }
    ]
+  },
+  "bioinformatics-minor": {
+   "replace": [
+    {
+     "section": "Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "course",
+        "code": "BME 118"
+       },
+       {
+        "type": "course",
+        "code": "BME 122H"
+       },
+       {
+        "type": "course",
+        "code": "BME 130"
+       },
+       {
+        "type": "course",
+        "code": "BME 132"
+       },
+       {
+        "type": "course",
+        "code": "BME 140"
+       },
+       {
+        "type": "course",
+        "code": "BME 175"
+       }
+      ],
+      "notes": "Choose two or more electives to meet the requirement of 25 credits of upper-division credits. Graduate courses BME 205, BME 230A, BME 237 and BME 273 are also listed on the page."
+     },
+     "why": "The page says 'Choose two or more electives to meet the requirement of 25 credits of upper-division credits'; the file required 25 units from the electives alone."
+    }
+   ]
+  },
+  "film-and-digital-media-minor": {
+   "replace": [
+    {
+     "section": "Upper-Division Courses",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "label": "One course from each of the following three groups:",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "FILM 130"
+           },
+           {
+            "type": "course",
+            "code": "FILM 132A"
+           },
+           {
+            "type": "course",
+            "code": "FILM 132B"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "FILM 134A"
+           },
+           {
+            "type": "course",
+            "code": "FILM 134B"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "FILM 136A"
+           },
+           {
+            "type": "course",
+            "code": "FILM 136B"
+           },
+           {
+            "type": "course",
+            "code": "FILM 136C"
+           },
+           {
+            "type": "course",
+            "code": "FILM 136D"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "And three electives",
+        "items": [
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 100,
+          "to": 149
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 152,
+          "to": 169
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 180,
+          "to": 189,
+          "except": [
+           "FILM 185F"
+          ]
+         },
+         {
+          "type": "range",
+          "subject": "FILM",
+          "from": 194,
+          "to": 194
+         }
+        ],
+        "notes": "5-credit upper-division film and digital media critical studies courses numbered FILM 100-149, FILM 152-169, FILM 180-189, or the FILM 194 series. Production studio courses (FILM 150, FILM 151, FILM 170A-179B) may not be used. Courses used to satisfy other requirements of the minor may not count toward the electives. One of the electives may be substituted from another department or institution, if approved by the Film and Digital Media Department."
+       }
+      ]
+     },
+     "why": "The page asks for three 5-credit critical studies electives (FILM 100-149, 152-169, 180-189, 194 series); the file counted FILM 185F, a two-credit course, as a possible elective."
+    }
+   ]
+  },
+  "jewish-studies-minor": {
+   "replace": [
+    {
+     "section": "Upper-Division Courses",
+     "label": "Electives",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "Electives",
+      "items": [
+       {
+        "type": "course",
+        "code": "HEBR 1"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 2"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 3"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 4"
+       },
+       {
+        "type": "course",
+        "code": "HIS 2A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 2B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 5C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 70A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 70B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 78"
+       },
+       {
+        "type": "course",
+        "code": "HIS 167A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 167B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 169"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 174"
+       },
+       {
+        "type": "course",
+        "code": "HIS 176"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 184B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 190G"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196E"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196S"
+       },
+       {
+        "type": "course",
+        "code": "JWST 199"
+       },
+       {
+        "type": "course",
+        "code": "LIT 112I"
+       },
+       {
+        "type": "course",
+        "code": "LIT 160U"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80I"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80T"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80Y"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 81P"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 1"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 2"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 3"
+       },
+       {
+        "type": "course",
+        "code": "HIS 155"
+       },
+       {
+        "type": "course",
+        "code": "HIS 163B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178E"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185I"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185J"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185K"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185L"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185M"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185O"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 135E"
+       },
+       {
+        "type": "course",
+        "code": "LGST 114"
+       },
+       {
+        "type": "course",
+        "code": "LGST 115"
+       },
+       {
+        "type": "course",
+        "code": "LIT 118A"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164A"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164B"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164C"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164D"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164G"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164H"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164J"
+       },
+       {
+        "type": "course",
+        "code": "LIT 181A"
+       },
+       {
+        "type": "course",
+        "code": "LIT 181B"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 148"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 75"
+       },
+       {
+        "type": "course",
+        "code": "HIS 76"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61J"
+       }
+      ],
+      "notes": "Four courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses."
+     },
+     "why": "The page says electives are 'chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements', so extra core courses count; the file allowed only the 33 listed."
+    }
+   ]
+  },
+  "biology-minor": {
+   "replace": [
+    {
+     "section": "Upper-Division Courses",
+     "label": "Upper-Division Elective",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Upper-Division Elective",
+      "items": [
+       {
+        "type": "range",
+        "subject": "BIOE",
+        "from": 100,
+        "to": 181,
+        "except": [
+         "BIOE 107",
+         "BIOE 109",
+         "BIOE 112L",
+         "BIOE 114L",
+         "BIOE 117L",
+         "BIOE 120L",
+         "BIOE 122L",
+         "BIOE 124L",
+         "BIOE 127L",
+         "BIOE 129L",
+         "BIOE 131L",
+         "BIOE 133L",
+         "BIOE 134L",
+         "BIOE 135L",
+         "BIOE 137L",
+         "BIOE 163L"
+        ]
+       },
+       {
+        "type": "range",
+        "subject": "BIOL",
+        "from": 100,
+        "to": 181,
+        "except": [
+         "BIOL 100",
+         "BIOL 105",
+         "BIOL 100K",
+         "BIOL 101L",
+         "BIOL 104L",
+         "BIOL 124",
+         "BIOL 130L"
+        ]
+       }
+      ],
+      "notes": "One upper-division elective of five credits or more, chosen from BIOE 100-181 or BIOL 100-181."
+     },
+     "why": "The page says one upper-division elective of five credits or more from BIOE 100-181 or BIOL 100-181; the file listed 2- and 3-credit labs and the required courses."
+    }
+   ]
+  },
+  "biology-b-s": {
+   "replace": [
+    {
+     "section": "Electives",
+     "label": "Three additional upper-division electives",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "Three additional upper-division electives",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOL 110"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 111A"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 111B"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 112"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 114"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 115"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 118"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 120"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 125"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 130"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 108"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 112"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 112L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 114"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 114L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 117"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 117L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 120"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 120L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 122"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 122L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 124"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 124L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 125"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 126"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 127"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 127L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 129"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 131"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 133"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 133L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 134"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 134L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 135"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 135L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 137"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 137L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 139"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 140"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 141L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 142L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 145"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 147"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 149"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 155"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 157A"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 157B"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 161"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 163"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 163L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 165"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 172"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 173"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 174"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 175"
+       },
+       {
+        "type": "course",
+        "code": "METX 100"
+       },
+       {
+        "type": "course",
+        "code": "METX 133"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "METX 135"
+         },
+         {
+          "type": "course",
+          "code": "METX 135L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "METX 140"
+       },
+       {
+        "type": "course",
+        "code": "METX 150"
+       }
+      ],
+      "notes": "Lecture/lab combinations count as one course. Students must pass both the lecture and the associated lab if the lab follows the lecture in the list."
+     },
+     "why": "The page says lecture/lab combinations count as one course and both must be passed; the file counted each lab as a separate elective."
+    },
+    {
+     "section": "Disciplinary Communication (DC) Requirement",
+     "label": "BIOE option",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "BIOE option",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIOE 108"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 114"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 114L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 117"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 120"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 120L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 122"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 122L"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 127"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 127L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 128L"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 129"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 129L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOE 137"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 141L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 145"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 145L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 150L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 151B"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 153C"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 158L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 159A"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 161L"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 171"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 172"
+       },
+       {
+        "type": "course",
+        "code": "BIOE 174"
+       }
+      ],
+      "notes": "Two BIOE courses from this group. For 2-credit BIOE labs taken with 5-credit lectures, both courses must be passed to receive one half of the DC requirement. BIOE 117 and BIOE 137 require labs BIOE 117L and BIOE 137L, but these labs are not part of the DC requirement."
+     },
+     "why": "The page says for 2-credit BIOE labs taken with lectures both must be passed to receive one half of the DC requirement; the file counted lab and lecture as two courses."
+    }
+   ]
+  },
+  "molecular-cell-and-developmental-biology-b-s": {
+   "replace": [
+    {
+     "section": "Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOL 111A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 111B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 118",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 124",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BME 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BME 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 180",
+          "status": "active"
+         }
+        ],
+        "notes": "Take two of the following; at least one course must be a BIOL course.",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "BIOE 109",
+           "BME 130",
+           "BME 160",
+           "PHYS 180"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOL 100L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 105L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 103L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 104B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 106L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 108L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 109L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 115L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 120L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 121L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 122L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 129L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOL 186L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 160L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 161L",
+          "status": "active"
+         }
+        ],
+        "label": "One of the following laboratory courses:",
+        "notes": "This course will satisfy the disciplinary communication (DC) and comprehensive requirement."
+       }
+      ]
+     },
+     "why": "The page says take two electives, at least one a BIOL course (so at most one of the non-BIOL courses), plus one laboratory course."
+    }
+   ]
+  },
+  "neuroscience-b-s": {
+   "replace": [
+    {
+     "section": "Electives",
+     "label": "One of the following electives",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 131"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 131L"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "BIOL 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIOL 118",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 110",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BME 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 180",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSYC 121",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSYC 123",
+        "status": "active"
+       }
+      ],
+      "label": "One of the following electives:",
+      "notes": "NOTE: Lecture/lab combinations count as one course (BIOE 131 with BIOE 131L)."
+     },
+     "why": "The page says lecture/lab combinations count as one course, so BIOE 131 and BIOE 131L together are one elective; the file let the 2-credit lab alone satisfy it."
+    }
+   ]
+  },
+  "applied-physics-b-s-standard-applied-physics-major": {
+   "replace": [
+    {
+     "section": "Electives",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "items": [
+       {
+        "type": "course",
+        "code": "PHYS 115"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 120"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 137"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 139A"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 139B"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 157"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 150"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 152"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 156"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 160"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 180"
+       },
+       {
+        "type": "course",
+        "code": "AM 107"
+       },
+       {
+        "type": "course",
+        "code": "CHEM 163B"
+       },
+       {
+        "type": "course",
+        "code": "EART 121"
+       },
+       {
+        "type": "course",
+        "code": "EART 172"
+       },
+       {
+        "type": "course",
+        "code": "ECE 101"
+       },
+       {
+        "type": "course",
+        "code": "ECE 130"
+       },
+       {
+        "type": "course",
+        "code": "ECE 136"
+       },
+       {
+        "type": "course",
+        "code": "ECE 141"
+       }
+      ],
+      "limits": [
+       {
+        "least": 1,
+        "codes": [
+         "PHYS 115",
+         "PHYS 120",
+         "PHYS 137",
+         "PHYS 139A",
+         "PHYS 139B",
+         "PHYS 157",
+         "PHYS 150",
+         "PHYS 152",
+         "PHYS 156",
+         "PHYS 160",
+         "PHYS 180",
+         "AM 107"
+        ]
+       }
+      ],
+      "notes": "Complete three courses from the list, at least one of which has to be a Physics Department course. Or other courses with approval of the undergraduate faculty advisor."
+     },
+     "why": "The page says 'Complete three courses chosen from the following, at least one of which has to be a Physics Department course'; the file had no such minimum."
+    }
+   ]
+  },
+  "politics-minor": {
+   "replace": [
+    {
+     "section": "Upper-Division Courses",
+     "label": "Four core courses",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "Four core courses",
+      "items": [
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Theory",
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 105A"
+         },
+         {
+          "type": "course",
+          "code": "POLI 105B"
+         },
+         {
+          "type": "course",
+          "code": "POLI 105C"
+         },
+         {
+          "type": "course",
+          "code": "POLI 105D"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "U.S. Politics",
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 120A"
+         },
+         {
+          "type": "course",
+          "code": "POLI 120B"
+         },
+         {
+          "type": "course",
+          "code": "POLI 120C"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Comparative",
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 140A"
+         },
+         {
+          "type": "course",
+          "code": "POLI 140C"
+         },
+         {
+          "type": "course",
+          "code": "POLI 140D"
+         },
+         {
+          "type": "course",
+          "code": "POLI 140E"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Global Politics/International Relations",
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 160A"
+         },
+         {
+          "type": "course",
+          "code": "POLI 160B"
+         },
+         {
+          "type": "course",
+          "code": "POLI 160C"
+         },
+         {
+          "type": "course",
+          "code": "POLI 160D"
+         }
+        ]
+       }
+      ],
+      "notes": "Take two courses each from two different subfields below."
+     },
+     "why": "The page says 'Take two courses each from two different subfields'; the file made the four whole subfields (all 15 courses) the choices."
+    }
+   ]
+  },
+  "art-design-games-playable-media-b-a": {
+   "not_shared": {
+    "why": "The page: 'Students satisfy the DC requirement by completing one additional course from the list below. This course may not satisfy another requirement of the major.'"
+   }
   }
  }
 }

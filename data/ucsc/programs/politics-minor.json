@@ -86,14 +86,14 @@
     "items": [
      {
       "type": "choose",
-      "count": 4,
+      "count": 2,
+      "label": "Four core courses",
+      "notes": "Take two courses each from two different subfields below.",
       "items": [
        {
-        "text": "Take two courses each from two different subfields below.",
-        "type": "text"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 2,
+        "label": "Theory",
         "items": [
          {
           "type": "course",
@@ -115,11 +115,12 @@
           "code": "POLI 105D",
           "status": "active"
          }
-        ],
-        "label": "Theory"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 2,
+        "label": "U.S. Politics",
         "items": [
          {
           "type": "course",
@@ -136,11 +137,12 @@
           "code": "POLI 120C",
           "status": "active"
          }
-        ],
-        "label": "U.S. Politics"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 2,
+        "label": "Comparative",
         "items": [
          {
           "type": "course",
@@ -162,11 +164,12 @@
           "code": "POLI 140E",
           "status": "active"
          }
-        ],
-        "label": "Comparative"
+        ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 2,
+        "label": "Global Politics/International Relations",
         "items": [
          {
           "type": "course",
@@ -188,11 +191,9 @@
           "code": "POLI 160D",
           "status": "active"
          }
-        ],
-        "label": "Global Politics/International Relations"
+        ]
        }
-      ],
-      "label": "Four core courses"
+      ]
      },
      {
       "type": "choose",
@@ -518,6 +519,9 @@
     "notes": "Students take five upper-division electives: four core courses chosen from two subfields, and one upper-division elective."
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Take two courses each from two different subfields'; the file made the four whole subfields (all 15 courses) the choices."
  ],
  "courses": [
   {

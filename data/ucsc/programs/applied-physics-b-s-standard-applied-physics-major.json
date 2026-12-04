@@ -222,6 +222,26 @@
    "requirement": {
     "type": "choose",
     "count": 3,
+    "limits": [
+     {
+      "least": 1,
+      "codes": [
+       "PHYS 115",
+       "PHYS 120",
+       "PHYS 137",
+       "PHYS 139A",
+       "PHYS 139B",
+       "PHYS 157",
+       "PHYS 150",
+       "PHYS 152",
+       "PHYS 156",
+       "PHYS 160",
+       "PHYS 180",
+       "AM 107"
+      ]
+     }
+    ],
+    "notes": "Complete three courses from the list, at least one of which has to be a Physics Department course. Or other courses with approval of the undergraduate faculty advisor.",
     "items": [
      {
       "type": "course",
@@ -318,8 +338,7 @@
       "code": "ECE 141",
       "status": "active"
      }
-    ],
-    "notes": "Or other courses with approval of the undergraduate faculty advisor. Students interested in going to graduate school in physics should consider completing the Physics B.S. instead of the Applied Physics B.S. Students who wish to go to graduate school in physics after the Applied Physics B.S. are recommended to complete PHYS 110A and PHYS 110B instead of ECE 135 and ECE 135L, and complete PHY 139A and PHYS 139B. Students interested in going to graduate school in aerospace engineering are recommended to complete ECE 141, PHYS 160 or ECE 101, and AM 107 as their electives. Other courses of possible interest are ECE 163, ECE 167 and ECE 118, but these courses have additional prerequisites and do not satisfy major requirements. In addition to UCSC courses, interested students can cross-enroll into a number of aerospace-related courses at San Jose State University. Up-to-date information about cross-enrollment can be found on SJSU Cross-Enrollment page of Physics Department website. Note that SJSU courses do not satisfy major requirements."
+    ]
    }
   },
   {
@@ -373,6 +392,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Complete three courses chosen from the following, at least one of which has to be a Physics Department course'; the file had no such minimum."
  ],
  "courses": [
   {

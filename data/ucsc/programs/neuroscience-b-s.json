@@ -306,16 +306,23 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "One of the following electives:",
+      "notes": "NOTE: Lecture/lab combinations count as one course (BIOE 131 with BIOE 131L).",
       "items": [
        {
-        "type": "course",
-        "code": "BIOE 131",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIOE 131L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIOE 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 131L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -367,9 +374,7 @@
         "code": "PSYC 123",
         "status": "active"
        }
-      ],
-      "label": "One of the following electives:",
-      "notes": "NOTE: Lecture/lab combinations count as one course."
+      ]
      }
     ]
    }
@@ -403,6 +408,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says lecture/lab combinations count as one course, so BIOE 131 and BIOE 131L together are one elective; the file let the 2-credit lab alone satisfy it."
  ],
  "courses": [
   {

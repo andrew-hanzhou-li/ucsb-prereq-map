@@ -194,186 +194,344 @@
       "notes": "Three 5-credit upper-division Jewish studies core courses:"
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 4,
+      "label": "Electives",
+      "notes": "Four courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses.",
       "items": [
        {
-        "type": "choose",
-        "count": 4,
-        "items": [
-         {
-          "type": "course",
-          "code": "HEBR 1",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HEBR 2",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HEBR 3",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HEBR 4",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 2A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 2B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 5C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 70A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 70B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 78",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 167A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 167B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 169",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 172C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 174",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 178A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 178B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 178C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 184B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 190G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HIS 196S",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "JWST 199",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 112I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "LIT 160U",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 80I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 80T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 80Y",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MUSC 81P",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "YIDD 1",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "YIDD 2",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "YIDD 3",
-          "status": "active"
-         }
-        ],
-        "notes": "Four courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses."
+        "type": "course",
+        "code": "HEBR 1",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 2",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 3",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HEBR 4",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 2A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 2B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 5C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 70A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 70B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 78",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 167A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 167B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 169",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 184B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 190G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 196S",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "JWST 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 112I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 160U",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80T",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 80Y",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MUSC 81P",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 1",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 2",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "YIDD 3",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 163B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 172B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 178E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 185O",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 135E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LGST 114",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LGST 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 118A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164G",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 164J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 181A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 181B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 74B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 75",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 76",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LIT 61J",
+        "status": "active"
        }
-      ],
-      "label": "Electives"
+      ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says electives are 'chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements', so extra core courses count; the file allowed only the 33 listed."
  ],
  "courses": [
   {

@@ -235,49 +235,46 @@
   {
    "name": "Electives",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 2,
+    "notes": "Choose two or more electives to meet the requirement of 25 credits of upper-division credits. Graduate courses BME 205, BME 230A, BME 237 and BME 273 are also listed on the page.",
     "items": [
      {
-      "label": "Electives",
-      "notes": "Choose two or more electives to meet the requirement of 25 credits of upper-division credits.",
-      "type": "units",
-      "units": 25,
-      "items": [
-       {
-        "type": "course",
-        "code": "BME 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 122H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 132",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BME 175",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "BME 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 122H",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 132",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 140",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "BME 175",
+      "status": "active"
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Choose two or more electives to meet the requirement of 25 credits of upper-division credits'; the file required 25 units from the electives alone."
  ],
  "courses": [
   {

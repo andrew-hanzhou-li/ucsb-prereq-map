@@ -326,6 +326,18 @@
      {
       "type": "choose",
       "count": 2,
+      "notes": "Take two of the following; at least one course must be a BIOL course.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "BIOE 109",
+         "BME 130",
+         "BME 160",
+         "PHYS 180"
+        ]
+       }
+      ],
       "items": [
        {
         "type": "course",
@@ -402,12 +414,13 @@
         "code": "PHYS 180",
         "status": "active"
        }
-      ],
-      "notes": "At least one course must be a BIOL course."
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "One of the following laboratory courses:",
+      "notes": "This course will satisfy the disciplinary communication (DC) and comprehensive requirement.",
       "items": [
        {
         "type": "course",
@@ -484,9 +497,7 @@
         "code": "CHEM 161L",
         "status": "active"
        }
-      ],
-      "label": "One of the following laboratory courses:",
-      "notes": "This course will satisfy the disciplinary communication (DC) and comprehensive requirement."
+      ]
      }
     ]
    }
@@ -667,6 +678,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says take two electives, at least one a BIOL course (so at most one of the non-BIOL courses), plus one laboratory course."
  ],
  "courses": [
   {
