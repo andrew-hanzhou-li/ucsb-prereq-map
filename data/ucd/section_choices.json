@@ -23172,6 +23172,23 @@
      },
      "why": "The page lists seven areas under 'Choose one area of specialization below', including Individualized (four to six courses with ANS 148); the file omitted Individualized."
     }
+   ],
+   "edits": [
+    {
+     "section": "Restricted Electives",
+     "min_units": 8,
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "ANS 194HA",
+        "ANS 194HB",
+        "ANS 194HC"
+       ]
+      }
+     ],
+     "why": "The page says 'Choose at least two additional courses ... minimum 8 units' (so two short courses such as ANS 120L and ANS 106 do not finish it) and 'Only one quarter of ANS 194H series may be used'; the file counted only two courses."
+    }
    ]
   },
   "anthropology-ab": {
@@ -27449,6 +27466,41 @@
       ]
      },
      "why": "Page: Numerical Methods 'choose one'; Breadth 'choose one course from five of the following group options'; Depth 'two courses from two groups'; Design and Career Development competencies 'complete one'; the file requires every course of those groups (and repeats the depth lists as all-required). The ECI electives (12-16 units; any upper division letter-graded ECI courses) are counted as 12 units instead of left as uncounted text."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Requirements",
+     "label": "Material Science Competency",
+     "may_share": true,
+     "why": "The page says of the Civil Engineering Competency Requirement: 'No additional units are necessary as students can count these as competency and another major requirement'; the file made the competency courses count only once."
+    },
+    {
+     "section": "Upper Division Requirements",
+     "label": "Design Competency",
+     "may_share": true,
+     "why": "The page says of the Civil Engineering Competency Requirement: 'No additional units are necessary as students can count these as competency and another major requirement'; the file made the competency courses count only once."
+    },
+    {
+     "section": "Upper Division Requirements",
+     "label": "Career Development Competency",
+     "may_share": true,
+     "why": "The page says of the Civil Engineering Competency Requirement: 'No additional units are necessary as students can count these as competency and another major requirement'; the file made the competency courses count only once."
+    },
+    {
+     "section": "Upper Division Requirements",
+     "label": "Civil & Environmental Engineering Electives",
+     "limits": [
+      {
+       "most": 6,
+       "units": true,
+       "codes": [
+        "ECI 198",
+        "ECI 199"
+       ]
+      }
+     ],
+     "why": "The page says electives 'can include, but not exceed, a combination of 6 units from ECI 198 & ECI 199'; the file left this cap out."
     }
    ]
   },
@@ -55896,7 +55948,10 @@
          "AMS 092",
          "AMS 097T",
          "AMS 098",
-         "AMS 099"
+         "AMS 099",
+         "AMS 004",
+         "AMS 018Y",
+         "AMS 095"
         ]
        },
        {
@@ -55918,7 +55973,8 @@
          "GSW 092",
          "GSW 097T",
          "GSW 098",
-         "GSW 099"
+         "GSW 099",
+         "GSW 090X"
         ]
        },
        {
@@ -55929,7 +55985,8 @@
          "MSA 092",
          "MSA 097T",
          "MSA 098",
-         "MSA 099"
+         "MSA 099",
+         "MSA 002Y"
         ]
        },
        {
@@ -55940,7 +55997,9 @@
          "NAS 092",
          "NAS 097T",
          "NAS 098",
-         "NAS 099"
+         "NAS 099",
+         "NAS 005A",
+         "NAS 050"
         ]
        },
        {
@@ -55956,9 +56015,9 @@
        }
       ],
       "label": "Two lower division courses",
-      "notes": "Choose at least two lower division courses (8 units) from AAS, AMS, CHI, GSW, MSA, NAS or WMS. All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099. MSA courses need departmental approval."
+      "notes": "Choose at least two lower division courses (8 units) from AAS, AMS, CHI, GSW, MSA, NAS or WMS. All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099. MSA courses need departmental approval. Courses under 4 units (AMS 004, 018Y, 095; GSW 090X; MSA 002Y; NAS 005A, 050) do not count."
      },
-     "why": "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units); the file kept this counted rule only in a note."
+     "why": "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units) and 'All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099'; the any-lower-division lists also included courses of fewer than 4 units (AMS 004, AMS 018Y, AMS 095, GSW 090X, MSA 002Y, NAS 005A, NAS 050), which the page does not accept."
     }
    ]
   },
@@ -56416,6 +56475,329 @@
       "notes": "Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses with the consent of the thesis advisor and an undergraduate advisor. The decision to undertake a thesis in lieu of a summer field course must be declared by the end of the spring term of a student's junior year."
      },
      "why": "The page says 'Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses'."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "label": "Upper Division Electives",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Electives",
+      "items": [
+       {
+        "type": "units",
+        "units": 18,
+        "notes": "Choose from courses GEL 130-GEL 194 or pre-selected non-GEL courses. Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit. Pre-selected non-GEL courses in related fields: CHE 100 , ECI 171 / ECI 171L , ECI 175 , ESM 100 , ESM 186 , ESP 152 , HYD 144 , HYD 146, LDA 150/ ABT 150 , SSC 100 , WFC 102 . Other courses in related fields must be approved in advance by the major advisor. No more than 3 units of upper division elective credit for courses GEL 115- GEL 120 . No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB . Students who receive approval to do a senior thesis for part of the capstone requirement may not use GEL 194A - GEL 194B or GEL 194HA - GEL 194HB for the upper division elective courses.",
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 130"
+         },
+         {
+          "type": "course",
+          "code": "EPS 131"
+         },
+         {
+          "type": "course",
+          "code": "EPS 132"
+         },
+         {
+          "type": "course",
+          "code": "EPS 133"
+         },
+         {
+          "type": "course",
+          "code": "EPS 134"
+         },
+         {
+          "type": "course",
+          "code": "EPS 136"
+         },
+         {
+          "type": "course",
+          "code": "EPS 138"
+         },
+         {
+          "type": "course",
+          "code": "GEL 139"
+         },
+         {
+          "type": "course",
+          "code": "EPS 140"
+         },
+         {
+          "type": "course",
+          "code": "EPS 141"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 142"
+           },
+           {
+            "type": "course",
+            "code": "EPS 142"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 143"
+         },
+         {
+          "type": "course",
+          "code": "EPS 144"
+         },
+         {
+          "type": "course",
+          "code": "GEL 145"
+         },
+         {
+          "type": "course",
+          "code": "EPS 146"
+         },
+         {
+          "type": "course",
+          "code": "GEL 147"
+         },
+         {
+          "type": "course",
+          "code": "EPS 148"
+         },
+         {
+          "type": "course",
+          "code": "GEL 149"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A"
+         },
+         {
+          "type": "course",
+          "code": "EPS 150B"
+         },
+         {
+          "type": "course",
+          "code": "EPS 150C"
+         },
+         {
+          "type": "course",
+          "code": "GEL 152"
+         },
+         {
+          "type": "course",
+          "code": "GEL 156"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 160"
+           },
+           {
+            "type": "course",
+            "code": "EPS 160"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "EPS 161"
+         },
+         {
+          "type": "course",
+          "code": "EPS 162"
+         },
+         {
+          "type": "course",
+          "code": "EPS 163"
+         },
+         {
+          "type": "course",
+          "code": "EPS 175"
+         },
+         {
+          "type": "course",
+          "code": "GEL 181"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 182"
+           },
+           {
+            "type": "course",
+            "code": "EPS 176"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 183"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185A"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185B"
+         },
+         {
+          "type": "course",
+          "code": "EPS 186"
+         },
+         {
+          "type": "course",
+          "code": "GEL 190"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 192"
+           },
+           {
+            "type": "course",
+            "code": "EPS 192"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "EPS 194A"
+         },
+         {
+          "type": "course",
+          "code": "EPS 194B"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HA"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HA"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HB"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HB"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHE 100"
+         },
+         {
+          "type": "course",
+          "code": "EDU 181"
+         },
+         {
+          "type": "course",
+          "code": "EDU 183"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171L"
+         },
+         {
+          "type": "course",
+          "code": "ECI 175"
+         },
+         {
+          "type": "course",
+          "code": "ESM 100"
+         },
+         {
+          "type": "course",
+          "code": "ESM 186"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152"
+         },
+         {
+          "type": "course",
+          "code": "HYD 144"
+         },
+         {
+          "type": "course",
+          "code": "HYD 146"
+         },
+         {
+          "type": "course",
+          "code": "LED 150"
+         },
+         {
+          "type": "course",
+          "code": "SSC 100"
+         },
+         {
+          "type": "course",
+          "code": "WFC 102"
+         }
+        ],
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "GEL 181",
+           "EDU 181",
+           "GEL 183",
+           "EDU 183",
+           "GEL 185A",
+           "GEL 185B",
+           "EPS 186",
+           "GEL 186"
+          ]
+         },
+         {
+          "most": 6,
+          "units": true,
+          "codes": [
+           "GEL 192",
+           "EPS 192",
+           "EPS 194A",
+           "EPS 194B",
+           "EPS 194HA",
+           "EPS 194HB",
+           "GEL 194HA",
+           "GEL 194HB"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page says 'Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit' and 'No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB'; the file kept both limits only in the note."
     }
    ]
   },

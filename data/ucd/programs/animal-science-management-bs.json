@@ -1023,7 +1023,18 @@
       "code": "WFC 130",
       "status": "active"
      }
-    ]
+    ],
+    "limits": [
+     {
+      "most": 1,
+      "codes": [
+       "ANS 194HA",
+       "ANS 194HB",
+       "ANS 194HC"
+      ]
+     }
+    ],
+    "min_units": 8
    }
   },
   {
@@ -1244,7 +1255,8 @@
  "overrides_applied": [
   "The page says 'Mathematics; choose a series:' (MAT 016, 017 or 021 series), then 'Choose one' statistics course; the file required all three calculus series.",
   "The page says 'Biological Science; choose one series': BIO 001, 001L, 002, 002L, 003 'OR' BIS 002A, 002B, 002C; the file made each BIO course a separate alternative.",
-  "The page lists seven areas under 'Choose one area of specialization below', including Individualized (four to six courses with ANS 148); the file omitted Individualized."
+  "The page lists seven areas under 'Choose one area of specialization below', including Individualized (four to six courses with ANS 148); the file omitted Individualized.",
+  "The page says 'Choose at least two additional courses ... minimum 8 units' (so two short courses such as ANS 120L and ANS 106 do not finish it) and 'Only one quarter of ANS 194H series may be used'; the file counted only two courses."
  ],
  "courses": [
   {
