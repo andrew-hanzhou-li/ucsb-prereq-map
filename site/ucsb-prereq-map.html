@@ -1115,7 +1115,7 @@ function siteLine(campus) {
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
   { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "ready", hasData: true },
-  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "next" },
+  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "ready", hasData: true },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
@@ -1167,6 +1167,13 @@ const CAMPUS_DETAILS = {
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
     examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
                ["data-science-ba", "Data Science (B.A.)"]],
+  },
+  ucd: {
+    catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "ECS 036A",
+    examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
+               ["psychology-ab", "Psychology (A.B.)"]],
   },
 };
 
@@ -5392,16 +5399,34 @@ function pickCourses(node, key) {
   }, 0);
   const ranked = usable.slice().sort((a, b) =>
     (b.every(inPlanOrDone) - a.every(inPlanOrDone)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+  // How many courses count inside this list. ("Choose three, at least 12
+  // units": the first course doesn't raise the count of places filled, but
+  // it does count here.)
+  const countedHere = function () {
+    const counted = allocateCourses();
+    return Object.keys(counted).filter(k => (k === key || k.startsWith(key + ".")) && counted[k] === true).length;
+  };
   let placed = 0;
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
     if (option.every(inPlanOrDone)) continue;
+    const countedBefore = node.min_units ? countedHere() : 0;
     const added = prerequisiteOrder(option.filter(code => !inPlanOrDone(code))).filter(code => placeCourse(code));
     added.forEach(code => { plan.auto[code] = true; });
     placed += added.length;
+    // A variable-unit course in a list of units ("3 units of internship")
+    // is planned for the units still missing, up to its most.
+    if (node.type === "units") {
+      added.forEach(function (code) {
+        const range = unitRange(code);
+        const missingUnits = node.units - progress(node, key).have;
+        if (range[1] > range[0] && missingUnits > 0) plan.units[code] = Math.min(range[1], unitsOf(code) + missingUnits);
+      });
+    }
     // A course that only counts elsewhere doesn't help this list: take it back.
-    if (progress(node, key).have <= before.have) {
+    if (progress(node, key).have <= before.have && !(node.min_units && countedHere() > countedBefore)) {
+      added.forEach(code => { delete plan.units[code]; });
       added.forEach(code => { delete plan.placed[code]; delete plan.auto[code]; });
       placed -= added.length;
     }
