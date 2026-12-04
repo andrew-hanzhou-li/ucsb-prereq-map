@@ -165,6 +165,8 @@ def main():
             for fix in (fixes or {}).get("replace") or []:
                 fix["node"] = with_slash_codes(fix["node"], catalog)
             for edit in (fixes or {}).get("edits") or []:
+                if edit.get("limits"):
+                    edit["limits"] = [riverside.planner_limit(l, catalog, topics, aliases) for l in edit["limits"]]
                 if edit.get("add"):
                     edit["add"] = [with_slash_codes(n, catalog) for n in edit["add"]]
             davis.with_replacements(result, fixes, catalog)

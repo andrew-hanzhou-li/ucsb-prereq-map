@@ -20,7 +20,9 @@ Graduate (200 and up) and professional (300 and up) courses are left out.
 
 "Concurrent: X" means the course meets together with X (an undergraduate and
 a graduate version), not that X must be taken at the same time; that is
-"Corequisite: X". The catalogue lists no terms, so "offered" is empty.
+"Corequisite: X". The catalogue lists no terms: "offered" lists the quarters
+a course was scheduled in from Fall 2024 to Winter 2027, from the terms
+fetch_terms.py saves (Anteater API, from the Schedule of Classes).
 """
 
 import html
@@ -31,6 +33,9 @@ import sys
 from urllib.parse import quote
 
 RAW_DIR = os.path.join("data", "uci", "raw", "courses")
+TERMS_DIR = os.path.join("data", "uci", "raw", "terms")
+QUARTERS = ("Fall", "Winter", "Spring", "Summer")
+FIRST_TERM = (2024, 4)          # Fall 2024 (year, quarter in calendar order)
 OUTPUT = os.path.join("data", "uci", "raw_courses.json")
 SITE = "https://catalogue.uci.edu"
 CATALOG_YEAR = "2026-27"
@@ -62,6 +67,24 @@ def field(block, name):
 def codes_in(text):
     """Course codes in a "Same as" or "Overlaps with" line."""
     return [c.strip() for c in re.split(r"\s*,\s*|\s+and\s+", text.rstrip(". ")) if re.search(r"\d", c)]
+
+
+def recent_quarters():
+    """{code: set of quarter names} the course ran in since FIRST_TERM.
+    Summer sessions ("Summer1", "Summer2", "Summer10wk") are all "Summer"."""
+    order = {"Winter": 1, "Spring": 2, "Summer": 3, "Fall": 4}
+    found = {}
+    if not os.path.isdir(TERMS_DIR):
+        return found
+    for name in sorted(os.listdir(TERMS_DIR)):
+        with open(os.path.join(TERMS_DIR, name), encoding="utf-8") as f:
+            for code, terms in json.load(f).items():
+                for term in terms:
+                    year, season = term.split(" ", 1)
+                    quarter = next((q for q in QUARTERS if season.startswith(q)), None)
+                    if quarter and (int(year), order[quarter]) >= FIRST_TERM:
+                        found.setdefault(code, set()).add(quarter)
+    return found
 
 
 def course_from_block(block):
@@ -122,6 +145,11 @@ def main():
                 skipped_graduate += 1
                 continue
             courses[course["code"]] = course
+    quarters = recent_quarters()
+    for code, course in courses.items():
+        ran = quarters.get(code) or set()
+        course["offered"] = [q for q in QUARTERS if q in ran]
+        course["offered_source"] = "schedule 2024-27" if ran else ""
     # Cross listings both ways: the catalogue sometimes names the twin on one side only.
     for course in courses.values():
         for twin in course["cross_listed"]:
@@ -131,9 +159,10 @@ def main():
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump({"catalog_year": CATALOG_YEAR, "subjects": sorted(subjects), "courses": result}, f, indent=1, ensure_ascii=False)
     print("Wrote %s: %d undergraduate courses (%d graduate left out), %d with prerequisites, "
-          "%d with corequisites, %d cross-listed"
+          "%d with corequisites, %d cross-listed, %d with recent quarters"
           % (OUTPUT, len(result), skipped_graduate, sum(1 for c in result if c["prereq_text"]),
-             sum(1 for c in result if c["coreq_text"]), sum(1 for c in result if c["cross_listed"])))
+             sum(1 for c in result if c["coreq_text"]), sum(1 for c in result if c["cross_listed"]),
+             sum(1 for c in result if c["offered"])))
     for line in unread[:10]:
         print("  not read:", line[:120])
 
