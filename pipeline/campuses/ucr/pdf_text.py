@@ -87,11 +87,13 @@ def standard_edges(page, words):
 
 
 def main():
-    pdf = pdfplumber.open(PDF)
-    with open(OUTPUT, "w", encoding="utf-8") as out:
+    # (old_catalogs.py runs this on an earlier year's PDF: pdf_text.py <pdf> <output> <first section page>.)
+    source, output, sections_from = (sys.argv[1], sys.argv[2], int(sys.argv[3])) if len(sys.argv) > 3 else (PDF, OUTPUT, SECTIONS_FROM)
+    pdf = pdfplumber.open(source)
+    with open(output, "w", encoding="utf-8") as out:
         for number, page in enumerate(pdf.pages, start=1):
             words = page.extract_words(return_chars=True)
-            edges = (number >= SECTIONS_FROM and standard_edges(page, words)) or column_edges(page, words)
+            edges = (number >= sections_from and standard_edges(page, words)) or column_edges(page, words)
             x0, top, x1, bottom = page.bbox
             bounds = [x0] + edges + [x1]
             out.write("=== page %d (%d columns)\n" % (number, len(bounds) - 1))
@@ -105,7 +107,7 @@ def main():
                 out.write(text.rstrip() + "\n\n")
             if number % 50 == 0:
                 print("  page", number, file=sys.stderr)
-    print("Wrote", OUTPUT)
+    print("Wrote", output)
 
 
 if __name__ == "__main__":
