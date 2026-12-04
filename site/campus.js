@@ -122,12 +122,15 @@ function defaultTermCap() {
 
 // "This course in the UCSB General Catalog", linked. `url` is the course's
 // own address from the data, when there is one; only https links are used.
-function catalogLinkFor(code, url) {
+// lastCatalog: a retired course links to the last catalog that listed it
+// ("2024-25"), and says so.
+function catalogLinkFor(code, url, lastCatalog) {
   const details = campusDetails();
   let href = url && /^https:\/\//.test(url) ? url : null;
   if (!href) href = details.courseUrl ? details.courseUrl(code) : details.catalogHome;
-  return '<a href="' + escapeCampusText(href) + '" target="_blank" rel="noopener">This course in the ' +
-         escapeCampusText(details.catalog) + "</a>";
+  const name = lastCatalog ? "the " + lastCatalog + " catalog (the last one that listed it)" : "the " + details.catalog;
+  return '<a href="' + escapeCampusText(href) + '" target="_blank" rel="noopener">This course in ' +
+         escapeCampusText(name) + "</a>";
 }
 
 const CAMPUS_SCREEN = "campus";               // the address of the campus screen
