@@ -83,6 +83,7 @@ WRAPPERS = {"course requirements", "requirements", "major requirements", "minor 
 # Sections that aren't requirements.
 NOT_SECTIONS = re.compile(r"(?i)\b(?:planners?|recommendations?|recommended|research\s+pathways|sample|"
                           r"getting\s+started|how\s+to\s+declare|appeal|letter\s+grade\s+policy|double\s+major)\b")
+SHARED_SECTIONS = re.compile(r"(?i)disciplinary\s+communication|\bDC\b|comprehensive|senior\s+exit|exit\s+requirement")
 # Paragraphs that are remarks, not requirements: they go to the group's notes.
 NOTE = re.compile(r"(?i)\b(?:minimum\s+grade|grade\s+of|GPA|letter\s+grade|recommend\w*|encourag\w*|consult|"
                   r"advis(?:e|or|er|ing)|see\s+the|please|transfer\s+(?:course\w*|students?)|may\s+also\s+be\s+satisfied|"
@@ -652,6 +653,12 @@ def main():
             result["sections"] = kept
             davis.with_replacements(result, choices.get(file_stem), catalog)
             with_section_choices(result, choices.get(file_stem), catalog)
+            # (The campus-wide Disciplinary Communication and senior comprehensive
+            # requirements are met by courses that also count in the major:
+            # CSE 115A is a DC course and an upper-division elective.)
+            for section in result["sections"]:
+                if SHARED_SECTIONS.search(section["name"]):
+                    section["requirement"]["may_share"] = True
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]

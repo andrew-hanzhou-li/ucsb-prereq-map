@@ -28,7 +28,7 @@ RAW_DIR = os.path.join("data", "ucsc", "raw", "courses")
 OUTPUT = os.path.join("data", "ucsc", "raw_courses.json")
 SITE = "https://catalog.ucsc.edu"
 CATALOG_YEAR = "2026-27"
-QUARTERS = {"Fall": "F", "Winter": "W", "Spring": "S", "Summer": "M"}
+QUARTERS = ("Fall", "Winter", "Spring", "Summer")
 
 
 def plain_text(fragment):
@@ -70,7 +70,7 @@ def course_from_block(block, subject_page):
         prereq = found.group(1).strip()
         comments = requirements[:found.start()].strip()
     quarters = field(block, "Quarter offered")
-    offered = [QUARTERS[q.strip()] for q in quarters.split(",") if q.strip() in QUARTERS]
+    offered = [q.strip() for q in quarters.split(",") if q.strip() in QUARTERS]
     cross = [plain_text(c) for c in re.findall(r'class="sc-crosslisted">(.*?)</p>', block, re.S)]
     return {
         "code": code, "subject": subject, "number": number,
