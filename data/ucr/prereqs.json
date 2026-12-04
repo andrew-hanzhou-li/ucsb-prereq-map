@@ -3087,47 +3087,37 @@
   },
   {
    "code": "ANTH 133",
-   "prereq_text": "ANTH 001 or ANTH 001H or ANTH 001W or consent of instructor. , Analyzes the concept of development by examining major theories and approaches in the anthropological study of international development",
+   "prereq_text": "ANTH 001 or ANTH 001H or ANTH 001W or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "ANTH 001",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ANTH 001H",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "ANTH 001W",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       }
-      ]
+      "type": "course",
+      "code": "ANTH 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ANTH 001H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "ANTH 001W",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "Analyzes the concept of development by examining major theories"
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -9484,6 +9474,29 @@
      {
       "type": "course",
       "code": "BIEN 001",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "BIEN 003",
+   "prereq_text": "BIEN 002 with a grade of C- or better; or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIEN 002",
       "concurrent": false,
       "min_grade": "C-"
      },
@@ -18775,7 +18788,7 @@
   },
   {
    "code": "BUS 102",
-   "prereq_text": "BUS 020; ECON 003; STAT 008; or equivalent; or consent of instructor. m Analyzes the legal, ethical, political, and social aspects of the business environment",
+   "prereq_text": "BUS 020; ECON 003; STAT 008; or equivalent; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -18808,19 +18821,9 @@
       "text": "equivalent"
      },
      {
-      "type": "and",
-      "items": [
-       {
-        "type": "condition",
-        "kind": "consent",
-        "text": "consent of instructor"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "ethical"
-       }
-      ]
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
@@ -23563,7 +23566,7 @@
   },
   {
    "code": "CHE 122",
-   "prereq_text": "CHE 100, CHE 110B, CHE 120 (may be taken concurrently), ENGR . 118; or consent of instructor",
+   "prereq_text": "CHE 100, CHE 110B, CHE 120 (may be taken concurrently), ENGR 118; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -23589,9 +23592,10 @@
         "min_grade": null
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "ENGR . 118"
+        "type": "course",
+        "code": "ENGR 118",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -23649,35 +23653,25 @@
   },
   {
    "code": "CHE 124L",
-   "prereq_text": "CHE 124 or consent of , instructor",
+   "prereq_text": "CHE 124 or consent of instructor",
    "requires": {
-    "type": "and",
+    "type": "or",
     "items": [
      {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "CHE 124",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "consent of"
-       }
-      ]
+      "type": "course",
+      "code": "CHE 124",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "instructor"
+      "kind": "consent",
+      "text": "consent of instructor"
      }
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -24804,7 +24798,7 @@
   },
   {
    "code": "CHEM 002A",
-   "prereq_text": "concurrent enrollment in CHEM 02LA; MATH 005A with a grade of C- or better or MATH 006B with a grade of C- or better or MATH 009A with a grade of C- or better or MATH 009B with a grade of C- or better or MATH 009C with a grade of C- or better or CHEM 001W with a grade of S or better; or a score of 3, 4, or 5 M on the College Board Advanced Placement Chemistry Examination or Advanced Placement Calculus Examination or a passing score on the California Chemistry Diagnostic Test or a score on the Mathematics Advisory Exam sufficient for placement in MATH 009A.; restricted to major(s) Chemistry; or consent of instructor",
+   "prereq_text": "concurrent enrollment in CHEM 02LA; MATH 005A with a grade of C- or better or MATH 006B with a grade of C- or better or MATH 009A with a grade of C- or better or MATH 009B with a grade of C- or better or MATH 009C with a grade of C- or better or CHEM 001W with a grade of S or better; or a score of 3, 4, or 5 on the College Board Advanced Placement Chemistry Examination or Advanced Placement Calculus Examination or a passing score on the California Chemistry Diagnostic Test or a score on the Mathematics Advisory Exam sufficient for placement in MATH 009A.; restricted to major(s) Chemistry; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -24864,7 +24858,7 @@
          {
           "type": "condition",
           "kind": "other",
-          "text": "5 M on the College Board Advanced Placement Chemistry Examination"
+          "text": "5 on the College Board Advanced Placement Chemistry Examination"
          },
          {
           "type": "condition",
@@ -24914,7 +24908,7 @@
   },
   {
    "code": "CHEM 002B",
-   "prereq_text": "concurrent enrollment in CHEM 02LB; CHEM 002A with a grade of C- or better, CHEM 02LA with a g grade of C- or better or CHEM 001A with a grade of C- or better, CHEM 01LA with a grade of C- or better or CHEM 01HA with a grade of C- or better, CHEM 01HLA with a grade of C- or better; restricted to major(s) Chemistry",
+   "prereq_text": "concurrent enrollment in CHEM 02LB; CHEM 002A with a grade of C- or better, CHEM 02LA with a grade of C- or better or CHEM 001A with a grade of C- or better, CHEM 01LA with a grade of C- or better or CHEM 01HA with a grade of C- or better, CHEM 01HLA with a grade of C- or better; restricted to major(s) Chemistry",
    "requires": {
     "type": "and",
     "items": [
@@ -25182,7 +25176,7 @@
   },
   {
    "code": "CHEM 02LB",
-   "prereq_text": "concurrent enrollment in CHEM 002B; CHEM 002A with a grade of C- or better, CHEM 02LA with a grade of C- or better or CHEM 001A t with a grade of C- or better, CHEM 01LA with e a grade of C- or better or CHEM 01HA with a grade of C- or better, CHEM 01HLA with a grade of C- or better or CHEM 002B with a grade of C- or better; restricted to major(s) Chemistry",
+   "prereq_text": "concurrent enrollment in CHEM 002B; CHEM 002A with a grade of C- or better, CHEM 02LA with a grade of C- or better or CHEM 001A with a grade of C- or better, CHEM 01LA with a grade of C- or better or CHEM 01HA with a grade of C- or better, CHEM 01HLA with a grade of C- or better or CHEM 002B with a grade of C- or better; restricted to major(s) Chemistry",
    "requires": {
     "type": "and",
     "items": [
@@ -25193,63 +25187,58 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "CHEM 002A",
-      "concurrent": false,
-      "min_grade": "C-"
-     },
-     {
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "CHEM 02LA",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 002A",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 02LA",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "CHEM 001A",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 001A",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01LA",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        },
        {
-        "type": "condition",
-        "kind": "other",
-        "text": "better"
-       }
-      ]
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "CHEM 01LA",
-        "concurrent": false,
-        "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "better"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 01HA",
-        "concurrent": false,
-        "min_grade": "C-"
-       }
-      ]
-     },
-     {
-      "type": "or",
-      "items": [
-       {
-        "type": "course",
-        "code": "CHEM 01HLA",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 01HA",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 01HLA",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        },
        {
         "type": "course",
@@ -25267,11 +25256,8 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
-   "unparsed": [
-    "CHEM 001A t",
-    "CHEM 01LA with e"
-   ]
+   "ambiguous": false,
+   "unparsed": []
   },
   {
    "code": "CHEM 02LC",
@@ -26576,7 +26562,7 @@
   },
   {
    "code": "CHEM 113",
-   "prereq_text": "CHEM 001C with a grade of C- or better or CHEM 01HC with a grade of C- or better or CHEM 002C with a grade of C- or better; CHEM 01LC with a grade of C- or better or CHEM 1HLC with a grade of C- or better or m CHEM 02LC with a grade of C- or better; MATH 009C with a grade of C- or better or MATH 09HC with a grade of C- or better; MATH 010A with a grade of C- or better, may be taken concurrently; PHYS 002C with a grade of C- or better, may be taken concurrently or PHYS 040C with a grade of C- or better, may be taken concurrently; or consent of instructor",
+   "prereq_text": "CHEM 001C with a grade of C- or better or CHEM 01HC with a grade of C- or better or CHEM 002C with a grade of C- or better; CHEM 01LC with a grade of C- or better or CHEM 1HLC with a grade of C- or better or CHEM 02LC with a grade of C- or better; MATH 009C with a grade of C- or better or MATH 09HC with a grade of C- or better; MATH 010A with a grade of C- or better, may be taken concurrently; PHYS 002C with a grade of C- or better, may be taken concurrently or PHYS 040C with a grade of C- or better, may be taken concurrently; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -28429,7 +28415,7 @@
   },
   {
    "code": "CHN 132",
-   "prereq_text": "AST 030 or CHN 030 or CHN 104 or CHN 105 or CHN 107 or CHN 108 or AST 142 or CHN 142 or RLST 142 or AST 148 or CHN 148 or CLA 010A or CLA 010B or CLA 010C or CLA 040 or CLA 050 or CLA 100 or HISE 110 or CLA 102 or CPAC 102 or CLA 112 or CPLT 112 or RLST 117 or CLA 114 or CPLT 114 or CPAC 112 or CLA 113 or HISE 113 or CLA 120E or CLA 120F or N CLA 120G or CLA 120J or CLA 121 or CPAC 121 or POSC 121 or CPAC 133 or HISE 114 or CPAC 134 or HIST 110 or CPAC 141 or AST 145 or CHN 141 or CLA 141 or POSC 140 or CPAC 143 or CHN 143 or RLST 143 or CPLT 030; restricted to class level standing of junior, or senior; or consent of instructor",
+   "prereq_text": "AST 030 or CHN 030 or CHN 104 or CHN 105 or CHN 107 or CHN 108 or AST 142 or CHN 142 or RLST 142 or AST 148 or CHN 148 or CLA 010A or CLA 010B or CLA 010C or CLA 040 or CLA 050 or CLA 100 or HISE 110 or CLA 102 or CPAC 102 or CLA 112 or CPLT 112 or RLST 117 or CLA 114 or CPLT 114 or CPAC 112 or CLA 113 or HISE 113 or CLA 120E or CLA 120F or CLA 120G or CLA 120J or CLA 121 or CPAC 121 or POSC 121 or CPAC 133 or HISE 114 or CPAC 134 or HIST 110 or CPAC 141 or AST 145 or CHN 141 or CLA 141 or POSC 140 or CPAC 143 or CHN 143 or RLST 143 or CPLT 030; restricted to class level standing of junior, or senior; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -40844,7 +40830,7 @@
   },
   {
    "code": "EE 128",
-   "prereq_text": "EE 005, may be taken concurrently or EE 030B, may , be taken concurrently; EE 120B, may be taken concurrently or CS 120B, may be taken concurrently; or consent of instructor",
+   "prereq_text": "EE 005, may be taken concurrently or EE 030B, may be taken concurrently; EE 120B, may be taken concurrently or CS 120B, may be taken concurrently; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -40863,20 +40849,10 @@
          {
           "type": "course",
           "code": "EE 030B",
-          "concurrent": false,
+          "concurrent": true,
           "min_grade": null
          }
         ]
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "may"
-       },
-       {
-        "type": "condition",
-        "kind": "other",
-        "text": "be taken concurrently"
        },
        {
         "type": "or",
@@ -40905,7 +40881,7 @@
     ]
    },
    "source": "parser",
-   "ambiguous": true,
+   "ambiguous": false,
    "unparsed": []
   },
   {
@@ -52614,6 +52590,41 @@
    "unparsed": []
   },
   {
+   "code": "FREN 143",
+   "prereq_text": "upper-division standing or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "condition",
+      "kind": "standing",
+      "text": "upper-division standing"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "FREN 148",
+   "prereq_text": "FREN 101A with a grade of C or better",
+   "requires": {
+    "type": "course",
+    "code": "FREN 101A",
+    "concurrent": false,
+    "min_grade": "C"
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
    "code": "FREN 150",
    "prereq_text": "FREN 101A with a grade of C or better",
    "requires": {
@@ -59278,6 +59289,18 @@
    "unparsed": []
   },
   {
+   "code": "HASS 092",
+   "prereq_text": "freshman standing; sophomores may enroll on a space-available basis with consent of instructor",
+   "requires": {
+    "type": "condition",
+    "kind": "standing",
+    "text": "freshman standing"
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
    "code": "HASS 096",
    "prereq_text": "lower-division standing or consent of instructor",
    "requires": {
@@ -59403,7 +59426,7 @@
   },
   {
    "code": "HASS 191S",
-   "prereq_text": "upper-division e standing or consent of instructor; admission to the UCR Center at Sacramento Program",
+   "prereq_text": "upper-division standing or consent of instructor; admission to the UCR Center at Sacramento Program",
    "requires": {
     "type": "and",
     "items": [
@@ -59413,7 +59436,7 @@
        {
         "type": "condition",
         "kind": "standing",
-        "text": "upper-division"
+        "text": "upper-division standing"
        },
        {
         "type": "condition",
@@ -59435,7 +59458,7 @@
   },
   {
    "code": "HASS 195",
-   "prereq_text": "enrollment by request of student with approval of the advisor and the Humanities, Arts, and Social Sciences e Interdisciplinary Committee",
+   "prereq_text": "enrollment by request of student with approval of the advisor and the Humanities, Arts, and Social Sciences Interdisciplinary Committee",
    "requires": {
     "type": "and",
     "items": [
@@ -66241,14 +66264,14 @@
   },
   {
    "code": "LWSO 100",
-   "prereq_text": "restricted a to class level standing of sophomore, junior, or senior; or consent of instructor",
+   "prereq_text": "restricted to class level standing of sophomore, junior, or senior; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
      {
       "type": "condition",
       "kind": "standing",
-      "text": "class level standing of sophomore, junior, or senior"
+      "text": "restricted to class level standing of sophomore, junior, or senior"
      },
      {
       "type": "condition",
@@ -78945,7 +78968,7 @@
   },
   {
    "code": "PCST 190",
-   "prereq_text": "upper-division standing consent of Peace and Conflict Studies Committee chair; consent of faculty advisor is required for students repeating the course",
+   "prereq_text": "upper-division standing; consent of Peace and Conflict Studies Committee chair; consent of faculty advisor is required for students repeating the course",
    "requires": {
     "type": "and",
     "items": [
@@ -78972,7 +78995,7 @@
   },
   {
    "code": "PCST 197",
-   "prereq_text": "upper-division standing consent of Peace and Conflict Studies Committee chair",
+   "prereq_text": "upper-division standing; consent of Peace and Conflict Studies Committee chair",
    "requires": {
     "type": "and",
     "items": [
@@ -80602,7 +80625,7 @@
   },
   {
    "code": "PHIL 133",
-   "prereq_text": "PHIL 001 or PHIL 001H or PHIL 002 or PHIL 002H or PHIL 003 or PHIL 003H or PHIL 003W or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 007 or PHIL 007H or PHIL 008 or PHIL 008H or PHIL 009 or PHIL 009H or PHIL 010 or PHIL 010H or PHIL 012 or PHIL 030E or PHIL 030F or PHIL 030G or PHIL 030I or PHIL 030J or PHIL 030K or PHIL a 030M or PHIL 030N; or consent of instructor",
+   "prereq_text": "PHIL 001 or PHIL 001H or PHIL 002 or PHIL 002H or PHIL 003 or PHIL 003H or PHIL 003W or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 007 or PHIL 007H or PHIL 008 or PHIL 008H or PHIL 009 or PHIL 009H or PHIL 010 or PHIL 010H or PHIL 012 or PHIL 030E or PHIL 030F or PHIL 030G or PHIL 030I or PHIL 030J or PHIL 030K or PHIL 030M or PHIL 030N; or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
@@ -80728,8 +80751,140 @@
      },
      {
       "type": "condition",
-      "kind": "other",
-      "text": "PHIL a 030M"
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
+   "code": "PHIL 134",
+   "prereq_text": "PHIL 001 or PHIL 001H or PHIL 002 or PHIL 002H or PHIL 003 or PHIL 003H or PHIL 003W or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 007 or PHIL 007H or PHIL 008 or PHIL 008H or PHIL 009 or PHIL 009H or PHIL 010 or PHIL 010H or PHIL 012 or PHIL 030E or PHIL 030F or PHIL 030G or PHIL 030I or PHIL 030J or PHIL 030K or PHIL 030M or PHIL 030N; or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "PHIL 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 001H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 002H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 003H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 003W",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 004",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 005",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 006",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 007",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 007H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 008",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 008H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 009",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 009H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 010",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 010H",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 012",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "PHIL 030",
+      "concurrent": false,
+      "min_grade": null
      },
      {
       "type": "condition",
@@ -83887,7 +84042,7 @@
   },
   {
    "code": "PHYS 040A",
-   "prereq_text": "MATH 005B with a grade of C- or better or MATH 007A with a grade of C- or better or MATH 009A with a grade of S C- or better or MATH 09HA with a grade of C- or better; MATH 007B with a grade of C- or better, may be taken concurrently or MATH 009B with a grade of C- or better, may be taken concurrently or MATH 09HB with a grade of C- or better, may be taken concurrently or MATH 005C with a grade of C- or better, may be taken concurrently",
+   "prereq_text": "MATH 005B with a grade of C- or better or MATH 007A with a grade of C- or better or MATH 009A with a grade of C- or better or MATH 09HA with a grade of C- or better; MATH 007B with a grade of C- or better, may be taken concurrently or MATH 009B with a grade of C- or better, may be taken concurrently or MATH 09HB with a grade of C- or better, may be taken concurrently or MATH 005C with a grade of C- or better, may be taken concurrently",
    "requires": {
     "type": "and",
     "items": [
@@ -89318,7 +89473,7 @@
   },
   {
    "code": "POSC 159",
-   "prereq_text": "upper-division standing d or consent of instructor",
+   "prereq_text": "upper-division standing or consent of instructor",
    "requires": {
     "type": "or",
     "items": [
