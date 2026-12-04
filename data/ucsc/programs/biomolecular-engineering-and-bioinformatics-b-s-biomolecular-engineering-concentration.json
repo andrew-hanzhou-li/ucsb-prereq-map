@@ -89,17 +89,14 @@
             "type": "course",
             "code": "CHEM 4BL",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CHEM 3B and 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
            }
           ]
          }
         ]
        }
       ],
-      "label": "General Chemistry"
+      "label": "General Chemistry",
+      "notes": "CHEM 3B and 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
      },
      {
       "type": "all",
@@ -294,63 +291,66 @@
         "count": 1,
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "BIOC 100A",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "BIOC 100A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIOC 100B",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "BIOC 100B",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "BME 101",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "BME 101",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 103",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "CHEM 103",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "BME 101",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "BIOL 100",
-            "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CHEM 8B is a prerequisite for BIOC 100A, BIOL 100, and CHEM 103."
-           },
-           {
-            "type": "text",
-            "text": "BIOE 20B is a prerequisite for BIOL 100."
-           },
-           {
-            "type": "text",
-            "text": "BIOC 100A and BIOC 100B are strongly preferred for students who plan to pursue research in protein engineering, genetics, molecular biology, or biochemistry-related fields."
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "BME 101",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIOL 100",
+              "status": "active"
+             },
+             {
+              "type": "text",
+              "text": "CHEM 8B is a prerequisite for BIOC 100A, BIOL 100, and CHEM 103."
+             },
+             {
+              "type": "text",
+              "text": "BIOE 20B is a prerequisite for BIOL 100."
+             }
+            ]
            }
           ]
          }
-        ]
+        ],
+        "notes": "BIOC 100A and BIOC 100B are strongly preferred for students who plan to pursue research in protein engineering, genetics, molecular biology, or biochemistry-related fields."
        }
       ],
       "label": "Biochemistry and Molecular Biology"
@@ -380,17 +380,10 @@
           "type": "course",
           "code": "BME 163",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "Students may substitute BIOL 105 for BME 105, although BME 105 is strongly recommended."
-         },
-         {
-          "type": "text",
-          "text": "Students may substitute CSE 20 for BME 160, although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted."
          }
         ],
-        "label": "All of these courses:"
+        "label": "All of these courses:",
+        "notes": "Students may substitute BIOL 105 for BME 105, although BME 105 is strongly recommended. Students may substitute CSE 20 for BME 160, although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted."
        },
        {
         "type": "choose",
@@ -594,15 +587,12 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. Biomolecular engineering and bioinformatics majors satisfy the DC requirement by completing the following course:"
-     },
-     {
       "type": "course",
       "code": "BME 185",
       "status": "active"
      }
-    ]
+    ],
+    "notes": "Students of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. Biomolecular engineering and bioinformatics majors satisfy the DC requirement by completing the following course:"
    }
   },
   {

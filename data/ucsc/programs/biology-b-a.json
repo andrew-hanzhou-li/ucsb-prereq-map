@@ -46,40 +46,43 @@
         "count": 1,
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "CHEM 3A",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 3A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 3B",
+              "status": "active"
+             }
+            ]
            },
            {
-            "type": "course",
-            "code": "CHEM 3B",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 4AL",
-            "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL."
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 4A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 4AL",
+              "status": "active"
+             }
+            ]
            }
           ]
          }
-        ]
+        ],
+        "notes": "CHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL."
        }
       ],
       "label": "General Chemistry:"
@@ -161,7 +164,8 @@
       "text": "For 5-credit lecture courses with required, concurrent 2-credit labs, successful completion of both the lab and lecture is required and counts as one course for major requirements. For 5-credit lectures with optional labs, only the lecture must be successfully completed to count as one course. However, for the DC requirement, the options are as specified in this program statement. Either a lecture course (e.g. BIOE 117), or both the lecture course and the associated lab (e.g. BIOE 129 and 129L), may be needed for half the DC credit."
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 3,
       "items": [
        {
         "type": "choose",
@@ -189,17 +193,14 @@
             "type": "course",
             "code": "BIOE 109",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "Note: BIOE 106, Principles of Genetics for EEB, is the recommended genetics course for students pursuing an EEB-sponsored major (Biology B.A., Ecology and Evolution B.S., Marine Biology B.S., and Plant Sciences B.S.)."
            }
           ]
          }
         ]
        }
       ],
-      "label": "Three core courses:"
+      "label": "Three core courses:",
+      "notes": "Note: BIOE 106, Principles of Genetics for EEB, is the recommended genetics course for students pursuing an EEB-sponsored major (Biology B.A., Ecology and Evolution B.S., Marine Biology B.S., and Plant Sciences B.S.)."
      },
      {
       "type": "choose",
@@ -262,14 +263,11 @@
        },
        {
         "type": "text",
-        "text": "Note: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details."
-       },
-       {
-        "type": "text",
         "text": "BIOE 131 & BIOE 131L: Laboratory optional (concurrent enrollment not required)."
        }
       ],
-      "label": "One of the following anatomy or physiology courses:"
+      "label": "One of the following anatomy or physiology courses:",
+      "notes": "Note: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details."
      }
     ],
     "notes": "A total of eight (8) upper-division biology courses, including relevant electives: one must include laboratory or fieldwork; two must apply to the Disciplinary Communications requirement. Courses appearing in more than one requirement group can only fulfill one, but, if appropriate, may also fulfill a lab/field requirement and/or a DC. Consult with an EEB advisor for additional information."
@@ -318,13 +316,9 @@
       "type": "course",
       "code": "METX 150",
       "status": "active"
-     },
-     {
-      "type": "text",
-      "text": "Note: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details."
      }
     ],
-    "notes": "Some of these electives may have prerequisites that do not satisfy departmental major requirements, which may restrict enrollment in them. See an EEB advisor for more details."
+    "notes": "Note: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details. Some of these electives may have prerequisites that do not satisfy departmental major requirements, which may restrict enrollment in them. See an EEB advisor for more details."
    }
   },
   {
@@ -332,14 +326,6 @@
    "requirement": {
     "type": "all",
     "items": [
-     {
-      "type": "text",
-      "text": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses:"
-     },
-     {
-      "type": "text",
-      "text": "Note: Lecture and 2-credit lab combinations count as a single course."
-     },
      {
       "type": "course",
       "code": "BIOE 108",
@@ -487,17 +473,14 @@
      },
      {
       "type": "text",
-      "text": "Note: Lecture and 2-credit lab combinations count as a single course. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L, respectively, but these are not part of the DC requirement."
-     },
-     {
-      "type": "text",
       "text": "To receive DC credit for BIOE 129, BIOE 129L must be successfully completed. However, BIOE 129 without the lab may satisfy an elective, as noted above."
      },
      {
       "type": "text",
       "text": "NRS/XBIO 188/XENV 188, California Ecology and Conservation course, taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an EEB undergraduate advisor or email eebadvising@ucsc.edu."
      }
-    ]
+    ],
+    "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses: Note: Lecture and 2-credit lab combinations count as a single course. Note: Lecture and 2-credit lab combinations count as a single course. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L, respectively, but these are not part of the DC requirement."
    }
   },
   {
@@ -520,10 +503,6 @@
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Note: Lab courses may have associated prerequisite or corequisite lecture courses."
-       },
        {
         "type": "course",
         "code": "BIOE 112L",
@@ -720,7 +699,8 @@
         "status": "active"
        }
       ],
-      "label": "Comprehensive courses offered by Ecology and Evolutionary Biology"
+      "label": "Comprehensive courses offered by Ecology and Evolutionary Biology",
+      "notes": "Note: Lab courses may have associated prerequisite or corequisite lecture courses."
      },
      {
       "type": "all",

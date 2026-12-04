@@ -22,55 +22,58 @@
       "count": 1,
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 3A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 3A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3C",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 3B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 4A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4AL",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4BL",
-          "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 4A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4AL",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4BL",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ]
+      ],
+      "notes": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
      },
      {
       "type": "all",
@@ -134,13 +137,10 @@
         "type": "course",
         "code": "STAT 7L",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "Note: Students may take STAT 5 in place of STAT 7 / STAT 7L, although STAT 7 / STAT 7L is strongly encouraged."
        }
       ],
-      "label": "And these courses"
+      "label": "And these courses",
+      "notes": "Note: Students may take STAT 5 in place of STAT 7 / STAT 7L, although STAT 7 / STAT 7L is strongly encouraged."
      },
      {
       "type": "choose",
@@ -334,13 +334,9 @@
       "type": "course",
       "code": "ENVS 163",
       "status": "active"
-     },
-     {
-      "type": "text",
-      "text": "Note: Lecture/lab combinations count as one course."
      }
     ],
-    "notes": "Students must complete three electives totaling a minimum of 14 credits from the following options:"
+    "notes": "Students must complete three electives totaling a minimum of 14 credits from the following options: Note: Lecture/lab combinations count as one course."
    }
   },
   {

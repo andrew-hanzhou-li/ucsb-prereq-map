@@ -87,47 +87,49 @@
         ]
        },
        {
-        "type": "course",
-        "code": "CSE 16",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 20",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 30",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYS 5A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYS 5L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYS 5C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYS 5N",
-        "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "Students with no prior programming will take CSE 20 before CSE 30 and CSE 12. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30, and CSE 12."
-       },
-       {
-        "type": "text",
-        "text": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C."
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 16",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 20",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 30",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 5A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 5L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 5C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 5N",
+          "status": "active"
+         },
+         {
+          "type": "text",
+          "text": "Students with no prior programming will take CSE 20 before CSE 30 and CSE 12. Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30, and CSE 12."
+         }
+        ],
+        "notes": "PHYS 15A can be used as a substitute for PHYS 5A, and PHYS 15C as a substitute for PHYS 5C. These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C."
        },
        {
         "type": "choose",
@@ -366,12 +368,9 @@
           "type": "course",
           "code": "CSE 122",
           "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "CSE 222A, Advanced VLSI Digital System Design, may be substituted for CSE 122 with department approval. CSE 225, Introduction to ASIC Systems Design, may be substituted for CSE 125 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
          }
-        ]
+        ],
+        "notes": "CSE 222A, Advanced VLSI Digital System Design, may be substituted for CSE 122 with department approval. CSE 225, Introduction to ASIC Systems Design, may be substituted for CSE 125 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
        },
        {
         "type": "course",
@@ -400,23 +399,9 @@
         ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
-         },
-         {
-          "type": "text",
-          "text": "CSE 195 (if not used to satisfy the DC or capstone requirement)."
-         },
-         {
-          "type": "text",
-          "text": "Any course from the approved elective list for the computer engineering major."
-         }
-        ],
-        "label": "Plus one upper-division or graduate elective",
-        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
+        "type": "text",
+        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
+        "label": "Plus one upper-division or graduate elective"
        }
       ],
       "label": "Computer Systems Concentration Requirements"
@@ -425,48 +410,48 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "CSE 125",
-        "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "CSE 225, Introduction to ASIC Systems Design, may be substituted for CSE 125 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 125",
+          "status": "active"
+         }
+        ],
+        "notes": "CSE 225, Introduction to ASIC Systems Design, may be substituted for CSE 125 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
        },
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "ECE 171",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "ECE 171",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ECE 171L",
+              "status": "active"
+             }
+            ]
            },
-           {
-            "type": "course",
-            "code": "ECE 171L",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
            {
             "type": "course",
             "code": "CSE 122",
             "status": "active"
-           },
-           {
-            "type": "text",
-            "text": "CSE 222A, Advanced VLSI Digital System Design, may be substituted for CSE 122 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
            }
           ]
          }
-        ]
+        ],
+        "notes": "CSE 222A, Advanced VLSI Digital System Design, may be substituted for CSE 122 with department approval. Petition forms for course substitution are available at the undergraduate advising office and on the Undergraduate Advising website."
        },
        {
         "type": "choose",
@@ -503,23 +488,9 @@
         ]
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
-         },
-         {
-          "type": "text",
-          "text": "CSE 195 (if not used to satisfy the DC or capstone requirement)."
-         },
-         {
-          "type": "text",
-          "text": "Any course from the approved elective list for the computer engineering major."
-         }
-        ],
-        "label": "Plus one upper-division or graduate elective",
-        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
+        "type": "text",
+        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
+        "label": "Plus one upper-division or graduate elective"
        }
       ],
       "label": "Digital Hardware Concentration Requirements"
@@ -548,27 +519,9 @@
         "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Either the lecture-lab combination of CSE 151 and CSE 151L, or any other upper division or graduate elective:"
-         },
-         {
-          "type": "text",
-          "text": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
-         },
-         {
-          "type": "text",
-          "text": "CSE 195 (if not used to satisfy the DC or capstone requirement)."
-         },
-         {
-          "type": "text",
-          "text": "Any course from the approved elective list for the computer engineering major."
-         }
-        ],
-        "label": "Plus one upper division or graduate elective",
-        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
+        "type": "text",
+        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Either the lecture-lab combination of CSE 151 and CSE 151L, or any other upper division or graduate elective: Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
+        "label": "Plus one upper division or graduate elective"
        }
       ],
       "label": "Networks Concentration Requirements"
@@ -603,23 +556,9 @@
         "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "text",
-          "text": "Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions."
-         },
-         {
-          "type": "text",
-          "text": "CSE 195 (if not used to satisfy the DC or capstone requirement)."
-         },
-         {
-          "type": "text",
-          "text": "Any course from the approved elective list for the computer engineering major."
-         }
-        ],
-        "label": "Plus one upper-division or graduate elective",
-        "notes": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses."
+        "type": "text",
+        "text": "Any 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses. Any 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions. CSE 195 (if not used to satisfy the DC or capstone requirement). Any course from the approved elective list for the computer engineering major.",
+        "label": "Plus one upper-division or graduate elective"
        },
        {
         "type": "choose",

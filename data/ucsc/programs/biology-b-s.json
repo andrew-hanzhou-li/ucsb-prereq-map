@@ -40,55 +40,58 @@
       "count": 1,
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 3A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 3A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3C",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 3B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 4A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4AL",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4BL",
-          "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 4A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4AL",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4BL",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ]
+      ],
+      "notes": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
      },
      {
       "type": "course",
@@ -286,17 +289,8 @@
       "label": "Plus one of the following laboratory courses:"
      },
      {
-      "type": "all",
-      "items": [
-       {
-        "type": "text",
-        "text": "Students choose one upper-division BIOE or BIOL course identified with an \"L\" (i.e. BIOL 103L, BIOE 128L, etc) or BIOL 104B, CHEM 160L or CHEM 161L."
-       },
-       {
-        "type": "text",
-        "text": "The disciplinary communication requirement can be fulfilled if a student chooses BIOL 103L, BIOL 104B, BIOL 105L, BIOL 106L, BIOL 108L, BIOL 109L, BIOL 115L, BIOL 120L, BIOL 121L, BIOL 122L, BIOL 186L, CHEM 160L or CHEM 161L for the additional laboratory/field course."
-       }
-      ],
+      "type": "text",
+      "text": "Students choose one upper-division BIOE or BIOL course identified with an \"L\" (i.e. BIOL 103L, BIOE 128L, etc) or BIOL 104B, CHEM 160L or CHEM 161L. The disciplinary communication requirement can be fulfilled if a student chooses BIOL 103L, BIOL 104B, BIOL 105L, BIOL 106L, BIOL 108L, BIOL 109L, BIOL 115L, BIOL 120L, BIOL 121L, BIOL 122L, BIOL 186L, CHEM 160L or CHEM 161L for the additional laboratory/field course.",
       "label": "Plus one additional laboratory or field course:"
      }
     ]
@@ -308,15 +302,12 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 3,
       "items": [
        {
         "type": "text",
         "text": "Students must complete three additional upper-division electives (5-7 credits each) chosen from the list below. Some of the following courses fulfill the disciplinary communication (DC) requirement."
-       },
-       {
-        "type": "text",
-        "text": "Note: Lecture/lab combinations count as one course. Students must pass both the lecture and associated lab if the lab follows the lecture in the list below."
        },
        {
         "type": "course",
@@ -624,7 +615,8 @@
         "status": "active"
        }
       ],
-      "label": "Three additional upper-division electives"
+      "label": "Three additional upper-division electives",
+      "notes": "Note: Lecture/lab combinations count as one course. Students must pass both the lecture and associated lab if the lab follows the lecture in the list below."
      }
     ]
    }
@@ -641,10 +633,6 @@
      {
       "type": "all",
       "items": [
-       {
-        "type": "text",
-        "text": "Note: Lecture/lab combinations count as one course."
-       },
        {
         "type": "course",
         "code": "BIOE 108",
@@ -780,7 +768,8 @@
         "text": "For 2-credit BIOE lab courses listed above that are taken concurrently with 5-credit lectures, both courses must be passed to receive one half of the DC requirement. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L, but these are not part of the DC requirement."
        }
       ],
-      "label": "For the BIOE option, choose two Ecology and Evolutionary Biology courses from this group:"
+      "label": "For the BIOE option, choose two Ecology and Evolutionary Biology courses from this group:",
+      "notes": "Note: Lecture/lab combinations count as one course."
      },
      {
       "type": "all",

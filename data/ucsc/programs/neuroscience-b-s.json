@@ -37,55 +37,58 @@
       "count": 1,
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "CHEM 3A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 3A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3C",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "CHEM 3B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 4A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4AL",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 4BL",
-          "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 4A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4AL",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4BL",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
-      ]
+      ],
+      "notes": "CHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL."
      },
      {
       "type": "course",
@@ -314,10 +317,6 @@
       "count": 1,
       "items": [
        {
-        "type": "text",
-        "text": "NOTE: Lecture/lab combinations count as one course."
-       },
-       {
         "type": "course",
         "code": "BIOE 131",
         "status": "active"
@@ -378,7 +377,8 @@
         "status": "active"
        }
       ],
-      "label": "One of the following electives:"
+      "label": "One of the following electives:",
+      "notes": "NOTE: Lecture/lab combinations count as one course."
      }
     ]
    }
@@ -389,15 +389,12 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in neuroscience is satisfied by completing the following course:"
-     },
-     {
       "type": "course",
       "code": "BIOL 129L",
       "status": "active"
      }
-    ]
+    ],
+    "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in neuroscience is satisfied by completing the following course:"
    }
   },
   {

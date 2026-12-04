@@ -62,56 +62,56 @@
         "type": "course",
         "code": "AM 10",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "MATH 21 is preferred."
        }
-      ]
+      ],
+      "notes": "MATH 21 is preferred."
      },
      {
       "type": "choose",
       "count": 1,
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
-          "type": "course",
-          "code": "MATH 23A",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 23A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 23B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MATH 23B",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AM 30",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "AM 100",
-          "status": "active"
-         },
-         {
-          "type": "text",
-          "text": "MATH 23A and MATH 23B are preferred."
-         },
-         {
-          "type": "text",
-          "text": "EDUC 50B and EDUC 100B are Cal Teach courses. The first course in this sequence is offered in the fall and winter terms. Students must apply to enroll in these courses before the priority application deadlines in early May (for fall) and early November (for winter) See the Cal Teach website for details, or contact calteach@ucsc.edu. Students are strongly encouraged to complete EDUC 50B before deciding to declare this major."
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "AM 30",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "AM 100",
+            "status": "active"
+           },
+           {
+            "type": "text",
+            "text": "EDUC 50B and EDUC 100B are Cal Teach courses. The first course in this sequence is offered in the fall and winter terms. Students must apply to enroll in these courses before the priority application deadlines in early May (for fall) and early November (for winter) See the Cal Teach website for details, or contact calteach@ucsc.edu. Students are strongly encouraged to complete EDUC 50B before deciding to declare this major."
+           }
+          ]
          }
         ]
        }
-      ]
+      ],
+      "notes": "MATH 23A and MATH 23B are preferred."
      },
      {
       "type": "choose",
@@ -204,7 +204,8 @@
       ]
      },
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
         "type": "course",
@@ -248,10 +249,6 @@
     "type": "all",
     "items": [
      {
-      "type": "text",
-      "text": "Students of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in the Mathematics Education B.A. is satisfied by:"
-     },
-     {
       "type": "course",
       "code": "MATH 100",
       "status": "active"
@@ -272,7 +269,8 @@
        }
       ]
      }
-    ]
+    ],
+    "notes": "Students of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in the Mathematics Education B.A. is satisfied by:"
    }
   },
   {

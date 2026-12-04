@@ -88,6 +88,13 @@ NOTE = re.compile(r"(?i)\b(?:minimum\s+grade|grade\s+of|GPA|letter\s+grade|recom
                   r"advis(?:e|or|er|ing)|see\s+the|please|transfer\s+(?:course\w*|students?)|may\s+also\s+be\s+satisfied|"
                   r"in\s+order\s+to\s+declare|planners?|website|petition|substitut\w*|test[\s-]?out|exam\s+credit|"
                   r"AP\s+(?:credit|score)|placement)\b")
+# Remarks even when they name courses: the DC sentence every major repeats,
+# notes, substitutions, articulation tables, preferences, when a course is taken.
+ALWAYS_NOTE = re.compile(r"(?i)^note:|students\s+of\s+every\s+major\s+must\s+satisfy|"
+                         r"will\s+satisfy\s+this\s+requirement\s+as\s+(?:it\s+is|they\s+are)\s+inclusive|"
+                         r"\bC-ID\b|->|\b(?:is|are)\s+(?:strongly\s+)?preferred\b|substitute|"
+                         r"no\s+honors\s+version|must\s+be\s+completed\s+in\s+the\s+summer|"
+                         r"\brequires\s+(?:completion|concurrent\s+enrollment)\b")
 
 
 def plain_text(fragment):
@@ -127,7 +134,8 @@ def page_blocks(page):
         planners = re.search(r"<h[23][^>]*>\s*(?:<[^>]+>\s*)*(?:Planners|Sample\s+Planners?)\b", part[5:])
         if planners:
             part = part[:planners.start() + 5]
-        if "<td" in part or re.search(r"<h[3-5][^>]*>\s*(?:<[^>]+>\s*)*(?:Course\s+)?Requirements", part):
+        if "<td" in part or re.search(r"<h[3-5][^>]*>\s*(?:<[^>]+>\s*)*(?:Course\s+)?Requirements", part) \
+                or re.fullmatch(r"(?:Course\s+)?Requirements", name):
             blocks.append((name, part))
     return blocks
 
@@ -299,6 +307,14 @@ def heading_group(row):
     text = row["text"]
     choice = choice_of(text)
     label = None if is_phrase_only(text) else text
+    if choice is None:
+        # ("One additional course from THREE of the subfields listed below", "One upper-division
+        # course outside of psychology:", "Two electives:") a count of courses over the rows below.
+        found = re.search(r"(?i)\bfrom\s+(\w+)\s+of\s+the\b", text) or \
+            re.match(r"(?i)^(?:plus\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:additional\s+|more\s+)?"
+                     r"(?:[\w-]+\s+){0,4}?(?:courses?|classes|electives?)\b", text)
+        if found and count_of(found.group(1)):
+            choice = {"type": "choose", "count": count_of(found.group(1))}
     group = Group(row["level"], label, choice)
     hint = re.search(r"\((\w+)\s+(?:upper-division\s+|lower-division\s+)?(?:courses?|classes)\b", text, re.I)
     if hint and count_of(hint.group(1)):
@@ -358,7 +374,7 @@ def groups_of(rows, catalog, where, prose):
                 # ("Four courses must be completed from the list below." over a heading and its lists.)
                 stack[-1].choice = choice_in_sentence(text)
                 stack[-1].notes.append(text)
-            elif NOTE.search(text) and not re.search(CODE, text):
+            elif (NOTE.search(text) and not re.search(CODE, text)) or ALWAYS_NOTE.search(text):
                 here.notes.append(text)
             else:
                 text_id = "%s | %s | %s" % (where[0], where[1], text)
