@@ -84,9 +84,11 @@ def catalog_code(code, catalog, topics, aliases):
     if code[:-1] in topics:
         return code[:-1]
     subject, number = code.split(" ", 1)
-    shorter = re.match(r"^0(\d{2}[A-Z]{1,3})$", number)
-    if shorter and "%s %s" % (subject, shorter.group(1)) in catalog:
-        return "%s %s" % (subject, shorter.group(1))
+    # "MATH 009HA" for MATH 09HA; "CHEM 01HLB" and "CHEM 001HLC" for CHEM 1HLB, 1HLC.
+    for zeros in (1, 2):
+        if number.startswith("0" * zeros) and re.match(r"^\d+[A-Z]+$", number) and \
+                "%s %s" % (subject, number[zeros:]) in catalog:
+            return "%s %s" % (subject, number[zeros:])
     return aliases.get(code, code)
 
 
@@ -147,7 +149,12 @@ def main():
             os.remove(os.path.join(output_dir, old))
 
     index, names = [], {}
-    for path in sorted(glob.glob(os.path.join(TRANSLATED_DIR, "*.json"))):
+    # A re-translation (rN.json, made after a department's text was cut out
+    # of the PDF again) replaces the first translation (bN.json) of a
+    # program with the same name.
+    paths = sorted(glob.glob(os.path.join(TRANSLATED_DIR, "*.json")),
+                   key=lambda p: (not os.path.basename(p).startswith("r"), p))
+    for path in paths:
         with open(path, encoding="utf-8") as f:
             programs = json.load(f)["programs"]
         for program in programs:
@@ -156,7 +163,8 @@ def main():
             name = program["name"]
             file_stem = shared.file_name(name)[:-5]
             if file_stem in names:
-                print("WARNING: %s and %s have the same name %r" % (names[file_stem], path, name))
+                if not os.path.basename(names[file_stem]).startswith("r"):
+                    print("WARNING: %s and %s have the same name %r" % (names[file_stem], path, name))
                 continue
             names[file_stem] = path
             result = {

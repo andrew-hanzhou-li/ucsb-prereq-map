@@ -16105,6 +16105,14 @@
    "unparsed": []
   },
   {
+   "code": "BLKS 001",
+   "prereq_text": "",
+   "requires": null,
+   "source": "parser",
+   "ambiguous": false,
+   "unparsed": []
+  },
+  {
    "code": "BLKS 001S",
    "prereq_text": "",
    "requires": null,
@@ -27172,10 +27180,48 @@
   },
   {
    "code": "CHEM 143",
-   "prereq_text": "",
-   "requires": null,
+   "prereq_text": "CHEM 008C and CHEM 08LC or CHEM 08HC and CHEM 08HLC",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 008C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 08LC",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "CHEM 08HC",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "CHEM 08HLC",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
+     }
+    ]
+   },
    "source": "parser",
-   "ambiguous": false,
+   "ambiguous": true,
    "unparsed": []
   },
   {
@@ -27297,33 +27343,8 @@
   },
   {
    "code": "CHEM 155",
-   "prereq_text": "CHEM 150A with a grade of C- or better; restricted to major(s) Chemistry; or consent of instructor",
-   "requires": {
-    "type": "or",
-    "items": [
-     {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "CHEM 150A",
-        "concurrent": false,
-        "min_grade": "C-"
-       },
-       {
-        "type": "condition",
-        "kind": "restriction",
-        "text": "restricted to majors Chemistry"
-       }
-      ]
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
-     }
-    ]
-   },
+   "prereq_text": "",
+   "requires": null,
    "source": "parser",
    "ambiguous": false,
    "unparsed": []

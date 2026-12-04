@@ -185,7 +185,7 @@ def check_campuses(p):
     check("campus: a first visit shows the campus screen",
           page.is_visible("#campus-screen") and not page.is_visible(".layout"))
     check("campus: all nine campuses are listed, and only ready ones are links",
-          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 6)
+          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 7)
     page.keyboard.press("3")                 # Irvine: not ready
     page.wait_for_timeout(300)
     check("campus: a key for a campus that isn't ready does nothing", page.evaluate("location.hash") == "")
@@ -298,8 +298,8 @@ def check_campuses(p):
     ucsd.wait_for_timeout(400)
     check("the site is called Stepwise, with its planning line on the campus screen",
           ucsd.inner_text("#home-link") == "Stepwise" and "Plan your degree" in ucsd.inner_text("#campus-line"))
-    check("campus: UC Berkeley, UC Davis, UC San Diego, UC Santa Cruz and UCLA can be picked, with no \"Ready\" label",
-          ucsd.locator(".campus-row a.campus-name").count() == 6 and "Ready" not in ucsd.inner_text("#campus-list") and "Los Angeles" in ucsd.inner_text("#campus-screen") and
+    check("campus: UC Berkeley, UC Davis, UC Riverside, UC San Diego, UC Santa Cruz and UCLA can be picked, with no \"Ready\" label",
+          ucsd.locator(".campus-row a.campus-name").count() == 7 and "Riverside" in ucsd.inner_text("#campus-screen") and "Ready" not in ucsd.inner_text("#campus-list") and "Los Angeles" in ucsd.inner_text("#campus-screen") and
           "Santa Cruz" in ucsd.inner_text("#campus-screen") and
           "Davis" in ucsd.inner_text("#campus-screen") and
           "Berkeley" in ucsd.inner_text("#campus-screen") and
@@ -684,6 +684,34 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true); return plan.placed['SOCY 3A'] || ''; }")
     check("ucsc: Auto-fill plans SOCY 3A (Fall only) in a Fall quarter", got.endswith("-F"), got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucsc.plan')")
+
+    # UC Riverside: a catalog that is one PDF (each course links to its
+    # page), zero-padded codes, honors lecture-and-lab pairs, and twins.
+    def ucr_open(major):
+        ucsd.goto(SITE + "#ucr/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+
+    ucr_open("computer-science-b-s")
+    check("ucr: Riverside opens without ?preview and plans in quarters",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Winter,Spring,Summer" and
+          "UC Riverside General Catalog" in ucsd.inner_text("#footer-catalog"))
+    got = ucsd.evaluate("catalogLinkFor('CS 010A', courseInfo('CS 010A').url)")
+    check("ucr: a course links to its page of the catalog PDF", "UCR%20Catalog" in got and "#page=" in got, got)
+    got = ucsd.evaluate("""() => { plan.placed = {'MATH 011': '1-F', 'MATH 09HC': '1-W', 'EE 020B': '1-S', 'CS 010A': '1-F', 'CS 111': '2-F'}; plan.electives = [];
+                                   const all = missingPrereqs('CS 111');
+                                   delete plan.placed['CS 010A'];
+                                   return [all, missingPrereqs('CS 111').length > 0]; }""")
+    check("ucr: CS 111's requisite is met (MATH 011 for CS 011, MATH 09HC), and not without CS 010A", got == [[], True], got)
+    got = ucsd.evaluate("""() => { plan.placed = {'CHEM 01HA': '1-F', 'CHEM 1HLA': '1-F', 'CHEM 001B': '1-W', 'CHEM 01LB': '1-W'}; plan.electives = [];
+                                   const pair = missingPrereqs('CHEM 001B');
+                                   delete plan.placed['CHEM 1HLA'];
+                                   return [pair, missingPrereqs('CHEM 001B').length > 0]; }""")
+    check("ucr: the honors pair CHEM 01HA and CHEM 1HLA meets CHEM 001B's requisite; the lecture alone doesn't", got == [[], True], got)
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
+    check("ucr: Auto-fill completes every section of Computer Science B.S.", got and all(got), got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucr.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)

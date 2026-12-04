@@ -24,6 +24,14 @@ OUTPUT = os.path.join("data", "ucr", "raw", "columns.txt")
 MARGIN = 30          # gutters are looked for inside the page, not at its edges
 GUTTER_WIDTH = 6     # a gap at least this wide between columns
 SPANNING_SHARE = 0.03  # a gutter may be crossed by a few words (a wide heading)
+# Most pages are three columns cut near these x positions. A page whose
+# text starts unevenly (a text box pasted into the third column, set a
+# little to the left; a list indented in the first) may show no clean
+# gutter there, or a false one inside a column; it is still cut here when
+# few words cross these lines.
+STANDARD_EDGES = (206, 392)
+STANDARD_SLACK = 12  # the gutter may sit this far either side
+SECTIONS_FROM = 111  # the colleges' and departments' sections; before them, tables and front matter
 
 
 def column_edges(page, words):
@@ -56,12 +64,34 @@ def column_edges(page, words):
     return kept
 
 
+def crossing(words, x):
+    """How many words run across the line at x."""
+    return sum(1 for w in words if w["x0"] < x < w["x1"])
+
+
+def standard_edges(page, words):
+    """The usual three-column cut, placed in the emptiest spot near each
+    standard edge; None when the page isn't set that way."""
+    allowed = max(1, int(len(words) * SPANNING_SHARE))
+    edges = []
+    for standard in STANDARD_EDGES:
+        best = min(range(standard - STANDARD_SLACK, standard + STANDARD_SLACK + 1), key=lambda x: crossing(words, x))
+        if crossing(words, best) > allowed:
+            return None
+        edges.append(best)
+    bounds = [0] + edges + [page.width]
+    for a, b in zip(bounds, bounds[1:]):
+        if sum(1 for w in words if a <= w["x0"] < b) < 40:
+            return None
+    return edges
+
+
 def main():
     pdf = pdfplumber.open(PDF)
     with open(OUTPUT, "w", encoding="utf-8") as out:
         for number, page in enumerate(pdf.pages, start=1):
             words = page.extract_words(return_chars=True)
-            edges = column_edges(page, words)
+            edges = (number >= SECTIONS_FROM and standard_edges(page, words)) or column_edges(page, words)
             x0, top, x1, bottom = page.bbox
             bounds = [x0] + edges + [x1]
             out.write("=== page %d (%d columns)\n" % (number, len(bounds) - 1))

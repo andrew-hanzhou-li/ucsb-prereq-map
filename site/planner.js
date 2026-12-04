@@ -161,7 +161,7 @@ function currentQuarterName(now) {
 */
 function courseInfo(code) {
   const node = nodesById[code];
-  if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level };
+  if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level, url: node.url };
   const saved = (plan.info || {})[code] || {};
   return { title: saved.title || "", units: saved.units || "4", offered: saved.offered || [], requires: null, level: "" };
 }
