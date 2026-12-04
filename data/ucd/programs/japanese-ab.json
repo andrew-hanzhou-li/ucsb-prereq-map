@@ -180,7 +180,7 @@
       "count": 3,
       "min_units": 12,
       "label": "Choose three; at least 12 units",
-      "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor.",
+      "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor. (JPN 198/199: up to 4 units; one of them counts here.)",
       "limits": [
        {
         "most": 2,
@@ -214,6 +214,13 @@
          "CHN 134",
          "CHN 140",
          "CHN 160"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "JPN 198",
+         "JPN 199"
         ]
        }
       ],
@@ -389,31 +396,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "label": "JPN 198 & 199, or JPN 199 (up to 4 units)",
-        "items": [
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "JPN 198",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "JPN 199",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "JPN 199",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "JPN 198",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "JPN 199",
+        "status": "active"
        },
        {
         "type": "course",

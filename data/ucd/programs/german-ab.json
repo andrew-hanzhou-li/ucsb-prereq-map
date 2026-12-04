@@ -19,6 +19,9 @@
     "items": [
      {
       "type": "all",
+      "optional": true,
+      "label": "Choose 0-27 units",
+      "notes": "Choose 0-27 units from GER 001-003 and GER 020-022, or the equivalent; how many are needed depends on placement, so none is required by itself.",
       "items": [
        {
         "type": "choose",
@@ -83,8 +86,7 @@
         "code": "GER 022",
         "status": "active"
        }
-      ],
-      "label": "Choose 0-27 units"
+      ]
      },
      {
       "text": "OR the equivalent.",
@@ -754,7 +756,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two."
+  "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two.",
+  "The page says 'Choose 0-27 units' from GER 001-022 'OR the equivalent' (subtotal 0-27); the file requires all six courses."
  ],
  "courses": [
   {

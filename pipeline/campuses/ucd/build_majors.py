@@ -245,6 +245,9 @@ def choice_of(text):
     total = re.search(r"(?i)\b(?:total(?:ing)?\s+(?:of\s+)?(?:at\s+least\s+)?|a\s+minimum\s+of\s+)(\d+)(?:\s*-\s*\d+)?\s*units?\b", after)
     if re.match(r"(?i)^(?:additional\s+|upper[\s-]+division\s+|lower[\s-]+division\s+)*units?\b", after):
         choice = {"type": "units", "units": count}
+    elif total and re.search(r"(?i)\bor\s+more\b|\bany\s+combination\b", text):
+        # ("Choose one or more below in any combination for a total of 3 units": units.)
+        choice = {"type": "units", "units": int(total.group(1))}
     elif re.search(r"(?i)\bseries\b", after) and count == 1:
         choice = {"type": "choose", "count": 1, "series": True}
     else:

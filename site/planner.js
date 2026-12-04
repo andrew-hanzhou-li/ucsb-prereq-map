@@ -1562,16 +1562,34 @@ function pickCourses(node, key) {
   }, 0);
   const ranked = usable.slice().sort((a, b) =>
     (b.every(inPlanOrDone) - a.every(inPlanOrDone)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+  // How many courses count inside this list. ("Choose three, at least 12
+  // units": the first course doesn't raise the count of places filled, but
+  // it does count here.)
+  const countedHere = function () {
+    const counted = allocateCourses();
+    return Object.keys(counted).filter(k => (k === key || k.startsWith(key + ".")) && counted[k] === true).length;
+  };
   let placed = 0;
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
     if (option.every(inPlanOrDone)) continue;
+    const countedBefore = node.min_units ? countedHere() : 0;
     const added = prerequisiteOrder(option.filter(code => !inPlanOrDone(code))).filter(code => placeCourse(code));
     added.forEach(code => { plan.auto[code] = true; });
     placed += added.length;
+    // A variable-unit course in a list of units ("3 units of internship")
+    // is planned for the units still missing, up to its most.
+    if (node.type === "units") {
+      added.forEach(function (code) {
+        const range = unitRange(code);
+        const missingUnits = node.units - progress(node, key).have;
+        if (range[1] > range[0] && missingUnits > 0) plan.units[code] = Math.min(range[1], unitsOf(code) + missingUnits);
+      });
+    }
     // A course that only counts elsewhere doesn't help this list: take it back.
-    if (progress(node, key).have <= before.have) {
+    if (progress(node, key).have <= before.have && !(node.min_units && countedHere() > countedBefore)) {
+      added.forEach(code => { delete plan.units[code]; });
       added.forEach(code => { delete plan.placed[code]; delete plan.auto[code]; });
       placed -= added.length;
     }

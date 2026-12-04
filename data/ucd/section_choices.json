@@ -30740,28 +30740,12 @@
           "code": "JPN 194H"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "JPN 198"
-             },
-             {
-              "type": "course",
-              "code": "JPN 199"
-             }
-            ]
-           },
-           {
-            "type": "course",
-            "code": "JPN 199"
-           }
-          ],
-          "label": "JPN 198 & 199, or JPN 199 (up to 4 units)"
+          "type": "course",
+          "code": "JPN 198"
+         },
+         {
+          "type": "course",
+          "code": "JPN 199"
          },
          {
           "type": "course",
@@ -30918,7 +30902,7 @@
         ],
         "min_units": 12,
         "label": "Choose three; at least 12 units",
-        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor.",
+        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor. (JPN 198/199: up to 4 units; one of them counts here.)",
         "limits": [
          {
           "most": 2,
@@ -30952,6 +30936,13 @@
            "CHN 134",
            "CHN 140",
            "CHN 160"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "JPN 198",
+           "JPN 199"
           ]
          }
         ]
@@ -56803,6 +56794,73 @@
       "notes": "The 40 upper division total units may include units earned in the Education Abroad Program."
      },
      "why": "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two."
+    },
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Choose 0-27 units",
+     "node": {
+      "type": "all",
+      "optional": true,
+      "label": "Choose 0-27 units",
+      "notes": "Choose 0-27 units from GER 001-003 and GER 020-022, or the equivalent; how many are needed depends on placement, so none is required by itself.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GER 001"
+         },
+         {
+          "type": "course",
+          "code": "GER 001Y"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GER 002"
+         },
+         {
+          "type": "course",
+          "code": "GER 002Y"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GER 003"
+         },
+         {
+          "type": "course",
+          "code": "GER 003Y"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "GER 020"
+       },
+       {
+        "type": "course",
+        "code": "GER 021"
+       },
+       {
+        "type": "course",
+        "code": "GER 022"
+       }
+      ]
+     },
+     "why": "The page says 'Choose 0-27 units' from GER 001-022 'OR the equivalent' (subtotal 0-27); the file requires all six courses."
     }
    ]
   },
