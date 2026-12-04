@@ -162,6 +162,11 @@ def main():
                 node = riverside.expanded(with_slash_codes(section["requirement"], catalog), catalog, topics, aliases)
                 result["sections"].append({"name": section["name"], "requirement": davis.resolved(node, catalog)})
             fixes = riverside.written_out(choices.get(file_stem), catalog, topics, aliases)
+            for fix in (fixes or {}).get("replace") or []:
+                fix["node"] = with_slash_codes(fix["node"], catalog)
+            for edit in (fixes or {}).get("edits") or []:
+                if edit.get("add"):
+                    edit["add"] = [with_slash_codes(n, catalog) for n in edit["add"]]
             davis.with_replacements(result, fixes, catalog)
             with_section_choices(result, fixes, catalog)
             riverside.with_shared_sections(result, fixes)

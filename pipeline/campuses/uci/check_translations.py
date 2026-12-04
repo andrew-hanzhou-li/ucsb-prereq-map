@@ -18,7 +18,7 @@ COURSES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "
 CODE = re.compile(r"^[A-Z][A-Z0-9&/ ]* [A-Z]{0,2}\d+[A-Z]*$")
 TYPES = {"BA", "BS", "BFA", "BMus", "Minor"}
 NODE_KEYS = {"type", "items", "count", "units", "text", "code", "label", "notes", "limits", "min_units",
-             "optional", "may_share", "subject", "level", "from", "to", "except"}
+             "optional", "may_share", "subject", "level", "from", "to", "except", "prefix"}
 
 
 def number_of(code):
@@ -66,6 +66,8 @@ class Checker:
         if kind == "range":
             if not isinstance(node.get("from"), int) or not isinstance(node.get("to"), int) or node["from"] > node["to"]:
                 self.errors.append("%s: \"range\" needs whole numbers from <= to" % where)
+            if "prefix" in node and not re.fullmatch(r"[A-Z]{1,2}", str(node["prefix"])):
+                self.errors.append("%s: a range's \"prefix\" is the letter before the numbers (\"D\")" % where)
             self.subject(node.get("subject"), where)
             return None
         if kind not in ("all", "choose", "units"):
