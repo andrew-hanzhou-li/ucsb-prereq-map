@@ -1359,10 +1359,13 @@ function autoFill(quiet) {
       // Santa Cruz's PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins
       // over MATH 11.)
       const score = option => option.filter(code => needs.has(code)).length;
-      // (Only when it serves every course the other option serves, and more:
-      // UCSD's MATH 31AH-CH is named alone by a few honors-track courses.)
+      // (Only when it serves every course the other option serves, and more;
+      // and never an honors option over a regular one: UCSD's MATH 31AH-CH is
+      // named beside the regular series everywhere, and alone by a few courses.)
       const serves = option => mayNeed.map(named => option.some(code => named.has(code)));
+      const honorsIn = option => option.filter(code => /honors/i.test((nodesById[code] || {}).title || "")).length;
       const maybe = (a, b) => {
+        if (honorsIn(a) !== honorsIn(b)) return 0;
         const sa = serves(a), sb = serves(b);
         if (sa.every((x, i) => x || !sb[i]) && sa.some((x, i) => x && !sb[i])) return 1;
         if (sb.every((x, i) => x || !sa[i]) && sb.some((x, i) => x && !sa[i])) return -1;
