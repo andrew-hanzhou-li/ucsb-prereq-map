@@ -620,6 +620,51 @@ def narrative_of(parts):
     return [p[1] for p in parts if p[0] == "paragraph"][:8]
 
 
+def labelled_node(node, label):
+    """The first node under `node` (itself included) whose label starts with `label`."""
+    if (node.get("label") or "").strip().lower().startswith(label.strip().lower()):
+        return node
+    for item in node.get("items") or []:
+        found = labelled_node(item, label)
+        if found is not None:
+            return found
+    return None
+
+
+def with_replacements(result, spec, catalog):
+    """Davis's own hand fixes (data/ucd/section_choices.json, "replace"): a
+    section, or a labeled group in it, replaced by a node written by hand
+    from the catalog page; "remove" takes a section out (each with "why")."""
+    if not spec:
+        return
+    names = [s["name"] for s in result["sections"]]
+    for fix in spec.get("replace") or []:
+        section = next((s for s in result["sections"] if s["name"] == fix["section"]), None)
+        if section is None and fix.get("new"):
+            section = {"name": fix["section"], "requirement": {"type": "all", "items": []}}
+            result["sections"].insert(fix.get("position", len(result["sections"])), section)
+        if section is None:
+            print("WARNING: %s: section %r not found (have %s)" % (result["name"], fix["section"], names))
+            continue
+        made = resolved(fix["node"], catalog)
+        if fix.get("label"):
+            node = labelled_node(section["requirement"], fix["label"])
+            if node is None:
+                print("WARNING: %s: %r not found in %r" % (result["name"], fix["label"], fix["section"]))
+                continue
+            label = node.get("label")
+            node.clear()
+            node.update(made)
+            node.setdefault("label", label)
+        else:
+            section["requirement"] = made
+        result.setdefault("overrides_applied", []).append(fix.get("why", ""))
+    for name in spec.get("remove") or []:
+        if name not in names:
+            print("WARNING: %s: section %r not found" % (result["name"], name))
+        result["sections"] = [s for s in result["sections"] if s["name"] != name]
+
+
 def berkeley_corrections():
     """Berkeley's with_section_choices (the same correction format: replace a
     section, edit a labeled group, ...). Loaded by its path: every campus has
@@ -686,6 +731,7 @@ def main():
             elif requirement.get("type") != "drop":
                 kept.append(dict(section, requirement=requirement))
         result["sections"] = kept
+        with_replacements(result, choices.get(file_stem), catalog)
         with_section_choices(result, choices.get(file_stem), catalog)
         for section in result["sections"]:
             without_text_ids(section["requirement"])
