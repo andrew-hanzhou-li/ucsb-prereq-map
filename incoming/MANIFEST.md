@@ -18,21 +18,23 @@ All requests used `User-Agent: stepwise-planner (student project)` and obeyed ro
 | Courses on them (`div.courseblock`) | 5,961 | |
 | Program pages (undergraduate majors and minors) | 165 | `data/uci/raw/programs/<slug>.html` |
 | List pages | 3 | `data/uci/raw/index/` (`allcourses`, `undergraduatedegrees`, `sitemap`; the sitemap is XML in a `.html` file) |
-| Requests | 324 (321 HTTP 200, 3 HTTP 404) | `data/uci/raw/pages.json` |
+| Requests | 325 (322 HTTP 200, 3 HTTP 404) | `data/uci/raw/pages.json` |
 
-Each URL was requested once. No 429 or 5xx answers.
+Each URL was requested once. No 429 or 5xx answers. The last request is `robots.txt`: the script now reads it first and skips any page it disallows. It was added after the pages were fetched, and the re-run downloaded nothing new.
 
 **Sources of the page lists.**
 - Subjects: the 123 subjects on `/allcourses/`, plus 30 that only `sitemap.xml` names. Those 30 pages have no courses on them (old subjects and School of Medicine codes, such as `anesth`, `hindi`, `womn_st`). Five subjects on `/allcourses/` also have no courses: `cbems`, `linguis`, `mgmt_hc`, `pp_d`, `pub_pol`. So 35 of the 153 subject pages are empty.
 - Programs: every `_ba`, `_bs`, `_bfa`, `_bmus` and `_minor` link on `/undergraduatedegrees/`, plus two minors that only the sitemap names. Graduate degrees are left out.
 - Program file names are the last part of the URL (for example `statistics_minor`). The full URL is in `pages.json`.
 
-**Failed URLs (HTTP 404).** The degree list links to these, but the pages do not exist:
+**Failed URLs (HTTP 404).** The degree list links to these, but the pages do not exist. This is a fault in the catalogue, not in the fetch:
 - `https://catalogue.uci.edu/interdisciplinarystudies/globalmiddleeaststudies_ba/` (no Global Middle East Studies page in the sitemap either)
 - `https://catalogue.uci.edu/interdisciplinarystudies/globalmiddleeaststudies_minor/` (same)
 - `https://catalogue.uci.edu/interdisciplinarystudies/nativeamericanstudies_minor/` (the sitemap has it as `nativeamericanandindigenousstudies_minor`, which was fetched)
 
-**Note for parsing.** One program page has no `table.sc_courselist`: `informationandcomputerscience_bs.html`. Check its text by hand.
+**Note for parsing.** One program page has no `table.sc_courselist`: `informationandcomputerscience_bs.html`. This is correct: Information and Computer Science, B.S. is a self-designed major (the student proposes a plan, and the ICS Associate Dean approves it). It has no fixed course list. Leave it out of the audits, or show it as "self-designed".
+
+**Git.** `data/uci/raw/` and `data/ucm/raw/` are now in `.gitignore` on this branch. Extract the archive; do not commit the pages.
 
 ## UC Merced: blocked, not fetched
 

@@ -24,8 +24,9 @@ Writes  data/uci/raw/index/<allcourses>.html               the list pages and
                                                            with its file,
                                                            HTTP status and time
 
-UC Irvine's catalogue runs on CourseLeaf, like UC Davis (robots.txt allows
-these pages). A subject page holds every course as a div.courseblock; a
+UC Irvine's catalogue runs on CourseLeaf, like UC Davis. The script reads
+robots.txt first and skips any page it disallows (in Dec 2026 it allowed
+all of these). A subject page holds every course as a div.courseblock; a
 program page holds the requirements as table.sc_courselist rows. About 150
 subject pages and 170 program pages (the degree list repeats each link).
 
@@ -45,6 +46,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import urllib.robotparser
 
 SITE = "https://catalogue.uci.edu"
 RAW_DIR = os.path.join("data", "uci", "raw")
@@ -61,6 +63,7 @@ log_lock = threading.Lock()
 log = []          # one entry per request, written to pages.json
 missing_before = set()   # URLs an earlier run found missing (404): not asked again
 stop = threading.Event()
+robots = urllib.robotparser.RobotFileParser()
 
 
 class ServerBusy(Exception):
@@ -115,6 +118,8 @@ def save(kind, name, url):
         return None
     if url in missing_before:
         return "%s: HTTP 404 (in an earlier run)" % url
+    if not robots.can_fetch(USER_AGENT, url):
+        return "%s: robots.txt disallows it" % url
     if stop.is_set():
         return "%s: skipped, the run was stopped" % url
     try:
@@ -158,6 +163,19 @@ def add_program(programs, path):
     if name in programs:
         name = parts[-2] + "__" + parts[-1]   # (two programs with one name)
     programs[name] = url
+
+
+def read_robots():
+    """Read robots.txt, so save() skips the pages it disallows. Stops the
+    run if robots.txt can't be read, or if it asks for a crawl delay longer
+    than our pause (then this script would be too fast for the site)."""
+    status, text = download(SITE + "/robots.txt")
+    if text is None:
+        sys.exit("Could not read robots.txt (HTTP %s)" % status)
+    robots.parse(text.splitlines())
+    delay = robots.crawl_delay(USER_AGENT)
+    if delay and delay > PAUSE_SECONDS * WORKERS:
+        sys.exit("robots.txt asks for %s s between requests; this script is faster" % delay)
 
 
 def find_pages():
@@ -206,6 +224,7 @@ def main():
     os.makedirs(RAW_DIR, exist_ok=True)
     old = read_old_log()
     try:
+        read_robots()
         pages = find_pages()
         kinds = ["courses", "programs"] if what == "all" else [what]
         for kind in kinds:
