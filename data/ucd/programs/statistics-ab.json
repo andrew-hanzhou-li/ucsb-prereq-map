@@ -262,94 +262,99 @@
       "label": "Core Coursework"
      },
      {
-      "type": "all",
-      "items": [
+      "type": "choose",
+      "count": 3,
+      "label": "Advanced Electives",
+      "limits": [
        {
-        "type": "choose",
-        "count": 3,
-        "items": [
-         {
-          "type": "course",
-          "code": "STA 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 135",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 137",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 141A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 141B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 141C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 144",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 160",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MAT 168",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 168V",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "STA 194HA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 194HB",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 199",
-          "status": "active"
-         }
-        ],
-        "notes": "Only one of STA 141B or STA 141C can be used as an elective. Only one of STA 141B or STA 141C can be used as an elective. With advisor approval, one of STA 194HA or STA 194HB or STA 199 may be used as an elective. The course must be taken for four units."
+        "most": 1,
+        "codes": [
+         "STA 141B",
+         "STA 141C"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "STA 194HA",
+         "STA 194HB",
+         "STA 199"
+        ]
        }
       ],
-      "label": "Advanced Electives",
-      "notes": "Note: A course used to fulfill a core requirement cannot be used as an advanced elective."
+      "notes": "A course used to fulfill a core requirement cannot be used as an advanced elective. With advisor approval, one of STA 194HA, STA 194HB or STA 199 may be used (taken for four units).",
+      "items": [
+       {
+        "type": "course",
+        "code": "STA 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 137",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 141A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 141B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 141C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MAT 168V",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 199",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "all",
@@ -364,6 +369,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page says 'Only one of STA 141B or STA 141C can be used as an elective' and 'one of STA 194HA or STA 194HB or STA 199 may be used as an elective'."
  ],
  "courses": [
   {

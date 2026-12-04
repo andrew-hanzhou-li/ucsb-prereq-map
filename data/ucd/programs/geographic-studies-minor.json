@@ -34,9 +34,50 @@
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Human Geography",
+      "type": "units",
+      "units": 17,
+      "limits": [
+       {
+        "least": 1,
+        "codes": [
+         "AAS 100",
+         "AAS 107C",
+         "AAS 155A",
+         "AAS 172",
+         "AAS 176",
+         "AAS 180",
+         "AAS 182",
+         "CRD 140",
+         "CRD 141",
+         "CRD 142",
+         "NUT 120BN"
+        ]
+       },
+       {
+        "least": 1,
+        "codes": [
+         "ESM 120",
+         "ESM 144",
+         "EVE 147",
+         "WFC 110",
+         "WFC 111",
+         "WFC 120",
+         "WFC 156",
+         "WFC 157"
+        ]
+       },
+       {
+        "least": 1,
+        "codes": [
+         "ABT 181N",
+         "ABT 182",
+         "ESM 185",
+         "ESM 186"
+        ]
+       }
+      ],
+      "label": "Upper division courses from three areas (17 units)",
+      "notes": "Choose at least one course from each of three areas (Human Geography, Physical Geography, Methods in Geography), 17 units in total. Other upper division courses approved by the advisor may count. Individual study: a maximum of 4 units of 192 or 199 in any appropriate department.",
       "items": [
        {
         "type": "course",
@@ -94,17 +135,6 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Or other upper division courses approved by the advisor"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "label": "Physical Geography",
-      "items": [
-       {
         "type": "course",
         "code": "ESM 120",
         "status": "active"
@@ -145,17 +175,6 @@
         "status": "active"
        },
        {
-        "type": "text",
-        "text": "Or other upper division courses approved by the advisor"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "label": "Methods in Geography",
-      "items": [
-       {
         "type": "course",
         "code": "ABT 181N",
         "status": "active"
@@ -174,23 +193,19 @@
         "type": "course",
         "code": "ESM 186",
         "status": "active"
-       },
-       {
-        "type": "text",
-        "text": "Other upper division courses approved by the advisor"
        }
       ]
      },
      {
       "type": "text",
-      "text": "Complete 17 units of upper division courses in total, with at least one course from each of the three areas above (the three courses above count toward the 17)."
+      "text": "Or other upper division courses approved by the advisor may be used in any of the three areas."
      }
     ]
    }
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose at least one course from three areas' (17 units); the file required every course in all three area lists."
+  "The page says 'Choose at least one course from three areas: 17' units (Total Units 20 with the 3-unit LED 010); the file counted only one course per area and kept the 17 units as a note."
  ],
  "courses": [
   {

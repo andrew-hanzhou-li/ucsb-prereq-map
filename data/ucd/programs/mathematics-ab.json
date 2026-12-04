@@ -119,7 +119,8 @@
        {
         "type": "course",
         "code": "MAT 022AL",
-        "status": "active"
+        "status": "active",
+        "optional": true
        },
        {
         "type": "text",
@@ -201,6 +202,7 @@
       "items": [
        {
         "type": "all",
+        "label": "A. Core Courses",
         "items": [
          {
           "type": "course",
@@ -227,11 +229,12 @@
           "code": "MAT 150A",
           "status": "active"
          }
-        ],
-        "label": "A. Core Courses"
+        ]
        },
        {
         "type": "all",
+        "label": "B. Enrichment Courses",
+        "notes": "MAT 111 - MAT 185B ; up to four of these 16 units may be approved upper division courses outside of the Department of Mathematics with extensive use of mathematics. 1",
         "items": [
          {
           "count": 4,
@@ -295,21 +298,6 @@
            },
            {
             "type": "course",
-            "code": "MAT 127A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127C",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 128A",
             "status": "active"
            },
@@ -331,11 +319,6 @@
            {
             "type": "course",
             "code": "MAT 133",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 135A",
             "status": "active"
            },
            {
@@ -366,11 +349,6 @@
            {
             "type": "course",
             "code": "MAT 148",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 150A",
             "status": "active"
            },
            {
@@ -415,11 +393,6 @@
            },
            {
             "type": "course",
-            "code": "MAT 180",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 185A",
             "status": "active"
            },
@@ -430,13 +403,12 @@
            }
           ]
          }
-        ],
-        "label": "B. Enrichment Courses",
-        "notes": "MAT 111 - MAT 185B ; up to four of these 16 units may be approved upper division courses outside of the Department of Mathematics with extensive use of mathematics. 1"
+        ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "C. Capstone Course",
         "items": [
          {
           "type": "course",
@@ -498,8 +470,7 @@
           "code": "MAT 194",
           "status": "active"
          }
-        ],
-        "label": "C. Capstone Course"
+        ]
        }
       ]
      },
@@ -509,6 +480,7 @@
       "items": [
        {
         "type": "all",
+        "label": "A. Core Courses",
         "items": [
          {
           "type": "course",
@@ -550,29 +522,20 @@
           "code": "MAT 150A",
           "status": "active"
          }
-        ],
-        "label": "A. Core Courses"
+        ]
        },
        {
         "type": "all",
+        "label": "B. Enrichment Course",
         "items": [
          {
           "count": 1,
           "type": "choose",
+          "notes": "Choose one:",
           "items": [
            {
             "type": "course",
-            "code": "MAT 111",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 114",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 115A",
             "status": "active"
            },
            {
@@ -617,21 +580,6 @@
            },
            {
             "type": "course",
-            "code": "MAT 127A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 127C",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 128A",
             "status": "active"
            },
@@ -657,17 +605,7 @@
            },
            {
             "type": "course",
-            "code": "MAT 135A",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 135B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 141",
             "status": "active"
            },
            {
@@ -688,11 +626,6 @@
            {
             "type": "course",
             "code": "MAT 148",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MAT 150A",
             "status": "active"
            },
            {
@@ -737,11 +670,6 @@
            },
            {
             "type": "course",
-            "code": "MAT 180",
-            "status": "active"
-           },
-           {
-            "type": "course",
             "code": "MAT 185A",
             "status": "active"
            },
@@ -750,15 +678,14 @@
             "code": "MAT 185B",
             "status": "active"
            }
-          ],
-          "notes": "Choose one:"
+          ]
          }
-        ],
-        "label": "B. Enrichment Course"
+        ]
        },
        {
         "type": "choose",
         "count": 1,
+        "label": "C. Capstone Course",
         "items": [
          {
           "type": "course",
@@ -830,8 +757,7 @@
           "code": "GEL 183",
           "status": "active"
          }
-        ],
-        "label": "C. Capstone Course"
+        ]
        }
       ]
      }
@@ -841,7 +767,8 @@
  ],
  "overrides_applied": [
   "The page says 'Choose one option' of (a) MAT 022A + MAT 108, (b) MAT/BIS 027A + MAT 108, (c) MAT 067; the file let a single course from (a)/(b) finish the group.",
-  "MAT 022AL is listed as '0-1' units with 'Equivalent MATLAB knowledge' and the note says MATLAB can be learned on your own or in ENG 006; the file required MAT 022AL."
+  "MAT 022AL is listed as '0-1' units with 'Equivalent MATLAB knowledge' and the note says MATLAB can be learned on your own or in ENG 006; the file required MAT 022AL.",
+  "The page footnote on the enrichment choice says 'Excluding MAT 180, core courses, and courses being used as a capstone'; the file's enrichment pools listed MAT 180 and the plan's core courses."
  ],
  "courses": [
   {

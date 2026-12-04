@@ -69,9 +69,17 @@
         ]
        },
        {
-        "type": "course",
-        "code": "PHY 009D",
-        "status": "active"
+        "type": "all",
+        "label": "PHY 009D Modern Physics (not required)",
+        "optional": true,
+        "notes": "May be taken, but not required.",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 009D",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -480,7 +488,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says: PHY 009D Modern Physics (may be taken, but not required.); Physics subtotal is 15 units (PHY 009A-C).",
+  "The page says: PHY 009D Modern Physics (may be taken, but not required.); the Physics subtotal is 15 units (PHY 009A-C). Wrapped in an optional group because the converter drops 'optional' on a single course node.",
   "The page footnote says: Except Chemistry CHE 107A & CHE 107B (for the 'at least 4 additional upper division units in Chemistry' rule)."
  ],
  "courses": [

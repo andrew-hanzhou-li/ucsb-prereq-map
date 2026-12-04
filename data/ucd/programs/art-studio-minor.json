@@ -18,7 +18,77 @@
     "type": "units",
     "units": 20,
     "label": "Upper division Art Studio courses in two of the following areas",
-    "notes": "Area 1 Painting, Drawing, Printmaking; Area 2 Sculpture & Ceramic Sculpture; Area 3 Photography & Video; Area 4 Interdisciplinary. Courses must come from two of the four areas.",
+    "notes": "Area 1 Painting, Drawing, Printmaking; Area 2 Sculpture & Ceramic Sculpture; Area 3 Photography & Video; Area 4 Interdisciplinary. Courses must come from two of the four areas. (Area limits assume 4-unit courses: at most four courses from one area, so 20 units cannot come from a single area.)",
+    "limits": [
+     {
+      "most": 4,
+      "codes": [
+       "ART 101A",
+       "ART 101B",
+       "ART 101C",
+       "ART 101D",
+       "ART 101E",
+       "ART 102A",
+       "ART 102C",
+       "ART 103AN",
+       "ART 103BN",
+       "ART 103C",
+       "ART 105A",
+       "ART 105B",
+       "ART 125A",
+       "ART 125B",
+       "ART 125C",
+       "ART 125D",
+       "ART 125E",
+       "ART 129",
+       "ART 171"
+      ]
+     },
+     {
+      "most": 4,
+      "codes": [
+       "ART 142A",
+       "ART 142B",
+       "ART 142C",
+       "ART 142D",
+       "ART 143",
+       "ART 151",
+       "ART 152A",
+       "ART 152B",
+       "ART 152C",
+       "ART 152D",
+       "ART 152E",
+       "ART 152F",
+       "ART 152G"
+      ]
+     },
+     {
+      "most": 4,
+      "codes": [
+       "ART 110A",
+       "ART 110B",
+       "ART 110C",
+       "ART 111A",
+       "ART 111B",
+       "ART 112",
+       "ART 114A",
+       "ART 114B",
+       "ART 114C",
+       "ART 117",
+       "ART 150"
+      ]
+     },
+     {
+      "most": 4,
+      "codes": [
+       "ART 113",
+       "ART 138",
+       "ART 148",
+       "ART 149",
+       "ART 190"
+      ]
+     }
+    ],
     "items": [
      {
       "type": "course",
@@ -265,7 +335,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Upper division Art Studio courses in two of the following areas' for 20 units; the file required every listed course."
+  "The page says 'Upper division Art Studio courses in two of the following areas' (20 units); the file's flat list let all 20 units come from one area, so cap each area at four courses (4 units each)."
  ],
  "courses": [
   {

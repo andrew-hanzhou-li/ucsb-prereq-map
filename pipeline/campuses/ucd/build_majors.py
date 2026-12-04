@@ -607,8 +607,10 @@ def resolved(node, catalog):
         {"type": "range", "subject": "MAT", "from": 111, "to": 185}
     (Graduate courses, 200 and up, are never in these lists.)"""
     kind = node.get("type")
+    kept = {k: node[k] for k in ("label", "notes", "optional") if node.get(k)}
     if kind == "course":
-        return course_node(node["code"], catalog)
+        # (A hand-written course keeps its label, notes and "optional".)
+        return dict(course_node(node["code"], catalog), **kept)
     if kind in ("any", "range"):
         if kind == "any":
             low, high = {"lower": (1, 99), "upper": (100, 199)}.get(node.get("level"), (1, 199))
@@ -617,8 +619,8 @@ def resolved(node, catalog):
         skip = set(node.get("except") or [])
         codes = sorted((c for c, info in catalog.items() if info["subject"] == node.get("subject")
                         and low <= number_of(c) <= high and c not in skip), key=shared.sort_key)
-        return {"type": "choose", "count": 1, "expanded_from": kind,
-                "items": [course_node(c, catalog) for c in codes]}
+        return dict({"type": "choose", "count": 1, "expanded_from": kind,
+                     "items": [course_node(c, catalog) for c in codes]}, **kept)
     out = {k: v for k, v in node.items() if k != "items"}
     if "items" in node:
         items = []

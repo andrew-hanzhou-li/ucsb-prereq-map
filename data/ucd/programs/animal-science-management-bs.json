@@ -193,9 +193,11 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Biological Science; choose one series",
       "items": [
        {
         "type": "all",
+        "label": "BIO series",
         "items": [
          {
           "type": "course",
@@ -206,12 +208,7 @@
           "type": "course",
           "code": "BIO 001L",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "BIO 002",
@@ -221,16 +218,17 @@
           "type": "course",
           "code": "BIO 002L",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "BIO 003",
-        "status": "active"
-       },
-       {
         "type": "all",
+        "label": "BIS series",
         "items": [
          {
           "type": "course",
@@ -249,8 +247,7 @@
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -1034,47 +1031,43 @@
    "requirement": {
     "type": "choose",
     "count": 1,
+    "label": "Area of Specialization",
+    "notes": "Choose one area of specialization (14-16 units).",
     "items": [
      {
       "type": "all",
       "label": "Aquatic Animals Specialization",
       "items": [
        {
-        "type": "all",
+        "type": "course",
+        "code": "ANS 018",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "ANS 018",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ANS 118",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ANS 119",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ANS 131",
+          "code": "ANS 118",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "ANS 148",
+          "code": "ANS 119",
           "status": "active"
          }
-        ],
-        "label": "Requirements"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANS 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
        }
       ]
      },
@@ -1083,30 +1076,24 @@
       "label": "Companion Animals Specialization",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ANS 042",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 140",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 142",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 148",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ANS 042",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 142",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
        }
       ]
      },
@@ -1115,35 +1102,29 @@
       "label": "Dairy Specialization",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ANS 041",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 041L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 146",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 147",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 148",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ANS 041",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 041L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 146",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 147",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
        }
       ]
      },
@@ -1152,30 +1133,24 @@
       "label": "Equine Specialization",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ANS 015",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 115",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 141",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 148",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "ANS 015",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
        }
       ]
      },
@@ -1184,46 +1159,40 @@
       "label": "Livestock Specialization",
       "items": [
        {
-        "type": "all",
+        "type": "course",
+        "code": "ANS 041",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 041L",
+        "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "ANS 041",
+          "code": "ANS 143",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "ANS 041L",
-          "status": "active"
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ANS 143",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "ANS 144",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "ANS 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 148",
+          "code": "ANS 144",
           "status": "active"
          }
-        ],
-        "label": "Requirements"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANS 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
        }
       ]
      },
@@ -1232,30 +1201,39 @@
       "label": "Poultry Specialization",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "AVS 011",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 143",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 145",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ANS 148",
-          "status": "active"
-         }
-        ],
-        "label": "Requirements"
+        "type": "course",
+        "code": "AVS 011",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 143",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 145",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "all",
+      "label": "Individualized Specialization",
+      "items": [
+       {
+        "type": "course",
+        "code": "ANS 148",
+        "status": "active"
+       },
+       {
+        "type": "text",
+        "text": "Individualized: with prior approval of the advisor and the Lead Faculty Advisor, four to six courses including ANS 148, plus courses on an introduction, care and management, and processing and/or marketing aspects of the animal of interest."
        }
       ]
      }
@@ -1264,7 +1242,9 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Mathematics; choose a series:' (MAT 016, 017 or 021 series), then 'Choose one' statistics course; the file required all three calculus series."
+  "The page says 'Mathematics; choose a series:' (MAT 016, 017 or 021 series), then 'Choose one' statistics course; the file required all three calculus series.",
+  "The page says 'Biological Science; choose one series': BIO 001, 001L, 002, 002L, 003 'OR' BIS 002A, 002B, 002C; the file made each BIO course a separate alternative.",
+  "The page lists seven areas under 'Choose one area of specialization below', including Individualized (four to six courses with ANS 148); the file omitted Individualized."
  ],
  "courses": [
   {

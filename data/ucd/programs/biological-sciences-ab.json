@@ -277,6 +277,7 @@
     "items": [
      {
       "type": "all",
+      "label": "Biological Science",
       "items": [
        {
         "type": "choose",
@@ -307,9 +308,20 @@
           "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "BIS 102",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "BIS 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIS 102V",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
@@ -320,8 +332,7 @@
          }
         ]
        }
-      ],
-      "label": "Biological Science"
+      ]
      },
      {
       "type": "all",
@@ -526,6 +537,7 @@
       "count": 1,
       "label": "Laboratory Requirement",
       "notes": "A minimum of six hours/week of laboratory or field work. A course may fulfill both the lab and a depth topic requirement. Other courses with approval of the faculty advisor.",
+      "may_share": true,
       "items": [
        {
         "type": "choose",
@@ -664,7 +676,8 @@
  ],
  "overrides_applied": [
   "The page says 'Choose the 002 or 004 series', 'Choose the 008 or 118 series', 'Choose the 017 or 021 series', 'Choose the 001 or 007 series' (one series each), and lists the CHE 002C/004C and MAT 017C/021C under 'Recommended'.",
-  "The page says choose two courses with three hours of lab/field work a week, or one with six hours; the listed courses are the choices, not all required."
+  "The page says choose two courses with three hours of lab/field work a week, or one with six hours; the listed courses are the choices, not all required. The page also says 'a course may fulfill both the lab and a depth topic requirement', so the group is marked may_share.",
+  "The page says 'BIS 105 or BIS 102 OR BIS 102V & BIS 103'; the file left out BIS 102V."
  ],
  "courses": [
   {
@@ -704,6 +717,11 @@
   },
   {
    "code": "BIS 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 102V",
    "status": "active",
    "section": "Depth Subject Matter"
   },
