@@ -154,35 +154,35 @@
       "units": 20,
       "limits": [
        {
-        "most": 1,
+        "most": 2,
         "codes": [
          "AST 168",
          "MUS 168"
         ],
-        "units": 2
+        "units": true
        },
        {
-        "most": 1,
+        "most": 2,
         "codes": [
          "AST 169",
          "MUS 169"
         ],
-        "units": 2
+        "units": true
        },
        {
-        "most": 1,
+        "most": 2,
         "codes": [
          "AST 170",
          "MUS 170"
         ],
-        "units": 2
+        "units": true
        },
        {
-        "most": 1,
+        "most": 4,
         "codes": [
          "AST 190"
         ],
-        "units": 4
+        "units": true
        }
       ],
       "label": "2. Upper-division requirements: 20 units from the list",
@@ -564,13 +564,13 @@
           "type": "course",
           "code": "CPLT 163",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 163",
+          "status": "active"
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "SEAS 163",
-        "status": "active"
        },
        {
         "type": "choose",
@@ -812,20 +812,9 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ETST 143A",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "SEAS 143A",
-          "status": "inactive"
-         }
-        ]
+        "type": "course",
+        "code": "ETST 143",
+        "status": "active"
        },
        {
         "type": "course",
@@ -922,6 +911,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The text lists AST 163/CPLT 163, SEAS 163 (one cross-listed course, not two) and ETST 143A/SEAS 143A (the course list has only the topics course ETST 143)."
  ],
  "courses": [
   {
@@ -1275,8 +1267,8 @@
    "section": "Requirements for the minor (28 units)"
   },
   {
-   "code": "ETST 143A",
-   "status": "inactive",
+   "code": "ETST 143",
+   "status": "active",
    "section": "Requirements for the minor (28 units)"
   },
   {
@@ -1517,11 +1509,6 @@
   {
    "code": "SEAS 137",
    "status": "active",
-   "section": "Requirements for the minor (28 units)"
-  },
-  {
-   "code": "SEAS 143A",
-   "status": "inactive",
    "section": "Requirements for the minor (28 units)"
   },
   {

@@ -108,9 +108,22 @@ def expanded(node, catalog, topics, aliases):
         out["items"] = [expanded(i, catalog, topics, aliases) for i in node["items"]]
     if "except" in node:
         out["except"] = [catalog_code(c, catalog, topics, aliases) for c in node["except"]]
-    for limit in out.get("limits") or []:
-        limit["codes"] = [catalog_code(c, catalog, topics, aliases) for c in limit["codes"]]
+    if out.get("limits"):
+        out["limits"] = [planner_limit(limit, catalog, topics, aliases) for limit in out["limits"]]
     return out
+
+
+def planner_limit(limit, catalog, topics, aliases):
+    """A limit as the planner reads it. The translations write a unit cap as
+    {"most": 1, "codes": [...], "units": 4} ("CS 179 (E-Z) (4 units
+    maximum)"); the planner reads {"most": 4, "units": true, "codes": [...]}:
+    when "units" is set, the count is in units."""
+    limit = dict(limit, codes=[catalog_code(c, catalog, topics, aliases) for c in limit["codes"]])
+    units = limit.get("units")
+    if units is not None and type(units) is not bool:
+        limit["most" if "most" in limit else "least"] = units
+        limit["units"] = True
+    return limit
 
 
 def written_out(fixes, catalog, topics, aliases):

@@ -230,7 +230,6 @@
       "type": "units",
       "units": 16,
       "label": "Technical Electives (16 units)",
-      "notes": "The catalog list reads '... EE 139, 162, ME 153 ...'; the bare '162' has no subject and is left out.",
       "items": [
        {
         "type": "choose",
@@ -312,6 +311,11 @@
        },
        {
         "type": "course",
+        "code": "EE 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
         "code": "ME 153",
         "status": "active"
        },
@@ -350,6 +354,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The text lists 'EE 133, EE 136, EE 137, EE 139, EE 162, ME 153' among the technical electives; EE 162 (Introduction to Nanoelectronics) is in the catalog and was dropped."
  ],
  "courses": [
   {
@@ -464,6 +471,11 @@
   },
   {
    "code": "EE 139",
+   "status": "active",
+   "section": "2. Upper-division requirements (64 units)"
+  },
+  {
+   "code": "EE 162",
    "status": "active",
    "section": "2. Upper-division requirements (64 units)"
   },

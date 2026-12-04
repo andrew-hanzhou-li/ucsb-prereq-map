@@ -156,6 +156,39 @@
       ]
      },
      "why": "The text lists 'CRWT 198I (may be taken only once, for 4 units)' in the four-course list; the file had CRWT 198."
+    },
+    {
+     "section": "2. Upper-division requirements (36 units)",
+     "label": "e) Four units",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "e) Four units",
+      "notes": "Four units of CRWT 195 or CRWT 195H (Senior Honors Thesis) or any upper-division course in another subject area outside of Creative Writing.",
+      "items": [
+       "CRWT 195",
+       "CRWT 195H",
+       {
+        "type": "text",
+        "text": "Any upper-division course (4 units) in another subject area outside Creative Writing"
+       }
+      ]
+     },
+     "why": "The text says: Four (4) units of CRWT 195 or CRWT 195H or any upper division course in another subject area outside of Creative Writing."
+    },
+    {
+     "section": "Prerequisite courses",
+     "node": {
+      "type": "all",
+      "items": [
+       "CRWT 056",
+       {
+        "type": "text",
+        "text": "ENGL 001A or equivalent (college English composition)"
+       }
+      ]
+     },
+     "why": "The text says: Prerequisite courses: CRWT 056 or equivalent, and ENGL 001A or equivalent; ENGL 001A is not in the catalog course list."
     }
    ]
   },
@@ -635,6 +668,4177 @@
       ]
      },
      "why": "Text: \"policy practicum (PBPL 198-I for a minimum of four (4) units)\"; the catalog course is PBPL 198I."
+    }
+   ]
+  },
+  "art-b-a": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (40 units)",
+     "label": "One Art History course",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "notes": "Or any other upper-division Art History course that covers the period 1945 to present.",
+      "label": "One Art History course",
+      "items": [
+       {
+        "type": "course",
+        "code": "AHS 115"
+       },
+       {
+        "type": "course",
+        "code": "AHS 135"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 136"
+         },
+         {
+          "type": "course",
+          "code": "MCS 137"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "AHS 175"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 176"
+         },
+         {
+          "type": "course",
+          "code": "MCS 176"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 178"
+         },
+         {
+          "type": "course",
+          "code": "URST 178"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "AHS 179"
+       },
+       {
+        "type": "course",
+        "code": "AHS 180"
+       },
+       {
+        "type": "course",
+        "code": "AHS 181"
+       },
+       {
+        "type": "course",
+        "code": "AHS 182"
+       },
+       {
+        "type": "course",
+        "code": "AHS 183"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 184"
+         },
+         {
+          "type": "course",
+          "code": "URST 184"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 185"
+         },
+         {
+          "type": "course",
+          "code": "URST 185"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 186"
+         },
+         {
+          "type": "course",
+          "code": "MCS 186"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "AHS 187"
+       },
+       {
+        "type": "course",
+        "code": "AHS 188"
+       },
+       {
+        "type": "course",
+        "code": "AHS 189"
+       }
+      ]
+     },
+     "why": "Catalog 2.d) lists \"ART 183\" among the Art History courses (AHS 181, AHS 182, ART 183, AHS 184); the catalog has no ART 183 but has AHS 183, listed with the same Art History courses."
+    }
+   ]
+  },
+  "art-history-minor": {
+   "replace": [
+    {
+     "section": "1. Lower-division requirements (8 units)",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "notes": "One lower-division course from two of the three major areas. No course that appears in more than one area can be repeated.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Pre-modern",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 007"
+         },
+         {
+          "type": "course",
+          "code": "AHS 013"
+         },
+         {
+          "type": "course",
+          "code": "AHS 015"
+         },
+         {
+          "type": "course",
+          "code": "AHS 016"
+         },
+         {
+          "type": "course",
+          "code": "AHS 017B"
+         },
+         {
+          "type": "course",
+          "code": "AHS 17HB"
+         },
+         {
+          "type": "course",
+          "code": "AHS 021"
+         },
+         {
+          "type": "course",
+          "code": "AHS 025"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Early Modern",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 007"
+         },
+         {
+          "type": "course",
+          "code": "AHS 013"
+         },
+         {
+          "type": "course",
+          "code": "AHS 015"
+         },
+         {
+          "type": "course",
+          "code": "AHS 016"
+         },
+         {
+          "type": "course",
+          "code": "AHS 017B"
+         },
+         {
+          "type": "course",
+          "code": "AHS 17HB"
+         },
+         {
+          "type": "course",
+          "code": "AHS 017C"
+         },
+         {
+          "type": "course",
+          "code": "AHS 17HC"
+         },
+         {
+          "type": "course",
+          "code": "AHS 021"
+         },
+         {
+          "type": "course",
+          "code": "AHS 023"
+         },
+         {
+          "type": "course",
+          "code": "AHS 025"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "AHS 028"
+           },
+           {
+            "type": "course",
+            "code": "LNST 028"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Modern/Contemporary",
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 007"
+         },
+         {
+          "type": "course",
+          "code": "AHS 008"
+         },
+         {
+          "type": "course",
+          "code": "AHS 013"
+         },
+         {
+          "type": "course",
+          "code": "AHS 016"
+         },
+         {
+          "type": "course",
+          "code": "AHS 017C"
+         },
+         {
+          "type": "course",
+          "code": "AHS 17HC"
+         },
+         {
+          "type": "course",
+          "code": "AHS 018"
+         },
+         {
+          "type": "course",
+          "code": "AHS 019"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "AHS 020"
+           },
+           {
+            "type": "course",
+            "code": "MCS 023"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "AHS 021"
+           },
+           {
+            "type": "course",
+            "code": "URST 021"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "AHS 023"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "AHS 028"
+           },
+           {
+            "type": "course",
+            "code": "LNST 028"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Minor 1.c) Modern/Contemporary list is AHS 007, AHS 008, AHS 013, AHS 016, AHS 017C/017HC, ...; AHS 016 was missing."
+    }
+   ]
+  },
+  "art-history-religious-studies-b-a-western-concentration": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (36 units)",
+     "label": "Religious Studies (20 units)",
+     "node": {
+      "type": "units",
+      "units": 20,
+      "label": "Religious Studies (20 units)",
+      "items": [
+       {
+        "type": "course",
+        "code": "RLST 100"
+       },
+       {
+        "type": "course",
+        "code": "RLST 111"
+       },
+       {
+        "type": "course",
+        "code": "RLST 121"
+       },
+       {
+        "type": "course",
+        "code": "RLST 128"
+       },
+       {
+        "type": "course",
+        "code": "RLST 130"
+       },
+       {
+        "type": "course",
+        "code": "RLST 131"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "RLST 135A"
+         },
+         {
+          "type": "course",
+          "code": "RLST 135B"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "RLST 136"
+       }
+      ]
+     },
+     "why": "Catalog lists \"RLST 135/HISE 130\"; neither code is in the course list, but RLST 135A and RLST 135B (History of Christianity) are, so they stand in for RLST 135 (pick one)."
+    }
+   ]
+  },
+  "art-history-religious-studies-b-a-student-designed-comparative-concentration": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (40 units)",
+     "label": "Religious Studies, at least 12 units",
+     "node": {
+      "type": "units",
+      "units": 12,
+      "label": "Religious Studies, at least 12 units",
+      "items": [
+       {
+        "type": "course",
+        "code": "RLST 100"
+       },
+       {
+        "type": "course",
+        "code": "RLST 101"
+       },
+       {
+        "type": "course",
+        "code": "RLST 103"
+       },
+       {
+        "type": "course",
+        "code": "RLST 105"
+       },
+       {
+        "type": "course",
+        "code": "RLST 106"
+       },
+       {
+        "type": "course",
+        "code": "RLST 111"
+       },
+       {
+        "type": "course",
+        "code": "RLST 121"
+       },
+       {
+        "type": "course",
+        "code": "RLST 128"
+       },
+       {
+        "type": "course",
+        "code": "RLST 130"
+       },
+       {
+        "type": "course",
+        "code": "RLST 131"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "RLST 135A"
+         },
+         {
+          "type": "course",
+          "code": "RLST 135B"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "RLST 136"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "RLST 142"
+         },
+         {
+          "type": "course",
+          "code": "AST 142"
+         },
+         {
+          "type": "course",
+          "code": "CHN 142"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "RLST 144"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 144"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Catalog lists \"RLST 135/HISE 130\"; neither code is in the course list, but RLST 135A and RLST 135B (History of Christianity) are, so they stand in for RLST 135 (pick one)."
+    }
+   ]
+  },
+  "asian-studies-b-a": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (40 units)",
+     "label": "Asian America",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Asian America",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 124"
+         },
+         {
+          "type": "course",
+          "code": "MUS 124"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ENGL 139"
+       },
+       {
+        "type": "course",
+        "code": "ENGL 139T"
+       },
+       {
+        "type": "course",
+        "code": "ETST 106"
+       },
+       {
+        "type": "course",
+        "code": "ETST 110"
+       },
+       {
+        "type": "course",
+        "code": "ETST 133"
+       },
+       {
+        "type": "course",
+        "code": "ETST 136"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ETST 137"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 137"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ETST 138"
+       },
+       {
+        "type": "course",
+        "code": "ETST 139"
+       },
+       {
+        "type": "course",
+        "code": "ETST 140"
+       },
+       {
+        "type": "course",
+        "code": "ETST 143"
+       },
+       {
+        "type": "course",
+        "code": "ETST 144"
+       },
+       {
+        "type": "course",
+        "code": "ETST 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 136"
+       }
+      ]
+     },
+     "why": "The text lists ETST 143A/SEAS 143A and ETST 143B/SEAS 143B; the course list has these segments only as the topics course ETST 143 (the codes written are not in the catalog)."
+    }
+   ]
+  },
+  "asian-studies-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the minor (28 units)",
+     "label": "2. Upper",
+     "node": {
+      "type": "units",
+      "units": 20,
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "AST 168",
+         "MUS 168"
+        ],
+        "units": 2
+       },
+       {
+        "most": 1,
+        "codes": [
+         "AST 169",
+         "MUS 169"
+        ],
+        "units": 2
+       },
+       {
+        "most": 1,
+        "codes": [
+         "AST 170",
+         "MUS 170"
+        ],
+        "units": 2
+       },
+       {
+        "most": 1,
+        "codes": [
+         "AST 190"
+        ],
+        "units": 4
+       }
+      ],
+      "label": "2. Upper-division requirements: 20 units from the list",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 140"
+         },
+         {
+          "type": "course",
+          "code": "AST 140"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 141"
+         },
+         {
+          "type": "course",
+          "code": "AST 141"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 143"
+         },
+         {
+          "type": "course",
+          "code": "AST 143"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 144"
+         },
+         {
+          "type": "course",
+          "code": "AST 144"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AHS 146"
+         },
+         {
+          "type": "course",
+          "code": "AST 147"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANTH 140I"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 176"
+         },
+         {
+          "type": "course",
+          "code": "AST 127"
+         },
+         {
+          "type": "course",
+          "code": "DNCE 127"
+         },
+         {
+          "type": "course",
+          "code": "ETST 172"
+         },
+         {
+          "type": "course",
+          "code": "MUS 127"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 128"
+         },
+         {
+          "type": "course",
+          "code": "AST 128"
+         },
+         {
+          "type": "course",
+          "code": "DNCE 128"
+         },
+         {
+          "type": "course",
+          "code": "MUS 128"
+         },
+         {
+          "type": "course",
+          "code": "THEA 176"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 107"
+         },
+         {
+          "type": "course",
+          "code": "CHN 107"
+         },
+         {
+          "type": "course",
+          "code": "RLST 107"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 124"
+         },
+         {
+          "type": "course",
+          "code": "MUS 124"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 135"
+         },
+         {
+          "type": "course",
+          "code": "CHN 135"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 133"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 144"
+         },
+         {
+          "type": "course",
+          "code": "RLST 144"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 136"
+         },
+         {
+          "type": "course",
+          "code": "CHN 136"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 142"
+         },
+         {
+          "type": "course",
+          "code": "CHN 142"
+         },
+         {
+          "type": "course",
+          "code": "RLST 142"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 148"
+         },
+         {
+          "type": "course",
+          "code": "CHN 148"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 150"
+         },
+         {
+          "type": "course",
+          "code": "JPN 150"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 152"
+         },
+         {
+          "type": "course",
+          "code": "JPN 152"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 153"
+         },
+         {
+          "type": "course",
+          "code": "JPN 153"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 154"
+         },
+         {
+          "type": "course",
+          "code": "JPN 154"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 162"
+         },
+         {
+          "type": "course",
+          "code": "HIST 187"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 162"
+         },
+         {
+          "type": "course",
+          "code": "VNM 162"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 163"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 163"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 163"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 165"
+         },
+         {
+          "type": "course",
+          "code": "GSST 165"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 165"
+         },
+         {
+          "type": "course",
+          "code": "VNM 165"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 168"
+         },
+         {
+          "type": "course",
+          "code": "MUS 168"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 169"
+         },
+         {
+          "type": "course",
+          "code": "MUS 169"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 170"
+         },
+         {
+          "type": "course",
+          "code": "MUS 170"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 184"
+         },
+         {
+          "type": "course",
+          "code": "JPN 184"
+         },
+         {
+          "type": "course",
+          "code": "MCS 184"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 185"
+         },
+         {
+          "type": "course",
+          "code": "CHN 185"
+         },
+         {
+          "type": "course",
+          "code": "MCS 169"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "AST 190"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101A"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101B"
+       },
+       {
+        "type": "course",
+        "code": "CHN 101C"
+       },
+       {
+        "type": "course",
+        "code": "CHN 104"
+       },
+       {
+        "type": "course",
+        "code": "CHN 105"
+       },
+       {
+        "type": "course",
+        "code": "CHN 108"
+       },
+       {
+        "type": "course",
+        "code": "CHN 110"
+       },
+       {
+        "type": "course",
+        "code": "CHN 115"
+       },
+       {
+        "type": "course",
+        "code": "CHN 190"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CPLT 143"
+         },
+         {
+          "type": "course",
+          "code": "FREN 143"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CPLT 142"
+         },
+         {
+          "type": "course",
+          "code": "GSST 142"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ENGL 139"
+       },
+       {
+        "type": "course",
+        "code": "ENGL 139T"
+       },
+       {
+        "type": "course",
+        "code": "ETST 133"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ETST 137"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 137"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ETST 138"
+       },
+       {
+        "type": "course",
+        "code": "ETST 140"
+       },
+       {
+        "type": "course",
+        "code": "ETST 143"
+       },
+       {
+        "type": "course",
+        "code": "ETST 144"
+       },
+       {
+        "type": "course",
+        "code": "ETST 150"
+       },
+       {
+        "type": "course",
+        "code": "HIST 180"
+       },
+       {
+        "type": "course",
+        "code": "HIST 181"
+       },
+       {
+        "type": "course",
+        "code": "HIST 182"
+       },
+       {
+        "type": "course",
+        "code": "HIST 191"
+       },
+       {
+        "type": "course",
+        "code": "JPN 101A"
+       },
+       {
+        "type": "course",
+        "code": "JPN 101B"
+       },
+       {
+        "type": "course",
+        "code": "JPN 101C"
+       },
+       {
+        "type": "course",
+        "code": "JPN 150"
+       },
+       {
+        "type": "course",
+        "code": "JPN 190"
+       },
+       {
+        "type": "course",
+        "code": "PHIL 110"
+       },
+       {
+        "type": "course",
+        "code": "POSC 130"
+       },
+       {
+        "type": "course",
+        "code": "RLST 101"
+       },
+       {
+        "type": "course",
+        "code": "RLST 103"
+       },
+       {
+        "type": "course",
+        "code": "RLST 105"
+       },
+       {
+        "type": "course",
+        "code": "RLST 106"
+       },
+       {
+        "type": "course",
+        "code": "RLST 108"
+       }
+      ]
+     },
+     "why": "The text lists AST 163/CPLT 163, SEAS 163 (one cross-listed course, not two) and ETST 143A/SEAS 143A (the course list has only the topics course ETST 143)."
+    }
+   ]
+  },
+  "electrical-engineering-b-s": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (77 units)",
+     "label": "a)",
+     "node": {
+      "type": "all",
+      "label": "a)",
+      "items": [
+       "EE 100A",
+       "EE 110A",
+       "EE 110B",
+       "EE 114",
+       "EE 116",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "CS 120A",
+         "EE 120A"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "CS 120B",
+         "EE 120B"
+        ]
+       },
+       "EE 132",
+       "EE 133",
+       "EE 142",
+       "EE 175A",
+       "EE 175B"
+      ]
+     },
+     "why": "Catalog 2.a lists EE 100A, EE 110A, EE 110B, EE 114, EE 116, CS 120A/EE 120A, CS 120B/EE 120B, EE 132, EE 133, EE 142, EE 175A, EE 175B; the PDF page reads cleanly with EE 116."
+    },
+    {
+     "section": "2. Upper-division requirements (77 units)",
+     "label": "Depth rule",
+     "node": {
+      "type": "text",
+      "label": "Depth rule for technical electives",
+      "text": "To ensure depth, the technical electives must include at least one coherent sequence of 4 courses (two required courses plus two sequence courses) in one focus area, and two other technical electives. Communications, Signal Processing and Networking: required EE 115, EE 141; sequence EE 100B, EE 117, EE 118, EE 146, EE 150, EE 152, ENGR 160. Control and Robotics: required EE 105, EE 144; sequence EE 106, EE 128, EE 131, EE 140, EE 141, EE 145/ME 145, EE 146, EE 148, EE 151, EE 152, ENGR 160. Embedded Systems and VLSI: required EE 128, EE 168; sequence EE 100B, EE 117, EE 118, EE 131, EE 135, EE 141, EE 147, EE 165, CS 161, CS 162. Intelligent Systems: required EE 144, EE 146; sequence EE 105, EE 106, EE 115, EE 128, EE 140, EE 141, EE 145, EE 147, EE 148, EE 150, EE 151, EE 152, ENGR 160. Nanotechnology, Advanced Materials, and Devices: required EE 136, EE 137; sequence EE 100B, EE 117, EE 118, EE 135, EE 138, EE 139, EE 162, EE 168. Power Systems and Smart Grid: required EE 123, EE 155; sequence EE 100B, EE 117, EE 128, EE 153, ENGR 160."
+     },
+     "why": "Catalog 2.c gives all six focus areas with required and sequence courses; the outline kept only Communications."
+    }
+   ]
+  },
+  "environmental-studies-b-a": {
+   "replace": [
+    {
+     "section": "2) Upper-Division Requirements (9 courses, 36 units)",
+     "label": "Capstone",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Capstone: at least four units",
+      "items": [
+       "SEHE 193",
+       "LABR 198G",
+       "SEHE 198G",
+       "SEHE 198I"
+      ],
+      "notes": "At least four units of SEHE 193, LABR 198G/SEHE 198G, or SEHE 198-I."
+     },
+     "why": "The text says capstone: at least four units of SEHE 193, LABR 198G/SEHE 198G, or SEHE 198-I; the catalog code is SEHE 198I."
+    }
+   ]
+  },
+  "global-studies-b-a": {
+   "edits": [
+    {
+     "section": "2. Upper-division requirements (32 units plus capstone)",
+     "label": "a) Six courses",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "GBST 103",
+        "GBST 130",
+        "GBST 100",
+        "GBST 104",
+        "GBST 110",
+        "GBST 140"
+       ]
+      }
+     ],
+     "why": "The text says: at least one of these must be a 100-level GBST course."
+    }
+   ]
+  },
+  "materials-science-and-engineering-b-s": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (64 units)",
+     "label": "Technical Electives",
+     "node": {
+      "type": "units",
+      "units": 16,
+      "label": "Technical Electives (16 units)",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIEN 136",
+         "MSE 136"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIEN 140A",
+         "CEE 140A"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIEN 140B",
+         "CEE 140B"
+        ]
+       },
+       "CHE 105",
+       "CHE 161",
+       "EE 133",
+       "EE 136",
+       "EE 137",
+       "EE 139",
+       "EE 162",
+       "ME 153",
+       "MSE 141",
+       "MSE 142",
+       "MSE 148",
+       "MSE 155",
+       "MSE 156",
+       "MSE 197"
+      ]
+     },
+     "why": "The text lists 'EE 133, EE 136, EE 137, EE 139, EE 162, ME 153' among the technical electives; EE 162 (Introduction to Nanoelectronics) is in the catalog and was dropped."
+    }
+   ]
+  },
+  "mathematics-b-s-applied-mathematics-general-applied-math-option": {
+   "replace": [
+    {
+     "section": "a) General Applied Mathematics option",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 150",
+         "MATH 151A"
+        ]
+       },
+       "MATH 168",
+       {
+        "type": "units",
+        "units": 16,
+        "items": [
+         "MATH 120",
+         "MATH 121",
+         "MATH 126",
+         "MATH 135A",
+         "MATH 135B",
+         "MATH 135C",
+         "MATH 147",
+         "MATH 148",
+         "MATH 149A",
+         "MATH 149B",
+         "MATH 151B",
+         "MATH 161A",
+         "MATH 161B",
+         "MATH 161C",
+         "MATH 162",
+         "MATH 163",
+         "MATH 165A",
+         "MATH 165B"
+        ]
+       }
+      ]
+     },
+     "why": "The text lists 'MATH 161' among the 16 additional units; the catalog has only MATH 161A, 161B, 161C, so those replace the unplaceable code."
+    }
+   ]
+  },
+  "mathematics-b-s-computational-mathematics": {
+   "replace": [
+    {
+     "section": "3. Computational Mathematics program",
+     "label": "Technical electives",
+     "node": {
+      "type": "units",
+      "units": 20,
+      "label": "Technical electives (20 units)",
+      "items": [
+       "MATH 121",
+       "MATH 126",
+       "MATH 135A",
+       "MATH 135B",
+       "MATH 135C",
+       "MATH 146A",
+       "MATH 146B",
+       "MATH 146C",
+       "MATH 149A",
+       "MATH 149B",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 150",
+         "MATH 151A"
+        ]
+       },
+       "MATH 161A",
+       "MATH 161B",
+       "MATH 161C",
+       "MATH 162",
+       "MATH 163",
+       "MATH 171",
+       "CS 130",
+       "CS 141",
+       "CS 150",
+       "CS 166",
+       "CS 167",
+       "CS 170",
+       "CS 171",
+       "CS 173",
+       "CS 177"
+      ],
+      "limits": [
+       {
+        "least": 3,
+        "codes": [
+         "CS 130",
+         "CS 141",
+         "CS 150",
+         "CS 166",
+         "CS 167",
+         "CS 170",
+         "CS 171",
+         "CS 173",
+         "CS 177"
+        ]
+       }
+      ],
+      "notes": "Twenty units chosen from (1) the MATH list and (2) the CS list; at least 12 units (three courses) must be from the CS list."
+     },
+     "why": "The text lists 'MATH 161' in the elective list; the catalog has only MATH 161A, 161B, 161C."
+    }
+   ]
+  },
+  "middle-east-and-islamic-studies-b-a": {
+   "replace": [
+    {
+     "section": "4. Elective courses (4 courses, 16 units)",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "items": [
+       "ARLC 120",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ARLC 151",
+         "CPLT 151",
+         "MEIS 151"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ARLC 152",
+         "CPLT 152"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ARLC 154",
+         "CPLT 154",
+         "PHIL 128"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ARLC 156",
+         "CPLT 156",
+         "MEIS 156",
+         "RLST 156"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ARLC 158",
+         "CPLT 158",
+         "MEIS 158",
+         "RLST 158"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 136",
+         "SEAS 136"
+        ]
+       },
+       "ANTH 140",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 188",
+         "GSST 151"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 189",
+         "GSST 168"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 109",
+         "GSST 109"
+        ]
+       },
+       "AHS 126",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "AST 167",
+         "CPLT 167",
+         "SEAS 167"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "CPAC 121",
+         "POSC 121"
+        ]
+       },
+       "ECON 170E",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "GSST 162",
+         "RLST 162"
+        ]
+       },
+       "GSST 169",
+       "GBST 191",
+       "SPN 193",
+       "HISE 160",
+       "HIST 111",
+       "HIST 125",
+       "HIST 126",
+       "HIST 128",
+       "MCS 172",
+       "RLST 112",
+       "RLST 113",
+       "RLST 116",
+       "RLST 121",
+       "RLST 130",
+       "RLST 148",
+       "RLST 150",
+       "RLST 151",
+       "TFDP 177"
+      ],
+      "notes": "Select 4 from the elective courses (16 units)."
+     },
+     "why": "The text lists 'ANTH 109/ GSST 109'; the file had only ANTH 109, which is not in the catalog, while GSST 109 is."
+    }
+   ]
+  },
+  "neuroscience-b-a": {
+   "edits": [
+    {
+     "section": "3. Upper-division requirements",
+     "label": "Third Tier",
+     "units": 10,
+     "why": "Text: Third Tier is 'additional units to reach a total of 38 units for the B.A.'; First Tier 16 + Second Tier at least 12 leaves 10."
+    }
+   ]
+  },
+  "neuroscience-b-s": {
+   "edits": [
+    {
+     "section": "3. Upper-division requirements",
+     "label": "Third Tier",
+     "units": 10,
+     "why": "Text: Third Tier is 'additional units to reach a total of 46 units for the B.S.'; First Tier 16 + Second Tier at least 20 leaves 10."
+    }
+   ]
+  },
+  "peace-and-conflict-studies-minor": {
+   "replace": [
+    {
+     "section": "2. Capstone course",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "PCST 190",
+       "PCST 197",
+       "PCST 198I"
+      ]
+     },
+     "why": "Text: 'Capstone Course; one of the following: PCST 190, PCST 197, PCST 198-I' (PCST 198I is the catalog code)."
+    }
+   ]
+  },
+  "robotics-engineering-b-s": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (65 units)",
+     "label": "d) Five courses",
+     "node": {
+      "type": "units",
+      "units": 20,
+      "label": "d) Five courses (at least 20 units)",
+      "notes": "Five courses, none of which can also be used to satisfy other major requirements.",
+      "items": [
+       {
+        "type": "course",
+        "code": "CS 111"
+       },
+       {
+        "type": "course",
+        "code": "CS 122"
+       },
+       {
+        "type": "course",
+        "code": "CS 130"
+       },
+       {
+        "type": "course",
+        "code": "CS 133"
+       },
+       {
+        "type": "course",
+        "code": "CS 135"
+       },
+       {
+        "type": "course",
+        "code": "CS 141"
+       },
+       {
+        "type": "course",
+        "code": "CS 145"
+       },
+       {
+        "type": "course",
+        "code": "CS 150"
+       },
+       {
+        "type": "course",
+        "code": "CS 160"
+       },
+       {
+        "type": "course",
+        "code": "CS 169"
+       },
+       {
+        "type": "course",
+        "code": "CS 170"
+       },
+       {
+        "type": "course",
+        "code": "CS 173"
+       },
+       {
+        "type": "course",
+        "code": "CS 177"
+       },
+       {
+        "type": "course",
+        "code": "ME 103"
+       },
+       {
+        "type": "course",
+        "code": "ME 110"
+       },
+       {
+        "type": "course",
+        "code": "ME 122"
+       },
+       {
+        "type": "course",
+        "code": "ME 130"
+       },
+       {
+        "type": "course",
+        "code": "ME 131"
+       },
+       {
+        "type": "course",
+        "code": "ME 133"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ME 145"
+         },
+         {
+          "type": "course",
+          "code": "EE 145"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ME 153"
+       },
+       {
+        "type": "course",
+        "code": "ME 174"
+       },
+       {
+        "type": "course",
+        "code": "EE 105"
+       },
+       {
+        "type": "course",
+        "code": "EE 115"
+       },
+       {
+        "type": "course",
+        "code": "EE 128"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EE 131"
+         },
+         {
+          "type": "course",
+          "code": "CS 131"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "EE 140"
+       },
+       {
+        "type": "course",
+        "code": "EE 141"
+       },
+       {
+        "type": "course",
+        "code": "EE 146"
+       },
+       {
+        "type": "course",
+        "code": "EE 147"
+       },
+       {
+        "type": "course",
+        "code": "EE 150"
+       },
+       {
+        "type": "course",
+        "code": "EE 151"
+       },
+       {
+        "type": "course",
+        "code": "EE 152"
+       },
+       {
+        "type": "course",
+        "code": "ENGR 160"
+       }
+      ]
+     },
+     "why": "Text 2.d) lists CS 122A, a code the catalog lacks; the catalog has CS 122 (Intermediate Embedded and Real-Time Systems), so CS 122A could never be placed."
+    }
+   ]
+  },
+  "sociology-b-a": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (9 courses [at least 36 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    }
+   ]
+  },
+  "sociology-b-s": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (11 courses [at least 44 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    }
+   ]
+  },
+  "sociology-administrative-studies-b-a": {
+   "replace": [
+    {
+     "section": "Sociology: 2. Upper-division requirements (9 courses [at least 36 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    }
+   ]
+  },
+  "sociology-administrative-studies-b-s": {
+   "replace": [
+    {
+     "section": "Sociology: 2. Upper-division requirements (11 courses [at least 44 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    }
+   ]
+  },
+  "sociology-law-and-society-b-a": {
+   "replace": [
+    {
+     "section": "Sociology: 2. Upper-division requirements (9 courses [at least 36 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    },
+    {
+     "section": "Law and Society requirements (36 units)",
+     "label": "c: One course",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "c: One course chosen from",
+      "notes": "SOC 004 (or equivalent course in research methods). SOC 004 also counts in the Sociology lower-division requirements: up to two courses may count toward both parts.",
+      "items": [
+       {
+        "type": "course",
+        "code": "POSC 114"
+       },
+       {
+        "type": "course",
+        "code": "PSYC 012"
+       },
+       {
+        "type": "course",
+        "code": "SOC 004"
+       }
+      ],
+      "may_share": true
+     },
+     "why": "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
+    }
+   ]
+  },
+  "sociology-law-and-society-b-s": {
+   "replace": [
+    {
+     "section": "Sociology: 2. Upper-division requirements (11 courses [at least 44 units])",
+     "label": "c: An additional four",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "c: An additional four elective courses (at least 16 units) in Sociology",
+      "min_units": 16,
+      "limits": [
+       {
+        "most": 5,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I)."
+    },
+    {
+     "section": "Law and Society requirements (36 units)",
+     "label": "c: One course",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "c: One course chosen from",
+      "notes": "SOC 004 (or equivalent course in research methods). SOC 004 also counts in the Sociology lower-division requirements: up to two courses may count toward both parts.",
+      "items": [
+       {
+        "type": "course",
+        "code": "POSC 114"
+       },
+       {
+        "type": "course",
+        "code": "PSYC 012"
+       },
+       {
+        "type": "course",
+        "code": "SOC 004"
+       }
+      ],
+      "may_share": true
+     },
+     "why": "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
+    }
+   ]
+  },
+  "sociology-minor": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (16 units)",
+     "label": "b: Any three",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "b: Any three additional upper-division courses in Sociology",
+      "limits": [
+       {
+        "most": 4,
+        "codes": [
+         "SOC 190",
+         "SOC 197",
+         "SOC 198I"
+        ],
+        "units": true
+       }
+      ],
+      "notes": "No more than 4 units in any combination of SOC 190, SOC 197, SOC 198-I.",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOC 110"
+       },
+       {
+        "type": "course",
+        "code": "SOC 111"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112"
+       },
+       {
+        "type": "course",
+        "code": "SOC 112S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 120"
+       },
+       {
+        "type": "course",
+        "code": "SOC 122"
+       },
+       {
+        "type": "course",
+        "code": "SOC 124"
+       },
+       {
+        "type": "course",
+        "code": "SOC 127"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128"
+       },
+       {
+        "type": "course",
+        "code": "SOC 128S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 130"
+       },
+       {
+        "type": "course",
+        "code": "SOC 131"
+       },
+       {
+        "type": "course",
+        "code": "SOC 133"
+       },
+       {
+        "type": "course",
+        "code": "SOC 137"
+       },
+       {
+        "type": "course",
+        "code": "SOC 139"
+       },
+       {
+        "type": "course",
+        "code": "SOC 140"
+       },
+       {
+        "type": "course",
+        "code": "SOC 142"
+       },
+       {
+        "type": "course",
+        "code": "SOC 143"
+       },
+       {
+        "type": "course",
+        "code": "SOC 144"
+       },
+       {
+        "type": "course",
+        "code": "SOC 145"
+       },
+       {
+        "type": "course",
+        "code": "SOC 146"
+       },
+       {
+        "type": "course",
+        "code": "SOC 147"
+       },
+       {
+        "type": "course",
+        "code": "SOC 149"
+       },
+       {
+        "type": "course",
+        "code": "SOC 150"
+       },
+       {
+        "type": "course",
+        "code": "SOC 151"
+       },
+       {
+        "type": "course",
+        "code": "SOC 155"
+       },
+       {
+        "type": "course",
+        "code": "SOC 159"
+       },
+       {
+        "type": "course",
+        "code": "SOC 160"
+       },
+       {
+        "type": "course",
+        "code": "SOC 161"
+       },
+       {
+        "type": "course",
+        "code": "SOC 167"
+       },
+       {
+        "type": "course",
+        "code": "SOC 168"
+       },
+       {
+        "type": "course",
+        "code": "SOC 169"
+       },
+       {
+        "type": "course",
+        "code": "SOC 170"
+       },
+       {
+        "type": "course",
+        "code": "SOC 173"
+       },
+       {
+        "type": "course",
+        "code": "SOC 174"
+       },
+       {
+        "type": "course",
+        "code": "SOC 175"
+       },
+       {
+        "type": "course",
+        "code": "SOC 176"
+       },
+       {
+        "type": "course",
+        "code": "SOC 177"
+       },
+       {
+        "type": "course",
+        "code": "SOC 178"
+       },
+       {
+        "type": "course",
+        "code": "SOC 179"
+       },
+       {
+        "type": "course",
+        "code": "SOC 180"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181"
+       },
+       {
+        "type": "course",
+        "code": "SOC 181S"
+       },
+       {
+        "type": "course",
+        "code": "SOC 182"
+       },
+       {
+        "type": "course",
+        "code": "SOC 183"
+       },
+       {
+        "type": "course",
+        "code": "SOC 184"
+       },
+       {
+        "type": "course",
+        "code": "SOC 187"
+       },
+       {
+        "type": "course",
+        "code": "SOC 189"
+       },
+       {
+        "type": "course",
+        "code": "SOC 190"
+       },
+       {
+        "type": "course",
+        "code": "SOC 195"
+       },
+       {
+        "type": "course",
+        "code": "SOC 197"
+       },
+       {
+        "type": "course",
+        "code": "SOC 198I"
+       },
+       {
+        "type": "course",
+        "code": "SOC 199H"
+       }
+      ]
+     },
+     "why": "Text: \"no more than 4 units in any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 1 unit and named SOC 198, which the catalog lacks (SOC 198I)."
+    }
+   ]
+  },
+  "southeast-asian-studies-minor": {
+   "replace": [
+    {
+     "section": "2. Upper-division requirements (16 units)",
+     "label": "a: Sixteen",
+     "node": {
+      "type": "units",
+      "units": 16,
+      "label": "a: Sixteen (16) units in Southeast Asian literature and culture",
+      "notes": "b) No more than four (4) units may count from performance ensemble courses; the text does not say which courses are ensembles.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 126"
+         },
+         {
+          "type": "course",
+          "code": "AST 123"
+         },
+         {
+          "type": "course",
+          "code": "DNCE 123"
+         },
+         {
+          "type": "course",
+          "code": "MUS 123"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ANTH 136"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 140I"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 176"
+         },
+         {
+          "type": "course",
+          "code": "AST 127"
+         },
+         {
+          "type": "course",
+          "code": "DNCE 127"
+         },
+         {
+          "type": "course",
+          "code": "ETST 172"
+         },
+         {
+          "type": "course",
+          "code": "MUS 127"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 126"
+         },
+         {
+          "type": "course",
+          "code": "HIST 125"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 185"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 129"
+         },
+         {
+          "type": "course",
+          "code": "HIST 186"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 186"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 160"
+         },
+         {
+          "type": "course",
+          "code": "HIST 184"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 184"
+         },
+         {
+          "type": "course",
+          "code": "VNM 184"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "AST 161"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 162"
+         },
+         {
+          "type": "course",
+          "code": "HIST 167"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 162"
+         },
+         {
+          "type": "course",
+          "code": "VNM 162"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 163"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 163"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 164"
+         },
+         {
+          "type": "course",
+          "code": "VNM 164"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 165"
+         },
+         {
+          "type": "course",
+          "code": "VNM 165"
+         },
+         {
+          "type": "course",
+          "code": "GSST 165"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 166"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 166"
+         },
+         {
+          "type": "course",
+          "code": "VNM 166"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 167"
+         },
+         {
+          "type": "course",
+          "code": "CPLT 167"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 168"
+         },
+         {
+          "type": "course",
+          "code": "MUS 168"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 170"
+         },
+         {
+          "type": "course",
+          "code": "MUS 170"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 187"
+         },
+         {
+          "type": "course",
+          "code": "MCS 167"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "AST 189"
+         },
+         {
+          "type": "course",
+          "code": "HIST 189"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 189"
+         },
+         {
+          "type": "course",
+          "code": "VNM 189"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CPLT 142"
+         },
+         {
+          "type": "course",
+          "code": "GSST 142V"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CPLT 173"
+         },
+         {
+          "type": "course",
+          "code": "MCS 173"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "DNCE 180"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ENGL 144"
+         },
+         {
+          "type": "course",
+          "code": "MCS 144"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ETST 133"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ETST 137"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 137"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ETST 143",
+        "notes": "Text lists ETST 143A and ETST 143B; the catalog has ETST 143."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MCS 123"
+         },
+         {
+          "type": "course",
+          "code": "GSST 124"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MCS 142"
+         },
+         {
+          "type": "course",
+          "code": "GSST 122"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "RLST 145"
+         },
+         {
+          "type": "course",
+          "code": "SEAS 145"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "RLST 149"
+       },
+       {
+        "type": "course",
+        "code": "RLST 150"
+       }
+      ]
+     },
+     "why": "Text lists ETST 143A, ETST 143B and ENGL 144J, codes the catalog lacks; the catalog has ETST 143 and ENGL 144."
+    }
+   ]
+  },
+  "sustainability-studies-b-s": {
+   "edits": [
+    {
+     "section": "3. Upper-Division Requirements (9 courses, 36 units)",
+     "label": "c) Four courses",
+     "drop": [
+      "GSST 198"
+     ],
+     "add": [
+      "GSST 198I"
+     ],
+     "why": "The text lists '(4) Internship or Honors Thesis: GSST 195, GSST 198-I'; the catalog course is GSST 198I."
+    }
+   ]
+  },
+  "theatre-film-and-digital-production-b-a-track-1-writing-for-the-performing-arts": {
+   "edits": [
+    {
+     "section": "Upper-division requirements (44 units)",
+     "label": "Elective units",
+     "drop": [
+      "TFDP 198"
+     ],
+     "add": [
+      "TFDP 198I"
+     ],
+     "why": "The text lists TFDP 198-I among the 8 elective units; the catalog course is TFDP 198I."
+    }
+   ]
+  },
+  "theatre-film-and-digital-production-b-a-track-2-filmmaking": {
+   "edits": [
+    {
+     "section": "Upper-division requirements (40 units)",
+     "label": "Twenty elective units",
+     "drop": [
+      "TFDP 198"
+     ],
+     "add": [
+      "TFDP 198I"
+     ],
+     "why": "The text lists TFDP 198-I among the 20 elective units; the catalog course is TFDP 198I."
+    }
+   ]
+  },
+  "theatre-film-and-digital-production-b-a-track-3-acting-and-directing": {
+   "replace": [
+    {
+     "section": "Upper-division requirements (40-44 units)",
+     "label": "Acting/Directing",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Acting/Directing (16 units)",
+      "notes": "Twelve units of the emphasis plus four additional units.",
+      "items": [
+       {
+        "type": "all",
+        "label": "Acting emphasis",
+        "items": [
+         "TFDP 109",
+         "TFDP 110A",
+         "TFDP 110B",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "TFDP 111A",
+           "TFDP 111B",
+           "TFDP 111C",
+           "TFDP 111D",
+           "TFDP 112E",
+           "TFDP 112F",
+           "TFDP 113"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Directing emphasis",
+        "items": [
+         "TFDP 109",
+         "TFDP 150A",
+         "TFDP 150B",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "TFDP 110A",
+           "TFDP 112E",
+           "TFDP 112F",
+           "TFDP 113",
+           "TFDP 117",
+           "TFDP 153A",
+           "TFDP 154"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The text: 4 additional units from TFDP 111A-D, TFDP 112 (E-Z), TFDP 113 (E-Z); the catalog has TFDP 112E and 112F, not TFDP 112."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper-division requirements (40-44 units)",
+     "label": "Electives (4 units)",
+     "drop": [
+      "TFDP 112",
+      "TFDP 198"
+     ],
+     "add": [
+      "TFDP 112E",
+      "TFDP 112F",
+      "TFDP 198I"
+     ],
+     "why": "The text lists TFDP 112 (E-Z) and TFDP 198-I among the electives; the catalog has TFDP 112E/112F and TFDP 198I."
+    }
+   ]
+  },
+  "theatre-film-and-digital-production-b-a-track-4-production-and-design": {
+   "edits": [
+    {
+     "section": "Upper-division requirements (40-44 units)",
+     "item": 2,
+     "drop": [
+      "TFDP 198"
+     ],
+     "add": [
+      "TFDP 198I"
+     ],
+     "why": "Item 3 of the text lists TFDP 198-I; the catalog course is TFDP 198I."
     }
    ]
   }

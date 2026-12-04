@@ -285,7 +285,7 @@
    "requirement": {
     "type": "choose",
     "count": 4,
-    "notes": "Electives are grouped by discipline in the catalog (Arabic Literatures and Cultures, Anthropology, Art History, Asian Studies, Comparative Ancient Civilizations, Economics, Gender and Sexuality Studies, Global Studies, Hispanic Studies, History, Media and Cultural Studies, Religious Studies, Theatre, Film and Digital Production).",
+    "notes": "Select 4 from the elective courses (16 units).",
     "items": [
      {
       "type": "course",
@@ -456,9 +456,20 @@
       ]
      },
      {
-      "type": "course",
-      "code": "ANTH 109",
-      "status": "inactive"
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ANTH 109",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GSST 109",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "course",
@@ -617,6 +628,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The text lists 'ANTH 109/ GSST 109'; the file had only ANTH 109, which is not in the catalog, while GSST 109 is."
+ ],
  "courses": [
   {
    "code": "AHS 013",
@@ -755,6 +769,11 @@
   },
   {
    "code": "GBST 191",
+   "status": "active",
+   "section": "4. Elective courses (4 courses, 16 units)"
+  },
+  {
+   "code": "GSST 109",
    "status": "active",
    "section": "4. Elective courses (4 courses, 16 units)"
   },

@@ -175,6 +175,11 @@
         "status": "active"
        },
        {
+        "type": "course",
+        "code": "EE 116",
+        "status": "active"
+       },
+       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -421,14 +426,18 @@
        },
        {
         "type": "text",
-        "text": "To ensure depth, the choice of technical electives must include at least one coherent sequence of at least four (4) courses (two required courses plus two additional) in one focus area of electrical engineering, and two (2) other technical elective courses. Communications, Signal Processing and Networking: required EE 115, EE 141; sequence EE 100B, EE 117, EE 118, EE 146, EE 150, EE 152, ENGR 160. Control and Robotics: required EE 105, EE 144; sequence EE 106, EE 128, EE 131, EE 140, EE 141, EE 145/ME 145, EE 146, EE 148, EE 151, EE 152, ENGR 160. Embedded Systems and VLSI: required EE 128, EE 168; sequence EE 100B, EE 117, EE 118, EE 131, EE 135, EE 141, EE 147, EE 165, CS 161, CS 162. Intelligent Systems: required EE 144, EE 146; sequence EE 105, EE 106, EE 115, EE 128, EE 140, EE 141, EE 145, EE 147, EE 148, EE 150, EE 151, EE 152, ENGR 160. Nanotechnology, Advanced Materials, and Devices: required EE 136, EE 137; sequence EE 100B, EE 117, EE 118, EE 135, EE 138, EE 139, EE 162, EE 168. Power Systems and Smart Grid: required EE 123, EE 155; sequence EE 100B, EE 117, EE 128, EE 153, ENGR 160.",
-        "label": "Depth rule for technical electives"
+        "label": "Depth rule for technical electives",
+        "text": "To ensure depth, the technical electives must include at least one coherent sequence of 4 courses (two required courses plus two sequence courses) in one focus area, and two other technical electives. Communications, Signal Processing and Networking: required EE 115, EE 141; sequence EE 100B, EE 117, EE 118, EE 146, EE 150, EE 152, ENGR 160. Control and Robotics: required EE 105, EE 144; sequence EE 106, EE 128, EE 131, EE 140, EE 141, EE 145/ME 145, EE 146, EE 148, EE 151, EE 152, ENGR 160. Embedded Systems and VLSI: required EE 128, EE 168; sequence EE 100B, EE 117, EE 118, EE 131, EE 135, EE 141, EE 147, EE 165, CS 161, CS 162. Intelligent Systems: required EE 144, EE 146; sequence EE 105, EE 106, EE 115, EE 128, EE 140, EE 141, EE 145, EE 147, EE 148, EE 150, EE 151, EE 152, ENGR 160. Nanotechnology, Advanced Materials, and Devices: required EE 136, EE 137; sequence EE 100B, EE 117, EE 118, EE 135, EE 138, EE 139, EE 162, EE 168. Power Systems and Smart Grid: required EE 123, EE 155; sequence EE 100B, EE 117, EE 128, EE 153, ENGR 160."
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Catalog 2.a lists EE 100A, EE 110A, EE 110B, EE 114, EE 116, CS 120A/EE 120A, CS 120B/EE 120B, EE 132, EE 133, EE 142, EE 175A, EE 175B; the PDF page reads cleanly with EE 116.",
+  "Catalog 2.c gives all six focus areas with required and sequence courses; the outline kept only Communications."
  ],
  "courses": [
   {
@@ -543,6 +552,11 @@
   },
   {
    "code": "EE 115",
+   "status": "active",
+   "section": "2. Upper-division requirements (77 units)"
+  },
+  {
+   "code": "EE 116",
    "status": "active",
    "section": "2. Upper-division requirements (77 units)"
   },

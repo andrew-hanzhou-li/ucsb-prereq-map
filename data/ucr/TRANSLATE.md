@@ -65,7 +65,7 @@ Fields, allowed on `choose` and `units`:
 
 | Field | Meaning |
 |---|---|
-| `"limits": [{"most": 1, "codes": ["CS 179"], "units": 4}]` | at most 4 units from those courses count ("CS 179 (E-Z) (4 units maximum)"); without `units`, at most that many courses |
+| `"limits": [{"most": 1, "codes": ["CS 179"], "units": 4}]` | at most 4 units from those courses count ("CS 179 (E-Z) (4 units maximum)"); without `units`, at most that many courses. (build_majors.py writes a unit cap as the planner reads it: `{"most": 4, "units": true, ...}`.) |
 | `"limits": [{"least": 2, "codes": [...]}]` | at least 2 must be among them ("at least half of the units from Computer Science courses": use `units`) |
 | `"min_units": 20` | on a `choose`: the chosen courses must add up to at least 20 units |
 | `"label"`, `"notes"` | on any node: a short name ("Technical electives"), a short quote of conditions |

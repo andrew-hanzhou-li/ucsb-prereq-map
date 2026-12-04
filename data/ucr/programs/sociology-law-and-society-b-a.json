@@ -503,13 +503,13 @@
       "min_units": 16,
       "limits": [
        {
-        "most": 2,
+        "most": 5,
         "codes": [
          "SOC 190",
          "SOC 197",
-         "SOC 198"
+         "SOC 198I"
         ],
-        "units": 5
+        "units": true
        }
       ],
       "notes": "No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I.",
@@ -817,7 +817,8 @@
       "type": "choose",
       "count": 1,
       "label": "c: One course chosen from",
-      "notes": "SOC 004 (or equivalent course in research methods).",
+      "notes": "SOC 004 (or equivalent course in research methods). SOC 004 also counts in the Sociology lower-division requirements: up to two courses may count toward both parts.",
+      "may_share": true,
       "items": [
        {
         "type": "course",
@@ -954,6 +955,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I).",
+  "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
  ],
  "courses": [
   {
