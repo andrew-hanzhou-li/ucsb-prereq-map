@@ -35,6 +35,7 @@ Each group is split into two sets:
                                       UC Berkeley's requisites (rules and
                                       words) on tests/ucb_labels.json
     py pipeline/measure.py --campus ucd
+    py pipeline/measure.py --campus ucsc
                                       UC Davis's prerequisite lines on
                                       tests/ucd_labels.json
 """
@@ -94,12 +95,13 @@ def load_ucb():
     return lambda text, code: answers.get(code) or {"requires": None}
 
 
-def load_ucd():
-    """UC Davis: the labels hold the "Prerequisite(s):" line. The module is
-    loaded by its path, under its own name, because the other campuses have
-    a build_prereqs module too."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campuses", "ucd", "build_prereqs.py")
-    spec = importlib.util.spec_from_file_location("ucd_build_prereqs", path)
+def load_ucd(campus="ucd"):
+    """UC Davis (and UC Santa Cruz, whose reader is built the same way): the
+    labels hold the "Prerequisite(s):" line. The module is loaded by its
+    path, under its own name, because the other campuses have a
+    build_prereqs module too."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campuses", campus, "build_prereqs.py")
+    spec = importlib.util.spec_from_file_location(campus + "_build_prereqs", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     with open(module.INPUT, encoding="utf-8") as f:
@@ -152,6 +154,9 @@ def main():
     elif campus == "ucd":
         parse = load_ucd()
         labels = "tests/ucd_labels.json"
+    elif campus == "ucsc":
+        parse = load_ucd("ucsc")
+        labels = "tests/ucsc_labels.json"
     else:
         ucsb_parser = load_parser()
         parse = lambda text, code: ucsb_parser.parse(text)

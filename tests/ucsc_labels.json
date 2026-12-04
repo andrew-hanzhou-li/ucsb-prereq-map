@@ -1,0 +1,2112 @@
+{
+ "about": [
+  "UC Santa Cruz prerequisite labels: each course's catalog 'Prerequisite(s):' text (with the sentences after it) and its prerequisite tree in pipeline/notation.py's notation, written by hand from the text (two labelers each, disagreements settled by the labeling guide). The answers were generated with AI, not written by a person.",
+  "Each group has 67 random courses with prerequisite text ('random') and 33 from CSE, MATH, AM, STAT, PHYS, CHEM, BIOL, BIOE, ECON, PSYC, ECE, BME and CMPM ('major'), seed 20261204.",
+  "Agreement: tuning 99/100, heldout 93/100, final 99/100. The two labelers are the same model with the same guide, so agreement is weaker evidence than two people would give.",
+  "Scores, each taken once before the reader was changed for that group: heldout 85/100 exactly right (88/100 course logic); final 91/100 exactly right (93/100 course logic; random 62/67, major 29/33). The final number is the one to quote; later scores are optimistic, since the misses were then fixed.",
+  "Settled: OAKS 189 (a preference and 'other students email instructor for permission' are left out); ASTR 116 ('Exceptions require instructor approval' is another way to meet the whole line). Heldout and final disagreements were settled by a third pass with the same guide.",
+  "Rules: ';' and 'and' join; 'or' chooses, 'and' binds tighter; a comma binds looser than 'or' (a list ending ', or' is a choice); ', or permission of instructor' is another way to meet everything before it in its sentence; 'previous or concurrent enrollment in X' and 'concurrent enrollment in X is required' mark X*; 'C or better' marks [C]; advice and preferences are left out; later sentences are requirements; 'two courses from: ...' is @other, 'one from: ...' a choice; 'Other majors may enroll by permission' makes the restriction '@restriction | @consent'; ELWR is @exam; 'restricted to juniors and seniors' is @standing, to a major @restriction."
+ ],
+ "courses": [
+  {
+   "code": "CRWN 155",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CRWN 85 and STAT 131, and CSE 30 or STAT 266A",
+   "expected": "CRWN 85 & STAT 131 & (CSE 30 | STAT 266A)"
+  },
+  {
+   "code": "BIOC 163B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHEM 1B and CHEM 1C, or CHEM 3C, or CHEM 4B; PHYS 6A or PHYS 5A; and previous or concurrent enrollment in BIOC 100A",
+   "expected": "((CHEM 1B & CHEM 1C) | CHEM 3C | CHEM 4B) & (PHYS 6A | PHYS 5A) & BIOC 100A*"
+  },
+  {
+   "code": "POLI 105D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "ANTH 196F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; and ANTH 1, ANTH 2, and ANTH 3. Enrollment is restricted to senior anthropology majors",
+   "expected": "@exam & ANTH 1 & ANTH 2 & ANTH 3 & @restriction"
+  },
+  {
+   "code": "LIT 186B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "FILM 185S",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "FILM 120, FILM 130, FILM 132A, FILM 132B, FILM 132C, FILM 134A, or FILM 134B",
+   "expected": "FILM 120 | FILM 130 | FILM 132A | FILM 132B | FILM 132C | FILM 134A | FILM 134B"
+  },
+  {
+   "code": "ARTG 136",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ARTG 118. Previous 3D modeling experience is encouraged, but not required",
+   "expected": "ARTG 118"
+  },
+  {
+   "code": "SPAN 152",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPAN 150. Enrollment is restricted to senior Spanish studies majors",
+   "expected": "SPAN 150 & @restriction"
+  },
+  {
+   "code": "CMMU 105B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CMMU 102. Enrollment is restricted to Community Studies majors",
+   "expected": "CMMU 102 & @restriction"
+  },
+  {
+   "code": "HAVC 190F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "HAVC 127A or by permission of instructor",
+   "expected": "HAVC 127A | @consent"
+  },
+  {
+   "code": "EART 162",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 160 or PHYS 116A, and either MATH 22, or MATH 23A, or EART 111",
+   "expected": "(EART 160 | PHYS 116A) & (MATH 22 | MATH 23A | EART 111)"
+  },
+  {
+   "code": "SOCY 163",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCY 15. Enrollment is restricted to sophomore, junior, and senior majors, proposed majors, and minors in sociology, digital justice studies (formerly GISES), and Latin American studies/sociology combined",
+   "expected": "SOCY 15 & @restriction"
+  },
+  {
+   "code": "SOCY 107B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCY 107A",
+   "expected": "SOCY 107A"
+  },
+  {
+   "code": "EART 191C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 112 or EART 119; and EART 110C, and satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "(EART 112 | EART 119) & EART 110C & @exam"
+  },
+  {
+   "code": "EART 165",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 110B",
+   "expected": "EART 110B"
+  },
+  {
+   "code": "EART 110B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 5 or EART 10 or EART 20; and EART 5L or EART 10L or EART 20L; and CHEM 1B or CHEM 3A or CHEM 4A",
+   "expected": "(EART 5 | EART 10 | EART 20) & (EART 5L | EART 10L | EART 20L) & (CHEM 1B | CHEM 3A | CHEM 4A)"
+  },
+  {
+   "code": "CRWN 80F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing requirement",
+   "expected": "@exam"
+  },
+  {
+   "code": "ANTH 161S",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Concurrent enrollment in ANTH 151S is required. Requirements for the FSFS London program include enrollment in both ANTH 161s and ANTH 151s. Students are only admitted to the program and the two courses through formal application to and acceptance into the FSFS program by Global Engagement",
+   "expected": "ANTH 151S* & @other"
+  },
+  {
+   "code": "METX 141L",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "METX 100 or METX 119 or METX 140, and METX 100L or METX 119L. Enrollment is restricted to juniors and seniors",
+   "expected": "(METX 100 | METX 119 | METX 140) & (METX 100L | METX 119L) & @standing"
+  },
+  {
+   "code": "ART 152A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ART 20I, and two courses from ART 15, ART 20G, ART 20H, ART 20J, ART 20K, ART 20L, ART 26. Enrollment is restricted to art majors",
+   "expected": "ART 20I & @other & @restriction"
+  },
+  {
+   "code": "FILM 165D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "FILM 20A. Enrollment is restricted to sophomores, juniors, and seniors",
+   "expected": "FILM 20A & @standing"
+  },
+  {
+   "code": "SOCY 129",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCY 105A or SOCY 105B. Enrollment is restricted to junior and senior majors and minors in sociology, digital justice studies (formerly GISES), and Latin American studies/sociology combined",
+   "expected": "(SOCY 105A | SOCY 105B) & @restriction"
+  },
+  {
+   "code": "ANTH 130B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 2",
+   "expected": "ANTH 2"
+  },
+  {
+   "code": "HIS 194T",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Satisfaction of the Entry Level Writing and Composition requirements, and HIS 100, and two additional upper-division history courses; or by permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "ART 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Three courses from: ART 15, ART 20G, ART 20H, ART 20I, ART 20J, ART 20K, ART 20L, ART 26; or by permission of instructor. Enrollment is restricted to art majors",
+   "expected": "(@other | @consent) & @restriction"
+  },
+  {
+   "code": "ANTH 176F",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 3",
+   "expected": "ANTH 3"
+  },
+  {
+   "code": "SPAN 130",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPAN 6 or SPHS 6 or by permission of the instructor",
+   "expected": "SPAN 6 | SPHS 6 | @consent"
+  },
+  {
+   "code": "LING 137",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "LING 50 or LING 80C or LING 101 or LING 112",
+   "expected": "LING 50 | LING 80C | LING 101 | LING 112"
+  },
+  {
+   "code": "SOCY 115",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCY 1 or SOCY 10 or SOCY 15. Enrollment is restricted to juniors and seniors",
+   "expected": "(SOCY 1 | SOCY 10 | SOCY 15) & @standing"
+  },
+  {
+   "code": "SPAN 141",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPAN 6 or SPHS 6 or placement by assessment",
+   "expected": "SPAN 6 | SPHS 6 | @exam"
+  },
+  {
+   "code": "OCEA 118",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOE 20C or BIOE 21C, and CHEM 3C, or CHEM 4B, or CHEM 1C",
+   "expected": "(BIOE 20C | BIOE 21C) & (CHEM 3C | CHEM 4B | CHEM 1C)"
+  },
+  {
+   "code": "ANTH 175",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 3",
+   "expected": "ANTH 3"
+  },
+  {
+   "code": "ART 106G",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Art 80T, plus three courses from: ART 15, ART 20G, ART 20H, ART 20I, ART 20J, ART 20K, ART 20L, ART 26; or by permission of instructor. Enrollment restricted to sophomores, juniors, and seniors",
+   "expected": "((ART 80T & @other) | @consent) & @standing"
+  },
+  {
+   "code": "LIT 189C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SPAN 6 or SPHS 6 or placement by assessment",
+   "expected": "SPAN 6 | SPHS 6 | @exam"
+  },
+  {
+   "code": "ASTR 136",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ASTR 119 and PHYS 133. Enrollment is restricted to junior and senior astrophysics majors",
+   "expected": "ASTR 119 & PHYS 133 & @restriction"
+  },
+  {
+   "code": "SOCY 158",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "SOCY 120 and SOCY 126. Enrollment is restricted to junior and senior majors, proposed majors, and minors in sociology, feminist studies, digital justice studies (formerly GISES), and Latin American studies/sociology combined",
+   "expected": "SOCY 120 & SOCY 126 & @restriction"
+  },
+  {
+   "code": "OAKS 189",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Entry Level Writing and Composition requirements. Oakes College affiliates have preference; other students email instructor for permission",
+   "expected": "@exam"
+  },
+  {
+   "code": "ITAL 100",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "IITAL 6, placement by assessment, or instructor permission",
+   "expected": "ITAL 6 | @exam | @consent"
+  },
+  {
+   "code": "BIOC 163A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHEM 1B and CHEM 1C, or CHEM 3C, or CHEM 4B; and PHYS 5A and 5C, or PHYS 6A and 6C; and previous or concurrent enrollment in PHYS 5B or PHYS 6B",
+   "expected": "((CHEM 1B & CHEM 1C) | CHEM 3C | CHEM 4B) & ((PHYS 5A & PHYS 5C) | (PHYS 6A & PHYS 6C)) & (PHYS 5B* | PHYS 6B*)"
+  },
+  {
+   "code": "OAKS 76",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Oakes core course. Restricted to Oakes College members; others by permission of instructor",
+   "expected": "@restriction | @consent"
+  },
+  {
+   "code": "HIS 194E",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, HIS 100 and two additional upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "ASTR 116",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHYS 5B or PHYS 6B. Exceptions require instructor approval",
+   "expected": "PHYS 5B | PHYS 6B | @consent"
+  },
+  {
+   "code": "PHIL 142",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PHIL 100A or PHIL 100B or PHIL 100C or PHIL 100D",
+   "expected": "PHIL 100A | PHIL 100B | PHIL 100C | PHIL 100D"
+  },
+  {
+   "code": "ART 109",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Three courses from: ART 15, ART 20G, ART 20H, ART 20I, ART 20J, ART 20K, or ART 20L. Enrollment is restricted to art majors",
+   "expected": "@other & @restriction"
+  },
+  {
+   "code": "ENVS 24",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "AM 3 or AM 6, or MATH 3 or higher; or mathematics placement examination (MPE) score of 300 or higher; or AP Calculus AB exam score of 3 or higher; ENVS 23 recommended as prerequisite to this course",
+   "expected": "AM 3 | AM 6 | MATH 3 | @exam"
+  },
+  {
+   "code": "HIS 190A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, and HIS 100, and two upper-division history courses; or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "FILM 179A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "FILM 170A or FILM 170B",
+   "expected": "FILM 170A | FILM 170B"
+  },
+  {
+   "code": "LING 155",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "LING 111 or LING 112; and LING 53 and LING 101",
+   "expected": "(LING 111 | LING 112) & LING 53 & LING 101"
+  },
+  {
+   "code": "EART 130",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 110B. Concurrent enrollment in EART 130L is required",
+   "expected": "EART 110B & EART 130L*"
+  },
+  {
+   "code": "ANTH 176B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 3",
+   "expected": "ANTH 3"
+  },
+  {
+   "code": "ENVS 100",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ENVS 23 or CHEM 1A, CHEM 3B, or CHEM 4B; ENVS 24 or BIOE 20C; ENVS 25; and STAT 7 /L or STAT 17 /L or ECON 113 or OCEA 90; and one from: ENVS 26, ANTH 2, SOCY 1,10,15, PHIL 21,22,24,28, or 80G. Concurrent enrollment in 100L required",
+   "expected": "(ENVS 23 | CHEM 1A | CHEM 3B | CHEM 4B) & (ENVS 24 | BIOE 20C) & ENVS 25 & ((STAT 7 & STAT 7L) | (STAT 17 & STAT 17L) | ECON 113 | OCEA 90) & (ENVS 26 | ANTH 2 | SOCY 1 | SOCY 10 | SOCY 15 | PHIL 21 | PHIL 22 | PHIL 24 | PHIL 28 | PHIL 80G) & ENVS 100L*"
+  },
+  {
+   "code": "CHIN 2",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CHIN 1, placement by assessment, or instructor permission",
+   "expected": "CHIN 1 | @exam | @consent"
+  },
+  {
+   "code": "ECON 113",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ECON 1 and ECON 2; STAT 17 and STAT 17L; and one of the following: AM 11B or ECON 11B, or MATH 22, or MATH 23A, or AM 30. ECON 100A or ECON 100B strongly recommended as preparation",
+   "expected": "ECON 1 & ECON 2 & STAT 17 & STAT 17L & (AM 11B | ECON 11B | MATH 22 | MATH 23A | AM 30)"
+  },
+  {
+   "code": "FMST 194C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, and FMST 1 and FMST 100. Enrollment restricted to senior feminist studies majors",
+   "expected": "@exam & FMST 1 & FMST 100 & @restriction"
+  },
+  {
+   "code": "ASTR 118",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "MATH 22 or MATH 23A; and PHYS 5B or PHYS 6B",
+   "expected": "(MATH 22 | MATH 23A) & (PHYS 5B | PHYS 6B)"
+  },
+  {
+   "code": "BIOE 120",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C, and satisfaction of the Entry Level Writing and Composition requirements. Must be taken concurrently with BIOE 120L",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & @exam & BIOE 120L*"
+  },
+  {
+   "code": "ANTH 194Z",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 1, ANTH 2, and ANTH 3, and satisfaction of the Entry Level Writing and Composition requirements; enrollment is restricted to senior anthropology majors",
+   "expected": "ANTH 1 & ANTH 2 & ANTH 3 & @exam & @restriction"
+  },
+  {
+   "code": "CSE 157",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CSE 121 and CSE 150",
+   "expected": "CSE 121 & CSE 150"
+  },
+  {
+   "code": "ANTH 171",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "ANTH 3",
+   "expected": "ANTH 3"
+  },
+  {
+   "code": "CSE 160",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "CSE 101 and MATH 21 or AM 10",
+   "expected": "(CSE 101 & MATH 21) | AM 10"
+  },
+  {
+   "code": "PSYC 119D",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "PSYC 100 and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior psychology and cognitive science majors or by permission of instructor",
+   "expected": "PSYC 100 & @exam & (@restriction | @consent)"
+  },
+  {
+   "code": "THEA 159",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "THEA 157 or an equivalent from creative writing, and satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "(THEA 157 | @other) & @exam"
+  },
+  {
+   "code": "HIS 194C",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, HIS 100, and two upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "MUSC 101E",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; or by permission of the instructor",
+   "expected": "@exam | @consent"
+  },
+  {
+   "code": "EART 191B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "EART 160, and EART 111 or MATH 22. Enrollment is restricted to seniors and graduate students",
+   "expected": "EART 160 & (EART 111 | MATH 22) & @standing"
+  },
+  {
+   "code": "WRIT 150",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing Requirement and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "SPHS 115",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; SPAN 6 or SPHS 6, or by placement assessment. Enrollment restricted to sophomore, junior, and senior Spanish studies majors",
+   "expected": "@exam & (SPAN 6 | SPHS 6 | @exam) & @restriction"
+  },
+  {
+   "code": "MATH 20B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 20A",
+   "expected": "MATH 20A"
+  },
+  {
+   "code": "PHYS 180",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 112; students who have a biochemistry background may contact instructor for permission. Restricted to juniors and seniors",
+   "expected": "(PHYS 112 | @consent) & @standing"
+  },
+  {
+   "code": "PHYS 5B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 5A or PHYS 15A, and MATH 19B or MATH 20B; concurrent enrollment in PHYS 5M is required",
+   "expected": "(PHYS 5A | PHYS 15A) & (MATH 19B | MATH 20B) & PHYS 5M*"
+  },
+  {
+   "code": "CSE 13S",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CSE 12 or BME 160",
+   "expected": "CSE 12 | BME 160"
+  },
+  {
+   "code": "MATH 161",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 100 or CSE 101 or CSE 101P or by permission of instructor",
+   "expected": "MATH 100 | CSE 101 | CSE 101P | @consent"
+  },
+  {
+   "code": "ECON 105",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 100B or ECON 100N; and ECON 113",
+   "expected": "(ECON 100B | ECON 100N) & ECON 113"
+  },
+  {
+   "code": "PHYS 130",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 102; and PHYS 133; and either ASTR 19 or ASTR 119 or CSE 20",
+   "expected": "PHYS 102 & PHYS 133 & (ASTR 19 | ASTR 119 | CSE 20)"
+  },
+  {
+   "code": "BME 51B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BME 51A",
+   "expected": "BME 51A"
+  },
+  {
+   "code": "BIOL 120L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 100 or BIOC 100A; and BIOL 101L or BIOL 102L; satisfaction of the Entry Level Writing and Composition requirements. Previous or concurrent enrollment in BIOL 120 is required. Enrollment is restricted to declared Biochemistry and Molecular Biology; Biology B.S.; Molecular, Cell and Developmental Biology and Neuroscience B.S. majors. Other majors may enroll by permission of the instructor. Students cannot enroll in BIOL 120L after receiving credit with a 'C' or better in BIOL 100L, BIOL 103L, BIOL 105L, BIOL 106L, BIOL 108L, BIOL 109L, BIOL 115L, BIOL 121L, BIOL 129L, BIOL 186L, and METX 119L",
+   "expected": "(BIOL 100 | BIOC 100A) & (BIOL 101L | BIOL 102L) & @exam & BIOL 120* & (@restriction | @consent)"
+  },
+  {
+   "code": "BIOL 104A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 20L and BIOL 105. Enrollment is restricted to sophomore, junior, and senior MCDB B.S., BIOL B.S., and BIOC majors.Interested students should add to the waitlist. Application will be required. Inquire with instructor",
+   "expected": "BIOL 20L & BIOL 105 & @restriction & @other"
+  },
+  {
+   "code": "MATH 3",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 2 or mathematics placement (MP) score of 200 or higher. Students may not enroll in or receive credit for MATH 3 after receiving credit with a 'C' or better in AM 11A, ECON 11A, MATH 11A, MATH 19A, MATH 20A or equivalents",
+   "expected": "MATH 2 | @exam"
+  },
+  {
+   "code": "PHYS 110B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 110A; and PHYS 116C or MATH 107",
+   "expected": "PHYS 110A & (PHYS 116C | MATH 107)"
+  },
+  {
+   "code": "PHYS 7A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 11A or MATH 19A or MATH 20A or AM 15A. Concurrent enrollment in PHYS 6L or PHYS 7L is required",
+   "expected": "(MATH 11A | MATH 19A | MATH 20A | AM 15A) & (PHYS 6L* | PHYS 7L*)"
+  },
+  {
+   "code": "PSYC 147B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PSYC 147A",
+   "expected": "PSYC 147A"
+  },
+  {
+   "code": "CSE 117",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CSE 101; and CSE 111 or CSE 115A",
+   "expected": "CSE 101 & (CSE 111 | CSE 115A)"
+  },
+  {
+   "code": "BIOE 127L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C, and satisfaction of the Entry Level Writing and Composition requirements. Must be taken concurrently with BIOE 127",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & @exam & BIOE 127*"
+  },
+  {
+   "code": "PSYC 175",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PSYC 100. PSYC 10 and PSYC 60 recommended as preparation",
+   "expected": "PSYC 100"
+  },
+  {
+   "code": "ECON 100B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 1 and ECON 2; and AM 11B or ECON 11B or MATH 22 or MATH 23A or AM 30",
+   "expected": "ECON 1 & ECON 2 & (AM 11B | ECON 11B | MATH 22 | MATH 23A | AM 30)"
+  },
+  {
+   "code": "MATH 110",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 100 or CSE 101",
+   "expected": "MATH 100 | CSE 101"
+  },
+  {
+   "code": "PHYS 5C",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 5A or PHYS 15A, and MATH 19B or MATH 20B. Concurrent enrollment in PHYS 5N is required",
+   "expected": "(PHYS 5A | PHYS 15A) & (MATH 19B | MATH 20B) & PHYS 5N*"
+  },
+  {
+   "code": "ECE 153",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECE 103. Enrollment is restricted to School of Engineering and Division of Physical and Biological Sciences majors or permission of instructor",
+   "expected": "ECE 103 & (@restriction | @consent)"
+  },
+  {
+   "code": "MATH 115",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "MATH 21 or AM 10 and either MATH 100 or CSE 101",
+   "expected": "MATH 21 | (AM 10 & (MATH 100 | CSE 101))"
+  },
+  {
+   "code": "CSE 146",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CSE 101; and CSE 107 or STAT 131; and CSE 40. CSE 142 and CSE 140 are recommended",
+   "expected": "CSE 101 & (CSE 107 | STAT 131) & CSE 40"
+  },
+  {
+   "code": "BIOL 110",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 100 and BIOL 101, or BIOC 100A and BIOC 100B; and BIOL 105; and BIOL 101L or BIOL 102L or BIOL 107L or BIOL 122K or CHEM 160K or CHEM 161K or BIOL 20L. Enrollment is restricted to declared Biochemistry and Molecular Biology; Biology B.S.; Global and Community Health B.S. (Biomedical concentration); Molecular, Cell and Developmental Biology, Human Biology, and Neuroscience B.S. majors. Other majors may enroll by permission of the instructor",
+   "expected": "((BIOL 100 & BIOL 101) | (BIOC 100A & BIOC 100B)) & BIOL 105 & (BIOL 101L | BIOL 102L | BIOL 107L | BIOL 122K | CHEM 160K | CHEM 161K | BIOL 20L) & (@restriction | @consent)"
+  },
+  {
+   "code": "ECON 101",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 100M; and ECON 113",
+   "expected": "(ECON 100A | ECON 100M) & ECON 113"
+  },
+  {
+   "code": "PHYS 6B",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 5A or PHYS 15A or PHYS 6A or PHYS 7A; and MATH 11B or MATH 16B or MATH 19B or MATH 20B or AM 15B",
+   "expected": "(PHYS 5A | PHYS 15A | PHYS 6A | PHYS 7A) & (MATH 11B | MATH 16B | MATH 19B | MATH 20B | AM 15B)"
+  },
+  {
+   "code": "ECE 103",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECE 101 and ECE 101L; and AM 20 or MATH 24",
+   "expected": "ECE 101 & ECE 101L & (AM 20 | MATH 24)"
+  },
+  {
+   "code": "PSYC 119R",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PSYC 100 and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior psychology and cognitive science majors",
+   "expected": "PSYC 100 & @exam & @restriction"
+  },
+  {
+   "code": "ECE 130L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "PHYS 5L, PHYS 5M, and PHYS 5N, or PHYS 6L, PHYS 6M, and PHYS 6N; concurrent enrollment in ECE 130",
+   "expected": "((PHYS 5L & PHYS 5M & PHYS 5N) | (PHYS 6L & PHYS 6M & PHYS 6N)) & ECE 130*"
+  },
+  {
+   "code": "BIOE 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C, and satisfaction of the Entry Level Writing and Composition requirements. Must be taken concurrently with BIOE 127L",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & @exam & BIOE 127L*"
+  },
+  {
+   "code": "ECON 110",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "ECON 10B",
+   "expected": "ECON 10B"
+  },
+  {
+   "code": "CHEM 151L",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CHEM 8B and CHEM 8M and CHEM 163A. Concurrent enrollment in CHEM 151A is required",
+   "expected": "CHEM 8B & CHEM 8M & CHEM 163A & CHEM 151A*"
+  },
+  {
+   "code": "ECE 121",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "CSE 12; and ECE 13 or CSE 13E. Concurrent enrollment in ECE 101 and ECE 101L is required",
+   "expected": "CSE 12 & (ECE 13 | CSE 13E) & ECE 101* & ECE 101L*"
+  },
+  {
+   "code": "ASTR 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MATH 22 or MATH 23A, PHYS 5B or PHYS 6B, and PHYS 102",
+   "expected": "(MATH 22 | MATH 23A) & (PHYS 5B | PHYS 6B) & PHYS 102"
+  },
+  {
+   "code": "SOCY 148",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SOCY 3A and SOCY 3B, or by instructor permission. Enrollment restricted to junior, senior majors, proposed majors, and minors in sociology, education, digital justice studies (formerly GISES), and Latin American studies/sociology combined",
+   "expected": "((SOCY 3A & SOCY 3B) | @consent) & @restriction"
+  },
+  {
+   "code": "ANTH 174",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 3",
+   "expected": "ANTH 3"
+  },
+  {
+   "code": "POLI 120C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "LIT 181F",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LIT 181E",
+   "expected": "LIT 181E"
+  },
+  {
+   "code": "OCEA 124",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHEM 3C, or CHEM 4B, or CHEM 1C, and at least one quarter of CHEM 8A or CHEM 8B",
+   "expected": "(CHEM 3C | CHEM 4B | CHEM 1C) & (CHEM 8A | CHEM 8B)"
+  },
+  {
+   "code": "FILM 194D",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FILM 120; and FILM 130 or FILM 134A or FILM 134B. Enrollment restricted to senior film and digital media majors",
+   "expected": "FILM 120 & (FILM 130 | FILM 134A | FILM 134B) & @restriction"
+  },
+  {
+   "code": "CHIN 6",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHIN 5 or CHIN 5H or placement by assessment, or by consent of instructor",
+   "expected": "CHIN 5 | CHIN 5H | @exam | @consent"
+  },
+  {
+   "code": "FILM 196A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "FILM 170B, and two additional courses in the FILM 150 series or FILM 170 series. Enrollment is restricted to senior Film & Digital Media majors",
+   "expected": "FILM 170B & @other & @restriction"
+  },
+  {
+   "code": "SPHS 4",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Placement into SPHS 4 via via assessment",
+   "expected": "@exam"
+  },
+  {
+   "code": "ART 154B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ART 20I, and two courses from ART 15, ART 20G, ART 20H, ART 20J, ART 20K, ART 20L, ART 26. Enrollment is restricted to art majors",
+   "expected": "ART 20I & @other & @restriction"
+  },
+  {
+   "code": "ART 106E",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Three courses from: ART 15, ART 20G, ART 20H, ART 20I, ART 20J, ART 20K, ART 20L, ART 26; or by permission of instructor. Enrollment is restricted to art majors",
+   "expected": "(@other | @consent) & @restriction"
+  },
+  {
+   "code": "WRIT 163",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "HIS 194U",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; HIS 100, and two additional upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "PHIL 119",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHIL 100A or PHIL 100B or PHIL 100C or PHIL 100D",
+   "expected": "PHIL 100A | PHIL 100B | PHIL 100C | PHIL 100D"
+  },
+  {
+   "code": "TIM 172B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "TIM 172A",
+   "expected": "TIM 172A"
+  },
+  {
+   "code": "LING 176",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LING 50",
+   "expected": "LING 50"
+  },
+  {
+   "code": "SPAN 156J",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "SPAN 6 or SPHS 6 or placement by assessment",
+   "expected": "SPAN 6 | SPHS 6 | @exam"
+  },
+  {
+   "code": "LING 135",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Ling 50",
+   "expected": "LING 50"
+  },
+  {
+   "code": "ANTH 194L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 1, ANTH 2, ANTH 3 and an upper division course in archaeology; satisfaction of the Entry Level Writing and Composition requirement. Enrollment is restricted to senior anthropology majors",
+   "expected": "ANTH 1 & ANTH 2 & ANTH 3 & @other & @exam & @restriction"
+  },
+  {
+   "code": "WRIT 130",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "OAKS 188B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "previous or concurrent enrollment in LGST 188A or OAKS 188A",
+   "expected": "LGST 188A* | OAKS 188A*"
+  },
+  {
+   "code": "ARTG 110",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ARTG 40 and ARTG 50. Enrollment is restricted to declared AGPM majors",
+   "expected": "ARTG 40 & ARTG 50 & @restriction"
+  },
+  {
+   "code": "HIS 194O",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; HIS 100, and two additional upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "ART 133",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "One from ART 20J, ART 20L, ART 130, ART 137, ART 138, ART 139; and two non-painting lower-division studios from ART 15, ART 20G, ART 20H, ART 20I, ART 20K, ART 26. Enrollment is restricted to art majors",
+   "expected": "(ART 20J | ART 20L | ART 130 | ART 137 | ART 138 | ART 139) & @other & @restriction"
+  },
+  {
+   "code": "ESCI 100B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ESCI 100A, and MATH 11B or MATH 19B, and CHEM 3C or CHEM 4B or CHEM 1C, and PHYS 6B or PHYS 5B. Enrollment is restricted to declared environmental sciences majors",
+   "expected": "ESCI 100A & (MATH 11B | MATH 19B) & (CHEM 3C | CHEM 4B | CHEM 1C) & (PHYS 6B | PHYS 5B) & @restriction"
+  },
+  {
+   "code": "ARTG 132",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ARTG 10, and one of the following courses: ARTG 20 or ARTG 25 or ARTG 30",
+   "expected": "ARTG 10 & (ARTG 20 | ARTG 25 | ARTG 30)"
+  },
+  {
+   "code": "JAPN 103",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "JAPN 6 or placement by assessment",
+   "expected": "JAPN 6 | @exam"
+  },
+  {
+   "code": "ANTH 180",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 3. Enrollment is restricted to anthropology majors",
+   "expected": "ANTH 3 & @restriction"
+  },
+  {
+   "code": "ART 111",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ART 15 or ART 20L or ART 20J; and two from ART 20G, ART 20H, ART 20I, ART 20K; or by permission of instructor. Enrollment is restricted to art majors",
+   "expected": "(((ART 15 | ART 20L | ART 20J) & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "EART 126",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHYS 5A or PHYS 6A, and EART 110B",
+   "expected": "(PHYS 5A | PHYS 6A) & EART 110B"
+  },
+  {
+   "code": "ANTH 147",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 2",
+   "expected": "ANTH 2"
+  },
+  {
+   "code": "EART 146L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Concurrent enrollment in EART146 is required",
+   "expected": "EART 146*"
+  },
+  {
+   "code": "SOCY 124",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Enrollment is restricted to juniors and seniors",
+   "expected": "@standing"
+  },
+  {
+   "code": "ENVS 191F",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ENVS 91F, ENVS 130A, ENVS 130B, or ENVS 133, or equivalent experience",
+   "expected": "ENVS 91F | ENVS 130A | ENVS 130B | ENVS 133 | @other"
+  },
+  {
+   "code": "CRES 190P",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CRES 10, CRES 100, and CRES 101; and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior critical race and ethnic studies majors",
+   "expected": "CRES 10 & CRES 100 & CRES 101 & @exam & @restriction"
+  },
+  {
+   "code": "YIDD 3",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "YIDD 2 or by permission of the instructor",
+   "expected": "YIDD 2 | @consent"
+  },
+  {
+   "code": "MUSC 123C",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUSC 124",
+   "expected": "MUSC 124"
+  },
+  {
+   "code": "METX 133",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "BIOL 20A",
+   "expected": "BIOL 20A"
+  },
+  {
+   "code": "ANTH 105",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 1; ANTH 102A recommended",
+   "expected": "ANTH 1"
+  },
+  {
+   "code": "CHIN 107",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHIN 103 or CHIN 104 or CHIN 105 or CHIN 108; or by consent of instructor",
+   "expected": "CHIN 103 | CHIN 104 | CHIN 105 | CHIN 108 | @consent"
+  },
+  {
+   "code": "PHIL 100A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PHIL 9; one course from PHIL 11 or PHIL 22 or PHIL 23 or PHIL 24 or PHIL 80E or BME 80G /PHIL 80G or PHIL 80M or PHIL 80S; and satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "PHIL 9 & (PHIL 11 | PHIL 22 | PHIL 23 | PHIL 24 | PHIL 80E | BME 80G | PHIL 80G | PHIL 80M | PHIL 80S) & @exam"
+  },
+  {
+   "code": "CHIN 108",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHIN 103 or CHIN 104 or CHIN 105 or CHIN 107; or by consent of instructor",
+   "expected": "CHIN 103 | CHIN 104 | CHIN 105 | CHIN 107 | @consent"
+  },
+  {
+   "code": "ANTH 164",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 2",
+   "expected": "ANTH 2"
+  },
+  {
+   "code": "MUSC 105Q",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MUSC 30A and satisfaction of the Entry Level Writing and Composition requirements, or by permission of instructor",
+   "expected": "(MUSC 30A & @exam) | @consent"
+  },
+  {
+   "code": "EART 140",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements and EART 110A. Concurrent enrollment in EART 140L is required",
+   "expected": "@exam & EART 110A & EART 140L*"
+  },
+  {
+   "code": "ENVS 167",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Previous or concurrent enrollment in ENVS 100 and ENVS 100L, or by permission of instructor",
+   "expected": "(ENVS 100* & ENVS 100L*) | @consent"
+  },
+  {
+   "code": "FMST 12",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Completion of at least one other lower-division feminist studies course",
+   "expected": "@other"
+  },
+  {
+   "code": "JAPN 111",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "JAPN 104 or equivalent",
+   "expected": "JAPN 104 | @other"
+  },
+  {
+   "code": "APLX 190",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "APLX 80 and APLX 101; satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to seniors",
+   "expected": "APLX 80 & APLX 101 & @exam & @standing"
+  },
+  {
+   "code": "LING 188",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "LING 101; and LING 111 or LING 112",
+   "expected": "LING 101 & (LING 111 | LING 112)"
+  },
+  {
+   "code": "ANTH 123",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 2",
+   "expected": "ANTH 2"
+  },
+  {
+   "code": "ECON 180",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECON 100A or ECON 100M; and ECON 113",
+   "expected": "(ECON 100A | ECON 100M) & ECON 113"
+  },
+  {
+   "code": "AM 160",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "AM 20 and AM 30, or MATH 24, or PHYS 116A, and AM 129 or CSE 30. Enrollment is restricted to junior and senior students, and graduate students in applied mathematics. Prerequisite courses waived for graduate students",
+   "expected": "(((AM 20 & AM 30) | MATH 24 | PHYS 116A) & (AM 129 | CSE 30)) & @standing"
+  },
+  {
+   "code": "CHEM 160K",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "CHEM160J",
+   "expected": "CHEM 160J"
+  },
+  {
+   "code": "ARTG 172",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ARTG 171 or by instructor permission. Enrollment is restricted to senior art and design: games and playable media majors",
+   "expected": "(ARTG 171 | @consent) & @restriction"
+  },
+  {
+   "code": "LIT 90X",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing requirement. Enrollment is restricted to first-year, sophomore, and junior students",
+   "expected": "@exam & @standing"
+  },
+  {
+   "code": "ECE 175L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ECE 101. Concurrent enrollment in ECE 175 is required",
+   "expected": "ECE 101 & ECE 175*"
+  },
+  {
+   "code": "PSYC 147A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSYC 100. Enrollment is restricted to psychology, cognitive science, and legal studies majors",
+   "expected": "PSYC 100 & @restriction"
+  },
+  {
+   "code": "CMPM 80J",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "PSYC 125",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSYC 100. Enrollment is restricted to psychology and cognitive science majors",
+   "expected": "PSYC 100 & @restriction"
+  },
+  {
+   "code": "ANTH 106B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 106A",
+   "expected": "ANTH 106A"
+  },
+  {
+   "code": "ANTH 196Y",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "ANTH 1, ANTH 2, and ANTH 3, and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior anthropology majors",
+   "expected": "ANTH 1 & ANTH 2 & ANTH 3 & @exam & @restriction"
+  },
+  {
+   "code": "TIM 175",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; and TIM 50 or permission of instructor",
+   "expected": "@exam & (TIM 50 | @consent)"
+  },
+  {
+   "code": "PSYC 114",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "PSYC 10 and PSYC 100",
+   "expected": "PSYC 10 & PSYC 100"
+  },
+  {
+   "code": "CRES 190L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "EART 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "MATH 21 or AM 10; plus one of the following series: MATH 19A and MATH 19B (strongly preferred); or MATH 11A and MATH 11B; or AM 15A and AM 15B",
+   "expected": "(MATH 21 | AM 10) & ((MATH 19A & MATH 19B) | (MATH 11A & MATH 11B) | (AM 15A & AM 15B))"
+  },
+  {
+   "code": "CHEM 160J",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHEM 8L and completion of or enrollment in BIOC 100A, BIOL 100, or CHEM 103. Enrollment is by instructor consent",
+   "expected": "CHEM 8L & (BIOC 100A* | BIOL 100* | CHEM 103*) & @consent"
+  },
+  {
+   "code": "ECE 9",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 19A or MATH 20A; and PHYS 5A or PHYS 15A and PHYS 5L; or PHYS 6A and PHYS 6L; and AM 10 or MATH 21",
+   "expected": "(MATH 19A | MATH 20A) & (PHYS 5A | (PHYS 15A & PHYS 5L) | (PHYS 6A & PHYS 6L)) & (AM 10 | MATH 21)"
+  },
+  {
+   "code": "PSYC 179A",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; and PSYC 100. Enrollment is restricted to senior psychology and cognitive science majors",
+   "expected": "@exam & PSYC 100 & @restriction"
+  },
+  {
+   "code": "PHYS 135B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYS 135A. Enrollment is restricted to physics (astrophysics) majors and minors",
+   "expected": "PHYS 135A & @restriction"
+  },
+  {
+   "code": "PHYS 161",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYS 102 or or CHEM 163A",
+   "expected": "PHYS 102 | CHEM 163A"
+  },
+  {
+   "code": "BIOE 163L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C. Concurrent enrollment in BIOE 163 is required",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & BIOE 163*"
+  },
+  {
+   "code": "BIOE 155",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C"
+  },
+  {
+   "code": "CSE 125",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 100 and CSE 100L and CSE 120",
+   "expected": "CSE 100 & CSE 100L & CSE 120"
+  },
+  {
+   "code": "BIOL 100",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 20A and BIOE 20B; and CHEM 8B",
+   "expected": "BIOL 20A & BIOE 20B & CHEM 8B"
+  },
+  {
+   "code": "BIOE 174",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, BIOE 20C, and BIOE 106 or BIOL 105, and BIOE 109, and satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & (BIOE 106 | BIOL 105) & BIOE 109 & @exam"
+  },
+  {
+   "code": "CHEM 164",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CHEM 1C, CHEM 3C, or CHEM 4B; and PHYS 5A and PHYS 5B and PHYS 5C, or PHYS 6A and PHYS 6B and PHYS 6C; and MATH 22 or MATH 23B or AM 30. CHEM 163A is recommended",
+   "expected": "(CHEM 1C | CHEM 3C | CHEM 4B) & ((PHYS 5A & PHYS 5B & PHYS 5C) | (PHYS 6A & PHYS 6B & PHYS 6C)) & (MATH 22 | MATH 23B | AM 30)"
+  },
+  {
+   "code": "MATH 101",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 100",
+   "expected": "MATH 100"
+  },
+  {
+   "code": "ECON 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 100M",
+   "expected": "ECON 100A | ECON 100M"
+  },
+  {
+   "code": "CSE 104",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 103",
+   "expected": "CSE 103"
+  },
+  {
+   "code": "AM 180",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "AM 100 or AM 114 or AM 129. Enrollment is restricted to applied mathematics majors and minors",
+   "expected": "(AM 100 | AM 114 | AM 129) & @restriction"
+  },
+  {
+   "code": "ECON 156",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 100M; and ECON 113",
+   "expected": "(ECON 100A | ECON 100M) & ECON 113"
+  },
+  {
+   "code": "MATH 152",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "MATH 100",
+   "expected": "MATH 100"
+  },
+  {
+   "code": "PSYC 111",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 10 or PSYC 20, and PSYC 100",
+   "expected": "(PSYC 10 | PSYC 20) & PSYC 100"
+  },
+  {
+   "code": "PSYC 193I",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 100. Enrollment is restricted to junior and senior psychology and cognitive science majors",
+   "expected": "PSYC 100 & @restriction"
+  },
+  {
+   "code": "CSE 100",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 12; previous or concurrent enrollment in CSE 100L is required",
+   "expected": "CSE 12 & CSE 100L*"
+  },
+  {
+   "code": "PHYS 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PHYS 105, PHYS 110A, and PHYS 110B; and PHYS 116A or MATH 21 and MATH 24",
+   "expected": "PHYS 105 & PHYS 110A & PHYS 110B & (PHYS 116A | (MATH 21 & MATH 24))"
+  },
+  {
+   "code": "CSE 123B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 123A, and CSE 185E or CSE 185S",
+   "expected": "CSE 123A & (CSE 185E | CSE 185S)"
+  },
+  {
+   "code": "PSYC 100",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Entry Level Writing and Composition requirements; AM 3 or AM 6, or MATH 3 or higher level Mathematics course ( MATH 4, MATH 11A, or AM 11A /ECON 11A), or mathematics placement (MP) score of 300 or higher, or AP Calculus AB exam score of 3 or higher; and PSYC 2, or STAT 5, or STAT 7 and STAT 7L",
+   "expected": "@exam & (AM 3 | AM 6 | MATH 3 | MATH 4 | MATH 11A | AM 11A | ECON 11A | @exam) & (PSYC 2 | STAT 5 | (STAT 7 & STAT 7L))"
+  },
+  {
+   "code": "PSYC 138M",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 20 and PSYC 100. Enrollment is restricted to psychology and cognitive science majors",
+   "expected": "PSYC 20 & PSYC 100 & @restriction"
+  },
+  {
+   "code": "CSE 153",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 80N or CSE 150 or by permission of instructor",
+   "expected": "CSE 80N | CSE 150 | @consent"
+  },
+  {
+   "code": "ECON 175",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 100M",
+   "expected": "ECON 100A | ECON 100M"
+  },
+  {
+   "code": "ECE 8",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "CSE 20 or CSE 5J or CSE 10 or ASTR 19 or ASTR 119 or BME 160 or by permission of the instructor. Prerequisites may be waived if students have passed the CSE 20 test-out exam",
+   "expected": "CSE 20 | CSE 5J | CSE 10 | ASTR 19 | ASTR 119 | BME 160 | @consent"
+  },
+  {
+   "code": "PSYC 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 10 and PSYC 100. PSYC 170 strongly recommended",
+   "expected": "PSYC 10 & PSYC 100"
+  },
+  {
+   "code": "PSYC 143",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "PSYC 100",
+   "expected": "PSYC 100"
+  },
+  {
+   "code": "BIOL 130",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOL 110",
+   "expected": "BIOL 110"
+  },
+  {
+   "code": "CSE 185E",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "satisfaction of Entry Level Writing and Composition requirements; and CSE 12 or CSE 15 or CSE 30 or BME 160 or by permission of the instructor. Enrollment is restricted to computer engineering, bioengineering, bioinformatics, biomolecular engineering and bioinformatics, or network and digital technology majors",
+   "expected": "@exam & (CSE 12 | CSE 15 | CSE 30 | BME 160 | @consent) & @restriction"
+  },
+  {
+   "code": "PHYS 6L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Previous or concurrent enrollment in PHYS 6A or PHYS 7A is required",
+   "expected": "PHYS 6A* | PHYS 7A*"
+  },
+  {
+   "code": "BIOE 112L",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "BIOE 107, BIOE 109, or BIOE 140. Concurrent enrollment in BIOE 112 is required",
+   "expected": "(BIOE 107 | BIOE 109 | BIOE 140) & BIOE 112*"
+  },
+  {
+   "code": "EART 111",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "EART 5 or EART 10 or EART 20, and MATH 11B or MATH 19B or AM 15B",
+   "expected": "(EART 5 | EART 10 | EART 20) & (MATH 11B | MATH 19B | AM 15B)"
+  },
+  {
+   "code": "JRLC 136",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "JRLC 135 or an equivalent course",
+   "expected": "JRLC 135 | @other"
+  },
+  {
+   "code": "ESCI 167",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ESCI 160, EART 125, or OCEA 260 /EART 260",
+   "expected": "ESCI 160 | EART 125 | OCEA 260 | EART 260"
+  },
+  {
+   "code": "FREN 4",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FREN 3 or placement by assessment",
+   "expected": "FREN 3 | @exam"
+  },
+  {
+   "code": "FILM 168A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 132A or FILM 132B or permission of instructor",
+   "expected": "FILM 132A | FILM 132B | @consent"
+  },
+  {
+   "code": "POLI 120B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "APLX 101",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "APLX 80 or LING 50",
+   "expected": "APLX 80 | LING 50"
+  },
+  {
+   "code": "EDUC 100C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; EDUC 50A, EDUC 50B, or EDUC 50C; and acceptance into the Cal Teach program. Enrollment is restricted to sophomores, juniors, and seniors",
+   "expected": "@exam & (EDUC 50A | EDUC 50B | EDUC 50C) & @other & @standing"
+  },
+  {
+   "code": "LIT 190I",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LIT 101. Enrollment is restricted to senior literature majors",
+   "expected": "LIT 101 & @restriction"
+  },
+  {
+   "code": "ART 110",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ART 15 or ART 20L or ART 20J; and two from ART 20G, ART 20H, ART 20I, ART 20K; or by permission of instructor. Enrollment is restricted to art majors",
+   "expected": "(((ART 15 | ART 20L | ART 20J) & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "CRES 190U",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FMST 1 and FMST 100; satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior feminist studies majors",
+   "expected": "FMST 1 & FMST 100 & @exam & @restriction"
+  },
+  {
+   "code": "FILM 134A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 20A or FILM 20B, satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "(FILM 20A | FILM 20B) & @exam"
+  },
+  {
+   "code": "ART 156",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "One course from ART 20I; and two non-photography lower-division art studios from ART 15, ART 20G, ART 20H, ART 20J, ART 20K, ART 20L, ART 26. Enrollment is restricted to art majors",
+   "expected": "ART 20I & @other & @restriction"
+  },
+  {
+   "code": "SOCY 178T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOCY 1 or SOCY 10 or SOCY 15. Enrollment is restricted to sophomores, juniors, and seniors",
+   "expected": "(SOCY 1 | SOCY 10 | SOCY 15) & @standing"
+  },
+  {
+   "code": "LING 119",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LING 53",
+   "expected": "LING 53"
+  },
+  {
+   "code": "MUSC 150C",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MUSC 150H, or by permission of instructor",
+   "expected": "MUSC 150H | @consent"
+  },
+  {
+   "code": "SPAN 155",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Spanish 150",
+   "expected": "SPAN 150"
+  },
+  {
+   "code": "ART 112",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ART 15 or ART 20L or ART 20J; and two from ART 20G, ART 20H, ART 20I, ART 20K; or by permission of instructor. Enrollment is restricted to art majors",
+   "expected": "(((ART 15 | ART 20L | ART 20J) & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "SOCY 105A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of Entry Level Writing and Composition requirements. Enrollment is restricted to junior and senior majors, proposed majors, and minors in sociology, digital justice studies (formerly GISES), and Latin American studies/sociology combined",
+   "expected": "@exam & @restriction"
+  },
+  {
+   "code": "MUSC 150D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; or by permission of instructor",
+   "expected": "@exam | @consent"
+  },
+  {
+   "code": "OAKS 152",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Enrollment is restricted to Oakes College members. Other students may enroll by permission of the instructor",
+   "expected": "@restriction | @consent"
+  },
+  {
+   "code": "ANTH 153",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTH 2 and ANTH 134",
+   "expected": "ANTH 2 & ANTH 134"
+  },
+  {
+   "code": "JAPN 2",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "JAPN 1, placement by assessment, or by consent of instructor",
+   "expected": "JAPN 1 | @exam | @consent"
+  },
+  {
+   "code": "POLI 105A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "COWL 138A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "COWL 80A or COWL 80B",
+   "expected": "COWL 80A | COWL 80B"
+  },
+  {
+   "code": "OCEA 122",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 1C; a previous course in ocean sciences is also recommended. Enrollment is restricted to juniors and seniors",
+   "expected": "CHEM 1C & @standing"
+  },
+  {
+   "code": "MUSC 180D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MUSC 30A; concurrent enrollment in MUSC 5B, MUSC 5C, or MUSC 8. Enrollment is restricted to music majors. Anthropology majors may enroll with permission of instructor",
+   "expected": "MUSC 30A & (MUSC 5B* | MUSC 5C* | MUSC 8*) & (@restriction | @consent)"
+  },
+  {
+   "code": "ENVS 177",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "previous or concurrent enrollment in courses ENVS 100 and ENVS 100L. Non-ENVS majors may enroll with permission from the instructor",
+   "expected": "(ENVS 100* & ENVS 100L*) | @consent"
+  },
+  {
+   "code": "ITAL 106",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ITAL 6, placement by assessment, or instructor permission",
+   "expected": "ITAL 6 | @exam | @consent"
+  },
+  {
+   "code": "FILM 179B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 170A or FILM 170B",
+   "expected": "FILM 170A | FILM 170B"
+  },
+  {
+   "code": "EDUC 180",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Entry Level Writing and Composition requirements; and EDUC 60. Enrollment is restricted to education, democracy and justice majors, science education majors, STEM education minors, and education minors, or by permission of instructor",
+   "expected": "@exam & EDUC 60 & (@restriction | @consent)"
+  },
+  {
+   "code": "THEA 160",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "LING 186",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LING 101, and LING 111 or LING 112",
+   "expected": "LING 101 & (LING 111 | LING 112)"
+  },
+  {
+   "code": "MUSC 167",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MUSC 72, MUSC 123A, MUSC 123B, or MUSC 123C; or by permission of instructor",
+   "expected": "MUSC 72 | MUSC 123A | MUSC 123B | MUSC 123C | @consent"
+  },
+  {
+   "code": "APLX 116",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LING 50 or by consent of the instructor. Enrollment is restricted to juniors and seniors",
+   "expected": "(LING 50 | @consent) & @standing"
+  },
+  {
+   "code": "SOCY 111",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "SOCY 1 or SOCY 10 or SOCY 15. Enrollment is restricted to sophomores, juniors, and seniors",
+   "expected": "(SOCY 1 | SOCY 10 | SOCY 15) & @standing"
+  },
+  {
+   "code": "MUSC 101H",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MUSC 5A or MUSC 5B or MUSC 5C or MUSC 8A or MUSC 8B; or by permission of instructor",
+   "expected": "MUSC 5A | MUSC 5B | MUSC 5C | MUSC 8A | MUSC 8B | @consent"
+  },
+  {
+   "code": "HIS 190R",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, HIS 100, and two additional upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "ART 189",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "One course from ART 20H, ART 120, ART 121, ART 122, ART 124, ART 125, ART 129, ART 172, ART 175, ART 180B, ART 183, ART 188; and two non-sculpture/intermedia/public art lower-division studios from ART 15, ART 20G, ART 20I, ART 20J, ART 20K, ART 20L, ART 26. Enrollment is restricted to art majors",
+   "expected": "(ART 20H | ART 120 | ART 121 | ART 122 | ART 124 | ART 125 | ART 129 | ART 172 | ART 175 | ART 180B | ART 183 | ART 188) & @other & @restriction"
+  },
+  {
+   "code": "FILM 134B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 20A or FILM 20B; and satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "(FILM 20A | FILM 20B) & @exam"
+  },
+  {
+   "code": "LING 124",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LING 111 or LING 112, and LING 101",
+   "expected": "(LING 111 | LING 112) & LING 101"
+  },
+  {
+   "code": "TIM 172A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 19B or MATH 20B or MATH 11B or AM 11B or ECON 11B",
+   "expected": "MATH 19B | MATH 20B | MATH 11B | AM 11B | ECON 11B"
+  },
+  {
+   "code": "SPAN 114",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of Entry Level Writing and Composition requirements; SPAN 6, or SPHS 6, placement by assessment, or by instructor consent",
+   "expected": "@exam & (SPAN 6 | SPHS 6 | @exam | @consent)"
+  },
+  {
+   "code": "FILM 160W",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 130, or FILM 132A, or FILM 132B, or FILM 134A, or FILM 134B. Enrollment is restricted to film and digital media majors and minors and proposed film and digital media majors",
+   "expected": "(FILM 130 | FILM 132A | FILM 132B | FILM 134A | FILM 134B) & @restriction"
+  },
+  {
+   "code": "POLI 140D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "LING 108",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "LING 101, and LING 111 or LING 112",
+   "expected": "LING 101 & (LING 111 | LING 112)"
+  },
+  {
+   "code": "LIT 184B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements",
+   "expected": "@exam"
+  },
+  {
+   "code": "ESCI 100A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 11A or MATH 19A, CHEM 3B or CHEM 4B or CHEM 1A, and PHYS 6A or PHYS 5A. Enrollment is restricted to environmental sciences majors",
+   "expected": "(MATH 11A | MATH 19A) & (CHEM 3B | CHEM 4B | CHEM 1A) & (PHYS 6A | PHYS 5A) & @restriction"
+  },
+  {
+   "code": "CRES 190A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CRES 10, CRES 100, and CRES 101; and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior critical race and ethnic studies majors",
+   "expected": "CRES 10 & CRES 100 & CRES 101 & @exam & @restriction"
+  },
+  {
+   "code": "ARBC 3",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ARBC 2 or equivalent proficiency",
+   "expected": "ARBC 2 | @other"
+  },
+  {
+   "code": "PHYE 9D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PHYE 9C or equivalent skills",
+   "expected": "PHYE 9C | @other"
+  },
+  {
+   "code": "ANTH 108",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTH 1",
+   "expected": "ANTH 1"
+  },
+  {
+   "code": "FILM 175",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 170B",
+   "expected": "FILM 170B"
+  },
+  {
+   "code": "ANTH 196R",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, and ANTH 151D. Enrollment is restricted to senior anthropology majors. Students cannot receive credit for this course and ANTH 208C",
+   "expected": "@exam & ANTH 151D & @restriction"
+  },
+  {
+   "code": "EDUC 185B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "MATH 11A and MATH 11B, or MATH 19A and MATH 19B; or MATH 20A and MATH 20B; or AM 11A and AM 11B; or ECON 11A and ECON 11B; or equivalent courses (by instructor approval); or by permission of the instructor",
+   "expected": "(MATH 11A & MATH 11B) | (MATH 19A & MATH 19B) | (MATH 20A & MATH 20B) | (AM 11A & AM 11B) | (ECON 11A & ECON 11B) | @other | @consent"
+  },
+  {
+   "code": "CRES 190I",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CRES 10, CRES 100, and CRES 101; and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior critical race and ethnic studies majors",
+   "expected": "CRES 10 & CRES 100 & CRES 101 & @exam & @restriction"
+  },
+  {
+   "code": "ANTH 194T",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; ANTH 1, ANTH 2, and ANTH 3. Enrollment is restricted to senior anthropology majors",
+   "expected": "@exam & ANTH 1 & ANTH 2 & ANTH 3 & @restriction"
+  },
+  {
+   "code": "HIS 190U",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements, HIS 100, and two additional upper-division history courses, or permission of instructor. Enrollment is restricted to junior and senior history majors",
+   "expected": "((@exam & HIS 100 & @other) | @consent) & @restriction"
+  },
+  {
+   "code": "CHEM 169",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 103 or BIOC 100A",
+   "expected": "CHEM 103 | BIOC 100A"
+  },
+  {
+   "code": "AM 3",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "score of 200 or higher on the mathematics placement examination (MPE), or MATH 2",
+   "expected": "@exam | MATH 2"
+  },
+  {
+   "code": "ANTH 136",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "ANTH 2",
+   "expected": "ANTH 2"
+  },
+  {
+   "code": "CHEM 8A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "CHEM 3C, or CHEM 4B, or CHEM 1C and either CHEM 1B, CHEM 3A, or CHEM 4A",
+   "expected": "CHEM 3C | CHEM 4B | (CHEM 1C & (CHEM 1B | CHEM 3A | CHEM 4A))"
+  },
+  {
+   "code": "PSYC 145D",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PSYC 100",
+   "expected": "PSYC 100"
+  },
+  {
+   "code": "PSYC 119E",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "satisfaction of Entry Level Writing and Composition requirements and PSYC 100. Enrollment is restricted to senior psychology and cognitive science majors",
+   "expected": "@exam & PSYC 100 & @restriction"
+  },
+  {
+   "code": "BIOE 135",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "BIOL 20A and BIOE 20B and BIOE 20C; concurrent enrollment in BIOE 135L is required",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & BIOE 135L*"
+  },
+  {
+   "code": "PHYS 5N",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "PHYS 5L. Concurrent enrollment in PHYS 5C or PHYS 15C is required",
+   "expected": "PHYS 5L & (PHYS 5C* | PHYS 15C*)"
+  },
+  {
+   "code": "FILM 177",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "FILM 170A",
+   "expected": "FILM 170A"
+  },
+  {
+   "code": "BIOL 118",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "STAT 5, or STAT 7 and STAT 7L; BIOL 105 or BME 105; and BIOL 101 or BIOL 115. Enrollment is restricted to biology B.S.; human biology; neuroscience; and molecular, cell, and developmental biology majors. Other students may enroll with instructor permission",
+   "expected": "(STAT 5 | (STAT 7 & STAT 7L)) & (BIOL 105 | BME 105) & (BIOL 101 | BIOL 115) & (@restriction | @consent)"
+  },
+  {
+   "code": "MATH 105B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 105A",
+   "expected": "MATH 105A"
+  },
+  {
+   "code": "PHYS 6M",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Previous or concurrent enrollment in Phys 6B",
+   "expected": "PHYS 6B*"
+  },
+  {
+   "code": "CSE 121",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 100, and CSE 100L; and CSE 13E or CSE 13S or ECE 13",
+   "expected": "CSE 100 & CSE 100L & (CSE 13E | CSE 13S | ECE 13)"
+  },
+  {
+   "code": "ECON 142",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; and ECON 100A or ECON 100M; and ECON 100B or ECON 100N; and ECON 140 or ECON 141",
+   "expected": "@exam & (ECON 100A | ECON 100M) & (ECON 100B | ECON 100N) & (ECON 140 | ECON 141)"
+  },
+  {
+   "code": "CMPM 125",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CMPM 120",
+   "expected": "CMPM 120"
+  },
+  {
+   "code": "PSYC 169",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PSYC 100. PSYC 60 or PSYC 170 recommended",
+   "expected": "PSYC 100"
+  },
+  {
+   "code": "ECON 135",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 10A; and ECON 100A or ECON 100M; and ECON 113",
+   "expected": "ECON 10A & (ECON 100A | ECON 100M) & ECON 113"
+  },
+  {
+   "code": "CSE 110B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 110A",
+   "expected": "CSE 110A"
+  },
+  {
+   "code": "MATH 107",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 21 or AM 10; and MATH 24 or AM 20; and either MATH 100 or CSE 101; MATH 106 is recommended as preparation",
+   "expected": "(MATH 21 | AM 10) & (MATH 24 | AM 20) & (MATH 100 | CSE 101)"
+  },
+  {
+   "code": "CSE 183",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 15 and CSE 15L, or CMPM 35, or CSE 101",
+   "expected": "(CSE 15 & CSE 15L) | CMPM 35 | CSE 101"
+  },
+  {
+   "code": "PHYS 195B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PHYS 195A",
+   "expected": "PHYS 195A"
+  },
+  {
+   "code": "BIOE 155L",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, BIOE 20C and BIOE 155",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & BIOE 155"
+  },
+  {
+   "code": "PSYC 179E",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PSYC 100 and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior cognitive science and psychology majors",
+   "expected": "PSYC 100 & @exam & @restriction"
+  },
+  {
+   "code": "BIOE 121",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 20A and BIOE 20B and BIOE 20C. Enrollment is restricted to sophomores, juniors and seniors",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & @standing"
+  },
+  {
+   "code": "BIOE 122L",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOL 20A, BIOE 20B, and BIOE 20C, and satisfaction of the Entry Level Writing and Composition requirements. Must be taken concurrently with BIOE 122",
+   "expected": "BIOL 20A & BIOE 20B & BIOE 20C & @exam & BIOE 122*"
+  },
+  {
+   "code": "CHEM 161K",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CHEM 161J",
+   "expected": "CHEM 161J"
+  },
+  {
+   "code": "BME 180",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "previous or concurrent enrollment in BME 185 or CSE 185E. Enrollment is restricted to junior and senior bioengineering, biomolecular engineering and bioinformatics, and bioinformatics majors or by permission",
+   "expected": "(BME 185* | CSE 185E*) & (@restriction | @consent)"
+  },
+  {
+   "code": "MATH 194",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "satisfaction of the Entry Level Writing and Composition requirements; MATH 103A or MATH 105A or MATH 110 or MATH 111A or MATH 111T or MATH 117. Enrollment priority is given to seniors; juniors may request permission from the undergraduate vice chair",
+   "expected": "@exam & (MATH 103A | MATH 105A | MATH 110 | MATH 111A | MATH 111T | MATH 117)"
+  },
+  {
+   "code": "AM 147",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "AM 10 or MATH 21; and AM 20 or MATH 24",
+   "expected": "(AM 10 | MATH 21) & (AM 20 | MATH 24)"
+  },
+  {
+   "code": "CSE 152",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 107, CSE 150, and CSE 150L",
+   "expected": "CSE 107 & CSE 150 & CSE 150L"
+  },
+  {
+   "code": "MATH 11B",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 11A or MATH 19A or AM 15A or qualifying exam. See the UCSC Exam Equivalency Chart in the Undergraduate Academic Program section of the catalog for details",
+   "expected": "MATH 11A | MATH 19A | AM 15A | @exam"
+  },
+  {
+   "code": "MATH 24",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 22 or MATH 23A or AM 30; MATH 21 is recommended as preparation",
+   "expected": "MATH 22 | MATH 23A | AM 30"
+  },
+  {
+   "code": "CSE 119",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 101",
+   "expected": "CSE 101"
+  },
+  {
+   "code": "ECON 143",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 100A or ECON 100M",
+   "expected": "ECON 100A | ECON 100M"
+  },
+  {
+   "code": "CSE 167",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "CSE 13S; or CSE 13E or ECE 13; or CSE 15 and CSE 15L; and PHYS 5A or PHYS 15A or PHYS 6A; and AM 10 or MATH 21",
+   "expected": "(CSE 13S | CSE 13E | ECE 13 | (CSE 15 & CSE 15L)) & (PHYS 5A | PHYS 15A | PHYS 6A) & (AM 10 | MATH 21)"
+  },
+  {
+   "code": "MATH 19A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "MATH 3; or mathematics placement (MP) score of 400 or higher; or qualifying AP exam. See the UCSC Exam Equivalency Chart in the Undergraduate Academic Program section of the catalog for details",
+   "expected": "MATH 3 | @exam"
+  },
+  {
+   "code": "AM 114",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "AM 10 or MATH 21; and AM 20 or MATH 24; and AM 30 or MATH 23A or MATH 22; or PHYS 116A. Enrollment is restricted to sophomores, juniors and seniors. Students are also expected to have some familiarity with Matlab (or alternatively Python), through AM 10 and 20. Students who are not familiar with Matlab will be provided with the opportunity to learn it in the first few weeks of class",
+   "expected": "(((AM 10 | MATH 21) & (AM 20 | MATH 24) & (AM 30 | MATH 23A | MATH 22)) | PHYS 116A) & @standing"
+  },
+  {
+   "code": "ECON 111C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "ECON 111A",
+   "expected": "ECON 111A"
+  },
+  {
+   "code": "PSYC 139M",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PSYC 100, and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior cognitive science and psychology majors",
+   "expected": "PSYC 100 & @exam & @restriction"
+  },
+  {
+   "code": "PSYC 159C",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "PSYC 100, and satisfaction of the Entry Level Writing and Composition requirements. Enrollment is restricted to senior psychology and cognitive science majors",
+   "expected": "PSYC 100 & @exam & @restriction"
+  },
+  {
+   "code": "MATH 128A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "either MATH 100 or CSE 101",
+   "expected": "MATH 100 | CSE 101"
+  },
+  {
+   "code": "BIOE 112",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "BIOE 107, BIOE 109, or BIOE 140. Concurrent enrollment in BIOE 112L is required",
+   "expected": "(BIOE 107 | BIOE 109 | BIOE 140) & BIOE 112L*"
+  }
+ ]
+}
