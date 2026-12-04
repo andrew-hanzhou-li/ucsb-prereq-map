@@ -31,7 +31,7 @@ function siteLine(campus) {
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
   { id: "ucb", name: "UC Berkeley", short: "Berkeley", terms: "Semesters", status: "ready", hasData: true },
-  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "next", hasData: true },
+  { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "ready", hasData: true },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "later" },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
