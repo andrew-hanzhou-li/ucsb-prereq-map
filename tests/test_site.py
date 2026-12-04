@@ -575,6 +575,63 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
                                    return missingPrereqs('ASTRON 7A'); }""")
     check("ucb: MATH 51 and 52 meet a requisite written as MATH 1A-1B", got == [], got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucb.plan')")
+
+    # UC Davis: quarters, choices over groups, unit minimums, variable units.
+    ucsd.goto(SITE + "#ucd/plan/computer-science-bs")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id", timeout=20000)
+    ucsd.wait_for_timeout(300)
+    check("ucd: Davis opens without ?preview and plans in quarters",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Winter,Spring,Summer" and
+          "UC Davis General Catalog" in ucsd.inner_text("#footer-catalog"))
+
+    def ucd_progress(major, label, courses, units=None):
+        ucsd.goto(SITE + "#ucd/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+        return ucsd.evaluate("""([label, courses, units]) => {
+          plan.placed = {}; plan.electives = []; plan.units = Object.assign({}, units || {});
+          let key = null, node = null;
+          graph.major.sections.forEach((s, i) => (function walk(n, k) {
+            if (!node && n.label === label) { key = k; node = n; }
+            (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+          })(s.requirement, 's' + i));
+          courses.forEach((c, i) => { plan.placed[c] = (2 + Math.floor(i / 3)) + '-' + 'FWS'[i % 3]; });
+          const p = withAllocation(() => progress(node, key));
+          return [p.have, p.need];
+        }""", [label, courses, units])
+
+    # "Choose one course from five of the following group options": a
+    # group with a lecture and a lab needs both.
+    breadth = "Civil & Environmental Engineering Breadth"
+    got = [ucd_progress("civil-engineering-bs", breadth, ["ECI 137", "ECI 140A", "ECI 171", "ECI 171L", "ECI 130", "ECI 161"]),
+           ucd_progress("civil-engineering-bs", breadth, ["ECI 137", "ECI 140A", "ECI 171", "ECI 161"])]
+    check("ucd: Civil Engineering breadth: five groups complete it; a lecture without its lab doesn't count",
+          got == [[5, 5], [3, 5]], got)
+    # "Choose three; at least 12 units", with JPN 198 and 199 counting once.
+    jpn = "Choose three; at least 12 units"
+    got = [ucd_progress("japanese-ab", jpn, ["JPN 105", "JPN 106", "JPN 107"]),
+           ucd_progress("japanese-ab", jpn, ["JPN 105", "JPN 198", "JPN 199"])]
+    check("ucd: Japanese electives: three 4-unit courses complete them; JPN 198 and 199 count as one",
+          got[0] == [3, 3] and got[1][0] < 3, got)
+    # "3 units of internship" from 1-12 unit courses: the units chosen count.
+    got = [ucd_progress("environmental-science-management-bs", "Internship", ["ESM 092"]),
+           ucd_progress("environmental-science-management-bs", "Internship", ["ESM 092"], {"ESM 092": 3})]
+    check("ucd: a 3-unit internship counts the units the student plans", got == [[1, 3], [3, 3]], got)
+    ucsd.goto(SITE + "#ucd/plan/environmental-science-management-bs")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('environmental-science')", timeout=20000)
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.units = {}; plan.auto = {}; autoFill(true);
+        const s = graph.major.sections.findIndex(s => s.name === 'Core Subject Matter');
+        const p = withAllocation(() => progress(graph.major.sections[s].requirement, 's' + s));
+        return [p.have, p.need]; }""")
+    check("ucd: Auto-fill plans the internship's units, and completes the core", got[0] == got[1], got)
+    # "( ECS 034 or 036C )": a bare number in a requisite.
+    ucsd.goto(SITE + "#ucd/plan/computer-science-bs")
+    ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('computer-science-bs')", timeout=20000)
+    ucsd.wait_for_timeout(300)
+    got = ucsd.evaluate("""() => { plan.placed = {'ECS 020': '1-F', 'ECS 050': '1-W', 'ECS 036C': '1-S', 'ECS 140A': '2-F'}; plan.electives = [];
+                                   return missingPrereqs('ECS 140A'); }""")
+    check("ucd: ECS 036C meets a requisite written as 'ECS 034 or 036C'", got == [], got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucd.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)
