@@ -427,8 +427,8 @@ Andrew answered a list of 19 suggested changes. Done:
 
 Not done, with the reason:
 
-- **One course file per campus (5):** measured first. A median major file is 11-20 KB gzipped; one course file per campus is 220-750 KB gzipped. A user who opens one or two majors would download 20-50 times more. Only a user who opens 30 or more majors would gain. Not built; Andrew to decide.
+- **One course file per campus (5):** measured first. A median major file is 11-20 KB gzipped; one course file per campus is 220-750 KB gzipped. A user who opens one or two majors would download 20-50 times more. Only a user who opens 30 or more majors would gain. Dropped (Andrew, 2026-12-05: "ok drop 5").
 - **Longer cache (6):** GitHub Pages always sends max-age=600. Longer caching needs header rules in Andrew's Caddy (his server, his decision).
-- **Davis terms (10):** the Registrar's class search has every term but refuses cloud requests (Cloudflare 403). It needs a fetch from Andrew's computer, as for Irvine.
-- **Rename the repository (14):** the GitHub Pages address changes with the name, so Caddy must change at the same time. Waits for Andrew.
+- **Davis terms (10):** the Registrar's class search has every term but refuses cloud requests (Cloudflare 403). It needs a fetch from Andrew's computer, as for Irvine: `docs/HANDOFF-local-fetch-davis-terms.md`, branch `local-fetch-ucd`.
+- **Rename the repository (14):** the GitHub Pages address changes with the name, so Caddy must change at the same time. Andrew will say when.
 - **Retired courses for all campuses (7):** branch `old-courses`; waits for Andrew's review.
