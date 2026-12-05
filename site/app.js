@@ -121,7 +121,9 @@ async function start() {
   }
   rememberCampus(CAMPUS);
   // Home links carry the campus, so a copied address works on its own.
-  document.getElementById("home-link").href = campusHash();
+  // "Stepwise" goes to the front page; in the one-file copy (UCSB only),
+  // to UCSB's own front page.
+  document.getElementById("home-link").href = window.EMBEDDED ? campusHash() : "#" + CAMPUS_SCREEN;
   el.allLink.href = campusHash();
   // The full name, or "UCSB" on phones, where the header has one line.
   // Then the campus's team name, in its gold (campus.js, CAMPUS_THEMES).

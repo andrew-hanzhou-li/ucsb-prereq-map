@@ -199,23 +199,50 @@ def check_campuses(p):
     page.goto(SITE)
     page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
     check("campus: the choice is remembered", not page.is_visible("#campus-screen") and page.is_visible("#welcome"))
+    # "change" (Andrew, 2026-12-05): a list of campuses, not the front page.
     page.click("#campus-change")
     page.wait_for_timeout(300)
-    check("campus: 'change' shows the campus screen, with this campus marked",
-          page.is_visible("#campus-screen") and page.locator(".campus-row.current").count() == 1)
+    check("campus: 'change' opens a list of the campuses, with this one marked, not the front page",
+          page.is_visible("#campus-menu") and not page.is_visible("#campus-screen") and
+          page.locator("#campus-menu a").count() == 9 and page.locator("#campus-menu li.current").count() == 1 and
+          "Santa Barbara" in page.inner_text("#campus-menu li.current") and
+          page.get_attribute("#campus-change", "aria-expanded") == "true")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+    check("campus: Esc closes the list", not page.is_visible("#campus-menu") and
+          page.evaluate("document.activeElement.id") == "campus-change")
+    page.click("#campus-change")
+    page.click("#welcome")
+    page.wait_for_timeout(200)
+    check("campus: a click outside closes the list", not page.is_visible("#campus-menu"))
     page.evaluate("window.notReloaded = true")
+    page.click("#campus-change")
+    page.click("#campus-menu li.current a")
+    page.wait_for_timeout(500)
+    check("campus: picking the same campus closes the list without a reload",
+          not page.is_visible("#campus-menu") and not page.is_visible("#campus-screen") and page.is_visible("#welcome") and
+          page.evaluate("window.notReloaded === true"))
+    check("campus: 'Stepwise' goes to the front page; 'All programs' to the campus's own",
+          page.get_attribute("#home-link", "href") == "#campus" and page.get_attribute("#all-link", "href") == "#ucsb/")
+    page.click("#home-link")
+    page.wait_for_timeout(300)
+    check("campus: 'Stepwise' shows the front page, with this campus marked",
+          page.is_visible("#campus-screen") and page.locator(".campus-row.current").count() == 1)
     page.click(".campus-row.current a.campus-name")
     page.wait_for_timeout(500)
-    check("campus: picking the same campus goes back without a reload",
-          not page.is_visible("#campus-screen") and page.is_visible("#welcome") and
-          page.evaluate("window.notReloaded === true"))
-    check("campus: home links carry the campus",
-          page.get_attribute("#home-link", "href") == "#ucsb/" and page.get_attribute("#all-link", "href") == "#ucsb/")
+    page.click("#campus-change")
+    page.click("#campus-menu a[href='#ucd/']")
+    page.wait_for_function("CAMPUS === 'ucd' && typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
+    check("campus: picking another campus in the list opens it directly",
+          page.evaluate("location.hash") == "#ucd/" and not page.is_visible("#campus-screen") and
+          "UC Davis" in page.inner_text("#campus-name"))
+    page.goto(SITE + "#ucsb/")
+    page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
 
     # The campus screen over an open course: Esc and a slow load leave its address alone.
     page.goto(SITE + "#ucsb/economics-ba/ECON+10A")
     page.wait_for_function("typeof selected !== 'undefined' && selected === 'ECON 10A'", timeout=15000)
-    page.click("#campus-change")
+    page.click("#home-link")
     page.wait_for_timeout(300)
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
@@ -948,7 +975,15 @@ def check_themes(p):
     page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
     check("themes: ?theme=off shows the plain site",
           page.evaluate("document.documentElement.dataset.campus") is None and not page.is_visible(".campus-team"))
-    check("themes: no JavaScript errors", not page.errors, page.errors)
+    # The "change" list stays on a phone's screen.
+    phone = new_page(browser, viewport={"width": 360, "height": 640})
+    phone.goto(SITE + "#ucsb/")
+    phone.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+    phone.click("#campus-change")
+    box = phone.evaluate("(() => { const r = document.getElementById('campus-menu').getBoundingClientRect(); return [r.left, r.right]; })()")
+    check("campus: the 'change' list fits on a phone (360 px)", box[0] >= 0 and box[1] <= 360 and
+          phone.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), box)
+    check("themes: no JavaScript errors", not page.errors and not phone.errors, page.errors + phone.errors)
     browser.close()
 
 

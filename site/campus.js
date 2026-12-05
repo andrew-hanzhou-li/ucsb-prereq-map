@@ -411,6 +411,60 @@ function hideCampusScreen() {
   document.getElementById("campus-screen").hidden = true;
 }
 
+/*
+  "change" beside the campus name: a short list of the campuses, to go to
+  another one directly (Andrew, 2026-12-05), without the front page.
+  Picking one changes the address, and app.js opens that campus.
+*/
+function fillCampusMenu() {
+  const menu = document.getElementById("campus-menu");
+  menu.innerHTML = CAMPUSES.filter(campus => isReady(campus.id)).map(function (campus) {
+    const here = campus.id === CAMPUS;
+    return '<li' + (here ? ' class="current"' : "") + '><a href="#' + campus.id + '/"' + (here ? ' aria-current="page"' : "") + ">" +
+      escapeCampusText(campus.name) + "</a></li>";
+  }).join("");
+}
+
+function setCampusMenu(open) {
+  const menu = document.getElementById("campus-menu");
+  const button = document.getElementById("campus-change");
+  if (open) fillCampusMenu();
+  menu.hidden = !open;
+  button.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    // On a phone the list moves left to stay on the screen (16px edge).
+    menu.style.left = "0px";
+    const over = menu.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (over > 0) menu.style.left = -over + "px";
+    const here = menu.querySelector("li.current a") || menu.querySelector("a");
+    if (here) here.focus();
+  }
+}
+
+document.getElementById("campus-change").addEventListener("click", function () {
+  setCampusMenu(document.getElementById("campus-menu").hidden);
+});
+document.getElementById("campus-menu").addEventListener("click", function (event) {
+  if (event.target.closest("a")) setCampusMenu(false);       // the address change does the rest
+});
+// A click anywhere else, or Esc, closes it.
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".campus-switch")) setCampusMenu(false);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || document.getElementById("campus-menu").hidden) return;
+  setCampusMenu(false);
+  document.getElementById("campus-change").focus();
+});
+// Up and down arrows move through the list.
+document.getElementById("campus-menu").addEventListener("keydown", function (event) {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  const links = Array.from(this.querySelectorAll("a"));
+  const at = links.indexOf(document.activeElement);
+  const next = links[(at + (event.key === "ArrowDown" ? 1 : links.length - 1)) % links.length];
+  if (next) { event.preventDefault(); next.focus(); }
+});
+
 // Keys 1 to 9 pick a campus while the campus screen is showing.
 document.addEventListener("keydown", function (event) {
   if (!document.body.classList.contains("choosing-campus")) return;

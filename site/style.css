@@ -104,7 +104,31 @@ kbd {
 .brand { display: flex; align-items: baseline; gap: 14px; }
 .campus-label { margin: 0; color: var(--muted); white-space: nowrap; }
 .campus-label #campus-name { color: var(--ink); font-weight: 600; }
-.campus-label a[hidden] { display: none; }
+.campus-label a[hidden], .campus-label [hidden] { display: none; }
+/* "change": a short list of campuses under it. */
+.campus-switch { position: relative; }
+#campus-change { text-decoration: underline; text-underline-offset: 2px; }
+.campus-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 6px 0;
+  min-width: 13rem;
+  max-width: calc(100vw - 32px);
+  list-style: none;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  font-weight: 400;
+}
+.campus-menu a { display: block; padding: 7px 14px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.campus-menu a:hover, .campus-menu a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.campus-menu li.current a { font-weight: 600; }
+.campus-menu li.current a::after { content: " (open)"; font-weight: 400; color: var(--muted); }
+.campus-menu li.current a:hover::after, .campus-menu li.current a:focus-visible::after { color: inherit; }
 
 /* The campus screen (campus.js). While it shows, the app's parts hide. */
 .campus-screen[hidden] { display: none; }
