@@ -1,0 +1,2011 @@
+{
+ "programs": [
+  {
+   "id": "psychology-minor",
+   "name": "Psychology Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Psychology"
+   ],
+   "source": "psychology-minor.txt",
+   "narrative": [
+    "Minor requires at least 25 units.",
+    "Minor guideline: \"complete a minimum of five courses, at least four of which must be upper division.\"",
+    "Minor guideline: all courses for a letter grade, with C- or better; upper division GPA of at least 2.0.",
+    "Minor guideline: at least three of the five required courses at UC Merced; only one course may count for two minors, and only one for both a minor and a major."
+   ],
+   "sections": [
+    {
+     "name": "Minimum Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 001",
+         "PSY 010"
+        ],
+        "label": "Lower Division Minor Requirements"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 160,
+            "to": 169
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 180,
+            "to": 189
+           },
+           {
+            "type": "any",
+            "subject": "COGS",
+            "level": "upper"
+           }
+          ],
+          "label": "Group A: Cognition, Brain and Behavior"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 130,
+            "to": 139
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Group B: Social-Personality, Development"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 120,
+            "to": 129
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 140,
+            "to": 149
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 170,
+            "to": 179
+           }
+          ],
+          "label": "Group C: Applied Psychology"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 120,
+            "to": 189
+           },
+           {
+            "type": "any",
+            "subject": "COGS",
+            "level": "upper"
+           }
+          ],
+          "label": "Fourth upper division PSY area course",
+          "notes": "\"a minimum of four upper division PSY area courses, with at least one course each from Group A, Group B and Group C\"; the fourth course comes from any of the three groups."
+         }
+        ],
+        "label": "Upper Division Minor Requirements"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "psychology-ba",
+   "name": "Psychology B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Psychology"
+   ],
+   "source": "psychology-ba.txt",
+   "narrative": [
+    "The major requires 46 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 001",
+         "PSY 010",
+         "PSY 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 001",
+         "COGS 001",
+         "ECON 001",
+         "PH 001",
+         "POLI 001",
+         "SOC 001"
+        ],
+        "label": "Introductory Course Requirement"
+       }
+      ],
+      "label": "Lower Division Major Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 160,
+            "to": 169
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 180,
+            "to": 189
+           },
+           {
+            "type": "any",
+            "subject": "COGS",
+            "level": "upper"
+           }
+          ],
+          "label": "Group A: Cognition, Brain and Behavior"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 130,
+            "to": 139
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Group B: Social-Personality, Development"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 120,
+            "to": 129
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 140,
+            "to": 149
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 170,
+            "to": 179
+           }
+          ],
+          "label": "Group C: Applied Psychology"
+         }
+        ],
+        "label": "Group Requirements"
+       },
+       {
+        "type": "text",
+        "text": "Advanced Psychology Requirement [8 units]: \"Complete at least two upper division Advanced Psychology courses. These must be different courses than those used to meet the three groups requirement. Any course that has PSY 015 as prerequisite is an upper division advanced course.\""
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "any",
+          "subject": "PSY",
+          "level": "upper"
+         }
+        ],
+        "label": "Upper Division Psychology Requirement",
+        "notes": "Two additional upper division Psychology courses, which may include PSY 191 and PSY 191L."
+       }
+      ],
+      "label": "Upper Division Major Requirements"
+     }
+    }
+   ]
+  },
+  {
+   "id": "psychology-health-psychology-emphasis-ba",
+   "name": "Psychology B.A. (Health Psychology Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Psychology"
+   ],
+   "source": "psychology-health-psychology-emphasis-ba.txt",
+   "narrative": [
+    "The major requires 54 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 001",
+         "PSY 010",
+         "PSY 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 001",
+         "COGS 001",
+         "ECON 001",
+         "PH 001",
+         "POLI 001",
+         "SOC 001"
+        ],
+        "label": "Introductory Course Requirement"
+       }
+      ],
+      "label": "Lower Division Major Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 160,
+            "to": 169
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 180,
+            "to": 189
+           },
+           {
+            "type": "any",
+            "subject": "COGS",
+            "level": "upper"
+           }
+          ],
+          "label": "Group A: Cognition, Brain and Behavior"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 130,
+            "to": 139
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Group B: Social-Personality, Development"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 120,
+            "to": 129
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 140,
+            "to": 149
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 170,
+            "to": 179
+           }
+          ],
+          "label": "Group C: Applied Psychology"
+         }
+        ],
+        "label": "Group Requirements"
+       },
+       {
+        "type": "text",
+        "text": "Advanced Psychology Requirement [8 units]: \"Complete at least two upper division Advanced Psychology courses. These must be different courses than those used to meet the three groups requirement. Any course that has PSY 015 as prerequisite is an upper division advanced course.\""
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "any",
+          "subject": "PSY",
+          "level": "upper"
+         }
+        ],
+        "label": "Upper Division Psychology Requirement",
+        "notes": "Two additional upper division Psychology courses, which may include PSY 191 and PSY 191L."
+       }
+      ],
+      "label": "Upper Division Major Requirements"
+     }
+    },
+    {
+     "name": "Health Psychology Emphasis",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 120"
+        ],
+        "label": "Upper Division Emphasis Requirement",
+        "notes": "Also counts as a Group C requirement."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "PSY 123",
+         "PSY 124",
+         "PSY 125",
+         "PSY 126",
+         "PSY 151",
+         "PSY 152",
+         "PSY 153",
+         "PSY 175",
+         "PSY 177"
+        ],
+        "label": "Upper Division Emphasis Electives"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "psychology-social-psychology-emphasis-ba",
+   "name": "Psychology B.A. (Social Psychology Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Psychology"
+   ],
+   "source": "psychology-social-psychology-emphasis-ba.txt",
+   "narrative": [
+    "The major requires 54 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 001",
+         "PSY 010",
+         "PSY 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 001",
+         "COGS 001",
+         "ECON 001",
+         "PH 001",
+         "POLI 001",
+         "SOC 001"
+        ],
+        "label": "Introductory Course Requirement"
+       }
+      ],
+      "label": "Lower Division Major Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 160,
+            "to": 169
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 180,
+            "to": 189
+           },
+           {
+            "type": "any",
+            "subject": "COGS",
+            "level": "upper"
+           }
+          ],
+          "label": "Group A: Cognition, Brain and Behavior"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 130,
+            "to": 139
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 150,
+            "to": 159
+           }
+          ],
+          "label": "Group B: Social-Personality, Development"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 120,
+            "to": 129
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 140,
+            "to": 149
+           },
+           {
+            "type": "range",
+            "subject": "PSY",
+            "from": 170,
+            "to": 179
+           }
+          ],
+          "label": "Group C: Applied Psychology"
+         }
+        ],
+        "label": "Group Requirements"
+       },
+       {
+        "type": "text",
+        "text": "Advanced Psychology Requirement [8 units]: \"Complete at least two upper division Advanced Psychology courses. These must be different courses than those used to meet the three groups requirement. Any course that has PSY 015 as prerequisite is an upper division advanced course.\""
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "any",
+          "subject": "PSY",
+          "level": "upper"
+         }
+        ],
+        "label": "Upper Division Psychology Requirement",
+        "notes": "Two additional upper division Psychology courses, which may include PSY 191 and PSY 191L."
+       }
+      ],
+      "label": "Upper Division Major Requirements"
+     }
+    },
+    {
+     "name": "Social Psychology Emphasis",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PSY 156"
+        ],
+        "label": "Upper Division Emphasis Requirement",
+        "notes": "Also counts as a Group B requirement."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "PSY 125",
+         "PSY 126",
+         "PSY 143",
+         "PSY 151",
+         "PSY 152",
+         "PSY 153",
+         "PSY 154",
+         "PSY 157",
+         "PSY 158",
+         "PSY 177"
+        ],
+        "label": "Upper Division Emphasis Electives"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-health-ba",
+   "name": "Public Health B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Public Health"
+   ],
+   "source": "public-health-ba.txt",
+   "narrative": [
+    "The major requires at least 55 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PH 001",
+         "PH 005",
+         "BIO 003"
+        ],
+        "label": "Lower Division Major Core Requirements"
+       },
+       {
+        "type": "all",
+        "items": [
+         "PH 010"
+        ],
+        "label": "Statistics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "PH 100",
+       "PH 102",
+       "PH 103",
+       "PH 105",
+       "PH 110",
+       "PH 112",
+       "PH 181"
+      ]
+     }
+    },
+    {
+     "name": "Additional Elective Requirements",
+     "requirement": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       "PH 104",
+       "PH 106",
+       "PH 107H",
+       "PH 111",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 113",
+         "CCST 113"
+        ]
+       },
+       "PH 114",
+       "PH 115",
+       "PH 116",
+       "PH 117",
+       "PH 118",
+       "PH 119",
+       "PH 120",
+       "PH 121",
+       "PH 123",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 124",
+         "PSY 124"
+        ]
+       },
+       "PH 130",
+       "PH 137",
+       "PH 180H",
+       "PH 185",
+       {
+        "type": "course",
+        "code": "PH 190",
+        "notes": "Advanced Topics in Public Health; variable units on the page."
+       },
+       "PH 191",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 196",
+         "PSY 196"
+        ]
+       }
+      ],
+      "label": "Additional Elective Requirement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-health-bs",
+   "name": "Public Health B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Public Health"
+   ],
+   "source": "public-health-bs.txt",
+   "narrative": [
+    "The major requires at least 85 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PH 001",
+         "PH 005",
+         "PH 010"
+        ],
+        "label": "Public Health Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "BIO 011",
+         "BIO 011L",
+         "BIO 012",
+         "BIO 012L"
+        ],
+        "label": "Biology Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 011"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 002",
+         "CHEM 010"
+        ],
+        "label": "Chemistry Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Core Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "PH 100",
+       "PH 102",
+       "PH 103",
+       "PH 105",
+       "PH 110",
+       "PH 112",
+       "PH 118",
+       "PH 181",
+       "PH 185"
+      ]
+     }
+    },
+    {
+     "name": "Elective Requirement",
+     "requirement": {
+      "type": "choose",
+      "count": 3,
+      "items": [
+       "PH 105",
+       "PH 111",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 113",
+         "CCST 113"
+        ]
+       },
+       "PH 114",
+       "PH 115",
+       "PH 116",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 124",
+         "PSY 124"
+        ]
+       },
+       "PH 130",
+       "PH 137",
+       {
+        "type": "course",
+        "code": "PH 190",
+        "notes": "Advanced Topics in Public Health; variable units on the page."
+       },
+       "PH 191",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PH 196",
+         "PSY 196"
+        ]
+       },
+       "ANTH 120",
+       "ANTH 121",
+       "ANTH 124",
+       "BIO 161",
+       "BIO 140",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "HS 002",
+         "GEOG 002"
+        ]
+       },
+       "PSY 120"
+      ],
+      "notes": "PH 105 is also in the upper division core; it counts once."
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-health-pre-med-emphasis-bs",
+   "name": "Public Health B.S. (Pre-Med Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Public Health"
+   ],
+   "source": "public-health-pre-med-emphasis-bs.txt",
+   "narrative": [
+    "The major requires at least 97 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PH 001",
+         "PH 005",
+         "PH 010"
+        ],
+        "label": "Public Health Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "BIO 011",
+         "BIO 011L",
+         "BIO 012",
+         "BIO 012L"
+        ],
+        "label": "Biology Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "MATH 011"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "CHEM 002",
+         "CHEM 010"
+        ],
+        "label": "Chemistry Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Core Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "PH 100",
+       "PH 102",
+       "PH 103",
+       "PH 105",
+       "PH 110",
+       "PH 112",
+       "PH 118",
+       "PH 181",
+       "PH 185"
+      ]
+     }
+    },
+    {
+     "name": "Pre-Med Emphasis Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "CHEM 008",
+       "CHEM 008L",
+       "PHYS 018",
+       "PHYS 018L",
+       "MATH 012",
+       "BIO 161",
+       "CHEM 100",
+       "CHEM 111"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "science-technology-and-ethics-minor",
+   "name": "Science, Technology, and Ethics Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Science, Technology, and Ethics"
+   ],
+   "source": "science-technology-and-ethics-minor.txt",
+   "narrative": [
+    "Minor requires at least 20 units.",
+    "Minor guideline: \"complete a minimum of five courses, at least four of which must be upper division.\"",
+    "Minor guideline: all courses for a letter grade, with C- or better; upper division GPA of at least 2.0.",
+    "Minor guideline: at least three of the five required courses at UC Merced; only one course may count for two minors, and only one for both a minor and a major."
+   ],
+   "sections": [
+    {
+     "name": "Minimum Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHIL 006"
+        ],
+        "label": "Lower Division Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 104",
+           "PHIL 108",
+           "PHIL 128",
+           "PHIL 170"
+          ],
+          "label": "Value Theory Requirement"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 106",
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "PHIL 110",
+             "COGS 110"
+            ]
+           },
+           "PHIL 123"
+          ],
+          "label": "Philosophy of Science and Technology Requirement"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 104",
+           "PHIL 108",
+           "PHIL 128",
+           "PHIL 170",
+           "PHIL 106",
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "PHIL 110",
+             "COGS 110"
+            ]
+           },
+           "PHIL 123"
+          ],
+          "label": "One Additional Course",
+          "notes": "One additional course meeting the Value Theory or Philosophy of Science and Technology requirement, not already counted."
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 126",
+           "PHIL 122",
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "PHIL 171",
+             "COGS 160"
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "PHIL 173",
+             "COGS 177"
+            ]
+           },
+           "ANTH 120",
+           "ANTH 150",
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ENG 123",
+             "EH 123"
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ENG 125",
+             "EH 125"
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ENG 130",
+             "EH 130"
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ENG 167",
+             "GASP 103Q",
+             "EH 167"
+            ]
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "ENG 183",
+             "EH 183"
+            ]
+           },
+           "PH 103",
+           "SOC 145",
+           "WRI 115",
+           "PHIL 104",
+           "PHIL 108",
+           "PHIL 128",
+           "PHIL 170",
+           "PHIL 106",
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "PHIL 110",
+             "COGS 110"
+            ]
+           },
+           "PHIL 123"
+          ],
+          "label": "Elective Requirement",
+          "notes": "Other courses offered in SSHA or by the MIST program count with written approval from the Program Director. A course that meets the Value Theory or Philosophy of Science and Technology requirement also counts, if not already counted."
+         }
+        ],
+        "label": "Upper Division Requirements"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "science-technology-and-ethics-bs",
+   "name": "Science, Technology, and Ethics B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Science, Technology, and Ethics"
+   ],
+   "source": "science-technology-and-ethics-bs.txt",
+   "narrative": [
+    "The major requires at least 56 units. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "PHIL 006"
+        ],
+        "label": "Introduction to Science, Technology, and Ethics"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHIL 002",
+         "PHIL 003"
+        ],
+        "label": "Introductory Ethics Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ECON 010",
+         "MATH 032",
+         "PH 010",
+         "PSY 010"
+        ],
+        "label": "Statistics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHIL 126",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 171",
+           "COGS 160"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 173",
+           "COGS 177"
+          ]
+         }
+        ],
+        "label": "Writing in the Discipline Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "PHIL 104",
+         "PHIL 108",
+         "PHIL 126",
+         "PHIL 128",
+         "PHIL 170"
+        ],
+        "label": "Value Theory Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "PHIL 106",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 110",
+           "COGS 110"
+          ]
+         },
+         "PHIL 123"
+        ],
+        "label": "Philosophy of Science and Technology Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "PHIL 122",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 171",
+           "COGS 160"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 173",
+           "COGS 177"
+          ]
+         },
+         "ANTH 120",
+         "ANTH 150",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENG 123",
+           "EH 123"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENG 125",
+           "EH 125"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENG 130",
+           "EH 130"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENG 167",
+           "GASP 103Q",
+           "EH 167"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENG 183",
+           "EH 183"
+          ]
+         },
+         "PH 103",
+         "SOC 145",
+         "WRI 115",
+         "PHIL 104",
+         "PHIL 108",
+         "PHIL 128",
+         "PHIL 170",
+         "PHIL 126",
+         "PHIL 106",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHIL 110",
+           "COGS 110"
+          ]
+         },
+         "PHIL 123"
+        ],
+        "label": "Elective Requirement",
+        "notes": "Other courses offered in SSHA or by the MIST program count with written approval from the Program Director. A course that meets the Value Theory or Philosophy of Science and Technology requirement also counts, if not already counted."
+       },
+       {
+        "type": "units",
+        "units": 12,
+        "items": [
+         "DSC 111",
+         "BIO 110",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO 113",
+           "ESS 113"
+          ]
+         },
+         "BIO 118",
+         "BIO 119",
+         "BIO 140",
+         "BIO 141",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO 148",
+           "ESS 148"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO 149",
+           "ESS 149"
+          ]
+         },
+         "DSC 100",
+         "ESS 100",
+         "ESS 110",
+         {
+          "type": "all",
+          "items": [
+           "ESS 170",
+           "ESS 170L"
+          ]
+         },
+         "MATH 141",
+         "MATH 146",
+         "MATH 180",
+         "PHYS 127",
+         "PH 100",
+         "PH 103",
+         "PH 110",
+         "PH 112"
+        ],
+        "label": "STEM Requirement",
+        "notes": "\"At least 12 upper-division units across at least 3 courses offered by the same STEM program in SSHA, SoE, or SNS. (For the purposes of this requirement, DSC, MATH, and PHYS are considered the same program.)\" Students may petition the STE Program Director for other courses."
+       },
+       {
+        "type": "all",
+        "items": [
+         "PHIL 189"
+        ],
+        "label": "Capstone Requirement",
+        "notes": "Spring term culminating experience."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-minor",
+   "name": "Sociology Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-minor.txt",
+   "narrative": [
+    "Minor requires at least 24 units.",
+    "Minor guideline: \"complete a minimum of five courses, at least four of which must be upper division.\"",
+    "Minor guideline: all courses for a letter grade, with C- or better; upper division GPA of at least 2.0.",
+    "Minor guideline: at least three of the five required courses at UC Merced; only one course may count for two minors, and only one for both a minor and a major."
+   ],
+   "sections": [
+    {
+     "name": "Minimum Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 015"
+        ],
+        "label": "Lower Division Minor Requirements"
+       },
+       {
+        "type": "units",
+        "units": 16,
+        "items": [
+         {
+          "type": "any",
+          "subject": "SOC",
+          "level": "upper"
+         }
+        ],
+        "label": "Upper Division Minor Requirements",
+        "notes": "A minimum of four upper-division Sociology courses."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-ba",
+   "name": "Sociology B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-ba.txt",
+   "narrative": [
+    "The major requires at least 48 units in Sociology and related courses. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 010",
+         "SOC 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 1,
+          "to": 89,
+          "except": [
+           "SOC 001",
+           "SOC 010",
+           "SOC 015"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional lower division Sociology courses, not including courses numbered in the 090s."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 100",
+         "SOC 191"
+        ],
+        "label": "Upper Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 5,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 100,
+          "to": 189,
+          "except": [
+           "SOC 100"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional upper division Sociology courses, not including courses numbered in the 190s."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-community-studies-emphasis-ba",
+   "name": "Sociology B.A. (Community Studies Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-community-studies-emphasis-ba.txt",
+   "narrative": [
+    "The major requires at least 48 units in Sociology and related courses. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 010",
+         "SOC 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "SOC 009"
+        ],
+        "label": "Lower Division Emphasis Track Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 1,
+          "to": 89,
+          "except": [
+           "SOC 001",
+           "SOC 010",
+           "SOC 015"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional lower division Sociology courses, not including courses numbered in the 090s."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 100",
+         "SOC 191"
+        ],
+        "label": "Upper Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "SOC 110",
+         "SOC 111",
+         "SOC 112",
+         "SOC 115",
+         "SOC 116",
+         "SOC 123",
+         "SOC 135",
+         "SOC 182"
+        ],
+        "label": "Community Studies Emphasis Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 100,
+          "to": 189,
+          "except": [
+           "SOC 100"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional upper division Sociology courses, not including courses numbered in the 190s."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-health-medicine-and-society-emphasis-ba",
+   "name": "Sociology B.A. (Health, Medicine, and Society Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-health-medicine-and-society-emphasis-ba.txt",
+   "narrative": [
+    "The major requires at least 48 units in Sociology and related courses. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 010",
+         "SOC 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 1,
+          "to": 89,
+          "except": [
+           "SOC 001",
+           "SOC 010",
+           "SOC 015"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional lower division Sociology courses, not including courses numbered in the 090s."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 100",
+         "SOC 191"
+        ],
+        "label": "Upper Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "SOC 145",
+           "SOC 146"
+          ],
+          "label": "Required Courses"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "items": [
+           "SOC 111",
+           "SOC 130",
+           "SOC 131",
+           "SOC 149",
+           "SOC 150",
+           "SOC 185"
+          ],
+          "label": "Elective Courses"
+         }
+        ],
+        "label": "Health, Medicine, and Society Emphasis Requirements"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 100,
+          "to": 189,
+          "except": [
+           "SOC 100"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional upper division Sociology courses, not including courses numbered in the 190s."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-justice-law-and-society-emphasis-ba",
+   "name": "Sociology B.A. (Justice, Law, and Society Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-justice-law-and-society-emphasis-ba.txt",
+   "narrative": [
+    "The major requires at least 48 units in Sociology and related courses. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 010",
+         "SOC 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "SOC 070"
+        ],
+        "label": "Lower Division Emphasis Track Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 1,
+          "to": 89,
+          "except": [
+           "SOC 001",
+           "SOC 010",
+           "SOC 015"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional lower division Sociology courses, not including courses numbered in the 090s."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 100",
+         "SOC 191"
+        ],
+        "label": "Upper Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "SOC 107"
+          ],
+          "label": "Required Course"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "items": [
+           "SOC 110",
+           "SOC 111",
+           "SOC 112",
+           "SOC 115",
+           "SOC 116",
+           "SOC 118",
+           "SOC 121",
+           "SOC 123",
+           "SOC 130",
+           "SOC 131",
+           "SOC 160",
+           "SOC 161",
+           "SOC 180",
+           "SOC 182"
+          ],
+          "label": "Elective Courses"
+         }
+        ],
+        "label": "Justice, Law, and Society Emphasis Requirements"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 100,
+          "to": 189,
+          "except": [
+           "SOC 100"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional upper division Sociology courses, not including courses numbered in the 190s."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sociology-race-and-racial-justice-emphasis-ba",
+   "name": "Sociology B.A. (Race and Racial Justice Emphasis)",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Sociology"
+   ],
+   "source": "sociology-race-and-racial-justice-emphasis-ba.txt",
+   "narrative": [
+    "The major requires at least 48 units in Sociology and related courses. Courses must be taken for a letter grade, not pass/no pass unless offered only that way."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 001",
+         "SOC 010",
+         "SOC 015"
+        ],
+        "label": "Lower Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "SOC 038"
+        ],
+        "label": "Lower Division Emphasis Track Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 1,
+          "to": 89,
+          "except": [
+           "SOC 001",
+           "SOC 010",
+           "SOC 015"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional lower division Sociology courses, not including courses numbered in the 090s."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "SOC 100",
+         "SOC 191"
+        ],
+        "label": "Upper Division Major Core Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "SOC 180"
+          ],
+          "label": "Required Course"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "SOC 110",
+             "SOC 112",
+             "SOC 115"
+            ],
+            "label": "Resistance and Social Change"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             "SOC 121",
+             "SOC 123",
+             "SOC 182",
+             "SOC 183"
+            ],
+            "label": "Racialized Communities"
+           }
+          ],
+          "label": "Elective Courses",
+          "notes": "One course in each area."
+         }
+        ],
+        "label": "Race and Racial Justice Emphasis Requirements"
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "range",
+          "subject": "SOC",
+          "from": 100,
+          "to": 189,
+          "except": [
+           "SOC 100"
+          ]
+         }
+        ],
+        "label": "Additional Elective Requirement",
+        "notes": "Additional upper division Sociology courses, not including courses numbered in the 190s."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

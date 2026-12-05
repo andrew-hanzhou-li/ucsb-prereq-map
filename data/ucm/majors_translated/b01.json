@@ -1,0 +1,2017 @@
+{
+ "programs": [
+  {
+   "id": "accounting-minor",
+   "name": "Accounting Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Economics"
+   ],
+   "source": "accounting-minor.txt",
+   "narrative": [
+    "\"the accounting minor requires 24 units\"",
+    "All minor course requirements must be completed with a grade of C- or better; 2.0 GPA in minor coursework.",
+    "\"To complete any SSHA minor, students must complete a minimum of five courses, at least four of which must be upper division.\"",
+    "\"At least three of the five required courses must be taken at UC Merced.\"",
+    "\"Only one course may be used to satisfy both a minor and a major requirement.\""
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Minor Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "ECON 006A",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ECON 006B",
+         "ECON 007"
+        ]
+       }
+      ],
+      "label": "Lower Division Minor Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Minor Requirements",
+     "requirement": {
+      "type": "choose",
+      "count": 4,
+      "items": [
+       "ECON 132",
+       "ECON 133",
+       "ECON 134",
+       "ECON 135",
+       "ECON 136",
+       "ECON 137",
+       "ECON 138"
+      ],
+      "label": "Upper Division Minor Requirements"
+     }
+    }
+   ]
+  },
+  {
+   "id": "accounting-bs",
+   "name": "Accounting B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Economics"
+   ],
+   "source": "accounting-bs.txt",
+   "narrative": [
+    "\"the Accounting major requires at least 68 units\"",
+    "Courses in the major must be taken for a letter grade.",
+    "Students may not combine a Management and Business Economics B.S. with an Accounting B.S."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ECON 001",
+         "ECON 005"
+        ],
+        "label": "Introductory Economics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ECON 006A",
+         "ECON 006B",
+         "ECON 007"
+        ],
+        "label": "Accounting Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ECON 010",
+         "ECON 050",
+         "MATH 011"
+        ],
+        "label": "Additional Lower Division Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ECON 100",
+         "ECON 101",
+         "ECON 105",
+         "ECON 110"
+        ],
+        "label": "Business Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ECON 137"
+        ],
+        "label": "Ethics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECON 104",
+          "notes": "Complete this course or another Writing in the Discipline designated course."
+         }
+        ],
+        "label": "Writing Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "ECON 132",
+         "ECON 133",
+         "ECON 134",
+         "ECON 135",
+         "ECON 136",
+         "ECON 138"
+        ],
+        "label": "Accounting Requirement"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "aerospace-engineering-bs",
+   "name": "Aerospace Engineering B.S.",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Mechanical Engineering"
+   ],
+   "source": "aerospace-engineering-bs.txt",
+   "narrative": [
+    "All School of Engineering requirements must be completed with a C- or better unless the course is Pass/No Pass only.",
+    "A required course may be repeated only once (two attempts to earn a C- or better)."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ENGR 080",
+           "MATH 032"
+          ]
+         }
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         },
+         "CHEM 002L"
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         "PHYS 008L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         "PHYS 009L"
+        ],
+        "label": "Physics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         "ME 021"
+        ],
+        "label": "Computing Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Engineering Fundamentals Requirement",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "ENGR 045",
+       "ENGR 057",
+       "ENGR 065",
+       "ENGR 091",
+       "ENGR 130"
+      ]
+     }
+    },
+    {
+     "name": "Aerospace Engineering Core",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "AE 001",
+       "AE 136",
+       "AE 175",
+       "AE 171",
+       "AE 172",
+       "AE 173",
+       "ENGR 120",
+       "MATH 131",
+       "ME 140"
+      ]
+     }
+    },
+    {
+     "name": "Aerospace Engineering Culminating Experience",
+     "requirement": {
+      "type": "all",
+      "items": [
+       "ENGR 193",
+       "ENGR 194"
+      ]
+     }
+    },
+    {
+     "name": "Aerospace Engineering Technical Elective Requirement",
+     "requirement": {
+      "type": "units",
+      "units": 9,
+      "items": [
+       {
+        "type": "course",
+        "code": "AE 190",
+        "notes": "Special Topic in Aerospace Engineering"
+       },
+       {
+        "type": "course",
+        "code": "AE 195",
+        "notes": "Up to 4 technical elective units can come from this class."
+       },
+       "AE 174",
+       "EE 115",
+       "EE 150",
+       "ME 121",
+       "ME 129",
+       "ME 135",
+       "ME 138",
+       "ME 141",
+       "ME 142",
+       "ME 143",
+       "ME 144",
+       "ME 145",
+       "ME 146",
+       "MSE 114",
+       "MSE 121",
+       "MSE 152"
+      ],
+      "label": "Technical Electives",
+      "notes": "9 units minimum",
+      "limits": [
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "AE 195"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "american-studies-minor",
+   "name": "American Studies Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Social Sciences, Humanities and Arts"
+   ],
+   "source": "american-studies-minor.txt",
+   "narrative": [
+    "\"students must successfully complete at least 20 units\"",
+    "\"To complete any SSHA minor, students must complete a minimum of five courses, at least four of which must be upper division.\"",
+    "\"All minor course requirements must be completed with a C- or better.\"",
+    "\"At least three of the five required courses must be taken at UC Merced.\"",
+    "\"Only one course may be used to satisfy both a minor and a major requirement.\""
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Minor Requirements",
+     "requirement": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       "HIST 016",
+       "HIST 017"
+      ],
+      "label": "Lower Division Minor Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Minor Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "text",
+        "text": "One upper division American history course"
+       },
+       {
+        "type": "text",
+        "text": "One upper division American English course"
+       },
+       {
+        "type": "text",
+        "text": "One upper division non-HIST/ENG course on American topics"
+       },
+       {
+        "type": "text",
+        "text": "One upper division course in American ethnicity, race or gender"
+       }
+      ],
+      "label": "Upper Division Minor Requirements",
+      "notes": "Consult an SSHA advisor, the SSHA Advising website or MyDegreePath for the list of approved courses."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anthropology-minor",
+   "name": "Anthropology Minor",
+   "type": "Minor",
+   "kind": "minor",
+   "departments": [
+    "Anthropology"
+   ],
+   "source": "anthropology-minor.txt",
+   "narrative": [
+    "\"students must successfully complete at least 24 units\"",
+    "\"To complete any SSHA minor, students must complete a minimum of five courses, at least four of which must be upper division.\"",
+    "\"All minor course requirements must be completed with a C- or better.\"",
+    "\"At least three of the five required courses must be taken at UC Merced.\"",
+    "\"Only one course may be used to satisfy both a minor and a major requirement.\""
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Minor Requirements",
+     "requirement": {
+      "type": "choose",
+      "count": 2,
+      "items": [
+       "ANTH 001",
+       "ANTH 003",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 005",
+         "ANTH 005H"
+        ]
+       }
+      ],
+      "label": "Lower Division Minor Requirements"
+     }
+    },
+    {
+     "name": "Upper Division Minor Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 100",
+         {
+          "type": "range",
+          "subject": "ANTH",
+          "from": 170,
+          "to": 179
+         }
+        ],
+        "label": "One of the following upper division courses",
+        "notes": "ANTH 100 or one upper division methods course, ANTH 170-179."
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "range",
+          "subject": "ANTH",
+          "from": 110,
+          "to": 129
+         },
+         {
+          "type": "range",
+          "subject": "ANTH",
+          "from": 130,
+          "to": 149
+         },
+         {
+          "type": "range",
+          "subject": "ANTH",
+          "from": 150,
+          "to": 169
+         }
+        ],
+        "label": "Three additional upper division courses",
+        "notes": "Must be in at least two of the subfields: socio-cultural anthropology (ANTH 110-129), anthropological archaeology (ANTH 130-149), biological anthropology (ANTH 150-169)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "anthropology-ba",
+   "name": "Anthropology B.A.",
+   "type": "BA",
+   "kind": "major",
+   "departments": [
+    "Anthropology"
+   ],
+   "source": "anthropology-ba.txt",
+   "narrative": [
+    "\"the Anthropology major requires at least 56 units\"",
+    "Courses in the major must be taken for a letter grade."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ANTH 001",
+         "ANTH 003",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ANTH 005",
+           "ANTH 005H"
+          ]
+         }
+        ],
+        "label": "Introductory Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 010",
+         "BIO 018",
+         "ECON 010",
+         "PSY 010",
+         "SOC 010"
+        ],
+        "label": "Quantitative Methods Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Major Requirements",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ANTH 100"
+        ],
+        "label": "History of Anthropological Thought and Practice Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 110",
+         "ANTH 111",
+         "ANTH 112",
+         "ANTH 113",
+         "ANTH 114",
+         "ANTH 115",
+         "ANTH 116",
+         "ANTH 120",
+         "ANTH 121",
+         "ANTH 122",
+         "ANTH 124",
+         "ANTH 126",
+         "ANTH 129"
+        ],
+        "label": "Socio-Cultural Anthropology Requirement",
+        "notes": "One course from ANTH 110-129. Additional courses may be added as approved by the faculty."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 130",
+         "ANTH 131",
+         "ANTH 132",
+         "ANTH 134",
+         "ANTH 135",
+         "ANTH 140",
+         "ANTH 142",
+         "ANTH 144",
+         "ANTH 149"
+        ],
+        "label": "Anthropological Archaeology Requirement",
+        "notes": "One course from ANTH 130-149. Additional courses may be added as approved by the faculty."
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ANTH 150",
+         "ANTH 151",
+         "ANTH 152",
+         "ANTH 153",
+         "ANTH 159",
+         "ANTH 160",
+         "ANTH 162",
+         "ANTH 169"
+        ],
+        "label": "Biological Anthropology Requirement",
+        "notes": "One course from ANTH 150-169. Additional courses may be added as approved by the faculty."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "ANTH 170",
+         "ANTH 171",
+         "ANTH 172",
+         "ANTH 174",
+         "ANTH 176",
+         "ANTH 177",
+         "ANTH 178",
+         "ANTH 179",
+         "HS 160"
+        ],
+        "label": "Methods Requirements",
+        "notes": "With the approval of the Anthropology Faculty, one methods requirement may be satisfied by an archaeological, biological anthropological, or ethnographic Field School from an approved institution."
+       },
+       {
+        "type": "all",
+        "items": [
+         "WRI 117"
+        ],
+        "label": "Writing Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "any",
+          "subject": "ANTH",
+          "level": "upper",
+          "except": [
+           "ANTH 100",
+           "ANTH 110",
+           "ANTH 111",
+           "ANTH 112",
+           "ANTH 113",
+           "ANTH 114",
+           "ANTH 115",
+           "ANTH 116",
+           "ANTH 120",
+           "ANTH 121",
+           "ANTH 122",
+           "ANTH 124",
+           "ANTH 126",
+           "ANTH 129",
+           "ANTH 130",
+           "ANTH 131",
+           "ANTH 132",
+           "ANTH 134",
+           "ANTH 135",
+           "ANTH 140",
+           "ANTH 142",
+           "ANTH 144",
+           "ANTH 149",
+           "ANTH 150",
+           "ANTH 151",
+           "ANTH 152",
+           "ANTH 153",
+           "ANTH 159",
+           "ANTH 160",
+           "ANTH 162",
+           "ANTH 169",
+           "ANTH 170",
+           "ANTH 171",
+           "ANTH 172",
+           "ANTH 174",
+           "ANTH 176",
+           "ANTH 177",
+           "ANTH 178",
+           "ANTH 179"
+          ]
+         }
+        ],
+        "label": "Additional Degree Requirements",
+        "notes": "Three additional upper division courses in Anthropology (beyond those listed above)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-computational-biology-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Computational Biology Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-computational-biology-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Computational Biology Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "BIO 012",
+         "BIO 012L"
+        ],
+        "notes": "Students are highly encouraged to take BIO 011 and BIO 011L to meet GE Life Science."
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO 104",
+           "PHYS 104"
+          ]
+         },
+         "BIO 140",
+         "BIO 175",
+         "BIO 180",
+         "BIO 182",
+         "BIO 183",
+         "MATH 170"
+        ],
+        "label": "Complete three of the following courses"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-computational-and-data-sciences-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Computational and Data Sciences Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-computational-and-data-sciences-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Computational and Data Sciences Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ],
+        "label": "Complete one of the following two courses",
+        "notes": "Cannot be shared with core requirements."
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "items": [
+         "MATH 140",
+         "MATH 180",
+         "MATH 181"
+        ],
+        "label": "Complete two of the following three courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-computer-science-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Computer Science Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-computer-science-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Computer Science Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "CSE 015",
+         "CSE 022",
+         "CSE 024",
+         "CSE 031"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "CSE 100",
+         {
+          "type": "course",
+          "code": "CSE 107",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 111",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 140",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 160",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 170",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 171",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         "CSE 173",
+         "CSE 175",
+         {
+          "type": "course",
+          "code": "CSE 176",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "CSE 185",
+          "notes": "CSE 100 is a prerequisite."
+         },
+         {
+          "type": "course",
+          "code": "ENGR 140",
+          "notes": "CSE 100 is a prerequisite."
+         }
+        ],
+        "label": "And one of the following courses"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-custom-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Custom Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-custom-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Custom Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       },
+       {
+        "type": "text",
+        "text": "Students must complete between 18 and 20 units of approved course work toward the completion of an emphasis track. At least 11 of these 18 units must be upper division courses. Students may design their own emphasis track with approval from the program chair for the Applied Mathematical Sciences major.",
+        "label": "Custom Emphasis Requirement"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-economics-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Economics Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-economics-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Economics Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ECON 001",
+         "ECON 010",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "ECON 100",
+           "ECON 101"
+          ]
+         },
+         "ECON 110"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-education-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Education Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-education-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Education Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "NSED 033",
+         "NSED 034",
+         "NSED 100",
+         "NSED 150"
+        ],
+        "label": "Education Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 101",
+         "MATH 132",
+         "MATH 140",
+         "MATH 146",
+         "MATH 170",
+         "MATH 180",
+         "MATH 181",
+         {
+          "type": "course",
+          "code": "MATH 198",
+          "notes": "Variable units."
+         }
+        ],
+        "label": "And one of the following courses",
+        "notes": "Must not already be part of the major requirements."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-engineering-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Engineering Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-engineering-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Engineering Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ENGR 057"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "items": [
+         "ENGR 120",
+         "ENGR 130",
+         "ENGR 151",
+         "ENGR 135",
+         "ME 135",
+         "ME 140"
+        ],
+        "label": "Complete three of the following courses"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applied-mathematical-sciences-environmental-emphasis-bs",
+   "name": "Applied Mathematical Sciences B.S. (Environmental Emphasis)",
+   "type": "BS",
+   "kind": "major",
+   "departments": [
+    "Applied Mathematical Sciences"
+   ],
+   "source": "applied-mathematical-sciences-environmental-emphasis-bs.txt",
+   "narrative": [
+    "\"One of the following courses may be substituted for one course in any emphasis track, unless it is already part of the emphasis track or major requirements\": MATH 101, 132, 140, 146, 170, 180, 181, 198."
+   ],
+   "sections": [
+    {
+     "name": "Lower Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 021",
+         "MATH 022",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "MATH 023",
+           "MATH 023H"
+          ]
+         },
+         "MATH 024",
+         "MATH 032"
+        ],
+        "label": "Mathematics Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "CHEM 002",
+           "CHEM 002H"
+          ]
+         }
+        ],
+        "label": "Chemistry Requirement"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008",
+           "PHYS 008H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 008L",
+           "PHYS 008HL"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009",
+           "PHYS 009H"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PHYS 009L",
+           "PHYS 009HL"
+          ]
+         }
+        ],
+        "label": "Physics Requirement"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Upper Division Courses",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "MATH 122",
+         "MATH 125",
+         "MATH 126",
+         "MATH 130",
+         "MATH 141",
+         "MATH 150"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "MATH 132",
+         "MATH 146"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements for Environmental Emphasis Track",
+     "requirement": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         "ESS 001"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "any",
+          "subject": "ESS",
+          "level": "lower"
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM 010",
+           "CHEM 010L"
+          ]
+         }
+        ],
+        "label": "Complete one of the following courses"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "BIOE 021",
+         "CSE 019",
+         "CSE 022",
+         "DSC 011",
+         "ME 021"
+        ],
+        "label": "Computer Science Requirement"
+       },
+       {
+        "type": "units",
+        "units": 8,
+        "items": [
+         {
+          "type": "any",
+          "subject": "ESS",
+          "level": "upper"
+         },
+         {
+          "type": "any",
+          "subject": "CEE",
+          "level": "upper"
+         }
+        ],
+        "label": "Complete two of the following courses",
+        "notes": "Any two upper division ESS or CEE courses totaling at least 8 units."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
