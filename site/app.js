@@ -195,7 +195,11 @@ async function start() {
 function fillCampusWords() {
   const details = campusDetails();
   const campus = campusById(CAMPUS);
-  document.querySelectorAll(".campus-short").forEach(e => { e.textContent = CAMPUS.toUpperCase(); });
+  document.querySelectorAll(".campus-short").forEach(e => { e.textContent = details.abbr || CAMPUS.toUpperCase(); });
+  const units = details.unitWord || "units";
+  document.querySelectorAll(".unit-word").forEach(e => { e.textContent = units; });
+  document.querySelectorAll(".unit-one").forEach(e => { e.textContent = units.replace(/s$/, ""); });
+  fillAboutKey(details.about);
   document.querySelectorAll(".campus-fullname").forEach(e => { e.textContent = campus.name; });
   document.querySelectorAll(".campus-program-label").forEach(e => {
     e.textContent = details.program.charAt(0).toUpperCase() + details.program.slice(1);
@@ -227,6 +231,17 @@ function fillCampusWords() {
     el.footerDownload.hidden = true;
     document.querySelectorAll(".download-link").forEach(a => { (a.closest(".download-note") || a.closest("p")).hidden = true; });
   }
+}
+
+// The About box's key ("How courses are marked") names real courses of the
+// campus: campus.js, CAMPUS_DETAILS.<campus>.about.
+function fillAboutKey(about) {
+  if (!about) return;
+  const names = ["needed", "unlocked", "other", "alt", "taken", "next", "retired"];
+  names.forEach((name, i) => {
+    document.querySelectorAll('[data-about="' + name + '"]').forEach(e => { e.textContent = about[i] || ""; });
+  });
+  document.querySelectorAll(".about-retired").forEach(e => { e.hidden = !about[6]; });
 }
 
 function stem(fileName) {

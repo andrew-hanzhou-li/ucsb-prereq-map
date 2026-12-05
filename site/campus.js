@@ -53,10 +53,17 @@ const CAMPUSES = [
 //                 system and document name, a sample for the paste box, `format`
 //                 (transcript.js, STOP_LINES: the layout) and `columns` (2, or "auto"
 //                 to tell from each PDF page)
+//   about         the About box's course key, all real courses of this campus:
+//                 [needed, unlocked by it, from another department, an option
+//                 beside "needed" in a "one of", taken, next after "taken",
+//                 not offered now (null: none to show)]
+//   abbr          the campus's short name in sentences (default: CAMPUS in capitals)
+//   unitWord      what the catalog calls units (default "units")
 //   termCap       the most units a new plan puts in one term (16 when not given;
 //                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
   ucsb: {
+    about: ["MATH 2A", "MATH 2B", "CHEM 1A", "MATH 3A", "ECON 1", "ECON 2", "ECON 141"],
     catalog: "UCSB General Catalog", catalogHome: "https://catalog.ucsb.edu/",
     courseUrl: code => "https://catalog.ucsb.edu/courses/" + encodeURIComponent(code),
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CMPSC 40",
@@ -65,6 +72,7 @@ const CAMPUS_DETAILS = {
                ["computer-engineering-bs", "Computer Engineering (B.S.)"]],
   },
   ucsd: {
+    about: ["MATH 20A", "MATH 20B", "CHEM 6A", "MATH 10A", "ECON 1", "ECON 2", "ECON 155"],
     catalog: "UC San Diego General Catalog", catalogHome: "https://catalog.ucsd.edu/",
     courseUrl: null,
     program: "major or department", programs: "majors and departments", apChart: true, exampleCourse: "CSE 12",
@@ -74,6 +82,7 @@ const CAMPUS_DETAILS = {
                ["general-biology-bs", "General Biology (B.S.)"]],
   },
   ucla: {
+    about: ["MATH 31A", "MATH 31B", "CHEM 14A", "MATH 3A", "ECON 1", "ECON 2", "ECON 122"],
     catalog: "UCLA General Catalog", catalogHome: "https://catalog.registrar.ucla.edu/",
     courseUrl: null,
     program: "major", programs: "majors", apChart: true, exampleCourse: "COM SCI 31",
@@ -83,6 +92,8 @@ const CAMPUS_DETAILS = {
                   sample: "fall quarter 2025\nINTRO COMPUTER SCI I   COM SCI 31   4.0  16.0  A\n…" },
   },
   ucb: {
+    about: ["MATH 51", "MATH 52", "CHEM 1A", "MATH 10A", "ECON 1", "ECON 133", "ECON 123"],
+    abbr: "Berkeley",
     catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "COMPSCI 61A",
@@ -93,6 +104,8 @@ const CAMPUS_DETAILS = {
                ["data-science-ba", "Data Science (B.A.)"]],
   },
   ucd: {
+    about: ["MAT 021A", "MAT 021B", "CHE 002A", "MAT 017A", "ECN 101", "ECN 136", "ECS 015"],
+    abbr: "UC Davis",
     catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "ECS 036A",
@@ -102,6 +115,8 @@ const CAMPUS_DETAILS = {
                ["psychology-ab", "Psychology (A.B.)"]],
   },
   ucsc: {
+    about: ["MATH 19A", "MATH 19B", "CHEM 3A", "MATH 20A", "ECON 10A", "ECON 10B", null],
+    unitWord: "credits",
     catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CSE 101", termCap: 19,
@@ -112,6 +127,7 @@ const CAMPUS_DETAILS = {
   },
   // Riverside's catalog is one PDF: each course links to its page in it.
   ucr: {
+    about: ["MATH 009A", "MATH 009B", "CHEM 001A", "MATH 09HA", "ECON 104B", "ECON 104C", "MATH 008B"],
     catalog: "UC Riverside General Catalog",
     catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
     courseUrl: null,
@@ -123,6 +139,7 @@ const CAMPUS_DETAILS = {
   },
   // Irvine's catalogue links each course to its search result.
   uci: {
+    about: ["MATH 2A", "MATH 2B", "CHEM 1A", "MATH 5A", "ECON 20A", "ECON 20B", null],
     catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "I&C SCI 46",
@@ -133,6 +150,7 @@ const CAMPUS_DETAILS = {
   },
   // Merced's catalog links each course to its own page.
   ucm: {
+    about: ["MATH 021", "MATH 022", "CHEM 002", "MATH 011", "ECON 006A", "ECON 006B", "ECON 156"],
     catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CSE 030",

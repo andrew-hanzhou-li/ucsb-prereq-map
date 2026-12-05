@@ -12,7 +12,7 @@ To run only some parts, name them after the port (the full run takes about
 2 minutes; "majors" takes about 1):
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
-ap, substitutes, single (9).
+ap, substitutes, about, single (9).
 
 What it checks:
   1. The front page lists every major and minor, and hides the empty panel.
@@ -1010,6 +1010,48 @@ def check_substitutes(p):
               page.evaluate("c => isDone(c) && !plan.placed[c]", code))
         page.evaluate("c => { taken.delete(c); doneChanged(); saveTaken(); }", code)
     check("substitutes: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
+def check_about(p):
+    """15. The About box speaks each campus's words (campus.js, CAMPUS_DETAILS):
+    its catalog and link, real courses of that campus in the key, quarters or
+    semesters, and units or credits."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    details = None
+    for campus in ["ucsb", "ucsd", "ucla", "ucb", "ucd", "ucsc", "ucr", "uci", "ucm"]:
+        page.goto(SITE + "#" + campus + "/")
+        page.wait_for_function("typeof CAMPUS_DETAILS !== 'undefined' && !document.body.classList.contains('choosing-campus')",
+                               timeout=15000)
+        page.click("#about-button")
+        text = page.inner_text("#about")
+        details = page.evaluate("({catalog: campusDetails().catalog, home: campusDetails().catalogHome, about: campusDetails().about,"
+                                " terms: campusById(CAMPUS).terms})")
+        link = page.locator("#about .campus-catalog")
+        check("about %s: names and links its own catalog" % campus,
+              details["catalog"] in text and link.get_attribute("href") == details["home"], text[:200])
+        key = page.inner_text("#about .key")
+        shown = [c for c in details["about"] if c]
+        check("about %s: the key uses the campus's own courses" % campus,
+              all(c in key for c in shown) and (campus == "ucsb" or "ECON 141" not in key), key)
+        check("about %s: the not-offered row shows only when the campus has one" % campus,
+              page.is_visible("#about dt.about-retired") == bool(details["about"][6]))
+        term = "semester" if details["terms"] == "Semesters" else "quarter"
+        check("about %s: says %s" % (campus, term), "Planning %s by %s" % (term, term) in text)
+        if campus != "ucsb":
+            check("about %s: no UCSB words" % campus, "GOLD" not in text and "UCSB" not in text, text)
+        page.keyboard.press("Escape")
+    page.goto(SITE + "#ucb/")
+    page.wait_for_function("!document.body.classList.contains('choosing-campus')", timeout=15000)
+    page.click("#about-button")
+    check("about ucb: calls the campus Berkeley, not UCB", "Choose a Berkeley major" in page.inner_text("#about"))
+    page.keyboard.press("Escape")
+    page.goto(SITE + "#ucsc/")
+    page.wait_for_function("!document.body.classList.contains('choosing-campus')", timeout=15000)
+    page.click("#about-button")
+    check("about ucsc: says credits", "credit limit" in page.inner_text("#about"))
+    check("about: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
 
@@ -2042,6 +2084,7 @@ PARTS = {
     "themes": check_themes,
     "ap": check_ap_charts,
     "substitutes": check_substitutes,
+    "about": check_about,
     "single": part_single_file,
 }
 
