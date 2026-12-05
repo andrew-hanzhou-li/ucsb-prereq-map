@@ -787,16 +787,38 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 22px;
+  gap: 6px 18px;
   padding: 8px 28px;
   border-bottom: 1px solid var(--dots);
   font-size: 0.92rem;
 }
 .plan-tools select { font: inherit; }
-.plan-tools input[type="number"] { font: inherit; width: 66px; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
+.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
 .plan-tools input[type="checkbox"] { accent-color: var(--ink); }
-.plan-buttons { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; }
-.plan-message { flex-basis: 100%; margin: 0; color: var(--green); min-height: 1.3em; }
+.plan-buttons { display: inline-flex; align-items: baseline; gap: 4px 18px; margin-left: auto; }
+/* Auto-fill is the one main action; the rest wait in "More". */
+.main-button { font: inherit; font-weight: 600; padding: 4px 12px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
+.main-button:hover { opacity: 0.88; }
+.plan-more { position: relative; }
+#plan-more-button { text-decoration: none; }
+.plan-more-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 4px 0;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.plan-more-menu .text-button { padding: 7px 16px; text-align: left; text-decoration: none; white-space: nowrap; }
+.plan-more-menu .text-button:hover, .plan-more-menu .text-button:focus-visible { text-decoration: underline; }
+.plan-tools.show-more .plan-more-menu { display: flex; }
+.plan-message { flex-basis: 100%; margin: 0; color: var(--green); }
+.plan-message:empty { display: none; }
 
 .plan-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
 .plan-reqs { overflow-y: auto; padding: 10px 20px 40px 28px; border-right: 1px solid var(--dots); font-size: 0.9rem; }
@@ -809,6 +831,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-section[open] > summary h3::before { content: "▾ "; }
 .req-section h3 { margin: 6px 0 4px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); font-family: var(--display); font-size: 1rem; font-weight: 800; }
 .req-credit { margin: 4px 0 8px; padding: 8px 10px 4px; border: 1px solid var(--dots); }
+.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; margin: 4px 0 6px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--dots); white-space: nowrap; }
+.req-credit.one-line .credit-label { color: var(--muted); }
+.req-credit.one-line .credit-shown { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .req-credit h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 .credit-lines { margin: 0 0 6px; padding-left: 16px; }
 .credit-button { font: inherit; font-weight: 600; padding: 4px 10px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
@@ -827,6 +852,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-thread:hover::before { border-left: 2px solid var(--ink); }
 .req-head { color: var(--muted); }
 .req-progress { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--green); }
+.req-progress { color: var(--muted); }
+.req-progress.is-done { color: var(--green); font-weight: 700; }
+.req-progress.is-planned { color: var(--blue); font-weight: 700; }
 .req-course { cursor: grab; }
 .req-code { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
 .req-done { color: var(--green); font-size: 0.85rem; }
@@ -878,25 +906,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 @media (max-width: 800px) {
   .plan-tools { position: relative; padding: 6px 16px; gap: 4px 16px; }
-  .plan-phone-bar { display: flex; gap: 20px; flex-basis: 100%; }
-  #plan-more-button { margin-left: auto; padding: 0 6px; font-size: 1.2rem; line-height: 1; text-decoration: none; }
-  .plan-settings { display: none; flex-basis: 100%; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
+  .plan-phone-bar { display: flex; gap: 20px; align-items: baseline; }
+  .plan-settings { display: none; flex-basis: 100%; order: 3; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
   .plan-tools.show-settings .plan-settings { display: flex; }
-  .plan-buttons {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 16px;
-    z-index: 20;
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: 4px 0;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-  }
-  .plan-buttons .text-button { padding: 8px 16px; text-align: left; }
-  .plan-tools.show-more .plan-buttons { display: flex; }
+  .plan-buttons { order: 2; }
+  .plan-message { order: 4; }
   .plan-message:empty { display: none; }
   .plan-body { display: block; overflow-y: auto; }
   .plan-reqs { border-right: 0; padding: 8px 16px; }
@@ -978,6 +992,15 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .panel details.how summary { cursor: pointer; color: var(--muted); }
 details.explore > summary { cursor: pointer; }
 details.explore > summary h3 { display: inline; }
+/* Folded sections: one line each, with a count, until opened. */
+details.fold { margin: 0; padding: 6px 0; border-top: 1px solid var(--dots); }
+details.fold[open] { padding-bottom: 10px; }
+details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; width: 0.8em; color: var(--muted); }
+details.fold[open] > summary::before { content: "▾"; }
+details.fold > summary h3 { margin: 0; font-size: 1rem; }
+.fold-count { min-width: 1.4em; padding: 0 6px; border-radius: 9px; background: var(--dots); font-size: 0.8rem; text-align: center; }
 .across-body { overflow-x: auto; }
 table.across { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 0.92em; }
 table.across th, table.across td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--dots); vertical-align: top; }
@@ -1096,25 +1119,30 @@ table.across .others { color: var(--muted); font-weight: normal; }
     <section class="plan-area" id="plan-area" aria-label="Term-by-term plan" hidden>
       <h2 class="visually-hidden">Term-by-term plan</h2>
       <div class="plan-tools" id="plan-tools">
-        <!-- On phones the settings and the five buttons fold away behind
-             these two, so the grid starts near the top (app.js, section 8). -->
+        <!-- On phones the settings fold away behind "Settings", so the grid
+             starts near the top (map-panel.js). On every screen, Auto-fill is
+             the one main button and the rest are in the "More" menu. -->
         <div class="plan-phone-bar">
           <button type="button" class="text-button" id="plan-settings-button" aria-expanded="false" aria-controls="plan-settings">Settings</button>
-          <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-buttons" aria-label="More plan actions">⋯</button>
         </div>
         <div class="plan-settings" id="plan-settings">
           <label>First <span class="term-one">quarter</span> at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
-          <label><input type="checkbox" id="plan-transfer"> transfer student (start in year 3)</label>
-          <label><input type="checkbox" id="plan-summer"> plan summer <span class="term-word">quarters</span></label>
+          <label title="A transfer student starts in year 3"><input type="checkbox" id="plan-transfer"> transfer student</label>
+          <label><input type="checkbox" id="plan-summer"> summer <span class="term-word">quarters</span></label>
           <label>up to <input type="number" id="plan-cap" min="4" max="30"> <span class="unit-word">units</span> a <span class="term-one">quarter</span></label>
         </div>
         <span class="plan-buttons" id="plan-buttons">
-          <button type="button" class="text-button" id="plan-import">Read my transcript</button>
-          <button type="button" class="text-button" id="plan-autofill">Auto-fill the rest</button>
-          <button type="button" class="text-button" id="plan-share">Copy share link</button>
-          <button type="button" class="text-button" id="plan-download">Download (.csv)</button>
-          <button type="button" class="text-button" id="plan-print">Print or save as PDF</button>
-          <button type="button" class="text-button" id="plan-clear">Clear plan</button>
+          <button type="button" class="main-button" id="plan-autofill">Auto-fill the rest</button>
+          <span class="plan-more">
+            <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-more-menu">More ▾</button>
+            <span class="plan-more-menu" id="plan-more-menu">
+              <button type="button" class="text-button" id="plan-import">Read my transcript</button>
+              <button type="button" class="text-button" id="plan-share">Copy share link</button>
+              <button type="button" class="text-button" id="plan-download">Download (.csv)</button>
+              <button type="button" class="text-button" id="plan-print">Print or save as PDF</button>
+              <button type="button" class="text-button" id="plan-clear">Clear plan</button>
+            </span>
+          </span>
         </span>
         <p class="plan-message" id="plan-message" aria-live="polite"></p>
       </div>
@@ -4092,8 +4120,9 @@ el.stage.addEventListener("click", function (event) {
   button.textContent = howToReadOpen ? "Hide the key" : "How to read this";
 });
 
-// On phones the Plan view's settings and its five buttons fold behind
-// "Settings" and "⋯". Each button opens its own part and closes the other.
+// On phones the Plan view's settings fold behind "Settings". On every
+// screen, the less-used plan actions are in the "More" menu. Each button
+// opens its own part and closes the other.
 const planTools = document.getElementById("plan-tools");
 function foldPlanTools(part) {
   for (const name of ["settings", "more"]) {
@@ -4104,9 +4133,18 @@ function foldPlanTools(part) {
 }
 document.getElementById("plan-settings-button").addEventListener("click", function () { foldPlanTools("settings"); });
 document.getElementById("plan-more-button").addEventListener("click", function () { foldPlanTools("more"); });
-// Picking one of the five closes the menu again.
-document.getElementById("plan-buttons").addEventListener("click", function (event) {
-  if (event.target.closest("button") && planTools.classList.contains("show-more")) foldPlanTools(null);
+// Picking an action closes the menu again; so does a click elsewhere or esc.
+document.getElementById("plan-more-menu").addEventListener("click", function (event) {
+  if (event.target.closest("button")) foldPlanTools(null);
+});
+document.addEventListener("click", function (event) {
+  if (planTools.classList.contains("show-more") && !event.target.closest(".plan-more")) foldPlanTools(null);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && planTools.classList.contains("show-more")) {
+    foldPlanTools(null);
+    document.getElementById("plan-more-button").focus();
+  }
 });
 
 /*
@@ -4195,6 +4233,7 @@ const creditEl = {
 };
 
 function openCreditBox() {
+  try { localStorage.setItem("stepwise.creditSeen", "yes"); } catch (e) { /* the box still opens */ }
   creditEl.filter.value = "";      // each time, the whole list
   fillCreditBox();
   creditEl.box.showModal();
@@ -5152,6 +5191,18 @@ function progressText(p) {
   return p.have + "/" + p.need + (p.have > p.done ? " done or planned" : " done");
 }
 
+// The same, short, for the requirement list: a check mark (green when done,
+// blue when planned) or "1/3"; the words are kept for screen readers and
+// as the tooltip.
+function progressHtml(p) {
+  const words = progressText(p);
+  if (!words) return "";
+  const shown = p.have >= p.need ? "✓" : p.have + "/" + p.need;
+  const kind = p.have >= p.need ? (p.done >= p.need ? " is-done" : " is-planned") : "";
+  return '<span class="req-progress' + kind + '" title="' + escapeHtml(words) + '"><span aria-hidden="true">' + shown +
+         '</span><span class="visually-hidden">' + escapeHtml(words) + "</span></span>";
+}
+
 // A requirement tree as nested lists, each course clickable to add it.
 function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "text") {
@@ -5207,7 +5258,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   return '<li class="req-group' + (collapsed ? " collapsed" : "") + '">' +
          '<button type="button" class="req-toggle" data-req-toggle="' + escapeHtml(key) + '" aria-expanded="' + !collapsed + '">' +
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
-         (showProgress && progressText(p) ? ' <span class="req-progress">· ' + progressText(p) + "</span>" : "") +
+         (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
          (collapsed ? ' <span class="req-hidden">· ' + count + (count === 1 ? " course" : " courses") + "</span>" : "") +
          "</button>" + slotButton +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
@@ -5331,7 +5382,7 @@ function drawRequirementAreas() {
   }
   planEl.reqs.innerHTML = creditSummaryHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
-    escapeHtml(a.title) + ' <span class="req-progress">' + progressText(a.progress) + "</span></h3></summary>" +
+    escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
     a.body + reportLinkHtml(graph.major.name, a.title) + "</details>").join("");
 }
 
@@ -5343,22 +5394,33 @@ function outsideCourses() {
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }
 
-// "Your credit": what's counted already, and the way to add more.
+// "Your credit": what's counted already, and the way to add more. The full
+// box with its invitation shows until the reader has opened the credit
+// list once (creditSeen()); then it's one line, so the requirements start
+// near the top.
 function creditSummaryHtml() {
-  const lines = [];
+  const items = [];
   for (const exam of Object.keys(credit.ap)) {
     const row = apRow(exam, credit.ap[exam]);
-    lines.push("<li>AP " + escapeHtml(exam) + " (" + credit.ap[exam] + ")" +
-               (row && row.equivalents.length ? ': <span class="req-done">' + escapeHtml(row.equivalents.join(", ")) + "</span>" : "") + "</li>");
+    items.push({ text: "AP " + exam + " (" + credit.ap[exam] + ")",
+                 counts: row && row.equivalents.length ? row.equivalents.join(", ") : "" });
   }
-  if (credit.transfer.length) {
-    lines.push('<li>College credit: <span class="req-done">' + escapeHtml(credit.transfer.join(", ")) + "</span></li>");
+  if (credit.transfer.length) items.push({ text: "College credit", counts: credit.transfer.join(", ") });
+  if (!items.length && !creditSeen()) {
+    return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
+           '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>' +
+           '<p><button type="button" class="credit-button" data-open-credit>Check off AP exams and college credit</button></p></section>';
   }
-  return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
-         (lines.length ? '<ul class="credit-lines">' + lines.join("") + "</ul>"
-                       : '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>') +
-         '<p><button type="button" class="credit-button" data-open-credit>' +
-         (lines.length ? "Change your credit" : "Check off AP exams and college credit") + "</button></p></section>";
+  const full = items.map(i => i.text + (i.counts ? ": " + i.counts : "")).join("\n");
+  const shown = items.length ? items.map(i => escapeHtml(i.text)).join(", ") : "none";
+  return '<p class="req-credit one-line"' + (full ? ' title="' + escapeHtml(full) + '"' : "") + ">" +
+         '<span class="credit-label">AP and college credit:</span> <span class="credit-shown">' + shown + "</span> · " +
+         '<button type="button" class="text-button" data-open-credit>' + (items.length ? "change" : "add") + "</button></p>";
+}
+
+// Whether this reader has opened the credit list before (kept in the browser).
+function creditSeen() {
+  try { return localStorage.getItem("stepwise.creditSeen") === "yes"; } catch (e) { return false; }
 }
 
 // One area open at a time: opening a fold closes the others.
@@ -7910,12 +7972,21 @@ function optionsNotNeeded() {
 
 const NEXT_SHOWN = 8;
 
+// A section folded to its one-line heading, with a count beside it. The
+// panel is redrawn after every change to the plan, so the sections the
+// reader opened stay open (openFolds).
+const openFolds = new Set();
+function foldStart(id, title, count) {
+  return '<details class="explore fold" id="' + id + '"' + (openFolds.has(id) ? " open" : "") + "><summary><h3>" +
+         escapeHtml(title) + "</h3>" + (count ? ' <span class="fold-count">' + count + "</span>" : "") + "</summary>";
+}
+
 function nextTermHtml() {
   if (!graph || !graph.nodes.length) return "";
   const term = nextTerm();
   const list = nextTermCourses(term);
-  let html = '<section class="explore" id="explore-next"><h3>You can take in ' + escapeHtml(term.name) + "</h3>";
-  if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></section>";
+  let html = foldStart("explore-next", "You can take in " + term.name, list.length);
+  if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></details>";
   html += "<ul class=\"course-list\">" + list.slice(0, NEXT_SHOWN).map(function (n) {
     const where = plan.placed[n.id] ? ' <span class="note">in your plan, ' + escapeHtml(slotName(plan.placed[n.id])) + "</span>" : "";
     return '<li><button type="button" class="link-button" data-explore-course="' + escapeHtml(n.id) + '">' +
@@ -7923,7 +7994,7 @@ function nextTermHtml() {
   }).join("") + "</ul>";
   if (list.length > NEXT_SHOWN) html += '<p class="note">and ' + (list.length - NEXT_SHOWN) + " more.</p>";
   html += '<p class="note">From what you\'ve taken, have credit for or planned before then, and when each course is usually offered. Check the Schedule of Classes.</p>';
-  return html + "</section>";
+  return html + "</details>";
 }
 
 // ===========================================================================
@@ -8059,19 +8130,19 @@ function sharedHtml() {
   if (programs.length < 2) {
     // One program: say that a minor or a second major can go beside it.
     const title = majors.some(m => m.kind === "minor") ? "Add a minor or second major" : "Add a second major";
-    return '<section class="explore" id="explore-add"><h3>' + title + "</h3>" +
+    return foldStart("explore-add", title) +
            "<p>Plan two programs together: the plan shows the courses they share and fills both.</p>" +
-           '<button type="button" class="link-button" data-explore-focus>Choose another program</button></section>';
+           '<button type="button" class="link-button" data-explore-focus>Choose another program</button></details>';
   }
   const shared = graph.nodes.filter(n => n.programs && n.programs.length > 1 &&
                                          (plan.placed[n.id] || isDone(n.id))).map(n => n.id).sort();
-  let html = '<section class="explore" id="explore-shared"><h3>Shared by your programs</h3>';
-  if (!shared.length) return html + "<p>No course in your plan counts toward more than one of them.</p></section>";
+  let html = foldStart("explore-shared", "Shared by your programs", shared.length);
+  if (!shared.length) return html + "<p>No course in your plan counts toward more than one of them.</p></details>";
   html += "<p>" + shared.length + (shared.length === 1 ? " course counts" : " courses count") +
           " toward more than one program: " + shared.map(escapeHtml).join(", ") + ".</p>";
   html += '<p class="note">The plan counts them in each program. Campuses and departments limit how many courses a major ' +
           "and a minor (or two majors) may share; check the catalog or ask your advisor.</p>";
-  return html + "</section>";
+  return html + "</details>";
 }
 
 // ===========================================================================
@@ -8166,7 +8237,7 @@ function closePrograms(index) {
 
 function closeHtml() {
   if (window.EMBEDDED) return "";
-  return '<section class="explore" id="explore-close" hidden></section>';
+  return foldStart("explore-close", "You're close to").replace("<details", "<details hidden") + "</details>";
 }
 
 function fillClose(index) {
@@ -8175,16 +8246,19 @@ function fillClose(index) {
   const rows = closePrograms(index);
   if (!rows.length) return;
   const entry = program => majors.find(m => m.file === program.file);
-  box.innerHTML = "<h3>You're close to</h3><ul class=\"program-list\">" + rows.map(function (r) {
+  box.querySelector(".fold-count") || box.querySelector("summary").insertAdjacentHTML("beforeend", ' <span class="fold-count"></span>');
+  box.querySelector(".fold-count").textContent = rows.length;
+  box.querySelectorAll("summary ~ *").forEach(e => e.remove());
+  box.insertAdjacentHTML("beforeend", "<ul class=\"program-list\">" + rows.map(function (r) {
     const name = displayName(r.program.name);
     const left = r.left.length + " more: " + r.left.map(escapeHtml).join(", ");
     const more = r.program.text ? '; plus rules written in words' : "";
     return "<li><strong>" + escapeHtml(name) + "</strong> " + left + more +
            ' <button type="button" class="link-button" data-explore-add="' + escapeHtml(r.program.file) + '"' +
            (entry(r.program) ? "" : " hidden") + ">add to " + (currentView === "plan" ? "plan" : "map") + "</button></li>";
-  }).join("") + "</ul>";
-  box.innerHTML += '<p class="note">Counting the courses you\'ve taken, have credit for and planned. A course often may count ' +
-                   "toward only one program, so check the overlap rules.</p>";
+  }).join("") + "</ul>" +
+    '<p class="note">Counting the courses you\'ve taken, have credit for and planned. A course often may count ' +
+    "toward only one program, so check the overlap rules.</p>");
   box.hidden = false;
 }
 
@@ -8192,11 +8266,11 @@ function compareHtml() {
   if (window.EMBEDDED || !majors.length) return "";
   const options = majors.filter(m => m.kind === "major" || m.kind === "minor")
     .map(m => '<option value="' + escapeHtml(displayName(m.name)) + '">').join("");
-  return '<section class="explore" id="explore-compare"><h3>Thinking of switching?</h3>' +
+  return foldStart("explore-compare", "Thinking of switching?") +
          '<form class="compare-form" id="compare-form"><label for="compare-input">Compare with</label> ' +
          '<input id="compare-input" list="compare-options" autocomplete="off" placeholder="another ' +
          escapeHtml(campusDetails().program) + '…"><datalist id="compare-options">' + options + "</datalist> " +
-         '<button type="submit" class="text-button">compare</button></form><div id="compare-result"></div></section>';
+         '<button type="submit" class="text-button">compare</button></form><div id="compare-result"></div></details>';
 }
 
 // Courses a term at this plan's pace: the planned courses over the terms they fill.
@@ -8252,6 +8326,11 @@ function exploreHtml(view) {
 function fillExplore() {
   const panel = document.getElementById("panel-body");
   if (!panel || !panel.querySelector(".explore")) return;
+  panel.querySelectorAll("details.fold").forEach(function (box) {
+    box.addEventListener("toggle", function () {
+      if (box.open) openFolds.add(box.id); else openFolds.delete(box.id);
+    });
+  });
   panel.querySelectorAll("[data-explore-course]").forEach(function (button) {
     button.addEventListener("click", function () {
       const code = button.dataset.exploreCourse;
@@ -8379,15 +8458,18 @@ function searchWords(text) {
 }
 
 // The table: one row per campus, in CAMPUSES order. `here` marks this campus.
-function acrossTableHtml(matches, here) {
+// `narrow`: in the side panel, without the lower/upper column (the front
+// page has the room for it).
+function acrossTableHtml(matches, here, narrow) {
   const found = CAMPUSES.filter(c => matches[c.id]);
   if (!found.length) return '<p class="note">No program by that name at any UC on this site.</p>';
   let html = '<table class="across"><thead><tr><th scope="col">Campus</th><th scope="col">Program</th>' +
-             '<th scope="col">Courses</th><th scope="col">Lower / upper</th><th scope="col">Units</th></tr></thead><tbody>';
+             '<th scope="col">Courses</th>' + (narrow ? "" : '<th scope="col">Lower / upper</th>') +
+             '<th scope="col">Units</th></tr></thead><tbody>';
   for (const campus of CAMPUSES) {
     const match = matches[campus.id];
     if (!match) {
-      html += '<tr class="none"><th scope="row">' + escapeHtml(campus.short) + '</th><td colspan="4">No match</td></tr>';
+      html += '<tr class="none"><th scope="row">' + escapeHtml(campus.short) + '</th><td colspan="' + (narrow ? 3 : 4) + '">No match</td></tr>';
       continue;
     }
     const row = match.row;
@@ -8399,7 +8481,7 @@ function acrossTableHtml(matches, here) {
             '<td><a href="' + escapeHtml(href) + '">' + escapeHtml(row.name) + "</a>" +
             (match.others.length ? '<span class="others" title="' + escapeHtml(match.others.sort().join("\n")) +
               '"> (+' + match.others.length + " related)</span>" : "") + "</td>" +
-            "<td>" + row.courses + "</td><td>" + row.lower + " / " + row.upper + "</td>" +
+            "<td>" + row.courses + "</td>" + (narrow ? "" : "<td>" + row.lower + " / " + row.upper + "</td>") +
             "<td>" + row.units + " " + escapeHtml(semester ? "semester " + unitWord : unitWord) + "</td></tr>";
   }
   html += "</tbody></table>";
@@ -8412,14 +8494,15 @@ function acrossTableHtml(matches, here) {
 // In a program's summary: a folded section that fills when opened.
 function acrossHtml() {
   if (window.EMBEDDED || !currentPrograms.length) return "";
-  return '<details class="explore" id="explore-across"><summary><h3>At other UCs</h3></summary>' +
+  return foldStart("explore-across", "At other UCs") +
          '<div class="across-body"><p class="note">Loading…</p></div></details>';
 }
 
 function fillAcross() {
   const box = document.getElementById("explore-across");
   if (!box) return;
-  box.addEventListener("toggle", function () {
+  // Filled when opened, or at once when the reader left it open.
+  const fill = function () {
     if (!box.open || box.dataset.filled) return;
     box.dataset.filled = "yes";
     loadCampusTable().then(function (table) {
@@ -8429,10 +8512,12 @@ function fillAcross() {
         const parts = nameParts(program.name);
         const matches = matchAcross(table, parts.words, { kind: program.kind, degree: parts.degree });
         return (currentPrograms.length > 1 ? "<h4>" + escapeHtml(displayName(program.name)) + "</h4>" : "") +
-               acrossTableHtml(matches, CAMPUS);
+               acrossTableHtml(matches, CAMPUS, true);
       }).join("");
     });
-  });
+  };
+  box.addEventListener("toggle", fill);
+  fill();
 }
 
 // On the campus screen: search one major at every UC.
