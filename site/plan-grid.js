@@ -1,0 +1,322 @@
+/*
+  plan-grid.js: the grid, the panel beside the plan, opening, redrawing and settings.
+
+  Part of the Plan view (planner.js), cut into files by section (the section numbers are
+  the Plan view (planner.js)'s). All the site's scripts share one set of names, so a function
+  here can call one in any other file; only code that runs while the
+  page loads must use names from this file or from files loaded before it
+  (index.html lists them in order).
+*/
+
+// ===========================================================================
+// 5. The grid
+// ===========================================================================
+
+function drawGrid() {
+  const quarters = QUARTERS.filter(q => q.key !== "U" || plan.summer);
+  const now = currentQuarterName(new Date());
+  let html = '<table class="plan-table"><thead><tr><th><span class="visually-hidden">Year</span></th>' +
+             quarters.map(q => "<th>" + q.name + "</th>").join("") + "</tr></thead><tbody>";
+  for (let year = plan.firstYear; year < plan.firstYear + plan.years; year++) {
+    html += '<tr><th class="plan-year">' + escapeHtml(yearName(year)) + "</th>";
+    for (const q of quarters) {
+      const slotId = year + "-" + q.key;
+      const codes = Object.keys(plan.placed).filter(c => plan.placed[c] === slotId).sort(bySortKey);
+      const slots = (plan.electives || []).filter(e => e.slot === slotId);
+      const units = quarterUnits(slotId);
+      const isNow = slotName(slotId) === now;
+      html += '<td class="plan-cell' + (units > plan.cap ? " over" : "") + (isNow ? " now" : "") + '" data-plan-slot="' + slotId + '">' +
+              '<span class="cell-name">' + escapeHtml(slotName(slotId)) + "</span>" +
+              (isNow ? '<span class="cell-now">This ' + TERM_WORD + '</span>' : "") +
+              codes.map(chipHtml).join("") + slots.map(electiveChipHtml).join("") +
+              (units ? '<span class="cell-units">' + units + " units</span>" : "") + "</td>";
+    }
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  html += '<p class="plan-years"><button type="button" class="text-button" data-plan-years="1">add a year</button>' +
+          (plan.years > 1 ? ' <button type="button" class="text-button" data-plan-years="-1">remove the last year</button>' : "") + "</p>";
+  planEl.grid.innerHTML = html;
+}
+
+function chipHtml(code) {
+  const problems = missingPrereqs(code);
+  const classes = ["chip"];
+  if (problems.length) classes.push("warn");
+  if (code === planSelected) classes.push("selected");
+  // A faint "?" when nobody says which quarters it's offered (assumed F/W/S).
+  const assumed = !courseInfo(code).offered.length && !plan.grades[code];
+  if (assumed) classes.push("assumed");
+  const hover = problems.length ? "Needs first: " + problems.join("; ")
+              : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
+              : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
+  return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
+         '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
+         '<span class="chip-code">' + (problems.length ? "! " : "") + escapeHtml(code) + (assumed ? '<span class="chip-assumed">?</span>' : "") + "</span>" +
+         '<span class="chip-units">' + (plan.grades[code] ? '<span class="chip-grade">' + escapeHtml(plan.grades[code]) + "</span> " : "") +
+         unitsOf(code) + "</span></button>";
+}
+
+function electiveChipHtml(slot) {
+  return '<button type="button" class="chip elective-slot' + (slot.id === planSelected ? " selected" : "") +
+         '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) + '">' +
+         '<span class="chip-code">' + escapeHtml(slotTitle(slot)) + "</span>" +
+         '<span class="chip-units">' + slotUnits(slot) + "</span></button>";
+}
+
+// ===========================================================================
+// 6. The panel beside the plan (kept slim)
+// ===========================================================================
+
+/*
+  Only what's needed right now: name, units, when it's usually offered,
+  where it's planned. Prerequisites appear only when they're NOT met where
+  the course is planned.
+*/
+function showPlanCourse(code) {
+  planSelected = code;
+  const info = courseInfo(code);
+  const range = unitRange(code);
+  let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
+  html += "<h2>" + escapeHtml(code) + "</h2>";
+  html += '<p class="course-title">' + escapeHtml(info.title || "") + "</p>";
+  if (range[0] !== range[1]) {
+    const options = [];
+    for (let u = range[0]; u <= range[1]; u++) {
+      options.push('<option value="' + u + '"' + (unitsOf(code) === u ? " selected" : "") + ">" + u + "</option>");
+    }
+    html += '<p class="facts"><label>Units <select data-plan-units="' + escapeHtml(code) + '">' + options.join("") + "</select></label> (variable, " + range[0] + "–" + range[1] + ")</p>";
+  } else {
+    html += '<p class="facts">' + unitsOf(code) + " units</p>";
+  }
+  html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+
+  if (isDone(code)) {
+    html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
+  }
+  if (plan.placed[code]) {
+    html += "<p>Planned for <strong>" + escapeHtml(slotName(plan.placed[code])) + "</strong>.</p>";
+    const problems = missingPrereqs(code);
+    if (problems.length) {
+      html += '<h3><span class="needs-key">Needs first</span></h3><ul>' +
+              problems.map(p => "<li>" + escapeHtml(p) + "</li>").join("") + "</ul>";
+      html += '<p class="note">Already have one of these from an AP exam or another college? ' +
+              '<button type="button" class="text-button" data-open-credit>Add your credit</button> and it counts.</p>';
+      if (info.requires && courseInfo(code).requires) {
+        html += '<p class="catalog-text">Catalog wording: "' + escapeHtml((nodesById[code] || {}).prereq_text || "") + '"</p>';
+      }
+    }
+    html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-move="-1">earlier</button> · ' +
+            '<button type="button" class="text-button" data-plan-move="1">later</button> · ' +
+            '<button type="button" class="text-button" data-plan-remove>remove from plan</button></p>';
+  } else if (!isDone(code)) {
+    html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add to plan</button></p>';
+  }
+  html += "<p>" + catalogLinkFor(code, info.url) + "</p>";
+  if (typeof gradeHtml === "function") html += gradeHtml(code);
+  setPanel(html, code + "  " + (info.title || ""));
+  openSheet();
+  drawGrid();
+}
+
+// An elective slot: pick the actual course from its list.
+function showElectiveSlot(id) {
+  planSelected = id;
+  const slot = plan.electives.find(e => e.id === id);
+  const node = nodeForKey(slot.key);
+  let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
+  html += "<h2>" + escapeHtml(slotTitle(slot)) + "</h2>";
+  html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + " · " + slotUnits(slot) +
+          (slot.repeat ? " units</p>" : " units assumed</p>");
+  if (slot.repeat) {
+    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
+            " asks for it more than once.</p>";
+  } else if (node && node.items) {
+    const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
+                                           (nodesById[i.code] || {}).status !== "inactive");
+    html += "<p>Choose the course for this slot:</p><ul class=\"pick-list\">" + options.map(i =>
+      '<li><button type="button" class="text-button" data-plan-fill="' + escapeHtml(i.code) + '">' + escapeHtml(i.code) +
+      "</button> " + escapeHtml((nodesById[i.code] || {}).title || "") + "</li>").join("") + "</ul>";
+  }
+  html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-move="-1">earlier</button> · ' +
+          '<button type="button" class="text-button" data-plan-move="1">later</button> · ' +
+          '<button type="button" class="text-button" data-plan-remove>remove this slot</button></p>';
+  setPanel(html, slotTitle(slot));
+  openSheet();
+  drawGrid();
+}
+
+function showPlanSummary() {
+  planSelected = null;
+  let total = 0;
+  for (const code of Object.keys(plan.placed)) total += unitsOf(code);
+  total += (plan.electives || []).reduce((sum, e) => sum + slotUnits(e), 0);
+  const flagged = Object.keys(plan.placed).filter(c => missingPrereqs(c).length);
+  let html = "<h2>Your plan</h2>";
+  html += '<p class="facts">' + escapeHtml(graph.major.name) + "</p>";
+  html += "<p>" + Object.keys(plan.placed).length + " courses and " + (plan.electives || []).length +
+          " elective slots planned, " + total + " units.</p>";
+  if (flagged.length) {
+    html += '<p class="flag">' + flagged.length + (flagged.length === 1 ? " course is" : " courses are") +
+            " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +
+            flagged.map(escapeHtml).join(", ") + ".</p>";
+  }
+  html += "<p>Click a course on the left to add it. It goes in the first " + TERM_WORD + " after its prerequisites, " +
+          "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
+  html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
+          (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
+          "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + " and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
+  if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
+  html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p>';
+  setPanel(html, "Your plan");
+  drawGrid();
+}
+
+// ===========================================================================
+// 7. Opening, redrawing, settings
+// ===========================================================================
+
+// Called by app.js when the Plan view opens. `shared` is a plan from a link.
+function openPlan(shared) {
+  if (shared) {
+    const incoming = unpackPlan(shared);
+    if (incoming) {
+      const hasOwn = Object.keys(plan.placed).length > 0;
+      if (!hasOwn || window.confirm("Replace your saved plan with the one in this link?")) {
+        plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades });
+        savePlan();
+      }
+    }
+    history.replaceState(null, "", planHashFor(currentPrograms));
+  }
+  planEl.autofill.hidden = onlyDepartmentMaps();
+  refreshPlan();
+  showPlanSummary();
+}
+
+function refreshPlan() {
+  if (!graph || currentView !== "plan") return;
+  // "First quarter at UCSB": the last eight Falls and the next one.
+  const thisFall = defaultStartYear();
+  const years = [];
+  for (let y = Math.min(plan.startYear, thisFall - 8); y <= Math.max(plan.startYear, thisFall + 1); y++) years.push(y);
+  planEl.start.innerHTML = years.map(y => '<option value="' + y + '">' + y + "</option>").join("");
+  planEl.start.value = plan.startYear;
+  planEl.transfer.checked = plan.firstYear === 3;
+  planEl.summer.checked = plan.summer;
+  planEl.cap.value = plan.cap;
+  drawRequirements();
+  drawGrid();
+  if (planSelected) {
+    if ((plan.electives || []).some(e => e.id === planSelected)) showElectiveSlot(planSelected);
+    else if (plan.placed[planSelected] || nodesById[planSelected]) showPlanCourse(planSelected);
+    else showPlanSummary();
+  } else {
+    // Redrawn every time, from the same missingPrereqs that draws the "!"
+    // marks, so the summary's warning can't go stale.
+    showPlanSummary();
+  }
+}
+
+function planChanged() {
+  savePlan();
+  refreshPlan();
+}
+
+/*
+  After credit, grades or a transcript change what's done: take out the
+  courses auto-fill placed that are now done, or no longer needed (CMPSC 8
+  once CMPSC 16 is passed). Courses the student chose, moved or graded
+  stay. Returns how many were removed.
+*/
+function pruneCovered() {
+  if (!graph) return 0;
+  doneChanged();
+  const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  let removed = 0;
+  for (const code of Object.keys(plan.placed)) {
+    if (!(plan.auto || {})[code] || plan.grades[code]) continue;
+    const node = nodesById[code];
+    const unneeded = node && !node.in_major && !needed.has(code);
+    if (isDone(code) || unneeded) {
+      delete plan.placed[code];
+      delete plan.auto[code];
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
+/*
+  After a transcript is read in: everything planned that isn't from the
+  transcript is placed again, after the last quarter on it, so there's no
+  gap and nothing sits before what it needs. Courses the student chose are
+  kept (just moved); auto-fill's picks are dropped and auto-fill runs again.
+*/
+function rebuildAfterTranscript(fromTranscript) {
+  const chosen = [];
+  let hadAuto = false;
+  for (const code of Object.keys(plan.placed)) {
+    if (fromTranscript.has(code) || plan.grades[code]) continue;
+    if ((plan.auto || {})[code]) hadAuto = true; else chosen.push(code);
+    delete plan.placed[code];
+  }
+  plan.auto = {};
+  const slots = (plan.electives || []).map(e => e.key);
+  plan.electives = [];
+  for (const code of prerequisiteOrder(chosen.filter(c => nodesById[c]))) placeCourse(code);
+  for (const code of chosen.filter(c => !nodesById[c])) placeCourse(code);
+  if (hadAuto) {
+    autoFill(true);
+  } else {
+    slots.forEach(key => addElectiveSlot(key));
+  }
+}
+
+function say(text) {
+  planEl.message.textContent = text;
+}
+
+planEl.start.addEventListener("change", function () {
+  const year = parseInt(planEl.start.value, 10);
+  if (year >= 2000 && year <= 2100) plan.startYear = year;
+  planChanged();
+});
+
+// A transfer student starts in year 3, with two years to plan.
+planEl.transfer.addEventListener("change", function () {
+  const firstYear = planEl.transfer.checked ? 3 : 1;
+  const shift = firstYear - plan.firstYear;
+  // Keep courses in the same position relative to the start.
+  for (const code of Object.keys(plan.placed)) {
+    const [year, q] = plan.placed[code].split("-");
+    plan.placed[code] = (Number(year) + shift) + "-" + q;
+  }
+  for (const slot of plan.electives || []) {
+    const [year, q] = slot.slot.split("-");
+    slot.slot = (Number(year) + shift) + "-" + q;
+  }
+  plan.firstYear = firstYear;
+  plan.years = Math.max(firstYear === 3 ? 2 : 4, plan.years);
+  if (firstYear === 3) say("Transfer plan: years 3 and 4. Add your community college courses in Credit so their prerequisites count as met.");
+  planChanged();
+});
+
+planEl.summer.addEventListener("change", function () {
+  plan.summer = planEl.summer.checked;
+  if (!plan.summer) {
+    // Courses in summer quarters move to the next Fall.
+    for (const code of Object.keys(plan.placed)) {
+      const [year, q] = plan.placed[code].split("-");
+      if (q === "U") plan.placed[code] = (Number(year) + 1) + "-F";
+    }
+  }
+  planChanged();
+});
+
+planEl.cap.addEventListener("change", function () {
+  const cap = parseInt(planEl.cap.value, 10);
+  if (cap >= 4 && cap <= 30) plan.cap = cap;
+  planChanged();
+});
+

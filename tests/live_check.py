@@ -5,8 +5,9 @@ live_check.py: check the live site after a publish.
     python tests/live_check.py https://example.org/  (another address)
 
 The "Publish site" workflow runs this after each deploy. It:
-  1. waits until the live app.js is the same as site/app.js here (GitHub
-     Pages can take a minute or two to serve a new deploy), at most 10 minutes;
+  1. waits until every script that site/index.html loads is the same live
+     as here (GitHub Pages can take a minute or two to serve a new deploy),
+     at most 10 minutes;
   2. opens the first example major of every ready campus and checks that the
      map draws and that the page shows no script error.
 It fails (exit code 1) if either step fails, so a broken deploy shows up as a
@@ -14,7 +15,7 @@ red run, not as a report from a user.
 """
 
 import hashlib
-import json
+import re
 import sys
 import time
 import urllib.request
@@ -31,22 +32,39 @@ def fetch(url):
         return response.read()
 
 
+def local_scripts():
+    """The scripts site/index.html loads, by name."""
+    with open("site/index.html", encoding="utf-8") as f:
+        return re.findall(r'<script src="([\w-]+\.js)"></script>', f.read())
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
 def wait_for_new_version(base):
-    """Wait until the live app.js matches this checkout's site/app.js."""
-    with open("site/app.js", "rb") as f:
-        wanted = hashlib.sha256(f.read()).hexdigest()
+    """Wait until every live script matches this checkout's copy."""
+    wanted = {}
+    for name in local_scripts():
+        with open("site/" + name, "rb") as f:
+            wanted[name] = sha(f.read())
     deadline = time.time() + WAIT_SECONDS
     while True:
-        try:
-            # A query string gets past caches that still hold the old file.
-            live = hashlib.sha256(fetch(base + "app.js?check=" + str(int(time.time())))).hexdigest()
-            if live == wanted:
-                return True
-        except Exception as error:      # a network error: try again
-            print("  fetch failed: %s" % error)
+        old = []
+        for name in wanted:
+            try:
+                # A query string gets past caches that still hold the old file.
+                if sha(fetch(base + name + "?check=" + str(int(time.time())))) != wanted[name]:
+                    old.append(name)
+            except Exception as error:      # a network error: try again
+                old.append(name)
+                print("  fetch of %s failed: %s" % (name, error))
+        if not old:
+            return True
         if time.time() > deadline:
+            print("  still old: " + ", ".join(old))
             return False
-        print("  live app.js is not the new one yet; waiting 30 s")
+        print("  live %s not the new one yet; waiting 30 s" % ", ".join(old))
         time.sleep(30)
 
 
@@ -58,7 +76,7 @@ def main():
 
     print("Waiting for the new version at " + base)
     if not wait_for_new_version(base):
-        print("FAIL: the live app.js is still not this commit's after %d s" % WAIT_SECONDS)
+        print("FAIL: the live scripts are still not this commit's after %d s" % WAIT_SECONDS)
         return 1
 
     with sync_playwright() as p:

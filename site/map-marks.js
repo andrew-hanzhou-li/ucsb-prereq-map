@@ -1,0 +1,167 @@
+/*
+  map-marks.js: "Taken" marks on the map.
+
+  Part of the map (app.js), cut into files by section (the section numbers are
+  the map (app.js)'s). All the site's scripts share one set of names, so a function
+  here can call one in any other file; only code that runs while the
+  page loads must use names from this file or from files loaded before it
+  (index.html lists them in order).
+*/
+
+// ===========================================================================
+// 2. "Taken" marks
+// ===========================================================================
+
+function toggleTaken(code) {
+  if (taken.has(code)) taken.delete(code); else taken.add(code);
+  doneChanged();
+  saveTaken();
+  updateTakenStatus();
+  applyProgress();
+  if (selected) showDetails(selected);
+}
+
+function clearTaken() {
+  taken = new Set();
+  doneChanged();
+  saveTaken();
+  updateTakenStatus();
+  applyProgress();
+  if (selected) showDetails(selected); else showMajorSummary();
+}
+
+// A course is done if it's ticked as taken, the student has credit for it
+// from AP or another college (student.js), or it has a passing grade in the
+// plan (grades.js).
+function isDone(code) {
+  return doneDirectly(code) || impliedDone().has(code);
+}
+
+function doneDirectly(code) {
+  return [code, onlineTwin(code), onlineBase(code)].some(c => c && (taken.has(c) || hasCredit(c) || passedCourse(c)));
+}
+
+/*
+  Online twins. Many courses have an online version with "W" in the
+  subject: PSTATW 120A for PSTAT 120A, CMPSCW 8 for CMPSC 8, ENGR W 3 for
+  ENGR 3. They're the same course, so the map shows one card ("or online
+  PSTATW 120A"), and taking either counts for both.
+    onlineBase("PSTATW 120A") -> "PSTAT 120A"   (null if not a twin)
+    onlineTwin("PSTAT 120A")  -> "PSTATW 120A"  (null if it has none)
+*/
+let twinOfBase = {};
+
+function onlineBase(code) {
+  const match = String(code).match(/^(.+?)\s?W (\S+)$/);
+  if (!match) return null;
+  const base = match[1] + " " + match[2];
+  return nodesById[base] ? base : null;
+}
+
+function onlineTwin(code) {
+  return twinOfBase[code] || null;
+}
+
+function findTwins() {
+  twinOfBase = {};
+  for (const code of Object.keys(nodesById)) {
+    const base = onlineBase(code);
+    if (base) twinOfBase[base] = code;
+  }
+}
+
+/*
+  Done by implication: the required prerequisites of a course that's done.
+  If you passed ECON 10A, which needs "ECON 1 and 2", you have ECON 1 and 2
+  in some form (AP, placement, another school), so they count as done for
+  the map's "next" marks and the planner. Only prerequisites every way
+  through need ("and"), not one option of a "one of" (passing CMPSC 16
+  doesn't say which of CMPSC 8, ECE 3 or prior experience you had), and
+  not "may be taken at the same time" ones.
+  Worked out once and kept until something changes (doneChanged).
+*/
+let impliedCache = null;
+
+function impliedDone() {
+  if (impliedCache) return impliedCache;
+  impliedCache = new Set();
+  const stack = Object.keys(nodesById).filter(doneDirectly);
+  while (stack.length) {
+    const node = nodesById[stack.pop()];
+    (function walk(req) {
+      if (!req) return;
+      if (req.type === "and") return req.items.forEach(walk);
+      if (req.type !== "course" || req.concurrent || req.code === node.id) return;
+      if (!impliedCache.has(req.code) && !doneDirectly(req.code)) {
+        impliedCache.add(req.code);
+        if (nodesById[req.code]) stack.push(req.code);
+      }
+    })(node && node.requires);
+  }
+  return impliedCache;
+}
+
+// Call after taken marks, credit, grades or the programs change.
+function doneChanged() {
+  impliedCache = null;
+}
+
+/*
+  Have the prerequisites in a tree (from Part 2) been met?
+    course     met if it's done (taken, or credit for it)
+    all of     met if every part is met
+    one of     met if any part is met
+    condition  ("consent of instructor", "upper-division standing") can't be
+               checked here, so it counts as met; the panel reminds you.
+               (Except as an option in "one of": see below.)
+*/
+function isMet(node) {
+  if (!node) return true;
+  if (node.type === "course") return isDone(node.code);
+  if (node.type === "condition") return true;
+  if (node.type === "and") return node.items.every(isMet);
+  // "One of": a condition option like "or an AP exam score" can't be checked,
+  // so when there are course options, only a taken course counts.
+  const courseOptions = node.items.filter(hasCourses);
+  return (courseOptions.length ? courseOptions : node.items).some(isMet);
+}
+
+function hasCourses(node) {
+  if (!node) return false;
+  if (node.type === "course") return true;
+  if (node.type === "condition") return false;
+  return node.items.some(hasCourses);
+}
+
+// "Can take next": not taken yet, has course prerequisites, and they're all
+// met. (Courses with no course prerequisites would always qualify, which
+// isn't useful to highlight.)
+function canTakeNext(course) {
+  return !isDone(course.id) && hasCourses(course.requires) && isMet(course.requires);
+}
+
+function progressOf(code) {
+  if (isDone(code)) return "taken";
+  return canTakeNext(nodesById[code]) ? "ready" : "";
+}
+
+function applyProgress() {
+  for (const button of el.stage.querySelectorAll(".box[data-code]")) {
+    const code = button.dataset.code;
+    button.classList.remove("taken", "ready");
+    const progress = progressOf(code);
+    if (progress) button.classList.add(progress);
+    button.innerHTML = boxInnerHtml(code);
+  }
+}
+
+function updateTakenStatus() {
+  if (taken.size === 0) {
+    el.takenStatus.innerHTML = "";
+    return;
+  }
+  el.takenStatus.innerHTML = "You've marked " + taken.size + (taken.size === 1 ? " course" : " courses") +
+    ' as taken. <button type="button" class="text-button" id="clear-taken">Clear all marks</button>';
+  document.getElementById("clear-taken").addEventListener("click", clearTaken);
+}
+

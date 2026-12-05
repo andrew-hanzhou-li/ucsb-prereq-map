@@ -1,0 +1,527 @@
+/*
+  plan-requirements.js: requirements and progress in the Plan view.
+
+  Part of the Plan view (planner.js), cut into files by section (the section numbers are
+  the Plan view (planner.js)'s). All the site's scripts share one set of names, so a function
+  here can call one in any other file; only code that runs while the
+  page loads must use names from this file or from files loaded before it
+  (index.html lists them in order).
+*/
+
+// ===========================================================================
+// 4. Requirements and progress
+// ===========================================================================
+
+/*
+  Progress through a requirement, as { have, need }:
+    course           need 1; have 1 if it's done or planned
+    all of           the sum of its parts
+    choose N         need N; have = how many of its parts are complete
+                     (or planned), plus elective slots for it, up to N
+    N units from     need N units; have = units done or planned, up to N
+    text             nothing to count
+*/
+/*
+  Each course counts toward one requirement. "Two lab courses" and "five
+  electives, labs included" are two groups that share courses; counted on
+  their own, two labs would fill both and the student would look done three
+  courses early. So before counting, every course done or planned is given
+  to one group:
+    - groups are a single required course, a "choose N" list (its courses),
+      or an "N units from" list (every course inside it);
+    - the narrowest group goes first (a required course before a list of
+      40), so a course lands where it's needed most;
+    - a list takes only as many courses as it needs, leaving the rest free.
+  Each program of a double major is counted on its own: a course may count
+  toward both majors.
+  The result maps a course's place in the tree ("s1.3.0") to true, and a
+  units list's place to the courses it took.
+*/
+let activeAllocation = null;    // set while drawing, so it's worked out once
+
+function allocateCourses() {
+  const sectionsByProgram = {};
+  const labels = (graph.major.programs || []).map(p => p.label);
+  graph.major.sections.forEach(function (section, i) {
+    const program = labels.length > 1 ? (labels.find(l => section.name.startsWith(l + " — ")) || "") : "";
+    (sectionsByProgram[program] = sectionsByProgram[program] || []).push(["s" + i, section.requirement]);
+  });
+  const counted = {};
+  const countedSomewhere = new Set();
+  Object.defineProperty(counted, "somewhere", { value: countedSomewhere });   // every course counted anywhere
+  for (const sections of Object.values(sectionsByProgram)) {
+    const groups = [];
+    const oneOf = new Set();      // places of "one of" choices: their options never meet
+    // A requirement marked may_share ("the practicum may be the same course
+    // as Field Research") counts its courses without using them up.
+    // `outright`: reached only through "all of" groups. A course required
+    // outright in two places (PSTAT 120A-B in Mathematics BA's core and its
+    // statistics concentration) is taken once and counts in both.
+    function visit(node, key, share, outright) {
+      if (!node || node.optional) return;
+      share = share || !!node.may_share;
+      outright = outright !== false && node.type !== "choose" && node.type !== "units";
+      if (node.type === "choose" && node.count === 1) oneOf.add(key);
+      if (node.type === "course") {
+        if (node.code) groups.push({ kind: "course", key: key, need: 1, share: share, outright: outright,
+                                     options: [{ code: node.code, key: key }] });
+        return;
+      }
+      if (!node.items) return;
+      const kept = withoutTwins(node.items);
+      if (node.type === "units") {
+        const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
+        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
+        return;
+      }
+      if (node.type === "choose") {
+        const options = [];
+        node.items.forEach(function (item, i) {
+          if (!kept.includes(item)) return;
+          // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
+          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
+          else visit(item, key + "." + i, share, false);
+        });
+        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
+                                          limits: node.limits || [], minUnits: node.min_units || 0 });
+        return;
+      }
+      node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
+    }
+    sections.forEach(([key, requirement]) => visit(requirement, key, false));
+    groups.forEach((g, order) => { g.order = order; });
+    // (On a tie, a course required by name goes before a list that also
+    // names it: CIVENG 93 is required outright, and is also one option of a
+    // "two of" list whose other options are lists of their own.)
+    const rank = g => g.kind === "course" ? 0 : 1;
+    groups.sort((a, b) => (a.options.length - b.options.length) || (rank(a) - rank(b)) || (a.order - b.order));
+    const usedAt = {};      // course -> the places it already counts
+    const same = code => onlineBase(code) || code;     // a course and its online twin are one course
+    // Two places in different options of one "one of" choice can share a
+    // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
+    // 20D", and a student takes only one of the two.
+    function apart(a, b) {
+      const x = a.split("."), y = b.split(".");
+      let i = 0;
+      while (i < x.length && i < y.length && x[i] === y[i]) i += 1;
+      return i < x.length && i < y.length && oneOf.has(x.slice(0, i).join("."));
+    }
+    const outrightAt = new Set();
+    const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
+      apart(other, key) || (outright && outrightAt.has(other)));
+    // Each list's count so far, and how many of each limit's courses it has.
+    const state = new Map(groups.map(g => [g, { got: 0, units: 0, usedIn: (g.limits || []).map(() => 0) }]));
+    // How much a course adds to a limit: units for "up to 8 units of CS 188",
+    // else one course (or the series it stands for).
+    const measure = (limit, option) => limit.units ? unitsOf(option.code) : (option.weight || 1);
+    // A list is full at its count, or past it while a unit minimum ("six courses,
+    // 24 units") isn't met yet.
+    const full = group => state.get(group).got >= group.need && !(group.minUnits && state.get(group).units < group.minUnits);
+    const allowed = function (group, option) {
+      const { got, usedIn } = state.get(group);
+      const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
+      return (group.limits || []).every(function (limit, i) {
+        const inside = limit.codes.includes(option.code);
+        // (In a list counted in units, a unit cap counts what's left of it: an
+        // 8-unit EE BIOL 124A counts 4 under "only 4 units of 124A".)
+        if (limit.most !== undefined) return !inside || (group.kind === "units" && limit.units ? usedIn[i] < limit.most
+                                                                                       : usedIn[i] + measure(limit, option) <= limit.most);
+        // Keep room for what an "at least" still needs (in the list's own measure).
+        const still = Math.max(0, limit.least - usedIn[i]);
+        const room = group.kind === "units" ? (limit.units ? still : still * 4) : (limit.units ? Math.ceil(still / 4) : still);
+        return inside || group.need - got - step >= room;
+      });
+    };
+    const take = function (group, option) {
+      const st = state.get(group);
+      if (full(group)) return false;
+      if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
+      if (!allowed(group, option)) return false;
+      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
+      st.units += unitsOf(option.code);
+      if (group.outright) outrightAt.add(option.key);
+      if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
+      countedSomewhere.add(option.code);
+      if (group.kind === "units") {
+        (counted[group.key] = counted[group.key] || []).push(option.code);
+        st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
+      } else {
+        counted[option.key] = true;
+        st.got += option.weight || 1;
+      }
+      return true;
+    };
+    // First, an "at least two upper-division" limit takes its courses, so a
+    // shorter list that also names them (and could use others) doesn't use them up.
+    // (But not a course the major requires by name: Nuclear Engineering's
+    // core NUCENG 100 is not one of its "at least 17 units of NUCENG" electives.)
+    const requiredByName = new Set(groups.filter(g => g.kind === "course" && !g.share).map(g => same(g.options[0].code)));
+    for (const group of groups) {
+      (group.limits || []).forEach(function (limit, i) {
+        if (limit.least === undefined) return;
+        for (const option of group.options) {
+          if (state.get(group).usedIn[i] >= limit.least) break;
+          if (requiredByName.has(same(option.code))) continue;
+          if (limit.codes.includes(option.code)) take(group, option);
+        }
+      });
+    }
+    for (const group of groups) {
+      for (const option of group.options) {
+        if (full(group)) break;
+        take(group, option);
+      }
+    }
+  }
+  return counted;
+}
+
+// A course's units in a list counted in units, under its unit caps ("only 4
+// units of EE BIOL 124A"), given the courses the list already counts.
+function cappedUnits(limits, code, before) {
+  let amount = unitsOf(code);
+  for (const limit of limits || []) {
+    if (limit.most === undefined || !limit.units || !limit.codes.includes(code)) continue;
+    const used = before.filter(c => limit.codes.includes(c)).reduce((sum, c) => sum + unitsOf(c), 0);
+    amount = Math.max(0, Math.min(amount, limit.most - used));
+  }
+  return amount;
+}
+
+// Work out who counts where once, for everything drawn inside fn.
+// True when every section that isn't optional has all it needs, done or planned.
+function everyRequirementPlanned() {
+  return withAllocation(function () {
+    return graph.major.sections.every(function (section, i) {
+      if (section.optional || section.requirement.optional) return true;
+      const p = progress(section.requirement, "s" + i);
+      return p.have >= p.need;
+    });
+  });
+}
+
+function withAllocation(fn) {
+  const before = activeAllocation;
+  activeAllocation = allocateCourses();
+  try { return fn(); } finally { activeAllocation = before; }
+}
+
+function progress(node, key) {
+  return progressWith(node, key, activeAllocation || allocateCourses());
+}
+
+function progressWith(node, key, counted) {
+  // "have" counts done or planned; "done" counts only done (taken, credit,
+  // passed), so the wording can say which.
+  // (An optional group, such as an honors program, is shown but not counted.)
+  if (node.optional) return { have: 0, done: 0, need: 0 };
+  if (node.type === "course") {
+    if (!node.code) return { have: 0, done: 0, need: 1 };
+    const counts = counted[key] === true;
+    return { have: counts && inPlanOrDone(node.code) ? 1 : 0, done: counts && isDone(node.code) ? 1 : 0, need: 1 };
+  }
+  if (node.type === "text") return { have: 0, done: 0, need: 0 };
+  const kept = withoutTwins(node.items);
+  const parts = node.items.map((item, i) => progressWith(item, key + "." + i, counted)).filter((p, i) => kept.includes(node.items[i]));
+  const keySlots = (plan.electives || []).filter(e => e.key === key);
+  const slots = keySlots.length;
+  if (node.type === "all") {
+    return parts.reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),
+                        { have: 0, done: 0, need: 0 });
+  }
+  if (node.type === "units") {
+    let units = keySlots.reduce((sum, e) => sum + slotUnits(e), 0);
+    let done = 0;
+    const before = [];
+    for (const code of counted[key] || []) {
+      const amount = cappedUnits(node.limits, code, before);
+      units += amount;
+      if (isDone(code)) done += amount;
+      before.push(code);
+    }
+    // ("At least 8 units must be upper-division EC ENGR": what's missing of it
+    // holds back that much of the total.)
+    const shortUnits = (node.limits || []).reduce(function (most, limit) {
+      if (limit.least === undefined) return most;
+      const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+      const taken = limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+      return Math.max(most, (limit.least - taken) * (limit.units ? 1 : 4));
+    }, 0);
+    return { have: Math.min(node.units - shortUnits, units), done: Math.min(node.units - shortUnits, done), need: node.units };
+  }
+  // choose N
+  // (A course that stands for a series, like Japanese 100S, counts as that many.)
+  const weightOf = i => (node.items[i].type === "course" && node.items[i].weight) || 1;
+  const keptIndex = node.items.map((item, i) => i).filter(i => kept.includes(node.items[i]));
+  const complete = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].have >= parts[j].need ? weightOf(i) : 0), 0) + slots;
+  const completeDone = keptIndex.reduce((sum, i, j) => sum + (parts[j].need > 0 && parts[j].done >= parts[j].need ? weightOf(i) : 0), 0);
+  const countedCourses = node.items.filter((item, i) => item.type === "course" && counted[key + "." + i] === true);
+  // (An "at least one astronomy course" not yet met holds back the last place.)
+  const short = (node.limits || []).reduce(function (most, limit) {
+    if (limit.least === undefined) return most;
+    const inside = countedCourses.filter(item => limit.codes.includes(item.code) && inPlanOrDone(item.code));
+    const taken = inside.reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
+    return Math.max(most, limit.units ? Math.ceil((limit.least - taken) / 4) : limit.least - taken);
+  }, 0);
+  // ("Six courses, minimum 24 units": units short of it hold back a place per 4 units.)
+  const unitsShort = function (which) {
+    if (!node.min_units) return 0;
+    const units = countedCourses.filter(item => which(item.code)).reduce((sum, item) => sum + unitsOf(item.code), 0) +
+                  (which === isDone ? 0 : keySlots.reduce((sum, e) => sum + slotUnits(e), 0));
+    return Math.max(0, Math.ceil((node.min_units - units) / 4));
+  };
+  const cap = which => node.count - Math.max(short, unitsShort(which));
+  return { have: Math.min(cap(inPlanOrDone), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
+}
+
+// Every course named anywhere inside a requirement.
+// Every course named anywhere inside a requirement, once (an online twin
+// whose base course is also named counts as that course).
+function coursesInRequirement(node) {
+  if (node.type === "course") return node.code ? [node.code] : [];
+  const all = (node.items || []).flatMap(coursesInRequirement);
+  return all.filter(code => !(onlineBase(code) && all.includes(onlineBase(code))));
+}
+
+// "done", "planned", "0/2 done", "1/3 done or planned".
+function progressText(p) {
+  if (!p.need) return "";
+  if (p.have >= p.need) return p.done >= p.need ? "done" : "planned";
+  return p.have + "/" + p.need + (p.have > p.done ? " done or planned" : " done");
+}
+
+// A requirement tree as nested lists, each course clickable to add it.
+function requirementHtml(node, key, depth, sectionName, insideChoice) {
+  if (node.type === "text") {
+    return '<li class="req-text">' + escapeHtml(node.text || node.description || "") + "</li>";
+  }
+  if (node.type === "course") {
+    if (!node.code) return '<li class="req-course muted">A course the catalog doesn\'t name</li>';
+    // A course done or planned that counts toward a different requirement.
+    const parts = key.split(".");
+    const inUnitsAbove = parts.some((_, i) => i > 0 && activeAllocation &&
+      (activeAllocation[parts.slice(0, i).join(".")] || []).includes?.(node.code));
+    const elsewhere = activeAllocation && !activeAllocation[key] && !inUnitsAbove &&
+                      activeAllocation.somewhere.has(node.code);
+    return "<li>" + requirementCourse(node.code) +
+           (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>' : "") + "</li>";
+  }
+  const p = progress(node, key);
+  let rule = "";
+  if (node.type === "choose") rule = node.count === 1 && node.items.length <= 4 ? "One of these" : "Choose " + node.count + " of these";
+  if (node.type === "units") rule = node.units + " units from these";
+  if (node.type === "all") rule = depth > 0 ? "All of these" : "";
+  // The catalog often repeats the section's name as a rule's label; skip that.
+  const label = node.label && node.label.toLowerCase() !== (sectionName || "").split(" — ").pop().toLowerCase() ? node.label : "";
+  const head = [label, rule].filter(Boolean).join(": ") + limitWords(node) + (node.optional && depth > 0 ? " (optional)" : "");
+  const isChoice = node.type === "choose";
+  // (Keys use each item's place in the full list, so slots stay matched.)
+  const kept = withoutTwins(node.items);
+  const items = node.items.map((item, i) => kept.includes(item) ? requirementHtml(item, key + "." + i, depth + 1, sectionName, isChoice) : "").join("");
+  // Progress inside a "one of" option ("0 of 2") reads like something is
+  // missing when the student simply took the other option, so it's left off.
+  const showProgress = depth > 0 && !insideChoice;
+  // (An "open" list, "three technical breadth courses from an approved list",
+  // names no courses: it's filled with slots.)
+  const canSlot = (node.type === "choose" || node.type === "units") && p.have < p.need &&
+                  (node.items.some(i => i.type === "course") || node.open) &&
+                  node.items.every(i => i.type === "course" || i.type === "text") && (slotsAllowed(sectionName) || pooled(node));
+  const slotButton = canSlot
+    ? ' <button type="button" class="text-button" data-plan-elective="' + escapeHtml(key) + '">add a slot</button>'
+    : "";
+  // The top of an area has no line of its own: the area itself folds.
+  if (depth === 0) {
+    return '<li class="req-group">' + (head ? '<span class="req-head">' + escapeHtml(head) + "</span> " : "") + slotButton +
+           "<ul>" + items + "</ul></li>";
+  }
+  /*
+    Inside an area, a group's courses hang off a thin vertical line, as in a
+    Reddit thread: clicking the line (or the group's heading) collapses the
+    whole group to one line, and clicking again opens it. Long lists start
+    collapsed. What's open is remembered while the page is open (openGroups).
+  */
+  const collapsed = groupCollapsed(key, node);
+  const count = coursesInRequirement(node).length;
+  return '<li class="req-group' + (collapsed ? " collapsed" : "") + '">' +
+         '<button type="button" class="req-toggle" data-req-toggle="' + escapeHtml(key) + '" aria-expanded="' + !collapsed + '">' +
+         '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
+         (showProgress && progressText(p) ? ' <span class="req-progress">· ' + progressText(p) + "</span>" : "") +
+         (collapsed ? ' <span class="req-hidden">· ' + count + (count === 1 ? " course" : " courses") + "</span>" : "") +
+         "</button>" + slotButton +
+         '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
+         '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
+}
+
+// "· at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
+function limitWords(node) {
+  return (node.limits || []).map(function (limit) {
+    const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
+                                         : limit.codes.join(", ");
+    const amount = limit.units ? (limit.most !== undefined ? limit.most : limit.least) + " units" : (limit.most !== undefined ? limit.most : limit.least);
+    return limit.most !== undefined ? " · at most " + amount + " from " + codes
+                                    : " · at least " + amount + " from " + codes;
+  }).join("") + (node.min_units ? " · at least " + node.min_units + " units in all" : "") +
+    (node.items || []).filter(item => item.type === "course" && item.weight > 1)
+      .map(item => " · " + item.code + " counts as " + item.weight + " courses").join("");
+}
+
+// Which groups the student has opened or closed (key -> true for open).
+const openGroups = {};
+
+function groupCollapsed(key, node) {
+  if (key in openGroups) return !openGroups[key];
+  return node.items.length > 8;
+}
+
+/*
+  Elective slots ("a course from this list, to be chosen") belong in the
+  upper-division part of a program, where students genuinely pick from a
+  list. In Pre-major and Preparation for the major, students choose
+  specific courses, so no slots there, in the sidebar or from auto-fill.
+*/
+// A list too long for the map (shown as one box), even in Preparation: its
+// courses can't be picked here one by one, so it takes elective slots.
+function pooled(node) {
+  const courses = (node.items || []).filter(i => i.type === "course" && i.code);
+  return courses.length > 0 && courses.filter(i => !nodesById[i.code]).length > courses.length / 2;
+}
+
+// (Preparation and lower-division lists belong in the first years: Auto-fill
+// picks their courses instead of leaving elective slots for years 3 and 4.
+// Berkeley calls them "Lower Division".)
+function slotsAllowed(sectionName) {
+  return !/pre-?major|preparation|lower[- ]division/i.test(sectionName || "");
+}
+
+function requirementCourse(code) {
+  const info = courseInfo(code);
+  let state = '<button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add</button>';
+  if (isDone(code)) state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>";
+  else if (plan.placed[code]) state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>";
+  return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
+         '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
+         escapeHtml(code) + "</button></span> " + state;
+}
+
+/*
+  The column beside the grid, top to bottom:
+    1. Your credit: AP exams and college courses, with a button to add them.
+       It's at the top because it changes everything below it (AP Calculus
+       AB means MATH 3A is done, so MATH 3B isn't flagged).
+    2. One fold per requirement area (Preparation for the major, Upper
+       division…), with progress. Only one is open at a time, so the list
+       stays short; it starts on the first area that isn't complete.
+    3. "Needed first, from other departments": courses the requirements
+       need that aren't in the program itself (CMPSC 8 for CMPSC 16 in
+       Computer Engineering).
+*/
+let openArea = null;      // which fold is open ("s0", "s1"…, "outside"); null = choose one
+
+function drawRequirements() {
+  withAllocation(drawRequirementAreas);
+}
+
+function drawRequirementAreas() {
+  const areas = [];
+  graph.major.sections.forEach(function (section, i) {
+    const key = "s" + i;
+    areas.push({
+      key: key,
+      title: readable(section.name) + (section.optional || section.requirement.optional ? " (optional)" : ""),
+      progress: progress(section.requirement, key),
+      body: '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
+    });
+  });
+  for (const pool of graph.pools) {
+    areas.push({
+      key: pool.id,
+      title: pool.list_name || pool.label,
+      progress: { have: 0, need: 0 },
+      body: '<p class="note">Earn ' + escapeHtml(pool.rule) + " from a list of " + pool.courses.length +
+            " courses (too long to list here; see the map).</p>",
+    });
+  }
+  const outside = outsideCourses();
+  if (outside.length) {
+    const done = outside.filter(inPlanOrDone).length;
+    areas.push({
+      key: "outside",
+      title: "Needed first, from other departments",
+      progress: { have: done, need: outside.length },
+      body: '<p class="note">Not part of ' + escapeHtml(thisProgram()) + ", but courses in it need them.</p>" +
+            '<ul class="req-list">' + outside.map(code => "<li>" + requirementCourse(code) + "</li>").join("") + "</ul>",
+    });
+  }
+
+  if (!openArea || !areas.some(a => a.key === openArea)) {
+    const first = areas.find(a => a.progress.need && a.progress.have < a.progress.need);
+    openArea = first ? first.key : areas[0] && areas[0].key;
+  }
+  planEl.reqs.innerHTML = creditSummaryHtml() + areas.map(a =>
+    '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
+    escapeHtml(a.title) + ' <span class="req-progress">' + progressText(a.progress) + "</span></h3></summary>" +
+    a.body + reportLinkHtml(graph.major.name, a.title) + "</details>").join("");
+}
+
+// Courses from other departments that the requirements need (the same ones
+// the map adds), sorted by prerequisite order.
+function outsideCourses() {
+  const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  return Array.from(needed).filter(code => !nodesById[code].in_major)
+    .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
+}
+
+// "Your credit": what's counted already, and the way to add more.
+function creditSummaryHtml() {
+  const lines = [];
+  for (const exam of Object.keys(credit.ap)) {
+    const row = apRow(exam, credit.ap[exam]);
+    lines.push("<li>AP " + escapeHtml(exam) + " (" + credit.ap[exam] + ")" +
+               (row && row.equivalents.length ? ': <span class="req-done">' + escapeHtml(row.equivalents.join(", ")) + "</span>" : "") + "</li>");
+  }
+  if (credit.transfer.length) {
+    lines.push('<li>College credit: <span class="req-done">' + escapeHtml(credit.transfer.join(", ")) + "</span></li>");
+  }
+  return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
+         (lines.length ? '<ul class="credit-lines">' + lines.join("") + "</ul>"
+                       : '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>') +
+         '<p><button type="button" class="credit-button" data-open-credit>' +
+         (lines.length ? "Change your credit" : "Check off AP exams and college credit") + "</button></p></section>";
+}
+
+// One area open at a time: opening a fold closes the others.
+planEl.reqs.addEventListener("toggle", function (event) {
+  const area = event.target.closest && event.target.closest("details.req-section");
+  if (!area || event.target !== area || !area.open) return;
+  openArea = area.dataset.area;
+  for (const other of planEl.reqs.querySelectorAll("details.req-section[open]")) {
+    if (other !== area) other.open = false;
+  }
+}, true);
+
+// The requirement node behind an elective slot's key ("s2.0.3").
+function nodeForKey(key) {
+  const parts = key.split(".");
+  let node = graph.major.sections[Number(parts[0].slice(1))];
+  if (!node) return null;
+  node = node.requirement;
+  for (const i of parts.slice(1)) {
+    if (!node || !node.items) return null;
+    node = node.items[Number(i)];
+  }
+  return node;
+}
+
+function sectionNameForKey(key) {
+  const section = graph.major.sections[Number(key.split(".")[0].slice(1))];
+  return section ? section.name : "";
+}
+
+// "Area D electives", named the same way as the map's elective lists
+// (groupTitle, app.js), so a slot matches its list on the map.
+function electiveLabel(key) {
+  const node = nodeForKey(key);
+  const section = sectionNameForKey(key);
+  return node && node.label ? groupTitle(section + ": " + node.label) : readable(section.split(" — ").pop()) + " elective";
+}
+
