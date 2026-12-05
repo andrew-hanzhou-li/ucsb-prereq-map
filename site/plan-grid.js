@@ -17,8 +17,10 @@ function drawGrid() {
   const now = currentQuarterName(new Date());
   let html = '<table class="plan-table"><thead><tr><th><span class="visually-hidden">Year</span></th>' +
              quarters.map(q => "<th>" + q.name + "</th>").join("") + "</tr></thead><tbody>";
-  for (let year = plan.firstYear; year < plan.firstYear + plan.years; year++) {
-    html += '<tr><th class="plan-year">' + escapeHtml(yearName(year)) + "</th>";
+  for (let year = planStartYear(); year < plan.firstYear + plan.years; year++) {
+    const college = atCollege(year + "-F");
+    html += '<tr' + (college ? ' class="college-year"' : "") + '><th class="plan-year">' + escapeHtml(yearName(year)) +
+            (college ? '<span class="college-name">at ' + escapeHtml(plan.college) + "</span>" : "") + "</th>";
     for (const q of quarters) {
       const slotId = year + "-" + q.key;
       const codes = Object.keys(plan.placed).filter(c => plan.placed[c] === slotId).sort(bySortKey);
@@ -248,6 +250,7 @@ function refreshPlan() {
 function planChanged() {
   savePlan();
   refreshPlan();
+  if (typeof drawTransfer === "function") drawTransfer();     // transfer.js, loaded later
 }
 
 /*
@@ -312,6 +315,15 @@ planEl.start.addEventListener("change", function () {
 
 // A transfer student starts in year 3, with two years to plan.
 planEl.transfer.addEventListener("change", function () {
+  // A plan with community college years (transfer.js) becomes four UC years:
+  // the courses stay where they are, now at the UC.
+  if (!planEl.transfer.checked && plan.college) {
+    delete plan.college;
+    plan.firstYear = 1;
+    plan.years += 2;
+    planChanged();
+    return;
+  }
   const firstYear = planEl.transfer.checked ? 3 : 1;
   const shift = firstYear - plan.firstYear;
   // Keep courses in the same position relative to the start.

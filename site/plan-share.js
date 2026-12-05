@@ -20,6 +20,7 @@
 function packPlan() {
   const data = {
     f: plan.firstYear, y: plan.years, s: plan.startYear, u: plan.summer ? 1 : 0, c: plan.cap,
+    k: plan.college || undefined,
     p: plan.placed, v: plan.units, e: (plan.electives || []).map(e => e.repeat ? [e.key, e.slot, e.repeat] : [e.key, e.slot]),
   };
   return btoa(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -45,6 +46,8 @@ function unpackPlan(text) {
       .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
     return {
       firstYear: data.f === 3 ? 3 : 1,
+      // (The community college, transfer.js: only with a transfer plan.)
+      college: data.f === 3 && typeof data.k === "string" ? data.k.slice(0, 80) : undefined,
       years: Math.min(MAX_YEARS, Math.max(1, Number(data.y) || 4)),
       startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
       summer: Boolean(data.u),

@@ -229,7 +229,8 @@ function guessProgram(query) {
 
 function pickProgram(item) {
   const programs = currentPrograms.filter(p => p.id !== item.program.id).concat([item.program]);
-  location.hash = currentView === "plan" ? planHashFor(programs) : hashFor(programs, null);
+  location.hash = currentView === "plan" ? planHashFor(programs)
+                : currentView === "transfer" ? transferHashFor(programs) : hashFor(programs, null);
 }
 
 // On a map: the courses in its graph. On the front page: every course in

@@ -612,7 +612,7 @@ function pullLateCourses() {
   const flagged = () => Object.keys(plan.placed).filter(c => missingPrereqs(c).length).sort().join("|");
   const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U");
   const movable = c => auto[c] && !isDone(c) && !concurrentPartners(c).length;
-  const fits = (code, slot) => offeredIn(code, slot.q) && slot.year >= placementYear(code) &&
+  const fits = (code, slot) => offeredInSlot(code, slot) && slot.year >= placementYear(code) &&
     quarterUnits(slot.id, code) + unitsOf(code) <= plan.cap && metAt(courseInfo(code).requires, slotIndex(slot.id), code, true);
   let before = "";
 
@@ -661,7 +661,7 @@ function pullLateCourses() {
     for (const slot of regular) {
       const i = slotIndex(slot.id);
       if (i >= limit) break;
-      if (!offeredIn(code, slot.q) || slot.year < placementYear(code)) continue;
+      if (!offeredInSlot(code, slot) || slot.year < placementYear(code)) continue;
       const saved = Object.assign({}, plan.placed);
       if (!metAt(requires, i, code, true)) {
         const blocking = blockingCourses(requires, i, code);

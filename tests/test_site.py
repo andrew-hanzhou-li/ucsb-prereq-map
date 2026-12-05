@@ -2208,6 +2208,97 @@ def check_explore(p):
     browser.close()
 
 
+def check_transfer(p):
+    """17. The Transfer view (transfer.js): a community college's two years
+    before the UC's, the program's lower-division courses, and the plan."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    page.goto(SITE + "#ucsb/transfer/economics-ba")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'transfer'", timeout=20000)
+    page.evaluate("plan = emptyPlan(); credit.transfer = []; creditChanged(); savePlan(); drawTransfer()")
+    check("transfer: the view opens from its address, with its tab marked and no side panel",
+          page.is_visible("#transfer-area") and "current" in page.get_attribute("#view-transfer", "class")
+          and not page.is_visible("#panel") and not page.is_visible("#plan-area"))
+    rows = page.locator(".transfer-table tbody tr").count()
+    codes = page.locator(".transfer-code").all_inner_texts()
+    check("transfer: the lower-division courses are listed, none upper division",
+          rows > 3 and "ECON 1" in codes and all(not c.endswith("100B") and "140A" not in c for c in codes), codes)
+    page.wait_for_function("document.querySelectorAll('#college-options option').length > 100", timeout=10000)
+    check("transfer: about 116 community colleges to choose from", page.locator("#college-options option").count() >= 110)
+    page.fill("#college-input", "Santa Barbara City College")
+    page.click("#college-form button[type=submit]")
+    check("transfer: choosing a college adds two years there before the UC years",
+          page.evaluate("plan.college") == "Santa Barbara City College" and page.evaluate("plan.firstYear") == 3 and
+          page.evaluate("planSlots().filter(s => s.college).length") == 6, page.evaluate("planSlots().map(s => s.id)"))
+    check("transfer: the page says so", "two years at Santa Barbara City College" in page.inner_text(".transfer-message"))
+
+    page.click("#view-plan")
+    page.wait_for_function("currentView === 'plan'")
+    page.evaluate(AUTO_FILL)
+    page.wait_for_timeout(300)
+    placed = page.evaluate("Object.entries(plan.placed).map(([c, s]) => [c, s, atCollege(s), courseInfo(c).level])")
+    check("transfer plan: Auto-fill puts lower-division courses in the college years",
+          any(at for _, _, at, _ in placed) and all(level == "lower" for _, _, at, level in placed if at), placed)
+    check("transfer plan: upper-division courses wait for the UC years",
+          all(not at for _, _, at, level in placed if level == "upper"), placed)
+    check("transfer plan: nothing before its prerequisites",
+          not page.evaluate("Object.keys(plan.placed).filter(c => missingPrereqs(c).length)"))
+    check("transfer plan: the college's years are labeled", page.locator(".college-year .college-name").count() == 2 and
+          "Santa Barbara City College" in page.locator(".college-name").first.inner_text())
+    page.click("#plan-autofill")       # the real button, for errors
+    page.wait_for_timeout(300)
+    shared = page.evaluate("unpackPlan(packPlan())")
+    check("transfer plan: a share link keeps the college", shared["college"] == "Santa Barbara City College")
+
+    page.click("#view-transfer")
+    page.wait_for_function("currentView === 'transfer'")
+    first = page.locator("[data-transfer-took]").first
+    code = first.get_attribute("data-transfer-took")
+    first.click()
+    check("transfer: \"I took it\" counts the course as college credit",
+          page.evaluate("c => credit.transfer.includes(c) && isDone(c) && !plan.placed[c]", code), code)
+    check("transfer: and the table says so", "credit" in page.locator(".state-done").first.inner_text())
+    page.click("[data-transfer-untake]")
+    check("transfer: undo takes the credit back", not page.evaluate("c => credit.transfer.includes(c)", code))
+
+    page.click("#view-plan")
+    page.wait_for_function("currentView === 'plan'")
+    before = page.evaluate("Object.keys(plan.placed).length")
+    page.uncheck("#plan-transfer")
+    check("transfer plan: unticking transfer keeps the courses, now four UC years",
+          page.evaluate("!plan.college && plan.firstYear === 1 && planSlots()[0].id === '1-F'") and
+          page.evaluate("Object.keys(plan.placed).length") == before)
+    page.click("#view-transfer")
+    page.wait_for_function("currentView === 'transfer'")
+    page.fill("#college-input", "De Anza College")
+    page.click("#college-form button[type=submit]")
+    page.click("#college-clear")
+    check("transfer: \"not at a college\" takes the college years out",
+          page.evaluate("!plan.college && planSlots().every(s => !s.college) && Object.values(plan.placed).every(s => !atCollege(s))"))
+    check("transfer: UCSB is a TAG campus", "takes part in the Transfer Admission Guarantee" in page.inner_text("#transfer-area"))
+    check("transfer: no JavaScript errors", not page.errors, page.errors)
+    page.close()
+
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    page.goto(SITE + "#ucb/transfer/computer-science-ba")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'transfer'", timeout=20000)
+    check("transfer: Berkeley (semesters) opens, and isn't a TAG campus",
+          "does not take part in the Transfer Admission Guarantee" in page.inner_text("#transfer-area"))
+    page.click("#view-map")
+    page.wait_for_function("currentView === 'map'")
+    check("transfer: back to the map, the side panel returns", page.is_visible("#panel") and not page.is_visible("#transfer-area"))
+    check("transfer: no JavaScript errors at Berkeley", not page.errors, page.errors)
+    page.close()
+
+    phone = new_page(browser, viewport={"width": 375, "height": 667})
+    phone.goto(SITE + "#ucla/transfer/psychology-ba")
+    phone.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'transfer'", timeout=20000)
+    check("transfer: on a phone, no sideways scrolling",
+          phone.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+    phone.close()
+    browser.close()
+
+
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
 # runs only those parts; tests/run_site_parts.py runs them all side by side.
 PARTS = {
@@ -2221,6 +2312,7 @@ PARTS = {
     "substitutes": check_substitutes,
     "about": check_about,
     "explore": check_explore,
+    "transfer": check_transfer,
     "single": part_single_file,
 }
 
