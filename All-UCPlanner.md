@@ -311,7 +311,7 @@ python3 pipeline/build_graph.py --campus ucm
 ## 8j. Retired courses and the About box (2026-12-05, on main)
 
 - **Retired and missing courses** (Andrew approved: "yeah, add the retired stuff please"): Riverside's earlier catalogs (`pipeline/campuses/ucr/old_catalogs.py`, `data/ucr/old_courses.json`) give retired fields in `build_graph.py`; a retired course links to the last catalog that listed it (`catalogLinkFor()` in `campus.js`). A required course not in the current catalog gets a "place held" chip (`cannotTakeNow()`, `isSubstitute()`, `planSubstitutes()`); "I took this course" counts it. Short majors in the sweep went from 55 to 11.
-- **About box per campus:** `CAMPUS_DETAILS.<c>.about` (seven real course codes for the key; null hides the "not offered now" row), `abbr` (Berkeley, UC Davis), `unitWord` ("credits" at Santa Cruz). `fillAboutKey()` in `app.js`. Picked courses were checked against the data (needed is in unlocked's requisites, next needs only taken, the not-offered one is inactive).
+- **About box per campus:** `CAMPUS_DETAILS.<c>.about` (seven real course codes for the key: a calculus pair, intro psychology, an option, an intro programming or writing pair, a retired course; null hides the "not offered now" row; Andrew chose this mix), `abbr` (Berkeley, UC Davis), `unitWord` ("credits" at Santa Cruz). `fillAboutKey()` in `app.js`. Picked courses were checked against the data (needed is in unlocked's requisites, next needs only taken, the not-offered one is inactive).
 
 ## 9. Earlier campuses: short notes
 

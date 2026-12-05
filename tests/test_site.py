@@ -777,9 +777,10 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { taken.clear(); doneChanged(); plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true); refreshPlan();
         const n = nodesById['SOC 003'];
         const p = withAllocation(() => progress(graph.major.sections[0].requirement, 's0'));
-        return [isRetired('SOC 003'), n.last_catalog || '', n.title, !!plan.placed['SOC 003'], p.have >= p.need]; }""")
-    check("ucr: SOC 003 is retired (last listed 2024-25, with its old title) and Auto-fill doesn't plan it",
-          got[0] and got[1] >= "2024-25" and got[2] == "Theoretical Perspectives in Sociology" and not got[3] and not got[4], got)
+        return [isRetired('SOC 003'), n.last_catalog || '', n.title, isSubstitute('SOC 003')]; }""")
+    check("ucr: SOC 003 is retired (last listed 2024-25, with its old title) and Auto-fill only holds a place for it",
+          got[0] and got[1] >= "2024-25" and got[2] == "Theoretical Perspectives in Sociology" and got[3], got)
+    ucsd.evaluate("delete plan.placed['SOC 003']; delete plan.auto['SOC 003']; refreshPlan();")
     ucsd.click('#plan-reqs [data-plan-taken="SOC 003"]')
     ucsd.wait_for_timeout(200)
     got = ucsd.evaluate("""() => { const p = withAllocation(() => progress(graph.major.sections[0].requirement, 's0'));
