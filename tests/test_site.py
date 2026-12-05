@@ -914,6 +914,44 @@ def check_transcript_readers(p):
     browser.close()
 
 
+def check_themes(p):
+    """12. Campus themes (campus.js, CAMPUS_THEMES): each campus's own blue
+    and gold once it's opened, its team name and cheer; a plain campus list."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    page.goto(SITE + "#campus")
+    page.wait_for_timeout(500)
+    check("themes: the campus list has no color chips and stays plain",
+          page.locator(".campus-swatch").count() == 0 and
+          page.evaluate("getComputedStyle(document.querySelector('.mast')).backgroundColor") in ("rgba(0, 0, 0, 0)", "rgb(252, 252, 251)"),
+          page.evaluate("getComputedStyle(document.querySelector('.mast')).backgroundColor"))
+    want = {"ucsb": ("rgb(0, 54, 96)", "Gauchos"), "ucla": ("rgb(39, 116, 174)", "Bruins"),
+            "uci": ("rgb(37, 87, 153)", "Anteaters"), "ucsc": ("rgb(0, 60, 108)", "Banana Slugs")}
+    for campus, (band, team) in want.items():
+        page.goto(SITE + "#%s/" % campus)
+        page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+        got = page.evaluate("""[getComputedStyle(document.querySelector('.mast')).backgroundColor,
+            document.querySelector('.campus-team') && document.querySelector('.campus-team').textContent,
+            document.querySelector('meta[name="theme-color"]').content.toLowerCase(),
+            document.querySelector('link[rel="icon"]').href.startsWith('data:image/svg+xml')]""")
+        check("themes: %s opens in its own blue, with its team name, tab icon and browser bar" % campus,
+              got[0] == band and got[1] == team and got[3] and got[2] == page.evaluate("CAMPUS_THEMES[CAMPUS].band.toLowerCase()"), got)
+    # The cheer, only when Auto-fill plans every requirement.
+    page.goto(SITE + "#ucsc/plan/computer-science-b-s")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.evaluate("plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill()")
+    message = page.inner_text("#plan-message")
+    check("themes: Auto-fill ends with the campus cheer when every requirement is planned",
+          page.evaluate("everyRequirementPlanned()") and "Every requirement is planned. Go Slugs!" in message, message[:300])
+    page.evaluate("localStorage.removeItem('prereq.ucsc.plan')")
+    page.goto(SITE + "?theme=off#ucsb/")
+    page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+    check("themes: ?theme=off shows the plain site",
+          page.evaluate("document.documentElement.dataset.campus") is None and not page.is_visible(".campus-team"))
+    check("themes: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     with open("site/data/ucsb/majors.json", encoding="utf-8") as f:
@@ -1813,6 +1851,7 @@ def main():
 
         check_campuses(p)
         check_transcript_readers(p)
+        check_themes(p)
 
         # 9. The single file, opened from the disk
         if not SINGLE_FILE.exists():
