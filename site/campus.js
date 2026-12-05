@@ -124,6 +124,9 @@ const CAMPUS_DETAILS = {
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 030",
     examples: [["computer-science-and-engineering-b-s", "Computer Science and Engineering (B.S.)"],
                ["economics-b-a", "Economics (B.A.)"], ["psychology-b-a", "Psychology (B.A.)"]],
+    // 18: Merced's most units in a first semester (Bobcat Advising Center);
+    // its engineering majors need 17-18-unit semesters to finish in four years.
+    termCap: 18,
   },
 };
 
