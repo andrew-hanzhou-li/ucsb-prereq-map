@@ -158,6 +158,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 :root[data-campus] body:not(.choosing-campus) .top { border-bottom-color: var(--hi); }
 :root[data-campus] body:not(.choosing-campus) .mast { background: var(--campus); color: #fff; border-bottom-color: var(--campus); }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-label { color: rgba(255, 255, 255, 0.78); }
+/* "change" is a control: full white, so it reads on the lightest blue (UCLA). */
+:root[data-campus] body:not(.choosing-campus) .mast #campus-change { color: #fff; }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: #fff; }
 .campus-team { display: none; }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-team { display: inline; color: var(--team); font-weight: 600; }
@@ -876,3 +878,27 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .chip-assumed { margin-left: 3px; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 
 .req-elsewhere { color: var(--muted); font-size: 0.85em; }
+
+/* "Report a problem" (app.js, reportLinkHtml): small, at the end of a section. */
+.report-link { margin: 10px 0 4px; font-size: 0.85rem; }
+.report-link .note { color: var(--muted); }
+
+/* Print (planner.js, printPlan): the plan grid, then the requirements, in
+   ink on white. Controls, the map and the course panel are left out. */
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  .mast-nav, .campus-switch, .sub > :not(.chosen), .plan-tools, .panel, .map-area,
+  #footer-repo, .report-link, dialog, .offscreen, .plan-years,
+  .plan-reqs button, .chosen button { display: none !important; }
+  :root[data-campus] body:not(.choosing-campus) .mast { background: none; color: var(--ink); }
+  :root[data-campus] body:not(.choosing-campus) .mast .campus-label,
+  :root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: var(--ink); }
+  .layout, .plan-area { display: block; overflow: visible; height: auto; }
+  .plan-body { display: flex; flex-direction: column; }
+  .plan-grid { order: 1; overflow: visible; padding: 0; }
+  .plan-reqs { order: 2; overflow: visible; border: 0; padding: 16px 0 0; break-before: page; }
+  .plan-table { min-width: 0; }
+  .plan-table tr { break-inside: avoid; }
+  .plan-cell { height: auto; }
+  .plan-reqs summary { list-style: none; }
+}

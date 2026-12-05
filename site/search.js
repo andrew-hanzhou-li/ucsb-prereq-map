@@ -111,8 +111,14 @@ function makeSearch(input, find, pick, suggest) {
   list.className = "search-list";
   list.hidden = true;
   list.setAttribute("role", "listbox");
+  // Screen readers need to know which list the box opens and whether it is
+  // open (aria-controls, aria-expanded), and which item the arrow keys are on
+  // (aria-activedescendant).
+  list.id = input.id + "-list";
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", list.id);
+  input.setAttribute("aria-expanded", "false");
   input.parentElement.classList.add("search");
   input.parentElement.appendChild(list);
   let items = [];
@@ -121,6 +127,7 @@ function makeSearch(input, find, pick, suggest) {
   function close() {
     list.hidden = true;
     input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
   }
 
   function show() {
@@ -141,11 +148,12 @@ function makeSearch(input, find, pick, suggest) {
       });
     } else {
       list.innerHTML = items.map((item, i) =>
-        '<li role="option" data-i="' + i + '"' + (i === active ? ' class="active" aria-selected="true"' : "") + ">" +
+        '<li role="option" id="' + list.id + "-" + i + '" data-i="' + i + '"' + (i === active ? ' class="active" aria-selected="true"' : "") + ">" +
         escapeHtml(item.label) + (item.hint ? ' <span class="search-hint">' + escapeHtml(item.hint) + "</span>" : "") + "</li>").join("");
     }
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
+    if (items.length) input.setAttribute("aria-activedescendant", list.id + "-" + active);
   }
 
   function choose(item) {
@@ -161,6 +169,7 @@ function makeSearch(input, find, pick, suggest) {
       li.classList.toggle("active", j === active);
       li.setAttribute("aria-selected", j === active ? "true" : "false");
     });
+    input.setAttribute("aria-activedescendant", list.id + "-" + active);
   }
 
   input.addEventListener("input", show);

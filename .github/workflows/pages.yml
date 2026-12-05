@@ -17,12 +17,41 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub sometimes fails the deploy with "No artifacts named
+      # github-pages" just after the upload. A second try a little later works,
+      # so try once more before the run is marked failed.
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before the second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy_again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+  # After the deploy: open the live site and check every campus's map draws
+  # with no script error (tests/live_check.py).
+  live-check:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check the live site
+        run: python tests/live_check.py https://stepwise.duckdns.org/

@@ -82,11 +82,22 @@ const planEl = {
   autofill: document.getElementById("plan-autofill"),
   share: document.getElementById("plan-share"),
   download: document.getElementById("plan-download"),
+  print: document.getElementById("plan-print"),
   clear: document.getElementById("plan-clear"),
   message: document.getElementById("plan-message"),
 };
 
 let planSelected = null;      // course code (or elective slot id) shown in the panel
+
+// Print (or "Save as PDF" in the print box): the grid first, then every
+// requirement section open, for an advisor meeting. The print rules are in
+// style.css (@media print).
+function printPlan() {
+  const closed = Array.from(planEl.reqs.querySelectorAll("details:not([open])"));
+  closed.forEach(d => { d.open = true; });
+  window.addEventListener("afterprint", function () { closed.forEach(d => { d.open = false; }); }, { once: true });
+  window.print();
+}
 
 // ===========================================================================
 // 1. Quarters
@@ -948,7 +959,7 @@ function drawRequirementAreas() {
   planEl.reqs.innerHTML = creditSummaryHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
     escapeHtml(a.title) + ' <span class="req-progress">' + progressText(a.progress) + "</span></h3></summary>" +
-    a.body + "</details>").join("");
+    a.body + reportLinkHtml(graph.major.name, a.title) + "</details>").join("");
 }
 
 // Courses from other departments that the requirements need (the same ones
@@ -1020,7 +1031,7 @@ function electiveLabel(key) {
 function drawGrid() {
   const quarters = QUARTERS.filter(q => q.key !== "U" || plan.summer);
   const now = currentQuarterName(new Date());
-  let html = '<table class="plan-table"><thead><tr><th></th>' +
+  let html = '<table class="plan-table"><thead><tr><th><span class="visually-hidden">Year</span></th>' +
              quarters.map(q => "<th>" + q.name + "</th>").join("") + "</tr></thead><tbody>";
   for (let year = plan.firstYear; year < plan.firstYear + plan.years; year++) {
     html += '<tr><th class="plan-year">' + escapeHtml(yearName(year)) + "</th>";
@@ -2207,6 +2218,7 @@ function clearPlan() {
 planEl.autofill.addEventListener("click", autoFill);
 planEl.share.addEventListener("click", shareLink);
 planEl.download.addEventListener("click", downloadPlan);
+planEl.print.addEventListener("click", printPlan);
 planEl.clear.addEventListener("click", clearPlan);
 
 // ===========================================================================

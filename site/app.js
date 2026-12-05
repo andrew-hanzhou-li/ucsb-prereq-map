@@ -52,6 +52,7 @@ const ROLE_NAMES = {
 
 let majors = [];            // majors and minors (data/majors.json)
 let currentPrograms = [];   // the entries from majors.json on the map (one or more)
+let dataDates = {};         // the catalog year and build date in majors.json (footer)
 let currentView = "map";    // "map" or "plan" (planner.js)
 let graph = null;           // the loaded major's graph
 let loading = 0;            // counts loads, so a slow one can't replace a newer one
@@ -136,7 +137,9 @@ async function start() {
   fillCampusWords();
 
   try {
-    majors = window.EMBEDDED ? window.EMBEDDED.majors : (await (await fetch(dataUrl("majors.json"))).json()).majors;
+    const listing = window.EMBEDDED ? window.EMBEDDED : await (await fetch(dataUrl("majors.json"))).json();
+    majors = listing.majors;
+    dataDates = { catalogYear: listing.catalog_year || "", built: listing.built || "" };
   } catch (error) {
     showNotice("<h2>The list of majors didn't load</h2>" +
                "<p>Check your internet connection, then refresh the page.</p>");
@@ -396,7 +399,8 @@ function showHome() {
   el.toggles.hidden = true;             // nothing to show or hide until a program is open
   el.courseInput.parentElement.hidden = false;
   el.courseInput.disabled = false;      // course search works from the front page too
-  el.footerCatalog.textContent = "Built from the " + campusDetails().catalog + ".";
+  el.footerCatalog.textContent = "Built from the " + (dataDates.catalogYear ? dataDates.catalogYear + " " : "") +
+    campusDetails().catalog + builtWords() + ".";
   document.title = SITE_NAME + " · " + campusById(CAMPUS).name;
   el.panel.hidden = true;           // nothing to show until a map is open
   el.top.classList.remove("compact");
@@ -541,7 +545,7 @@ async function loadPrograms(programs) {
   el.toggles.hidden = currentView !== "map";
   el.courseInput.disabled = false;
   el.footerCatalog.textContent = "Built from the " + graph.major.catalog_year + " " + campusDetails().catalog +
-    (graph.major.kind === "department" ? ". Its courses: " : ". Official requirements: ");
+    builtWords() + (graph.major.kind === "department" ? ". Its courses: " : ". Official requirements: ");
   graph.major.programs.forEach(function (program, i) {
     const source = document.createElement("a");
     source.href = program.source;
@@ -1704,6 +1708,7 @@ function showMajorSummary() {
           escapeHtml(campusDetails().catalog) + '. Requirements change; confirm your plan with a department advisor. <a href="' +
           escapeHtml(graph.major.source) + '" target="_blank" rel="noopener">' +
           (graph.major.kind === "department" ? "The department's courses" : "Official requirements") + "</a></p>";
+  html += reportLinkHtml(graph.major.name, "");
   setPanel(html, graph.major.name);
 }
 
@@ -1829,4 +1834,29 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", start);
 } else {
   start();
+}
+
+// ", data of 5 Dec 2026": the day this campus's data was built (majors.json),
+// so a user can tell how fresh it is.
+function builtWords() {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataDates.built || "");
+  if (!match) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return ", data of " + Number(match[3]) + " " + months[Number(match[2]) - 1] + " " + match[1];
+}
+
+// "Report a problem": a new GitHub issue, filled in with the campus, the
+// program, the section and this page's address. The audits leave a few
+// errors; users who know their major find the rest.
+function reportLinkHtml(program, section) {
+  if (!REPO_URL) return "";
+  const where = program + (section ? ": " + section : "");
+  const title = "[" + campusById(CAMPUS).name + "] " + where;
+  const body = "Page: " + location.href + "\n" +
+               "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
+               "What is wrong:\n\n\n" +
+               "What the official catalog says (a link helps):\n";
+  const url = REPO_URL + "/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  return '<p class="report-link"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">Report a problem' +
+         (section ? " with this section" : "") + "</a> <span class=\"note\">(needs a free GitHub account)</span></p>";
 }

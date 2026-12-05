@@ -87,6 +87,8 @@
 
   <main class="layout">
     <section class="map-area" aria-label="Prerequisite map">
+      <!-- For screen readers: the row names below are h3, so the map needs an h2. -->
+      <h2 class="visually-hidden">Prerequisite map</h2>
       <div id="map" class="map">
         <div id="stage" class="stage"></div>
       </div>
@@ -118,6 +120,7 @@
     <!-- The Plan view (planner.js): settings, then the requirements beside a
          grid of years and quarters. -->
     <section class="plan-area" id="plan-area" aria-label="Term-by-term plan" hidden>
+      <h2 class="visually-hidden">Term-by-term plan</h2>
       <div class="plan-tools" id="plan-tools">
         <!-- On phones the settings and the five buttons fold away behind
              these two, so the grid starts near the top (app.js, section 8). -->
@@ -136,6 +139,7 @@
           <button type="button" class="text-button" id="plan-autofill">Auto-fill the rest</button>
           <button type="button" class="text-button" id="plan-share">Copy share link</button>
           <button type="button" class="text-button" id="plan-download">Download (.csv)</button>
+          <button type="button" class="text-button" id="plan-print">Print or save as PDF</button>
           <button type="button" class="text-button" id="plan-clear">Clear plan</button>
         </span>
         <p class="plan-message" id="plan-message" aria-live="polite"></p>

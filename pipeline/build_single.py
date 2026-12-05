@@ -61,7 +61,8 @@ def replace_once(text, old, new):
 def main():
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join(SITE, "data", "ucsb", "majors.json"), encoding="utf-8") as f:
-        majors = json.load(f)["majors"]
+        listing = json.load(f)
+    majors = listing["majors"]
 
     courses = {}
     programs = {}
@@ -85,7 +86,7 @@ def main():
 
     with open(os.path.join(SITE, "data", "ucsb", "course-index.json"), encoding="utf-8") as f:
         course_index = json.load(f)
-    embedded = {"majors": majors, "courses": courses, "programs": programs, "credit": credit_table,
+    embedded = {"majors": majors, "catalog_year": listing.get("catalog_year", ""), "built": listing.get("built", ""), "courses": courses, "programs": programs, "credit": credit_table,
                 "courseIndex": course_index}
     icon = "data:image/svg+xml;base64," + base64.b64encode(read("favicon.svg").encode("utf-8")).decode("ascii")
 

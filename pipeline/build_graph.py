@@ -60,10 +60,12 @@ the other as "concurrent enrollment"); those don't add a quarter, so they
 can't make the columns wrong.
 """
 
+import datetime
 import json
 import os
 import re
 import sys
+from collections import Counter
 
 from parser import all_courses
 
@@ -591,10 +593,12 @@ def main():
             if old.endswith(".json") and old not in KEEP_IN_DATA:
                 os.remove(os.path.join(OUTPUT_DIR, old))
     listing = []
+    catalog_years = []
     for entry in index:
         with open(os.path.join(MAJORS_DIR, entry["file"]), encoding="utf-8") as f:
             major = json.load(f)
         graph = build_major(major, prereqs, catalog)
+        catalog_years.append(graph["major"].get("catalog_year"))
         with open(os.path.join(OUTPUT_DIR, entry["file"]), "w", encoding="utf-8") as f:
             json.dump(graph, f, ensure_ascii=False, separators=(",", ":"))
         listing.append({"id": entry["id"], "name": entry["name"], "kind": entry["kind"],
@@ -608,7 +612,12 @@ def main():
         # programs it can draw.
         listing = sorted(listing, key=lambda m: m["name"])
         with open(os.path.join(OUTPUT_DIR, "majors.json"), "w", encoding="utf-8") as f:
-            json.dump({"majors": listing}, f, indent=1, ensure_ascii=False)
+            # The catalog year most programs use and the build date, for the
+            # site's footer ("2026-27 General Catalog, data of 5 Dec 2026").
+            years = Counter(graph_year for graph_year in catalog_years if graph_year)
+            json.dump({"catalog_year": years.most_common(1)[0][0] if years else "",
+                       "built": datetime.date.today().isoformat(),
+                       "majors": listing}, f, indent=1, ensure_ascii=False)
         # For "Find a course" on the front page: every course that's part of
         # some program, its title, and the programs it's in. Each program is
         # its place in majors.json (0, 1, 2…), which keeps the file small.
