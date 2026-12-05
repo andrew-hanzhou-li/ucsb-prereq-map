@@ -321,7 +321,13 @@ function scheduleHtml() {
 
 function sharedHtml() {
   const programs = graph.major.programs || [];
-  if (programs.length < 2) return "";
+  if (programs.length < 2) {
+    // One program: say that a minor or a second major can go beside it.
+    const title = majors.some(m => m.kind === "minor") ? "Add a minor or second major" : "Add a second major";
+    return '<section class="explore" id="explore-add"><h3>' + title + "</h3>" +
+           "<p>Plan two programs together: the plan shows the courses they share and fills both.</p>" +
+           '<button type="button" class="link-button" data-explore-focus>Choose another program</button></section>';
+  }
   const shared = graph.nodes.filter(n => n.programs && n.programs.length > 1 &&
                                          (plan.placed[n.id] || isDone(n.id))).map(n => n.id).sort();
   let html = '<section class="explore" id="explore-shared"><h3>Shared by your programs</h3>';
@@ -517,6 +523,8 @@ function fillExplore() {
       if (currentView === "plan") showPlanCourse(code); else selectCourse(code, false);
     });
   });
+  const focus = panel.querySelector("[data-explore-focus]");
+  if (focus) focus.addEventListener("click", function () { el.majorInput.focus(); });
   const form = document.getElementById("compare-form");
   if (form) {
     form.addEventListener("submit", function (event) {
