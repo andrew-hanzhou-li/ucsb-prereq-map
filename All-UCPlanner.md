@@ -12,7 +12,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
   - "run the tests a few times";
   - "when all tests definitively pass, merge to main".
 
-## 2. Campus status (2026-12-04)
+## 2. Campus status (2026-12-05)
 
 | Campus | Status | Requisite score (frozen final set) | Programs | Auto-fill sweep (majors complete) |
 |---|---|---|---|---|
@@ -24,10 +24,9 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
 | Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
 | Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | 148/148 (1 late: Computer Engineering's Fall-only chain) |
-| Merced | "later" in `site/campus.js` | not started | | |
+| Merced | live 2026-12-05 (branch `ucm`) | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
-Remaining campus:
-- **Merced:** blocked by an AWS web application firewall (WAF) that answers with a browser challenge. A headless-browser workaround was refused by the safety check; do not try to get around it. A fetch from Andrew's own computer (as for Irvine, branch `local-fetch`) is the way, if he wants it. Ask Andrew what to do next.
+Open work:
 - **Riverside retired courses** (branch `ucr-old-courses`): older catalogs for retired required courses. Andrew approved the plan ("make sure it's clear that the course is retired and differentiated"). Do NOT merge to main until he has seen the results and approved.
 
 ## 3. Standing rules (from Andrew; binding)
@@ -102,10 +101,10 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 
 ```bash
 # Python suites (CI runs these)
-python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py
+python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1659 checks as of 2026-12-04 (Irvine)
+python3 tests/test_site.py 8765          # 1663 checks as of 2026-12-05 (Merced)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
@@ -128,6 +127,12 @@ python3 pipeline/campuses/uci/build_prereqs.py && python3 pipeline/measure.py --
 python3 pipeline/campuses/uci/build_majors.py && python3 pipeline/campuses/uci/build_majors.py --unfixed
 python3 pipeline/campuses/uci/check_fixes.py data/uci/section_choices.json
 python3 pipeline/build_graph.py --campus uci
+# Merced rebuild (catalog_clean.json from Andrew's computer; schedule from Banner)
+python3 pipeline/campuses/ucm/fetch_terms.py && python3 pipeline/campuses/ucm/extract.py && python3 pipeline/campuses/ucm/program_text.py
+python3 pipeline/campuses/ucm/build_prereqs.py && python3 pipeline/measure.py --campus ucm --quiet
+python3 pipeline/campuses/ucm/build_majors.py && python3 pipeline/campuses/ucm/build_majors.py --unfixed
+python3 pipeline/campuses/ucm/check_fixes.py data/ucm/section_choices.json
+python3 pipeline/build_graph.py --campus ucm
 ```
 
 - **Playwright:** pass `executable_path="/opt/pw-browsers/chromium"` to `launch()` (the pre-installed browser). If `launch()` asks for a headless shell version that isn't there, link it: `ln -s /opt/pw-browsers/chromium_headless_shell-<have> /opt/pw-browsers/chromium_headless_shell-<wanted>`.
@@ -265,6 +270,27 @@ python3 pipeline/build_graph.py --campus uci
 - `metAt()`: an option of a "one of" that is planned or done counts over a retired option beside it (narrower than the reverted 8b change).
 - Auto-fill's missing-prerequisite step adds a required course's outright prerequisites even when they were skipped options of a list (DANCE 163 for DANCE 164).
 - **Check:** sweeps `sweep_s20_*` against `sweep_s17_*`: no new short, flagged or late major on any campus; late down at UCLA (2 to 1), Berkeley (3 to 1), Davis (1 to 0), Riverside (11 to 9); flagged down at UCSD (9 to 8), UCLA (6 to 4).
+
+## 8g. UC Merced: details (finished 2026-12-05)
+
+- **Source:** the 2026-27 General Catalog (Acalog, behind an AWS firewall; not worked around). Andrew saved it on his computer: `data/ucm/raw/catalog_clean.json` (gitignored; courses keyed by coid with `full_text`, programs as Markdown). Semesters: Banner schedule Spring 2024 to Fall 2027 (`fetch_terms.py`, term codes end 10 Spring, 20 Summer, 30 Fall); 968 of 1800 undergraduate courses. Codes are zero-padded ("CSE 030", "MATH 023H").
+- **Requisites:** `extract.py` joins the "Requisites and Restrictions" lines into `prereq_text`, each with its label. `build_prereqs.py` reads per line: concurrent-option and corequisite lines mark every course concurrent; class levels `@standing`; majors `@restriction`; permission Yes `@consent`; later sentences read alone. Labels `tests/ucm_labels.json`; frozen final 100/100 exact (tuning 93 then 100, heldout 100).
+- **Programs:** page outlines (`program_text.py`) translated by Sonnet agents (`data/ucm/majors_translated/b01-b17.json`, guide `data/ucm/TRANSLATE.md`, check `check_translations.py`). `build_majors.py` and `check_fixes.py` are Irvine's with Merced paths. 146 majors (one file per emphasis) and 35 minors.
+- **Hand fixes:** `data/ucm/section_choices.json` (20 programs), written against `data/ucm/raw/unfixed/`. Berkeley courses in the NSED minor with credential are in notes (NSED 180, NSED 150 planned).
+- **Audits:**
+
+  | Round | Programs | Requirements correct | Misleading problems |
+  |---|---|---|---|
+  | First | all 181 | 2369/2389 (99.2%) | 17 |
+  | Second | all 181 | 2534/2541 (99.7%) | 4 |
+  | Third | 5 changed | 40/40 | 0 |
+
+- **Known limits:** codes the pages name but the catalog lacks (AE 001/136/190, BCME 125/150/155, MIST 182, COMM 060/125/152/171/172, CSE 186/187, HIS 123, ...): Aerospace Engineering, Biochemical and Biomolecular Engineering and the four MIST emphases are short. Chemistry B.S. (Biological Chemistry) is late (BIO 102 after the CHEM 100-111 chain). New courses with no semester in 2024-27 (CHE 150) go in any semester.
+- **Site:** semesters, `termCap: 18` (Merced's first-semester maximum, Bobcat Advising Center), course links to the catalog. Tests: semesters and footer; catalog link for CSE 030; CSE 100 with concurrent CSE 031 and MATH 024; Auto-fill completes CSE B.S. in 4 years. The "campus not ready" checks serve `campus.js` with Merced as "later" (a route), because opening another campus reloads the page.
+
+## 8h. Planner changes made during Merced (all campuses)
+
+- Auto-fill's missing-prerequisite step picks the option of a "one of" that adds the fewest courses with their own prerequisites (`addedCost()`), not the first option (ENGR 194 listed CHE 150 first).
 
 ## 9. Earlier campuses: short notes
 
