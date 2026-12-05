@@ -677,6 +677,17 @@ function cappedUnits(limits, code, before) {
 }
 
 // Work out who counts where once, for everything drawn inside fn.
+// True when every section that isn't optional has all it needs, done or planned.
+function everyRequirementPlanned() {
+  return withAllocation(function () {
+    return graph.major.sections.every(function (section, i) {
+      if (section.optional || section.requirement.optional) return true;
+      const p = progress(section.requirement, "s" + i);
+      return p.have >= p.need;
+    });
+  });
+}
+
 function withAllocation(fn) {
   const before = activeAllocation;
   activeAllocation = allocateCourses();
@@ -1654,7 +1665,11 @@ function autoFill(quiet) {
   }
   if (placed) repairOrder();
   pullLateCourses();
-  if (!quiet) say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course.");
+  if (!quiet) {
+    // When nothing is left to plan, the campus's own cheer (campus.js).
+    const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
+    say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + cheer);
+  }
   planChanged();
 }
 

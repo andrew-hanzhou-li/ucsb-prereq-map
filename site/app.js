@@ -124,8 +124,11 @@ async function start() {
   document.getElementById("home-link").href = campusHash();
   el.allLink.href = campusHash();
   // The full name, or "UCSB" on phones, where the header has one line.
+  // Then the campus's team name, in its gold (campus.js, CAMPUS_THEMES).
+  const theme = THEME_MODE !== "off" && CAMPUS_THEMES[CAMPUS];
   el.campusName.innerHTML = '<span class="wide-only">' + escapeHtml(campusById(CAMPUS).name) + '</span>' +
-    '<span class="narrow-only">' + escapeHtml(CAMPUS.toUpperCase()) + "</span>";
+    '<span class="narrow-only">' + escapeHtml(CAMPUS.toUpperCase()) + "</span>" +
+    (theme ? ' <span class="campus-team">' + escapeHtml(theme.team) + "</span>" : "");
   // The one-file copy is UCSB only.
   if (window.EMBEDDED) el.campusChange.hidden = true;
   fillCampusWords();

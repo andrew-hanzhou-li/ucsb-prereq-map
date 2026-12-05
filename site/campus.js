@@ -248,18 +248,22 @@ const CAMPUS = (function () {
 // red and blue. `band` is the campus's dark blue, with white text on it;
 // `gold` is its gold, only ever a background behind ink. `font`: the web
 // typeface the guide names (Google Fonts), for headings only; none when the
-// guide names no free web font.
+// guide names no free web font. `team`: the athletics name, shown after the
+// campus name in the masthead; `cheer`: the campus's own cheer, said when
+// Auto-fill plans every requirement; `teamInk`: the team name's color when
+// gold text on the band would be too faint to read (under 4.5:1). (Names only: no mascot art or logos,
+// because the site is unofficial.)
 //   preview: ?theme=colors (no typeface), ?theme=off (the plain site)
 const CAMPUS_THEMES = {
-  ucb:  { band: "#002676", gold: "#FDB515", font: "Inter" },                // Berkeley Blue, California Gold
-  ucd:  { band: "#022851", gold: "#FFBF00" },                               // Aggie Blue, Aggie Gold
-  uci:  { band: "#255799", gold: "#FECC07", font: "Montserrat" },           // UCI Blue, UCI Gold
-  ucla: { band: "#2774AE", gold: "#FFD100" },                               // UCLA Blue, UCLA Gold
-  ucm:  { band: "#002856", gold: "#DAA900" },                               // Boomer Blue, Bobcat Gold
-  ucr:  { band: "#003DA5", gold: "#FFB81C", font: "Oswald" },               // UCR Blue, UCR Gold; Oswald for Rift
-  ucsb: { band: "#003660", gold: "#FEBC11", font: "Nunito Sans" },          // Navy, Gold; Nunito Sans for Avenir
-  ucsc: { band: "#003C6C", gold: "#FDC700", font: "Roboto" },               // Primary Blue, Primary Yellow
-  ucsd: { band: "#182B49", gold: "#FFCD00", font: "Source Sans 3" },        // Navy, Yellow; Source Sans for Brix
+  ucb:  { band: "#002676", gold: "#FDB515", font: "Inter",         team: "Golden Bears",  cheer: "Go Bears!" },        // Berkeley Blue, California Gold
+  ucd:  { band: "#022851", gold: "#FFBF00",                        team: "Aggies",        cheer: "Go Ags!" },          // Aggie Blue, Aggie Gold
+  uci:  { band: "#255799", gold: "#FECC07", font: "Montserrat",    team: "Anteaters",     cheer: "Zot! Zot! Zot!" },   // UCI Blue, UCI Gold
+  ucla: { band: "#2774AE", gold: "#FFD100",                        team: "Bruins",        cheer: "Go Bruins!", teamInk: "#fff" },  // UCLA Blue, UCLA Gold (gold text on this blue is too faint)
+  ucm:  { band: "#002856", gold: "#DAA900",                        team: "Golden Bobcats", cheer: "Go Bobcats!" },     // Boomer Blue, Bobcat Gold
+  ucr:  { band: "#003DA5", gold: "#FFB81C", font: "Oswald",        team: "Highlanders",   cheer: "Go Highlanders!" },  // UCR Blue, UCR Gold; Oswald for Rift
+  ucsb: { band: "#003660", gold: "#FEBC11", font: "Nunito Sans",   team: "Gauchos",       cheer: "Ol\u00e9!" },          // Navy, Gold; Nunito Sans for Avenir
+  ucsc: { band: "#003C6C", gold: "#FDC700", font: "Roboto",        team: "Banana Slugs",  cheer: "Go Slugs!" },        // Primary Blue, Primary Yellow
+  ucsd: { band: "#182B49", gold: "#FFCD00", font: "Source Sans 3", team: "Tritons",       cheer: "Go Tritons!" },      // Navy, Yellow; Source Sans for Brix
 };
 
 const THEME_MODE = (function () {
@@ -274,6 +278,18 @@ function applyCampusTheme() {
   root.dataset.campus = CAMPUS;
   root.style.setProperty("--campus", theme.band);
   root.style.setProperty("--hi", theme.gold);
+  root.style.setProperty("--team", theme.teamInk || theme.gold);
+  // The phone's browser bar and the tab icon in the campus's colors.
+  const bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.content = theme.band;
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon) {
+    icon.href = "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      '<rect width="32" height="32" fill="' + theme.band + '"/>' +
+      '<path d="M6 9H26M6 15H20M6 21H24" stroke="#fff" stroke-width="2"/>' +
+      '<path d="M8 11C10 18 18 14 22 23" stroke="' + theme.gold + '" stroke-width="2" fill="none"/></svg>');
+  }
   if (theme.font && THEME_MODE === "full" && !window.EMBEDDED) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -282,6 +298,13 @@ function applyCampusTheme() {
     root.style.setProperty("--display", '"' + theme.font + '", var(--sans)');
   }
 }
+
+// The campus's cheer, or "" (no theme, or ?theme=off).
+function campusCheer() {
+  const theme = CAMPUS && CAMPUS_THEMES[CAMPUS];
+  return theme && THEME_MODE !== "off" ? theme.cheer : "";
+}
+
 applyCampusTheme();
 
 // An old link (#economics-ba) is rewritten as #ucsb/economics-ba, without
@@ -360,12 +383,8 @@ function showCampusScreen(note) {
     const label = isReady(campus.id)
       ? '<a class="campus-name" href="#' + campus.id + '/">' + name + "</a>"
       : '<span class="campus-name">' + name + '<span class="visually-hidden"> (not available yet)</span></span>';
-    // (A small pair of the campus's own colors beside its name.)
-    const theme = THEME_MODE !== "off" && CAMPUS_THEMES[campus.id];
-    const swatch = theme ? '<span class="campus-swatch" aria-hidden="true"><i style="background:' + theme.band +
-      '"></i><i style="background:' + theme.gold + '"></i></span>' : "";
     return '<li class="campus-row ' + status + (campus.id === CAMPUS ? " current" : "") + '">' +
-      '<span class="campus-number" aria-hidden="true">' + (i + 1) + "</span>" + '<span class="campus-cell">' + label + swatch + "</span>" +
+      '<span class="campus-number" aria-hidden="true">' + (i + 1) + "</span>" + label +
       '<span class="campus-terms">' + campus.terms + "</span>" +
       '<span class="campus-status">' + STATUS_TEXT[status] + "</span></li>";
   }).join("");
