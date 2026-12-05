@@ -1594,16 +1594,21 @@ function autoFill(quiet) {
         if (hasPlacementOption(node)) return;
         const options = node.items.filter(hasCourses);
         if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
-        // (The option that adds the fewest courses, with their own
-        // prerequisites, not the first one: Merced's ENGR 194 lists CHE 150
-        // first, which brings the whole Chemical Engineering chain to an
-        // Electrical Engineering plan that has ENGR 193 already.)
+        // (The first option, unless another one, with no course Auto-fill
+        // chose against, adds fewer courses with their own prerequisites:
+        // Merced's ENGR 194 lists CHE 150 first, which brought the whole
+        // Chemical Engineering chain to an Electrical Engineering plan. A
+        // first option of skipped courses adds nothing, and stays flagged.)
         const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
-        let pick = usable[0], best = Infinity;
-        usable.forEach(o => {
-          const cost = addedCost(o, new Set(), 0, skip);
-          if (cost < best) { best = cost; pick = o; }
-        });
+        let pick = usable[0];
+        let best = pick ? addedCost(pick, new Set(), 0, skip) : 0;
+        if (best > 0) {
+          usable.slice(1).forEach(o => {
+            if (coursesIn(o).some(c => skip.has(c) && !inPlanOrDone(c))) return;
+            const cost = addedCost(o, new Set(), 0, skip);
+            if (cost < best) { best = cost; pick = o; }
+          });
+        }
         const was = outright;
         outright = false;
         if (pick) walk(pick);
