@@ -234,21 +234,23 @@ function inPlanOrDone(code) {
 // How many courses a part of a prerequisite tree would add to the plan:
 // its courses not planned or done, with their own prerequisites, a few
 // levels deep ("one of": the cheapest option). `seen` counts each once.
-function addedCost(node, seen, depth) {
+// Courses in `skip` (options of a list Auto-fill chose against) are never
+// added there, so they add nothing.
+function addedCost(node, seen, depth, skip) {
   if (!node || node.type === "condition") return 0;
   if (node.type === "course") {
     const code = node.code;
-    if (seen.has(code) || inPlanOrDone(code) || retired(code)) return 0;
+    if (seen.has(code) || inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return 0;
     seen.add(code);
     const info = nodesById[code];
-    return 1 + (info && depth < 4 ? addedCost(info.requires, seen, depth + 1) : 0);
+    return 1 + (info && depth < 4 ? addedCost(info.requires, seen, depth + 1, skip) : 0);
   }
   if (node.type === "or") {
     const options = node.items.filter(hasCourses);
     if (!options.length) return 0;
-    return Math.min(...options.map(o => addedCost(o, new Set(seen), depth)));
+    return Math.min(...options.map(o => addedCost(o, new Set(seen), depth, skip)));
   }
-  return (node.items || []).reduce((sum, item) => sum + addedCost(item, seen, depth), 0);
+  return (node.items || []).reduce((sum, item) => sum + addedCost(item, seen, depth, skip), 0);
 }
 
 // A requirement's items without online twins whose base course is listed
@@ -1599,7 +1601,7 @@ function autoFill(quiet) {
         const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
         let pick = usable[0], best = Infinity;
         usable.forEach(o => {
-          const cost = addedCost(o, new Set(), 0);
+          const cost = addedCost(o, new Set(), 0, skip);
           if (cost < best) { best = cost; pick = o; }
         });
         const was = outright;
