@@ -941,6 +941,27 @@ def check_transcript_readers(p):
     browser.close()
 
 
+def check_ap_charts(p):
+    """13. AP charts on every campus: a 5 on Calculus BC gives credit for the
+    campus's first calculus course (build_credit.py, data/<c>/ap_credit.json)."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    cases = [("ucb", "computer-science-ba", "MATH 51"), ("ucd", "computer-science-bs", "MAT 021A"),
+             ("ucsc", "computer-science-b-s", "MATH 19A"), ("ucr", "computer-science-b-s", "MATH 009C"),
+             ("uci", "computer-science-b-s", "MATH 2A"), ("ucm", "computer-science-and-engineering-b-s", "MATH 021")]
+    for campus, stem, code in cases:
+        page.goto(SITE + "#" + campus + "/" + stem)
+        page.wait_for_function("document.querySelectorAll('.box').length > 0", timeout=20000)
+        page.wait_for_function("creditTable !== null", timeout=10000)
+        exam = page.evaluate("creditTable.ap.map(e => e.name).find(n => /Calculus BC$/.test(n))")
+        page.evaluate("e => { credit.ap[e] = 5; creditChanged(); }", exam)
+        check("AP chart %s: Calculus BC 5 gives credit for %s" % (campus, code),
+              bool(exam) and page.evaluate("c => !!creditFor(c)", code), exam)
+        page.evaluate("e => { delete credit.ap[e]; creditChanged(); }", exam)
+    check("AP charts: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
 def check_themes(p):
     """12. Campus themes (campus.js, CAMPUS_THEMES): each campus's own blue
     and gold once it's opened, its team name and cheer; a plain campus list."""
@@ -1887,6 +1908,7 @@ def main():
         check_campuses(p)
         check_transcript_readers(p)
         check_themes(p)
+        check_ap_charts(p)
 
         # 9. The single file, opened from the disk
         if not SINGLE_FILE.exists():
