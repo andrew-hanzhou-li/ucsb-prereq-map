@@ -151,6 +151,20 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .campus-row.later .campus-name { color: #8b9099; }
 .campus-row.current .campus-number { background: var(--hi); color: var(--ink); text-align: center; margin-right: 8px; }
 .campus-terms { color: var(--muted); }
+
+/* A campus's theme (campus.js, CAMPUS_THEMES): its blue behind the
+   masthead, white text on it, and its gold as the rule under it and the
+   "you are here" highlight. Everything below the masthead stays ink on
+   white, and the map keeps its red and blue. */
+/* The campus screen ("change") stays plain: no campus is chosen there. */
+:root[data-campus] body:not(.choosing-campus) .top { border-bottom-color: var(--hi); }
+:root[data-campus] body:not(.choosing-campus) .mast { background: var(--campus); color: #fff; border-bottom-color: var(--campus); }
+:root[data-campus] body:not(.choosing-campus) .mast .campus-label { color: rgba(255, 255, 255, 0.78); }
+:root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: #fff; }
+.campus-team { display: none; }
+:root[data-campus] body:not(.choosing-campus) .mast .campus-team { display: inline; color: var(--team); font-weight: 600; }
+:root[data-campus] body:not(.choosing-campus) .mast :focus-visible { outline-color: var(--hi); }
+:root[data-campus] body.choosing-campus { --display: var(--sans); --hi: #f2c230; }
 .campus-status { text-align: right; font-weight: 600; }
 .campus-row.ready .campus-status { color: var(--green); }
 .campus-row.preview .campus-status { color: var(--muted); }
@@ -880,7 +894,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
         <a href="#" id="all-link" hidden>All programs</a>
         <button type="button" class="text-button" id="credit-button" data-open-credit>Credit</button>
         <button type="button" class="text-button" id="about-button">About</button>
-        <a href="ucsb-prereq-map.html" id="footer-download" download>One-file copy <span class="file-size">(8.6 MB)</span></a>
+        <a href="ucsb-prereq-map.html" id="footer-download" download>One-file copy <span class="file-size">(8.7 MB)</span></a>
         <button type="button" class="text-button options-button" id="options-button" aria-expanded="false" aria-controls="more-options">Options</button>
       </nav>
     </div>
@@ -1028,7 +1042,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
     <p>Courses you mark as taken are saved in your browser on this device only. They're never sent anywhere, and the site has no accounts and no analytics. Clearing your browser's data, or using a private window, removes the marks.</p>
 
     <h3>Sharing and saving</h3>
-    <p>The address bar names the program and the course you've chosen, so you can copy it and send it.<span class="campus-only download-note"> There is also a <a href="ucsb-prereq-map.html" class="download-link" download>one-file copy</a> of the whole site <span class="file-size">(8.6 MB)</span> that opens in any browser, even offline. It's large for a phone, so it's best saved on a computer.</span></p>
+    <p>The address bar names the program and the course you've chosen, so you can copy it and send it.<span class="campus-only download-note"> There is also a <a href="ucsb-prereq-map.html" class="download-link" download>one-file copy</a> of the whole site <span class="file-size">(8.7 MB)</span> that opens in any browser, even offline. It's large for a phone, so it's best saved on a computer.</span></p>
 
     <h3>Where the data comes from</h3>
     <p>Everything comes from <span class="generic-only">each campus's official general catalog</span><span class="campus-only">the <a href="#" target="_blank" rel="noopener" class="campus-catalog"></a></span>: the course list, each course's prerequisites, and each program's requirements. Course prerequisites are written in plain English in the catalog, so a program reads them into "all of" and "one of" rules. Program requirements are copied from the catalog's structured lists.</p>
@@ -1341,6 +1355,71 @@ const CAMPUS = (function () {
   const wanted = campusForAddress(null);
   return wanted === CAMPUS_SCREEN ? null : wanted;
 })();
+
+// Each campus's own colors and heading typeface, from its brand guide
+// (docs/PLAN-all-uc.md, "Campus themes"). Only the masthead, the rule under
+// it and the "you are here" highlight take them; the map keeps its working
+// red and blue. `band` is the campus's dark blue, with white text on it;
+// `gold` is its gold, only ever a background behind ink. `font`: the web
+// typeface the guide names (Google Fonts), for headings only; none when the
+// guide names no free web font. `team`: the athletics name, shown after the
+// campus name in the masthead; `cheer`: the campus's own cheer, said when
+// Auto-fill plans every requirement; `teamInk`: the team name's color when
+// gold text on the band would be too faint to read (under 4.5:1). (Names only: no mascot art or logos,
+// because the site is unofficial.)
+//   preview: ?theme=colors (no typeface), ?theme=off (the plain site)
+const CAMPUS_THEMES = {
+  ucb:  { band: "#002676", gold: "#FDB515", font: "Inter",         team: "Golden Bears",  cheer: "Go Bears!" },        // Berkeley Blue, California Gold
+  ucd:  { band: "#022851", gold: "#FFBF00",                        team: "Aggies",        cheer: "Go Ags!" },          // Aggie Blue, Aggie Gold
+  uci:  { band: "#255799", gold: "#FECC07", font: "Montserrat",    team: "Anteaters",     cheer: "Zot! Zot! Zot!" },   // UCI Blue, UCI Gold
+  ucla: { band: "#2774AE", gold: "#FFD100",                        team: "Bruins",        cheer: "Go Bruins!", teamInk: "#fff" },  // UCLA Blue, UCLA Gold (gold text on this blue is too faint)
+  ucm:  { band: "#002856", gold: "#DAA900",                        team: "Golden Bobcats", cheer: "Go Bobcats!" },     // Boomer Blue, Bobcat Gold
+  ucr:  { band: "#003DA5", gold: "#FFB81C", font: "Oswald",        team: "Highlanders",   cheer: "Go Highlanders!" },  // UCR Blue, UCR Gold; Oswald for Rift
+  ucsb: { band: "#003660", gold: "#FEBC11", font: "Nunito Sans",   team: "Gauchos",       cheer: "Ol\u00e9!" },          // Navy, Gold; Nunito Sans for Avenir
+  ucsc: { band: "#003C6C", gold: "#FDC700", font: "Roboto",        team: "Banana Slugs",  cheer: "Go Slugs!" },        // Primary Blue, Primary Yellow
+  ucsd: { band: "#182B49", gold: "#FFCD00", font: "Source Sans 3", team: "Tritons",       cheer: "Go Tritons!" },      // Navy, Yellow; Source Sans for Brix
+};
+
+const THEME_MODE = (function () {
+  const asked = new URLSearchParams(location.search).get("theme");
+  return asked === "off" || asked === "colors" ? asked : "full";
+})();
+
+function applyCampusTheme() {
+  const theme = CAMPUS && CAMPUS_THEMES[CAMPUS];
+  if (!theme || THEME_MODE === "off") return;
+  const root = document.documentElement;
+  root.dataset.campus = CAMPUS;
+  root.style.setProperty("--campus", theme.band);
+  root.style.setProperty("--hi", theme.gold);
+  root.style.setProperty("--team", theme.teamInk || theme.gold);
+  // The phone's browser bar and the tab icon in the campus's colors.
+  const bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.content = theme.band;
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon) {
+    icon.href = "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      '<rect width="32" height="32" fill="' + theme.band + '"/>' +
+      '<path d="M6 9H26M6 15H20M6 21H24" stroke="#fff" stroke-width="2"/>' +
+      '<path d="M8 11C10 18 18 14 22 23" stroke="' + theme.gold + '" stroke-width="2" fill="none"/></svg>');
+  }
+  if (theme.font && THEME_MODE === "full" && !window.EMBEDDED) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=" + theme.font.replace(/ /g, "+") + ":wght@600;800&display=swap";
+    document.head.appendChild(link);
+    root.style.setProperty("--display", '"' + theme.font + '", var(--sans)');
+  }
+}
+
+// The campus's cheer, or "" (no theme, or ?theme=off).
+function campusCheer() {
+  const theme = CAMPUS && CAMPUS_THEMES[CAMPUS];
+  return theme && THEME_MODE !== "off" ? theme.cheer : "";
+}
+
+applyCampusTheme();
 
 // An old link (#economics-ba) is rewritten as #ucsb/economics-ba, without
 // adding a Back step, so a copied address is always the new kind. Run at
@@ -2017,8 +2096,11 @@ async function start() {
   document.getElementById("home-link").href = campusHash();
   el.allLink.href = campusHash();
   // The full name, or "UCSB" on phones, where the header has one line.
+  // Then the campus's team name, in its gold (campus.js, CAMPUS_THEMES).
+  const theme = THEME_MODE !== "off" && CAMPUS_THEMES[CAMPUS];
   el.campusName.innerHTML = '<span class="wide-only">' + escapeHtml(campusById(CAMPUS).name) + '</span>' +
-    '<span class="narrow-only">' + escapeHtml(CAMPUS.toUpperCase()) + "</span>";
+    '<span class="narrow-only">' + escapeHtml(CAMPUS.toUpperCase()) + "</span>" +
+    (theme ? ' <span class="campus-team">' + escapeHtml(theme.team) + "</span>" : "");
   // The one-file copy is UCSB only.
   if (window.EMBEDDED) el.campusChange.hidden = true;
   fillCampusWords();
@@ -4574,6 +4656,17 @@ function cappedUnits(limits, code, before) {
 }
 
 // Work out who counts where once, for everything drawn inside fn.
+// True when every section that isn't optional has all it needs, done or planned.
+function everyRequirementPlanned() {
+  return withAllocation(function () {
+    return graph.major.sections.every(function (section, i) {
+      if (section.optional || section.requirement.optional) return true;
+      const p = progress(section.requirement, "s" + i);
+      return p.have >= p.need;
+    });
+  });
+}
+
 function withAllocation(fn) {
   const before = activeAllocation;
   activeAllocation = allocateCourses();
@@ -5551,7 +5644,11 @@ function autoFill(quiet) {
   }
   if (placed) repairOrder();
   pullLateCourses();
-  if (!quiet) say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course.");
+  if (!quiet) {
+    // When nothing is left to plan, the campus's own cheer (campus.js).
+    const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
+    say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + cheer);
+  }
   planChanged();
 }
 
