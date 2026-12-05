@@ -1088,7 +1088,7 @@ function chipHtml(code) {
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
          '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
          (assumed && !substitute ? '<span class="chip-assumed">?</span>' : "") +
-         (substitute ? ' <span class="chip-sub">substitute</span>' : "") + "</span>" +
+         (substitute ? ' <span class="chip-sub">place held</span>' : "") + "</span>" +
          '<span class="chip-units">' + (plan.grades[code] ? '<span class="chip-grade">' + escapeHtml(plan.grades[code]) + "</span> " : "") +
          unitsOf(code) + "</span></button>";
 }
