@@ -389,3 +389,24 @@ UCSB (GOLD), UC San Diego (TritonLink) and UCLA (MyUCLA) had readers. The six ot
 - **Not itemised, so not read:** AP and transfer totals at Berkeley, Davis, Irvine and Santa Cruz (they list only units). Students add those in Credit.
 - **Tests:** made-up transcripts in each layout (`tests/transcript_samples.py`), a Merced transcript applied to a semester plan, a two-column Davis PDF and an Irvine page saved as HTML (`check_transcript_readers` in `tests/test_site.py`).
 - **To make them sure:** one redacted real transcript per campus, above all Riverside, Irvine and Santa Cruz (and today's Merced Banner 9 page).
+
+## Campus themes (2026-12-05)
+
+Andrew asked for each campus in its own colors, from what the campus itself endorses. He chose: the theme applies when a campus is opened; the campus list stays plain (color chips there were "redundant"); campus fonts for headings only; and "other things to capitalize on; mascots, etc." Code: `CAMPUS_THEMES` and `applyCampusTheme()` in `site/campus.js`, the `:root[data-campus]` rules in `site/style.css`. Preview without it: `?theme=colors` (no fonts), `?theme=off`.
+
+| Campus | Blue (masthead) | Gold (rule, highlight, team name) | Heading font | Team, cheer | Source |
+|---|---|---|---|---|---|
+| Berkeley | Berkeley Blue #002676 | California Gold #FDB515 | Inter | Golden Bears, "Go Bears!" | brand.berkeley.edu |
+| Davis | Aggie Blue #022851 | Aggie Gold #FFBF00 | none (Proxima Nova isn't free) | Aggies, "Go Ags!" | communicationsguide.ucdavis.edu (quoted; the page refused fetches) |
+| Irvine | UCI Blue #255799 | UCI Gold #FECC07 | Montserrat | Anteaters, "Zot! Zot! Zot!" | brand.uci.edu |
+| UCLA | UCLA Blue #2774AE | UCLA Gold #FFD100 | none named | Bruins (in white: gold text on this blue is 3.4:1), "Go Bruins!" | designsystem.brand.ucla.edu |
+| Merced | Boomer Blue #002856 | Bobcat Gold #DAA900 | none named | Golden Bobcats, "Go Bobcats!" | uc-merced.foleon.com brand guide |
+| Riverside | UCR Blue #003DA5 | UCR Gold #FFB81C | Oswald (stand-in for Rift) | Highlanders, "Go Highlanders!" | brand.ucr.edu |
+| San Diego | Navy #182B49 | Yellow #FFCD00 | Source Sans 3 (stand-in for Brix) | Tritons, "Go Tritons!" | brand.ucsd.edu |
+| Santa Barbara | Navy #003660 | Gold #FEBC11 | Nunito Sans (stand-in for Avenir) | Gauchos, "Olé!" | brand.ucsb.edu |
+| Santa Cruz | Primary Blue #003C6C | Primary Yellow #FDC700 | Roboto | Banana Slugs, "Go Slugs!" | communications.ucsc.edu |
+
+- What takes the theme: the masthead (blue, white text, team name), the gold rule under the header, the "This quarter" highlight, headings, the tab icon and the phone browser bar. The map keeps its working red and blue; the rest of the page is unchanged.
+- The cheer ends Auto-fill's message only when every requirement that isn't optional is planned (`everyRequirementPlanned()`).
+- No logos, seals, wordmarks or mascot art: the site is unofficial.
+- Tests: `check_themes` in `tests/test_site.py`.
