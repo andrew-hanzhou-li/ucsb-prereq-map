@@ -433,3 +433,11 @@ Not done, with the reason:
 - **Longer cache (6):** GitHub Pages always sends max-age=600. Longer caching needs header rules in Andrew's Caddy (his server, his decision).
 - **Davis terms (10):** the Registrar's class search has every term but refuses cloud requests (Cloudflare 403). It needs a fetch from Andrew's computer, as for Irvine: `docs/HANDOFF-local-fetch-davis-terms.md`, branch `local-fetch-ucd`.
 - **Rename the repository (14):** the GitHub Pages address changes with the name, so Caddy must change at the same time. Andrew will say when.
+
+## Explore features, UI cleanup, transfer and GE (2026-12-05)
+
+Andrew approved features 1-8 and later items 9 (GE) and 10 (transfer credit), plus the community college tab and five UI cleanups.
+
+- **F1-F8 on main** (`a7f15fc`): close to a minor, next term, keep on schedule, units to graduate, two programs, compare a switch, the same major at other UCs, offline app. Details: `All-UCPlanner.md` 8k. Python suites 3x and site suite 3x (1787/1787) passed before the merge.
+- **ASSIST (item 10) is blocked as first planned.** Its Terms of Use (resource.assist.org/Development/Terms) say "Use of ASSIST data without permission is prohibited", and it has no public API; data goes only to college staff on request (help@assist.org). So the site does not download or republish agreements. The community college tab works from the student's own entries and links to ASSIST. Reading a student's own agreement PDF in the browser needs Andrew's yes.
+- **GE (item 9):** UCSB's catalog API gives each course's GE areas (`customFields.generalSubjectAreas`: A-H; `specialSubjectAreas`: WRT, ETH, NWC, EUR, QNT). Rules per college from catalog.ucsb.edu and duels.ucsb.edu (L&S B.A.: A 2, B 1-3, C 3, D 3, E 3, F 2, G 2, WRT 6, EUR 1, NWC 1, QNT 1, ETH 1; B.S.: D 2, E 2, F 1, G 1, no EUR). Santa Cruz, Irvine and Merced course data already carry GE tags.
