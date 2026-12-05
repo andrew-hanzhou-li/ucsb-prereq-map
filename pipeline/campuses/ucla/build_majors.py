@@ -43,8 +43,8 @@ import re
 import sys
 import urllib.parse
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ucsd"))
-from build_majors import expand  # noqa: E402  (the same node format and shorthand as UCSD)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # pipeline/
+from convert.shorthand import expand  # noqa: E402  (pipeline/convert/: the same node format and shorthand as UCSD)
 
 RAW_MAJORS = os.path.join("data", "ucla", "raw", "majors")
 RAW_COURSES = os.path.join("data", "ucla", "raw", "courses")

@@ -32,7 +32,8 @@ def load(name, path):
 def main():
     sys.stdout.reconfigure(errors="replace")
     checks = load("ucm_check_translations", os.path.join(HERE, "check_translations.py"))
-    davis = load("ucd_build_majors_for_check", os.path.join(HERE, "..", "ucd", "build_majors.py"))
+    sys.path.insert(0, os.path.join(HERE, "..", ".."))     # pipeline/, for the convert package
+    from convert import rows                           # labelled_node: how a fix finds its group
     with open(os.path.join(ROOT, "data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
 
@@ -69,7 +70,7 @@ def main():
                 if not fix.get("new"):
                     problems.append("%s: section %r not in the file (have %s)" % (where, fix.get("section"), list(sections)))
                 continue
-            if fix.get("label") and davis.labelled_node(section["requirement"], fix["label"]) is None:
+            if fix.get("label") and rows.labelled_node(section["requirement"], fix["label"]) is None:
                 problems.append("%s: no group labelled %r in %r: the node would be ADDED to the section; "
                                 "use the label exactly as the outline shows it, or leave the label out "
                                 "to replace the whole section" % (where, fix["label"], fix["section"]))
