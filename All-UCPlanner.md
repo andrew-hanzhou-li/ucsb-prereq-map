@@ -27,7 +27,6 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
 Open work:
-- **Retired and missing courses, all campuses** (branch `old-courses`): Riverside's older catalogs, plus "place held" chips for required courses not in the current catalog. Andrew: "work on it then show me before pushing to main". Do NOT merge until he approves.
 - **Review list 2026-12-05:** done and not done, with reasons: `docs/PLAN-all-uc.md`, "Changes from the review list".
 
 ## 3. Standing rules (from Andrew; binding)
@@ -108,7 +107,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # 1694 checks as of 2026-12-05, about 2 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -308,6 +307,11 @@ python3 pipeline/build_graph.py --campus ucm
 - **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, its web heading font where the brand guide names a free one, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
 
 - **Masthead links** (Andrew, 2026-12-05): "Stepwise" goes to the front page (`#campus`; in the one-file copy, UCSB's home). "change" opens a list of the campuses under it (`fillCampusMenu()`, `setCampusMenu()` in `campus.js`); a click goes straight to that campus.
+
+## 8j. Retired courses and the About box (2026-12-05, on main)
+
+- **Retired and missing courses** (Andrew approved: "yeah, add the retired stuff please"): Riverside's earlier catalogs (`pipeline/campuses/ucr/old_catalogs.py`, `data/ucr/old_courses.json`) give retired fields in `build_graph.py`; a retired course links to the last catalog that listed it (`catalogLinkFor()` in `campus.js`). A required course not in the current catalog gets a "place held" chip (`cannotTakeNow()`, `isSubstitute()`, `planSubstitutes()`); "I took this course" counts it. Short majors in the sweep went from 55 to 11.
+- **About box per campus:** `CAMPUS_DETAILS.<c>.about` (seven real course codes for the key; null hides the "not offered now" row), `abbr` (Berkeley, UC Davis), `unitWord` ("credits" at Santa Cruz). `fillAboutKey()` in `app.js`. Picked courses were checked against the data (needed is in unlocked's requisites, next needs only taken, the not-offered one is inactive).
 
 ## 9. Earlier campuses: short notes
 
