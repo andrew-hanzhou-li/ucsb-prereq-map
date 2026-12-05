@@ -39,7 +39,6 @@ requirements are on other pages.
 """
 
 import html
-import importlib.util
 import json
 import os
 import re
@@ -49,6 +48,8 @@ PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
+from convert import edits, rows   # noqa: E402  (pipeline/convert/: code shared by several campuses)
+from convert.prose import without_single_option_choices   # noqa: E402  (pipeline/convert/)
 
 RAW_DIR = os.path.join("data", "ucsc", "raw", "programs")
 PAGES = os.path.join("data", "ucsc", "raw", "pages.json")
@@ -62,19 +63,6 @@ OUTPUT_DIR = os.path.join("data", "ucsc", "programs")
 UNFIXED_DIR = os.path.join("data", "ucsc", "raw", "unfixed")
 CATALOG_YEAR = "2026-27"
 
-
-def davis_module():
-    """UC Davis's converter: its hand-translation, hand-fix and course helpers
-    work on the same node format. Loaded by its path: every campus has a
-    build_majors module."""
-    path = os.path.join(PIPELINE, "campuses", "ucd", "build_majors.py")
-    spec = importlib.util.spec_from_file_location("ucd_build_majors", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-davis = davis_module()
 
 CODE = r"[A-Z]{2,5} \d{1,3}[A-Z]{0,2}"
 NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "either": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
@@ -290,7 +278,7 @@ def twins_of(catalog):
 
 
 def is_graduate(code):
-    return davis.number_of(code) >= 200
+    return rows.number_of(code) >= 200
 
 
 def course_choice(codes, catalog, title=""):
@@ -302,7 +290,7 @@ def course_choice(codes, catalog, title=""):
         code = TWINS.get(code, code)
         if is_graduate(code):
             continue
-        node = davis.course_node(code, catalog, title)
+        node = rows.course_node(code, catalog, title)
         if node not in nodes:
             nodes.append(node)
     if not nodes:
@@ -552,34 +540,6 @@ def with_shared_groups(node):
         with_shared_groups(item)
 
 
-def without_single_option_choices(node):
-    """A choice of N over a single option can't be met when N > 1; it comes
-    from a sentence translated inside a choice ("CHOOSE 3 of" one group of
-    "two LALS courses and one politics course"). The choice becomes:
-      - the group itself, when the option is an "all" group;
-      - a choice of N over the option's own items, when the option is a
-        choice of one ("CHOOSE 5 of" one "CHOOSE 1 of" 40 HAVC courses)."""
-    for i, item in enumerate(node.get("items") or []):
-        node["items"][i] = without_single_option_choices(item)
-    if node.get("type") != "choose":
-        return node
-    options = [i for i in node["items"] if i.get("type") != "text"]
-    if len(options) != 1 or node.get("count", 1) <= 1:
-        return node
-    only = options[0]
-    kept = {k: node[k] for k in ("label", "notes", "optional", "may_share") if node.get(k)}
-    if only.get("type") == "all":
-        return dict(only, **kept)
-    if only.get("type") == "choose" and only.get("count") == 1 and len(only.get("items") or []) >= node["count"]:
-        merged = dict(only, **kept)
-        merged["count"] = node["count"]
-        for key in ("limits", "min_units"):
-            if node.get(key):
-                merged[key] = node[key]
-        return merged
-    return node
-
-
 def with_or_headings(node):
     """A group headed "Or ..." ("Either six courses in the regular track" /
     "Or three courses in the Spanish for Heritage Speakers track", "Or a
@@ -673,7 +633,7 @@ def main():
     if os.path.exists(SECTION_CHOICES) and not unfixed:
         with open(SECTION_CHOICES, encoding="utf-8") as f:
             choices = json.load(f)["programs"]
-    with_section_choices = davis.berkeley_corrections()
+    with_section_choices = edits.with_section_choices
     TWINS.update(twins_of(catalog))
 
     os.makedirs(output_dir, exist_ok=True)
@@ -710,13 +670,13 @@ def main():
             kept = []
             for section in result["sections"]:
                 requirement = without_lists_named_twice(
-                    davis.with_translations(section["requirement"], catalog, hand, misses))
+                    rows.with_translations(section["requirement"], catalog, hand, misses))
                 if requirement.get("type") == "note":
                     result["narrative"].append(requirement["text"])
                 elif requirement.get("type") != "drop":
                     kept.append(dict(section, requirement=requirement))
             result["sections"] = kept
-            davis.with_replacements(result, choices.get(file_stem), catalog)
+            rows.with_replacements(result, choices.get(file_stem), catalog)
             with_section_choices(result, choices.get(file_stem), catalog)
             # (The campus-wide Disciplinary Communication and senior comprehensive
             # requirements are met by courses that also count in the major:
@@ -735,10 +695,10 @@ def main():
                     if requirement.get("notes"):
                         result["narrative"].append(requirement["notes"])
                     continue
-                davis.without_text_only_choices({"items": [requirement]})
+                rows.without_text_only_choices({"items": [requirement]})
                 requirement = without_single_option_choices(requirement)
                 section["requirement"] = requirement
-                davis.without_text_ids(requirement)
+                rows.without_text_ids(requirement)
                 kept.append(section)
             result["sections"] = kept
             if not result["sections"]:

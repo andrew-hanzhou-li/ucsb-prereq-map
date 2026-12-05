@@ -45,6 +45,8 @@ PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
+from convert import edits   # noqa: E402  (pipeline/convert/: code shared by several campuses)
+from convert.rows import course_node, with_replacements, with_translations, without_text_ids, without_text_only_choices   # noqa: E402  (pipeline/convert/)
 
 RAW_DIR = os.path.join("data", "ucd", "raw", "programs")
 PAGES = os.path.join("data", "ucd", "raw", "pages.json")
@@ -133,34 +135,6 @@ def table_rows(table):
 # ---------------------------------------------------------------------------
 # 2. One row -> a requirement node
 # ---------------------------------------------------------------------------
-
-def course_node(code, catalog, title=""):
-    """A course; a code the catalog no longer has is replaced by the course
-    that took its place, if one did (GEL 108 -> EPS 108)."""
-    if code not in catalog:
-        code = successor(code, title, catalog) or code
-    return {"type": "course", "code": code, "status": "active" if code in catalog else "inactive"}
-
-
-def successor(code, title, catalog):
-    """The current course that replaced a retired code: the one course with
-    the same number and the same title as the program lists, or else the one
-    course with the same number whose notes name the old code ("Not open for
-    credit to students who have taken GEL 108"). Subjects were renamed
-    (GEL -> EPS, LDA -> LED, WMS -> GSW) and split (HIN -> HND, URD)."""
-    number = code.split(" ", 1)[1]
-    same_number = [c for c in catalog if c.split(" ", 1)[1] == number]
-    # (Titles carry the catalog's notes: "The Earth (Discontinued for fall 2026) **".)
-    title = re.sub(r"\([^()]*discontinued[^()]*\)|\*+", " ", title or "", flags=re.I)
-    wanted = re.sub(r"\W+", " ", title).strip().lower()
-    by_title = [c for c in same_number if wanted and re.sub(r"\W+", " ", catalog[c]["title"]).strip().lower() == wanted]
-    if len(by_title) == 1:
-        return by_title[0]
-    named = [c for c in same_number if re.search(r"\b" + re.escape(code) + r"\b",
-                                                  catalog[c]["comments"] + " " + catalog[c]["description"])]
-    if len(named) == 1:
-        return named[0]
-    return None
 
 
 def courses_of_cell(text, catalog, title=""):
@@ -598,97 +572,6 @@ def option_sections(parts, catalog, prose, where):
 # 5. Hand translations and corrections
 # ---------------------------------------------------------------------------
 
-def number_of(code):
-    found = re.search(r"\d+", code.split(" ", 1)[1])
-    return int(found.group(0)) if found else -1
-
-
-def resolved(node, catalog):
-    """A hand translation made ready: each course gets its status, and the
-    shorthand items become the courses they stand for:
-        {"type": "any", "subject": "PSC", "level": "upper", "except": ["PSC 197T"]}
-        {"type": "range", "subject": "MAT", "from": 111, "to": 185}
-    (Graduate courses, 200 and up, are never in these lists.)"""
-    kind = node.get("type")
-    kept = {k: node[k] for k in ("label", "notes", "optional") if node.get(k)}
-    if kind == "course":
-        # (A hand-written course keeps its label, notes and "optional".)
-        return dict(course_node(node["code"], catalog), **kept)
-    if kind in ("any", "range"):
-        if kind == "any":
-            low, high = {"lower": (1, 99), "upper": (100, 199)}.get(node.get("level"), (1, 199))
-        else:
-            low, high = node.get("from", 0), node.get("to", -1)
-        skip = set(node.get("except") or [])
-        codes = sorted((c for c, info in catalog.items() if info["subject"] == node.get("subject")
-                        and low <= number_of(c) <= high and c not in skip), key=shared.sort_key)
-        return dict({"type": "choose", "count": 1, "expanded_from": kind,
-                     "items": [course_node(c, catalog) for c in codes]}, **kept)
-    out = {k: v for k, v in node.items() if k != "items"}
-    if "items" in node:
-        items = []
-        for item in node["items"]:
-            made = resolved(item, catalog)
-            # (A course list inside a choice joins that choice.)
-            if made.get("expanded_from") and kind in ("choose", "units"):
-                items.extend(made["items"])
-            else:
-                made.pop("expanded_from", None)
-                items.append(made)
-        out["items"] = items
-    out.pop("expanded_from", None)
-    return out
-
-
-def with_translations(node, catalog, hand, misses):
-    """Text nodes -> their hand translation (by text_id); the rest stay text.
-    A translation can also say the words are a note ("note": kept in the
-    parent's notes) or a heading the rows already show ("drop")."""
-    if node.get("type") == "text":
-        made = hand.get(node.get("text_id"))
-        if made:
-            if made["node"].get("type") in ("note", "drop"):
-                return dict(made["node"], text=node["text"])
-            out = resolved(made["node"], catalog)
-            if made["node"].get("type") != "text":
-                out.setdefault("notes", node["text"])
-            return out
-        misses.append({"text_id": node.get("text_id"), "text": node["text"]})
-        return node
-    if "items" in node:
-        items, notes = [], []
-        for item in (with_translations(i, catalog, hand, misses) for i in node["items"]):
-            if item.get("type") == "note":
-                notes.append(item["text"])
-            elif "items" in item and not item["items"]:
-                # (A group left with only notes: its notes move up a level.)
-                if item.get("notes"):
-                    notes.append(item["notes"])
-            elif item.get("type") != "drop":
-                items.append(item)
-        node["items"] = items
-        if notes:
-            node["notes"] = " ".join(([node["notes"]] if node.get("notes") else []) + notes)
-    return node
-
-
-def without_text_only_choices(node):
-    """A choice whose only options are rules in words ("Choose three upper
-    division courses outside of Statistics" over "A list of pre-approved
-    courses can be found at ...") can't be counted: it becomes words too."""
-    for i, item in enumerate(node.get("items") or []):
-        without_text_only_choices(item)
-        if item.get("type") in ("choose", "units") and item["items"] and \
-                all(c.get("type") == "text" for c in item["items"]):
-            words = " ".join([item.get("notes") or ""] + [c["text"] for c in item["items"]]).strip()
-            node["items"][i] = {k: v for k, v in {"type": "text", "text": words, "label": item.get("label")}.items() if v}
-
-
-def without_text_ids(node):
-    node.pop("text_id", None)
-    for item in node.get("items") or []:
-        without_text_ids(item)
-
 
 # ---------------------------------------------------------------------------
 # 6. Programs
@@ -711,75 +594,6 @@ def narrative_of(parts):
     return [p[1] for p in parts if p[0] == "paragraph"][:8]
 
 
-def labelled_node(node, label):
-    """The first node under `node` (itself included) whose label starts with
-    `label`; else the first whose label is the start of `label` up to a ";"
-    or ":" (a fix written for "Numerical Methods Requirement; choose one:"
-    finds the group now labeled "Numerical Methods Requirement")."""
-    return _labelled(node, label.strip().lower(), False) or _labelled(node, label.strip().lower(), True)
-
-
-def _labelled(node, wanted, shorter):
-    have = (node.get("label") or "").strip().lower()
-    if have and (wanted.startswith(have) and re.match(r"^\s*[;:]", wanted[len(have):] + ";") if shorter
-                 else have.startswith(wanted)):
-        return node
-    for item in node.get("items") or []:
-        found = _labelled(item, wanted, shorter)
-        if found is not None:
-            return found
-    return None
-
-
-def with_replacements(result, spec, catalog):
-    """Davis's own hand fixes (data/ucd/section_choices.json, "replace"): a
-    section, or a labeled group in it, replaced by a node written by hand
-    from the catalog page; "remove" takes a section out (each with "why")."""
-    if not spec:
-        return
-    names = [s["name"] for s in result["sections"]]
-    for fix in spec.get("replace") or []:
-        section = next((s for s in result["sections"] if s["name"] == fix["section"]), None)
-        if section is None and fix.get("new"):
-            section = {"name": fix["section"], "requirement": {"type": "all", "items": []}}
-            result["sections"].insert(fix.get("position", len(result["sections"])), section)
-        if section is None:
-            print("WARNING: %s: section %r not found (have %s)" % (result["name"], fix["section"], names))
-            continue
-        made = resolved(fix["node"], catalog)
-        if fix.get("label"):
-            node = labelled_node(section["requirement"], fix["label"])
-            if node is None and section["requirement"].get("type") == "all":
-                # (A group the converter lost: the fix adds it to the section.)
-                section["requirement"]["items"].append(dict(made, label=made.get("label") or fix["label"]))
-                result.setdefault("overrides_applied", []).append(fix.get("why", ""))
-                continue
-            if node is None:
-                print("WARNING: %s: %r not found in %r" % (result["name"], fix["label"], fix["section"]))
-                continue
-            label = node.get("label")
-            node.clear()
-            node.update(made)
-            node.setdefault("label", label)
-        else:
-            section["requirement"] = made
-        result.setdefault("overrides_applied", []).append(fix.get("why", ""))
-    for name in spec.get("remove") or []:
-        if name not in names:
-            print("WARNING: %s: section %r not found" % (result["name"], name))
-        result["sections"] = [s for s in result["sections"] if s["name"] != name]
-
-
-def berkeley_corrections():
-    """Berkeley's with_section_choices (the same correction format: replace a
-    section, edit a labeled group, ...). Loaded by its path: every campus has
-    a build_majors module."""
-    import importlib.util
-    path = os.path.join(PIPELINE, "campuses", "ucb", "build_majors.py")
-    spec = importlib.util.spec_from_file_location("ucb_build_majors", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.with_section_choices
 
 
 def main():
@@ -796,7 +610,7 @@ def main():
     if os.path.exists(SECTION_CHOICES):
         with open(SECTION_CHOICES, encoding="utf-8") as f:
             choices = json.load(f)["programs"]
-    with_section_choices = berkeley_corrections()
+    with_section_choices = edits.with_section_choices
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     for old in os.listdir(OUTPUT_DIR):

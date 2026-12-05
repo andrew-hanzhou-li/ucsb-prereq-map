@@ -18,7 +18,7 @@ sentences ("Complete one of the following", "A total of 28 units of CSE upper
 division courses"), so every program was translated from its outline, as at
 Irvine. Here the translations are made ready: a course written as a plain
 string becomes a course node with its status, "any"/"range" items become the
-courses they stand for (UC Davis's helper), and the hand fixes are applied
+courses they stand for (pipeline/convert/rows.py), and the hand fixes are applied
 (Davis's "replace"/"remove", Berkeley's "edits" and Riverside's "shared").
 
 --unfixed writes the files without the hand fixes to data/ucm/raw/unfixed/,
@@ -26,7 +26,6 @@ which is what a hand fix is written against.
 """
 
 import glob
-import importlib.util
 import json
 import os
 import re
@@ -36,6 +35,7 @@ PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
+from convert import edits, rows, prose   # noqa: E402  (pipeline/convert/: code shared by several campuses)
 
 TRANSLATED_DIR = os.path.join("data", "ucm", "majors_translated")
 OUTLINE_DIR = os.path.join("data", "ucm", "program_text")
@@ -44,20 +44,6 @@ SECTION_CHOICES = os.path.join("data", "ucm", "section_choices.json")
 OUTPUT_DIR = os.path.join("data", "ucm", "programs")
 UNFIXED_DIR = os.path.join("data", "ucm", "raw", "unfixed")
 CATALOG_YEAR = "2026-27"
-
-
-def campus_module(campus, name):
-    """Another campus's converter, loaded by its path."""
-    path = os.path.join(PIPELINE, "campuses", campus, "build_majors.py")
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-davis = campus_module("ucd", "ucd_build_majors")
-santa_cruz = campus_module("ucsc", "ucsc_build_majors")
-riverside = campus_module("ucr", "ucr_build_majors")
 
 
 def page_address(outline_name):
@@ -125,7 +111,7 @@ def main():
     sys.stdout.reconfigure(errors="replace")
     with open(COURSES, encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
-    aliases = riverside.aliases_of(catalog)
+    aliases = prose.aliases_of(catalog)
     topics = set()          # (Merced has no topics segments in its codes.)
     unfixed = "--unfixed" in sys.argv
     output_dir = UNFIXED_DIR if unfixed else OUTPUT_DIR
@@ -133,7 +119,7 @@ def main():
     if os.path.exists(SECTION_CHOICES) and not unfixed:
         with open(SECTION_CHOICES, encoding="utf-8") as f:
             choices = json.load(f)["programs"]
-    with_section_choices = davis.berkeley_corrections()
+    with_section_choices = edits.with_section_choices
 
     os.makedirs(output_dir, exist_ok=True)
     for old in os.listdir(output_dir):
@@ -167,24 +153,24 @@ def main():
                 "sections": [],
             }
             for section in program["sections"]:
-                node = riverside.expanded(with_slash_codes(section["requirement"], catalog), catalog, topics, aliases)
-                result["sections"].append({"name": section["name"], "requirement": davis.resolved(node, catalog)})
-            fixes = riverside.written_out(choices.get(file_stem), catalog, topics, aliases)
+                node = prose.expanded(with_slash_codes(section["requirement"], catalog), catalog, topics, aliases)
+                result["sections"].append({"name": section["name"], "requirement": rows.resolved(node, catalog)})
+            fixes = prose.written_out(choices.get(file_stem), catalog, topics, aliases)
             for fix in (fixes or {}).get("replace") or []:
                 fix["node"] = with_slash_codes(fix["node"], catalog)
             for edit in (fixes or {}).get("edits") or []:
                 if edit.get("limits"):
-                    edit["limits"] = [riverside.planner_limit(l, catalog, topics, aliases) for l in edit["limits"]]
+                    edit["limits"] = [prose.planner_limit(l, catalog, topics, aliases) for l in edit["limits"]]
                 if edit.get("add"):
                     edit["add"] = [with_slash_codes(n, catalog) for n in edit["add"]]
-            davis.with_replacements(result, fixes, catalog)
+            rows.with_replacements(result, fixes, catalog)
             with_section_choices(result, fixes, catalog)
-            riverside.with_shared_sections(result, fixes)
+            prose.with_shared_sections(result, fixes)
             for section in result["sections"]:
                 requirement = section["requirement"]
-                davis.without_text_only_choices({"items": [requirement]})
-                requirement = riverside.with_twins_joined(requirement, catalog)
-                section["requirement"] = santa_cruz.without_single_option_choices(riverside.without_repeats(requirement))
+                rows.without_text_only_choices({"items": [requirement]})
+                requirement = prose.with_twins_joined(requirement, catalog)
+                section["requirement"] = prose.without_single_option_choices(prose.without_repeats(requirement))
             result["courses"] = shared.course_summary(result)
             statuses = [c["status"] for c in result["courses"]]
             entry = {
