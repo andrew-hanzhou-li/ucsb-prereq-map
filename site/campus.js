@@ -242,6 +242,48 @@ const CAMPUS = (function () {
   return wanted === CAMPUS_SCREEN ? null : wanted;
 })();
 
+// Each campus's own colors and heading typeface, from its brand guide
+// (docs/PLAN-all-uc.md, "Campus themes"). Only the masthead, the rule under
+// it and the "you are here" highlight take them; the map keeps its working
+// red and blue. `band` is the campus's dark blue, with white text on it;
+// `gold` is its gold, only ever a background behind ink. `font`: the web
+// typeface the guide names (Google Fonts), for headings only; none when the
+// guide names no free web font.
+//   preview: ?theme=colors (no typeface), ?theme=off (the plain site)
+const CAMPUS_THEMES = {
+  ucb:  { band: "#002676", gold: "#FDB515", font: "Inter" },                // Berkeley Blue, California Gold
+  ucd:  { band: "#022851", gold: "#FFBF00" },                               // Aggie Blue, Aggie Gold
+  uci:  { band: "#255799", gold: "#FECC07", font: "Montserrat" },           // UCI Blue, UCI Gold
+  ucla: { band: "#2774AE", gold: "#FFD100" },                               // UCLA Blue, UCLA Gold
+  ucm:  { band: "#002856", gold: "#DAA900" },                               // Boomer Blue, Bobcat Gold
+  ucr:  { band: "#003DA5", gold: "#FFB81C", font: "Oswald" },               // UCR Blue, UCR Gold; Oswald for Rift
+  ucsb: { band: "#003660", gold: "#FEBC11", font: "Nunito Sans" },          // Navy, Gold; Nunito Sans for Avenir
+  ucsc: { band: "#003C6C", gold: "#FDC700", font: "Roboto" },               // Primary Blue, Primary Yellow
+  ucsd: { band: "#182B49", gold: "#FFCD00", font: "Source Sans 3" },        // Navy, Yellow; Source Sans for Brix
+};
+
+const THEME_MODE = (function () {
+  const asked = new URLSearchParams(location.search).get("theme");
+  return asked === "off" || asked === "colors" ? asked : "full";
+})();
+
+function applyCampusTheme() {
+  const theme = CAMPUS && CAMPUS_THEMES[CAMPUS];
+  if (!theme || THEME_MODE === "off") return;
+  const root = document.documentElement;
+  root.dataset.campus = CAMPUS;
+  root.style.setProperty("--campus", theme.band);
+  root.style.setProperty("--hi", theme.gold);
+  if (theme.font && THEME_MODE === "full" && !window.EMBEDDED) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=" + theme.font.replace(/ /g, "+") + ":wght@600;800&display=swap";
+    document.head.appendChild(link);
+    root.style.setProperty("--display", '"' + theme.font + '", var(--sans)');
+  }
+}
+applyCampusTheme();
+
 // An old link (#economics-ba) is rewritten as #ucsb/economics-ba, without
 // adding a Back step, so a copied address is always the new kind. Run at
 // load, and by app.js when the address changes.
@@ -318,8 +360,12 @@ function showCampusScreen(note) {
     const label = isReady(campus.id)
       ? '<a class="campus-name" href="#' + campus.id + '/">' + name + "</a>"
       : '<span class="campus-name">' + name + '<span class="visually-hidden"> (not available yet)</span></span>';
+    // (A small pair of the campus's own colors beside its name.)
+    const theme = THEME_MODE !== "off" && CAMPUS_THEMES[campus.id];
+    const swatch = theme ? '<span class="campus-swatch" aria-hidden="true"><i style="background:' + theme.band +
+      '"></i><i style="background:' + theme.gold + '"></i></span>' : "";
     return '<li class="campus-row ' + status + (campus.id === CAMPUS ? " current" : "") + '">' +
-      '<span class="campus-number" aria-hidden="true">' + (i + 1) + "</span>" + label +
+      '<span class="campus-number" aria-hidden="true">' + (i + 1) + "</span>" + '<span class="campus-cell">' + label + swatch + "</span>" +
       '<span class="campus-terms">' + campus.terms + "</span>" +
       '<span class="campus-status">' + STATUS_TEXT[status] + "</span></li>";
   }).join("");

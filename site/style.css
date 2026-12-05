@@ -125,6 +125,22 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .campus-row.later .campus-name { color: #8b9099; }
 .campus-row.current .campus-number { background: var(--hi); color: var(--ink); text-align: center; margin-right: 8px; }
 .campus-terms { color: var(--muted); }
+.campus-cell { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.campus-swatch { display: inline-flex; flex: none; }
+.campus-swatch i { display: block; width: 14px; height: 14px; }
+.campus-row.later .campus-swatch { opacity: 0.35; }
+
+/* A campus's theme (campus.js, CAMPUS_THEMES): its blue behind the
+   masthead, white text on it, and its gold as the rule under it and the
+   "you are here" highlight. Everything below the masthead stays ink on
+   white, and the map keeps its red and blue. */
+/* The campus screen ("change") stays plain: no campus is chosen there. */
+:root[data-campus] body:not(.choosing-campus) .top { border-bottom-color: var(--hi); }
+:root[data-campus] body:not(.choosing-campus) .mast { background: var(--campus); color: #fff; border-bottom-color: var(--campus); }
+:root[data-campus] body:not(.choosing-campus) .mast .campus-label { color: rgba(255, 255, 255, 0.78); }
+:root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: #fff; }
+:root[data-campus] body:not(.choosing-campus) .mast :focus-visible { outline-color: var(--hi); }
+:root[data-campus] body.choosing-campus { --display: var(--sans); --hi: #f2c230; }
 .campus-status { text-align: right; font-weight: 600; }
 .campus-row.ready .campus-status { color: var(--green); }
 .campus-row.preview .campus-status { color: var(--muted); }
