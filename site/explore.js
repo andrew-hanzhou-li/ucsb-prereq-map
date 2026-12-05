@@ -79,7 +79,7 @@ function unitsHtml() {
           '<span class="planned" style="width:' + share(t.planned) + '"></span></div>';
   html += "<p>" + (t.earned ? t.earned + " done + " : "") + t.planned + " planned = <strong>" + total + "</strong> of the " +
           degree.units + " " + word + " a bachelor's degree needs. " +
-          (total < degree.units ? "The other " + (degree.units - total) + " are general education and free electives, which this plan doesn't hold." : "") +
+          (total < degree.units ? "The other " + (degree.units - total) + " are general education and free electives not in this plan yet." : "") +
           "</p>";
   if (degree.upper) {
     html += "<p>Upper division: " + t.upper + " of " + degree.upper + " " + word +

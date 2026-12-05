@@ -63,7 +63,8 @@ const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
 /*
   An elective slot is { id, key, slot }: a course still to choose from the
-  list at `key`, in quarter `slot`. A repeat slot also has `repeat`, a
+  list at `key`, in quarter `slot` (a key starting "ge." is a general
+  education slot, ge.js). A repeat slot also has `repeat`, a
   course the catalog asks for more than once (six quarters of the MUS A 42
   ensemble): it counts that course's units, and needs no choosing.
 */
@@ -72,6 +73,8 @@ function slotUnits(e) {
 }
 
 function slotTitle(e) {
+  // (A GE slot's key starts "ge.": ge.js.)
+  if (typeof isGeSlot === "function" && isGeSlot(e)) return geSlotTitle(e.key);
   return e.repeat ? e.repeat + " again" : electiveLabel(e.key);
 }
 
@@ -198,7 +201,8 @@ function currentQuarterName(now) {
 function courseInfo(code) {
   const node = nodesById[code];
   if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level, url: node.url };
-  const saved = (plan.info || {})[code] || {};
+  // (A GE course outside the major: its facts from ge.json, ge.js.)
+  const saved = (plan.info || {})[code] || (typeof geCourseInfo === "function" && geCourseInfo(code)) || {};
   return { title: saved.title || "", units: saved.units || "4", offered: saved.offered || [], requires: null, level: "" };
 }
 

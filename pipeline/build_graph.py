@@ -104,7 +104,7 @@ POOL_LIMIT = 100
 
 # Files in site/data/ucsb written by other scripts, which the cleanup leaves alone
 # (credit.json is the AP chart, from build_credit.py).
-KEEP_IN_DATA = {"credit.json"}
+KEEP_IN_DATA = {"credit.json", "ge.json"}    # (ge.json: build_ge.py)
 
 
 # ===========================================================================

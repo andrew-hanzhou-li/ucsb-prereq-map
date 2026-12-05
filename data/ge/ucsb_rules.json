@@ -1,0 +1,101 @@
+{
+  "campus": "ucsb",
+  "source": "https://catalog.ucsb.edu/pages/03lVOj4Ey447GOnP4RhY",
+  "checked": "2026-12-05",
+  "note": "From the 2026-27 General Catalog (B.A. and B.S. pages) and the College of Letters and Science's GE page (duels.ucsb.edu/lasar/general-education-requirements); Engineering from engineering.ucsb.edu (undergraduate requirements). Systems match a major by its name (Engineering) or its degree (B.A., B.S., B.F.A., B.M.); the College of Engineering majors are those of its departments, Artificial Intelligence included (department CMPSC). A course counts toward one general subject area only, and also toward every special subject it carries. Courses in the major count too. American History and Institutions is a UC requirement, not shown here.",
+  "systems": [
+    {
+      "id": "ls-ba",
+      "name": "Letters and Science, B.A.",
+      "match": {"degree": ["BA"]},
+      "groups": [
+        {"name": "General subject areas", "exclusive": true, "areas": [
+          {"key": "A1", "name": "Area A1: English reading and composition", "count": 1},
+          {"key": "A2", "name": "Area A2: English reading and composition", "count": 1},
+          {"key": "B", "name": "Area B: foreign language (through level 3)", "count": 1,
+           "note": "Placement or high school work can meet it; the level-3 course is what counts here."},
+          {"key": "C", "name": "Area C: science, mathematics and technology", "count": 3},
+          {"key": "D", "name": "Area D: social sciences", "count": 3},
+          {"key": "E", "name": "Area E: culture and thought", "count": 3},
+          {"key": "F", "name": "Area F: the arts", "count": 2},
+          {"key": "G", "name": "Area G: literature", "count": 2}
+        ]},
+        {"name": "Special subjects", "exclusive": false, "areas": [
+          {"key": "WRT", "tags": ["WRT", "A1", "A2"], "name": "Writing (Area A courses count)", "count": 6},
+          {"key": "EUR", "name": "European traditions", "count": 1},
+          {"key": "NWC", "name": "World cultures", "count": 1},
+          {"key": "QNT", "name": "Quantitative relationships", "count": 1},
+          {"key": "ETH", "name": "Ethnicity", "count": 1}
+        ]}
+      ]
+    },
+    {
+      "id": "ls-bs",
+      "name": "Letters and Science, B.S.",
+      "match": {"degree": ["BS"]},
+      "groups": [
+        {"name": "General subject areas", "exclusive": true, "areas": [
+          {"key": "A1", "name": "Area A1: English reading and composition", "count": 1},
+          {"key": "A2", "name": "Area A2: English reading and composition", "count": 1},
+          {"key": "B", "name": "Area B: foreign language (through level 3)", "count": 1,
+           "note": "Placement or high school work can meet it; the level-3 course is what counts here."},
+          {"key": "C", "name": "Area C: science, mathematics and technology", "count": 3},
+          {"key": "D", "name": "Area D: social sciences", "count": 2},
+          {"key": "E", "name": "Area E: culture and thought", "count": 2},
+          {"key": "F", "name": "Area F: the arts", "count": 1},
+          {"key": "G", "name": "Area G: literature", "count": 1}
+        ]},
+        {"name": "Special subjects", "exclusive": false, "areas": [
+          {"key": "WRT", "tags": ["WRT", "A1", "A2"], "name": "Writing (Area A courses count)", "count": 6},
+          {"key": "NWC", "name": "World cultures", "count": 1},
+          {"key": "QNT", "name": "Quantitative relationships", "count": 1},
+          {"key": "ETH", "name": "Ethnicity", "count": 1}
+        ]}
+      ]
+    },
+    {
+      "id": "ls-bfa",
+      "name": "Letters and Science, B.F.A. or B.M.",
+      "match": {"degree": ["BFA", "BM"]},
+      "groups": [
+        {"name": "General subject areas", "exclusive": true, "areas": [
+          {"key": "A1", "name": "Area A1: English reading and composition", "count": 1},
+          {"key": "A2", "name": "Area A2: English reading and composition", "count": 1},
+          {"key": "B", "name": "Area B: foreign language (through level 3)", "count": 1,
+           "note": "Placement or high school work can meet it; the level-3 course is what counts here."},
+          {"key": "C", "name": "Area C: science, mathematics and technology", "count": 3},
+          {"key": "D", "name": "Area D: social sciences", "count": 2},
+          {"key": "E", "name": "Area E: culture and thought", "count": 2},
+          {"key": "G", "name": "Area G: literature", "count": 1}
+        ]},
+        {"name": "Special subjects", "exclusive": false, "areas": [
+          {"key": "WRT", "tags": ["WRT", "A1", "A2"], "name": "Writing (Area A courses count)", "count": 6},
+          {"key": "NWC", "name": "World cultures", "count": 1},
+          {"key": "QNT", "name": "Quantitative relationships", "count": 1},
+          {"key": "ETH", "name": "Ethnicity", "count": 1}
+        ]}
+      ]
+    },
+    {
+      "id": "engr",
+      "name": "College of Engineering",
+      "source": "https://engineering.ucsb.edu/undergraduate/academic-advising/undergraduate-requirements",
+      "match": {"name": ["Artificial Intelligence", "Chemical Engineering", "Computer Engineering", "Computer Science", "Electrical Engineering", "Mechanical Engineering"]},
+      "groups": [
+        {"name": "General subject areas", "exclusive": true, "areas": [
+          {"key": "A1", "name": "Area A1: Writing 2", "count": 1},
+          {"key": "A2", "name": "Area A2: Writing 50 or a Writing 105, 107 or 109", "count": 1},
+          {"key": "D", "name": "Area D: social sciences", "count": 2},
+          {"key": "E", "name": "Area E: culture and thought", "count": 2},
+          {"key": "F", "name": "Area F: the arts", "count": 1},
+          {"key": "G", "name": "Area G: literature", "count": 1}
+        ]},
+        {"name": "Special subjects", "exclusive": false, "areas": [
+          {"key": "WRT", "tags": ["WRT", "A1", "A2"], "name": "Writing (Area A courses count)", "count": 4},
+          {"key": "ETH", "name": "Ethnicity", "count": 1},
+          {"key": "EUR|NWC", "tags": ["EUR", "NWC"], "name": "European traditions or world cultures", "count": 1}
+        ]}
+      ]
+    }
+  ]
+}

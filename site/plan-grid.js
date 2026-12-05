@@ -66,7 +66,7 @@ function chipHtml(code) {
 }
 
 function electiveChipHtml(slot) {
-  return '<button type="button" class="chip elective-slot' + (slot.id === planSelected ? " selected" : "") +
+  return '<button type="button" class="chip elective-slot' + (slot.key.startsWith("ge.") ? " ge-slot" : "") + (slot.id === planSelected ? " selected" : "") +
          '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) + '">' +
          '<span class="chip-code">' + escapeHtml(slotTitle(slot)) + "</span>" +
          '<span class="chip-units">' + slotUnits(slot) + "</span></button>";
@@ -149,12 +149,14 @@ function showPlanCourse(code) {
 function showElectiveSlot(id) {
   planSelected = id;
   const slot = plan.electives.find(e => e.id === id);
-  const node = nodeForKey(slot.key);
+  const node = slot.key.startsWith("ge.") ? null : nodeForKey(slot.key);
   let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
   html += "<h2>" + escapeHtml(slotTitle(slot)) + "</h2>";
   html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + " · " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
-  if (slot.repeat) {
+  if (typeof isGeSlot === "function" && isGeSlot(slot)) {
+    html += geSlotHtml(slot);
+  } else if (slot.repeat) {
     html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
@@ -299,7 +301,7 @@ function rebuildAfterTranscript(fromTranscript) {
   if (hadAuto) {
     autoFill(true);
   } else {
-    slots.forEach(key => addElectiveSlot(key));
+    slots.forEach(key => key.startsWith("ge.") ? addGeSlot(key) : addElectiveSlot(key));
   }
 }
 

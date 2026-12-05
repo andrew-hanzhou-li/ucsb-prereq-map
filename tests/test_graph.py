@@ -275,7 +275,7 @@ SAME_COLUMN = {"ucsb": {
 
 def test_real_graphs(campus):
     files = [f for f in glob.glob(os.path.join("site", "data", campus, "*.json"))
-             if not f.endswith(("majors.json", "credit.json", "course-index.json", "requirements.json"))]   # not program graphs
+             if not f.endswith(("majors.json", "credit.json", "course-index.json", "requirements.json", "ge.json"))]   # not program graphs
     check("site/data/%s has graphs (run build_graph.py first)" % campus, len(files) > 0)
 
     for path in files:
@@ -347,6 +347,32 @@ def test_requirement_index():
     check("requirements.json keeps choices", '"c":' in json.dumps(econ["req"], separators=(",", ":")))
 
 
+def test_ge_files():
+    """site/data/<campus>/ge.json (build_ge.py) must match its rules, and
+    every area a rule names must have courses."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
+    import build_ge
+    for campus in build_ge.campuses_with_rules():
+        with open(os.path.join(build_ge.GE_DATA, campus + "_rules.json"), encoding="utf-8") as f:
+            rules = json.load(f)
+        with open(os.path.join(build_ge.SITE_DATA, campus, "ge.json"), encoding="utf-8") as f:
+            ge = json.load(f)
+        check("ge.json is current for %s (run build_ge.py)" % campus, ge["systems"] == rules["systems"])
+        keys = {k for row in ge["courses"].values() for k in row[0]}
+        for system in rules["systems"]:
+            for group in system["groups"]:
+                for area in group["areas"]:
+                    check("GE area %s of %s %s has courses" % (area["key"], campus, system["id"]),
+                          any(t in keys for t in area.get("tags") or [area["key"]]))
+    check("UCSB GE: ANTH 2 is Area D and World Cultures",
+          ge_row("ucsb", "ANTH 2") and set(ge_row("ucsb", "ANTH 2")[0]) == {"D", "NWC"})
+
+
+def ge_row(campus, code):
+    with open(os.path.join("site", "data", campus, "ge.json"), encoding="utf-8") as f:
+        return json.load(f)["courses"].get(code)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_rules()
@@ -357,5 +383,6 @@ if __name__ == "__main__":
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
     test_requirement_index()
+    test_ge_files()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

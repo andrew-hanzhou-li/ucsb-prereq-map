@@ -475,6 +475,10 @@ function drawRequirementAreas() {
     });
   }
 
+  // General education (ge.js), for campuses with GE data.
+  const ge = typeof geArea === "function" ? geArea() : null;
+  if (ge) areas.push(ge);
+
   if (!openArea || !areas.some(a => a.key === openArea)) {
     const first = areas.find(a => a.progress.need && a.progress.have < a.progress.need);
     openArea = first ? first.key : areas[0] && areas[0].key;
@@ -482,7 +486,7 @@ function drawRequirementAreas() {
   planEl.reqs.innerHTML = creditSummaryHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
     escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
-    a.body + reportLinkHtml(graph.major.name, a.title) + "</details>").join("");
+    a.body + (a.key === "ge" ? "" : reportLinkHtml(graph.major.name, a.title)) + "</details>").join("");
 }
 
 // Courses from other departments that the requirements need (the same ones
