@@ -104,7 +104,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1682 checks as of 2026-12-05 (readers, themes)
+python3 tests/test_site.py 8765          # 1687 checks as of 2026-12-05 (readers, themes, campus list)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
@@ -300,6 +300,8 @@ python3 pipeline/build_graph.py --campus ucm
 
 - **Transcript readers:** all nine campuses have one now. Layouts, sources and confidence: `docs/PLAN-all-uc.md`, "Transcript readers". Code: `site/transcript.js` (`STOP_LINES`, `readLayoutCourse`, `catalogCode`, `htmlText`, `twoColumns`); config: `CAMPUS_DETAILS.<c>.transcript` (`format`, `columns: "auto"`). Samples: `tests/transcript_samples.py` (made up). Riverside, Irvine and Santa Cruz layouts are inferred, not seen: ask Andrew for a redacted real transcript before trusting them.
 - **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, its web heading font where the brand guide names a free one, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
+
+- **Masthead links** (Andrew, 2026-12-05): "Stepwise" goes to the front page (`#campus`; in the one-file copy, UCSB's home). "change" opens a list of the campuses under it (`fillCampusMenu()`, `setCampusMenu()` in `campus.js`); a click goes straight to that campus.
 
 ## 9. Earlier campuses: short notes
 
