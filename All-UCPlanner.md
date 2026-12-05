@@ -106,8 +106,8 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1787 checks as of 2026-12-05, about 2 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore single
+python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -325,6 +325,14 @@ Andrew approved ideas 1-8 ("do 1-8 first, then check back in"). Code: `site/expl
 - **F8 offline app:** `manifest.webmanifest`, `icon-*.png` (from favicon.svg), `sw.js` (network first, keeps a copy; registered in campus.js, not in the one-file copy, which also drops the manifest link). Site tests pass `service_workers="block"` except the offline check.
 - **Tests:** site part `explore` (26 checks), `test_graph.py` checks the index files are current. Site suite 1787 checks.
 - **Data bug seen:** UCR PSYC 112 units read as 117 (PDF); `build_reqindex.py` caps units at 12.
+
+## 8l. Transfer view and general education (2026-12-05, branch `transfer`)
+
+Andrew approved the community college tab and "implement all features" (GE, item 9; transfer credit, item 10). Details and sources: `docs/PLAN-all-uc.md`, "Explore features, UI cleanup, transfer and GE".
+- **ASSIST:** its terms forbid using its data without permission; no API. The site only links to assist.org. Reading a student's own agreement PDF needs Andrew's yes.
+- **Transfer view:** `site/transfer.js` (tab "Transfer", hash `#<c>/transfer/<program>`). `plan.college` adds two college years (years 1-2) before a transfer plan's UC years; `planStartYear()`, `atCollege()`, `offeredInSlot()` in `planner.js`. Share links keep the college (`k`).
+- **GE:** `site/ge.js` (loaded after transfer.js), `pipeline/build_ge.py`, rules `data/ge/<c>_rules.json` (systems -> groups (`exclusive`) -> areas (`count` or `units`, `tags`, `early`, `note`)). UCSB, Santa Cruz, Irvine, Davis have it; Merced lacks rule counts; four campuses lack course data. GE slots are elective slots with keys `ge.<area>+...`; `courseInfo()` falls back to ge.json facts. `build_graph.py` keeps ge.json (`KEEP_IN_DATA`); the one-file copy embeds `ge` and `colleges`.
+- **Tests:** site parts `transfer` and `ge`; `test_graph.py` checks ge.json is current.
 
 ## 9. Earlier campuses: short notes
 
