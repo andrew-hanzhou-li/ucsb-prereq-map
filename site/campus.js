@@ -34,7 +34,7 @@ const CAMPUSES = [
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "ready", hasData: true },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
-  { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
+  { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "ready", hasData: true },
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsb", name: "UC Santa Barbara", short: "Santa Barbara", terms: "Quarters", status: "ready" },

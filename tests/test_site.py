@@ -184,9 +184,11 @@ def check_campuses(p):
     page.wait_for_timeout(500)
     check("campus: a first visit shows the campus screen",
           page.is_visible("#campus-screen") and not page.is_visible(".layout"))
-    check("campus: all nine campuses are listed, and only ready ones are links",
-          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 8)
-    page.keyboard.press("5")                 # Merced: not ready
+    check("campus: all nine campuses are listed, and all nine are links",
+          page.locator(".campus-row").count() == 9 and page.locator("a.campus-name").count() == 9)
+    # Every campus is ready now, so Merced stands in for one that isn't.
+    page.evaluate("(() => { const c = campusById('ucm'); c.status = 'later'; delete c.hasData; })()")
+    page.keyboard.press("5")                 # Merced, made "not ready" above
     page.wait_for_timeout(300)
     check("campus: a key for a campus that isn't ready does nothing", page.evaluate("location.hash") == "")
     page.keyboard.press("8")                 # Santa Barbara
@@ -257,7 +259,8 @@ def check_campuses(p):
     page.wait_for_function("currentView === 'plan'", timeout=15000)
     check("campus: an old plan link opens the plan", page.evaluate("location.hash") == "#ucsb/plan/economics-ba")
 
-    page.goto(SITE + "#ucm/")
+    page.evaluate("(() => { const c = campusById('ucm'); c.status = 'later'; delete c.hasData; })()")
+    page.evaluate("location.hash = '#ucm/'")
     page.wait_for_timeout(800)
     check("campus: a campus that isn't ready shows the campus screen with a note",
           page.is_visible("#campus-screen") and "Merced" in page.inner_text("#campus-note"))
@@ -298,8 +301,8 @@ def check_campuses(p):
     ucsd.wait_for_timeout(400)
     check("the site is called Stepwise, with its planning line on the campus screen",
           ucsd.inner_text("#home-link") == "Stepwise" and "Plan your degree" in ucsd.inner_text("#campus-line"))
-    check("campus: UC Berkeley, UC Davis, UC Irvine, UC Riverside, UC San Diego, UC Santa Cruz and UCLA can be picked, with no \"Ready\" label",
-          ucsd.locator(".campus-row a.campus-name").count() == 8 and "Irvine" in ucsd.inner_text("#campus-screen") and "Riverside" in ucsd.inner_text("#campus-screen") and "Ready" not in ucsd.inner_text("#campus-list") and "Los Angeles" in ucsd.inner_text("#campus-screen") and
+    check("campus: UC Berkeley, UC Davis, UC Irvine, UC Merced, UC Riverside, UC San Diego, UC Santa Cruz and UCLA can be picked, with no \"Ready\" label",
+          ucsd.locator(".campus-row a.campus-name").count() == 9 and "Merced" in ucsd.inner_text("#campus-screen") and "Irvine" in ucsd.inner_text("#campus-screen") and "Riverside" in ucsd.inner_text("#campus-screen") and "Ready" not in ucsd.inner_text("#campus-list") and "Los Angeles" in ucsd.inner_text("#campus-screen") and
           "Santa Cruz" in ucsd.inner_text("#campus-screen") and
           "Davis" in ucsd.inner_text("#campus-screen") and
           "Berkeley" in ucsd.inner_text("#campus-screen") and
@@ -769,6 +772,32 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         return [plan.placed['MSE 189A'] || '', Math.max(...Object.values(plan.placed).map(t => +t.split('-')[0]))]; }""")
     check("uci: Auto-fill fits Materials Science's MSE 165A-C and 189A-C chain in four years", got[0] and got[1] <= 4, got)
     ucsd.evaluate("localStorage.removeItem('prereq.uci.plan')")
+
+    # UC Merced: semesters, each course linked to its own catalog page,
+    # zero-padded codes, and "Prerequisite Courses with Concurrent Option"
+    # (before or in the same semester).
+    def ucm_open(major):
+        ucsd.goto(SITE + "#ucm/plan/" + major)
+        ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
+        ucsd.wait_for_timeout(300)
+
+    ucm_open("computer-science-and-engineering-b-s")
+    check("ucm: Merced opens and plans in semesters",
+          ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Spring,Summer" and
+          "UC Merced General Catalog" in ucsd.inner_text("#footer-catalog"))
+    got = ucsd.evaluate("catalogLinkFor('CSE 030', courseInfo('CSE 030').url)")
+    check("ucm: a course links to its own catalog page", "catalog.ucmerced.edu/preview_course_nopop.php" in got, got)
+    got = ucsd.evaluate("""() => { plan.placed = {'CSE 015': '1-F', 'CSE 024': '1-S', 'CSE 030': '2-F', 'MATH 023': '1-S', 'MATH 032': '2-F',
+                                                'CSE 031': '2-S', 'MATH 024': '2-S', 'CSE 100': '2-S'}; plan.electives = [];
+                                   const same = missingPrereqs('CSE 100');
+                                   delete plan.placed['CSE 030'];
+                                   return [same, missingPrereqs('CSE 100').length > 0]; }""")
+    check("ucm: CSE 100 may share a semester with CSE 031 and MATH 024 (concurrent option), and needs CSE 030", got == [[], True], got)
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        const done = graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; });
+        return [done.every(Boolean), Math.max(...Object.values(plan.placed).map(t => +t.split('-')[0]))]; }""")
+    check("ucm: Auto-fill completes Computer Science and Engineering B.S. in four years", got[0] and got[1] <= 4, got)
+    ucsd.evaluate("localStorage.removeItem('prereq.ucm.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
     check("campus: ?preview=off turns the preview off", ucsd.locator(".campus-row.preview").count() == 0)
