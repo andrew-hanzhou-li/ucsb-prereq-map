@@ -1,0 +1,593 @@
+{
+ "programs": {
+  "anthropology-b-a": {
+   "replace": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Additional Degree Requirements",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "Additional Degree Requirements",
+      "items": [
+       {
+        "type": "any",
+        "subject": "ANTH",
+        "level": "upper"
+       }
+      ],
+      "notes": "Three additional upper division courses in Anthropology (beyond those listed above)."
+     },
+     "why": "The page says: 'Complete three additional upper division courses in Anthropology' (any, not a fixed list)."
+    }
+   ]
+  },
+  "chemistry-b-s-biological-chemistry-emphasis": {
+   "replace": [
+    {
+     "section": "Requirements for Biological Chemistry Emphasis",
+     "label": "Biological Chemistry Electives",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Biological Chemistry Electives",
+      "items": [
+       "CEE 105",
+       "CEE 130",
+       "ESS 100",
+       "ESS 105",
+       {
+        "type": "all",
+        "items": [
+         "ESS 170",
+         "ESS 170L"
+        ]
+       },
+       "ESS 174",
+       "MSE 118",
+       "PHYS 141",
+       "CHEM 122",
+       "CHEM 130",
+       "CHEM 131",
+       "CHEM 133",
+       "CHEM 140",
+       "CHEM 152",
+       "CHEM 160",
+       "CHEM 181",
+       "CHEM 190"
+      ],
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here."
+     },
+     "why": "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units)."
+    },
+    {
+     "section": "Requirements for Biological Chemistry Emphasis",
+     "label": "Additional Upper Division Biology Course",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "Additional Upper Division Biology Course",
+      "notes": "One additional upper division biology course [3-4 units]. 1-unit labs, 2-unit BIO 173, 5-unit BIO 161/164 and research/independent study are left out.",
+      "items": [
+       {
+        "type": "range",
+        "subject": "BIO",
+        "from": 101,
+        "to": 199,
+        "except": [
+         "BIO 104L",
+         "BIO 105L",
+         "BIO 144L",
+         "BIO 151L",
+         "BIO 163L",
+         "BIO 170L",
+         "BIO 173",
+         "BIO 161",
+         "BIO 164",
+         "BIO 195",
+         "BIO 197",
+         "BIO 198",
+         "BIO 199"
+        ]
+       }
+      ]
+     },
+     "why": "The page says one additional upper division biology course [3-4 units]; the file's range BIO 101-199 also allowed 1-unit labs, a 2-unit course, 5-unit courses and research/individual study."
+    }
+   ]
+  },
+  "chemistry-b-s-chemistry-emphasis": {
+   "replace": [
+    {
+     "section": "Requirements for Chemistry Emphasis Track",
+     "label": "In-Depth Course Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "In-Depth Course Electives",
+      "items": [
+       "CEE 105",
+       "CEE 130",
+       "ESS 100",
+       "ESS 105",
+       {
+        "type": "all",
+        "items": [
+         "ESS 170",
+         "ESS 170L"
+        ]
+       },
+       "ESS 174",
+       "MSE 118",
+       "PHYS 141",
+       "CHEM 122",
+       "CHEM 130",
+       "CHEM 131",
+       "CHEM 133",
+       "CHEM 140",
+       "CHEM 152",
+       "CHEM 160",
+       "CHEM 181",
+       "CHEM 190"
+      ],
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here."
+     },
+     "why": "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units)."
+    }
+   ]
+  },
+  "chemistry-b-s-education-emphasis": {
+   "replace": [
+    {
+     "section": "Requirements for the Education Emphasis",
+     "label": "And one of the following courses",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "And one of the following courses",
+      "items": [
+       "CEE 105",
+       "CEE 130",
+       "ESS 100",
+       "ESS 105",
+       "ESS 170",
+       "ESS 174",
+       "MSE 118",
+       "PHYS 141",
+       "CHEM 122",
+       "CHEM 130",
+       "CHEM 131",
+       "CHEM 133",
+       "CHEM 140",
+       "CHEM 152",
+       "CHEM 160",
+       "CHEM 181",
+       "CHEM 190"
+      ],
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here."
+     },
+     "why": "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units)."
+    }
+   ]
+  },
+  "chemistry-b-s-materials-chemistry-emphasis": {
+   "replace": [
+    {
+     "section": "Requirements for Materials Chemistry Emphasis",
+     "label": "In-Depth Elective",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "In-Depth Elective",
+      "items": [
+       "CEE 105",
+       "CEE 130",
+       "ESS 100",
+       "ESS 105",
+       "ESS 170",
+       "ESS 174",
+       "PHYS 141",
+       "CHEM 122",
+       "CHEM 130",
+       "CHEM 131",
+       "CHEM 133",
+       "CHEM 140",
+       "CHEM 152",
+       "CHEM 160",
+       "CHEM 181",
+       "CHEM 190"
+      ],
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here."
+     },
+     "why": "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units)."
+    }
+   ]
+  },
+  "chemistry-minor": {
+   "replace": [
+    {
+     "section": "Upper Division Chemistry Courses",
+     "label": "Three additional upper division CHEM courses",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "Three additional upper division CHEM courses",
+      "notes": "Courses numbered 100-200, other than research and independent study, each worth at least 3 units. Graduate level CHEM courses may be substituted with instructor approval.",
+      "items": [
+       "CHEM 111",
+       "CHEM 112",
+       "CHEM 113",
+       "CHEM 115",
+       "CHEM 120",
+       "CHEM 122",
+       "CHEM 130",
+       "CHEM 131",
+       "CHEM 133",
+       "CHEM 140",
+       "CHEM 152",
+       "CHEM 160",
+       "CHEM 181",
+       "CHEM 190"
+      ]
+     },
+     "why": "The page says three additional upper division CHEM courses, other than research and independent study, each worth at least 3 units; the file's list included 1-2 unit labs, CHEM 173, CHEM 194 and CHEM 195/198/199."
+    }
+   ]
+  },
+  "computer-science-and-engineering-b-s-artificial-intelligence-emphasis": {
+   "shared": [
+    "Artificial Intelligence (AI) Emphasis"
+   ]
+  },
+  "electrical-engineering-minor": {
+   "edits": [
+    {
+     "section": "Minimum Requirements",
+     "label": "Additional Upper Division EE Courses",
+     "drop": [
+      "EE 198",
+      "EE 199"
+     ],
+     "why": "The page says: 'Any two additional upper division EE courses, other than research and independent study' (EE 198 is group study, EE 199 individual study)."
+    }
+   ]
+  },
+  "materials-science-and-engineering-minor": {
+   "replace": [
+    {
+     "section": "Minimum Requirements",
+     "label": "Upper Division Requirement",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Requirement",
+      "items": [
+       "MSE 151",
+       "MSE 152",
+       {
+        "type": "units",
+        "units": 6,
+        "label": "Additional upper division units",
+        "items": [
+         "MSE 110",
+         "MSE 113",
+         "MSE 104",
+         "MSE 109",
+         "MSE 111",
+         "MSE 112",
+         "MSE 114",
+         "MSE 115",
+         "MSE 116",
+         "MSE 118",
+         "MSE 119",
+         "MSE 121",
+         "MSE 126",
+         "MSE 128",
+         "MSE 162",
+         "MSE 176",
+         "BIOE 045",
+         "CHEM 100",
+         "CHEM 113",
+         "ENGR 120",
+         "ENGR 156",
+         "ENGR 170",
+         "ENGR 143",
+         "ENGR 145",
+         "ME 120",
+         "ME 121",
+         "ME 135",
+         "ME 137",
+         "PHYS 108",
+         "MATH 131",
+         "MATH 180"
+        ],
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "MSE 110",
+           "MSE 113",
+           "MSE 104",
+           "MSE 109",
+           "MSE 111",
+           "MSE 112",
+           "MSE 114",
+           "MSE 115",
+           "MSE 116",
+           "MSE 118",
+           "MSE 119",
+           "MSE 121",
+           "MSE 126",
+           "MSE 128",
+           "MSE 162",
+           "MSE 176"
+          ]
+         }
+        ],
+        "notes": "At least six additional units of upper division MSE major core or technical elective courses; each course at least 3 units; at least one must be an MSE 1XX course. Graduate MBSE courses may be substituted with approval."
+       }
+      ]
+     },
+     "why": "The page: at least six additional units of upper division courses required for the MSE major (core MSE 1XX or technical electives), each course at least 3 units, at least one an MSE 1XX course."
+    }
+   ]
+  },
+  "natural-sciences-education-minor-with-teaching-credential": {
+   "replace": [
+    {
+     "section": "Stage One",
+     "node": {
+      "type": "all",
+      "notes": "Stage One coursework at UC Merced: 21 units",
+      "items": [
+       {
+        "type": "all",
+        "label": "Lower Division NSED Seminar and Fieldwork Requirement",
+        "items": [
+         "NSED 025",
+         "NSED 026",
+         {
+          "type": "choose",
+          "count": 1,
+          "notes": "Seminar and fieldwork courses must be taken concurrently",
+          "items": [
+           {
+            "type": "all",
+            "label": "Middle School",
+            "items": [
+             "NSED 045",
+             "NSED 046"
+            ]
+           },
+           {
+            "type": "all",
+            "label": "High School",
+            "items": [
+             "NSED 065",
+             "NSED 066"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Additional Coursework",
+        "notes": "NSED 174 is named as the concurrent fieldwork course for NSED 100 and NSED 120",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "PSY 130",
+           "PSY 134"
+          ]
+         },
+         {
+          "type": "course",
+          "code": "NSED 100",
+          "notes": "Taken concurrently with the fieldwork course NSED 174"
+         },
+         {
+          "type": "course",
+          "code": "NSED 120",
+          "notes": "Taken concurrently with the fieldwork course NSED 174"
+         },
+         "NSED 130"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "NSED 180",
+        "label": "History Coursework",
+        "notes": "Or one of the UC Berkeley courses HIST 138T, 180T or 187T (not in the UC Merced catalog, so not planned here)"
+       },
+       {
+        "type": "text",
+        "label": "UC Berkeley Coursework",
+        "text": "EDUC 130: Knowing and Learning in Mathematics and Science (3 units), taken at UC Berkeley by simultaneous enrollment (online, summer) or in residence"
+       },
+       {
+        "type": "course",
+        "code": "NSED 150",
+        "label": "Additional Research Coursework",
+        "notes": "Or UGIS 188 or UGIS 189 at UC Berkeley (3 units; not in the UC Merced catalog, so not planned here)"
+       }
+      ]
+     },
+     "why": "The page says the history requirement is NSED 180 OR one of HIST 138T/180T/187T, and the research requirement is NSED 150 OR UGIS 188 OR UGIS 189. The UC Berkeley options are not Merced courses, so they are named in notes."
+    }
+   ]
+  },
+  "political-science-b-a-law-and-policy-emphasis": {
+   "replace": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Law and Policy Emphasis Requirement",
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "Law and Policy Emphasis Requirement",
+      "notes": "Four courses within your emphasis track.",
+      "items": [
+       "POLI 100",
+       "POLI 102",
+       "POLI 106",
+       "POLI 107",
+       "POLI 110",
+       "POLI 111",
+       "POLI 112",
+       "POLI 123",
+       "POLI 138",
+       "POLI 165",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "POLI 192",
+         "POLI 092"
+        ]
+       }
+      ]
+     },
+     "why": "The page lists POLI 100, 102, 106, 107, 110, 111, 112, 123, 138, 165 and 'POLI 192 or POLI 092' for the emphasis; POLI 108 is not listed."
+    }
+   ]
+  },
+  "psychology-b-a-health-psychology-emphasis": {
+   "replace": [
+    {
+     "section": "Health Psychology Emphasis",
+     "label": "Upper Division Emphasis Requirement",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Emphasis Requirement",
+      "may_share": true,
+      "notes": "Also counts as a Group C requirement.",
+      "items": [
+       "PSY 120"
+      ]
+     },
+     "why": "The page says: 'Complete the following course, which also counts as a Group C requirement: PSY 120'."
+    }
+   ]
+  },
+  "psychology-b-a-social-psychology-emphasis": {
+   "replace": [
+    {
+     "section": "Social Psychology Emphasis",
+     "label": "Upper Division Emphasis Requirement",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Emphasis Requirement",
+      "may_share": true,
+      "notes": "Also counts as a Group B requirement.",
+      "items": [
+       "PSY 156"
+      ]
+     },
+     "why": "The page says: 'Complete the following course, which also counts as a Group B requirement: PSY 156'."
+    }
+   ]
+  },
+  "science-technology-and-ethics-b-s": {
+   "replace": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Elective Requirement",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "Elective Requirement",
+      "notes": "Other courses offered in SSHA or by the MIST program count with written approval from the Program Director. A course that meets the Value Theory or Philosophy of Science and Technology requirement also counts, if not already counted.",
+      "items": [
+       "PHIL 122",
+       "ANTH 120",
+       "ANTH 150",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENG 123",
+         "EH 123"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENG 125",
+         "EH 125"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENG 130",
+         "EH 130"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENG 167",
+         "GASP 103Q",
+         "EH 167"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "ENG 183",
+         "EH 183"
+        ]
+       },
+       "PH 103",
+       "SOC 145",
+       "WRI 115",
+       "PHIL 104",
+       "PHIL 108",
+       "PHIL 128",
+       "PHIL 170",
+       "PHIL 126",
+       "PHIL 106",
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         "PHIL 110",
+         "COGS 110"
+        ]
+       },
+       "PHIL 123"
+      ]
+     },
+     "why": "The page's elective list has PHIL 122, ANTH 120/150, ENG/EH courses, PH 103, SOC 145, WRI 115 and any unused Value Theory or Philosophy of Science and Technology course; PHIL 171 and 173 are not on it."
+    }
+   ]
+  },
+  "spanish-minor": {
+   "edits": [
+    {
+     "section": "Additional Spanish Minor Requirement",
+     "label": "Additional Spanish Minor Requirement",
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "SPAN 050",
+        "SPAN 060",
+        "CCST 060",
+        "ENG 032"
+       ]
+      }
+     ],
+     "why": "The page says: complete four additional courses from the list; at least three must be upper division, so at most one lower-division course (SPAN 050, SPAN 060) counts."
+    }
+   ]
+  }
+ }
+}

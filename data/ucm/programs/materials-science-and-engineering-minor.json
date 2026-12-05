@@ -50,7 +50,31 @@
        {
         "type": "units",
         "units": 6,
-        "notes": "At least six additional units of upper division courses required for the MSE major, from the core MSE 1XX courses or technical electives. Each course must be worth at least 3 units and at least one must be an MSE 1XX course. Graduate level MBSE courses may be substituted with approval.",
+        "label": "Additional upper division units",
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "MSE 110",
+           "MSE 113",
+           "MSE 104",
+           "MSE 109",
+           "MSE 111",
+           "MSE 112",
+           "MSE 114",
+           "MSE 115",
+           "MSE 116",
+           "MSE 118",
+           "MSE 119",
+           "MSE 121",
+           "MSE 126",
+           "MSE 128",
+           "MSE 162",
+           "MSE 176"
+          ]
+         }
+        ],
+        "notes": "At least six additional units of upper division MSE major core or technical elective courses; each course at least 3 units; at least one must be an MSE 1XX course. Graduate MBSE courses may be substituted with approval.",
         "items": [
          {
           "type": "course",
@@ -65,11 +89,6 @@
          {
           "type": "course",
           "code": "MSE 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MSE 104L",
           "status": "active"
          },
          {
@@ -139,27 +158,77 @@
          },
          {
           "type": "course",
-          "code": "MSE 194",
+          "code": "BIOE 045",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MSE 195",
+          "code": "CHEM 100",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MSE 196H",
+          "code": "CHEM 113",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MSE 198",
+          "code": "ENGR 120",
           "status": "active"
          },
          {
           "type": "course",
-          "code": "MSE 199",
+          "code": "ENGR 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENGR 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENGR 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENGR 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ME 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ME 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ME 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ME 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 180",
           "status": "active"
          }
         ]
@@ -170,19 +239,87 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page: at least six additional units of upper division courses required for the MSE major (core MSE 1XX or technical electives), each course at least 3 units, at least one an MSE 1XX course."
+ ],
  "courses": [
+  {
+   "code": "BIOE 045",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "CHEM 100",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "CHEM 113",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
   {
    "code": "ENGR 045",
    "status": "active",
    "section": "Minimum Requirements"
   },
   {
-   "code": "MSE 104",
+   "code": "ENGR 120",
    "status": "active",
    "section": "Minimum Requirements"
   },
   {
-   "code": "MSE 104L",
+   "code": "ENGR 143",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ENGR 145",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ENGR 156",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ENGR 170",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "MATH 131",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "MATH 180",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ME 120",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ME 121",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ME 135",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "ME 137",
+   "status": "active",
+   "section": "Minimum Requirements"
+  },
+  {
+   "code": "MSE 104",
    "status": "active",
    "section": "Minimum Requirements"
   },
@@ -272,27 +409,7 @@
    "section": "Minimum Requirements"
   },
   {
-   "code": "MSE 194",
-   "status": "active",
-   "section": "Minimum Requirements"
-  },
-  {
-   "code": "MSE 195",
-   "status": "active",
-   "section": "Minimum Requirements"
-  },
-  {
-   "code": "MSE 196H",
-   "status": "active",
-   "section": "Minimum Requirements"
-  },
-  {
-   "code": "MSE 198",
-   "status": "active",
-   "section": "Minimum Requirements"
-  },
-  {
-   "code": "MSE 199",
+   "code": "PHYS 108",
    "status": "active",
    "section": "Minimum Requirements"
   }

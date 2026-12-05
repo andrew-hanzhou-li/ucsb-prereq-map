@@ -259,13 +259,21 @@ def check_campuses(p):
     page.wait_for_function("currentView === 'plan'", timeout=15000)
     check("campus: an old plan link opens the plan", page.evaluate("location.hash") == "#ucsb/plan/economics-ba")
 
-    page.evaluate("(() => { const c = campusById('ucm'); c.status = 'later'; delete c.hasData; })()")
+    # Opening another campus reloads the page (campus.js runs again), so
+    # the stand-in is served in campus.js itself.
+    def merced_not_ready(route):
+        text = route.fetch().text()
+        text = text.replace('short: "Merced", terms: "Semesters", status: "ready", hasData: true',
+                            'short: "Merced", terms: "Semesters", status: "later"')
+        route.fulfill(body=text, content_type="application/javascript")
+    page.route("**/campus.js", merced_not_ready)
     page.evaluate("location.hash = '#ucm/'")
-    page.wait_for_timeout(800)
+    page.wait_for_timeout(1500)
     check("campus: a campus that isn't ready shows the campus screen with a note",
           page.is_visible("#campus-screen") and "Merced" in page.inner_text("#campus-note"))
     check("campus: ...and isn't remembered", page.evaluate("localStorage.getItem('prereq.campus')") == "ucsb")
     check("campus: no JavaScript errors", not page.errors, page.errors)
+    page.unroute("**/campus.js")
     page.close()
 
     # Marks, credit and plans saved before campuses were added move over.

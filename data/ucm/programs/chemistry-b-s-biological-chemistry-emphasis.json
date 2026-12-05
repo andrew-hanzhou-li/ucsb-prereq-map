@@ -356,7 +356,7 @@
       "type": "choose",
       "count": 1,
       "label": "Additional Upper Division Biology Course",
-      "notes": "One additional upper division biology course [3-4 units]",
+      "notes": "One additional upper division biology course [3-4 units]. 1-unit labs, 2-unit BIO 173, 5-unit BIO 161/164 and research/independent study are left out.",
       "items": [
        {
         "type": "course",
@@ -375,17 +375,7 @@
        },
        {
         "type": "course",
-        "code": "BIO 104L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "BIO 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 105L",
         "status": "active"
        },
        {
@@ -515,11 +505,6 @@
        },
        {
         "type": "course",
-        "code": "BIO 144L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "BIO 145",
         "status": "active"
        },
@@ -561,11 +546,6 @@
        {
         "type": "course",
         "code": "BIO 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 151L",
         "status": "active"
        },
        {
@@ -615,27 +595,12 @@
        },
        {
         "type": "course",
-        "code": "BIO 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "BIO 162",
         "status": "active"
        },
        {
         "type": "course",
         "code": "BIO 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 163L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 164",
         "status": "active"
        },
        {
@@ -650,22 +615,12 @@
        },
        {
         "type": "course",
-        "code": "BIO 170L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "BIO 171",
         "status": "active"
        },
        {
         "type": "course",
         "code": "BIO 172",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 173",
         "status": "active"
        },
        {
@@ -717,26 +672,6 @@
         "type": "course",
         "code": "BIO 189",
         "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 195",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 197",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 198",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO 199",
-        "status": "active"
        }
       ]
      },
@@ -744,7 +679,7 @@
       "type": "choose",
       "count": 1,
       "label": "Biological Chemistry Electives",
-      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190. Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here.",
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here.",
       "items": [
        {
         "type": "course",
@@ -798,11 +733,6 @@
        },
        {
         "type": "course",
-        "code": "CHEM 100L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "CHEM 122",
         "status": "active"
        },
@@ -838,11 +768,6 @@
        },
        {
         "type": "course",
-        "code": "CHEM 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "CHEM 181",
         "status": "active"
        },
@@ -856,6 +781,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units).",
+  "The page says one additional upper division biology course [3-4 units]; the file's range BIO 101-199 also allowed 1-unit labs, a 2-unit course, 5-unit courses and research/individual study."
  ],
  "courses": [
   {
@@ -894,17 +823,7 @@
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
-   "code": "BIO 104L",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
    "code": "BIO 105",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 105L",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
@@ -1034,11 +953,6 @@
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
-   "code": "BIO 144L",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
    "code": "BIO 145",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
@@ -1080,11 +994,6 @@
   },
   {
    "code": "BIO 151",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 151L",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
@@ -1134,27 +1043,12 @@
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
-   "code": "BIO 161",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
    "code": "BIO 162",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
    "code": "BIO 163",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 163L",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 164",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
@@ -1169,22 +1063,12 @@
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
-   "code": "BIO 170L",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
    "code": "BIO 171",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
    "code": "BIO 172",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 173",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
@@ -1235,26 +1119,6 @@
   },
   {
    "code": "BIO 189",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 195",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 197",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 198",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "BIO 199",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },
@@ -1327,11 +1191,6 @@
    "code": "CHEM 100",
    "status": "active",
    "section": "Upper Division Major Requirements"
-  },
-  {
-   "code": "CHEM 100L",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
   },
   {
    "code": "CHEM 101L",
@@ -1410,11 +1269,6 @@
   },
   {
    "code": "CHEM 160",
-   "status": "active",
-   "section": "Requirements for Biological Chemistry Emphasis"
-  },
-  {
-   "code": "CHEM 173",
    "status": "active",
    "section": "Requirements for Biological Chemistry Emphasis"
   },

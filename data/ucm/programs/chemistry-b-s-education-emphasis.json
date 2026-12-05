@@ -356,7 +356,7 @@
       "type": "choose",
       "count": 1,
       "label": "And one of the following courses",
-      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190. Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here.",
+      "notes": "Any other 3- or 4-unit CHEM course numbered 100-190 also counts (CHEM 100L, 173, 150, 153, 155, 194 are under 3 units and are left out). Any 200-level CHEM course (instructor approval required, 3 units) also counts; graduate courses are not planned here.",
       "items": [
        {
         "type": "course",
@@ -400,11 +400,6 @@
        },
        {
         "type": "course",
-        "code": "CHEM 100L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "CHEM 122",
         "status": "active"
        },
@@ -440,11 +435,6 @@
        },
        {
         "type": "course",
-        "code": "CHEM 173",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "CHEM 181",
         "status": "active"
        },
@@ -458,6 +448,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page asks for 3- or 4-unit CHEM courses numbered 100-190, but the file's list also had CHEM 100L (1 unit) and CHEM 173 (2 units)."
  ],
  "courses": [
   {
@@ -541,11 +534,6 @@
    "section": "Upper Division Major Requirements"
   },
   {
-   "code": "CHEM 100L",
-   "status": "active",
-   "section": "Requirements for the Education Emphasis"
-  },
-  {
    "code": "CHEM 101L",
    "status": "active",
    "section": "Upper Division Major Requirements"
@@ -622,11 +610,6 @@
   },
   {
    "code": "CHEM 160",
-   "status": "active",
-   "section": "Requirements for the Education Emphasis"
-  },
-  {
-   "code": "CHEM 173",
    "status": "active",
    "section": "Requirements for the Education Emphasis"
   },

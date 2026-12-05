@@ -103,11 +103,6 @@
        },
        {
         "type": "course",
-        "code": "POLI 108",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
         "code": "POLI 110",
         "status": "active"
        },
@@ -137,15 +132,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "POLI 192",
-        "status": "active",
-        "notes": "Or POLI 092"
-       },
-       {
-        "type": "course",
-        "code": "POLI 092",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POLI 092",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -517,6 +517,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "The page lists POLI 100, 102, 106, 107, 110, 111, 112, 123, 138, 165 and 'POLI 192 or POLI 092' for the emphasis; POLI 108 is not listed."
+ ],
  "courses": [
   {
    "code": "POLI 001",
@@ -586,11 +589,6 @@
   {
    "code": "POLI 107",
    "status": "active",
-   "section": "Upper Division Major Requirements"
-  },
-  {
-   "code": "POLI 108",
-   "status": "inactive",
    "section": "Upper Division Major Requirements"
   },
   {
