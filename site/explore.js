@@ -119,7 +119,7 @@ function nextTerm(now) {
 
 /*
   Courses to take next term: not done, still in the catalog, every course
-  prerequisite done, and usually offered then. Required courses come first,
+  prerequisite done or planned before then, and usually offered then. Required courses come first,
   then the ones with the longest chain of courses after them (the ones that
   hold the most back). Electives count only when their prerequisites are
   real courses the student has done (canTakeNext), or the list would be
@@ -134,8 +134,13 @@ function nextTermCourses(term) {
   const nextAt = names.indexOf(term.name);
   const before = code => plan.placed[code] && nextAt >= 0 && names.indexOf(slotName(plan.placed[code])) < nextAt;
   return graph.nodes.filter(function (n) {
-    if (isDone(n.id) || n.status !== "active" || !isMet(n.requires) || skip.has(n.id) || before(n.id)) return false;
+    if (isDone(n.id) || n.status !== "active" || skip.has(n.id) || before(n.id)) return false;
+    // Prerequisites done, or planned before that term (the plan's own order).
+    if (!(nextAt >= 0 ? metAt(n.requires, nextAt, n.id) : isMet(n.requires))) return false;
     if (n.role === "elective" && !canTakeNext(n)) return false;
+    // A course outside the program (a prerequisite's option) only when the
+    // plan takes it: most are other ways to meet a prerequisite.
+    if (!n.in_major && !plan.placed[n.id]) return false;
     if (term.key === "U") return plan.summer;
     return offeredList(n.id).includes(season);
   }).sort(function (a, b) {
@@ -187,7 +192,7 @@ function nextTermHtml() {
            escapeHtml(n.id) + "</button> " + escapeHtml(n.title || "") + where + "</li>";
   }).join("") + "</ul>";
   if (list.length > NEXT_SHOWN) html += '<p class="note">and ' + (list.length - NEXT_SHOWN) + " more.</p>";
-  html += '<p class="note">From what you\'ve marked taken or have credit for, and when each course is usually offered. Check the Schedule of Classes.</p>';
+  html += '<p class="note">From what you\'ve taken, have credit for or planned before then, and when each course is usually offered. Check the Schedule of Classes.</p>';
   return html + "</section>";
 }
 
