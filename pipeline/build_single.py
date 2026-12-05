@@ -86,8 +86,13 @@ def main():
 
     with open(os.path.join(SITE, "data", "ucsb", "course-index.json"), encoding="utf-8") as f:
         course_index = json.load(f)
+    # General education (build_ge.py) and the community colleges (the Transfer view).
+    with open(os.path.join(SITE, "data", "ucsb", "ge.json"), encoding="utf-8") as f:
+        ge = json.load(f)
+    with open(os.path.join(SITE, "data", "community_colleges.json"), encoding="utf-8") as f:
+        colleges = json.load(f)
     embedded = {"majors": majors, "catalog_year": listing.get("catalog_year", ""), "built": listing.get("built", ""), "courses": courses, "programs": programs, "credit": credit_table,
-                "courseIndex": course_index}
+                "courseIndex": course_index, "ge": ge, "colleges": colleges}
     icon = "data:image/svg+xml;base64," + base64.b64encode(read("favicon.svg").encode("utf-8")).decode("ascii")
 
     page = read("index.html")

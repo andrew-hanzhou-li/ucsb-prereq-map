@@ -2078,6 +2078,13 @@ def part_single_file(p):
         page.wait_for_function("currentView === 'plan'", timeout=15000)
         page.click('[data-plan-add="ECON 1"]')
         check("single file: the planner works offline", page.evaluate("plan.placed['ECON 1']") == "1-F")
+        check("single file: general education is in the plan",
+              page.evaluate("Boolean(geReady()) && geSystem().id === 'ls-ba'") and
+              page.locator("details.req-section[data-area=ge]").count() == 1)
+        page.click("#view-transfer")
+        page.wait_for_function("currentView === 'transfer'", timeout=15000)
+        page.wait_for_function("document.querySelectorAll('#college-options option').length > 100", timeout=10000)
+        check("single file: the Transfer view has the colleges", page.is_visible("#college-input"))
         page.goto(url + "#computer-engineering-bs")
         page.wait_for_function("currentView === 'map' && graph.major.id === 'BSCMPEN'", timeout=15000)
         box(page, "ECE 152A").click()
@@ -2299,6 +2306,94 @@ def check_transfer(p):
     browser.close()
 
 
+def check_ge(p):
+    """18. General education in the Plan (ge.js, data/<campus>/ge.json):
+    the rules for the major's college and degree, progress from courses done
+    and planned, GE slots from Auto-fill, and choosing a slot's course."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geReady()", timeout=20000)
+    page.evaluate("plan = emptyPlan(); credit.transfer = []; creditChanged(); savePlan();" + AUTO_FILL)
+    check("ge: Economics B.A. takes the Letters and Science B.A. rules", page.evaluate("geSystem().id") == "ls-ba")
+    progress = page.evaluate("Object.fromEntries(Object.entries(geProgress(geSystem())).map(([k, v]) => [k, v]))")
+    check("ge: courses in the major count (ECON 1 is Area D)", "ECON 1" in progress["D"]["courses"], progress["D"])
+    check("ge: after Auto-fill every area is planned",
+          all(v["have"] >= v["need"] for v in progress.values()), {k: (v["have"], v["need"]) for k, v in progress.items()})
+    slots = page.evaluate("plan.electives.filter(isGeSlot).map(e => [e.key, e.slot])")
+    check("ge: Auto-fill adds GE slots, each area once", len(slots) >= 8 and sum(1 for k, _ in slots if k.split('+')[0] == "ge.A1") == 1, slots)
+    check("ge: Area A1 (Writing 2) goes in year 1", any(k.startswith("ge.A1") and s.startswith("1-") for k, s in slots), slots)
+    check("ge: a special subject rides on an area slot (Area E + writing)", any("+" in k for k, _ in slots), slots)
+    check("ge: no term over the unit limit", not page.evaluate("planSlots().filter(s => quarterUnits(s.id) > plan.cap).length"))
+    check("ge: no GE slot in summer", all(not s.endswith("-U") for _, s in slots))
+    check("ge: the major is still planned in full", page.evaluate("everyRequirementPlanned()"))
+
+    page.evaluate("openArea = 'ge'; drawRequirements()")
+    check("ge: a General education fold beside the grid",
+          page.is_visible("details.req-section[data-area=ge] #ge-system") and
+          "Area D: social sciences" in page.inner_text("details.req-section[data-area=ge]"))
+    # Choosing a slot's course: the list, the filter, and the course in the slot's term.
+    a1 = page.evaluate("plan.electives.find(e => e.key === 'ge.A1').id")
+    term = page.evaluate("plan.electives.find(e => e.key === 'ge.A1').slot")
+    page.click('[data-plan-show="%s"]' % a1)
+    page.wait_for_selector(".ge-pick")
+    check("ge: a slot lists the courses that count", "WRIT 2" in page.inner_text(".ge-pick"))
+    page.fill("#ge-filter", "engineers")
+    shown = [t for t in page.locator(".ge-pick li:not([hidden])").all_inner_texts()]
+    check("ge: the filter narrows the list", len(shown) >= 1 and all("ngineers" in t for t in shown), shown)
+    page.fill("#ge-filter", "")
+    page.click('.ge-pick [data-plan-fill="WRIT 2"]')
+    page.wait_for_timeout(200)
+    check("ge: the chosen course takes the slot's term", page.evaluate("plan.placed['WRIT 2']") == term and
+          not page.evaluate("plan.electives.some(e => e.key === 'ge.A1')"))
+    check("ge: a GE course outside the major keeps its title and units",
+          page.evaluate("[courseInfo('WRIT 2').title, unitsOf('WRIT 2')]") == ["Academic Writing", 5])
+    check("ge: it counts for Area A1 and writing", page.evaluate(
+        "(p => p.A1.courses.includes('WRIT 2') && p.WRT.courses.includes('WRIT 2'))(geProgress(geSystem()))"))
+
+    # Other rules: picked by name and degree, or by the student.
+    page.select_option("#ge-system", "ls-bs")
+    page.wait_for_timeout(200)
+    check("ge: the student can choose other rules (B.S.: two Area D courses)",
+          page.evaluate("[plan.ge.system, geProgress(geSystem()).D.need]") == ["ls-bs", 2])
+    check("ge: a share link keeps the rules", page.evaluate("unpackPlan(packPlan()).ge.system") == "ls-bs")
+    page.evaluate("plan.ge = undefined; savePlan()")
+    # "choose" on an area still short adds a course from its list.
+    page.evaluate("plan.electives = plan.electives.filter(e => !e.key.startsWith('ge.G')); openArea = 'ge'; refreshPlan()")
+    page.click('[data-ge-area="G"]')
+    page.wait_for_selector(".ge-pick [data-ge-add]")
+    first = page.get_attribute(".ge-pick [data-ge-add]", "data-ge-add")
+    page.click(".ge-pick [data-ge-add]")
+    page.wait_for_timeout(200)
+    check("ge: 'choose' adds an Area G course to the plan", bool(page.evaluate("plan.placed[%r]" % first)), first)
+    page.evaluate("plan.ge = { off: true }; plan.electives = []; autoFill(true)")
+    check("ge: with GE slots turned off, Auto-fill adds none", not page.evaluate("plan.electives.some(isGeSlot)"))
+    page.evaluate("plan.ge = undefined; savePlan()")
+
+    page.goto(SITE + "#ucsb/plan/computer-science-bs")
+    page.wait_for_function("graph && graph.major.name.startsWith('Computer Science') && geReady()", timeout=20000)
+    check("ge: Computer Science B.S. takes the College of Engineering rules", page.evaluate("geSystem().id") == "engr")
+    page.evaluate("plan = emptyPlan(); plan.firstYear = 3; plan.years = 2; savePlan(); planGeSlots()")
+    check("ge: a transfer student gets no GE slots (Cal-GETC at the college)",
+          not page.evaluate("(plan.electives || []).some(isGeSlot)"))
+    page.evaluate("plan = emptyPlan(); savePlan(); refreshPlan()")
+    page.click("#plan-autofill")
+    page.wait_for_timeout(500)
+    check("ge: the Auto-fill button reports what it did", "Auto-fill placed" in page.inner_text("#plan-message") and
+          "general education slots" in page.inner_text("#plan-message"), page.inner_text("#plan-message"))
+
+    page.goto(SITE + "#ucla/plan/economics-ba")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geData && geData.campus === 'ucla'", timeout=20000)
+    page.evaluate("geData.promise")
+    check("ge: a campus without GE data shows no GE fold", not page.locator("details.req-section[data-area=ge]").count()
+          and not page.evaluate("geReady()"))
+    check("ge: no page errors", not errors, errors)
+    page.close()
+    browser.close()
+
+
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
 # runs only those parts; tests/run_site_parts.py runs them all side by side.
 PARTS = {
@@ -2313,6 +2408,7 @@ PARTS = {
     "about": check_about,
     "explore": check_explore,
     "transfer": check_transfer,
+    "ge": check_ge,
     "single": part_single_file,
 }
 

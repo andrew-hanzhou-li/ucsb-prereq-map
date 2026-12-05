@@ -565,6 +565,8 @@ async function loadPrograms(programs) {
                "<p>Check your internet connection, then refresh the page.</p>");
     return false;
   }
+  // (General education, ge.js: loaded once per campus, before the plan needs it.)
+  if (typeof loadGe === "function") await loadGe();
   if (ticket !== loading) return false;     // another program was picked meanwhile
   currentPrograms = programs;
   graph = combine(programs, loaded);

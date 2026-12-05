@@ -21,6 +21,7 @@ function packPlan() {
   const data = {
     f: plan.firstYear, y: plan.years, s: plan.startYear, u: plan.summer ? 1 : 0, c: plan.cap,
     k: plan.college || undefined,
+    g: plan.ge && (plan.ge.system || plan.ge.off) ? [plan.ge.system || "", plan.ge.off ? 1 : 0] : undefined,
     p: plan.placed, v: plan.units, e: (plan.electives || []).map(e => e.repeat ? [e.key, e.slot, e.repeat] : [e.key, e.slot]),
   };
   return btoa(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -52,6 +53,8 @@ function unpackPlan(text) {
       startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
       summer: Boolean(data.u),
       cap: Number(data.c) || defaultTermCap(),
+      // (General education, ge.js: the rules chosen, and whether Auto-fill adds slots.)
+      ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
       placed: placed,
       units: units,
       // (A third entry is a repeated course: [key, slot, "MUS A 42"].)
@@ -108,7 +111,9 @@ function clearPlan() {
   planChanged();
 }
 
-planEl.autofill.addEventListener("click", autoFill);
+// (Not autoFill itself: the click event would be its "quiet" argument, and the
+// message would never show.)
+planEl.autofill.addEventListener("click", () => autoFill());
 planEl.share.addEventListener("click", shareLink);
 planEl.download.addEventListener("click", downloadPlan);
 planEl.print.addEventListener("click", printPlan);

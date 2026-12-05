@@ -352,13 +352,18 @@ function autoFill(quiet) {
   const held = planSubstitutes();
   if (held.length) repairOrder();
   pullLateCourses();
+  // General education slots in the room left (ge.js).
+  const ge = typeof planGeSlots === "function" ? planGeSlots() : { added: 0, left: 0 };
   if (!quiet) {
     // When nothing is left to plan, the campus's own cheer (campus.js).
-    const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
+    const cheer = campusCheer() && everyRequirementPlanned() && !ge.left ? " Every requirement is planned. " + campusCheer() : "";
     const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
       " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
       " (dashed). Ask your department which course to take instead." : "";
-    say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + holds + cheer);
+    const geWords = ge.added ? " It added " + ge.added + " general education slots" +
+      (ge.left ? "; " + ge.left + " more didn't fit" : "") + "." : (ge.left ? " " + ge.left + " general education slots didn't fit." : "");
+    say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." +
+        geWords + holds + cheer);
   }
   planChanged();
 }
