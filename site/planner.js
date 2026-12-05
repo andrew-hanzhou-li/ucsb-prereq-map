@@ -231,6 +231,26 @@ function inPlanOrDone(code) {
   return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c]);
 }
 
+// How many courses a part of a prerequisite tree would add to the plan:
+// its courses not planned or done, with their own prerequisites, a few
+// levels deep ("one of": the cheapest option). `seen` counts each once.
+function addedCost(node, seen, depth) {
+  if (!node || node.type === "condition") return 0;
+  if (node.type === "course") {
+    const code = node.code;
+    if (seen.has(code) || inPlanOrDone(code) || retired(code)) return 0;
+    seen.add(code);
+    const info = nodesById[code];
+    return 1 + (info && depth < 4 ? addedCost(info.requires, seen, depth + 1) : 0);
+  }
+  if (node.type === "or") {
+    const options = node.items.filter(hasCourses);
+    if (!options.length) return 0;
+    return Math.min(...options.map(o => addedCost(o, new Set(seen), depth)));
+  }
+  return (node.items || []).reduce((sum, item) => sum + addedCost(item, seen, depth), 0);
+}
+
 // A requirement's items without online twins whose base course is listed
 // too: "PSTAT 120A or PSTATW 120A" is one course for counting and listing.
 function withoutTwins(items) {
@@ -1572,7 +1592,16 @@ function autoFill(quiet) {
         if (hasPlacementOption(node)) return;
         const options = node.items.filter(hasCourses);
         if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
-        const pick = options.find(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        // (The option that adds the fewest courses, with their own
+        // prerequisites, not the first one: Merced's ENGR 194 lists CHE 150
+        // first, which brings the whole Chemical Engineering chain to an
+        // Electrical Engineering plan that has ENGR 193 already.)
+        const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        let pick = usable[0], best = Infinity;
+        usable.forEach(o => {
+          const cost = addedCost(o, new Set(), 0);
+          if (cost < best) { best = cost; pick = o; }
+        });
         const was = outright;
         outright = false;
         if (pick) walk(pick);
