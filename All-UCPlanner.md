@@ -106,7 +106,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1787 checks on branch features, about 2 minutes
+python3 tests/test_site.py 8765          # 1787 checks as of 2026-12-05, about 2 minutes
 python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
@@ -313,7 +313,7 @@ python3 pipeline/build_graph.py --campus ucm
 - **Retired and missing courses** (Andrew approved: "yeah, add the retired stuff please"): Riverside's earlier catalogs (`pipeline/campuses/ucr/old_catalogs.py`, `data/ucr/old_courses.json`) give retired fields in `build_graph.py`; a retired course links to the last catalog that listed it (`catalogLinkFor()` in `campus.js`). A required course not in the current catalog gets a "place held" chip (`cannotTakeNow()`, `isSubstitute()`, `planSubstitutes()`); "I took this course" counts it. Short majors in the sweep went from 55 to 11.
 - **About box per campus:** `CAMPUS_DETAILS.<c>.about` (seven real course codes for the key: a calculus pair, intro psychology, an option, an intro programming or writing pair, a retired course; null hides the "not offered now" row; Andrew chose this mix), `abbr` (Berkeley, UC Davis), `unitWord` ("credits" at Santa Cruz). `fillAboutKey()` in `app.js`. Picked courses were checked against the data (needed is in unlocked's requisites, next needs taken or only alternatives to it, the not-offered one is inactive).
 
-## 8k. Explore features F1-F8 (2026-12-05, branch `features`, not on main)
+## 8k. Explore features F1-F8 (2026-12-05, on main)
 
 Andrew approved ideas 1-8 ("do 1-8 first, then check back in"). Code: `site/explore.js` (loaded last), sections in the summary panel of the map and the plan (`exploreHtml(view)`, `fillExplore()`).
 - **F4 units to graduate:** `CAMPUS_DETAILS.<c>.degree` (`units`, `upper`, `upperNote`): 180 quarter units (UCSB, UCSD, UCLA 60 upper), Berkeley 120/36 (L&S), Merced 120; upper-division minimum null where it depends on the college. Courses 100-199 count as upper division.
