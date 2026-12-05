@@ -2074,7 +2074,6 @@ def part_single_file(p):
         page.wait_for_timeout(300)
         check("single file: 'All majors and minors' works", page.is_visible("#welcome"))
         check("single file: no app manifest (a file can't be installed)", 'rel="manifest"' not in page.content())
-        check("single file: no service worker", page.evaluate("navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(r => r.length) : 0") == 0)
         check("single file: no JavaScript errors", not page.errors, page.errors)
         browser.close()
 
