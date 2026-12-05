@@ -117,6 +117,14 @@ const CAMPUS_DETAILS = {
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },
+  // Merced's catalog links each course to its own page.
+  ucm: {
+    catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 030",
+    examples: [["computer-science-and-engineering-b-s", "Computer Science and Engineering (B.S.)"],
+               ["economics-b-a", "Economics (B.A.)"], ["psychology-b-a", "Psychology (B.A.)"]],
+  },
 };
 
 function campusDetails() {
