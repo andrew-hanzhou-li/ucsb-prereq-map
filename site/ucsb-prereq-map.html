@@ -1073,7 +1073,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
     <h2>Read your transcript</h2>
     <p class="lede">Your courses and grades go into your plan, finished courses with their grades and current ones as In Progress.</p>
     <p class="note"><strong>The file stays on your computer.</strong> It's read by this page in your browser, never uploaded, and not saved; only the courses you approve below are kept, in your plan. You never log in to <span class="transcript-system">GOLD</span> here.</p>
-    <p><label>Your <span class="transcript-name">transcript from GOLD</span> (PDF or text) <input type="file" id="transcript-file" accept=".pdf,.txt,application/pdf,text/plain"></label></p>
+    <p><label>Your <span class="transcript-name">transcript from GOLD</span> (PDF, saved web page or text) <input type="file" id="transcript-file" accept=".pdf,.txt,.htm,.html,application/pdf,text/plain,text/html"></label></p>
     <p><label>Or paste its text<br><textarea id="transcript-text" rows="6" placeholder="Fall 2025&#10;CMPSC 16  PROBLEM SOLVING I  4.0  A-&#10;…"></textarea></label></p>
     <p><button type="button" class="text-button" id="transcript-read">Read it</button> <span id="transcript-status" class="note"></span></p>
     <div id="transcript-review"></div>
@@ -1133,7 +1133,10 @@ const CAMPUSES = [
 //   program(s)    what a student picks: UCSB has majors and minors; UCSD has
 //                 majors, plus a course map for each department
 //   examples      [address, name] for the front page's "For example"
-//   transcript    the student record the transcript reader understands (none: no reader)
+//   transcript    the student record the transcript reader understands (none: no reader):
+//                 system and document name, a sample for the paste box, `format`
+//                 (transcript.js, STOP_LINES: the layout) and `columns` (2, or "auto"
+//                 to tell from each PDF page)
 //   termCap       the most units a new plan puts in one term (16 when not given;
 //                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
@@ -1167,6 +1170,9 @@ const CAMPUS_DETAILS = {
     catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
+    // CalCentral's Academic Summary (Berkeley has no unofficial transcript).
+    transcript: { system: "CalCentral", name: "Academic Summary from CalCentral", format: "berkeley", columns: "auto",
+                  sample: "Fall 2025\nClass  Title  Un.  Gr.  Pts.\nCOMPSCI 61A  Structure and Interpretation  4.0  A-  14.8\n…" },
     examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
                ["data-science-ba", "Data Science (B.A.)"]],
   },
@@ -1174,6 +1180,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "ECS 036A",
+    transcript: { system: "MyUCDavis", name: "unofficial transcript from MyUCDavis", format: "davis", columns: "auto",
+                  sample: "FALL QUARTER 2025\nECS  036A PROGRAMMING  A-  4.00  14.80\n…" },
     examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
                ["psychology-ab", "Psychology (A.B.)"]],
   },
@@ -1181,6 +1189,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101", termCap: 19,
+    transcript: { system: "MyUCSC", name: "unofficial transcript from MyUCSC", format: "peoplesoft", columns: "auto",
+                  sample: "2025 Fall Quarter\nCSE  30  Programming Abstractions  5.00  5.00  A-  18.50\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
   },
@@ -1190,6 +1200,8 @@ const CAMPUS_DETAILS = {
     catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CS 010A",
+    transcript: { system: "R'Web", name: "unofficial transcript from R'Web", format: "banner", columns: "auto",
+                  sample: "Term: Fall Quarter 2025\nCS  010A  UG  Intro to Computer Science  A-  4.000  14.80\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },
@@ -1198,6 +1210,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "I&C SCI 46",
+    transcript: { system: "StudentAccess", name: "unofficial transcript from StudentAccess", format: "irvine", columns: "auto",
+                  sample: "2025 Fall Quarter\nINTRO TO PROGRAMMING  I&C SCI  31  4.0  A-  14.8\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },
@@ -1206,6 +1220,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 030",
+    transcript: { system: "MyStudentRecord", name: "academic transcript from MyStudentRecord", format: "banner", columns: "auto",
+                  sample: "Term: Fall Semester 2025\nCSE  030  Main  UG  Intro Programming  A-  4.000  14.80\n…" },
     examples: [["computer-science-and-engineering-b-s", "Computer Science and Engineering (B.S.)"],
                ["economics-b-a", "Economics (B.A.)"], ["psychology-b-a", "Psychology (B.A.)"]],
     // 18: Merced's most units in a first semester (Bobcat Advising Center);
@@ -2069,7 +2085,7 @@ function fillCampusWords() {
   // Only UCSB has an AP chart and a transcript reader (GOLD's format) so far.
   if (!details.apChart) document.querySelectorAll(".ap-only").forEach(e => { e.hidden = true; });
   if (CAMPUS !== "ucsb") document.querySelectorAll(".ucsb-only").forEach(e => { e.hidden = true; });
-  // The transcript reader knows GOLD (UCSB) and TritonLink's Academic History (UCSD).
+  // The transcript reader: each campus's student record (campus.js, transcript).
   document.getElementById("plan-import").hidden = !details.transcript;
   if (details.transcript) {
     document.querySelectorAll(".transcript-system").forEach(e => { e.textContent = details.transcript.system; });
@@ -6340,7 +6356,7 @@ el.panelBody.addEventListener("change", function (event) {
 </script>
   <script>
 /*
-  transcript.js: read a GOLD transcript into the plan, entirely in the browser.
+  transcript.js: read a student's transcript into the plan, entirely in the browser.
 
   Privacy: the file is read by JavaScript on the student's own computer
   (FileReader, then pdf.js for a PDF). It is never uploaded; there's no
@@ -6405,6 +6421,12 @@ el.panelBody.addEventListener("change", function (event) {
     - Transfer and AP courses count as credit for their UCSD equivalent
       (the last column), not as courses in a quarter. A row whose equivalent
       isn't a UCSD course (BILD APC, "no credit") is listed but unticked.
+
+  The other six campuses (Berkeley's Academic Summary, Davis, Irvine's
+  StudentAccess page, Riverside's and Merced's Banner transcripts, Santa
+  Cruz's PeopleSoft one) are read by STOP_LINES and readLayoutCourse below;
+  docs/PLAN-all-uc.md ("Transcript readers") says where each layout comes
+  from and how sure it is.
 
   Everything read is shown in a table to check and correct before it's used.
 */
@@ -6486,8 +6508,12 @@ async function pdfText(file) {
     const content = await page.getTextContent();
     // UCLA's transcript is printed in two columns: read the left one down
     // the page, then the right one, so a line never mixes two terms.
-    const columns = (campusDetails().transcript || {}).columns === 2 ? 2 : 1;
+    // "auto" (Davis prints two columns; the other campuses one): two when
+    // most lines have text on both sides of the middle and almost none run
+    // across it.
+    const asked = (campusDetails().transcript || {}).columns;
     const middle = page.getViewport({ scale: 1 }).width / 2;
+    const columns = asked === 2 ? 2 : asked === "auto" && twoColumns(content.items, middle) ? 2 : 1;
     for (let column = 0; column < columns; column++) {
       const rows = {};
       for (const item of content.items) {
@@ -6504,25 +6530,203 @@ async function pdfText(file) {
   return lines.join("\n");
 }
 
+// Is this page printed in two columns? Lines are grouped as in pdfText.
+function twoColumns(items, middle) {
+  const rows = {};
+  for (const item of items) {
+    if (!item.str.trim()) continue;
+    const y = Math.round(item.transform[5] / 2) * 2;
+    (rows[y] = rows[y] || []).push(item);
+  }
+  let both = 0, across = 0;
+  for (const row of Object.values(rows)) {
+    if (row.some(i => i.transform[4] < middle - 4 && i.transform[4] + (i.width || 0) > middle + 4)) across += 1;
+    else if (row.some(i => i.transform[4] < middle) && row.some(i => i.transform[4] >= middle)) both += 1;
+  }
+  return both >= 5 && across <= both / 10;
+}
+
+/*
+  A web page saved from the student system (Irvine's StudentAccess, Santa
+  Cruz's "Viewable Transcript (HTML)"), as text: each table row on its own
+  line, its cells apart. Read with the browser's own HTML reader; nothing
+  in the page is run or loaded (scripts and pictures stay off in a
+  DOMParser document).
+*/
+function htmlText(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script, style, noscript").forEach(e => e.remove());
+  doc.querySelectorAll("td, th").forEach(e => e.append(doc.createTextNode("  ")));
+  doc.querySelectorAll("tr, p, div, li, br, h1, h2, h3, h4, h5, h6, table, caption").forEach(e => e.append(doc.createTextNode("\n")));
+  return (doc.body ? doc.body.textContent : "").replace(/[ \t\u00a0]+/g, " ");
+}
+
 // ===========================================================================
 // 2. Reading terms and courses
 // ===========================================================================
 
+/*
+  The campuses without an AP chart have no subject list in credit.json, so
+  their subjects (and every catalog code, to match "CS 10A" to "CS 010A")
+  come from the course index, loaded before reading.
+*/
+let transcriptCodes = null;       // Set of the catalog's course codes
+let transcriptSubjects = null;    // subject codes, longest first
+
+async function loadTranscriptCodes() {
+  if (transcriptCodes) return;
+  try {
+    const index = window.EMBEDDED ? window.EMBEDDED.courseIndex : await (await fetch(dataUrl("course-index.json"))).json();
+    transcriptCodes = new Set(Object.keys(index || {}));
+  } catch (error) {
+    transcriptCodes = new Set();
+  }
+  const subjects = new Set();
+  transcriptCodes.forEach(code => subjects.add(code.slice(0, code.lastIndexOf(" "))));
+  transcriptSubjects = Array.from(subjects).filter(Boolean).sort((a, b) => b.length - a.length);
+}
+
+// The catalog's spelling of a code: "CS 10A" is "CS 010A" at Riverside,
+// "CSE 030" is "CSE 30" at Santa Cruz. Unknown codes stay as written.
+function catalogCode(code) {
+  if (!transcriptCodes || !transcriptCodes.size || transcriptCodes.has(code)) return code;
+  const at = code.lastIndexOf(" ");
+  const number = code.slice(at + 1).match(/^([A-Z]{0,2})(\d+)(.*)$/);
+  if (!number) return code;
+  const digits = String(Number(number[2]));
+  for (const width of [3, 2, 1]) {
+    const tried = code.slice(0, at) + " " + number[1] + digits.padStart(width, "0") + number[3];
+    if (transcriptCodes.has(tried)) return tried;
+  }
+  return code;
+}
+
+/*
+  Lines that end a course (and are skipped) in each campus's layout,
+  besides the ones every layout shares (see parseTranscript).
+*/
+const STOP_LINES = {
+  // Berkeley's Academic Summary: the column headings, the profile block,
+  // the transfer and exam block.
+  berkeley: /^(Class Title\b|Academic Summary|Student Profile|Enrollment\b|Undergraduate Transfer|Exam\/Other|Total Exam|Totals:|Advanced Placement|International Baccalaureate|Cumulative (Units|GPA)|Total Units|Transfer Units|P\/NP|Terms Information|Expected Graduation)/i,
+  // Davis: term and cumulative totals, the transfer block, notes.
+  davis: /^(TERM:|UC CUM:|UCD CUM:|COMPL\b|IN PROGRESS CREDITS|WORK IN PROGRESS|TRANSFER CREDIT|TOTAL TRANSFER|INSTITUTION CREDIT|UNIT REDUCTION|ENROLLED IN|ADVANCED PLACEMENT|JC TRANSFER|AP ADVANCED|ADMITTED|CURRENT (COLLEGE|MAJOR)|UNDERGRADUATE ACADEMIC|CONTINUED|\*{3}|OFFICIAL|PAGE:)/i,
+  // Banner (Riverside, Merced): the term's details and totals.
+  banner: /^(Term Totals|Current Term:|Cumulative:|Total Institution|Total Transfer|Overall:|College:|Major( and Department)?:|Program:|Student Type:|Academic Standing:|Additional Standing|Subject Course\b|Hours\b|Points\b|Dates\b|RELEASE:|INSTITUTION CREDIT|TRANSCRIPT TOTALS|COURSES IN PROGRESS|STUDENT INFORMATION|Curriculum Information|Current Program|Transcript (Data|type)|Unofficial Transcript|Attempt\b|Earned\b|Quality\b|Institution Credit)/i,
+  // PeopleSoft (Santa Cruz): the record's headings and totals.
+  peoplesoft: /^(Beginning of|End of|Plan:|Program:|Non-Course|Test Credits|Transfer (Credit|Totals)|Term GPA|Term Totals|Cum GPA|Cum Totals|Undergraduate Career Totals|Subject\b|Course\b|Attempted\b|Description\b|Units\b|Grade\b|Points\b|Academic Standing|Print Date|Page \d)/i,
+  // Irvine's StudentAccess page: headings and totals.
+  irvine: /^(.*\((Score \d|Units \d)|Course Title|Title\b|Dept\b|Units\b|Grade\b|Term (GPA|Units|Totals)|Cumulative|Totals?\b|Unofficial Transcript|Chronological|By School|Grade Points)/i,
+};
+
+// Grade words that mean "no grade yet" in the new layouts.
+function plainGrade(word) {
+  if (!word) return { grade: "IP", use: true, note: "" };
+  let grade = word.toUpperCase().replace(/\*$/, "");          // Davis: "P*" = taken Pass/No Pass
+  if (/^[\u2014\u2013-]+$/.test(grade)) return { grade: "IP", use: true, note: "" };     // Berkeley: "—" in progress
+  if (grade === "W") return { grade: "IP", use: false, note: "withdrawn" };
+  if (grade === "NG" || grade === "Y") grade = "IP";
+  if (GRADE_ALIASES[grade]) grade = GRADE_ALIASES[grade];
+  return { grade: grade, use: true, note: "" };
+}
+
+// (T before a grade: Banner's transfer grades, "TA", "TP".)
+const GRADE_PATTERN = "(?:T?[A-D][+\\-]?|T?F|T?P|NP|S|U|I|IP|W|NG|NR|Y|DR|TC)\\*?|[\u2014\u2013]";
+
+/*
+  A course's units and grade in the new layouts, read from the right:
+    Berkeley    title  units  grade  points        "Reading and Composition 4.0 A+ 16.0"
+    Davis       title  grade  units  points        "INTRO TO PROGRAMMING A+ 4.00 16.00"
+    Banner      [campus] [level] title  grade  credit hours  quality points  [R]
+                                                    "Main UG Intro Programming A 4.000 16.00"
+    PeopleSoft  title  attempted  earned  grade  points  "Programming Abstractions 5.00 5.00 A 20.00"
+    Irvine      title  units  grade  points        (after its subject and number)
+  A course in progress has no grade (and no points). A title that wrapped
+  can come after the numbers, so the numbers are found anywhere.
+*/
+function readLayoutCourse(code, text, format) {
+  let match = null, units = null, gradeWord = null, title = text;
+  const g = "(" + GRADE_PATTERN + ")";
+  const cut = m => (text.slice(0, m.index) + " " + text.slice(m.index + m[0].length)).trim();
+  if (format === "davis") {
+    match = text.match(new RegExp("(?:\\s" + g + ")?\\s+(\\d+\\.\\d\\d)(?:\\s+(\\d*\\.\\d\\d))?(?=\\s|$)"));
+    if (match) { gradeWord = match[1]; units = Number(match[2]); }
+  } else if (format === "banner") {
+    text = text.trim().replace(/^(?:Main\s+|[A-Z][a-z]+\s+(?=(?:UG|GR|LD|UD)\s))?(?:UG|GR|LD|UD)\s+/, "");
+    match = text.match(new RegExp("(?:\\s" + g + ")?\\s+(\\d+\\.\\d{3})(?:\\s+(\\d+\\.\\d\\d))?(?:\\s+[EIA])?(?=\\s|$)"));
+    if (match) { gradeWord = match[1]; units = Number(match[2]); }
+  } else if (format === "peoplesoft") {
+    match = text.match(new RegExp("\\s(\\d+\\.\\d\\d\\d?)(?:\\s+(\\d+\\.\\d\\d\\d?))?(?:\\s+" + g + ")?(?:\\s+(\\d+\\.\\d\\d\\d?))?(?:\\s+(?:R|RPT|RP))?(?=\\s|$)"));
+    if (match) { units = Number(match[1]); gradeWord = match[3]; }
+  } else {
+    // Berkeley and Irvine: units, then grade, then points.
+    match = text.match(new RegExp("\\s(\\d{1,2}\\.\\d{1,3})(?:\\s+" + g + ")?(?:\\s+(\\d{1,3}\\.\\d{1,3}))?(?=\\s|$)"));
+    if (match) { units = Number(match[1]); gradeWord = match[2]; }
+  }
+  if (match) title = cut(match);
+  const read = plainGrade(gradeWord);
+  title = title.replace(/\((Session [A-Z0-9]+|Summer Session[^)]*)\)/gi, "").replace(/\s+/g, " ").trim();
+  return { code: code, title: title, units: units, grade: read.grade, use: read.use, note: read.note };
+}
+
+/*
+  Irvine: the title comes first, then the subject and number in their own
+  cells ("INTRO TO PROGRAMMING  I&C SCI  31  4.0  A  16.0"). A subject can
+  hold spaces and "&", so the longest one followed by a number is used.
+*/
+function titleFirstCourse(line, subjects) {
+  // (Every place the subject appears: "ACADEMIC WRITING  WRITING  40".)
+  for (const subject of subjects) {
+    for (let at = line.indexOf(" " + subject + " "); at >= 0; at = line.indexOf(" " + subject + " ", at + 1)) {
+      const after = line.slice(at + subject.length + 2).match(/^([A-Z]{0,2}\d{1,3}[A-Z]{0,4})\s+(\d{1,2}\.\d.*)$/);
+      if (after) return { code: subject + " " + after[1], rest: line.slice(0, at) + " " + after[2] };
+    }
+  }
+  return null;
+}
+
+/*
+  Berkeley Extension courses carry an X before a shortened subject
+  ("XENGLIS R1A", "XPOLSCI 1"): the subject is the one it starts.
+*/
+function extensionCourse(line, subjects) {
+  const m = line.match(/^X([A-Z]{3,})\s+([A-Z]{0,2}\d{1,3}[A-Z]{0,4})\b(.*)$/);
+  if (!m) return null;
+  const subject = subjects.find(s => s === m[1]) || (function () {
+    const found = subjects.filter(s => s.replace(/[^A-Z]/g, "").startsWith(m[1]));
+    return found.length === 1 ? found[0] : null;
+  })();
+  return subject ? { code: subject + " " + m[2], rest: m[3], note: "UC Berkeley Extension" } : null;
+}
+
 function parseTranscript(text) {
-  const subjects = ((creditTable && creditTable.subjects) || []).slice().sort((a, b) => b.length - a.length);
+  const subjects = ((creditTable && creditTable.subjects) || transcriptSubjects || []).slice().sort((a, b) => b.length - a.length);
+  // The layout: "" (GOLD, TritonLink), "ucla", or one of STOP_LINES's.
+  const format = (campusDetails().transcript || {}).format || "";
+  const layout = STOP_LINES[format] ? format : "";
   const rows = [];
   let term = null;
   let pending = null;      // the course being read: its first line plus what follows
 
   function finish() {
     if (!pending) return;
-    const course = readCourse(pending.code, pending.text);
+    const course = layout ? readLayoutCourse(pending.code, pending.text, layout) : readCourse(pending.code, pending.text);
+    course.code = catalogCode(course.code);
     course.term = pending.term;
+    if (pending.note) course.note = course.note ? course.note + "; " + pending.note : pending.note;
+    if (pending.transfer) {
+      // Banner's "Transfer Credit Accepted": the campus course it counts as.
+      course.transfer = true;
+      course.term = null;
+      course.grade = null;
+      course.note = (course.note ? course.note + "; " : "") + "transfer credit";
+    }
     rows.push(course);
     pending = null;
   }
 
   let transfer = false;     // in UCSD's "Transfer Courses" section
+  let bannerTransfer = false;   // in Banner's "Transfer Credit Accepted by Institution"
   const ucla = (campusDetails().transcript || {}).format === "ucla";
   let columnTerms = [];     // UCLA, pasted with both columns on one line: each column's term
 
@@ -6561,18 +6765,37 @@ function parseTranscript(text) {
         continue;
       }
     }
-    const start = courseStart(line, subjects);
+    if (layout === "banner" && /^TRANSFER CREDIT ACCEPTED/i.test(line)) {
+      finish();
+      bannerTransfer = true;
+      continue;
+    }
+    if (layout === "banner" && /^(INSTITUTION CREDIT|COURSES IN PROGRESS)/i.test(line)) bannerTransfer = false;
+    const start = courseStart(line, subjects, Boolean(layout)) ||
+      (layout === "irvine" ? titleFirstCourse(" " + line, subjects) : null) ||
+      (layout === "berkeley" ? extensionCourse(line, subjects) : null);
     if (start) {
       finish();
-      pending = { code: start.code, text: start.rest, term: term };
+      pending = { code: start.code, text: start.rest, term: term, note: start.note || "", transfer: bannerTransfer };
+      continue;
+    }
+    // Year first: "2022 Fall Quarter" (Irvine, Santa Cruz).
+    const yearFirst = line.match(/^(\d{4})\s+(Fall|Winter|Spring|Summer)\b/i);
+    if (yearFirst && line.length < 60) {
+      finish();
+      term = termOf([null, yearFirst[2], yearFirst[1]]);
       continue;
     }
     // "Fall 2018" (GOLD), "Term: Fall Qtr 2024" (UCSD), "summer sessions 2018" (UCLA).
-    const termMatch = line.match(/^(?:Term:\s*)?(Fall|Winter|Spring|Summer)\b(?:\s+(?:Quarter|Qtr|Sessions?|Sess)\b)?(?:\s+(?:I{1,3}|1|2|3|Med\w*|Special))?\s+(\d{4})\b/i);
+    const termMatch = line.match(/^(?:Term:\s*)?(Fall|Winter|Spring|Summer)\b(?:\s+(?:Quarter|Qtr|Semester|Sessions?|Sess)\b)?(?:\s+(?:I{1,3}|1|2|3|Med\w*|Special))?\s+(\d{4})\b/i);
     if (termMatch && line.length < 60) {
       finish();
       term = termOf(termMatch);
       columnTerms = [];
+      continue;
+    }
+    if (layout && STOP_LINES[layout].test(line)) {
+      finish();
       continue;
     }
     // Totals, column headings and page headers end a course.
@@ -6601,7 +6824,7 @@ function parseTranscript(text) {
       r.use = false;
       r.note = (r.note ? r.note + "; " : "") + "earlier attempt, replaced by " + (kept.grade === "IP" ? "the current one" : kept.grade);
     }
-    kept.note = (kept.note ? kept.note + "; " : "") + "repeated: " + others.map(r => r.grade === "IP" ? "no grade" : r.grade).join(", ") +
+    kept.note = (kept.note ? kept.note + "; " : "") + "repeated: " + others.map(r => r.grade === "IP" ? (/withdrawn/.test(r.note) ? "W" : "no grade") : r.grade).join(", ") +
                 " replaced by " + (kept.grade === "IP" ? "In Progress" : kept.grade);
   }
   return rows;
@@ -6615,13 +6838,15 @@ function parseTranscript(text) {
     plain:   "ECE 15A Fund of Logic Design 4.0 A-" (no dash). Only a real
              catalog subject counts, so ordinary text isn't mistaken for one.
 */
-function courseStart(line, subjects) {
+function courseStart(line, subjects, prefixed) {
   const gold = line.match(/^([A-Z][A-Z&]*(?: [A-Z&]+){0,2}) (\d{1,3}[A-Z]{0,4}) ?-(.*)$/);
   if (gold) return { code: gold[1] + " " + gold[2], rest: gold[3] };
   const upper = line.toUpperCase();
   const subject = subjects.find(s => upper.startsWith(s + " "));
   if (!subject) return null;
-  const number = line.slice(subject.length).trim().match(/^(\d{1,3}[A-Z]{0,4})\b(.*)$/i);
+  // `prefixed`: numbers may start with letters (Berkeley's "DATA C8",
+  // "COLWRIT R1A"; Merced's "CSE 030" doesn't need it).
+  const number = line.slice(subject.length).trim().match(prefixed ? /^([A-Z]{0,2}\d{1,3}[A-Z]{0,4})\b(.*)$/ : /^(\d{1,3}[A-Z]{0,4})\b(.*)$/i);
   if (!number) return null;
   return { code: subject + " " + number[1].toUpperCase(), rest: number[2] };
 }
@@ -6852,7 +7077,9 @@ transcriptEl.read.addEventListener("click", async function () {
     const file = transcriptEl.file.files[0];
     if (!text.trim() && file) {
       text = /\.pdf$/i.test(file.name) || file.type === "application/pdf" ? await pdfText(file) : await file.text();
+      if (/\.html?$/i.test(file.name) || /^\s*</.test(text)) text = htmlText(text);
     }
+    if (!(creditTable && creditTable.subjects)) await loadTranscriptCodes();
     transcriptRows = parseTranscript(text);
     transcriptEl.status.textContent = "";
     showReview();
