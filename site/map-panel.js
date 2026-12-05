@@ -319,8 +319,9 @@ el.stage.addEventListener("click", function (event) {
   button.textContent = howToReadOpen ? "Hide the key" : "How to read this";
 });
 
-// On phones the Plan view's settings and its five buttons fold behind
-// "Settings" and "⋯". Each button opens its own part and closes the other.
+// On phones the Plan view's settings fold behind "Settings". On every
+// screen, the less-used plan actions are in the "More" menu. Each button
+// opens its own part and closes the other.
 const planTools = document.getElementById("plan-tools");
 function foldPlanTools(part) {
   for (const name of ["settings", "more"]) {
@@ -331,9 +332,18 @@ function foldPlanTools(part) {
 }
 document.getElementById("plan-settings-button").addEventListener("click", function () { foldPlanTools("settings"); });
 document.getElementById("plan-more-button").addEventListener("click", function () { foldPlanTools("more"); });
-// Picking one of the five closes the menu again.
-document.getElementById("plan-buttons").addEventListener("click", function (event) {
-  if (event.target.closest("button") && planTools.classList.contains("show-more")) foldPlanTools(null);
+// Picking an action closes the menu again; so does a click elsewhere or esc.
+document.getElementById("plan-more-menu").addEventListener("click", function (event) {
+  if (event.target.closest("button")) foldPlanTools(null);
+});
+document.addEventListener("click", function (event) {
+  if (planTools.classList.contains("show-more") && !event.target.closest(".plan-more")) foldPlanTools(null);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && planTools.classList.contains("show-more")) {
+    foldPlanTools(null);
+    document.getElementById("plan-more-button").focus();
+  }
 });
 
 /*

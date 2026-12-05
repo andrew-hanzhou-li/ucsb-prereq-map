@@ -180,12 +180,21 @@ function optionsNotNeeded() {
 
 const NEXT_SHOWN = 8;
 
+// A section folded to its one-line heading, with a count beside it. The
+// panel is redrawn after every change to the plan, so the sections the
+// reader opened stay open (openFolds).
+const openFolds = new Set();
+function foldStart(id, title, count) {
+  return '<details class="explore fold" id="' + id + '"' + (openFolds.has(id) ? " open" : "") + "><summary><h3>" +
+         escapeHtml(title) + "</h3>" + (count ? ' <span class="fold-count">' + count + "</span>" : "") + "</summary>";
+}
+
 function nextTermHtml() {
   if (!graph || !graph.nodes.length) return "";
   const term = nextTerm();
   const list = nextTermCourses(term);
-  let html = '<section class="explore" id="explore-next"><h3>You can take in ' + escapeHtml(term.name) + "</h3>";
-  if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></section>";
+  let html = foldStart("explore-next", "You can take in " + term.name, list.length);
+  if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></details>";
   html += "<ul class=\"course-list\">" + list.slice(0, NEXT_SHOWN).map(function (n) {
     const where = plan.placed[n.id] ? ' <span class="note">in your plan, ' + escapeHtml(slotName(plan.placed[n.id])) + "</span>" : "";
     return '<li><button type="button" class="link-button" data-explore-course="' + escapeHtml(n.id) + '">' +
@@ -193,7 +202,7 @@ function nextTermHtml() {
   }).join("") + "</ul>";
   if (list.length > NEXT_SHOWN) html += '<p class="note">and ' + (list.length - NEXT_SHOWN) + " more.</p>";
   html += '<p class="note">From what you\'ve taken, have credit for or planned before then, and when each course is usually offered. Check the Schedule of Classes.</p>';
-  return html + "</section>";
+  return html + "</details>";
 }
 
 // ===========================================================================
@@ -329,19 +338,19 @@ function sharedHtml() {
   if (programs.length < 2) {
     // One program: say that a minor or a second major can go beside it.
     const title = majors.some(m => m.kind === "minor") ? "Add a minor or second major" : "Add a second major";
-    return '<section class="explore" id="explore-add"><h3>' + title + "</h3>" +
+    return foldStart("explore-add", title) +
            "<p>Plan two programs together: the plan shows the courses they share and fills both.</p>" +
-           '<button type="button" class="link-button" data-explore-focus>Choose another program</button></section>';
+           '<button type="button" class="link-button" data-explore-focus>Choose another program</button></details>';
   }
   const shared = graph.nodes.filter(n => n.programs && n.programs.length > 1 &&
                                          (plan.placed[n.id] || isDone(n.id))).map(n => n.id).sort();
-  let html = '<section class="explore" id="explore-shared"><h3>Shared by your programs</h3>';
-  if (!shared.length) return html + "<p>No course in your plan counts toward more than one of them.</p></section>";
+  let html = foldStart("explore-shared", "Shared by your programs", shared.length);
+  if (!shared.length) return html + "<p>No course in your plan counts toward more than one of them.</p></details>";
   html += "<p>" + shared.length + (shared.length === 1 ? " course counts" : " courses count") +
           " toward more than one program: " + shared.map(escapeHtml).join(", ") + ".</p>";
   html += '<p class="note">The plan counts them in each program. Campuses and departments limit how many courses a major ' +
           "and a minor (or two majors) may share; check the catalog or ask your advisor.</p>";
-  return html + "</section>";
+  return html + "</details>";
 }
 
 // ===========================================================================
@@ -436,7 +445,7 @@ function closePrograms(index) {
 
 function closeHtml() {
   if (window.EMBEDDED) return "";
-  return '<section class="explore" id="explore-close" hidden></section>';
+  return foldStart("explore-close", "You're close to").replace("<details", "<details hidden") + "</details>";
 }
 
 function fillClose(index) {
@@ -445,16 +454,19 @@ function fillClose(index) {
   const rows = closePrograms(index);
   if (!rows.length) return;
   const entry = program => majors.find(m => m.file === program.file);
-  box.innerHTML = "<h3>You're close to</h3><ul class=\"program-list\">" + rows.map(function (r) {
+  box.querySelector(".fold-count") || box.querySelector("summary").insertAdjacentHTML("beforeend", ' <span class="fold-count"></span>');
+  box.querySelector(".fold-count").textContent = rows.length;
+  box.querySelectorAll("summary ~ *").forEach(e => e.remove());
+  box.insertAdjacentHTML("beforeend", "<ul class=\"program-list\">" + rows.map(function (r) {
     const name = displayName(r.program.name);
     const left = r.left.length + " more: " + r.left.map(escapeHtml).join(", ");
     const more = r.program.text ? '; plus rules written in words' : "";
     return "<li><strong>" + escapeHtml(name) + "</strong> " + left + more +
            ' <button type="button" class="link-button" data-explore-add="' + escapeHtml(r.program.file) + '"' +
            (entry(r.program) ? "" : " hidden") + ">add to " + (currentView === "plan" ? "plan" : "map") + "</button></li>";
-  }).join("") + "</ul>";
-  box.innerHTML += '<p class="note">Counting the courses you\'ve taken, have credit for and planned. A course often may count ' +
-                   "toward only one program, so check the overlap rules.</p>";
+  }).join("") + "</ul>" +
+    '<p class="note">Counting the courses you\'ve taken, have credit for and planned. A course often may count ' +
+    "toward only one program, so check the overlap rules.</p>");
   box.hidden = false;
 }
 
@@ -462,11 +474,11 @@ function compareHtml() {
   if (window.EMBEDDED || !majors.length) return "";
   const options = majors.filter(m => m.kind === "major" || m.kind === "minor")
     .map(m => '<option value="' + escapeHtml(displayName(m.name)) + '">').join("");
-  return '<section class="explore" id="explore-compare"><h3>Thinking of switching?</h3>' +
+  return foldStart("explore-compare", "Thinking of switching?") +
          '<form class="compare-form" id="compare-form"><label for="compare-input">Compare with</label> ' +
          '<input id="compare-input" list="compare-options" autocomplete="off" placeholder="another ' +
          escapeHtml(campusDetails().program) + '…"><datalist id="compare-options">' + options + "</datalist> " +
-         '<button type="submit" class="text-button">compare</button></form><div id="compare-result"></div></section>';
+         '<button type="submit" class="text-button">compare</button></form><div id="compare-result"></div></details>';
 }
 
 // Courses a term at this plan's pace: the planned courses over the terms they fill.
@@ -522,6 +534,11 @@ function exploreHtml(view) {
 function fillExplore() {
   const panel = document.getElementById("panel-body");
   if (!panel || !panel.querySelector(".explore")) return;
+  panel.querySelectorAll("details.fold").forEach(function (box) {
+    box.addEventListener("toggle", function () {
+      if (box.open) openFolds.add(box.id); else openFolds.delete(box.id);
+    });
+  });
   panel.querySelectorAll("[data-explore-course]").forEach(function (button) {
     button.addEventListener("click", function () {
       const code = button.dataset.exploreCourse;
@@ -649,15 +666,18 @@ function searchWords(text) {
 }
 
 // The table: one row per campus, in CAMPUSES order. `here` marks this campus.
-function acrossTableHtml(matches, here) {
+// `narrow`: in the side panel, without the lower/upper column (the front
+// page has the room for it).
+function acrossTableHtml(matches, here, narrow) {
   const found = CAMPUSES.filter(c => matches[c.id]);
   if (!found.length) return '<p class="note">No program by that name at any UC on this site.</p>';
   let html = '<table class="across"><thead><tr><th scope="col">Campus</th><th scope="col">Program</th>' +
-             '<th scope="col">Courses</th><th scope="col">Lower / upper</th><th scope="col">Units</th></tr></thead><tbody>';
+             '<th scope="col">Courses</th>' + (narrow ? "" : '<th scope="col">Lower / upper</th>') +
+             '<th scope="col">Units</th></tr></thead><tbody>';
   for (const campus of CAMPUSES) {
     const match = matches[campus.id];
     if (!match) {
-      html += '<tr class="none"><th scope="row">' + escapeHtml(campus.short) + '</th><td colspan="4">No match</td></tr>';
+      html += '<tr class="none"><th scope="row">' + escapeHtml(campus.short) + '</th><td colspan="' + (narrow ? 3 : 4) + '">No match</td></tr>';
       continue;
     }
     const row = match.row;
@@ -669,7 +689,7 @@ function acrossTableHtml(matches, here) {
             '<td><a href="' + escapeHtml(href) + '">' + escapeHtml(row.name) + "</a>" +
             (match.others.length ? '<span class="others" title="' + escapeHtml(match.others.sort().join("\n")) +
               '"> (+' + match.others.length + " related)</span>" : "") + "</td>" +
-            "<td>" + row.courses + "</td><td>" + row.lower + " / " + row.upper + "</td>" +
+            "<td>" + row.courses + "</td>" + (narrow ? "" : "<td>" + row.lower + " / " + row.upper + "</td>") +
             "<td>" + row.units + " " + escapeHtml(semester ? "semester " + unitWord : unitWord) + "</td></tr>";
   }
   html += "</tbody></table>";
@@ -682,14 +702,15 @@ function acrossTableHtml(matches, here) {
 // In a program's summary: a folded section that fills when opened.
 function acrossHtml() {
   if (window.EMBEDDED || !currentPrograms.length) return "";
-  return '<details class="explore" id="explore-across"><summary><h3>At other UCs</h3></summary>' +
+  return foldStart("explore-across", "At other UCs") +
          '<div class="across-body"><p class="note">Loading…</p></div></details>';
 }
 
 function fillAcross() {
   const box = document.getElementById("explore-across");
   if (!box) return;
-  box.addEventListener("toggle", function () {
+  // Filled when opened, or at once when the reader left it open.
+  const fill = function () {
     if (!box.open || box.dataset.filled) return;
     box.dataset.filled = "yes";
     loadCampusTable().then(function (table) {
@@ -699,10 +720,12 @@ function fillAcross() {
         const parts = nameParts(program.name);
         const matches = matchAcross(table, parts.words, { kind: program.kind, degree: parts.degree });
         return (currentPrograms.length > 1 ? "<h4>" + escapeHtml(displayName(program.name)) + "</h4>" : "") +
-               acrossTableHtml(matches, CAMPUS);
+               acrossTableHtml(matches, CAMPUS, true);
       }).join("");
     });
-  });
+  };
+  box.addEventListener("toggle", fill);
+  fill();
 }
 
 // On the campus screen: search one major at every UC.

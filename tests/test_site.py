@@ -127,6 +127,18 @@ def check(name, condition, detail=""):
         print("FAIL: %s %s" % (name, detail))
 
 
+
+# The plan actions other than Auto-fill are in the "More" menu.
+def plan_action(page, button_id):
+    if not page.is_visible("#" + button_id):
+        page.click("#plan-more-button")
+    page.click("#" + button_id)
+
+
+def offered(page, button_id):
+    """The action is offered: in the More menu, not hidden."""
+    return page.evaluate("id => { const b = document.getElementById(id); return !!b && !b.hidden; }", button_id)
+
 def online_base(code, codes):
     """'PSTATW 120A' -> 'PSTAT 120A' if that's in codes (the site's rule, app.js onlineBase)."""
     match = re.match(r"^(.+?)\s?W (\S+)$", code)
@@ -380,7 +392,7 @@ def check_campuses(p):
           ucsd.evaluate("localStorage.getItem('prereq.ucsd.plan')") is not None and
           "MATH 20A" not in (ucsd.evaluate("localStorage.getItem('prereq.ucsb.plan')") or ""))
     check("ucsd: the transcript reader is offered, for TritonLink's Academic History",
-          ucsd.is_visible("#plan-import") and "Academic History" in ucsd.inner_text("#transcript"))
+          offered(ucsd, "plan-import") and "Academic History" in ucsd.inner_text("#transcript"))
     # Laid out like a real Academic History printed to PDF (terms newest
     # first, watermark letters, a page break, the transfer section).
     history = """Academic History
@@ -515,7 +527,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     ucsd.wait_for_function("typeof creditTable !== 'undefined' && creditTable && currentView === 'plan'", timeout=20000)
     got = ucsd.evaluate("t => parseTranscript(t).map(r => [r.code, r.grade, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null])", ucla_text)
     check("ucla: the transcript is read, both columns, with the Incomplete replaced by its later grade",
-          ucsd.is_visible("#plan-import") and got == [
+          offered(ucsd, "plan-import") and got == [
               ["COM SCI 1", "A", True, "Fall 2016"], ["PHYSICS 1C", "IP", False, "Spring 2018"],
               ["COM SCI 111", "A", True, "Summer 2018"], ["ENGR 195", "P", True, "Spring 2018"],
               ["COM SCI M146", "A-", True, "Summer 2018"], ["PHYSICS 1C", "B+", True, "Fall 2018"]], got)
@@ -910,14 +922,14 @@ def check_transcript_readers(p):
         page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
         got = page.evaluate(read, [text, campus == "uci"])
         check("%s: the transcript reader is offered (%s), and a sample is read: codes, grades, units, terms" % (campus, system),
-              page.is_visible("#plan-import") and system in page.inner_text("#transcript") and got == want,
+              offered(page, "plan-import") and system in page.inner_text("#transcript") and got == want,
               [g for g in got if g not in want] or got)
         page.evaluate("localStorage.removeItem('prereq.' + CAMPUS + '.plan')")
 
     # Merced (semesters): the transcript goes into the plan.
     page.goto(SITE + "#ucm/plan/computer-science-and-engineering-b-s")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.fill("#transcript-text", ts.MERCED)
     page.click("#transcript-read")
     page.wait_for_selector(".review-table", timeout=10000)
@@ -942,7 +954,7 @@ def check_transcript_readers(p):
     pdf_maker.close()
     page.goto(SITE + "#ucd/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.set_input_files("#transcript-file", pdf_path)
     page.click("#transcript-read")
     page.wait_for_function("transcriptRows.length > 0 || document.getElementById('transcript-status').textContent.includes('read')", timeout=20000)
@@ -958,7 +970,7 @@ def check_transcript_readers(p):
         f.write(ts.IRVINE_HTML)
     page.goto(SITE + "#uci/plan/computer-science-b-s")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.set_input_files("#transcript-file", html_path)
     page.click("#transcript-read")
     page.wait_for_selector(".review-table", timeout=10000)
@@ -1600,7 +1612,7 @@ def part_map_and_plan(p):
           == '[{"ECON 1":"1-F","=SUM(1)":"1-W"},{},[],true]', other.evaluate("JSON.stringify(plan)"))
     check("plan: ...with no JavaScript errors", not other.errors, other.errors)
     with other.expect_download() as download:
-        other.click("#plan-download")
+        plan_action(other, "plan-download")
     csv = pathlib.Path(download.value.path()).read_text(encoding="utf-8")
     check("plan: the CSV doesn't start a cell with a formula", '"\'=SUM(1)"' in csv and '"=SUM' not in csv, csv)
     other.close()
@@ -1622,7 +1634,7 @@ def part_map_and_plan(p):
     check("plan: ...with no JavaScript errors", not other.errors, other.errors)
     other.close()
     with page.expect_download() as download:
-        page.click("#plan-download")
+        plan_action(page, "plan-download")
     check("plan: Download gives a CSV", download.value.suggested_filename == "ucsb-plan.csv")
 
     # transfer students start in year 3
@@ -1635,7 +1647,7 @@ def part_map_and_plan(p):
 
     # credit means auto-fill leaves those courses out
     page.once("dialog", lambda d: d.accept())
-    page.click("#plan-clear")
+    plan_action(page, "plan-clear")
     page.wait_for_timeout(150)
     check("plan: Clear empties it", page.evaluate("Object.keys(plan.placed).length") == 0)
     page.evaluate("credit.ap = {'Calculus BC': 4}; creditChanged(); refreshPlan()")
@@ -1649,7 +1661,7 @@ def part_map_and_plan(p):
 
     # Computer Engineering: a longer chain
     page.once("dialog", lambda d: d.accept())
-    page.click("#plan-clear")
+    plan_action(page, "plan-clear")
     page.goto(SITE + "#plan/computer-engineering-bs")
     page.wait_for_function("graph && graph.major.id === 'BSCMPEN' && currentView === 'plan'", timeout=15000)
     page.click("#plan-autofill")
@@ -1775,7 +1787,7 @@ def part_map_and_plan(p):
     # Items 5-6: reading a transcript into an auto-filled plan
     page.goto(SITE + "#plan/computer-engineering-bs")
     page.wait_for_function("currentView === 'plan'", timeout=10000)
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.fill("#transcript-text", transcript_text())
     page.click("#transcript-read")
     page.wait_for_timeout(200)
@@ -1865,7 +1877,7 @@ def part_map_and_plan(p):
     def expected_rows():
         return [list(r) for r in TRANSCRIPT_EXPECTED]
 
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.fill("#transcript-text", transcript_text())
     page.click("#transcript-read")
     page.wait_for_timeout(200)
@@ -1898,7 +1910,7 @@ def part_map_and_plan(p):
     pdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_transcript.pdf")
     pdf_maker.pdf(path=pdf_path)
     pdf_maker.close()
-    page.click("#plan-import")
+    plan_action(page, "plan-import")
     page.fill("#transcript-text", "")
     page.set_input_files("#transcript-file", pdf_path)
     page.click("#transcript-read")
@@ -2000,19 +2012,21 @@ def part_phone(p):
     check("SE: and comes back at the top", se.evaluate("el.top.getBoundingClientRect().height") == full_header)
     se.click("#view-plan")
     se.wait_for_selector("#plan-grid table")
-    check("SE plan: settings and the five links are folded away",
-          not se.is_visible("#plan-start") and not se.is_visible("#plan-autofill") and se.is_visible("#plan-settings-button"))
+    check("SE plan: the settings are folded away; Auto-fill shows, the rest are in More",
+          not se.is_visible("#plan-start") and se.is_visible("#plan-autofill") and se.is_visible("#plan-settings-button")
+          and not se.is_visible("#plan-clear"))
     grid_top = se.evaluate("document.querySelector('.plan-body').getBoundingClientRect().top")
     check("SE plan: the plan starts in the top third of the screen", grid_top < 667 / 3, grid_top)
     se.click("#plan-settings-button")
     check("SE plan: Settings shows the settings", se.is_visible("#plan-start") and se.is_visible("#plan-cap"))
     se.click("#plan-more-button")
-    check("SE plan: the ⋯ menu shows the five links and closes Settings",
-          se.is_visible("#plan-autofill") and se.is_visible("#plan-clear") and not se.is_visible("#plan-start"))
+    check("SE plan: More shows the other actions and closes Settings",
+          se.is_visible("#plan-clear") and se.is_visible("#plan-download") and not se.is_visible("#plan-start"))
+    se.keyboard.press("Escape")
+    check("SE plan: esc closes More", not se.is_visible("#plan-clear"))
     se.click("#plan-autofill")
     se.wait_for_timeout(300)
-    check("SE plan: picking from the menu runs it and closes the menu",
-          not se.is_visible("#plan-autofill") and se.evaluate("Object.keys(plan.placed).length") > 0)
+    check("SE plan: Auto-fill runs", se.evaluate("Object.keys(plan.placed).length") > 0)
     check("SE: no sideways scrolling", se.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
     check("SE: no JavaScript errors", not se.errors, se.errors)
     browser.close()
@@ -2103,14 +2117,22 @@ def check_explore(p):
     check("explore: next term lists courses", page.locator("#explore-next [data-explore-course]").count() > 0,
           page.inner_text("#panel-body")[:400])
     check("explore: one program offers a second", page.inner_text("#explore-add h3") == "Add a minor or second major")
+    check("explore: the sections after units are folded to one line, with a count",
+          page.evaluate("[...document.querySelectorAll('#panel-body details.fold')].every(d => !d.open)") and
+          page.locator("#explore-next .fold-count").count() == 1 and not page.is_visible("[data-explore-focus]"))
+    page.click("#explore-add summary")
     page.click("[data-explore-focus]")
     check("explore: the button goes to the program box", page.evaluate("document.activeElement.id") == "major-input")
     name = page.evaluate("displayName(majors.find(m => m.file === 'statistics-and-data-science-bs.json').name)")
+    page.click("#explore-compare summary")
     page.fill("#compare-input", name)
     page.press("#compare-input", "Enter")
     page.wait_for_selector("#compare-result p", timeout=10000)
     result = page.inner_text("#compare-result")
     check("explore: a switch counts what carries over", "of your courses count toward it" in result, result)
+    page.evaluate("showPlanSummary()")
+    check("explore: an opened section stays open when the panel is drawn again",
+          page.evaluate("document.getElementById('explore-compare').open && !document.getElementById('explore-next').open"))
 
     page.goto(SITE + "#ucla/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
@@ -2124,6 +2146,7 @@ def check_explore(p):
 
     open_filled_plan(page, "ucd", "psychology-bs")
     page.wait_for_selector("#explore-close:not([hidden])", timeout=10000)
+    page.click("#explore-close summary")
     close = page.inner_text("#explore-close")
     check("explore: Davis Psychology is close to another program", "You're close to" in close and "more:" in close, close)
     page.click("#explore-across summary")
@@ -2132,11 +2155,13 @@ def check_explore(p):
     check("explore: at other UCs, a row per campus", page.locator("#explore-across tbody tr").count() == 9, across)
     check("explore: at other UCs, Davis is marked", page.locator("#explore-across tr.here").count() == 1)
     check("explore: at other UCs, Berkeley in semester units", "semester units" in across)
+    check("explore: the panel's table leaves out lower / upper", "Lower / upper" not in across, across)
 
     page.goto(SITE + "#ucsb/plan/economics-ba+statistics-and-data-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && graph.major.programs && graph.major.programs.length === 2",
                            timeout=20000)
     page.evaluate(AUTO_FILL)
+    page.click("#explore-shared summary")
     shared = page.inner_text("#explore-shared")
     check("explore: two programs show their shared courses", "toward more than one program" in shared, shared)
 
@@ -2150,6 +2175,7 @@ def check_explore(p):
     rows = page.inner_text("#across-results")
     check("explore: campus screen compares psychology at 9 UCs",
           page.locator("#across-results tbody tr:not(.none)").count() == 9, rows)
+    check("explore: the front page's table keeps lower / upper", "Lower / upper" in rows)
     check("explore: UCSB's psychology major is Psychological & Brain Sciences",
           "Psychological & Brain Sciences - BS" in rows, rows)
     page.click("#across-results a:has-text('Psychology - BA') >> nth=0")

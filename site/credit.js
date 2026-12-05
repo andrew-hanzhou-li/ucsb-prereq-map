@@ -27,6 +27,7 @@ const creditEl = {
 };
 
 function openCreditBox() {
+  try { localStorage.setItem("stepwise.creditSeen", "yes"); } catch (e) { /* the box still opens */ }
   creditEl.filter.value = "";      // each time, the whole list
   fillCreditBox();
   creditEl.box.showModal();

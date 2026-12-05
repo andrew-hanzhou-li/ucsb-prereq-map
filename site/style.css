@@ -761,16 +761,38 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 22px;
+  gap: 6px 18px;
   padding: 8px 28px;
   border-bottom: 1px solid var(--dots);
   font-size: 0.92rem;
 }
 .plan-tools select { font: inherit; }
-.plan-tools input[type="number"] { font: inherit; width: 66px; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
+.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
 .plan-tools input[type="checkbox"] { accent-color: var(--ink); }
-.plan-buttons { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; }
-.plan-message { flex-basis: 100%; margin: 0; color: var(--green); min-height: 1.3em; }
+.plan-buttons { display: inline-flex; align-items: baseline; gap: 4px 18px; margin-left: auto; }
+/* Auto-fill is the one main action; the rest wait in "More". */
+.main-button { font: inherit; font-weight: 600; padding: 4px 12px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
+.main-button:hover { opacity: 0.88; }
+.plan-more { position: relative; }
+#plan-more-button { text-decoration: none; }
+.plan-more-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 4px 0;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.plan-more-menu .text-button { padding: 7px 16px; text-align: left; text-decoration: none; white-space: nowrap; }
+.plan-more-menu .text-button:hover, .plan-more-menu .text-button:focus-visible { text-decoration: underline; }
+.plan-tools.show-more .plan-more-menu { display: flex; }
+.plan-message { flex-basis: 100%; margin: 0; color: var(--green); }
+.plan-message:empty { display: none; }
 
 .plan-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
 .plan-reqs { overflow-y: auto; padding: 10px 20px 40px 28px; border-right: 1px solid var(--dots); font-size: 0.9rem; }
@@ -783,6 +805,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-section[open] > summary h3::before { content: "▾ "; }
 .req-section h3 { margin: 6px 0 4px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); font-family: var(--display); font-size: 1rem; font-weight: 800; }
 .req-credit { margin: 4px 0 8px; padding: 8px 10px 4px; border: 1px solid var(--dots); }
+.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; margin: 4px 0 6px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--dots); white-space: nowrap; }
+.req-credit.one-line .credit-label { color: var(--muted); }
+.req-credit.one-line .credit-shown { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .req-credit h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 .credit-lines { margin: 0 0 6px; padding-left: 16px; }
 .credit-button { font: inherit; font-weight: 600; padding: 4px 10px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
@@ -801,6 +826,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-thread:hover::before { border-left: 2px solid var(--ink); }
 .req-head { color: var(--muted); }
 .req-progress { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--green); }
+.req-progress { color: var(--muted); }
+.req-progress.is-done { color: var(--green); font-weight: 700; }
+.req-progress.is-planned { color: var(--blue); font-weight: 700; }
 .req-course { cursor: grab; }
 .req-code { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
 .req-done { color: var(--green); font-size: 0.85rem; }
@@ -852,25 +880,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 @media (max-width: 800px) {
   .plan-tools { position: relative; padding: 6px 16px; gap: 4px 16px; }
-  .plan-phone-bar { display: flex; gap: 20px; flex-basis: 100%; }
-  #plan-more-button { margin-left: auto; padding: 0 6px; font-size: 1.2rem; line-height: 1; text-decoration: none; }
-  .plan-settings { display: none; flex-basis: 100%; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
+  .plan-phone-bar { display: flex; gap: 20px; align-items: baseline; }
+  .plan-settings { display: none; flex-basis: 100%; order: 3; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
   .plan-tools.show-settings .plan-settings { display: flex; }
-  .plan-buttons {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 16px;
-    z-index: 20;
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: 4px 0;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-  }
-  .plan-buttons .text-button { padding: 8px 16px; text-align: left; }
-  .plan-tools.show-more .plan-buttons { display: flex; }
+  .plan-buttons { order: 2; }
+  .plan-message { order: 4; }
   .plan-message:empty { display: none; }
   .plan-body { display: block; overflow-y: auto; }
   .plan-reqs { border-right: 0; padding: 8px 16px; }
@@ -952,6 +966,15 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .panel details.how summary { cursor: pointer; color: var(--muted); }
 details.explore > summary { cursor: pointer; }
 details.explore > summary h3 { display: inline; }
+/* Folded sections: one line each, with a count, until opened. */
+details.fold { margin: 0; padding: 6px 0; border-top: 1px solid var(--dots); }
+details.fold[open] { padding-bottom: 10px; }
+details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; width: 0.8em; color: var(--muted); }
+details.fold[open] > summary::before { content: "▾"; }
+details.fold > summary h3 { margin: 0; font-size: 1rem; }
+.fold-count { min-width: 1.4em; padding: 0 6px; border-radius: 9px; background: var(--dots); font-size: 0.8rem; text-align: center; }
 .across-body { overflow-x: auto; }
 table.across { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 0.92em; }
 table.across th, table.across td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--dots); vertical-align: top; }

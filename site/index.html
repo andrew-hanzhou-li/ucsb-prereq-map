@@ -134,25 +134,30 @@
     <section class="plan-area" id="plan-area" aria-label="Term-by-term plan" hidden>
       <h2 class="visually-hidden">Term-by-term plan</h2>
       <div class="plan-tools" id="plan-tools">
-        <!-- On phones the settings and the five buttons fold away behind
-             these two, so the grid starts near the top (app.js, section 8). -->
+        <!-- On phones the settings fold away behind "Settings", so the grid
+             starts near the top (map-panel.js). On every screen, Auto-fill is
+             the one main button and the rest are in the "More" menu. -->
         <div class="plan-phone-bar">
           <button type="button" class="text-button" id="plan-settings-button" aria-expanded="false" aria-controls="plan-settings">Settings</button>
-          <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-buttons" aria-label="More plan actions">⋯</button>
         </div>
         <div class="plan-settings" id="plan-settings">
           <label>First <span class="term-one">quarter</span> at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
-          <label><input type="checkbox" id="plan-transfer"> transfer student (start in year 3)</label>
-          <label><input type="checkbox" id="plan-summer"> plan summer <span class="term-word">quarters</span></label>
+          <label title="A transfer student starts in year 3"><input type="checkbox" id="plan-transfer"> transfer student</label>
+          <label><input type="checkbox" id="plan-summer"> summer <span class="term-word">quarters</span></label>
           <label>up to <input type="number" id="plan-cap" min="4" max="30"> <span class="unit-word">units</span> a <span class="term-one">quarter</span></label>
         </div>
         <span class="plan-buttons" id="plan-buttons">
-          <button type="button" class="text-button" id="plan-import">Read my transcript</button>
-          <button type="button" class="text-button" id="plan-autofill">Auto-fill the rest</button>
-          <button type="button" class="text-button" id="plan-share">Copy share link</button>
-          <button type="button" class="text-button" id="plan-download">Download (.csv)</button>
-          <button type="button" class="text-button" id="plan-print">Print or save as PDF</button>
-          <button type="button" class="text-button" id="plan-clear">Clear plan</button>
+          <button type="button" class="main-button" id="plan-autofill">Auto-fill the rest</button>
+          <span class="plan-more">
+            <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-more-menu">More ▾</button>
+            <span class="plan-more-menu" id="plan-more-menu">
+              <button type="button" class="text-button" id="plan-import">Read my transcript</button>
+              <button type="button" class="text-button" id="plan-share">Copy share link</button>
+              <button type="button" class="text-button" id="plan-download">Download (.csv)</button>
+              <button type="button" class="text-button" id="plan-print">Print or save as PDF</button>
+              <button type="button" class="text-button" id="plan-clear">Clear plan</button>
+            </span>
+          </span>
         </span>
         <p class="plan-message" id="plan-message" aria-live="polite"></p>
       </div>

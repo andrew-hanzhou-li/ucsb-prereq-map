@@ -290,6 +290,18 @@ function progressText(p) {
   return p.have + "/" + p.need + (p.have > p.done ? " done or planned" : " done");
 }
 
+// The same, short, for the requirement list: a check mark (green when done,
+// blue when planned) or "1/3"; the words are kept for screen readers and
+// as the tooltip.
+function progressHtml(p) {
+  const words = progressText(p);
+  if (!words) return "";
+  const shown = p.have >= p.need ? "✓" : p.have + "/" + p.need;
+  const kind = p.have >= p.need ? (p.done >= p.need ? " is-done" : " is-planned") : "";
+  return '<span class="req-progress' + kind + '" title="' + escapeHtml(words) + '"><span aria-hidden="true">' + shown +
+         '</span><span class="visually-hidden">' + escapeHtml(words) + "</span></span>";
+}
+
 // A requirement tree as nested lists, each course clickable to add it.
 function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "text") {
@@ -345,7 +357,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   return '<li class="req-group' + (collapsed ? " collapsed" : "") + '">' +
          '<button type="button" class="req-toggle" data-req-toggle="' + escapeHtml(key) + '" aria-expanded="' + !collapsed + '">' +
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
-         (showProgress && progressText(p) ? ' <span class="req-progress">· ' + progressText(p) + "</span>" : "") +
+         (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
          (collapsed ? ' <span class="req-hidden">· ' + count + (count === 1 ? " course" : " courses") + "</span>" : "") +
          "</button>" + slotButton +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
@@ -469,7 +481,7 @@ function drawRequirementAreas() {
   }
   planEl.reqs.innerHTML = creditSummaryHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
-    escapeHtml(a.title) + ' <span class="req-progress">' + progressText(a.progress) + "</span></h3></summary>" +
+    escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
     a.body + reportLinkHtml(graph.major.name, a.title) + "</details>").join("");
 }
 
@@ -481,22 +493,33 @@ function outsideCourses() {
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }
 
-// "Your credit": what's counted already, and the way to add more.
+// "Your credit": what's counted already, and the way to add more. The full
+// box with its invitation shows until the reader has opened the credit
+// list once (creditSeen()); then it's one line, so the requirements start
+// near the top.
 function creditSummaryHtml() {
-  const lines = [];
+  const items = [];
   for (const exam of Object.keys(credit.ap)) {
     const row = apRow(exam, credit.ap[exam]);
-    lines.push("<li>AP " + escapeHtml(exam) + " (" + credit.ap[exam] + ")" +
-               (row && row.equivalents.length ? ': <span class="req-done">' + escapeHtml(row.equivalents.join(", ")) + "</span>" : "") + "</li>");
+    items.push({ text: "AP " + exam + " (" + credit.ap[exam] + ")",
+                 counts: row && row.equivalents.length ? row.equivalents.join(", ") : "" });
   }
-  if (credit.transfer.length) {
-    lines.push('<li>College credit: <span class="req-done">' + escapeHtml(credit.transfer.join(", ")) + "</span></li>");
+  if (credit.transfer.length) items.push({ text: "College credit", counts: credit.transfer.join(", ") });
+  if (!items.length && !creditSeen()) {
+    return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
+           '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>' +
+           '<p><button type="button" class="credit-button" data-open-credit>Check off AP exams and college credit</button></p></section>';
   }
-  return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
-         (lines.length ? '<ul class="credit-lines">' + lines.join("") + "</ul>"
-                       : '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>') +
-         '<p><button type="button" class="credit-button" data-open-credit>' +
-         (lines.length ? "Change your credit" : "Check off AP exams and college credit") + "</button></p></section>";
+  const full = items.map(i => i.text + (i.counts ? ": " + i.counts : "")).join("\n");
+  const shown = items.length ? items.map(i => escapeHtml(i.text)).join(", ") : "none";
+  return '<p class="req-credit one-line"' + (full ? ' title="' + escapeHtml(full) + '"' : "") + ">" +
+         '<span class="credit-label">AP and college credit:</span> <span class="credit-shown">' + shown + "</span> · " +
+         '<button type="button" class="text-button" data-open-credit>' + (items.length ? "change" : "add") + "</button></p>";
+}
+
+// Whether this reader has opened the credit list before (kept in the browser).
+function creditSeen() {
+  try { return localStorage.getItem("stepwise.creditSeen") === "yes"; } catch (e) { return false; }
 }
 
 // One area open at a time: opening a fold closes the others.
