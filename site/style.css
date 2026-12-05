@@ -924,3 +924,30 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-cell { height: auto; }
   .plan-reqs summary { list-style: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   The side panel's extra sections (explore.js): units to graduate, next
+   term, keep on schedule, shared courses, close to, compare.
+   ------------------------------------------------------------------------- */
+.explore { margin-top: 4px; }
+.explore .course-list, .explore .program-list { margin: 0 0 8px; padding: 0; list-style: none; }
+.explore .course-list li, .explore .program-list li { margin: 0 0 4px; line-height: 1.35; }
+.link-button {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.unit-bar { display: flex; height: 10px; margin: 6px 0 8px; background: var(--dots); }
+.unit-bar .earned { background: var(--green); }
+.unit-bar .planned { background: var(--ink); }
+.compare-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.compare-form input { font: inherit; min-width: 0; flex: 1 1 160px; border: 0; border-bottom: 1px solid var(--muted); padding: 2px 0; }
+.panel details.how { margin-top: 16px; }
+.panel details.how summary { cursor: pointer; color: var(--muted); }
+@media print { .explore { display: none; } }

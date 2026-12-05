@@ -225,6 +225,8 @@ function showMajorSummary() {
   const done = inMajor.filter(n => isDone(n.id)).length;
   if (done) html += "<p>You've taken, or have credit for, " + done + " of the " + inMajor.length + " courses in " + thisProgram() + ".</p>";
 
+  if (typeof exploreHtml === "function") html += exploreHtml("map");
+
   html += "<h3>Requirements</h3><ul>";
   for (const section of graph.major.sections) html += "<li>" + escapeHtml(readable(section.name)) + "</li>";
   html += "</ul>";
@@ -238,6 +240,7 @@ function showMajorSummary() {
           (graph.major.kind === "department" ? "The department's courses" : "Official requirements") + "</a></p>";
   html += reportLinkHtml(graph.major.name, "");
   setPanel(html, graph.major.name);
+  if (typeof fillExplore === "function") fillExplore();
 }
 
 // Copies the address (which names the major and selected course) to the

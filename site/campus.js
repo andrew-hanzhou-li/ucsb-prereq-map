@@ -58,12 +58,16 @@ const CAMPUSES = [
 //                 department (intro psychology), an option beside "needed" in
 //                 a "one of", taken and next (an intro programming or writing
 //                 pair), not offered now (null: none to show)]
+//   degree        units a bachelor's degree needs, and how many upper-division
+//                 (null: no campus-wide number, or not confirmed); from each
+//                 campus's catalog or registrar (docs/PLAN-all-uc.md, "Graduation units")
 //   abbr          the campus's short name in sentences (default: CAMPUS in capitals)
 //   unitWord      what the catalog calls units (default "units")
 //   termCap       the most units a new plan puts in one term (16 when not given;
 //                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
   ucsb: {
+    degree: { units: 180, upper: 60, upperNote: "College of Letters and Science" },
     about: ["MATH 2A", "MATH 2B", "PSY 1", "MATH 3A", "CMPSC 8", "CMPSC 9", "ECON 141"],
     catalog: "UCSB General Catalog", catalogHome: "https://catalog.ucsb.edu/",
     courseUrl: code => "https://catalog.ucsb.edu/courses/" + encodeURIComponent(code),
@@ -73,6 +77,7 @@ const CAMPUS_DETAILS = {
                ["computer-engineering-bs", "Computer Engineering (B.S.)"]],
   },
   ucsd: {
+    degree: { units: 180, upper: 60 },
     about: ["MATH 20A", "MATH 20B", "PSYC 1", "MATH 10A", "CSE 11", "CSE 12", "ECON 155"],
     catalog: "UC San Diego General Catalog", catalogHome: "https://catalog.ucsd.edu/",
     courseUrl: null,
@@ -83,6 +88,7 @@ const CAMPUS_DETAILS = {
                ["general-biology-bs", "General Biology (B.S.)"]],
   },
   ucla: {
+    degree: { units: 180, upper: 60 },
     about: ["MATH 31A", "MATH 31B", "PSYCH 10", "MATH 3A", "COM SCI 31", "COM SCI 32", "ECON 122"],
     catalog: "UCLA General Catalog", catalogHome: "https://catalog.registrar.ucla.edu/",
     courseUrl: null,
@@ -93,6 +99,7 @@ const CAMPUS_DETAILS = {
                   sample: "fall quarter 2025\nINTRO COMPUTER SCI I   COM SCI 31   4.0  16.0  A\n…" },
   },
   ucb: {
+    degree: { units: 120, upper: 36, upperNote: "College of Letters and Science" },
     about: ["MATH 51", "MATH 52", "PSYCH 1", "MATH 10A", "COMPSCI 61A", "COMPSCI 61B", "ECON 123"],
     abbr: "Berkeley",
     catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
@@ -105,6 +112,7 @@ const CAMPUS_DETAILS = {
                ["data-science-ba", "Data Science (B.A.)"]],
   },
   ucd: {
+    degree: { units: 180, upper: null, upperNote: "depends on your college (64 in Letters and Science)" },
     about: ["MAT 021A", "MAT 021B", "PSC 001", "MAT 017A", "ECS 036A", "ECS 036B", "ECS 015"],
     abbr: "UC Davis",
     catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
@@ -116,6 +124,7 @@ const CAMPUS_DETAILS = {
                ["psychology-ab", "Psychology (A.B.)"]],
   },
   ucsc: {
+    degree: { units: 180, upper: null },
     about: ["MATH 19A", "MATH 19B", "PSYC 1", "MATH 20A", "CSE 20", "CSE 12", null],
     unitWord: "credits",
     catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
@@ -128,6 +137,7 @@ const CAMPUS_DETAILS = {
   },
   // Riverside's catalog is one PDF: each course links to its page in it.
   ucr: {
+    degree: { units: 180, upper: null },
     about: ["MATH 009A", "MATH 009B", "PSYC 001", "MATH 09HA", "CS 010A", "CS 010B", "MATH 008B"],
     catalog: "UC Riverside General Catalog",
     catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
@@ -140,6 +150,7 @@ const CAMPUS_DETAILS = {
   },
   // Irvine's catalogue links each course to its search result.
   uci: {
+    degree: { units: 180, upper: null },
     about: ["MATH 2A", "MATH 2B", "PSY 9", "MATH 5A", "I&C SCI 31", "I&C SCI 32", null],
     catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
     courseUrl: null,
@@ -151,6 +162,7 @@ const CAMPUS_DETAILS = {
   },
   // Merced's catalog links each course to its own page.
   ucm: {
+    degree: { units: 120, upper: null },
     about: ["MATH 021", "MATH 022", "PSY 001", "MATH 011", "WRI 001", "WRI 010", "ECON 156"],
     catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
     courseUrl: null,

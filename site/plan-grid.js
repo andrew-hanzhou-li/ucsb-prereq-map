@@ -179,20 +179,23 @@ function showPlanSummary() {
   let html = "<h2>Your plan</h2>";
   html += '<p class="facts">' + escapeHtml(graph.major.name) + "</p>";
   html += "<p>" + Object.keys(plan.placed).length + " courses and " + (plan.electives || []).length +
-          " elective slots planned, " + total + " units.</p>";
+          " elective slots planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
   if (flagged.length) {
     html += '<p class="flag">' + flagged.length + (flagged.length === 1 ? " course is" : " courses are") +
             " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +
             flagged.map(escapeHtml).join(", ") + ".</p>";
   }
+  if (typeof exploreHtml === "function") html += exploreHtml("plan");
+  if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
+  html += '<details class="how"><summary>How the plan works</summary>';
   html += "<p>Click a course on the left to add it. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + " and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
-  if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
-  html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p>';
+  html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p></details>';
   setPanel(html, "Your plan");
+  if (typeof fillExplore === "function") fillExplore();
   drawGrid();
 }
 
