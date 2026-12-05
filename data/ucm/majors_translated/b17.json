@@ -1,0 +1,75 @@
+{"programs": [
+{"id":"spanish-minor","name":"Spanish Minor","type":"Minor","kind":"minor","departments":["Spanish"],"source":"spanish-minor.txt",
+ "narrative":["To be awarded a minor in Spanish, students must successfully complete at least 20 units.","Substitutions and waivers are subject to approval by the Spanish Program Coordinator.","To complete any SSHA minor, students must complete a minimum of five courses, at least four of which must be upper division.","All courses must be taken for a letter grade.","All minor course requirements must be completed with a C- or better.","A minimum overall grade point average of 2.0 (C) in upper division courses is required.","At least three of the five required courses must be taken at UC Merced.","Only one course may be used simultaneously to satisfy requirements for two minors.","Only one course may be used to satisfy both a minor and a major requirement."],
+ "sections":[
+  {"name":"Spanish Minor Core Requirement","requirement":"SPAN 103"},
+  {"name":"Additional Spanish Minor Requirement","requirement":{"type":"choose","count":4,"label":"Additional Spanish Minor Requirement","notes":"Complete four additional courses chosen from the following list. At least three must be upper division. Students may complete only one SPAN course taught in English to be counted toward the minor.","items":["SPAN 050",{"type":"choose","count":1,"items":["SPAN 060","CCST 060","ENG 032"]},{"type":"range","subject":"SPAN","from":105,"to":181}]}}
+ ]},
+{"id":"spanish-ba","name":"Spanish B.A.","type":"BA","kind":"major","departments":["Spanish"],"source":"spanish-ba.txt",
+ "narrative":["The Spanish major requires 40 units (some of which simultaneously meet general education requirements).","Courses in the major must be taken for a letter grade and may not be taken on a pass/no pass basis unless the course is only offered on a pass/no pass basis.","Students must complete all major course prerequisites with a C- or better."],
+ "sections":[
+  {"name":"Lower Division Spanish Major Requirement","requirement":{"type":"choose","count":1,"label":"Lower Division Spanish Major Requirement","items":["SPAN 050",{"type":"choose","count":1,"items":["SPAN 060","CCST 060","ENG 032"]}]}},
+  {"name":"Upper Division Spanish Major Requirement","requirement":{"type":"all","items":[
+    {"type":"all","label":"Upper Division Major Core Requirement","items":["SPAN 103","SPAN 170"]},
+    {"type":"choose","count":1,"label":"Spanish Linguistics Requirement","notes":"SPAN 180 fulfills this requirement depending on the topic it covers.","items":["SPAN 174","SPAN 160","SPAN 175","SPAN 177","SPAN 180"]},
+    {"type":"choose","count":1,"label":"Spanish Literatures and Cultures Requirement","notes":"SPAN 181 fulfills this requirement depending on the topic it covers.","items":["SPAN 111","SPAN 121","SPAN 123","SPAN 154","SPAN 181"]},
+    {"type":"choose","count":1,"label":"Latin American Literatures and Cultures Requirement","notes":"SPAN 181 fulfills this requirement depending on the topic it covers.","items":["SPAN 141","SPAN 140","SPAN 143","SPAN 144","SPAN 145","SPAN 146","SPAN 147","SPAN 149","SPAN 151","SPAN 181"]},
+    {"type":"choose","count":1,"label":"US Latino/a Literatures and Cultures Requirement","items":["SPAN 112","SPAN 113","SPAN 114","SPAN 115","SPAN 181"]},
+    {"type":"all","label":"Capstone Project","items":["SPAN 190"]},
+    {"type":"choose","count":2,"label":"Upper Division Elective Requirement","notes":"Complete two upper-division elective courses. Students may choose any courses from the following list, except courses taken to satisfy one of the requirements listed above.","items":["SPAN 110","SPAN 133","SPAN 141","SPAN 174","SPAN 105","SPAN 106","SPAN 107","SPAN 108","SPAN 109","SPAN 111","SPAN 112","SPAN 113","SPAN 114","SPAN 115","SPAN 121","SPAN 122","SPAN 123","SPAN 130","SPAN 131","SPAN 140","SPAN 143","SPAN 144","SPAN 145","SPAN 146","SPAN 147","SPAN 149",{"type":"choose","count":1,"items":["SPAN 150","CRES 150"]},"SPAN 151","SPAN 153","SPAN 154","SPAN 160","SPAN 173","SPAN 175","SPAN 177","SPAN 180","SPAN 181"]}
+  ]}}
+ ]},
+{"id":"writing-studies-minor","name":"Writing Studies Minor","type":"Minor","kind":"minor","departments":["Writing"],"source":"writing-studies-minor.txt",
+ "narrative":["Students can choose to follow one of two specializations in the minor, focusing either on Professional Writing or Creative Writing. Students seeking to specialize should take WRI 090.","If approved by the Writing Studies Program Chair, one writing-intensive course may be substituted for any of the required minor program courses.","To complete any SSHA minor, students must complete a minimum of five courses, at least four of which must be upper division.","All courses must be taken for a letter grade.","All minor course requirements must be completed with a C- or better.","A minimum overall grade point average of 2.0 (C) in upper division courses is required.","At least three of the five required courses must be taken at UC Merced.","Only one course may be used simultaneously to satisfy requirements for two minors.","Only one course may be used to satisfy both a minor and a major requirement."],
+ "sections":[
+  {"name":"Lower Division Minor Requirements","requirement":{"type":"choose","count":1,"label":"Lower Division Minor Requirements","items":["WRI 025","WRI 030","WRI 090"]}},
+  {"name":"Upper Division Minor Requirements","requirement":{"type":"units","units":16,"label":"Upper Division Minor Requirements","notes":"Complete four upper division Writing courses or equivalent of 16 units.","items":[{"type":"any","subject":"WRI","level":"upper"}]}},
+  {"name":"Specializations","requirement":{"type":"all","items":[
+    {"type":"text","label":"Creative Writing Specialization Requirements","text":"WRI 025 and WRI 090. One course from WRI 125 series (WRI 125A, WRI 125B, WRI 125C, or WRI 125D) and three additional upper division writing courses. (Students are encouraged to choose one of the two specializations.)"},
+    {"type":"text","label":"Professional Writing Specialization Requirements","text":"WRI 030 and WRI 090. WRI 130 and three additional upper division writing courses. (Students are encouraged to choose one of the two specializations.)"}
+  ]}}
+ ]},
+{"id":"writing-studies-ba","name":"Writing Studies B.A.","type":"BA","kind":"major","departments":["Writing"],"source":"writing-studies-ba.txt",
+ "narrative":["The Writing Studies major requires at least 54 units (some of which simultaneously meet general education requirements).","Courses in the major must be taken for a letter grade, and specifically may not be taken on a pass/no pass basis unless the course is only offered on a pass/no pass basis."],
+ "sections":[
+  {"name":"Lower Division Major Requirements","requirement":{"type":"all","items":["WRI 015","WRI 090",{"type":"all","label":"Foundation Requirement","items":["WRI 025","WRI 030"]}]}},
+  {"name":"Upper Division Major Requirements","requirement":{"type":"all","items":[
+    {"type":"choose","count":1,"label":"Practicum","notes":"Complete four units from the following options.","items":["WRI 110",{"type":"choose","count":2,"notes":"Two courses from the WRI 131 series, 2 units each.","items":[{"type":"range","subject":"WRI","from":131,"to":131}]}]},
+    {"type":"all","label":"Capstone","items":["WRI 180A","WRI 180B"]}
+  ]}},
+  {"name":"Additional Upper Division Major Requirements","requirement":{"type":"all","items":[
+    {"type":"all","label":"Theory and Methods","items":[
+      {"type":"choose","count":1,"label":"Upper Division Writing","items":[{"type":"choose","count":1,"items":["WRI 100","COMM 100"]},{"type":"choose","count":1,"items":["WRI 103","COMM 112"]},{"type":"choose","count":1,"items":["WRI 120","COMM 120"]},"WRI 121",{"type":"choose","count":1,"items":["WRI 122","COMM 129"]}]},
+      {"type":"choose","count":2,"label":"Interdisciplinary Humanities","notes":"Courses must be reading intensive, emphasizing a scope of humanities research and associated theories/methodologies. Other non-WRI courses may apply to this requirement with departmental approval. HIST 100 by petition only.","items":[{"type":"choose","count":1,"items":["CRES 101","GASP 103U"]},{"type":"range","subject":"ENG","from":105,"to":189},{"type":"range","subject":"GASP","from":150,"to":189},"HIST 100"]}
+    ]},
+    {"type":"all","label":"Specialization Requirement","items":[
+      {"type":"all","label":"Creative and Professional Writing","items":[
+        {"type":"choose","count":1,"items":["WRI 130","COMM 109"]},
+        {"type":"choose","count":1,"notes":"Complete one course in the WRI 125-series.","items":[{"type":"range","subject":"WRI","from":125,"to":125}]},
+        {"type":"choose","count":1,"items":["WRI 150","WRI 155","COMM 123"]}
+      ]},
+      {"type":"choose","count":2,"label":"Academic Writing","items":[{"type":"choose","count":1,"items":["WRI 101","COMM 104"]},"WRI 101A","WRI 105","WRI 112","WRI 114","WRI 115",{"type":"choose","count":1,"items":["WRI 116","COMM 101"]},"WRI 116A",{"type":"choose","count":1,"items":["WRI 117","COMM 102"]},{"type":"choose","count":1,"items":["WRI 118","COMM 141"]},{"type":"choose","count":1,"items":["WRI 119","COMM 103"]},"WRI 119A"]}
+    ]}
+  ]}}
+ ]},
+{"id":"writing-studies-creative-writing-emphasis-ba","name":"Writing Studies B.A. (Creative Writing Emphasis)","type":"BA","kind":"major","departments":["Writing"],"source":"writing-studies-creative-writing-emphasis-ba.txt",
+ "narrative":["The Writing Studies major requires at least 54 units (some of which simultaneously meet general education requirements).","Courses in the major must be taken for a letter grade, and specifically may not be taken on a pass/no pass basis unless the course is only offered on a pass/no pass basis.","The following courses can be repeated for credit: WRI 122, WRI 125, WRI 125A, WRI 125B, WRI 125C, WRI 125D, WRI 131B, WRI 131C, and WRI 150."],
+ "sections":[
+  {"name":"Lower Division Major Requirements","requirement":{"type":"all","items":["WRI 015","WRI 090",{"type":"all","label":"Foundation Requirement","items":["WRI 025","WRI 030"]}]}},
+  {"name":"Upper Division Major Requirements","requirement":{"type":"all","items":[
+    {"type":"choose","count":1,"label":"Practicum","notes":"Complete four units from the following options.","items":["WRI 110",{"type":"choose","count":2,"notes":"Two courses from the WRI 131 series, 2 units each.","items":[{"type":"range","subject":"WRI","from":131,"to":131}]}]},
+    {"type":"all","label":"Capstone","items":["WRI 180A","WRI 180B"]}
+  ]}},
+  {"name":"Creative Writing Emphasis Requirements","requirement":{"type":"all","items":[
+    {"type":"all","label":"Theory and Methods","items":[
+      {"type":"choose","count":2,"label":"Upper Division Writing","items":[{"type":"choose","count":1,"items":["WRI 100","COMM 100"]},{"type":"choose","count":1,"items":["WRI 101","COMM 104"]},"WRI 101A",{"type":"choose","count":1,"items":["WRI 103","COMM 112"]},"WRI 112","WRI 114","WRI 115",{"type":"choose","count":1,"items":["WRI 116","COMM 101"]},"WRI 116A",{"type":"choose","count":1,"items":["WRI 117","COMM 102"]},{"type":"choose","count":1,"items":["WRI 118","COMM 141"]},{"type":"choose","count":1,"items":["WRI 119","COMM 103"]},"WRI 119A",{"type":"choose","count":1,"items":["WRI 120","COMM 120"]},"WRI 121",{"type":"choose","count":1,"items":["WRI 122","COMM 129"]},{"type":"choose","count":1,"items":["WRI 130","COMM 109"]},{"type":"choose","count":1,"items":["WRI 155","COMM 123"]}]},
+      {"type":"choose","count":1,"label":"Interdisciplinary Humanities","notes":"Courses must be reading intensive, emphasizing a scope of humanities research and associated theories/methodologies. Other non-WRI courses may apply to this requirement with departmental approval. HIST 100 by petition only.","items":[{"type":"choose","count":1,"items":["CRES 101","GASP 103U"]},{"type":"range","subject":"ENG","from":105,"to":189},{"type":"range","subject":"GASP","from":150,"to":189},"HIST 100"]}
+    ]},
+    {"type":"all","label":"Creative Writing Specialization Requirement","items":[
+      {"type":"units","units":12,"label":"Intermediate Creative Writing","notes":"Complete twelve units. WRI 125 and WRI 125A-D can be repeated for credit.","items":["WRI 125","WRI 125A","WRI 125B","WRI 125C","WRI 125D"]},
+      {"type":"all","label":"Advanced Creative Writing","items":["WRI 150"]},
+      {"type":"choose","count":1,"label":"Creative Writing Elective","notes":"Complete four units. One additional course from the WRI 125 series, or two courses (2 units each) from the WRI 131 series.","items":["WRI 105","WRI 112","WRI 122",{"type":"range","subject":"WRI","from":125,"to":125},{"type":"choose","count":2,"items":[{"type":"range","subject":"WRI","from":131,"to":131}]},"WRI 150"]}
+    ]}
+  ]}}
+ ]}
+]}
