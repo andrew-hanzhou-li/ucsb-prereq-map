@@ -106,7 +106,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1694 checks as of 2026-12-05, about 2 minutes
+python3 tests/test_site.py 8765          # 1760 checks as of 2026-12-05, about 2 minutes
 python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
