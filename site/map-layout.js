@@ -365,7 +365,8 @@ function boxInnerHtml(code) {
   let html = '<span class="line strong">' + (isDone(code) ? "✓ " : "") + escapeHtml(code) + "</span>" +
              '<span class="line title">' + escapeHtml(course.title || "") + "</span>";
   let tag = "";
-  if (course.status !== "active") tag = "not offered now";
+  if (isRetired(code)) tag = course.last_catalog ? "retired (last listed " + course.last_catalog + ")" : "retired";
+  else if (course.status !== "active") tag = "not offered now";
   else if (course.role === "choice" && partners[code]) tag = "or " + partners[code].join(" or ");
   if (tag) html += '<span class="line tag">' + escapeHtml(tag) + "</span>";
   const twin = onlineTwin(code);
@@ -380,6 +381,7 @@ function boxClasses(code) {
   const course = nodesById[code];
   const classes = ["box", "role-" + course.role];
   if (course.status !== "active") classes.push("inactive");
+  if (isRetired(code)) classes.push("retired");
   const progress = progressOf(code);
   if (progress) classes.push(progress);
   return classes.join(" ");

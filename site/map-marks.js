@@ -21,6 +21,23 @@ function toggleTaken(code) {
   if (selected) showDetails(selected);
 }
 
+// A retired course: the program names it, but the current catalog no longer
+// lists it (Riverside; last_catalog is the newest earlier catalog that did,
+// from old_catalogs.py). It's never planned, but a student who took it before
+// it was retired can mark it taken, and it counts.
+function isRetired(code) {
+  return !!(nodesById[code] && nodesById[code].retired);
+}
+
+function retiredNote(code) {
+  const last = nodesById[code].last_catalog;
+  return '<p class="retired-note"><span class="retired-flag">Retired</span> No longer offered: ' +
+         (last ? "the " + escapeHtml(last) + " catalog was the last to list it. "
+               : "the current catalog doesn't list it. ") +
+         "Took it before it was retired? Mark it taken and it counts. " +
+         "Took the course that replaced it? Mark that course instead.</p>";
+}
+
 function clearTaken() {
   taken = new Set();
   doneChanged();

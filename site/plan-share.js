@@ -124,6 +124,8 @@ planEl.area.addEventListener("click", function (event) {
     drawRequirements();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
+  } else if (target.dataset.planTaken) {
+    markRetiredTaken(target.dataset.planTaken);
   } else if (target.dataset.planShow) {
     const id = target.dataset.planShow;
     if ((plan.electives || []).some(e => e.id === id)) showElectiveSlot(id); else showPlanCourse(id);
@@ -143,6 +145,19 @@ planEl.area.addEventListener("click", function (event) {
   }
 });
 
+// "I took it" on a retired course: the same mark as the map's "I've taken
+// this course" box, so it counts toward the requirements.
+function markRetiredTaken(code) {
+  if (taken.has(code)) taken.delete(code); else taken.add(code);
+  // (Taken already: the place held for its substitute goes.)
+  if (taken.has(code)) delete plan.placed[code];
+  doneChanged();
+  saveTaken();
+  updateTakenStatus();
+  refreshPlan();
+  showPlanCourse(code);
+}
+
 // The panel's buttons, while the Plan view is open.
 el.panelBody.addEventListener("click", function (event) {
   if (currentView !== "plan") return;
@@ -157,6 +172,8 @@ el.panelBody.addEventListener("click", function (event) {
     removeSelected();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
+  } else if (target.dataset.planTaken) {
+    markRetiredTaken(target.dataset.planTaken);
   } else if (target.dataset.planFill) {
     // Fill an elective slot with an actual course, in the same quarter.
     const slot = plan.electives.find(e => e.id === planSelected);

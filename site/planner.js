@@ -418,7 +418,11 @@ function standingYear(code) {
 function placementYear(code) {
   const standing = standingYear(code);
   let year = standing ? standing.year : 1;
-  if (courseInfo(code).level === "upper") year = Math.max(year, 2);
+  // (A course the catalog no longer lists has no level: UC numbers 100-199
+  // are upper division.)
+  const number = parseInt((/\s(\d+)/.exec(code) || [])[1], 10);
+  const level = courseInfo(code).level || (number >= 100 && number < 200 ? "upper" : "");
+  if (level === "upper") year = Math.max(year, 2);
   return year;
 }
 

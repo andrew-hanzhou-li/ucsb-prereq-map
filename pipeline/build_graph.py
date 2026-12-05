@@ -87,7 +87,8 @@ CAMPUS_PATHS = {
     "ucsc": {"programs": os.path.join("data", "ucsc", "programs"), "prereqs": os.path.join("data", "ucsc", "prereqs.json"),
              "courses": os.path.join("data", "ucsc", "raw_courses.json"), "offering_overrides": None, "twins": True},
     "ucr": {"programs": os.path.join("data", "ucr", "programs"), "prereqs": os.path.join("data", "ucr", "prereqs.json"),
-            "courses": os.path.join("data", "ucr", "raw_courses.json"), "offering_overrides": None, "twins": True},
+            "courses": os.path.join("data", "ucr", "raw_courses.json"), "offering_overrides": None, "twins": True,
+            "old_courses": os.path.join("data", "ucr", "old_courses.json")},
     "uci": {"programs": os.path.join("data", "uci", "programs"), "prereqs": os.path.join("data", "uci", "prereqs.json"),
             "courses": os.path.join("data", "uci", "raw_courses.json"), "offering_overrides": None, "twins": True},
     "ucm": {"programs": os.path.join("data", "ucm", "programs"), "prereqs": os.path.join("data", "ucm", "prereqs.json"),
@@ -327,6 +328,8 @@ class ColumnFinder:
 
 QUARTER_ORDER = ["Fall", "Winter", "Spring", "Summer"]
 OFFERING_OVERRIDES = {}      # filled from offering_overrides.json in main()
+OLD_COURSES = {}            # retired courses from earlier catalogs (old_catalogs.py), filled in main()
+RETIRED_KNOWN = False       # True where old_courses.json exists: courses not in the catalog are retired
 
 
 def offered_for(code, info):
@@ -366,13 +369,16 @@ def build_major(major, prereqs, catalog):
     edges = []
     for code in sorted(set(major_courses) | outside, key=sort_key):
         info = catalog.get(code, {})
+        # A retired course (in an earlier catalog, not this one): what it was,
+        # so a student who took it can recognize it and mark it taken.
+        old = OLD_COURSES.get(code, {}) if not info else {}
         entry = prereqs.get(code, {})
         in_major = code in major_courses
         status = major_courses[code]["status"] if in_major else ("active" if info else "not_in_catalog")
         nodes.append({
             "id": code,
-            "title": info.get("title", ""),
-            "units": info.get("units", ""),
+            "title": info.get("title", old.get("title", "")),
+            "units": info.get("units", old.get("units", "")),
             "offered": offered_for(code, info),
             "level": info.get("level", ""),
             "status": status,
@@ -380,13 +386,17 @@ def build_major(major, prereqs, catalog):
             "role": major_courses[code]["role"] if in_major else "prerequisite",
             "groups": major_courses[code]["groups"] if in_major else [],
             "column": finder.of(code),
-            "prereq_text": info.get("prereq_text", ""),
+            "prereq_text": info.get("prereq_text", old.get("prereq_text", "")),
             "requires": entry.get("requires"),
             "ambiguous": entry.get("ambiguous", False),
-            "description": info.get("description", ""),
+            "description": info.get("description", old.get("description", "")),
             # Its page in the catalog, for campuses whose addresses can't be
             # built from the code alone (UCSD: one page per department).
             **({"url": info["url"]} if info.get("url") else {}),
+            **({"url": old["url"], "last_catalog": old["last_catalog"]} if old else {}),
+            # (Only where earlier catalogs were read: a course the program
+            # names that the current catalog doesn't list can't be taken now.)
+            **({"retired": True} if RETIRED_KNOWN and not info else {}),
         })
         edges.extend(make_edges(code, entry.get("requires")))
 
@@ -570,6 +580,11 @@ def main():
     if paths.get("twins"):
         for course in prereqs.values():
             course["requires"] = with_twins(course.get("requires"), catalog)
+    if paths.get("old_courses") and os.path.exists(paths["old_courses"]):
+        with open(paths["old_courses"], encoding="utf-8") as f:
+            OLD_COURSES.update({c["code"]: c for c in json.load(f)["courses"]})
+        global RETIRED_KNOWN
+        RETIRED_KNOWN = True
     if paths["offering_overrides"]:
         with open(paths["offering_overrides"], encoding="utf-8") as f:
             OFFERING_OVERRIDES.update(json.load(f)["courses"])

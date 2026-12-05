@@ -347,13 +347,64 @@ function autoFill(quiet) {
     repairOrder();
   }
   if (placed) repairOrder();
+  // Last, a place for the course that replaces each required course that
+  // can't be taken now (retired, or not in the current catalog).
+  const held = planSubstitutes();
+  if (held.length) repairOrder();
   pullLateCourses();
   if (!quiet) {
     // When nothing is left to plan, the campus's own cheer (campus.js).
     const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
-    say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + cheer);
+    const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
+      " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
+      " (dashed). Ask your department which course to take instead." : "";
+    say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + holds + cheer);
   }
   planChanged();
+}
+
+/*
+  A course the program names that can't be taken now: retired (no longer in
+  the catalog) or listed as inactive. A student who took it marks it taken.
+  Otherwise its department names a course to take in its place, so Auto-fill
+  holds a place in the plan for that course: the retired code, marked
+  "substitute" (isSubstitute) until the student marks it taken or moves it.
+*/
+function cannotTakeNow(code) {
+  const node = nodesById[code];
+  return !!node && (!!node.retired || node.status === "not_in_catalog" || node.status === "inactive");
+}
+
+function isSubstitute(code) {
+  return !!plan.placed[code] && !isDone(code) && cannotTakeNow(code);
+}
+
+// For each required part still short only because its course can't be taken
+// now, hold that course's place. Returns the codes held.
+function planSubstitutes() {
+  const held = [];
+  graph.major.sections.forEach(function (section, i) {
+    if (section.optional || section.requirement.optional) return;
+    (function visit(node, key) {
+      if (!node || node.optional || node.type === "text") return;
+      const met = () => { const p = progress(node, key); return p.have >= p.need; };
+      if (met()) return;
+      if (node.type === "course") {
+        if (node.code && !inPlanOrDone(node.code) && cannotTakeNow(node.code) && placeCourse(node.code)) {
+          plan.auto[node.code] = true;
+          held.push(node.code);
+        }
+        return;
+      }
+      // (A list, "choose 2", stops once it's met: it doesn't hold a place
+      // for every retired course it names.)
+      for (let j = 0; j < (node.items || []).length; j++) {
+        if (node.type !== "all" && met()) break;
+        visit(node.items[j], key + "." + j);
+      }
+    })(section.requirement, "s" + i);
+  });
+  return held;
 }
 
 /*

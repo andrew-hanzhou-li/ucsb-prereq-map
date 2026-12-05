@@ -44,15 +44,21 @@ function chipHtml(code) {
   const classes = ["chip"];
   if (problems.length) classes.push("warn");
   if (code === planSelected) classes.push("selected");
+  // A place held for the course that replaces a retired one (planSubstitutes).
+  const substitute = isSubstitute(code);
+  if (substitute) classes.push("substitute");
   // A faint "?" when nobody says which quarters it's offered (assumed F/W/S).
   const assumed = !courseInfo(code).offered.length && !plan.grades[code];
   if (assumed) classes.push("assumed");
-  const hover = problems.length ? "Needs first: " + problems.join("; ")
+  const hover = substitute ? "Not in the current catalog: this place is for the course your department names instead"
+              : problems.length ? "Needs first: " + problems.join("; ")
               : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
-         '<span class="chip-code">' + (problems.length ? "! " : "") + escapeHtml(code) + (assumed ? '<span class="chip-assumed">?</span>' : "") + "</span>" +
+         '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
+         (assumed && !substitute ? '<span class="chip-assumed">?</span>' : "") +
+         (substitute ? ' <span class="chip-sub">place held</span>' : "") + "</span>" +
          '<span class="chip-units">' + (plan.grades[code] ? '<span class="chip-grade">' + escapeHtml(plan.grades[code]) + "</span> " : "") +
          unitsOf(code) + "</span></button>";
 }
@@ -89,7 +95,20 @@ function showPlanCourse(code) {
   } else {
     html += '<p class="facts">' + unitsOf(code) + " units</p>";
   }
-  html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+  if (isRetired(code)) {
+    html += retiredNote(code);
+  } else if (cannotTakeNow(code)) {
+    html += '<p class="retired-note"><span class="retired-flag">Not in the catalog</span> ' +
+            "The program names it, but the current catalog doesn't list it: it may be retired, or new and not listed yet. " +
+            "Took it already? Mark it taken and it counts.</p>";
+  } else {
+    html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+  }
+  if (isSubstitute(code)) {
+    html += '<p class="substitute-note"><strong>A place held.</strong> The program names this course, so the plan keeps ' +
+            "its place. Ask your department or advisor which course to take instead (or whether this one is offered), " +
+            "then add that course here and remove this one.</p>";
+  }
 
   if (isDone(code)) {
     html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
@@ -108,11 +127,16 @@ function showPlanCourse(code) {
     }
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-move="-1">earlier</button> · ' +
             '<button type="button" class="text-button" data-plan-move="1">later</button> · ' +
-            '<button type="button" class="text-button" data-plan-remove>remove from plan</button></p>';
+            '<button type="button" class="text-button" data-plan-remove>remove from plan</button>' +
+            (cannotTakeNow(code) ? ' · <button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) +
+                                   '">I took this course</button>' : "") + "</p>";
+  } else if (isRetired(code)) {
+    html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
+            (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
   } else if (!isDone(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add to plan</button></p>';
   }
-  html += "<p>" + catalogLinkFor(code, info.url) + "</p>";
+  html += "<p>" + catalogLinkFor(code, info.url, (nodesById[code] || {}).last_catalog) + "</p>";
   if (typeof gradeHtml === "function") html += gradeHtml(code);
   setPanel(html, code + "  " + (info.title || ""));
   openSheet();

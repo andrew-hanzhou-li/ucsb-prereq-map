@@ -12,7 +12,7 @@ To run only some parts, name them after the port (the full run takes about
 2 minutes; "majors" takes about 1):
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
-ap, single (9).
+ap, substitutes, single (9).
 
 What it checks:
   1. The front page lists every major and minor, and hides the empty panel.
@@ -770,6 +770,25 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes Applied Mathematics (Chemistry option); the Natural Sciences sequence shares its courses", got and all(got), got)
+    # A retired course (the program names it; the current catalog doesn't
+    # list it): never planned, marked "Retired" with the last catalog that
+    # listed it, and a student who took it can mark it taken, and it counts.
+    ucr_open("sociology-b-a")
+    got = ucsd.evaluate("""() => { taken.clear(); doneChanged(); plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true); refreshPlan();
+        const n = nodesById['SOC 003'];
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement, 's0'));
+        return [isRetired('SOC 003'), n.last_catalog || '', n.title, !!plan.placed['SOC 003'], p.have >= p.need]; }""")
+    check("ucr: SOC 003 is retired (last listed 2024-25, with its old title) and Auto-fill doesn't plan it",
+          got[0] and got[1] >= "2024-25" and got[2] == "Theoretical Perspectives in Sociology" and not got[3] and not got[4], got)
+    ucsd.click('#plan-reqs [data-plan-taken="SOC 003"]')
+    ucsd.wait_for_timeout(200)
+    got = ucsd.evaluate("""() => { const p = withAllocation(() => progress(graph.major.sections[0].requirement, 's0'));
+        return [taken.has('SOC 003'), p.have >= p.need]; }""")
+    panel = ucsd.inner_text("#panel-body")
+    check("ucr: \"I took it\" on retired SOC 003 marks it taken and completes the lower-division section", got == [True, True], got)
+    check("ucr: the retired course's panel says Retired and links to the old catalog",
+          "RETIRED" in panel.upper() and "the last one that listed it" in panel and "add to plan" not in panel, panel[:300])
+    ucsd.evaluate("taken.clear(); doneChanged(); saveTaken()")
     ucsd.evaluate("localStorage.removeItem('prereq.ucr.plan')")
 
     # UC Irvine: codes with "&" and spaces (I&C SCI 46), lectures and labs
@@ -965,6 +984,32 @@ def check_ap_charts(p):
               bool(exam) and page.evaluate("c => !!creditFor(c)", code), exam)
         page.evaluate("e => { delete credit.ap[e]; creditChanged(); }", exam)
     check("AP charts: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
+def check_substitutes(p):
+    """14. A required course the current catalog doesn't list: Auto-fill holds
+    its place, marked (planner.js, planSubstitutes); "I took this course"
+    counts it and frees the place."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    for campus, stem, code in [("ucd", "geology-bs", "GEL 060"), ("ucr", "sociology-b-a", "SOC 003"),
+                               ("ucm", "aerospace-engineering-b-s", "AE 001")]:
+        page.goto(SITE + "#" + campus + "/plan/" + stem)
+        page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+        page.evaluate("plan.placed = {}; plan.electives = []; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true);")
+        check("substitutes %s: Auto-fill holds a place for %s" % (campus, code),
+              page.evaluate("c => isSubstitute(c)", code))
+        check("substitutes %s: every requirement is planned" % campus, page.evaluate("everyRequirementPlanned()"))
+        check("substitutes %s: the place is marked in the grid" % campus,
+              page.locator('#plan-grid .chip.substitute[data-plan-show="%s"]' % code).count() == 1)
+        page.click('#plan-grid [data-plan-show="%s"]' % code)
+        check("substitutes %s: the panel says the place is held" % campus, page.locator(".substitute-note").count() == 1)
+        page.click('#panel [data-plan-taken="%s"]' % code)
+        check("substitutes %s: 'I took this course' counts it and frees the place" % campus,
+              page.evaluate("c => isDone(c) && !plan.placed[c]", code))
+        page.evaluate("c => { taken.delete(c); doneChanged(); saveTaken(); }", code)
+    check("substitutes: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
 
@@ -1996,6 +2041,7 @@ PARTS = {
     "readers": check_transcript_readers,
     "themes": check_themes,
     "ap": check_ap_charts,
+    "substitutes": check_substitutes,
     "single": part_single_file,
 }
 

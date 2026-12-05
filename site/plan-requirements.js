@@ -396,8 +396,18 @@ function slotsAllowed(sectionName) {
 function requirementCourse(code) {
   const info = courseInfo(code);
   let state = '<button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add</button>';
-  if (isDone(code)) state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>";
-  else if (plan.placed[code]) state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>";
+  // (A retired course can't be planned; a student who took it marks it taken.)
+  if (isRetired(code) && !isDone(code)) {
+    state = '<span class="req-retired">retired</span> <button type="button" class="text-button" data-plan-taken="' +
+            escapeHtml(code) + '">I took it</button>';
+  }
+  if (isDone(code)) {
+    state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>" +
+            (isRetired(code) ? ' <span class="req-retired">retired</span>' : "");
+  } else if (plan.placed[code]) {
+    state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>" +
+            (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "");
+  }
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
          escapeHtml(code) + "</button></span> " + state;
