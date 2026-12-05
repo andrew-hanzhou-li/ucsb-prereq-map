@@ -1,0 +1,91 @@
+{
+ "campus": "uci",
+ "source": "https://catalogue.uci.edu/informationforadmittedstudents/requirementsforabachelorsdegree",
+ "checked": "2026-12-05",
+ "note": "The catalogue page refused automated reading, so the counts are from UCI's registrar glossary and a UCI School of the Arts GE sheet; check them against the catalogue. Category VII and VIII courses may also count for another category; a course approved for both Va and Vb counts for one of them. Category V needs three courses: at least one Va and one Vb.",
+ "systems": [
+  {
+   "id": "uci-ge",
+   "name": "UC Irvine general education",
+   "match": {},
+   "source": "https://catalogue.uci.edu/informationforadmittedstudents/requirementsforabachelorsdegree",
+   "groups": [
+    {
+     "name": "Foundations of knowledge",
+     "exclusive": true,
+     "areas": [
+      {
+       "key": "Ia",
+       "name": "Ia: Lower-division writing",
+       "count": 2,
+       "early": true
+      },
+      {
+       "key": "Ib",
+       "name": "Ib: Upper-division writing",
+       "count": 1
+      },
+      {
+       "key": "II",
+       "name": "II: Science and technology",
+       "count": 3
+      },
+      {
+       "key": "III",
+       "name": "III: Social and behavioral sciences",
+       "count": 3
+      },
+      {
+       "key": "IV",
+       "name": "IV: Arts and humanities",
+       "count": 3
+      },
+      {
+       "key": "Va",
+       "name": "Va: Quantitative literacy",
+       "count": 1,
+       "note": "Category V needs three courses: one Va, one Vb, and one more from either."
+      },
+      {
+       "key": "Vb",
+       "name": "Vb: Formal reasoning",
+       "count": 1
+      },
+      {
+       "key": "V3",
+       "name": "V: third course from Va or Vb",
+       "count": 1,
+       "tags": [
+        "Va",
+        "Vb"
+       ]
+      },
+      {
+       "key": "VI",
+       "name": "VI: Language other than English",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "name": "Multicultural and international",
+     "exclusive": false,
+     "areas": [
+      {
+       "key": "VII",
+       "name": "VII: Multicultural studies",
+       "count": 1,
+       "note": "May also satisfy another GE category."
+      },
+      {
+       "key": "VIII",
+       "name": "VIII: International/global issues",
+       "count": 1,
+       "note": "May also satisfy another GE category."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

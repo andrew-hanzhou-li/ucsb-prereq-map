@@ -17,6 +17,8 @@
       writing course. Click a slot to choose its course from the list.
 
   Counting:
+    - An area counts courses ("count"), or units ("units": Davis's topical
+      breadth, 12 units of Arts and Humanities); a GE slot is 4 units.
     - In an "exclusive" group (UCSB's general subject areas) a course counts
       toward one area only. Courses with one area go first, then the rest,
       each to the area that still needs the most.
@@ -96,15 +98,10 @@ function geCourseInfo(code) {
   return row ? { title: row[1], units: row[2] || "4", offered: row[3] || [] } : null;
 }
 
-// "ge.E+WRT" -> { general: "E", specials: ["WRT"] } (general: null when the
-// slot is for a special subject alone).
-function geSlotParts(key, system) {
-  const parts = key.slice(3).split("+");
-  const general = new Set();
-  for (const group of system.groups) {
-    if (group.exclusive) group.areas.forEach(a => general.add(a.key));
-  }
-  return { general: general.has(parts[0]) ? parts[0] : null, specials: parts.filter(p => !general.has(p)) };
+// "ge.E+WRT" -> ["E", "WRT"]: the areas a slot's course counts for, at most
+// one from each group where a course counts once ("exclusive").
+function geSlotKeys(key) {
+  return key.slice(3).split("+").filter(Boolean);
 }
 
 function isGeSlot(e) {
@@ -130,8 +127,7 @@ function geShortName(system, key) {
 function geSlotTitle(key) {
   const system = geReady() && geSystem();
   if (!system) return "GE course";
-  const parts = geSlotParts(key, system);
-  return "GE: " + [parts.general].concat(parts.specials).filter(Boolean).map(k => geShortName(system, k)).join(", ");
+  return "GE: " + geSlotKeys(key).map(k => geShortName(system, k)).join(", ");
 }
 
 // ---------------------------------------------------------------------------
@@ -157,21 +153,31 @@ function geCountedCourses() {
   Each area's progress: { key: { have, done, need, courses: [codes], slots } }.
   `have` counts courses done or planned and GE slots.
 */
+// How much a course (or a slot, code null) adds to an area: 1, or its units.
+function geWeight(area, code) {
+  return area.units ? (code ? unitsOf(code) : ELECTIVE_UNITS) : 1;
+}
+
 function geProgress(system) {
   const result = {};
   const courses = geCountedCourses();
-  const slots = (plan.electives || []).filter(isGeSlot).map(e => geSlotParts(e.key, system));
+  const slots = (plan.electives || []).filter(isGeSlot).map(e => geSlotKeys(e.key));
   for (const group of system.groups) {
-    for (const area of group.areas) result[area.key] = { have: 0, done: 0, need: area.count, courses: [], slots: 0 };
+    for (const area of group.areas) {
+      result[area.key] = { have: 0, done: 0, need: area.units || area.count, units: Boolean(area.units), courses: [], slots: 0 };
+    }
     if (group.exclusive) {
-      for (const s of slots) {
-        if (s.general && result[s.general]) {
-          result[s.general].have += 1;
-          result[s.general].slots += 1;
+      for (const keys of slots) {
+        const area = group.areas.find(a => keys.includes(a.key));
+        if (area) {
+          result[area.key].have += geWeight(area, null);
+          result[area.key].slots += 1;
         }
       }
       const keys = group.areas.map(a => a.key);
-      const eligible = code => geAreasOf(code).filter(k => keys.includes(k));
+      const byKey = Object.fromEntries(group.areas.map(a => [a.key, a]));
+      // (An area's tags: "V" takes Va or Vb courses.)
+      const eligible = code => keys.filter(k => geAreasOf(code).some(t => geTags(byKey[k]).includes(t)));
       // Courses with fewer areas first; each to the area still needing the most.
       const list = courses.filter(code => eligible(code).length)
         .sort((a, b) => eligible(a).length - eligible(b).length);
@@ -182,8 +188,8 @@ function geProgress(system) {
           if (room > 0 && (!best || room > result[best].need - result[best].have)) best = k;
         }
         if (!best) continue;
-        result[best].have += 1;
-        if (isDone(code)) result[best].done += 1;
+        result[best].have += geWeight(byKey[best], code);
+        if (isDone(code)) result[best].done += geWeight(byKey[best], code);
         result[best].courses.push(code);
       }
     } else {
@@ -192,14 +198,14 @@ function geProgress(system) {
         const r = result[area.key];
         for (const code of courses) {
           if (geAreasOf(code).some(k => tags.includes(k))) {
-            r.have += 1;
-            if (isDone(code)) r.done += 1;
+            r.have += geWeight(area, code);
+            if (isDone(code)) r.done += geWeight(area, code);
             r.courses.push(code);
           }
         }
-        for (const s of slots) {
-          if ((s.general && tags.includes(s.general)) || s.specials.some(k => k === area.key || tags.includes(k))) {
-            r.have += 1;
+        for (const keys of slots) {
+          if (keys.some(k => k === area.key || tags.includes(k))) {
+            r.have += geWeight(area, null);
             r.slots += 1;
           }
         }
@@ -209,14 +215,15 @@ function geProgress(system) {
   return result;
 }
 
+// Areas met, of all areas (some count courses, some units).
 function geTotals(system, progressByArea) {
   let have = 0, done = 0, need = 0;
   for (const group of system.groups) {
     for (const area of group.areas) {
       const p = progressByArea[area.key];
-      have += Math.min(p.have, p.need);
-      done += Math.min(p.done, p.need);
-      need += p.need;
+      if (p.have >= p.need) have += 1;
+      if (p.done >= p.need) done += 1;
+      need += 1;
     }
   }
   return { have: have, done: done, need: need };
@@ -249,6 +256,7 @@ function geArea() {
         ? ' <button type="button" class="text-button" data-ge-area="' + escapeHtml(area.key) + '">choose</button>' : "";
       body += '<li class="ge-area"><span class="ge-name">' + escapeHtml(area.name) + "</span> " +
               progressHtml({ have: Math.min(r.have, r.need), done: Math.min(r.done, r.need), need: r.need }) +
+              (r.units && r.have < r.need ? ' <span class="note">units</span>' : "") +
               (shown ? " " + shown : "") + slotWord + short +
               (area.note ? '<span class="note ge-note">' + escapeHtml(area.note) + "</span>" : "") + "</li>";
     }
@@ -265,18 +273,16 @@ function geArea() {
 // Choosing a course
 // ---------------------------------------------------------------------------
 
-// GE courses that fit a slot or area, not yet done or planned, by code.
-function geChoices(general, specials, system) {
+// GE courses that count for every area in `keys`, not yet done or planned, by code.
+function geChoices(keys, system) {
   const data = geReady();
-  const specialTags = specials.map(k => {
+  const wanted = keys.map(k => {
     const area = geAreaByKey(system, k);
     return area ? geTags(area) : [k];
   });
   return Object.keys(data.courses).filter(code => {
     const areas = data.courses[code][0];
-    if (general && !areas.includes(general)) return false;
-    if (!specialTags.every(tags => areas.some(k => tags.includes(k)))) return false;
-    return !inPlanOrDone(code);
+    return wanted.every(tags => areas.some(k => tags.includes(k))) && !inPlanOrDone(code);
   }).sort(bySortKey);
 }
 
@@ -294,10 +300,9 @@ function geChoiceList(codes, attribute) {
 function geSlotHtml(slot) {
   const system = geReady() && geSystem();
   if (!system) return '<p class="note">The GE course list is still loading.</p>';
-  const parts = geSlotParts(slot.key, system);
-  return "<p>Choose a course that counts for " + escapeHtml([parts.general].concat(parts.specials).filter(Boolean)
-           .map(k => geShortName(system, k)).join(" and ")) + ":</p>" +
-         geChoiceList(geChoices(parts.general, parts.specials, system), "data-plan-fill");
+  const keys = geSlotKeys(slot.key);
+  return "<p>Choose a course that counts for " + escapeHtml(keys.map(k => geShortName(system, k)).join(" and ")) + ":</p>" +
+         geChoiceList(geChoices(keys, system), "data-plan-fill");
 }
 
 // The panel for an area still short ("choose" in the fold).
@@ -306,12 +311,11 @@ function showGeArea(key) {
   const area = geAreaByKey(system, key);
   if (!area) return;
   planSelected = null;
-  const general = system.groups.some(g => g.exclusive && g.areas.includes(area));
   let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
   html += "<h2>" + escapeHtml(area.name) + "</h2>";
   if (area.note) html += '<p class="note">' + escapeHtml(area.note) + "</p>";
   html += "<p>Add a course to the plan: it goes in the first " + TERM_WORD + " with room.</p>";
-  html += geChoiceList(geChoices(general ? key : null, general ? [] : [key], system), "data-ge-add");
+  html += geChoiceList(geChoices([key], system), "data-ge-add");
   setPanel(html, area.name);
   openSheet();
 }
@@ -321,9 +325,12 @@ function showGeArea(key) {
 // ---------------------------------------------------------------------------
 
 /*
-  GE slots for every area still short, after the major is planned. A special
-  subject rides on a general-area slot when a course has both (a writing
-  course in Area E), so the plan doesn't take more courses than it needs.
+  GE slots for every area still short, after the major is planned. The
+  first group's areas get a slot each; an area of another group rides on
+  one of those when a course has both (a writing course in Area E; at Davis
+  a World Cultures course in Arts and Humanities), so the plan doesn't take
+  more courses than it needs. Areas marked "early" (first-year writing) go
+  in the first terms with room, in order.
   Returns how many slots were added, and how many didn't fit.
 */
 function planGeSlots() {
@@ -331,51 +338,56 @@ function planGeSlots() {
   if (!data || plan.firstYear === 3 || (plan.ge && plan.ge.off) || onlyDepartmentMaps()) return { added: 0, left: 0 };
   const system = geSystem();
   const p = geProgress(system);
+  const primary = system.groups.find(g => g.exclusive) || system.groups[0];
   const pending = [];
-  for (const group of system.groups) {
-    if (!group.exclusive) continue;
-    for (const area of group.areas) {
-      for (let i = p[area.key].have; i < area.count; i++) pending.push({ general: area.key, specials: [], covers: new Set() });
-    }
+  for (const area of primary.areas) {
+    for (let i = 0; i < geSlotsNeeded(area, p[area.key]); i++) pending.push({ keys: [area.key], early: Boolean(area.early) });
   }
   for (const group of system.groups) {
-    if (group.exclusive) continue;
+    if (group === primary) continue;
+    const groupKeys = new Set(group.areas.map(a => a.key));
     for (const area of group.areas) {
       const tags = geTags(area);
-      for (let i = p[area.key].have; i < area.count; i++) {
+      for (let i = 0; i < geSlotsNeeded(area, p[area.key]); i++) {
         // A slot that counts already (an Area A1 slot is a writing course), else one
         // that can take a course with both, else a slot of its own.
-        let slot = pending.find(s => !s.covers.has(area.key) && tags.includes(s.general));
+        const free = s => !s.keys.includes(area.key) && !(s.covers || []).includes(area.key);
+        let slot = group.exclusive ? null : pending.find(s => free(s) && s.keys.some(k => tags.includes(k)));
         if (!slot) {
-          slot = pending.filter(s => !s.covers.has(area.key) && s.general &&
-                                     geChoices(s.general, s.specials.concat([area.key]), system).length)
-            .sort((a, b) => a.specials.length - b.specials.length)[0];
-          if (slot) slot.specials.push(area.key);
+          slot = pending.filter(s => free(s) && !(group.exclusive && s.keys.some(k => groupKeys.has(k))) &&
+                                     geChoices(s.keys.concat([area.key]), system).length)
+            .sort((a, b) => a.keys.length - b.keys.length)[0];
+          if (slot) slot.keys.push(area.key);
         }
-        if (!slot) {
-          slot = { general: null, specials: [area.key], covers: new Set() };
-          pending.push(slot);
+        if (slot) {
+          slot.covers = (slot.covers || []).concat([area.key]);
+        } else {
+          pending.push({ keys: [area.key], early: Boolean(area.early) });
         }
-        slot.covers.add(area.key);
       }
     }
   }
   let added = 0;
   let after = -1;          // (Area A2 comes after A1.)
   for (const s of pending) {
-    const writing = /^A\d/.test(s.general || "");
-    const slot = addGeSlot("ge." + [s.general].concat(s.specials).filter(Boolean).join("+"), writing, after);
+    const slot = addGeSlot("ge." + s.keys.join("+"), s.early, after);
     if (slot) {
       added += 1;
-      if (writing) after = slotIndex(slot);
+      if (s.early) after = slotIndex(slot);
     }
   }
   return { added: added, left: pending.length - added };
 }
 
+// Slots an area still needs: one per course, or per 4 units.
+function geSlotsNeeded(area, r) {
+  const short = Math.max(0, r.need - r.have);
+  return area.units ? Math.ceil(short / ELECTIVE_UNITS) : short;
+}
+
 // A GE slot goes in the regular term with the fewest units (the earliest of
-// those that tie), from the first open term on; a writing slot (Area A) in
-// the first term with room, after `after`. No year is added for it.
+// those that tie), from the first open term on; an early one (first-year
+// writing) in the first term with room, after `after`. No year is added for it.
 // Returns the term, or null.
 function addGeSlot(key, earliest, after) {
   plan.electives = plan.electives || [];

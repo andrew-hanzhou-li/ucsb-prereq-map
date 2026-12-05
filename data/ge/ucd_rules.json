@@ -1,0 +1,114 @@
+{
+ "campus": "ucd",
+ "source": "https://lettersandscience.ucdavis.edu/sites/g/files/dgvnsk10716/files/inline-files/GE3%20Degree%20Requirements%20Self%20Check%20form%20%28rev.5-2022%29.pdf",
+ "checked": "2026-12-05",
+ "note": "From the UC Davis College of Letters and Science self-check form (2022; the catalog GE page refused fetching). Davis counts units: each area has 'units' from the page, and 'count' is courses at 4 units per course, rounded up (3-unit areas count 1). A course counts toward one Topical Breadth area and one Core Literacy area, but a College English Composition course counts toward nothing else. The 16 more units bring topical breadth to its 52. College English Composition (8 units) has no course tag and is not counted here.",
+ "systems": [
+  {
+   "id": "ucd-ge",
+   "name": "UC Davis general education",
+   "match": {},
+   "source": "https://lettersandscience.ucdavis.edu/sites/g/files/dgvnsk10716/files/inline-files/GE3%20Degree%20Requirements%20Self%20Check%20form%20%28rev.5-2022%29.pdf",
+   "groups": [
+    {
+     "name": "Topical breadth (52 units; 12-20 per area)",
+     "exclusive": true,
+     "areas": [
+      {
+       "key": "AH",
+       "name": "AH: Arts and Humanities",
+       "count": 3,
+       "units": 12,
+       "note": "12-20 units."
+      },
+      {
+       "key": "SE",
+       "name": "SE: Science and Engineering",
+       "count": 3,
+       "units": 12,
+       "note": "12-20 units."
+      },
+      {
+       "key": "SS",
+       "name": "SS: Social Sciences",
+       "count": 3,
+       "units": 12,
+       "note": "12-20 units. Total of the three areas: 52 units."
+      },
+      {
+       "key": "TB",
+       "tags": [
+        "AH",
+        "SE",
+        "SS"
+       ],
+       "name": "Topical breadth: 16 more units from AH, SE or SS",
+       "count": 4,
+       "units": 16,
+       "note": "52 units in all, no more than 20 in one area (not checked here)."
+      }
+     ]
+    },
+    {
+     "name": "Core literacies",
+     "exclusive": true,
+     "areas": [
+      {
+       "key": "WE",
+       "name": "WE: Writing Experience",
+       "count": 2,
+       "units": 6
+      },
+      {
+       "key": "OL",
+       "name": "OL: Oral Literacy (or additional WE)",
+       "count": 1,
+       "units": 3,
+       "tags": [
+        "OL",
+        "WE"
+       ],
+       "note": "3 units of OL or extra WE; WE courses count here only after the 6 WE units."
+      },
+      {
+       "key": "VL",
+       "name": "VL: Visual Literacy",
+       "count": 1,
+       "units": 3
+      },
+      {
+       "key": "ACGH",
+       "name": "ACGH: American Cultures, Governance and History",
+       "count": 1,
+       "units": 3
+      },
+      {
+       "key": "DD",
+       "name": "DD: Domestic Diversity",
+       "count": 1,
+       "units": 3
+      },
+      {
+       "key": "WC",
+       "name": "WC: World Cultures",
+       "count": 1,
+       "units": 3
+      },
+      {
+       "key": "QL",
+       "name": "QL: Quantitative Literacy",
+       "count": 1,
+       "units": 3
+      },
+      {
+       "key": "SL",
+       "name": "SL: Scientific Literacy",
+       "count": 1,
+       "units": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
