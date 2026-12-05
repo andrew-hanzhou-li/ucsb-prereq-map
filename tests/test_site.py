@@ -960,6 +960,32 @@ def check_transcript_readers(p):
     browser.close()
 
 
+def check_substitutes(p):
+    """14. A required course the current catalog doesn't list: Auto-fill holds
+    its place, marked (planner.js, planSubstitutes); "I took this course"
+    counts it and frees the place."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    for campus, stem, code in [("ucd", "geology-bs", "GEL 060"), ("ucr", "sociology-b-a", "SOC 003"),
+                               ("ucm", "aerospace-engineering-b-s", "AE 001")]:
+        page.goto(SITE + "#" + campus + "/plan/" + stem)
+        page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+        page.evaluate("plan.placed = {}; plan.electives = []; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true);")
+        check("substitutes %s: Auto-fill holds a place for %s" % (campus, code),
+              page.evaluate("c => isSubstitute(c)", code))
+        check("substitutes %s: every requirement is planned" % campus, page.evaluate("everyRequirementPlanned()"))
+        check("substitutes %s: the place is marked in the grid" % campus,
+              page.locator('#plan-grid .chip.substitute[data-plan-show="%s"]' % code).count() == 1)
+        page.click('#plan-grid [data-plan-show="%s"]' % code)
+        check("substitutes %s: the panel says the place is held" % campus, page.locator(".substitute-note").count() == 1)
+        page.click('#panel [data-plan-taken="%s"]' % code)
+        check("substitutes %s: 'I took this course' counts it and frees the place" % campus,
+              page.evaluate("c => isDone(c) && !plan.placed[c]", code))
+        page.evaluate("c => { taken.delete(c); doneChanged(); saveTaken(); }", code)
+    check("substitutes: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
 def check_themes(p):
     """12. Campus themes (campus.js, CAMPUS_THEMES): each campus's own blue
     and gold once it's opened, its team name and cheer; a plain campus list."""
@@ -1906,6 +1932,7 @@ def main():
         check_campuses(p)
         check_transcript_readers(p)
         check_themes(p)
+        check_substitutes(p)
 
         # 9. The single file, opened from the disk
         if not SINGLE_FILE.exists():

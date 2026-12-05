@@ -574,6 +574,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .retired-note { padding: 8px 10px; border-left: 3px solid var(--ink); background: #f3f3f4; }
 .box.retired .tag { color: var(--ink); font-style: italic; }
 .req-retired { color: var(--muted); font-style: italic; }
+/* A place held for the course that replaces a retired one (planner.js,
+   planSubstitutes): dashed, so it reads as a placeholder, not a course. */
+.chip.substitute { border-style: dashed; background: transparent; }
+.chip-sub { font-size: 0.7rem; font-weight: 600; font-style: italic; text-transform: none; color: var(--muted); }
+.substitute-note { padding: 8px 10px; border: 1px dashed var(--ink); }
 
 .panel details { margin-top: 12px; }
 .panel summary { cursor: pointer; color: var(--muted); }

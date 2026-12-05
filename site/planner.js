@@ -414,7 +414,11 @@ function standingYear(code) {
 function placementYear(code) {
   const standing = standingYear(code);
   let year = standing ? standing.year : 1;
-  if (courseInfo(code).level === "upper") year = Math.max(year, 2);
+  // (A course the catalog no longer lists has no level: UC numbers 100-199
+  // are upper division.)
+  const number = parseInt((/\s(\d+)/.exec(code) || [])[1], 10);
+  const level = courseInfo(code).level || (number >= 100 && number < 200 ? "upper" : "");
+  if (level === "upper") year = Math.max(year, 2);
   return year;
 }
 
@@ -903,7 +907,10 @@ function requirementCourse(code) {
   if (isDone(code)) {
     state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>" +
             (isRetired(code) ? ' <span class="req-retired">retired</span>' : "");
-  } else if (plan.placed[code]) state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>";
+  } else if (plan.placed[code]) {
+    state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>" +
+            (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "");
+  }
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
          escapeHtml(code) + "</button></span> " + state;
@@ -1067,15 +1074,21 @@ function chipHtml(code) {
   const classes = ["chip"];
   if (problems.length) classes.push("warn");
   if (code === planSelected) classes.push("selected");
+  // A place held for the course that replaces a retired one (planSubstitutes).
+  const substitute = isSubstitute(code);
+  if (substitute) classes.push("substitute");
   // A faint "?" when nobody says which quarters it's offered (assumed F/W/S).
   const assumed = !courseInfo(code).offered.length && !plan.grades[code];
   if (assumed) classes.push("assumed");
-  const hover = problems.length ? "Needs first: " + problems.join("; ")
+  const hover = substitute ? "Not in the current catalog: this place is for the course your department names instead"
+              : problems.length ? "Needs first: " + problems.join("; ")
               : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
-         '<span class="chip-code">' + (problems.length ? "! " : "") + escapeHtml(code) + (assumed ? '<span class="chip-assumed">?</span>' : "") + "</span>" +
+         '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
+         (assumed && !substitute ? '<span class="chip-assumed">?</span>' : "") +
+         (substitute ? ' <span class="chip-sub">substitute</span>' : "") + "</span>" +
          '<span class="chip-units">' + (plan.grades[code] ? '<span class="chip-grade">' + escapeHtml(plan.grades[code]) + "</span> " : "") +
          unitsOf(code) + "</span></button>";
 }
@@ -1114,8 +1127,17 @@ function showPlanCourse(code) {
   }
   if (isRetired(code)) {
     html += retiredNote(code);
+  } else if (cannotTakeNow(code)) {
+    html += '<p class="retired-note"><span class="retired-flag">Not in the catalog</span> ' +
+            "The program names it, but the current catalog doesn't list it: it may be retired, or new and not listed yet. " +
+            "Took it already? Mark it taken and it counts.</p>";
   } else {
     html += '<p class="facts">Usually offered: ' + escapeHtml(offeredText(code)) + "</p>";
+  }
+  if (isSubstitute(code)) {
+    html += '<p class="substitute-note"><strong>A place held.</strong> The program names this course, so the plan keeps ' +
+            "its place. Ask your department or advisor which course to take instead (or whether this one is offered), " +
+            "then add that course here and remove this one.</p>";
   }
 
   if (isDone(code)) {
@@ -1135,7 +1157,9 @@ function showPlanCourse(code) {
     }
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-move="-1">earlier</button> · ' +
             '<button type="button" class="text-button" data-plan-move="1">later</button> · ' +
-            '<button type="button" class="text-button" data-plan-remove>remove from plan</button></p>';
+            '<button type="button" class="text-button" data-plan-remove>remove from plan</button>' +
+            (cannotTakeNow(code) ? ' · <button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) +
+                                   '">I took this course</button>' : "") + "</p>";
   } else if (isRetired(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
             (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
@@ -1689,13 +1713,64 @@ function autoFill(quiet) {
     repairOrder();
   }
   if (placed) repairOrder();
+  // Last, a place for the course that replaces each required course that
+  // can't be taken now (retired, or not in the current catalog).
+  const held = planSubstitutes();
+  if (held.length) repairOrder();
   pullLateCourses();
   if (!quiet) {
     // When nothing is left to plan, the campus's own cheer (campus.js).
     const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
-    say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + cheer);
+    const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
+      " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
+      " (dashed). Ask your department which course to take instead." : "";
+    say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + holds + cheer);
   }
   planChanged();
+}
+
+/*
+  A course the program names that can't be taken now: retired (no longer in
+  the catalog) or listed as inactive. A student who took it marks it taken.
+  Otherwise its department names a course to take in its place, so Auto-fill
+  holds a place in the plan for that course: the retired code, marked
+  "substitute" (isSubstitute) until the student marks it taken or moves it.
+*/
+function cannotTakeNow(code) {
+  const node = nodesById[code];
+  return !!node && (!!node.retired || node.status === "not_in_catalog" || node.status === "inactive");
+}
+
+function isSubstitute(code) {
+  return !!plan.placed[code] && !isDone(code) && cannotTakeNow(code);
+}
+
+// For each required part still short only because its course can't be taken
+// now, hold that course's place. Returns the codes held.
+function planSubstitutes() {
+  const held = [];
+  graph.major.sections.forEach(function (section, i) {
+    if (section.optional || section.requirement.optional) return;
+    (function visit(node, key) {
+      if (!node || node.optional || node.type === "text") return;
+      const met = () => { const p = progress(node, key); return p.have >= p.need; };
+      if (met()) return;
+      if (node.type === "course") {
+        if (node.code && !inPlanOrDone(node.code) && cannotTakeNow(node.code) && placeCourse(node.code)) {
+          plan.auto[node.code] = true;
+          held.push(node.code);
+        }
+        return;
+      }
+      // (A list, "choose 2", stops once it's met: it doesn't hold a place
+      // for every retired course it names.)
+      for (let j = 0; j < (node.items || []).length; j++) {
+        if (node.type !== "all" && met()) break;
+        visit(node.items[j], key + "." + j);
+      }
+    })(section.requirement, "s" + i);
+  });
+  return held;
 }
 
 /*
@@ -2273,6 +2348,8 @@ planEl.area.addEventListener("click", function (event) {
 // this course" box, so it counts toward the requirements.
 function markRetiredTaken(code) {
   if (taken.has(code)) taken.delete(code); else taken.add(code);
+  // (Taken already: the place held for its substitute goes.)
+  if (taken.has(code)) delete plan.placed[code];
   doneChanged();
   saveTaken();
   updateTakenStatus();
