@@ -237,11 +237,7 @@ function inPlanOrDone(code) {
 // Courses in `skip` (options of a list Auto-fill chose against) are never
 // added there, so they add nothing.
 function addedCost(node, seen, depth, skip) {
-  if (!node) return 0;
-  // (A course that needs an invitation, consent or a restriction met, as
-  // a required part, is no cheap option: Riverside's WRIT 009 "must be
-  // invited by the Director". A course or standing is.)
-  if (node.type === "condition") return node.kind === "standing" || node.kind === "exam" ? 0 : 100;
+  if (!node || node.type === "condition") return 0;
   if (node.type === "course") {
     const code = node.code;
     if (seen.has(code) || inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return 0;
@@ -255,6 +251,26 @@ function addedCost(node, seen, depth, skip) {
     return Math.min(...options.map(o => addedCost(o, new Set(seen), depth, skip)));
   }
   return (node.items || []).reduce((sum, item) => sum + addedCost(item, seen, depth, skip), 0);
+}
+
+// Would this part of a prerequisite tree add a course with no term in the
+// recent schedule (a new course, like Merced's CHE 150)? ("one of": only
+// if every option would.)
+function addsUnscheduled(node, depth, skip) {
+  if (!node || node.type === "condition") return false;
+  if (node.type === "course") {
+    const code = node.code;
+    if (inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return false;
+    const info = nodesById[code];
+    if (!info) return false;
+    if (!(info.offered || []).length) return true;
+    return depth < 4 && addsUnscheduled(info.requires, depth + 1, skip);
+  }
+  if (node.type === "or") {
+    const options = node.items.filter(hasCourses);
+    return options.length > 0 && options.every(o => addsUnscheduled(o, depth, skip));
+  }
+  return (node.items || []).some(item => addsUnscheduled(item, depth, skip));
 }
 
 // A requirement's items without online twins whose base course is listed
@@ -1597,18 +1613,21 @@ function autoFill(quiet) {
       } else if (node.type === "or") {
         if (hasPlacementOption(node)) return;
         const options = node.items.filter(hasCourses);
-        if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
-        // (The first option, unless another one, with no course Auto-fill
-        // chose against, adds fewer courses with their own prerequisites:
-        // Merced's ENGR 194 lists CHE 150 first, which brought the whole
-        // Chemical Engineering chain to an Electrical Engineering plan. A
-        // first option of skipped courses adds nothing, and stays flagged.)
+        // (plannable: a cross-listed twin inside an option is a "one of",
+        // so Merced's "EE 102, EE 105 and EE 122 (or ME 141)" is met.)
+        if (options.some(plannable)) return;
+        // (The first option, unless it brings a course with no term in the
+        // recent schedule: then the option, of those that don't, that adds
+        // the fewest courses with their prerequisites. Merced's ENGR 194
+        // lists CHE 150, a new course, first; it brought the whole Chemical
+        // Engineering chain to Electrical Engineering plans. Options with a
+        // course Auto-fill chose against are left: they add nothing.)
         const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
         let pick = usable[0];
-        let best = pick ? addedCost(pick, new Set(), 0, skip) : 0;
-        if (best > 0) {
+        if (pick && addsUnscheduled(pick, 0, skip)) {
+          let best = Infinity;
           usable.slice(1).forEach(o => {
-            if (coursesIn(o).some(c => skip.has(c) && !inPlanOrDone(c))) return;
+            if (coursesIn(o).some(c => skip.has(c) && !inPlanOrDone(c)) || addsUnscheduled(o, 0, skip)) return;
             const cost = addedCost(o, new Set(), 0, skip);
             if (cost < best) { best = cost; pick = o; }
           });
