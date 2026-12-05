@@ -237,7 +237,11 @@ function inPlanOrDone(code) {
 // Courses in `skip` (options of a list Auto-fill chose against) are never
 // added there, so they add nothing.
 function addedCost(node, seen, depth, skip) {
-  if (!node || node.type === "condition") return 0;
+  if (!node) return 0;
+  // (A course that needs an invitation, consent or a restriction met, as
+  // a required part, is no cheap option: Riverside's WRIT 009 "must be
+  // invited by the Director". A course or standing is.)
+  if (node.type === "condition") return node.kind === "standing" || node.kind === "exam" ? 0 : 100;
   if (node.type === "course") {
     const code = node.code;
     if (seen.has(code) || inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return 0;
