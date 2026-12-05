@@ -106,8 +106,8 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1760 checks as of 2026-12-05, about 2 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about single
+python3 tests/test_site.py 8765          # 1787 checks on branch features, about 2 minutes
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -312,6 +312,19 @@ python3 pipeline/build_graph.py --campus ucm
 
 - **Retired and missing courses** (Andrew approved: "yeah, add the retired stuff please"): Riverside's earlier catalogs (`pipeline/campuses/ucr/old_catalogs.py`, `data/ucr/old_courses.json`) give retired fields in `build_graph.py`; a retired course links to the last catalog that listed it (`catalogLinkFor()` in `campus.js`). A required course not in the current catalog gets a "place held" chip (`cannotTakeNow()`, `isSubstitute()`, `planSubstitutes()`); "I took this course" counts it. Short majors in the sweep went from 55 to 11.
 - **About box per campus:** `CAMPUS_DETAILS.<c>.about` (seven real course codes for the key: a calculus pair, intro psychology, an option, an intro programming or writing pair, a retired course; null hides the "not offered now" row; Andrew chose this mix), `abbr` (Berkeley, UC Davis), `unitWord` ("credits" at Santa Cruz). `fillAboutKey()` in `app.js`. Picked courses were checked against the data (needed is in unlocked's requisites, next needs taken or only alternatives to it, the not-offered one is inactive).
+
+## 8k. Explore features F1-F8 (2026-12-05, branch `features`, not on main)
+
+Andrew approved ideas 1-8 ("do 1-8 first, then check back in"). Code: `site/explore.js` (loaded last), sections in the summary panel of the map and the plan (`exploreHtml(view)`, `fillExplore()`).
+- **F4 units to graduate:** `CAMPUS_DETAILS.<c>.degree` (`units`, `upper`, `upperNote`): 180 quarter units (UCSB, UCSD, UCLA 60 upper), Berkeley 120/36 (L&S), Merced 120; upper-division minimum null where it depends on the college. Courses 100-199 count as upper division.
+- **F2 next term:** `nextTermCourses()`: prerequisites done or planned before that term (`metAt`), offered that season; skips options of a met "one of" (`optionsNotNeeded()`) and outside prerequisites the plan doesn't take.
+- **F3 keep on schedule:** `scheduleRisks()`: a course in the coming year whose one-term delay moves the plan's last term (`delayEffect()`). UCI Computer Engineering shows none: its Fall-only chain starts in year 2.
+- **F5:** with one program, "Add a minor or second major" focuses the program box; with two, "Shared by your programs".
+- **F1 close to / F6 switch:** `site/data/<c>/requirements.json` (short requirement trees, `pipeline/build_reqindex.py`; `build_graph.py` runs it at its end). `remaining()` mirrors `fewest()` in Python. Pre- majors and the programs on screen are left out.
+- **F7 other UCs:** `site/data/campuses.json` (fewest courses, lower/upper, units per program). Search on the campus screen; folded "At other UCs" in the panel. `nameParts()` reads every campus's name style; `sameWord()` matches psychology/psychological.
+- **F8 offline app:** `manifest.webmanifest`, `icon-*.png` (from favicon.svg), `sw.js` (network first, keeps a copy; registered in campus.js, not in the one-file copy, which also drops the manifest link). Site tests pass `service_workers="block"` except the offline check.
+- **Tests:** site part `explore` (26 checks), `test_graph.py` checks the index files are current. Site suite 1787 checks.
+- **Data bug seen:** UCR PSYC 112 units read as 117 (PDF); `build_reqindex.py` caps units at 12.
 
 ## 9. Earlier campuses: short notes
 
