@@ -508,8 +508,8 @@ function compareWith(name, index) {
 // The sections for the map's summary (`view` "map") or the plan's ("plan").
 function exploreHtml(view) {
   if (!graph) return "";
-  if (view === "plan") return unitsHtml() + scheduleHtml() + nextTermHtml() + sharedHtml() + closeHtml() + compareHtml();
-  return nextTermHtml() + closeHtml() + compareHtml();
+  if (view === "plan") return unitsHtml() + scheduleHtml() + nextTermHtml() + sharedHtml() + closeHtml() + compareHtml() + acrossHtml();
+  return nextTermHtml() + closeHtml() + compareHtml() + acrossHtml();
 }
 
 // After the panel is drawn: the parts that need the requirement file, and
@@ -523,6 +523,7 @@ function fillExplore() {
       if (currentView === "plan") showPlanCourse(code); else selectCourse(code, false);
     });
   });
+  fillAcross();
   const focus = panel.querySelector("[data-explore-focus]");
   if (focus) focus.addEventListener("click", function () { el.majorInput.focus(); });
   const form = document.getElementById("compare-form");
@@ -544,3 +545,175 @@ function fillExplore() {
     });
   });
 }
+
+// ===========================================================================
+// 7. The same major at the other UCs (data/campuses.json, build_reqindex.py)
+// ===========================================================================
+
+let campusTable = null;           // a promise of data/campuses.json
+
+function loadCampusTable() {
+  if (window.EMBEDDED) return Promise.resolve(null);
+  if (!campusTable) campusTable = fetch("data/campuses.json").then(r => r.json()).catch(() => null);
+  return campusTable;
+}
+
+const NAME_STOP_WORDS = new Set(["and", "of", "the", "in", "with", "for"]);
+const DEGREE_MARKS = { BS: "BS", BA: "BA", AB: "BA", BFA: "BFA", BM: "BM", BAS: "BAS", MINOR: "MINOR" };
+
+/*
+  A program's name in parts, for every campus's way of writing it:
+    "Computer Science - BS - Bioinformatics"   (UCSB, UCSD, UCLA, Berkeley, Davis)
+    "Psychology B.A. (Health Psychology Emphasis)", "Computer Science Minor"
+    "Computer Science: Computer Game Design B.S."  (Santa Cruz)
+  Returns { base: "computer science", words: [...], degree: "BS", extra: true
+  when there is an emphasis or concentration }.
+*/
+function nameParts(name) {
+  let degree = "", rest = name;
+  const parts = name.split(/\s+-\s+/);
+  let base = parts[0];
+  let extra = parts.length > 2;
+  for (const part of parts.slice(1)) {
+    const mark = DEGREE_MARKS[part.replace(/\./g, "").toUpperCase()];
+    if (mark && !degree) degree = mark; else extra = true;
+  }
+  if (parts.length === 1) {
+    const found = rest.match(/\s(B\.?\s?[SAFM]\.?(?:\s?A\.?)?|A\.?\s?B\.?|Minor)(?=[\s(]|$)/i);
+    if (found) {
+      degree = DEGREE_MARKS[found[1].replace(/[.\s]/g, "").toUpperCase()] || "";
+      base = rest.slice(0, found.index);
+      extra = /\S/.test(rest.slice(found.index + found[0].length));
+    }
+    if (base.includes(":")) { base = base.split(":")[0]; extra = true; }
+    if (base.includes("(")) { base = base.split("(")[0]; extra = true; }
+  }
+  const words = base.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+                    .split(" ").filter(w => w && !NAME_STOP_WORDS.has(w));
+  return { base: words.join(" "), words: words, degree: degree, extra: extra };
+}
+
+/*
+  The best program at each campus for `query`: every query word must start
+  a word of the program's name. Ranked: the same name, then the same kind
+  and degree, then the plain program before one with an emphasis.
+  `want` = { kind, degree } of the program being compared, when there is one.
+*/
+function matchAcross(table, queryWords, want) {
+  const rows = {};
+  if (!queryWords.length) return rows;
+  const queryBase = queryWords.join(" ");
+  for (const campus of Object.keys(table)) {
+    let best = null, others = [];
+    for (const row of table[campus]) {
+      if (want && row.kind !== want.kind) continue;
+      const parts = nameParts(row.name);
+      if (!queryWords.every(q => parts.words.some(w => sameWord(q, w)))) continue;
+      let score = 0;
+      if (parts.base === queryBase) score += 8;
+      score -= Math.abs(parts.words.length - queryWords.length);
+      if (want && row.kind === want.kind) score += 4;
+      if (!want && row.kind === "major") score += 4;
+      if (want && want.degree && parts.degree === want.degree) score += 2;
+      if (!parts.extra) score += 1;
+      if (/^Pre-/.test(row.name)) score -= 3;
+      if (!best || score > best.score) {
+        if (best) others.push(best.row.name);
+        best = { row: row, score: score };
+      } else {
+        others.push(row.name);
+      }
+    }
+    if (best) rows[campus] = { row: best.row, others: others };
+  }
+  return rows;
+}
+
+// "psych" and "psychology" match; so do "psychology" and "psychological"
+// (a shared start of 6 letters or more that covers most of the shorter word).
+function sameWord(query, word) {
+  if (word.startsWith(query)) return true;
+  let n = 0;
+  while (n < query.length && n < word.length && query[n] === word[n]) n++;
+  return n >= 6 && n >= 0.75 * Math.min(query.length, word.length);
+}
+
+function searchWords(text) {
+  return text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+             .split(" ").filter(w => w && !NAME_STOP_WORDS.has(w));
+}
+
+// The table: one row per campus, in CAMPUSES order. `here` marks this campus.
+function acrossTableHtml(matches, here) {
+  const found = CAMPUSES.filter(c => matches[c.id]);
+  if (!found.length) return '<p class="note">No program by that name at any UC on this site.</p>';
+  let html = '<table class="across"><thead><tr><th scope="col">Campus</th><th scope="col">Program</th>' +
+             '<th scope="col">Courses</th><th scope="col">Lower / upper</th><th scope="col">Units</th></tr></thead><tbody>';
+  for (const campus of CAMPUSES) {
+    const match = matches[campus.id];
+    if (!match) {
+      html += '<tr class="none"><th scope="row">' + escapeHtml(campus.short) + '</th><td colspan="4">No match</td></tr>';
+      continue;
+    }
+    const row = match.row;
+    const details = CAMPUS_DETAILS[campus.id] || {};
+    const unitWord = details.unitWord || "units";
+    const semester = campus.terms === "Semesters";
+    const href = "#" + campus.id + "/" + row.file.replace(/\.json$/, "");
+    html += '<tr' + (campus.id === here ? ' class="here"' : "") + '><th scope="row">' + escapeHtml(campus.short) + "</th>" +
+            '<td><a href="' + escapeHtml(href) + '">' + escapeHtml(row.name) + "</a>" +
+            (match.others.length ? '<span class="others" title="' + escapeHtml(match.others.sort().join("\n")) +
+              '"> (+' + match.others.length + " related)</span>" : "") + "</td>" +
+            "<td>" + row.courses + "</td><td>" + row.lower + " / " + row.upper + "</td>" +
+            "<td>" + row.units + " " + escapeHtml(semester ? "semester " + unitWord : unitWord) + "</td></tr>";
+  }
+  html += "</tbody></table>";
+  html += '<p class="note">The fewest courses that finish each program\'s listed requirements, ' +
+          "not counting general education or rules written only in words. A semester unit is about " +
+          "1.5 quarter units. Always check the campus catalog.</p>";
+  return html;
+}
+
+// In a program's summary: a folded section that fills when opened.
+function acrossHtml() {
+  if (window.EMBEDDED || !currentPrograms.length) return "";
+  return '<details class="explore" id="explore-across"><summary><h3>At other UCs</h3></summary>' +
+         '<div class="across-body"><p class="note">Loading…</p></div></details>';
+}
+
+function fillAcross() {
+  const box = document.getElementById("explore-across");
+  if (!box) return;
+  box.addEventListener("toggle", function () {
+    if (!box.open || box.dataset.filled) return;
+    box.dataset.filled = "yes";
+    loadCampusTable().then(function (table) {
+      const body = box.querySelector(".across-body");
+      if (!table) { body.innerHTML = '<p class="note">The comparison didn\'t load.</p>'; return; }
+      body.innerHTML = currentPrograms.map(function (program) {
+        const parts = nameParts(program.name);
+        const matches = matchAcross(table, parts.words, { kind: program.kind, degree: parts.degree });
+        return (currentPrograms.length > 1 ? "<h4>" + escapeHtml(displayName(program.name)) + "</h4>" : "") +
+               acrossTableHtml(matches, CAMPUS);
+      }).join("");
+    });
+  });
+}
+
+// On the campus screen: search one major at every UC.
+(function () {
+  const form = document.getElementById("across-form");
+  if (!form) return;
+  if (window.EMBEDDED) { form.closest("section").hidden = true; return; }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const words = searchWords(document.getElementById("across-input").value);
+    const out = document.getElementById("across-results");
+    if (!words.length) { out.innerHTML = ""; return; }
+    out.innerHTML = '<p class="note">Loading…</p>';
+    loadCampusTable().then(function (table) {
+      out.innerHTML = table ? acrossTableHtml(matchAcross(table, words, null), null)
+                            : '<p class="note">The comparison didn\'t load.</p>';
+    });
+  });
+})();

@@ -83,6 +83,15 @@
     <p class="campus-note" id="campus-note" hidden></p>
     <ol class="campus-list" id="campus-list"></ol>
     <p class="campus-hint">Press <kbd>1</kbd> to <kbd>9</kbd> to pick. Your choice is remembered on this device.</p>
+    <section class="across-search" aria-labelledby="across-title">
+      <h2 class="campus-heading" id="across-title">Compare a major across the UCs</h2>
+      <form id="across-form" class="compare-form">
+        <label for="across-input">Major or minor</label>
+        <input id="across-input" placeholder="e.g. psychology, computer science" autocomplete="off">
+        <button type="submit">Compare</button>
+      </form>
+      <div id="across-results" aria-live="polite"></div>
+    </section>
   </main>
 
   <main class="layout">
