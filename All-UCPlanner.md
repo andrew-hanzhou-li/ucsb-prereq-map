@@ -104,7 +104,7 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1663 checks as of 2026-12-05 (Merced)
+python3 tests/test_site.py 8765          # 1664 checks as of 2026-12-05 (Merced)
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py

@@ -1118,7 +1118,7 @@ const CAMPUSES = [
   { id: "ucd", name: "UC Davis", short: "Davis", terms: "Quarters", status: "ready", hasData: true },
   { id: "uci", name: "UC Irvine", short: "Irvine", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucla", name: "UCLA", short: "Los Angeles", terms: "Quarters", status: "ready", hasData: true },
-  { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "later" },
+  { id: "ucm", name: "UC Merced", short: "Merced", terms: "Semesters", status: "ready", hasData: true },
   { id: "ucr", name: "UC Riverside", short: "Riverside", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsd", name: "UC San Diego", short: "San Diego", terms: "Quarters", status: "ready", hasData: true },
   { id: "ucsb", name: "UC Santa Barbara", short: "Santa Barbara", terms: "Quarters", status: "ready" },
@@ -1200,6 +1200,17 @@ const CAMPUS_DETAILS = {
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "I&C SCI 46",
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
+  },
+  // Merced's catalog links each course to its own page.
+  ucm: {
+    catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
+    courseUrl: null,
+    program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 030",
+    examples: [["computer-science-and-engineering-b-s", "Computer Science and Engineering (B.S.)"],
+               ["economics-b-a", "Economics (B.A.)"], ["psychology-b-a", "Psychology (B.A.)"]],
+    // 18: Merced's most units in a first semester (Bobcat Advising Center);
+    // its engineering majors need 17-18-unit semesters to finish in four years.
+    termCap: 18,
   },
 };
 
@@ -4101,6 +4112,48 @@ function inPlanOrDone(code) {
   return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c]);
 }
 
+// How many courses a part of a prerequisite tree would add to the plan:
+// its courses not planned or done, with their own prerequisites, a few
+// levels deep ("one of": the cheapest option). `seen` counts each once.
+// Courses in `skip` (options of a list Auto-fill chose against) are never
+// added there, so they add nothing.
+function addedCost(node, seen, depth, skip) {
+  if (!node || node.type === "condition") return 0;
+  if (node.type === "course") {
+    const code = node.code;
+    if (seen.has(code) || inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return 0;
+    seen.add(code);
+    const info = nodesById[code];
+    return 1 + (info && depth < 4 ? addedCost(info.requires, seen, depth + 1, skip) : 0);
+  }
+  if (node.type === "or") {
+    const options = node.items.filter(hasCourses);
+    if (!options.length) return 0;
+    return Math.min(...options.map(o => addedCost(o, new Set(seen), depth, skip)));
+  }
+  return (node.items || []).reduce((sum, item) => sum + addedCost(item, seen, depth, skip), 0);
+}
+
+// Would this part of a prerequisite tree add a course with no term in the
+// recent schedule (a new course, like Merced's CHE 150)? ("one of": only
+// if every option would.)
+function addsUnscheduled(node, depth, skip) {
+  if (!node || node.type === "condition") return false;
+  if (node.type === "course") {
+    const code = node.code;
+    if (inPlanOrDone(code) || retired(code) || (skip && skip.has(code))) return false;
+    const info = nodesById[code];
+    if (!info) return false;
+    if (!(info.offered || []).length) return true;
+    return depth < 4 && addsUnscheduled(info.requires, depth + 1, skip);
+  }
+  if (node.type === "or") {
+    const options = node.items.filter(hasCourses);
+    return options.length > 0 && options.every(o => addsUnscheduled(o, depth, skip));
+  }
+  return (node.items || []).some(item => addsUnscheduled(item, depth, skip));
+}
+
 // A requirement's items without online twins whose base course is listed
 // too: "PSTAT 120A or PSTATW 120A" is one course for counting and listing.
 function withoutTwins(items) {
@@ -5441,8 +5494,25 @@ function autoFill(quiet) {
       } else if (node.type === "or") {
         if (hasPlacementOption(node)) return;
         const options = node.items.filter(hasCourses);
-        if (options.some(o => coursesIn(o).every(c => inPlanOrDone(c) || retired(c)))) return;
-        const pick = options.find(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        // (plannable: a cross-listed twin inside an option is a "one of",
+        // so Merced's "EE 102, EE 105 and EE 122 (or ME 141)" is met.)
+        if (options.some(plannable)) return;
+        // (The first option, unless it brings a course with no term in the
+        // recent schedule: then the option, of those that don't, that adds
+        // the fewest courses with their prerequisites. Merced's ENGR 194
+        // lists CHE 150, a new course, first; it brought the whole Chemical
+        // Engineering chain to Electrical Engineering plans. Options with a
+        // course Auto-fill chose against are left: they add nothing.)
+        const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        let pick = usable[0];
+        if (pick && addsUnscheduled(pick, 0, skip)) {
+          let best = Infinity;
+          usable.slice(1).forEach(o => {
+            if (coursesIn(o).some(c => skip.has(c) && !inPlanOrDone(c)) || addsUnscheduled(o, 0, skip)) return;
+            const cost = addedCost(o, new Set(), 0, skip);
+            if (cost < best) { best = cost; pick = o; }
+          });
+        }
         const was = outright;
         outright = false;
         if (pick) walk(pick);
