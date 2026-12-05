@@ -2389,6 +2389,23 @@ def check_ge(p):
     page.evaluate("geData.promise")
     check("ge: a campus without GE data shows no GE fold", not page.locator("details.req-section[data-area=ge]").count()
           and not page.evaluate("geReady()"))
+    # Santa Cruz, Irvine and Davis: their rules, and Auto-fill plans every area.
+    for campus, stem, system, rides in [("ucsc", "economics-b-a", "ucsc-ge", None),
+                                        ("uci", "computer-science-b-s", "uci-ge", "ge.III+VII"),
+                                        ("ucd", "computer-science-bs", "ucd-ge", "ge.SS+DD")]:
+        other = new_page(browser, viewport={"width": 1400, "height": 900})
+        other.on("pageerror", lambda e: errors.append(str(e)))
+        other.goto(SITE + "#%s/plan/%s" % (campus, stem))
+        other.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geReady()", timeout=20000)
+        got = other.evaluate("""() => { plan = emptyPlan(); autoFill(true); const p = geProgress(geSystem());
+          return { system: geSystem().id, short: Object.keys(p).filter(k => p[k].have < p[k].need),
+                   slots: plan.electives.filter(isGeSlot).map(e => e.key),
+                   over: planSlots().filter(s => quarterUnits(s.id) > plan.cap).length }; }""")
+        check("ge %s: its rules, and Auto-fill plans every area within the unit limit" % campus,
+              got["system"] == system and not got["short"] and not got["over"] and got["slots"], got)
+        if rides:
+            check("ge %s: an area of another group rides on a slot (%s)" % (campus, rides), rides in got["slots"], got["slots"])
+        other.close()
     check("ge: no page errors", not errors, errors)
     page.close()
     browser.close()

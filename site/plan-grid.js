@@ -182,8 +182,9 @@ function showPlanSummary() {
   const flagged = Object.keys(plan.placed).filter(c => missingPrereqs(c).length);
   let html = "<h2>Your plan</h2>";
   html += '<p class="facts">' + escapeHtml(graph.major.name) + "</p>";
-  html += "<p>" + Object.keys(plan.placed).length + " courses and " + (plan.electives || []).length +
-          " elective slots planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
+  const geSlots = (plan.electives || []).filter(e => e.key.startsWith("ge.")).length;
+  html += "<p>" + Object.keys(plan.placed).length + " courses, " + ((plan.electives || []).length - geSlots) +
+          " elective slots" + (geSlots ? " and " + geSlots + " general education slots" : "") + " planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
   if (flagged.length) {
     html += '<p class="flag">' + flagged.length + (flagged.length === 1 ? " course is" : " courses are") +
             " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +

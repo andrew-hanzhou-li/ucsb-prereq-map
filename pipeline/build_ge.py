@@ -9,8 +9,10 @@ It reads:
   data/ge/<campus>_rules.json    the rules, written by hand from the catalog
                                  (systems -> groups -> areas with counts)
   the GE areas of each course:   UCSB from data/ge/ucsb_courses.json
-                                 (fetch_ge_ucsb.py); other campuses from the
-                                 "tags" in their raw_courses.json
+                                 (fetch_ge_ucsb.py); Davis from
+                                 data/ge/ucd_courses.json (campuses/ucd/ge_tags.py);
+                                 Santa Cruz, Irvine and Merced from the "tags"
+                                 in their raw_courses.json
   the catalog's courses          for each course's title, units and terms
 
 and writes site/data/<campus>/ge.json:
@@ -48,18 +50,55 @@ def ucsb_areas(catalog):
         return json.load(f)["courses"]
 
 
-def tag_areas(catalog, rewrite):
-    """Areas from the catalog's own tags, through `rewrite(tag)` (None skips the tag)."""
-    out = {}
-    for code, course in catalog.items():
-        keys = sorted({k for k in (rewrite(t) for t in course.get("tags") or []) if k})
-        if keys:
-            out[code] = keys
+def ucsc_tag(tag):
+    """Santa Cruz: "CC", "PE-H", "PR-C"; "CC, ER" is two; "C1" is the old name of C."""
+    return [{"C1": "C"}.get(t.strip(), t.strip()) for t in tag.split(",") if t.strip()]
+
+
+UCI_ROMAN = {"IA": "Ia", "IB": "Ib", "II": "II", "III": "III", "IV": "IV", "VA": "Va", "VB": "Vb",
+             "VI": "VI", "VII": "VII", "VIII": "VIII"}
+
+
+def uci_tag(tag):
+    """Irvine: "GE Ib", "GE VA", "GE V.B", "GE (VII or VIII)", "GE IB AND VII"
+    -> the categories ("III or IV": the course counts for one of them)."""
+    words = re.sub(r"^GE\s*", "", tag).replace("(", " ").replace(")", " ").replace(".", "")
+    out = []
+    for part in re.split(r"\s+(?:or|and)\s+", words, flags=re.I):
+        key = UCI_ROMAN.get(part.strip().upper())
+        if key:
+            out.append(key)
     return out
+
+
+def ucm_tag(tag):
+    """Merced: "GE Approaches to Knowledge: Life Science" -> without "GE "."""
+    return [tag[3:].strip()] if tag.startswith("GE ") else []
+
+
+def ucd_areas(catalog):
+    with open(os.path.join(GE_DATA, "ucd_courses.json")) as f:
+        return json.load(f)["courses"]
+
+
+def tag_lists(rewrite):
+    """Areas from each course's catalog tags, through `rewrite(tag)` -> [area keys]."""
+    def read(catalog):
+        out = {}
+        for code, course in catalog.items():
+            keys = sorted({k for t in course.get("tags") or [] for k in rewrite(t)})
+            if keys:
+                out[code] = keys
+        return out
+    return read
 
 
 AREA_SOURCES = {
     "ucsb": ucsb_areas,
+    "ucsc": tag_lists(ucsc_tag),
+    "uci": tag_lists(uci_tag),
+    "ucm": tag_lists(ucm_tag),
+    "ucd": ucd_areas,       # pipeline/campuses/ucd/ge_tags.py
 }
 
 
