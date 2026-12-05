@@ -1,0 +1,792 @@
+/*
+  plan-autofill.js: adding, moving and removing courses, and Auto-fill.
+
+  Part of the Plan view (planner.js), cut into files by section (the section numbers are
+  the Plan view (planner.js)'s). All the site's scripts share one set of names, so a function
+  here can call one in any other file; only code that runs while the
+  page loads must use names from this file or from files loaded before it
+  (index.html lists them in order).
+*/
+
+// ===========================================================================
+// 8. Adding, moving and removing
+// ===========================================================================
+
+function addCourse(code) {
+  if (isDone(code)) {
+    say(code + " is already done (taken or credit).");
+    return;
+  }
+  const slot = placeCourse(code);
+  if (slot) say(code + " goes in " + slotName(slot) + ".");
+  else if (!plan.summer && offeredList(code).every(q => q === "Summer")) {
+    say(code + " is only offered in summer. Turn on summer " + TERM_WORD + "s to plan it.");
+  } else say("No room for " + code + " in " + MAX_YEARS + " years.");
+  planChanged();
+  showPlanCourse(code);
+}
+
+/*
+  Auto-fill: everything required that isn't done or planned yet, in
+  prerequisite order, then a slot for each elective still needed.
+*/
+// A department course map lists every course a department teaches, not a
+// set of requirements, so there's nothing to fill a plan with.
+function onlyDepartmentMaps() {
+  return currentPrograms.length > 0 && currentPrograms.every(p => p.kind === "department");
+}
+
+// An honors course: its title says so ("Honors Calculus"), or its number
+// starts with H (Irvine's I&C SCI H32 and MATH H2A, Berkeley's MATH H1B).
+function isHonors(code) {
+  return /honors/i.test((nodesById[code] || {}).title || "") || / H\d/.test(code);
+}
+
+function autoFill(quiet) {
+  if (onlyDepartmentMaps()) return;
+  const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  const skip = new Set();
+  // "Take one of": keep an option already done or planned, else the first
+  // one the catalog still offers. A required "one of" adds that option even
+  // if the map calls its courses electives.
+  const sets = pickOneSets();
+  const choices = new Map();
+  for (const set of sets) {
+    const options = set.options;
+    const offered = option => option.every(code => nodesById[code] && nodesById[code].status === "active");
+    // Prefer an option already started (a course done or planned); then one
+    // that isn't honors; then the one with the fewest courses still to take
+    // (with AP Calculus AB, MATH 2A-B or 3A-B each need one more); then one
+    // the catalog still offers.
+    const toTake = option => option.filter(code => !inPlanOrDone(code)).length;
+    // (An honors sequence such as MATH 31AH-BH-CH is shorter than the
+    // regular one but isn't what most students take.)
+    const started = option => option.some(code => inPlanOrDone(code));
+    const honors = option => option.filter(isHonors).length;
+    // (And one taught in Fall, Winter or Spring: UCSD's POLI 30 ran only in
+    // summer lately, while POLI 30D runs all year.)
+    const regular = option => option.every(code => {
+      const quarters = (nodesById[code] || {}).offered || [];
+      return !quarters.length || quarters.some(q => q !== "Summer");
+    });
+    // (And one whose courses' prerequisites are already wanted: LIFESCI 40
+    // needs LIFESCI 30A, which a plan on the Mathematics series won't have.)
+    const unready = option => option.reduce((n, code) => n + andCourses(nodesById[code] && nodesById[code].requires)
+      .filter(c => !inPlanOrDone(c) && !needed.has(c) && !option.includes(c) && !retired(c)).length, 0);
+    // (Honors before readiness: with "CHEM 20B or 20BH" as a choice, the regular
+    // course is the plan, even if its own requisites aren't chosen yet.)
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
+                                                  (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
+                                                  (offered(b) - offered(a)));
+    choices.set(set, ranked.find(offered) || ranked[0]);
+  }
+  // Choices that agree: if the chosen Physics 1 series needs MATH 31A-32A,
+  // the math choice takes the option with them (not Life Sciences 30A-B).
+  const requiredBefore = code => andCourses(nodesById[code] && nodesById[code].requires);
+  // (Required courses count too: DESMA 28 needs DESMA 25, so the "one of"
+  // studio list takes DESMA 25.)
+  const inSets = new Set(sets.flatMap(set => set.options.flat()));
+  const requiredNeeds = new Set();
+  needed.forEach(code => {
+    if (!inSets.has(code) && nodesById[code] && nodesById[code].role === "required") requiredBefore(code).forEach(c => requiredNeeds.add(c));
+  });
+  for (let round = 0; round < 2; round++) {
+    for (const set of sets) {
+      const needs = new Set(requiredNeeds);
+      const mayNeed = [];
+      for (const [other, option] of choices) {
+        if (other !== set) option.forEach(code => {
+          requiredBefore(code).forEach(c => needs.add(c));
+          const named = anyCourses(nodesById[code] && nodesById[code].requires);
+          if (named.length) mayNeed.push(new Set(named));
+        });
+      }
+      // (The option that gives more of what's needed: CHEM 30A needs 20B and 30AL
+      // needs 20L, so the 20 series, with both, wins over the 14 series, with 20L.
+      // Then the one that more of the chosen courses name in their requisites:
+      // Santa Cruz's PHYS 5A needs MATH 19A or 20A, so the MATH 19 series wins
+      // over MATH 11.)
+      const score = option => option.filter(code => needs.has(code)).length;
+      // (Only when it serves every course the other option serves, and more;
+      // and never an honors option over a regular one: UCSD's MATH 31AH-CH is
+      // named beside the regular series everywhere, and alone by a few courses.)
+      const serves = option => mayNeed.map(named => option.some(code => named.has(code)));
+      const honorsIn = option => option.filter(isHonors).length;
+      const maybe = (a, b) => {
+        if (honorsIn(a) !== honorsIn(b)) return 0;
+        const sa = serves(a), sb = serves(b);
+        if (sa.every((x, i) => x || !sb[i]) && sa.some((x, i) => x && !sb[i])) return 1;
+        if (sb.every((x, i) => x || !sa[i]) && sb.some((x, i) => x && !sa[i])) return -1;
+        return 0;
+      };
+      const better = (a, b) => score(a) - score(b) || maybe(a, b);
+      const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0)
+        .sort((a, b) => better(b, a))[0];
+      // (An option the student already started stays.)
+      if (fits && !choices.get(set).some(code => inPlanOrDone(code))) choices.set(set, fits);
+    }
+  }
+  for (const set of sets) {
+    const options = set.options;
+    const chosen = choices.get(set);
+    for (const option of options) {
+      // (A course in both options, like MATH 20D, stays: the chosen one needs it.)
+      // (Nor a course the major requires anyway, like CSE 151B in AI.)
+      if (option !== chosen) option.forEach(code => {
+        if (!chosen.includes(code) && !(nodesById[code] && nodesById[code].role === "required")) skip.add(code);
+      });
+    }
+    (set.others || []).forEach(codes => codes.forEach(code => {
+      if (!chosen.includes(code) && !inPlanOrDone(code)) skip.add(code);
+    }));
+    if (set.required) chosen.forEach(code => needed.add(code));
+  }
+  // An outside course is kept only if a course still wanted needs it: MATH 32B
+  // was added for the Physics 1 series, but with the Physics 5 series chosen
+  // instead nothing needs it.
+  const wanted = new Set(Array.from(needed).filter(code => !skip.has(code)));
+  const reached = new Set(Array.from(wanted).filter(code => nodesById[code] && nodesById[code].in_major));
+  const toVisit = Array.from(reached);
+  while (toVisit.length) {
+    const code = toVisit.pop();
+    for (const prereq of coursesIn(nodesById[code] && nodesById[code].requires)) {
+      if (wanted.has(prereq) && !reached.has(prereq)) {
+        reached.add(prereq);
+        toVisit.push(prereq);
+      }
+    }
+  }
+  const list = prerequisiteOrder(Array.from(reached)
+    .filter(code => !inPlanOrDone(code) && nodesById[code] && nodesById[code].status === "active"));
+  let placed = 0;
+  plan.auto = plan.auto || {};
+  for (const code of list) {
+    if (placeCourse(code)) {
+      plan.auto[code] = true;
+      placed += 1;
+    }
+  }
+  repairOrder();
+
+  // Elective slots, for lists of courses still short.
+  let slots = 0;
+  graph.major.sections.forEach(function (section, i) {
+    (function visit(node, key, insideChoice) {
+      if (!node.items || node.optional) return;
+      // A list of courses, or of short sequences ("ECE 152A + 152B"), to choose from.
+      // (A written rule in the list, such as "or another approved course",
+      // doesn't stop slots: the courses listed are still the choices.)
+      const leafList = (node.type === "choose" || node.type === "units") &&
+        (node.items.some(item => item.type !== "text") || node.open) &&
+        node.items.every(item => item.type === "course" || item.type === "text" ||
+                                 ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course" ||
+                                   // ("both BCH 110A/110HA and BCH 110B/110HB": a pair of "one of"s.)
+                                   (item.type === "all" && oneOfCourses(c)) ||
+                                   // ("PHYSICS 3A-3C or PHYSICS 7C-7E" as one item of a list: a choice of series.)
+                                   (item.type === "choose" && c.type === "all" && c.items.every(d => d.type === "course")))));
+      // (A choice between lists, "one of two 6-course concentrations", isn't
+      // a list itself: its first list is filled instead.)
+      const met = () => { const p = progress(node, key); return p.have >= p.need; };
+      if (met()) return;
+      // An "at least one astronomy course" limit is met with real courses first:
+      // an elective slot could be anything, so it can't count for it.
+      // (Counted as progress counts them: a planned A&O SCI 101 that another
+      // list takes doesn't count for this one.)
+      const countedHere = limit => {
+        const counted = allocateCourses();
+        if (node.type === "units") {
+          const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
+          return limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
+        }
+        return node.items.filter((item, j) => item.type === "course" && limit.codes.includes(item.code) &&
+                                              counted[key + "." + j] === true)
+          .reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
+      };
+      for (const limit of node.limits || []) {
+        if (limit.least === undefined) continue;
+        // (Courses whose prerequisites are planned already, and that run in
+        // the regular year, first: of MSE's technical electives, BME 110B
+        // waits on BME 60B and 110A, while MSE 141 can be taken now.)
+        const unmet = code => (plannable((nodesById[code] || {}).requires) ? 0 : 1);
+        const summerOnly = code => {
+          const quarters = (nodesById[code] || {}).offered || [];
+          return quarters.length && quarters.every(q => q === "Summer") ? 1 : 0;
+        };
+        // (Then the one that fits earliest: UCLA's A&O SCI 101 is Fall only and
+        // 5 units, and every Fall is nearly full, while A&O SCI 102 fits now.)
+        const fitsAt = code => {
+          if (inPlanOrDone(code) || !nodesById[code]) return Infinity;
+          const slot = earliestSlot(code, 0, concurrentPartners(code));
+          return slot ? slotIndex(slot) : Infinity;
+        };
+        const ordered = limit.codes.map((code, k) => [code, k, fitsAt(code)])
+          .sort((a, b) => (summerOnly(a[0]) - summerOnly(b[0])) || (unmet(a[0]) - unmet(b[0])) ||
+                          (a[2] - b[2]) || (a[1] - b[1]))
+          .map(pair => pair[0]);
+        for (const code of ordered) {
+          if (countedHere(limit) >= limit.least) break;
+          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          // (A course whose "one of" item is met already, by a cross-listed
+          // twin, adds nothing: ENSC 103 planned, ENTX 103 is left.)
+          const twinPlanned = node.items.some(item => item.type === "choose" && item.count === 1 &&
+            item.items.some(c => c.code === code) && item.items.some(c => c.code !== code && inPlanOrDone(c.code)));
+          if (twinPlanned) continue;
+          if (placeCourse(code)) {
+            plan.auto[code] = true;
+            placed += 1;
+          }
+        }
+      }
+      if (met()) return;
+      const shortOneOf = node.type === "choose" && node.count === 1 && node.items.length <= 4 && !node.open;
+      if (leafList && !shortOneOf && (slotsAllowed(section.name) || pooled(node) || node.open) && !repeatList(node)) {
+        let p = progress(node, key);
+        while (p.have < p.need && slots < 60) {
+          if (!addElectiveSlot(key)) return;
+          slots += 1;
+          const before = p.have;
+          p = progress(node, key);
+          // (A slot that doesn't count, against an "at least" limit only real
+          // courses can meet, isn't added again and again.)
+          if (p.have <= before) {
+            plan.electives.pop();
+            slots -= 1;
+            return;
+          }
+        }
+        return;
+      }
+      // Where slots don't fit (a short "one of", or a list in "Preparation
+      // for the major", which belongs in the first years), pick courses.
+      if (leafList) {
+        placed += pickCourses(node, key);
+        slots += repeatSlots(node, key);
+        return;
+      }
+      // A list of required courses inside a choice (one concentration of
+      // five): the map calls them electives, so they're placed here.
+      if (node.type === "all" && insideChoice) {
+        for (const item of node.items) {
+          if (item.type !== "course" || !item.code || inPlanOrDone(item.code)) continue;
+          if (nodesById[item.code] && nodesById[item.code].status === "active" && placeCourse(item.code)) {
+            plan.auto[item.code] = true;
+            placed += 1;
+          }
+        }
+      }
+      // Fill a choice's parts only until the choice is met, so "one of two
+      // tracks" doesn't get both.
+      for (let j = 0; j < node.items.length; j++) {
+        if (node.type === "choose" && met()) break;
+        visit(node.items[j], key + "." + j, insideChoice || node.type === "choose");
+      }
+    })(section.requirement, "s" + i, false);
+  });
+  // Courses placed for a list (DESMA 28 from a "choose" list) bring the
+  // prerequisites they need (DESMA 25), a few rounds deep.
+  for (let round = 0; round < 3; round++) {
+    const missing = new Set();
+    // (`outright`: the course is needed by a course the major requires, with
+    // no "one of" between them.)
+    let outright = false;
+    const want = function walk(node) {
+      if (!node) return;
+      if (node.type === "course") {
+        const info = nodesById[node.code];
+        // (Not a course of a "one of" option Auto-fill decided against: the
+        // Mathematics 31 series when it took Life Sciences 30. That stays
+        // flagged for the student to choose. But a required course's own
+        // prerequisite is added: Irvine's Dance Choreography requires DANCE
+        // 164, which needs DANCE 163, an option of a list it chose 164 for.)
+        if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) &&
+            (!skip.has(node.code) || outright)) {
+          missing.add(node.code);
+        }
+      } else if (node.type === "and") {
+        node.items.forEach(walk);
+      } else if (node.type === "or") {
+        if (hasPlacementOption(node)) return;
+        const options = node.items.filter(hasCourses);
+        // (plannable: a cross-listed twin inside an option is a "one of",
+        // so Merced's "EE 102, EE 105 and EE 122 (or ME 141)" is met.)
+        if (options.some(plannable)) return;
+        // (The first option, unless it brings a course with no term in the
+        // recent schedule: then the option, of those that don't, that adds
+        // the fewest courses with their prerequisites. Merced's ENGR 194
+        // lists CHE 150, a new course, first; it brought the whole Chemical
+        // Engineering chain to Electrical Engineering plans. Options with a
+        // course Auto-fill chose against are left: they add nothing.)
+        const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        let pick = usable[0];
+        if (pick && addsUnscheduled(pick, 0, skip)) {
+          let best = Infinity;
+          usable.slice(1).forEach(o => {
+            if (coursesIn(o).some(c => skip.has(c) && !inPlanOrDone(c)) || addsUnscheduled(o, 0, skip)) return;
+            const cost = addedCost(o, new Set(), 0, skip);
+            if (cost < best) { best = cost; pick = o; }
+          });
+        }
+        const was = outright;
+        outright = false;
+        if (pick) walk(pick);
+        outright = was;
+      }
+    };
+    // (A course already passed needs nothing more: CMPSC 16 passed means no CMPSC 8.)
+    Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => {
+      outright = !!nodesById[code] && nodesById[code].role === "required";
+      want(nodesById[code] && nodesById[code].requires);
+    });
+    if (!missing.size) break;
+    for (const code of prerequisiteOrder(Array.from(missing))) {
+      if (placeCourse(code)) {
+        plan.auto[code] = true;
+        placed += 1;
+      }
+    }
+    repairOrder();
+  }
+  if (placed) repairOrder();
+  pullLateCourses();
+  if (!quiet) {
+    // When nothing is left to plan, the campus's own cheer (campus.js).
+    const cheer = campusCheer() && everyRequirementPlanned() ? " Every requirement is planned. " + campusCheer() : "";
+    say("Auto-fill placed " + placed + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." + cheer);
+  }
+  planChanged();
+}
+
+/*
+  A list asking for more than its courses can give once: "6 of" MUS A 42,
+  or 6 units from two 1-unit ensembles. The courses are taken again, so the
+  rest is filled with repeat slots of the first one (pickCourses places
+  each course once first).
+*/
+// The courses a requisite tree needs outright (not one option of a "one of").
+// Every course a requisite names, in "and" or "or" parts.
+function anyCourses(node) {
+  if (!node) return [];
+  if (node.type === "course") return [node.code];
+  return (node.items || []).flatMap(anyCourses);
+}
+
+function andCourses(node) {
+  if (!node) return [];
+  if (node.type === "course") return [node.code];
+  if (node.type === "and") return node.items.flatMap(andCourses);
+  return [];
+}
+
+function repeatList(node) {
+  const codes = node.items.filter(i => i.type === "course" && i.code).map(i => i.code);
+  if (!codes.length || codes.length !== node.items.filter(i => i.type !== "text").length) return false;
+  if (node.type === "choose") return node.count > codes.length;
+  if (node.type === "units") return node.units > codes.reduce((sum, code) => sum + unitsOf(code), 0);
+  return false;
+}
+
+function repeatSlots(node, key) {
+  if (!repeatList(node)) return 0;
+  const course = node.items.find(i => i.type === "course" && nodesById[i.code] && nodesById[i.code].status === "active");
+  if (!course) return 0;
+  let added = 0;
+  let p = progress(node, key);
+  while (p.have < p.need && added < 12) {
+    if (!addElectiveSlot(key, course.code)) break;
+    added += 1;
+    p = progress(node, key);
+  }
+  return added;
+}
+
+/*
+  Courses for a list that doesn't take elective slots, until it's met. The
+  best choices first:
+    - one already done or planned (it may count here);
+    - one taught in Fall, Winter or Spring;
+    - one whose prerequisites are done or planned already (so the plan
+      doesn't grow a chain of courses just for this);
+    - then the catalog's order.
+  An option that is a short sequence ("ECE 152A + 152B") is placed whole.
+  Returns how many courses were placed.
+*/
+// A "one of" over plain courses ("BCH 110A or BCH 110HA").
+function oneOfCourses(node) {
+  return node.type === "choose" && node.count === 1 && node.items.every(c => c.type === "course");
+}
+
+function pickCourses(node, key) {
+  // Each course is an option; so is each course of a "one of" inside the
+  // list; a group ("all of") is one option, taken whole.
+  const options = node.items.flatMap(function (item) {
+    if (item.type === "course") return item.code ? [[item.code]] : [];
+    if (item.type === "choose") return item.items.flatMap(function (c) {
+      if (c.type === "course") return c.code ? [[c.code]] : [];
+      // (A series in a "one of": the series is one option, taken whole.)
+      if (c.type === "all" && c.items.every(d => d.type === "course" && d.code)) return [c.items.map(d => d.code)];
+      return [];
+    });
+    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? c.items[0].code : c.code)];
+    return [];
+  });
+  const usable = options.filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active"));
+  const regular = option => option.every(code => {
+    const quarters = (nodesById[code] || {}).offered || [];
+    return !quarters.length || quarters.some(q => q !== "Summer");
+  });
+  const missing = option => option.reduce((n, code) => {
+    const requires = (nodesById[code] || {}).requires;
+    if (!requires || hasPlacementOption(requires) || plannable(requires)) return n;
+    return n + 1;
+  }, 0);
+  const ranked = usable.slice().sort((a, b) =>
+    (b.every(inPlanOrDone) - a.every(inPlanOrDone)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+  // How many courses count inside this list. ("Choose three, at least 12
+  // units": the first course doesn't raise the count of places filled, but
+  // it does count here.)
+  const countedHere = function () {
+    const counted = allocateCourses();
+    return Object.keys(counted).filter(k => (k === key || k.startsWith(key + ".")) && counted[k] === true).length;
+  };
+  let placed = 0;
+  for (const option of ranked) {
+    const before = progress(node, key);
+    if (before.have >= before.need) break;
+    if (option.every(inPlanOrDone)) continue;
+    const countedBefore = node.min_units ? countedHere() : 0;
+    const added = prerequisiteOrder(option.filter(code => !inPlanOrDone(code))).filter(code => placeCourse(code));
+    added.forEach(code => { plan.auto[code] = true; });
+    placed += added.length;
+    // A variable-unit course in a list of units ("3 units of internship")
+    // is planned for the units still missing, up to its most.
+    if (node.type === "units") {
+      added.forEach(function (code) {
+        const range = unitRange(code);
+        const missingUnits = node.units - progress(node, key).have;
+        if (range[1] > range[0] && missingUnits > 0) plan.units[code] = Math.min(range[1], unitsOf(code) + missingUnits);
+      });
+    }
+    // A course that only counts elsewhere doesn't help this list: take it back.
+    if (progress(node, key).have <= before.have && !(node.min_units && countedHere() > countedBefore)) {
+      added.forEach(code => { delete plan.units[code]; });
+      added.forEach(code => { delete plan.placed[code]; delete plan.auto[code]; });
+      placed -= added.length;
+    }
+  }
+  return placed;
+}
+
+/*
+  Courses in an order where each comes after the ones it needs (among the
+  courses being added): a depth-first walk that adds a course only after
+  its prerequisites. This is what a "topological sort" is (CS 24). Ties go
+  by the map's column, then code.
+*/
+function prerequisiteOrder(codes) {
+  const inList = new Set(codes);
+  // (A lecture and its lab that require each other, PHYSICS 7D and 7LD, are
+  // taken together: neither waits for the other.)
+  const needs = new Map(codes.map(code => [code, coursesIn(nodesById[code].requires)
+    .filter(c => inList.has(c) && c !== code && !coursesIn(nodesById[c].requires).includes(code))]));
+  // Each round takes, of the courses whose listed prerequisites are in the
+  // order, the one with the longest chain of the map's courses waiting on it
+  // (chainAfter); then by the map's column, then code. MSE 165A comes before
+  // MSE 165B, 165C and 189A (Fall, Winter, Spring, Fall), so it goes in
+  // before a course nothing waits on, and the chain starts early.
+  const order = [];
+  const done = new Set();
+  const rank = (a, b) => (chainAfter(b) - chainAfter(a)) || (nodesById[a].column - nodesById[b].column) || bySortKey(a, b);
+  let left = codes.slice();
+  while (left.length) {
+    let ready = left.filter(code => needs.get(code).every(c => done.has(c)));
+    if (!ready.length) ready = left;        // (a loop: the map has none, but be safe)
+    const next = ready.sort(rank)[0];
+    order.push(next);
+    done.add(next);
+    left = left.filter(code => code !== next);
+  }
+  return order;
+}
+
+// The longest chain of courses on the map that need a course, one after
+// another (PHYSICS 7D: ENGRMAE 60, then 106, then 151A, then 151B: 4).
+// Counted over the whole map, not only the courses being placed, since the
+// courses that wait on it may be added later. Kept per map.
+let chainCache = { graph: null, lengths: new Map() };
+function chainAfter(code) {
+  if (chainCache.graph !== graph) {
+    const waiting = new Map();
+    Object.values(nodesById).forEach(function (node) {
+      coursesIn(node.requires).forEach(function (need) {
+        if (need === node.id) return;
+        if (!waiting.has(need)) waiting.set(need, []);
+        waiting.get(need).push(node.id);
+      });
+    });
+    chainCache = { graph: graph, lengths: new Map(), waiting: waiting };
+  }
+  const lengths = chainCache.lengths;
+  const waiting = chainCache.waiting;
+  function walk(c, trail) {
+    if (lengths.has(c)) return lengths.get(c);
+    if (trail.has(c)) return 0;
+    trail.add(c);
+    const n = (waiting.get(c) || []).reduce((most, next) => Math.max(most, 1 + walk(next, trail)), 0);
+    trail.delete(c);
+    lengths.set(c, n);
+    return n;
+  }
+  return walk(code, new Set());
+}
+
+// A safety pass: a course that still sits before a prerequisite placed
+// later (a full quarter can push a prerequisite back) is placed again.
+/*
+  A course Auto-fill put after the regular years, because the quarters it
+  is offered in were full when its turn came, moves back when a course in
+  one of those quarters can move to a later quarter with room. Riverside's
+  CS 168 (Fall only) went to year 5 while Spring of year 4 was empty; CS 152
+  moves to that Spring and CS 168 takes its Fall. When its prerequisites
+  stop it, they are pulled back first, the same way, up to four deep
+  (Irvine's CHEM 145A waits on CHEM 132A-C, which wait on CHEM 5). A move
+  is kept only if no course's prerequisites stop being met. Elective slots
+  past the regular years then move to a regular quarter with room, and
+  empty years go.
+*/
+function pullLateCourses() {
+  const regularYears = plan.firstYear === 3 ? 2 : 4;
+  const lastRegular = plan.firstYear + regularYears - 1;
+  const yearOf = slot => Number(slot.split("-")[0]);
+  const auto = plan.auto || {};
+  const flagged = () => Object.keys(plan.placed).filter(c => missingPrereqs(c).length).sort().join("|");
+  const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U");
+  const movable = c => auto[c] && !isDone(c) && !concurrentPartners(c).length;
+  const fits = (code, slot) => offeredIn(code, slot.q) && slot.year >= placementYear(code) &&
+    quarterUnits(slot.id, code) + unitsOf(code) <= plan.cap && metAt(courseInfo(code).requires, slotIndex(slot.id), code, true);
+  let before = "";
+
+  // Put `code` in `slot`, moving one other course of that quarter to a
+  // later regular quarter if there's no room.
+  function putIn(code, slot) {
+    const from = plan.placed[code];
+    if (fits(code, slot)) {
+      plan.placed[code] = slot.id;
+      if (flagged() === before) return true;
+      plan.placed[code] = from;
+      return false;
+    }
+    const others = Object.keys(plan.placed).filter(c => plan.placed[c] === slot.id && c !== code && movable(c));
+    for (const other of others) {
+      for (const later of regular.filter(s => slotIndex(s.id) > slotIndex(slot.id))) {
+        plan.placed[other] = later.id;            // (moved first, so its units leave the quarter)
+        if (fits(other, later) && fits(code, slot)) {
+          plan.placed[code] = slot.id;
+          if (flagged() === before) return true;
+          plan.placed[code] = from;
+        }
+        plan.placed[other] = slot.id;
+      }
+    }
+    return false;
+  }
+
+  // The planned courses that keep a requisite from being met by quarter
+  // number i: in a "one of", those of the option already planned (CHEM 5,
+  // of "CHEM 5 or MATH 3A and a programming course").
+  function blockingCourses(node, i, self) {
+    if (!node || metAt(node, i, self, true)) return [];
+    if (node.type === "course") return node.code !== self && plan.placed[node.code] && !isDone(node.code) ? [node.code] : [];
+    if (node.type === "and") return node.items.flatMap(item => blockingCourses(item, i, self));
+    if (node.type === "or") {
+      const planned = node.items.find(o => hasCourses(o) && plannable(o));
+      return planned ? blockingCourses(planned, i, self) : [];
+    }
+    return [];
+  }
+
+  // Move `code` to a regular quarter before quarter number `limit`.
+  function pullBefore(code, limit, depth) {
+    const requires = courseInfo(code).requires;
+    for (const slot of regular) {
+      const i = slotIndex(slot.id);
+      if (i >= limit) break;
+      if (!offeredIn(code, slot.q) || slot.year < placementYear(code)) continue;
+      const saved = Object.assign({}, plan.placed);
+      if (!metAt(requires, i, code, true)) {
+        const blocking = blockingCourses(requires, i, code);
+        if (!depth || !blocking.length || !blocking.every(c => movable(c) && pullBefore(c, i, depth - 1)) ||
+            !metAt(requires, i, code, true)) {
+          plan.placed = saved;
+          continue;
+        }
+      }
+      if (putIn(code, slot)) return true;
+      plan.placed = saved;
+    }
+    return false;
+  }
+
+  const late = Object.keys(plan.placed).filter(c => movable(c) && yearOf(plan.placed[c]) > lastRegular)
+    .sort((a, b) => slotIndex(plan.placed[a]) - slotIndex(plan.placed[b]));
+  for (const code of late) {
+    before = flagged();
+    const saved = Object.assign({}, plan.placed);
+    if (!pullBefore(code, slotIndex(plan.placed[code]), 4) || flagged() !== before) plan.placed = saved;
+  }
+  // Elective slots past the regular years: to the regular quarter from year
+  // 3 with the most room.
+  for (const entry of plan.electives || []) {
+    if (yearOf(entry.slot) <= lastRegular || entry.repeat) continue;
+    let best = null;
+    for (const slot of planSlots()) {
+      if (slot.year > lastRegular || slot.q === "U" || slot.year < Math.min(3, lastRegular)) continue;
+      const used = quarterUnits(slot.id);
+      if (used + slotUnits(entry) <= plan.cap && (best === null || used < quarterUnits(best.id))) best = slot;
+    }
+    if (best) entry.slot = best.id;
+  }
+  const used = Object.values(plan.placed).concat((plan.electives || []).map(e => e.slot));
+  while (plan.years > regularYears && !used.some(slot => yearOf(slot) === plan.firstYear + plan.years - 1)) plan.years -= 1;
+}
+
+function repairOrder() {
+  for (let round = 0; round < 4; round++) {
+    let moved = false;
+    for (const code of Object.keys(plan.placed)) {
+      if (isDone(code) || !missingPrereqs(code).length) continue;
+      const before = plan.placed[code];
+      const wasAuto = (plan.auto || {})[code];
+      delete plan.placed[code];
+      if (!placeCourse(code)) plan.placed[code] = before;
+      if (wasAuto) plan.auto[code] = true;
+      else if (plan.placed[code] !== before) moved = true;
+    }
+    if (!moved) return;
+  }
+}
+
+/*
+  "Take one of" lists of 2–4 options: { options: [["MATH 2A"], ["MATH 3A"]],
+  required }. `required` means every rule above it is "all of", so the
+  student must take one of them (not one option among electives).
+*/
+function pickOneSets() {
+  const sets = [];
+  // An option's courses: one course, or a group of them; inside a group, a
+  // "one of" list counts as its first course still offered ("POLI 5 or
+  // POLI 5D or ECON 5" -> POLI 5).
+  function codesOf(item) {
+    if (item.type === "course") return item.code ? [item.code] : null;
+    if (item.type === "all") {
+      const parts = item.items.map(function (i) {
+        if (i.type === "course") return i.code ? [i.code] : null;
+        if (i.type === "choose" && i.count === 1 && i.items.every(c => c.type === "course" && c.code)) {
+          const first = i.items.find(c => nodesById[c.code] && nodesById[c.code].status === "active") || i.items[0];
+          return [first.code];
+        }
+        return null;
+      });
+      return parts.every(Boolean) ? parts.flat() : null;
+    }
+    return null;
+  }
+  (function visitAll(nodes, required) {
+    for (const node of nodes) {
+      if (node.optional) continue;      // (an honors program isn't filled in)
+      // "One of" up to four courses, or of any number of course groups
+      // (Data Science: one of five two-course pairs). A longer list of
+      // single courses is an elective list and gets a slot instead.
+      const groups = node.items && node.items.every(i => i.type === "all");
+      if (node.type === "choose" && node.count === 1 && node.items.length >= 2 && (node.items.length <= 4 || groups)) {
+        const options = node.items.map(codesOf);
+        if (options.every(Boolean)) {
+          // (The other courses of an option's own "one of", like CHEM 14AE beside
+          // 14A: not planned unless the student picks them.)
+          const others = node.items.map(item => item.type !== "all" ? [] : item.items
+            .filter(i => i.type === "choose" && i.count === 1).flatMap(i => i.items.map(c => c.code).filter(Boolean))
+            .filter(code => !codesOf(item).includes(code)));
+          sets.push({ options: options, others: others, required: required });
+          continue;
+        }
+      }
+      // ("Choose 5" of exactly five items is all of them.)
+      const everyItem = node.type === "all" ||
+        (node.type === "choose" && node.items && node.count >= node.items.filter(i => i.type !== "text").length);
+      if (node.items) visitAll(node.items, required && everyItem);
+    }
+  })(graph.major.sections.map(s => s.requirement), true);
+  return sets;
+}
+
+/*
+  An elective slot goes, from year 3 on, in the quarter with the fewest
+  units so far (the earliest one if several tie). Filling the first quarter
+  with room each time used to load Fall and Winter of year 4 and leave
+  Spring nearly empty; this spreads them out. A year is added only when
+  no quarter has room.
+*/
+function addElectiveSlot(key, repeat) {
+  plan.electives = plan.electives || [];
+  const slots = planSlots();
+  const units = repeat ? unitsOf(repeat) : ELECTIVE_UNITS;
+  // (A repeated course, like an ensemble, goes from the first year.)
+  let from = repeat ? firstOpenIndex() : Math.max(0, slots.findIndex(s => s.year >= 3), firstOpenIndex());
+  for (;;) {
+    const list = planSlots();
+    let best = null;
+    for (let i = from; i < list.length; i++) {
+      if (list[i].q === "U") continue;
+      const used = quarterUnits(list[i].id);
+      if (used + units <= plan.cap && (best === null || used < quarterUnits(best.id))) best = list[i];
+    }
+    if (best) {
+      const entry = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: key, slot: best.id };
+      if (repeat) entry.repeat = repeat;
+      plan.electives.push(entry);
+      return true;
+    }
+    if (plan.years + plan.firstYear - 1 >= MAX_YEARS) return false;
+    plan.years += 1;
+  }
+}
+
+// Move a course or elective slot one quarter earlier (-1) or later (+1).
+function moveSelected(step) {
+  const slots = planSlots();
+  const elective = (plan.electives || []).find(e => e.id === planSelected);
+  const current = elective ? elective.slot : plan.placed[planSelected];
+  const index = slots.findIndex(s => s.id === current) + step;
+  if (index < 0) return;
+  if (index >= slots.length) {
+    if (plan.years + plan.firstYear - 1 >= MAX_YEARS) return;
+    plan.years += 1;
+  }
+  const target = planSlots()[index].id;
+  if (elective) elective.slot = target; else plan.placed[planSelected] = target;
+  planChanged();
+}
+
+function moveTo(id, slotId) {
+  const elective = (plan.electives || []).find(e => e.id === id);
+  if (elective) elective.slot = slotId;
+  else {
+    plan.placed[id] = slotId;
+    delete (plan.auto || {})[id];          // moved by hand: the student's choice now
+    const info = courseInfo(id);
+    plan.info = plan.info || {};
+    plan.info[id] = { title: info.title, units: info.units, offered: info.offered };
+  }
+  planChanged();
+}
+
+function removeSelected() {
+  if ((plan.electives || []).some(e => e.id === planSelected)) {
+    plan.electives = plan.electives.filter(e => e.id !== planSelected);
+  } else {
+    delete plan.placed[planSelected];
+  }
+  planSelected = null;
+  planChanged();
+  showPlanSummary();
+}
+
