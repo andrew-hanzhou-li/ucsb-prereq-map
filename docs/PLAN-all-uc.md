@@ -410,3 +410,25 @@ Andrew asked for each campus in its own colors, from what the campus itself endo
 - The cheer ends Auto-fill's message only when every requirement that isn't optional is planned (`everyRequirementPlanned()`).
 - No logos, seals, wordmarks or mascot art: the site is unofficial.
 - Tests: `check_themes` in `tests/test_site.py`.
+
+## Changes from the review list (2026-12-05)
+
+Andrew answered a list of 19 suggested changes. Done:
+
+- **Accessibility (1-4):** hidden headings for the map and the plan; the course search is a proper combobox (`aria-controls`, `aria-expanded`, `aria-activedescendant`); the plan grid's corner cell has a hidden "Year" label; the masthead "change" link is white on blue. axe finds no problem on the map, the plan or the open search.
+- **AP charts (8):** all nine campuses (`data/<c>/ap_credit.json`, from each campus's page on the UC Admissions AP chart; `pipeline/build_credit.py --campus <c>`). Rows that share a score are merged, because `apRow()` takes the first row with the score.
+- **Footer (11):** "Built from the 2026-27 <catalog>, data of <date>" (`majors.json` now holds `catalog_year` and `built`).
+- **Report a problem (12):** a link under each requirement section and the program summary opens a filled-in GitHub issue.
+- **Print (13):** "Print or save as PDF" in the plan; the print view shows the grid, then the requirements on a new page.
+- **Site tests in parts (16):** `python3 tests/test_site.py 8765 [part ...]`; parts majors, map, phone, campuses, readers, themes, ap, single. The whole suite takes about 2 minutes, so CI keeps one job (a matrix would install Playwright once per part).
+- **Scripts in files by section (15):** app.js is now app.js, map-marks.js, map-layout.js, map-lines.js, map-panel.js; planner.js is now planner.js, plan-requirements.js, plan-grid.js, plan-autofill.js, plan-share.js. Joined in order they are the old files (only `loadTaken()`/`saveTaken()` moved to app.js, because `taken` is read while app.js loads). Rule: code that runs while the page loads may only use names from its own file or earlier files.
+- **Shared converter code (17):** `pipeline/convert/` (edits.py, rows.py, prose.py, shorthand.py). No campus converter loads another campus's converter now. `python3 pipeline/check_converters.py [--only <campus> ...]` runs every converter on a copy and lists the campuses whose files change (20 s); with `--only` it fails when another campus changes. It ignores line ends (the UCSB files were committed from Windows). Proof: all nine campuses rebuild byte for byte after the move; a test change in Davis's own file changed only Davis; a test change in rows.py reached Davis, Santa Cruz, Riverside, Irvine and Merced and `--only ucd` failed.
+- **Publish retry and live check (18, 19):** the deploy step tries twice; then `tests/live_check.py` waits until every live script matches the commit and opens one major per campus.
+
+Not done, with the reason:
+
+- **One course file per campus (5):** measured first. A median major file is 11-20 KB gzipped; one course file per campus is 220-750 KB gzipped. A user who opens one or two majors would download 20-50 times more. Only a user who opens 30 or more majors would gain. Not built; Andrew to decide.
+- **Longer cache (6):** GitHub Pages always sends max-age=600. Longer caching needs header rules in Andrew's Caddy (his server, his decision).
+- **Davis terms (10):** the Registrar's class search has every term but refuses cloud requests (Cloudflare 403). It needs a fetch from Andrew's computer, as for Irvine.
+- **Rename the repository (14):** the GitHub Pages address changes with the name, so Caddy must change at the same time. Waits for Andrew.
+- **Retired courses for all campuses (7):** branch `old-courses`; waits for Andrew's review.

@@ -6,7 +6,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 
 - **Stepwise:** a free, unofficial degree planner for University of California students. Per campus: a prerequisite map of each major, a quarter (or semester) plan grid with Auto-fill, AP and other credit, and links to the official catalog.
 - **Repository:** `andrew-hanzhou-li/ucsb-prereq-map`, local clone `/home/user/ucsb-prereq-map`.
-- **Live site:** https://ucsbplanner.duckdns.org. Caddy proxies it to GitHub Pages. The "Publish site" workflow publishes `site/` on each push to `main`; the "Tests" workflow runs the test suites.
+- **Live site:** https://stepwise.duckdns.org (ucsbplanner.duckdns.org redirects to it). Caddy proxies it to GitHub Pages. The "Publish site" workflow publishes `site/` on each push to `main`; the "Tests" workflow runs the test suites.
 - **Owner:** Andrew. He decides design, hosting and scope. Large standing requests from him:
   - "finish <campus> to the same standard as everything else";
   - "run the tests a few times";
@@ -27,7 +27,8 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
 Open work:
-- **Riverside retired courses** (branch `ucr-old-courses`): older catalogs for retired required courses. Andrew approved the plan ("make sure it's clear that the course is retired and differentiated"). Do NOT merge to main until he has seen the results and approved.
+- **Retired and missing courses, all campuses** (branch `old-courses`): Riverside's older catalogs, plus "place held" chips for required courses not in the current catalog. Andrew: "work on it then show me before pushing to main". Do NOT merge until he approves.
+- **Review list 2026-12-05:** done and not done, with reasons: `docs/PLAN-all-uc.md`, "Changes from the review list".
 
 ## 3. Standing rules (from Andrew; binding)
 
@@ -54,8 +55,10 @@ Open work:
   - `section_choices.json` (hand fixes from audits).
 - `site/`:
   - `campus.js`: campus list and status (`ready` / `next` / `later`), and `CAMPUS_DETAILS` (catalog name, links, terms);
-  - `planner.js`: plan grid, `progress()`, `allocateCourses()`, `autoFill()`, `pickCourses()`;
-  - the map and panel code.
+  - the map: `app.js` (loading), `map-marks.js`, `map-layout.js`, `map-lines.js`, `map-panel.js`;
+  - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
+  - code that runs while the page loads may only use names from its own file or files loaded before it (`index.html` order).
+- `pipeline/convert/`: converter code that two or more campuses share (`edits.py`, `rows.py`, `prose.py`, `shorthand.py`). No campus converter loads another's. After a change to any converter, run `python3 pipeline/check_converters.py --only <campus>`: it fails if another campus's files change.
 - `docs/PLAN-all-uc.md`: the plan, decisions and a section per campus, with scores and known limits.
 
 ### Program file format (all campuses)
@@ -104,7 +107,10 @@ Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units
 python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
-python3 tests/test_site.py 8765          # 1687 checks as of 2026-12-05 (readers, themes, campus list)
+python3 tests/test_site.py 8765          # 1694 checks as of 2026-12-05, about 2 minutes
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap single
+# Converters: which campuses does a change touch? (needs data/<c>/raw)
+python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
 python3 pipeline/campuses/ucd/build_prereqs.py
 python3 pipeline/campuses/ucd/build_majors.py
