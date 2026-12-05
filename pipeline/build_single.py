@@ -93,6 +93,8 @@ def main():
     page = read("index.html")
     page = replace_once(page, '<link rel="stylesheet" href="style.css">', "<style>\n" + read("style.css") + "</style>")
     page = replace_once(page, 'href="favicon.svg"', 'href="' + icon + '"')
+    # A file on the device can't be installed as an app (sw.js): no manifest.
+    page = re.sub(r'  <!-- Installable as an app.*?-->\n  <link rel="manifest"[^>]*>\n  <link rel="apple-touch-icon"[^>]*>\n', "", page, flags=re.S)
 
     # Every script the page loads from site/ (student.js, app.js, credit.js…),
     # in the same order, copied into the page. The data goes in first, so

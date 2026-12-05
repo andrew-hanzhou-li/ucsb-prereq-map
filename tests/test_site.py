@@ -157,6 +157,9 @@ def open_major(page, base, stem, major_id):
 
 
 def new_page(browser, **options):
+    # The service worker (sw.js) would hide later requests from page.route();
+    # only the offline check turns it on.
+    options.setdefault("service_workers", "block")
     page = browser.new_page(**options)
     page.errors = []
     page.on("pageerror", lambda e: page.errors.append(str(e)))
@@ -2070,8 +2073,114 @@ def part_single_file(p):
         page.click("#all-link")
         page.wait_for_timeout(300)
         check("single file: 'All majors and minors' works", page.is_visible("#welcome"))
+        check("single file: no app manifest (a file can't be installed)", 'rel="manifest"' not in page.content())
+        check("single file: no service worker", page.evaluate("navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(r => r.length) : 0") == 0)
         check("single file: no JavaScript errors", not page.errors, page.errors)
         browser.close()
+
+
+AUTO_FILL = "plan.placed = {}; plan.electives = []; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true); refreshPlan();"
+
+
+def open_filled_plan(page, campus, stem):
+    page.goto(SITE + "#" + campus + "/plan/" + stem)
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.evaluate(AUTO_FILL)
+    page.wait_for_timeout(300)
+
+
+def check_explore(p):
+    """16. The summary panel's extra sections (explore.js): units to graduate,
+    what to take next term, courses that would push the plan back, a second
+    program, programs close to done, a switch, the same major at other UCs,
+    and the site opening offline (sw.js)."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+
+    open_filled_plan(page, "ucsb", "economics-ba")
+    units = page.inner_text("#explore-units")
+    check("explore: units to graduate say UCSB's 180", "180" in units, units)
+    check("explore: units to graduate have a bar", page.locator("#explore-units .unit-bar").count() == 1)
+    check("explore: next term lists courses", page.locator("#explore-next [data-explore-course]").count() > 0,
+          page.inner_text("#panel-body")[:400])
+    check("explore: one program offers a second", page.inner_text("#explore-add h3") == "Add a minor or second major")
+    page.click("[data-explore-focus]")
+    check("explore: the button goes to the program box", page.evaluate("document.activeElement.id") == "major-input")
+    name = page.evaluate("displayName(majors.find(m => m.file === 'statistics-and-data-science-bs.json').name)")
+    page.fill("#compare-input", name)
+    page.press("#compare-input", "Enter")
+    page.wait_for_selector("#compare-result p", timeout=10000)
+    result = page.inner_text("#compare-result")
+    check("explore: a switch counts what carries over", "of your courses count toward it" in result, result)
+
+    page.goto(SITE + "#ucla/plan/computer-science-bs")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.evaluate(AUTO_FILL)
+    check("explore: UCLA (no minors here) offers a second major", page.inner_text("#explore-add h3") == "Add a second major")
+
+    open_filled_plan(page, "ucm", "electrical-engineering-b-s")
+    risks = page.evaluate("scheduleRisks().map(r => r.code)")
+    check("explore: Merced EE warns that MATH 005 sets the pace", "MATH 005" in risks, risks)
+    check("explore: the warning is in the panel", "MATH 005" in page.inner_text("#explore-schedule"))
+
+    open_filled_plan(page, "ucd", "psychology-bs")
+    page.wait_for_selector("#explore-close:not([hidden])", timeout=10000)
+    close = page.inner_text("#explore-close")
+    check("explore: Davis Psychology is close to another program", "You're close to" in close and "more:" in close, close)
+    page.click("#explore-across summary")
+    page.wait_for_selector("#explore-across table.across", timeout=10000)
+    across = page.inner_text("#explore-across")
+    check("explore: at other UCs, a row per campus", page.locator("#explore-across tbody tr").count() == 9, across)
+    check("explore: at other UCs, Davis is marked", page.locator("#explore-across tr.here").count() == 1)
+    check("explore: at other UCs, Berkeley in semester units", "semester units" in across)
+
+    page.goto(SITE + "#ucsb/plan/economics-ba+statistics-and-data-science-bs")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && graph.major.programs && graph.major.programs.length === 2",
+                           timeout=20000)
+    page.evaluate(AUTO_FILL)
+    shared = page.inner_text("#explore-shared")
+    check("explore: two programs show their shared courses", "toward more than one program" in shared, shared)
+
+    page.goto(SITE + "#campus")
+    page.wait_for_selector("#across-input", timeout=10000)
+    page.fill("#across-input", "psychology 2")
+    check("explore: a typed digit doesn't pick a campus", "#campus" in page.url, page.url)
+    page.fill("#across-input", "psychology")
+    page.press("#across-input", "Enter")
+    page.wait_for_selector("#across-results table.across", timeout=10000)
+    rows = page.inner_text("#across-results")
+    check("explore: campus screen compares psychology at 9 UCs",
+          page.locator("#across-results tbody tr:not(.none)").count() == 9, rows)
+    check("explore: UCSB's psychology major is Psychological & Brain Sciences",
+          "Psychological & Brain Sciences - BS" in rows, rows)
+    page.click("#across-results a:has-text('Psychology - BA') >> nth=0")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && CAMPUS === 'ucb'", timeout=20000)
+    check("explore: a row opens that campus's program", "#ucb/psychology-ba" in page.url, page.url)
+    check("explore: no JavaScript errors", not page.errors, page.errors)
+    page.close()
+
+    # Offline: a visited program opens again with no connection.
+    context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="allow")
+    page = context.new_page()
+    page.route("**/fonts.googleapis.com/**", lambda route: route.abort())
+    page.route("**/fonts.gstatic.com/**", lambda route: route.abort())
+    manifest = page.request.get(SITE + "manifest.webmanifest").json()
+    check("offline: the manifest names the app", manifest.get("short_name") == "Stepwise")
+    for icon in manifest["icons"]:
+        check("offline: icon %s is there" % icon["src"], page.request.get(SITE + icon["src"]).ok)
+    page.goto(SITE + "#ucd/psychology-bs")
+    page.wait_for_function("navigator.serviceWorker.ready.then(() => true)", timeout=20000)
+    page.reload()     # the first visit isn't kept: the worker starts during it
+    page.wait_for_function("navigator.serviceWorker.controller !== null && typeof graph !== 'undefined' && graph && "
+                           "document.querySelectorAll('.box').length > 0", timeout=20000)
+    page.wait_for_timeout(500)
+    context.set_offline(True)
+    page.reload()
+    page.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=20000)
+    check("offline: a visited program opens with no connection", "Psychology" in page.inner_text("#chosen"))
+    context.set_offline(False)
+    context.close()
+    browser.close()
 
 
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
@@ -2086,6 +2195,7 @@ PARTS = {
     "ap": check_ap_charts,
     "substitutes": check_substitutes,
     "about": check_about,
+    "explore": check_explore,
     "single": part_single_file,
 }
 

@@ -508,3 +508,13 @@ document.addEventListener("keydown", function (event) {
   const campus = CAMPUSES[Number(event.key) - 1];
   if (/^[1-9]$/.test(event.key) && campus && isReady(campus.id)) location.hash = "#" + campus.id + "/";
 });
+
+// Offline use and "Add to Home Screen" (sw.js). Not in the one-file copy,
+// which is already a file on the device, and only where browsers allow it
+// (https, or this computer while testing).
+if ("serviceWorker" in navigator && !window.EMBEDDED &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* offline use is a bonus */ });
+  });
+}

@@ -275,7 +275,7 @@ SAME_COLUMN = {"ucsb": {
 
 def test_real_graphs(campus):
     files = [f for f in glob.glob(os.path.join("site", "data", campus, "*.json"))
-             if not f.endswith(("majors.json", "credit.json", "course-index.json"))]   # not program graphs
+             if not f.endswith(("majors.json", "credit.json", "course-index.json", "requirements.json"))]   # not program graphs
     check("site/data/%s has graphs (run build_graph.py first)" % campus, len(files) > 0)
 
     for path in files:
@@ -327,6 +327,26 @@ def test_condition_text(path):
     check("no condition with empty text in %s" % path, not empty, sorted(set(empty))[:10])
 
 
+def test_requirement_index():
+    """site/data/<campus>/requirements.json and site/data/campuses.json
+    (build_reqindex.py) must match the program graphs: run
+    build_reqindex.py after build_graph.py."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
+    import build_reqindex
+    with open(os.path.join(build_reqindex.DATA, "campuses.json"), encoding="utf-8") as f:
+        table = json.load(f)
+    for campus in build_reqindex.CAMPUSES:
+        index = build_reqindex.build_index(campus)
+        with open(os.path.join(build_reqindex.DATA, campus, "requirements.json"), encoding="utf-8") as f:
+            saved = json.load(f)
+        check("requirements.json is current for %s (run build_reqindex.py)" % campus, saved == index)
+        check("campuses.json is current for %s (run build_reqindex.py)" % campus,
+              table.get(campus) == build_reqindex.summary(index))
+    # The short form keeps choices: UCSB Economics has a "one of" somewhere.
+    econ = [p for p in build_reqindex.build_index("ucsb")["programs"] if p["file"] == "economics-ba.json"][0]
+    check("requirements.json keeps choices", '"c":' in json.dumps(econ["req"], separators=(",", ":")))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_rules()
@@ -336,5 +356,6 @@ if __name__ == "__main__":
     test_real_graphs("ucsd")
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
+    test_requirement_index()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

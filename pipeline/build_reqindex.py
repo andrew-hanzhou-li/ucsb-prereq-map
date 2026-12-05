@@ -11,7 +11,8 @@ requirements, for the features that look across programs:
     python3 pipeline/build_reqindex.py --campus ucd
 
 It reads the program graphs in site/data/<campus>/ (written by
-build_graph.py), so run it after build_graph.py. It writes:
+build_graph.py). build_graph.py runs it at its end; run it by hand only
+after changing this file. It writes:
 
   site/data/<campus>/requirements.json
     {"programs": [{"file", "name", "kind", "department", "req": [...], "text": N}],
@@ -165,13 +166,17 @@ def summary(index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--campus", nargs="*", default=CAMPUSES)
-    args = parser.parse_args()
+    write(parser.parse_args().campus)
+
+
+# build_graph.py calls this at its end, so the files never fall behind.
+def write(campuses):
     table_path = os.path.join(DATA, "campuses.json")
     table = {}
     if os.path.exists(table_path):
         with open(table_path) as f:
             table = json.load(f)
-    for campus in args.campus:
+    for campus in campuses:
         index = build_index(campus)
         out = os.path.join(DATA, campus, "requirements.json")
         with open(out, "w") as f:

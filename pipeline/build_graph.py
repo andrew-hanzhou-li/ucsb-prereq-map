@@ -649,6 +649,10 @@ def main():
             json.dump(dict(sorted(course_index.items())), f, ensure_ascii=False, separators=(",", ":"))
         print("Course index: %d courses" % len(course_index))
 
+    # The short requirement file and the campus comparison (build_reqindex.py).
+    import build_reqindex
+    build_reqindex.write([campus])
+
     kinds = {}
     for m in built:
         kinds[m["kind"]] = kinds.get(m["kind"], 0) + 1
