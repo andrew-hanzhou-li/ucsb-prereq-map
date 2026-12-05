@@ -101,6 +101,10 @@ function creditUpdated() {
       if (selected) showDetails(selected); else showMajorSummary();
     }
   }
+  if (currentView === "transfer") {
+    pruneCovered();
+    planChanged();
+  }
   if (currentView === "plan") {
     const removed = pruneCovered();
     if (removed) say(removed + (removed === 1 ? " course" : " courses") + " your credit covers came out of the plan.");

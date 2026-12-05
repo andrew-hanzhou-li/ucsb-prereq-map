@@ -111,6 +111,8 @@ const PLAN_KEY = storageKey("plan");   // campus.js
 function emptyPlan() {
   return {
     firstYear: 1,       // 3 for a transfer student, who starts in year 3
+                        // (plan.college, transfer.js: their community
+                        // college, whose years 1 and 2 come first)
     years: 4,
     startYear: defaultStartYear(),
     summer: false,

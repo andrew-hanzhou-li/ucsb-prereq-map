@@ -231,13 +231,17 @@ function lastIndex(pos) {
 // The name of term `i`, counting on past the plan's last year if needed.
 function termNameAt(i) {
   const keys = yearKeys();
-  return slotName((plan.firstYear + Math.floor(i / keys.length)) + "-" + keys[i % keys.length]);
+  return slotName((planStartYear() + Math.floor(i / keys.length)) + "-" + keys[i % keys.length]);
 }
 
 // The first term from `i` on when the course is usually offered.
 function offeredFrom(code, i) {
   const keys = yearKeys();
-  for (let j = i; j < i + 3 * keys.length; j++) if (offeredIn(code, keys[j % keys.length])) return j;
+  const slots = planSlots();
+  for (let j = i; j < i + 3 * keys.length; j++) {
+    const slot = slots[j] || { year: Infinity, q: keys[j % keys.length] };
+    if (offeredInSlot(code, slot)) return j;
+  }
   return i;
 }
 

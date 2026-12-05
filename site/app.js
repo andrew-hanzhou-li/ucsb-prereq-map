@@ -57,7 +57,7 @@ const ROLE_NAMES = {
 let majors = [];            // majors and minors (data/majors.json)
 let currentPrograms = [];   // the entries from majors.json on the map (one or more)
 let dataDates = {};         // the catalog year and build date in majors.json (footer)
-let currentView = "map";    // "map" or "plan" (planner.js)
+let currentView = "map";    // "map", "plan" (planner.js) or "transfer" (transfer.js)
 let graph = null;           // the loaded major's graph
 let loading = 0;            // counts loads, so a slow one can't replace a newer one
 let nodesById = {};         // course code -> course from the graph
@@ -79,8 +79,10 @@ const el = {
   views: document.getElementById("views"),
   viewMap: document.getElementById("view-map"),
   viewPlan: document.getElementById("view-plan"),
+  viewTransfer: document.getElementById("view-transfer"),
   mapArea: document.querySelector(".map-area"),
   planArea: document.getElementById("plan-area"),
+  transferArea: document.getElementById("transfer-area"),
   courseInput: document.getElementById("course-input"),
   allLink: document.getElementById("all-link"),
   toggles: document.getElementById("toggles"),
@@ -170,7 +172,8 @@ async function start() {
     if (!button) return;
     const programs = currentPrograms.filter(p => p.id !== button.dataset.remove);
     if (!programs.length) location.hash = campusHash();
-    else location.hash = currentView === "plan" ? planHashFor(programs) : hashFor(programs, null);
+    else location.hash = currentView === "plan" ? planHashFor(programs)
+                       : currentView === "transfer" ? transferHashFor(programs) : hashFor(programs, null);
   });
 
 
@@ -297,6 +300,11 @@ function readHash() {
     const parts = raw.slice(5).split("/");
     return { view: "plan", stems: parts[0] ? parts[0].split("+") : [], course: null, shared: parts[1] || null };
   }
+  // The Transfer view (transfer.js): "transfer/" in front.
+  if (raw.startsWith("transfer/")) {
+    const programs = raw.slice(9).split("/")[0];
+    return { view: "transfer", stems: programs ? programs.split("+") : [], course: null, shared: null };
+  }
   const slash = raw.indexOf("/");
   const programs = slash < 0 ? raw : raw.slice(0, slash);
   const course = slash < 0 ? null : raw.slice(slash + 1).replace(/\+/g, " ").toUpperCase() || null;
@@ -311,11 +319,15 @@ function planHashFor(programs) {
   return campusHash() + "plan/" + programs.map(p => stem(p.file)).join("+");
 }
 
+function transferHashFor(programs) {
+  return campusHash() + "transfer/" + programs.map(p => stem(p.file)).join("+");
+}
+
 // Keep the address bar in step with the selection, so copying it shares this
 // exact view. replaceState changes the address without adding a Back step
 // for every click, and without firing "hashchange".
 function rememberInAddress() {
-  if (!currentPrograms.length || currentView === "plan") return;
+  if (!currentPrograms.length || currentView !== "map") return;
   if (document.body.classList.contains("choosing-campus")) return;   // the address is #campus
   const code = selected && nodesById[selected] ? selected : null;
   const target = hashFor(currentPrograms, code);
@@ -352,7 +364,7 @@ async function loadFromHash() {
     if (!(await loadPrograms(programs))) return;
   }
   showView(wanted.view, wanted.shared);
-  if (wanted.view === "plan") return;
+  if (wanted.view !== "map") return;
   if (wanted.course && nodesById[wanted.course]) {
     if (wanted.course !== selected) selectCourse(wanted.course, true);
   } else if (selected) {
@@ -368,16 +380,22 @@ function showView(view, shared) {
   currentView = view;
   el.viewMap.href = hashFor(currentPrograms, null);
   el.viewPlan.href = planHashFor(currentPrograms);
+  el.viewTransfer.href = transferHashFor(currentPrograms);
   el.viewMap.classList.toggle("current", view === "map");
   el.viewPlan.classList.toggle("current", view === "plan");
+  el.viewTransfer.classList.toggle("current", view === "transfer");
   el.views.hidden = false;
   el.mapArea.hidden = view !== "map";
   el.planArea.hidden = view !== "plan";
+  el.transferArea.hidden = view !== "transfer";
+  el.panel.hidden = view === "transfer";     // the Transfer view is one page, with no side panel
   el.toggles.hidden = view !== "map";
   el.courseInput.parentElement.hidden = view !== "map";
   el.top.classList.remove("compact");      // a new view starts at its top, with the full header
   if (view === "plan") {
     openPlan(shared);
+  } else if (view === "transfer") {
+    openTransfer();
   } else if (!selected) {
     showMajorSummary();
   }
@@ -415,6 +433,7 @@ function showHome() {
   el.views.hidden = true;
   el.mapArea.hidden = false;
   el.planArea.hidden = true;
+  el.transferArea.hidden = true;
   el.toggles.hidden = true;             // nothing to show or hide until a program is open
   el.courseInput.parentElement.hidden = false;
   el.courseInput.disabled = false;      // course search works from the front page too

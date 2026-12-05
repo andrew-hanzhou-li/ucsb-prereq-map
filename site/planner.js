@@ -108,15 +108,36 @@ function printPlan() {
 // ===========================================================================
 
 // Every quarter in the plan, in order: [{ id: "1-F", year: 1, q: "F" }, …]
+// A transfer student who plans their community college years (Transfer
+// view, plan.college) has them as years 1 and 2, before the UC's years 3
+// and 4; those slots are marked `college`.
 function planSlots() {
   const list = [];
-  for (let year = plan.firstYear; year < plan.firstYear + plan.years; year++) {
+  for (let year = planStartYear(); year < plan.firstYear + plan.years; year++) {
     for (const quarter of QUARTERS) {
       if (quarter.key === "U" && !plan.summer) continue;
-      list.push({ id: year + "-" + quarter.key, year: year, q: quarter.key });
+      list.push({ id: year + "-" + quarter.key, year: year, q: quarter.key, college: year < plan.firstYear });
     }
   }
   return list;
+}
+
+// The first year in the grid: 1, or 3 for a transfer plan without its
+// community college years.
+function planStartYear() {
+  return plan.firstYear === 3 && plan.college ? 1 : plan.firstYear;
+}
+
+// A slot id ("1-F") or slot in the community college years.
+function atCollege(slot) {
+  const year = typeof slot === "string" ? Number(slot.split("-")[0]) : slot.year;
+  return Boolean(plan.college) && year < plan.firstYear;
+}
+
+// A course fits a term's season: at the community college any term does
+// (its own schedule isn't known here), at the UC the usual terms.
+function offeredInSlot(code, slot) {
+  return atCollege(slot) ? (slot.q !== "U" || plan.summer) : offeredIn(code, slot.q);
 }
 
 function slotIndex(id) {
@@ -423,6 +444,9 @@ function placementYear(code) {
   const number = parseInt((/\s(\d+)/.exec(code) || [])[1], 10);
   const level = courseInfo(code).level || (number >= 100 && number < 200 ? "upper" : "");
   if (level === "upper") year = Math.max(year, 2);
+  // Community colleges teach only lower-division courses: an upper-division
+  // one waits for the UC years.
+  if (level !== "lower" && planStartYear() < plan.firstYear) year = Math.max(year, plan.firstYear);
   return year;
 }
 
@@ -451,7 +475,7 @@ function earliestSlot(code, fromIndex, partners) {
   const together = [code].concat(partners || []);
   const units = together.reduce((sum, c) => sum + unitsOf(c), 0);
   for (let i = Math.max(fromIndex || 0, firstOpenIndex()); i < slots.length; i++) {
-    if (together.some(c => slots[i].year < placementYear(c) || !offeredIn(c, slots[i].q))) continue;
+    if (together.some(c => slots[i].year < placementYear(c) || !offeredInSlot(c, slots[i]))) continue;
     if (quarterUnits(slots[i].id, code) + units > plan.cap) continue;
     if (!together.every(c => metAt(courseInfo(c).requires, i, c, true))) continue;
     return slots[i].id;

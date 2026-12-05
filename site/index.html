@@ -58,6 +58,7 @@
       <nav class="views" id="views" hidden aria-label="View">
         <a href="#" id="view-map">Map</a>
         <a href="#" id="view-plan">Plan</a>
+        <a href="#" id="view-transfer">Transfer</a>
       </nav>
       <label class="picker">
         <span class="visually-hidden campus-program-label">Major or minor</span>
@@ -166,6 +167,10 @@
         <div class="plan-grid" id="plan-grid"></div>
       </div>
     </section>
+
+    <!-- The Transfer view (transfer.js): a community college student's
+         years there and at this UC, and the program's lower-division courses. -->
+    <section class="transfer-area" id="transfer-area" aria-label="Transferring from a community college" hidden></section>
 
     <aside class="panel" id="panel" aria-live="polite" hidden>
       <button type="button" class="panel-handle" id="panel-handle">Course details</button>
@@ -279,6 +284,7 @@
   <script src="plan-share.js"></script>
   <script src="grades.js"></script>
   <script src="transcript.js"></script>
+  <script src="transfer.js"></script>
   <script src="explore.js"></script>
 </body>
 </html>
