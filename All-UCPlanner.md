@@ -24,7 +24,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
 | Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
 | Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | 148/148 (1 late: Computer Engineering's Fall-only chain) |
-| Merced | live 2026-12-05 (branch `ucm`) | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
+| Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
 Open work:
 - **Riverside retired courses** (branch `ucr-old-courses`): older catalogs for retired required courses. Andrew approved the plan ("make sure it's clear that the course is retired and differentiated"). Do NOT merge to main until he has seen the results and approved.
@@ -286,11 +286,15 @@ python3 pipeline/build_graph.py --campus ucm
   | Third | 5 changed | 40/40 | 0 |
 
 - **Known limits:** codes the pages name but the catalog lacks (AE 001/136/190, BCME 125/150/155, MIST 182, COMM 060/125/152/171/172, CSE 186/187, HIS 123, ...): Aerospace Engineering, Biochemical and Biomolecular Engineering and the four MIST emphases are short. Chemistry B.S. (Biological Chemistry) is late (BIO 102 after the CHEM 100-111 chain). New courses with no semester in 2024-27 (CHE 150) go in any semester.
-- **Site:** semesters, `termCap: 18` (Merced's first-semester maximum, Bobcat Advising Center), course links to the catalog. Tests: semesters and footer; catalog link for CSE 030; CSE 100 with concurrent CSE 031 and MATH 024; Auto-fill completes CSE B.S. in 4 years. The "campus not ready" checks serve `campus.js` with Merced as "later" (a route), because opening another campus reloads the page.
+- **Site:** semesters, `termCap: 18` (Merced's first-semester maximum, Bobcat Advising Center), course links to the catalog. Tests: semesters and footer; catalog link for CSE 030; CSE 100 with concurrent CSE 031 and MATH 024; Auto-fill completes CSE B.S. in 4 years; EE B.S. fits in 4 years without the CHE 150 chain. The "campus not ready" checks serve `campus.js` with Merced as "later" (a route), because opening another campus reloads the page.
 
 ## 8h. Planner changes made during Merced (all campuses)
 
-- Auto-fill's missing-prerequisite step picks the option of a "one of" that adds the fewest courses with their own prerequisites (`addedCost()`), not the first option (ENGR 194 listed CHE 150 first).
+- Auto-fill's missing-prerequisite step:
+  - an option that can be met (`plannable()`, so cross-listed twins inside it count) means the "one of" is met (ENGR 193's EE option with EE 122 / ME 141);
+  - it keeps the first option unless that brings a course with no recent term; then it takes the cheapest option without one (`addsUnscheduled()`, `addedCost()`; ENGR 194's CHE 150).
+- Tried and dropped: always the cheapest option (Riverside WRIT 009 invitation-only, late plans; skipped options looked free, new flags).
+- **Check:** sweeps `sweep_s25_*` against `sweep_s20_*`: no new short, flagged or late major on any campus.
 
 ## 9. Earlier campuses: short notes
 

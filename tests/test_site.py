@@ -805,6 +805,17 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         const done = graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; });
         return [done.every(Boolean), Math.max(...Object.values(plan.placed).map(t => +t.split('-')[0]))]; }""")
     check("ucm: Auto-fill completes Computer Science and Engineering B.S. in four years", got[0] and got[1] <= 4, got)
+    # ENGR 194 lists CHE 150 (a new course, no recent semester) first; an
+    # Electrical Engineering plan takes another option, not the Chemical
+    # Engineering chain. ENGR 193's "EE 102, EE 105 and EE 122" option is met
+    # though EE 122 has a cross-listed twin (ME 141).
+    ucsd.evaluate("localStorage.removeItem('prereq.ucm.plan')")
+    ucm_open("electrical-engineering-b-s")
+    got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
+        const done = graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; });
+        return [done.every(Boolean), Math.max(...Object.values(plan.placed).map(t => +t.split('-')[0])),
+                ['CHE 150', 'CHE 110', 'ME 137'].filter(c => plan.placed[c]), missingPrereqs('ENGR 194').length]; }""")
+    check("ucm: Electrical Engineering B.S. fits in four years without the CHE 150 chain", got[0] and got[1] <= 4 and got[2] == [] and got[3] == 0, got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucm.plan')")
     ucsd.goto(SITE + "?preview=off#campus")
     ucsd.wait_for_timeout(400)
