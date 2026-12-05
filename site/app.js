@@ -195,7 +195,7 @@ function fillCampusWords() {
   // Only UCSB has an AP chart and a transcript reader (GOLD's format) so far.
   if (!details.apChart) document.querySelectorAll(".ap-only").forEach(e => { e.hidden = true; });
   if (CAMPUS !== "ucsb") document.querySelectorAll(".ucsb-only").forEach(e => { e.hidden = true; });
-  // The transcript reader knows GOLD (UCSB) and TritonLink's Academic History (UCSD).
+  // The transcript reader: each campus's student record (campus.js, transcript).
   document.getElementById("plan-import").hidden = !details.transcript;
   if (details.transcript) {
     document.querySelectorAll(".transcript-system").forEach(e => { e.textContent = details.transcript.system; });

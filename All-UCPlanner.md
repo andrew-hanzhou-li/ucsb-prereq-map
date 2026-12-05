@@ -296,6 +296,11 @@ python3 pipeline/build_graph.py --campus ucm
 - Tried and dropped: always the cheapest option (Riverside WRIT 009 invitation-only, late plans; skipped options looked free, new flags).
 - **Check:** sweeps `sweep_s25_*` against `sweep_s20_*`: no new short, flagged or late major on any campus.
 
+## 8i. Transcript readers and campus themes (2026-12-05)
+
+- **Transcript readers:** all nine campuses have one now. Layouts, sources and confidence: `docs/PLAN-all-uc.md`, "Transcript readers". Code: `site/transcript.js` (`STOP_LINES`, `readLayoutCourse`, `catalogCode`, `htmlText`, `twoColumns`); config: `CAMPUS_DETAILS.<c>.transcript` (`format`, `columns: "auto"`). Samples: `tests/transcript_samples.py` (made up). Riverside, Irvine and Santa Cruz layouts are inferred, not seen: ask Andrew for a redacted real transcript before trusting them.
+- **Campus themes** (branch `themes`, not on main; Andrew decides): each campus's blue masthead, gold rule and highlight, its web heading font where the brand guide names a free one, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.

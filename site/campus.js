@@ -49,7 +49,10 @@ const CAMPUSES = [
 //   program(s)    what a student picks: UCSB has majors and minors; UCSD has
 //                 majors, plus a course map for each department
 //   examples      [address, name] for the front page's "For example"
-//   transcript    the student record the transcript reader understands (none: no reader)
+//   transcript    the student record the transcript reader understands (none: no reader):
+//                 system and document name, a sample for the paste box, `format`
+//                 (transcript.js, STOP_LINES: the layout) and `columns` (2, or "auto"
+//                 to tell from each PDF page)
 //   termCap       the most units a new plan puts in one term (16 when not given;
 //                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
@@ -83,6 +86,9 @@ const CAMPUS_DETAILS = {
     catalog: "UC Berkeley Undergraduate Catalog", catalogHome: "https://undergraduate.catalog.berkeley.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "COMPSCI 61A",
+    // CalCentral's Academic Summary (Berkeley has no unofficial transcript).
+    transcript: { system: "CalCentral", name: "Academic Summary from CalCentral", format: "berkeley", columns: "auto",
+                  sample: "Fall 2025\nClass  Title  Un.  Gr.  Pts.\nCOMPSCI 61A  Structure and Interpretation  4.0  A-  14.8\n…" },
     examples: [["computer-science-ba", "Computer Science (B.A.)"], ["economics-ba", "Economics (B.A.)"],
                ["data-science-ba", "Data Science (B.A.)"]],
   },
@@ -90,6 +96,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Davis General Catalog", catalogHome: "https://catalog.ucdavis.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "ECS 036A",
+    transcript: { system: "MyUCDavis", name: "unofficial transcript from MyUCDavis", format: "davis", columns: "auto",
+                  sample: "FALL QUARTER 2025\nECS  036A PROGRAMMING  A-  4.00  14.80\n…" },
     examples: [["computer-science-bs", "Computer Science (B.S.)"], ["economics-ab", "Economics (A.B.)"],
                ["psychology-ab", "Psychology (A.B.)"]],
   },
@@ -97,6 +105,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Santa Cruz General Catalog", catalogHome: "https://catalog.ucsc.edu/en/current/general-catalog/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 101", termCap: 19,
+    transcript: { system: "MyUCSC", name: "unofficial transcript from MyUCSC", format: "peoplesoft", columns: "auto",
+                  sample: "2025 Fall Quarter\nCSE  30  Programming Abstractions  5.00  5.00  A-  18.50\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a-general-psychology-major", "Psychology (B.A.)"]],
   },
@@ -106,6 +116,8 @@ const CAMPUS_DETAILS = {
     catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CS 010A",
+    transcript: { system: "R'Web", name: "unofficial transcript from R'Web", format: "banner", columns: "auto",
+                  sample: "Term: Fall Quarter 2025\nCS  010A  UG  Intro to Computer Science  A-  4.000  14.80\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },
@@ -114,6 +126,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "I&C SCI 46",
+    transcript: { system: "StudentAccess", name: "unofficial transcript from StudentAccess", format: "irvine", columns: "auto",
+                  sample: "2025 Fall Quarter\nINTRO TO PROGRAMMING  I&C SCI  31  4.0  A-  14.8\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],
                ["psychology-b-a", "Psychology (B.A.)"]],
   },
@@ -122,6 +136,8 @@ const CAMPUS_DETAILS = {
     catalog: "UC Merced General Catalog", catalogHome: "https://catalog.ucmerced.edu/",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: false, exampleCourse: "CSE 030",
+    transcript: { system: "MyStudentRecord", name: "academic transcript from MyStudentRecord", format: "banner", columns: "auto",
+                  sample: "Term: Fall Semester 2025\nCSE  030  Main  UG  Intro Programming  A-  4.000  14.80\n…" },
     examples: [["computer-science-and-engineering-b-s", "Computer Science and Engineering (B.S.)"],
                ["economics-b-a", "Economics (B.A.)"], ["psychology-b-a", "Psychology (B.A.)"]],
     // 18: Merced's most units in a first semester (Bobcat Advising Center);

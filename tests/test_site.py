@@ -833,6 +833,87 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     browser.close()
 
 
+def check_transcript_readers(p):
+    """11. Transcript readers for the campuses after UCLA: each campus's own
+    student record (made-up samples in transcript_samples.py), a semester
+    campus's transcript applied to the plan, a Davis printout in two
+    columns (PDF) and an Irvine page saved as HTML."""
+    import transcript_samples as ts
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    cases = [("ucb", "computer-science-ba", ts.BERKELEY, ts.BERKELEY_WANT, "Academic Summary from CalCentral"),
+             ("ucd", "computer-science-bs", ts.DAVIS, ts.DAVIS_WANT, "MyUCDavis"),
+             ("uci", "computer-science-b-s", ts.IRVINE_HTML, ts.IRVINE_WANT, "StudentAccess"),
+             ("ucr", "computer-science-b-s", ts.RIVERSIDE, ts.RIVERSIDE_WANT, "R'Web"),
+             ("ucsc", "computer-science-b-s", ts.SANTA_CRUZ, ts.SANTA_CRUZ_WANT, "MyUCSC"),
+             ("ucm", "computer-science-and-engineering-b-s", ts.MERCED, ts.MERCED_WANT, "MyStudentRecord")]
+    read = """async ([text, html]) => { await loadTranscriptCodes(); if (html) text = htmlText(text);
+      return parseTranscript(text).map(r => [r.code, r.grade, r.units, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null]); }"""
+    for campus, major, text, want, system in cases:
+        page.goto(SITE + "#%s/plan/%s" % (campus, major))
+        page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+        got = page.evaluate(read, [text, campus == "uci"])
+        check("%s: the transcript reader is offered (%s), and a sample is read: codes, grades, units, terms" % (campus, system),
+              page.is_visible("#plan-import") and system in page.inner_text("#transcript") and got == want,
+              [g for g in got if g not in want] or got)
+        page.evaluate("localStorage.removeItem('prereq.' + CAMPUS + '.plan')")
+
+    # Merced (semesters): the transcript goes into the plan.
+    page.goto(SITE + "#ucm/plan/computer-science-and-engineering-b-s")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.click("#plan-import")
+    page.fill("#transcript-text", ts.MERCED)
+    page.click("#transcript-read")
+    page.wait_for_selector(".review-table", timeout=10000)
+    page.click("#transcript-apply")
+    placed = page.evaluate("[plan.startYear, plan.placed['CSE 030'], plan.placed['CSE 031'], plan.grades['MATH 021'], plan.grades['CSE 031'] || null]")
+    check("ucm: a transcript goes into the plan by semester (Fall 2024, then Spring 2025 in progress)",
+          placed[0] == 2024 and placed[1].endswith("-F") and placed[2].endswith("-S") and placed[1][0] == placed[2][0] and
+          placed[3] == "B+" and placed[4] in (None, "IP"), placed)
+    page.evaluate("localStorage.removeItem('prereq.ucm.plan')")
+
+    # Davis: the official-style printout runs in two columns on the page.
+    lines = ts.DAVIS.strip().split("\n")
+    half = len(lines) // 2
+    column = lambda part: "".join("<div>%s</div>" % l.replace("&", "&amp;") for l in part)
+    pdf_maker = browser.new_page()
+    pdf_maker.set_content("<style>body{font:9px monospace;margin:0} .c{position:absolute;top:20px;width:42%} "
+                          ".l{left:20px} .r{left:54%}</style><div class='c l'>" + column(lines[:half]) +
+                          "</div><div class='c r'>" + column(lines[half:]) + "</div>")
+    folder = os.path.dirname(os.path.abspath(__file__))
+    pdf_path = os.path.join(folder, "test_transcript_ucd.pdf")
+    pdf_maker.pdf(path=pdf_path)
+    pdf_maker.close()
+    page.goto(SITE + "#ucd/plan/computer-science-bs")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.click("#plan-import")
+    page.set_input_files("#transcript-file", pdf_path)
+    page.click("#transcript-read")
+    page.wait_for_function("transcriptRows.length > 0 || document.getElementById('transcript-status').textContent.includes('read')", timeout=20000)
+    os.remove(pdf_path)
+    got = page.evaluate("transcriptRows.map(r => [r.code, r.grade, r.units, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null])")
+    check("ucd: a two-column PDF printout is read column by column", got == ts.DAVIS_WANT,
+          got or page.inner_text("#transcript-status"))
+    page.keyboard.press("Escape")
+
+    # Irvine: StudentAccess saved as a web page (.html), opened as a file.
+    html_path = os.path.join(folder, "test_transcript_uci.html")
+    with open(html_path, "w") as f:
+        f.write(ts.IRVINE_HTML)
+    page.goto(SITE + "#uci/plan/computer-science-b-s")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
+    page.click("#plan-import")
+    page.set_input_files("#transcript-file", html_path)
+    page.click("#transcript-read")
+    page.wait_for_selector(".review-table", timeout=10000)
+    os.remove(html_path)
+    got = page.evaluate("transcriptRows.map(r => [r.code, r.grade, r.units, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null])")
+    check("uci: a saved StudentAccess page (.html) is read, and its script isn't run",
+          got == ts.IRVINE_WANT and page.evaluate("document.title") != "x", got)
+    check("transcript readers: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     with open("site/data/ucsb/majors.json", encoding="utf-8") as f:
@@ -1731,6 +1812,7 @@ def main():
         browser.close()
 
         check_campuses(p)
+        check_transcript_readers(p)
 
         # 9. The single file, opened from the disk
         if not SINGLE_FILE.exists():

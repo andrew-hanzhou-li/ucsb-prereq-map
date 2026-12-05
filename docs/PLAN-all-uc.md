@@ -370,3 +370,22 @@ Sources: the 2026-27 General Catalog (catalog.ucmerced.edu, Acalog). It is behin
   - a "one of" option counts as met when it can be met (`plannable()`): a cross-listed twin inside an option is a "one of" too. ENGR 193's "EE 102, EE 105 and EE 122" option had looked unmet because EE 122 is cross-listed with ME 141;
   - Auto-fill keeps a "one of"'s first option, unless that option brings a course with no term in the recent schedule (a new course). Then it takes the option, of those that don't, that adds the fewest courses with their prerequisites (`addsUnscheduled()`, `addedCost()`). Merced's ENGR 194 lists CHE 150 first; it had brought the whole Chemical Engineering chain to Electrical Engineering plans. A wider rule (always the cheapest option) was tried and dropped: it made Riverside plans late (WRIT 009, an invitation-only course) and left new flags where a skipped option looked free.
   Sweep (`sweep_s25_*`): Merced 140 of 146 majors complete (6 short only by codes the catalog lacks), 5 flagged, 1 late (Chemistry B.S. Biological Chemistry: BIO 102 after the CHEM 100-111 chain). Against `sweep_s20_*`, no campus has a new short, flagged or late major.
+
+## Transcript readers for the other six campuses (2026-12-05)
+
+UCSB (GOLD), UC San Diego (TritonLink) and UCLA (MyUCLA) had readers. The six other campuses now have one each (`site/transcript.js`, `STOP_LINES` and `readLayoutCourse`; `CAMPUS_DETAILS.<c>.transcript` in `campus.js`). Everything still happens in the browser, and every row is shown for checking before it's used.
+
+| Campus | Document the student opens | Layout `format` | Where the layout comes from | Confidence |
+|---|---|---|---|---|
+| Berkeley | CalCentral > My Academics > Academic Summary (Berkeley issues no unofficial transcript) | `berkeley` | Berkeley's own sample PDF (fake student) | high |
+| Davis | MyUCDavis unofficial transcript | `davis` | a real official transcript (two columns, fixed width); the online copy is said to match | medium-low |
+| Irvine | StudentAccess > Unofficial Transcript (an HTML page; save it, or print to PDF) | `irvine` | the open-source PeterPortal importer's code, no real capture | low-medium |
+| Riverside | R'Web > Student Academic Summary > Unofficial Transcript | `banner` | no sample found; UCR runs Ellucian Banner, so Merced's Banner layout with quarters | low |
+| Santa Cruz | MyUCSC > Transcript: View Unofficial (PDF or HTML) | `peoplesoft` | a student planner's parser (PeopleSoft SSR_TSPRT_H), no real capture | medium (HTML), low (PDF) |
+| Merced | UC Merced Connect > MyStudentRecord > Academic Transcript | `banner` | a real 2020 Banner 8 transcript (graduate); undergraduate and transfer rows unverified | high (2020 layout) |
+
+- **Shared rules:** term headings with the year first ("2024 Fall Quarter") or with "Semester"; numbers that start with letters ("DATA C8") in these layouts; codes matched to the catalog's spelling ("MATH 9B" is "MATH 009B" at Riverside, `catalogCode()`); subjects from `course-index.json` (no AP chart at these campuses); a saved web page (.html) is read as text with its table rows as lines (`htmlText()`, DOMParser, nothing in it runs); a PDF page is read in two columns when its lines have text on both sides of the middle and almost none across it (`twoColumns()`, Davis).
+- **Grades:** "—" (Berkeley) and a missing grade mean In Progress; "P*" (Davis, chosen Pass/No Pass) is P; W is listed and left unticked; a later attempt replaces an earlier one ("repeated: W replaced by In Progress"). Banner's "Transfer Credit Accepted" rows become credit for the campus course they name.
+- **Not itemised, so not read:** AP and transfer totals at Berkeley, Davis, Irvine and Santa Cruz (they list only units). Students add those in Credit.
+- **Tests:** made-up transcripts in each layout (`tests/transcript_samples.py`), a Merced transcript applied to a semester plan, a two-column Davis PDF and an Irvine page saved as HTML (`check_transcript_readers` in `tests/test_site.py`).
+- **To make them sure:** one redacted real transcript per campus, above all Riverside, Irvine and Santa Cruz (and today's Merced Banner 9 page).
