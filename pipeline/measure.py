@@ -37,6 +37,7 @@ Each group is split into two sets:
     py pipeline/measure.py --campus ucd
     py pipeline/measure.py --campus ucsc
     py pipeline/measure.py --campus uci
+    py pipeline/measure.py --campus ucm
                                       UC Davis's prerequisite lines on
                                       tests/ucd_labels.json
 """
@@ -97,7 +98,7 @@ def load_ucb():
 
 
 def load_ucd(campus="ucd"):
-    """UC Davis (and UC Santa Cruz, UC Riverside and UC Irvine, whose readers are built the same way): the
+    """UC Davis (and UC Santa Cruz, UC Riverside, UC Irvine and UC Merced, whose readers are built the same way): the
     labels hold the "Prerequisite(s):" line. The module is loaded by its
     path, under its own name, because the other campuses have a
     build_prereqs module too."""
@@ -164,6 +165,9 @@ def main():
     elif campus == "uci":
         parse = load_ucd("uci")
         labels = "tests/uci_labels.json"
+    elif campus == "ucm":
+        parse = load_ucd("ucm")
+        labels = "tests/ucm_labels.json"
     else:
         ucsb_parser = load_parser()
         parse = lambda text, code: ucsb_parser.parse(text)

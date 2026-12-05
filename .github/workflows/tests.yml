@@ -31,7 +31,8 @@ jobs:
             python tests/test_ucd.py &&
             python tests/test_ucsc.py &&
             python tests/test_ucr.py &&
-            python tests/test_uci.py
+            python tests/test_uci.py &&
+            python tests/test_ucm.py
           } 2>&1 | tee test-output.txt
 
       - name: Post the test summary

@@ -1,0 +1,2110 @@
+{
+ "about": [
+  "UC Merced requisite labels: each course's 'Requisites and Restrictions' block from the 2026-27 General Catalog (catalog.ucmerced.edu, saved on Andrew's computer), its lines joined with '. ' under their own labels (extract.py), and its requisite tree in pipeline/notation.py's notation, written from the text by two labelers each, using the labeling guide. The answers were generated with AI, not written by a person.",
+  "Each group has 67 random courses with requisite text ('random') and 33 from CSE, MATH, PHYS, CHEM, BIO, ECON, ME, EE, BIOE, CE, ENVE, MSE, ENGR, PSY, COGS and ESS ('major'), seed 20261205.",
+  "Agreement: tuning 100/100, heldout 99/100, final 99/100. Settled: CCST 113 'PH 102 | @consent' (the text lets students without PH 102 in with permission); PHYS 181 adds @other for 'Prior knowledge of basic programming is required' (as PHYS 127 in tuning). The two labelers are the same model with the same guide, so agreement is weaker evidence than two people would give.",
+  "Scores, each taken once before the reader was changed for that group: tuning 93/100 at the first run (trailing sentences ran into the line before them); heldout 100/100; final 100/100 exactly right (100/100 course logic), scored once after the reader was frozen. Merced's requisites come from its course system in one regular form, which is why the scores are high."
+ ],
+ "courses": [
+  {
+   "code": "PHIL 092",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "MGMT 191",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ECON 005 and ECON 006A. Open only to the following class level(s): Junior, Senior",
+   "expected": "ECON 005 & ECON 006A & @standing"
+  },
+  {
+   "code": "WRI 114",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or equivalent exam",
+   "expected": "WRI 010 | @exam"
+  },
+  {
+   "code": "JPN 192",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Instructor Permission Required: Yes",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "HS 160",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "ENG 190",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Literatures in English (Undergraduate), Environmental Humanities (Undergraduate)",
+   "expected": "@standing & @restriction"
+  },
+  {
+   "code": "COMM 139",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: COMM 015 or COMM 017 or COMM 018 or GASP 001",
+   "expected": "COMM 015 | COMM 017 | COMM 018 | GASP 001"
+  },
+  {
+   "code": "CEE 183",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: ENVE 110 or CEE 110 or ESS 110",
+   "expected": "ENVE 110* | CEE 110* | ESS 110*"
+  },
+  {
+   "code": "ENG 110",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "PHIL 110A",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: COGS 001 or PSY 001 or PHIL 001 or equivalent exam",
+   "expected": "COGS 001 | PSY 001 | PHIL 001 | @exam"
+  },
+  {
+   "code": "CEE 132",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENVE 130 or CEE 130 or CEE 100 or CE 100. Open only to following major/minor(s): Civil Engineering (Undergraduate), Environmental Engineering (Undergraduate)",
+   "expected": "(ENVE 130 | CEE 130 | CEE 100 | CE 100) & @restriction"
+  },
+  {
+   "code": "ENG 192",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: Any lower-division ENG course. Open only to the following class level(s): Junior, Senior. Instructor Permission Required: Yes",
+   "expected": "@other & @standing & @consent"
+  },
+  {
+   "code": "CHN 199",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "GEOG 193",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (GEOG 002 or HS 002) and (GEOG 161 or HS 161)",
+   "expected": "(GEOG 002 | HS 002) & (GEOG 161 | HS 161)"
+  },
+  {
+   "code": "GASP 092",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "EH 183",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "ENG 156",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "ENG 123",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "PHIL 160",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 005",
+   "expected": "PHIL 005"
+  },
+  {
+   "code": "WRI 116",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Instructor Permission Required: Yes. Permission of instructor required for non-science majors",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @consent"
+  },
+  {
+   "code": "SPAN 199",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "MGMT 192",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Instructor Permission Required: Yes",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "SPAN 060",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 001 or equivalent exam",
+   "expected": "WRI 001 | @exam"
+  },
+  {
+   "code": "AE 174",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENGR 120 and ME 136 and ME 140",
+   "expected": "ENGR 120 & ME 136 & ME 140"
+  },
+  {
+   "code": "HIST 098",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SOC 111",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001",
+   "expected": "SOC 001"
+  },
+  {
+   "code": "GASP 095",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SPAN 103",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 004 or SPAN 011 or equivalent exam",
+   "expected": "SPAN 004 | SPAN 011 | @exam"
+  },
+  {
+   "code": "MGMT 135",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ECON 005 and ECON 006A",
+   "expected": "ECON 005 & ECON 006A"
+  },
+  {
+   "code": "WRI 011",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "ROTC 063",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes. For Army ROTC students only",
+   "expected": "@consent & @restriction"
+  },
+  {
+   "code": "NSED 064",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (NSED 023 or NSED 033) and (NSED 024 or NSED 034). Prerequisite Courses with Concurrent Option: NSED 063",
+   "expected": "(NSED 023 | NSED 033) & (NSED 024 | NSED 034) & NSED 063*"
+  },
+  {
+   "code": "POLI 155",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 005 and (POLI 010 or ECON 010 or PSY 010 or SOC 010 or equivalent exam)",
+   "expected": "POLI 005 & (POLI 010 | ECON 010 | PSY 010 | SOC 010 | @exam)"
+  },
+  {
+   "code": "NSED 066",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (NSED 025 or NSED 023 or NSED 033) and (NSED 026 or NSED 024 or NSED 034). Corequisite Courses: NSED 065",
+   "expected": "(NSED 025 | NSED 023 | NSED 033) & (NSED 026 | NSED 024 | NSED 034) & NSED 065*"
+  },
+  {
+   "code": "POLI 098",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "POLI 127",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "ROTC 163",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes. For Army ROTC students only",
+   "expected": "@consent & @restriction"
+  },
+  {
+   "code": "CEE 001",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to following major/minor(s): Environmental Engineering (Undergraduate), Civil Engineering (Undergraduate), Undeclared Engineering (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "SOC 015",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "PH 120",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 100",
+   "expected": "PH 100"
+  },
+  {
+   "code": "PHIL 128",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 008 or PHIL 009",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 008 | PHIL 009"
+  },
+  {
+   "code": "PHIL 126",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior. PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 007 or PHIL 008 or PHIL 009",
+   "expected": "@standing & (PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 007 | PHIL 008 | PHIL 009)"
+  },
+  {
+   "code": "GASP 058",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to following major/minor(s): Global Arts Studies (Undergraduate), Global Arts Studies Minor (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "MATH 008",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to following major/minor(s): Anthropology (Undergraduate), Business Administration (Undergraduate), Critical Race & Ethnic Studies (Undergraduate), English (Undergraduate), Global Arts Studies (Undergraduate), History (Undergraduate), Philosophy (Undergraduate), Political Science (Undergraduate), Psychology (Undergraduate), Public Health BA (Undergraduate), Sociology (Undergraduate), Spanish (Undergraduate), Writing Studies (Undergraduate), Environmental Humanities (Undergraduate), Undeclared Soc Sci, Human, Art (Undergraduate). Restricted to SSHA majors and minors that do not require any calculus courses",
+   "expected": "@restriction"
+  },
+  {
+   "code": "PH 118",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 100 or PH 102 or BIO 012 or BIO 001",
+   "expected": "PH 100 | PH 102 | BIO 012 | BIO 001"
+  },
+  {
+   "code": "HIST 182",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ANTH 001 or ANTH 003 or ANTH 005 or HIST 005 or HIST 008 or HIST 010 or HIST 011 or HIST 016 or HIST 035 or HIST 039 or HIST 052 or HIST 060 or HIST 070 or HIST 071or CRES 001 or CRES 020 or CRES 040 or CRES 043 or CRES 051 or CRES 052 or HS 001 or HS 003 or HS 010 or equivalent exam",
+   "expected": "ANTH 001 | ANTH 003 | ANTH 005 | HIST 005 | HIST 008 | HIST 010 | HIST 011 | HIST 016 | HIST 035 | HIST 039 | HIST 052 | HIST 060 | HIST 070 | HIST 071 | CRES 001 | CRES 020 | CRES 040 | CRES 043 | CRES 051 | CRES 052 | HS 001 | HS 003 | HS 010 | @exam"
+  },
+  {
+   "code": "MGMT 180",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "FRE 099",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "EE 198",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "CHN 198",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SOC 183",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001 or CRES 001 or SOC 038 or SOC 060 or SOC 030",
+   "expected": "SOC 001 | CRES 001 | SOC 038 | SOC 060 | SOC 030"
+  },
+  {
+   "code": "COGS 195",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHYS 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHYS 009 or PHYS 009H or PHYS 019",
+   "expected": "PHYS 009 | PHYS 009H | PHYS 019"
+  },
+  {
+   "code": "GASP 190",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (GASP 004 or GASP 001 or COMM 017) and GASP 109. Open only to the following class level(s): Senior",
+   "expected": "(GASP 004 | GASP 001 | COMM 017) & GASP 109 & @standing"
+  },
+  {
+   "code": "PHIL 135",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 008 or PHIL 009",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 008 | PHIL 009"
+  },
+  {
+   "code": "MGMT 155",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ECON 100 and (ECON 010 or POLI 010 or equivalent exam)",
+   "expected": "ECON 100 & (ECON 010 | POLI 010 | @exam)"
+  },
+  {
+   "code": "ECON 147",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ECON 101 or MGMT 101",
+   "expected": "ECON 101 | MGMT 101"
+  },
+  {
+   "code": "SOC 107",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001",
+   "expected": "SOC 001"
+  },
+  {
+   "code": "ME 151",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: ENGR 130 or PHYS 108 or CHEM 113",
+   "expected": "ENGR 130* | PHYS 108* | CHEM 113*"
+  },
+  {
+   "code": "PHYS 162",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ((PHYS 009 or PHYS 009H) and (PHYS 009L or PHYS 009HL)) or (PHYS 019 and PHYS 019L)",
+   "expected": "((PHYS 009 | PHYS 009H) & (PHYS 009L | PHYS 009HL)) | (PHYS 019 & PHYS 019L)"
+  },
+  {
+   "code": "SOC 195",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PH 185",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 100 or BIO 012 or BIO 001",
+   "expected": "PH 100 | BIO 012 | BIO 001"
+  },
+  {
+   "code": "CSE 106",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CSE 031 and CSE 100 and (MATH 024 OR MATH 041). Open only to the following class level(s): Junior, Senior",
+   "expected": "CSE 031 & CSE 100 & (MATH 024 | MATH 041) & @standing"
+  },
+  {
+   "code": "ENGR 191",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Open only to following major/minor(s): Bioengineering (Undergraduate), Computer Science & Engineering (Undergraduate), Environmental Engineering (Undergraduate), Materials Sci & Engineering (Undergraduate), Mechanical Engineering (Undergraduate), Undeclared Engineering (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "SPAN 112",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 050 or SPAN 051 or equivalent exam",
+   "expected": "SPAN 050 | SPAN 051 | @exam"
+  },
+  {
+   "code": "BIOE 108",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (BIO 002 or BIO 012) and (CHEM 010 or CHEM 010H or equivalent exam)",
+   "expected": "(BIO 002 | BIO 012) & (CHEM 010 | CHEM 010H | @exam)"
+  },
+  {
+   "code": "GASP 179B",
+   "group": "tuning",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 002 or GASP 076 or one course in the GASP 076 series or GASP 176 or one course in the GASP 176 series",
+   "expected": "GASP 002 | GASP 076 | @other | GASP 176 | @other"
+  },
+  {
+   "code": "BIO 197",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Biological Sciences (Undergraduate). Instructor Permission Required: Yes",
+   "expected": "@standing & @restriction & @consent"
+  },
+  {
+   "code": "MATH 141",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (MATH 023 or MATH 023H) and (MATH 024 or MATH 041)",
+   "expected": "(MATH 023 | MATH 023H) & (MATH 024 | MATH 041)"
+  },
+  {
+   "code": "COGS 092",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "MSE 176",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (CHEM 002 or CHEM 002H or equivalent exam) and (MATH 022 or equivalent exam) and (PHYS 009 or PHYS 009H). A passing grade in CHEM 010 is recommended",
+   "expected": "(CHEM 002 | CHEM 002H | @exam) & (MATH 022 | @exam) & (PHYS 009 | PHYS 009H)"
+  },
+  {
+   "code": "ENGR 097",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: ENGR 096. Open only to the following class level(s): Freshman, Sophomore",
+   "expected": "ENGR 096* & @standing"
+  },
+  {
+   "code": "PHYS 137",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PHYS 010 and (MATH 023 or MATH 023H) and MATH 024",
+   "expected": "PHYS 010 & (MATH 023 | MATH 023H) & MATH 024"
+  },
+  {
+   "code": "BIO 158",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 001 or BIO 011",
+   "expected": "BIO 001 | BIO 011"
+  },
+  {
+   "code": "ME 135",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (MATH 023 or MATH 023H) and MATH 024",
+   "expected": "(MATH 023 | MATH 023H) & MATH 024"
+  },
+  {
+   "code": "ENGR 197",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ENGR 097. Open only to the following class level(s): Junior, Senior",
+   "expected": "ENGR 097 & @standing"
+  },
+  {
+   "code": "ECON 105",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 005 and (ECON 010 or equivalent exam) and (ECON 100 or ECON 102)",
+   "expected": "ECON 005 & (ECON 010 | @exam) & (ECON 100 | ECON 102)"
+  },
+  {
+   "code": "COGS 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: COGS 001",
+   "expected": "COGS 001"
+  },
+  {
+   "code": "BIO 187",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 012 and (BIO 018 or MATH 018 or ECON 010 or PSY 010 or MATH 032 or DSC 008 or DSC 011 or equivalent exam). Open only to the following class level(s): Sophomore, Junior, Senior. Open only to following major/minor(s): Biological Sciences BA (Undergraduate), Biological Sciences BS (Undergraduate)",
+   "expected": "BIO 012 & (BIO 018 | MATH 018 | ECON 010 | PSY 010 | MATH 032 | DSC 008 | DSC 011 | @exam) & @standing & @restriction"
+  },
+  {
+   "code": "PSY 180",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or COGS 001 or NEUR 001 or equivalent exam",
+   "expected": "PSY 001 | COGS 001 | NEUR 001 | @exam"
+  },
+  {
+   "code": "CHEM 140",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: CHEM 100 and CHEM 113 and CHEM 120",
+   "expected": "CHEM 100* & CHEM 113* & CHEM 120*"
+  },
+  {
+   "code": "CHEM 194",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Open only to following major/minor(s): Chemistry (Undergraduate), Biochemistry (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "CHEM 008",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (CHEM 002 with A- or better, or CHEM 002H with A- or better, or CHEM 010 or CHEM 010H or equivalent exam). Corequisite Courses: CHEM 008L. CHEM 8 should be equivalent to CHEM 8H and CHEM 8L should be equivalent to CHEM 8HL",
+   "expected": "(CHEM 002[A-] | CHEM 002H[A-] | CHEM 010 | CHEM 010H | @exam) & CHEM 008L*"
+  },
+  {
+   "code": "MSE 118",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (MATH 021 or equivalent exam) and (PHYS 008 or PHYS 008H or equivalent exam) and (CHEM 002 or CHEM 002H or equivalent exam)",
+   "expected": "(MATH 021 | @exam) & (PHYS 008 | PHYS 008H | @exam) & (CHEM 002 | CHEM 002H | @exam)"
+  },
+  {
+   "code": "PSY 133",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 015 or COGS 105",
+   "expected": "PSY 015 | COGS 105"
+  },
+  {
+   "code": "MSE 104",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (MATH 012 or MATH 022 or equivalent exam) and (PHYS 008 or PHYS 018 or PHYS 008H) and (BIO 002 or BIO 011 or BIOE 002) and (CHEM 002 or CHEM 002H or equivalent exam)",
+   "expected": "(MATH 012 | MATH 022 | @exam) & (PHYS 008 | PHYS 018 | PHYS 008H) & (BIO 002 | BIO 011 | BIOE 002) & (CHEM 002 | CHEM 002H | @exam)"
+  },
+  {
+   "code": "PSY 126",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior. Open only to following major/minor(s): Psychology (Undergraduate), Psychology Minor (Undergraduate), Public Health (Undergraduate), Public Health Minor (Undergraduate)",
+   "expected": "@standing & @restriction"
+  },
+  {
+   "code": "ENGR 151",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ENGR 057 and ENGR 045",
+   "expected": "ENGR 057 & ENGR 045"
+  },
+  {
+   "code": "BIO 160",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 002 or BIO 012 or BIO 100 or BIO 101",
+   "expected": "BIO 002 | BIO 012 | BIO 100 | BIO 101"
+  },
+  {
+   "code": "CSE 022",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 005 or equivalent exam. Open only to following major/minor(s): Applied Mathematical Sciences (Undergraduate), Computer Science & Engineering (Undergraduate)",
+   "expected": "(CSE 005 | @exam) & @restriction"
+  },
+  {
+   "code": "ESS 118",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 011 or MATH 021 or ANTH 010 or ECON 010 or PH 010 or PHIL 005 or POLI 010 or PSY 010 or SOC 010 or equivalent exam",
+   "expected": "MATH 011 | MATH 021 | ANTH 010 | ECON 010 | PH 010 | PHIL 005 | POLI 010 | PSY 010 | SOC 010 | @exam"
+  },
+  {
+   "code": "BIOE 145",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 024 and BIOE 002",
+   "expected": "MATH 024 & BIOE 002"
+  },
+  {
+   "code": "PSY 139A",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "BIO 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: BIO 110. BIO 140 strongly recommended",
+   "expected": "BIO 110*"
+  },
+  {
+   "code": "CSE 126",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Open only to following major/minor(s): Management & Business Economics (Undergraduate), Computer Science & Engineering (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "PHYS 127",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (PHYS 009 or PHYS 009H or PHYS 019) and (BIOE 021 or BCME 021 or CSE 019 or CSE 021 or CSE 022 or DSC 011 or ME 021). Prior knowledge of Python is required",
+   "expected": "(PHYS 009 | PHYS 009H | PHYS 019) & (BIOE 021 | BCME 021 | CSE 019 | CSE 021 | CSE 022 | DSC 011 | ME 021) & @other"
+  },
+  {
+   "code": "CSE 108",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 030. Open only to following major/minor(s): Computer Science & Engineering (Undergraduate)",
+   "expected": "CSE 030 & @restriction"
+  },
+  {
+   "code": "ESS 102",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ENVE 100 or ESS 100",
+   "expected": "ENVE 100 | ESS 100"
+  },
+  {
+   "code": "PSY 156",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "PHYS 019HL",
+   "group": "tuning",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (PHYS 008 or PHYS 008H or PHYS 018 or equivalent exam) and (PHYS 008L or PHYS 008HL or PHYS 018L or equivalent exam). Prerequisite Courses with Concurrent Option: PHYS 019. Corequisite Courses: PHYS 019H",
+   "expected": "((PHYS 008 | PHYS 008H | PHYS 018 | @exam) & (PHYS 008L | PHYS 008HL | PHYS 018L | @exam)) & PHYS 019* & PHYS 019H*"
+  },
+  {
+   "code": "ANTH 095",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "HS 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "ENG 184",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "POLI 125",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (POLI 001 or equivalent exam) and (POLI 010 or ECON 010 or PSY 010 or SOC 010 or equivalent exam)",
+   "expected": "(POLI 001 | @exam) & (POLI 010 | ECON 010 | PSY 010 | SOC 010 | @exam)"
+  },
+  {
+   "code": "SPAN 145",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 050 or SPAN 051 or SPAN 060 or CCST 060 or ENG 032 or equivalent exam",
+   "expected": "SPAN 050 | SPAN 051 | SPAN 060 | CCST 060 | ENG 032 | @exam"
+  },
+  {
+   "code": "SPAN 111",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 050 or SPAN 051 or equivalent exam",
+   "expected": "SPAN 050 | SPAN 051 | @exam"
+  },
+  {
+   "code": "ENG 104",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "SOC 191",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001 and (SOC 010 or equivalent exam) and SOC 015. Prerequisite Courses with Concurrent Option: SOC 100. Open only to the following class level(s): Senior. Open only to following major/minor(s): Sociology (Undergraduate)",
+   "expected": "SOC 001 & (SOC 010 | @exam) & SOC 015 & SOC 100* & @standing & @restriction"
+  },
+  {
+   "code": "CRES 190",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CRES 001 and CRES 100 and CRES 110. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): American Studies Minor (Undergraduate), Anthropology (Undergraduate), Chicano Chicana Studies Minor (Undergraduate), Chicanx Studies Minor (Undergraduate), Critical Race & Ethnic Studies (Undergraduate), English (Undergraduate), Global Arts Studies (Undergraduate), History (Undergraduate), Sociology (Undergraduate), Spanish (Undergraduate), Literatures in English (Undergraduate)",
+   "expected": "CRES 001 & CRES 100 & CRES 110 & @standing & @restriction"
+  },
+  {
+   "code": "SPAN 050",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 004 or SPAN 011 or equivalent exam",
+   "expected": "SPAN 004 | SPAN 011 | @exam"
+  },
+  {
+   "code": "ENG 118",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "WRI 125B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 025 or WRI 090",
+   "expected": "WRI 025 | WRI 090"
+  },
+  {
+   "code": "HON 003H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior. Restricted to University Honors Program students",
+   "expected": "@standing & @restriction"
+  },
+  {
+   "code": "POLI 150",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 005 and (POLI 010 or ECON 010 or PSY 010 or SOC 010 or equivalent exam)",
+   "expected": "POLI 005 & (POLI 010 | ECON 010 | PSY 010 | SOC 010 | @exam)"
+  },
+  {
+   "code": "COMM 123",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 130",
+   "expected": "WRI 130"
+  },
+  {
+   "code": "CRES 174B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "SPAN 149",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 050 or SPAN 051 or equivalent exam",
+   "expected": "SPAN 050 | SPAN 051 | @exam"
+  },
+  {
+   "code": "CHE 196H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: CHE 195 or MSE 195. Open only to the following class level(s): Sophomore, Junior, Senior. Instructor Permission Required: Yes",
+   "expected": "(CHE 195* | MSE 195*) & @standing & @consent"
+  },
+  {
+   "code": "CCST 113",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 102. Students who have not completed PH 102 can enroll in CCST 113/PH 113 with permission of the instructor",
+   "expected": "PH 102 | @consent"
+  },
+  {
+   "code": "MIST 175",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Cognitive Science (Undergraduate), Materials Sci & Engineering (Undergraduate), Bioengineering (Undergraduate), Environmental Engineering (Undergraduate), Management & Business Economics (Undergraduate), Economics BA (Undergraduate), Economics BS (Undergraduate), Computer Science & Engineering (Undergraduate), Mechanical Engineering (Undergraduate)",
+   "expected": "@standing & @restriction"
+  },
+  {
+   "code": "PH 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 100. Open only to following major/minor(s): Public Health BA (Undergraduate), Public Health BS (Undergraduate), Public Health Minor (Undergraduate)",
+   "expected": "PH 100 & @restriction"
+  },
+  {
+   "code": "SOC 182",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001",
+   "expected": "SOC 001"
+  },
+  {
+   "code": "FRE 098",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "HIST 095",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "COMM 169",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: COGS 005",
+   "expected": "COGS 005"
+  },
+  {
+   "code": "ROTC 104B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ROTC 002A. For AFROTC students only",
+   "expected": "ROTC 002A & @restriction"
+  },
+  {
+   "code": "WRI 195",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PUBP 130",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (PUBP 001 and PUBP 100 and ECON 100 and PSY 105) or ECON 110",
+   "expected": "(PUBP 001 & PUBP 100 & ECON 100 & PSY 105) | ECON 110"
+  },
+  {
+   "code": "EC 190",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (EC 001 or ENG 001) and (WRI 010 or WRI 010H or equivalent exam). Open only to the following class level(s): Junior, Senior",
+   "expected": "(EC 001 | ENG 001) & (WRI 010 | WRI 010H | @exam) & @standing"
+  },
+  {
+   "code": "SPAN 004",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 003 or SPAN 010 or equivalent exam",
+   "expected": "SPAN 003 | SPAN 010 | @exam"
+  },
+  {
+   "code": "POLI 109",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: POLI 001 or equivalent exam. Open only to the following class level(s): Junior, Senior",
+   "expected": "(POLI 001* | @exam) & @standing"
+  },
+  {
+   "code": "CRES 152",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior",
+   "expected": "@standing"
+  },
+  {
+   "code": "GASP 056",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "HON 002H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Restricted to University Honors Program students",
+   "expected": "@restriction"
+  },
+  {
+   "code": "JPN 003",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: JPN 002 or equivalent exam",
+   "expected": "JPN 002 | @exam"
+  },
+  {
+   "code": "PHIL 134",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 008 or PHIL 009",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 008 | PHIL 009"
+  },
+  {
+   "code": "ENG 154",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENG 010. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "ENG 010 & @standing"
+  },
+  {
+   "code": "DSA 121",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: MIST 180 or DSA 120. Open only to the following class level(s): Senior. Open only to following major/minor(s): Data Science and Analytics (Undergraduate), Management of Innovation, Sustainability & Technology (Undergraduate)",
+   "expected": "(MIST 180 | DSA 120) & @standing & @restriction"
+  },
+  {
+   "code": "POLI 198",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SOC 010",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 015. Open only to the following class level(s): Sophomore, Junior, Senior. Open only to following major/minor(s): Sociology (Undergraduate)",
+   "expected": "SOC 015 & @standing & @restriction"
+  },
+  {
+   "code": "GASP 111A",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 010 or GASP 011",
+   "expected": "GASP 010 | GASP 011"
+  },
+  {
+   "code": "POLI 112",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "ROTC 050",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "For Army ROTC students only",
+   "expected": "@restriction"
+  },
+  {
+   "code": "MGMT 199",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "POLI 138",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "CHE 195",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHIL 123",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: Any lower-division PHIL course",
+   "expected": "@other"
+  },
+  {
+   "code": "PHYS 008HL",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Corequisite Courses: PHYS 008H",
+   "expected": "PHYS 008H*"
+  },
+  {
+   "code": "CSE 157",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (CSE 031 or EE 060) and CSE 100 and (MATH 024 or MATH 041)",
+   "expected": "(CSE 031 | EE 060) & CSE 100 & (MATH 024 | MATH 041)"
+  },
+  {
+   "code": "BIO 106",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: BIO 001 or BIO 011",
+   "expected": "BIO 001 | BIO 011"
+  },
+  {
+   "code": "BIO 163L",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Corequisite Courses: BIO 163",
+   "expected": "BIO 163*"
+  },
+  {
+   "code": "HIST 124BR",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: HIST 016 or HIST 017 or CRES 001 or equivalent exam",
+   "expected": "HIST 016 | HIST 017 | CRES 001 | @exam"
+  },
+  {
+   "code": "ENGR 080",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: MATH 022 or MATH 012 or equivalent exam",
+   "expected": "MATH 022 | MATH 012 | @exam"
+  },
+  {
+   "code": "MSE 110",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENGR 045 or BIOE 045 or (CHEM 010 or CHEM 010H or equivalent exam) or (PHYS 009 or PHYS 009H or equivalent exam)",
+   "expected": "ENGR 045 | BIOE 045 | (CHEM 010 | CHEM 010H | @exam) | (PHYS 009 | PHYS 009H | @exam)"
+  },
+  {
+   "code": "ENGR 091",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to following major/minor(s): Bioengineering (Undergraduate), Civil Engineering (Undergraduate), Computer Science & Engineering (Undergraduate), Environmental Engineering (Undergraduate), Materials Sci & Engineering (Undergraduate), Mechanical Engineering (Undergraduate), Undeclared (Undergraduate) - 0, Undeclared Engineering (Undergraduate), Electrical Engineering (Undergraduate), Aerospace Engineering (Undergraduate), Biochemical and Biomolecular Engineering (Undergraduate)",
+   "expected": "@restriction"
+  },
+  {
+   "code": "BIOE 199",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PSY 179B",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PSY 015. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "PSY 015 & @standing"
+  },
+  {
+   "code": "CHE 130",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CHE 110 and CHE 111 and CHE 120",
+   "expected": "CHE 110 & CHE 111 & CHE 120"
+  },
+  {
+   "code": "ECON 116",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (ECON 010 or POLI 010 or equivalent exam) and (ECON 100 or ECON 102)",
+   "expected": "(ECON 010 | POLI 010 | @exam) & (ECON 100 | ECON 102)"
+  },
+  {
+   "code": "CRES 183",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001 or CRES 001 or SOC 038 or SOC 060 or SOC 030",
+   "expected": "SOC 001 | CRES 001 | SOC 038 | SOC 060 | SOC 030"
+  },
+  {
+   "code": "PUBP 198",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PH 137",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "CEE 160",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CE 020 or CEE 020 or ESS 020. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Environmental Engineering (Undergraduate), Civil Engineering (Undergraduate)",
+   "expected": "(CE 020 | CEE 020 | ESS 020) & @standing & @restriction"
+  },
+  {
+   "code": "CHEM 113",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (CHEM 010 or CHEM 010H or equivalent exam) and (PHYS 009 or PHYS 009H) and MATH 024. Prerequisite Courses with Concurrent Option: MATH 032. CHEM 112 recommended",
+   "expected": "(CHEM 010 | CHEM 010H | @exam) & (PHYS 009 | PHYS 009H) & MATH 024 & MATH 032*"
+  },
+  {
+   "code": "EE 135",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENGR 065 or EE 065. Prerequisite Courses with Concurrent Option: MATH 024",
+   "expected": "(ENGR 065 | EE 065) & MATH 024*"
+  },
+  {
+   "code": "POLI 191",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 010 or equivalent exam",
+   "expected": "POLI 010 | @exam"
+  },
+  {
+   "code": "CHEM 010H",
+   "group": "heldout",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CHEM 002 with A- or better, or CHEM 002H with B- or better, or equivalent exam. Prerequisite Courses with Concurrent Option: MATH 012 or MATH 022 or equivalent exam. Course is equivalent to CHEM 010",
+   "expected": "(CHEM 002[A-] | CHEM 002H[B-] | @exam) & (MATH 012* | MATH 022* | @exam)"
+  },
+  {
+   "code": "BIOE 127",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIOE 065. Prerequisite Courses with Concurrent Option: BIOE 113. Open only to the following class level(s): Junior, Senior",
+   "expected": "BIOE 065 & BIOE 113* & @standing"
+  },
+  {
+   "code": "PSY 170",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "ECON 092",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIO 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 110 and BIO 170",
+   "expected": "BIO 110 & BIO 170"
+  },
+  {
+   "code": "MSE 001",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "First year students entering with declared MSE and CHE majors should take the course in their first year. As it is a degree requirement, students transferring from other majors or institutions should take the class as early as possible",
+   "expected": "-"
+  },
+  {
+   "code": "MATH 098",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "ECON 153",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: COGS 001 or ECON 001 or ECON 001H or PSY 001 or equivalent exam",
+   "expected": "COGS 001 | ECON 001 | ECON 001H | PSY 001 | @exam"
+  },
+  {
+   "code": "MSE 119",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (PHYS 008 or PHYS 008H or equivalent exam) and (MATH 021 or equivalent exam). Good academic standing required",
+   "expected": "(PHYS 008 | PHYS 008H | @exam) & (MATH 021 | @exam) & @other"
+  },
+  {
+   "code": "ECON 134",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 006A and (ECON 006B or ECON 007)",
+   "expected": "ECON 006A & (ECON 006B | ECON 007)"
+  },
+  {
+   "code": "ME 146",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ENGR 065. Open only to the following class level(s): Junior, Senior",
+   "expected": "ENGR 065 & @standing"
+  },
+  {
+   "code": "PSY 183",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 015 or COGS 105",
+   "expected": "PSY 015 | COGS 105"
+  },
+  {
+   "code": "PHYS 196",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PHYS 195. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Physics (Undergraduate). Instructor Permission Required: Yes",
+   "expected": "PHYS 195 & @standing & @restriction & @consent"
+  },
+  {
+   "code": "COGS 171",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 160",
+   "expected": "PSY 160"
+  },
+  {
+   "code": "CHEM 195",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "MATH 173",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes. Open only to students hired as Instructional Learning Assistants during the same semester",
+   "expected": "@consent & @restriction"
+  },
+  {
+   "code": "COGS 123",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: COGS 001 and any upper-division COGS course",
+   "expected": "COGS 001 & @other"
+  },
+  {
+   "code": "ME 199",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIO 163",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: BIO 101 or CHEM 111. Open only to the following class level(s): Junior, Senior",
+   "expected": "(BIO 101* | CHEM 111*) & @standing"
+  },
+  {
+   "code": "ECON 006B",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 006A",
+   "expected": "ECON 006A"
+  },
+  {
+   "code": "ECON 104",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "ECON 135",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 006A and (ECON 006B or ECON 007)",
+   "expected": "ECON 006A & (ECON 006B | ECON 007)"
+  },
+  {
+   "code": "ESS 095",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "CHEM 008H",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CHEM 010 with A- or better, or CHEM 010H with B- or better, or equivalent exam. Corequisite Courses: CHEM 008HL. Course is equivalent to CHEM 008 and CHEM 008L",
+   "expected": "(CHEM 010[A-] | CHEM 010H[B-] | @exam) & CHEM 008HL*"
+  },
+  {
+   "code": "ME 143",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ((ENGR 057 or ENGR 057H) and ENGR 065) or EE 102. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(((ENGR 057 | ENGR 057H) & ENGR 065) | EE 102) & @standing"
+  },
+  {
+   "code": "PSY 195",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "BIO 011",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Corequisite Courses: BIO 011L. Open only to following major/minor(s): Applied Mathematical Sciences (Undergraduate), Bioengineering (Undergraduate), Chemistry (Undergraduate), Cognitive Science (Undergraduate), Environmental Systems Science (Undergraduate), Psychology (Undergraduate), Physics (Undergraduate), Chemical Engineering (Undergraduate), Materials Sci & Engineering (Undergraduate), Data Science and Computing (Undergraduate), Biochemistry (Undergraduate), Ecology, Evolution, and Conservation Biology (Undergraduate), Public Health BA (Undergraduate), Public Health BS (Undergraduate), Biological Sciences BA (Undergraduate), Biological Sciences BS (Undergraduate), Neuroscience BA (Undergraduate), Neuroscience BS (Undergraduate)",
+   "expected": "BIO 011L* & @restriction"
+  },
+  {
+   "code": "ESS 100",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (CHEM 010 or CHEM 010H or equivalent exam) and (MATH 011 or MATH 021 or equivalent exam)",
+   "expected": "(CHEM 010 | CHEM 010H | @exam) & (MATH 011 | MATH 021 | @exam)"
+  },
+  {
+   "code": "ECON 143",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 010",
+   "expected": "ECON 010"
+  },
+  {
+   "code": "CSE 111",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 030",
+   "expected": "CSE 030"
+  },
+  {
+   "code": "PHYS 160",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PHYS 010",
+   "expected": "PHYS 010"
+  },
+  {
+   "code": "BIO 099",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "EE 161",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: EE 065 or ENGR 065. Open only to the following class level(s): Junior, Senior",
+   "expected": "(EE 065 | ENGR 065) & @standing"
+  },
+  {
+   "code": "BIO 133",
+   "group": "heldout",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 001 or BIO 011 or ESS 001 or BIO 148 or ESS 050 or equivalent exam. Open only to the following class level(s): Junior, Senior",
+   "expected": "(BIO 001 | BIO 011 | ESS 001 | BIO 148 | ESS 050 | @exam) & @standing"
+  },
+  {
+   "code": "SOC 110",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001 or SOC 009 or POLI 009",
+   "expected": "SOC 001 | SOC 009 | POLI 009"
+  },
+  {
+   "code": "NSED 045",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (NSED 025 or NSED 023 or NSED 033) and (NSED 026 or NSED 024 or NSED 034). Corequisite Courses: NSED 046",
+   "expected": "(NSED 025 | NSED 023 | NSED 033) & (NSED 026 | NSED 024 | NSED 034) & NSED 046*"
+  },
+  {
+   "code": "ENG 117",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "PH 103",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PH 100 or PH 102",
+   "expected": "PH 100 | PH 102"
+  },
+  {
+   "code": "CHN 192",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior. Instructor Permission Required: Yes",
+   "expected": "@standing & @consent"
+  },
+  {
+   "code": "PUBP 095",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SPAN 195",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "POLI 145",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 003 or POLI 005",
+   "expected": "POLI 003 | POLI 005"
+  },
+  {
+   "code": "CCST 195",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: CCST 060 or SPAN 060 or ENG 032. Open only to the following class level(s): Junior, Senior",
+   "expected": "(CCST 060 | SPAN 060 | ENG 032) & @standing"
+  },
+  {
+   "code": "MED 011",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Acceptance into the SJV Prime+ BS to MD Pathway is required",
+   "expected": "@restriction"
+  },
+  {
+   "code": "CEE 184",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENVE 100 or CEE 105 or ESS 100",
+   "expected": "ENVE 100 | CEE 105 | ESS 100"
+  },
+  {
+   "code": "SPAN 105",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 103",
+   "expected": "SPAN 103"
+  },
+  {
+   "code": "MGMT 136",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ECON 005",
+   "expected": "ECON 005"
+  },
+  {
+   "code": "GASP 030B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Audition or consent of instructor",
+   "expected": "@consent"
+  },
+  {
+   "code": "HIST 173",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 003 or GASP 006",
+   "expected": "GASP 003 | GASP 006"
+  },
+  {
+   "code": "ROTC 150",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "For Army ROTC students only",
+   "expected": "@restriction"
+  },
+  {
+   "code": "GASP 112A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 012A or GASP 004A or GASP 004B",
+   "expected": "GASP 012A | GASP 004A | GASP 004B"
+  },
+  {
+   "code": "ANTH 130",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ANTH 003 or Junior standing",
+   "expected": "ANTH 003 | @standing"
+  },
+  {
+   "code": "GASP 156B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 002 or GASP 003 or GASP 006 or GASP 007",
+   "expected": "GASP 002 | GASP 003 | GASP 006 | GASP 007"
+  },
+  {
+   "code": "JPN 092",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "CHE 110",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (PHYS 009 or PHYS 009H) and (CHEM 010 or CHEM 010H or equivalent exam) and ENGR 030 and ENGR 120",
+   "expected": "(PHYS 009 | PHYS 009H) & (CHEM 010 | CHEM 010H | @exam) & ENGR 030 & ENGR 120"
+  },
+  {
+   "code": "POLI 123",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 001 or equivalent exam",
+   "expected": "POLI 001 | @exam"
+  },
+  {
+   "code": "WRI 030",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or equivalent exam",
+   "expected": "WRI 010 | @exam"
+  },
+  {
+   "code": "PH 107H",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "JPN 004",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: JPN 003 or equivalent exam",
+   "expected": "JPN 003 | @exam"
+  },
+  {
+   "code": "POLI 095",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "HIST 092",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "GASP 098",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "POLI 131",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: POLI 003 or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(POLI 003 | @exam) & @standing"
+  },
+  {
+   "code": "HIST 104",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHIL 173",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 008 or PHIL 009",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 008 | PHIL 009"
+  },
+  {
+   "code": "MIST 060",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Students should have their own laptop, otherwise they will be required to use the computer labs to complete assignments",
+   "expected": "-"
+  },
+  {
+   "code": "ENG 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "WRI 131",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 010 or WRI 010H or equivalent exam",
+   "expected": "WRI 010 | WRI 010H | @exam"
+  },
+  {
+   "code": "SOC 170",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SOC 001 and SOC 015",
+   "expected": "SOC 001 & SOC 015"
+  },
+  {
+   "code": "CEE 193",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: MATH 032 and ENGR 120 and ENGR 155 and (ENVE 100 or CE 100 or ENVE 176). Prerequisite Courses with Concurrent Option: CE 120 or ENVE 130. Open only to the following class level(s): Senior. Open only to following major/minor(s): Environmental Engineering (Undergraduate), Civil Engineering (Undergraduate)",
+   "expected": "MATH 032 & ENGR 120 & ENGR 155 & (ENVE 100 | CE 100 | ENVE 176) & (CE 120* | ENVE 130*) & @standing & @restriction"
+  },
+  {
+   "code": "SPAN 130",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: SPAN 050 or SPAN 051 or equivalent exam",
+   "expected": "SPAN 050 | SPAN 051 | @exam"
+  },
+  {
+   "code": "POLI 102",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (POLI 001 or equivalent exam) and (POLI 010 or ECON 010 or PSY 010 or SOC 010 or equivalent exam)",
+   "expected": "(POLI 001 | @exam) & (POLI 010 | ECON 010 | PSY 010 | SOC 010 | @exam)"
+  },
+  {
+   "code": "NSED 150",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: At least one lower-division NSED course and one lower-division NSED fieldwork",
+   "expected": "@other & @other"
+  },
+  {
+   "code": "EE 101",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: EE 065 or ENGR 065",
+   "expected": "EE 065 | ENGR 065"
+  },
+  {
+   "code": "CHE 120",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (CHEM 010 or CHEM 010H or equivalent exam) and ENGR 030 and ENGR 130 and ENGR 120",
+   "expected": "(CHEM 010 | CHEM 010H | @exam) & ENGR 030 & ENGR 130 & ENGR 120"
+  },
+  {
+   "code": "ME 021",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Freshman, Sophomore",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHYS 019H",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (MATH 011 or MATH 021 or equivalent exam) and (PHYS 008 or PHYS 008H or PHYS 018 or equivalent exam). Prerequisite Courses with Concurrent Option: (MATH 012 or MATH 022 or equivalent exam) and PHYS 019L. Corequisite Courses: PHYS 019HL",
+   "expected": "(MATH 011 | MATH 021 | @exam) & (PHYS 008 | PHYS 008H | PHYS 018 | @exam) & (MATH 012* | MATH 022* | @exam) & PHYS 019L* & PHYS 019HL*"
+  },
+  {
+   "code": "ESS 109",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ESS 100 or ENVE 100 or CHEM 010 or CHEM 010H or equivalent exam",
+   "expected": "ESS 100 | ENVE 100 | CHEM 010 | CHEM 010H | @exam"
+  },
+  {
+   "code": "ECON 010",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: MATH 005 or MATH 008 or MATH 011 or MATH 021 or equivalent exam",
+   "expected": "MATH 005 | MATH 008 | MATH 011 | MATH 021 | @exam"
+  },
+  {
+   "code": "PHIL 121",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 008 or PHIL 009",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 008 | PHIL 009"
+  },
+  {
+   "code": "PSY 095",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "PHYS 104",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (PHYS 008 or PHYS 008H or PHYS 018 or equivalent exam) and (PHYS 009 or PHYS 009H or PHYS 019)",
+   "expected": "(PHYS 008 | PHYS 008H | PHYS 018 | @exam) & (PHYS 009 | PHYS 009H | PHYS 019)"
+  },
+  {
+   "code": "GASP 195",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "CHEM 173",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes. Open only to students hired as Instructional Learning Assistants during the same semester",
+   "expected": "@consent & @restriction"
+  },
+  {
+   "code": "PSY 154",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "@standing"
+  },
+  {
+   "code": "BIOE 128",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: BIOE 135. Prerequisite Courses with Concurrent Option: BIOE 140 and BIOE 145",
+   "expected": "BIOE 135 & BIOE 140* & BIOE 145*"
+  },
+  {
+   "code": "SPAN 190",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (SPAN 050 or equivalent exam) and SPAN 051 and SPAN 103. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Spanish (Undergraduate), Spanish Minor (Undergraduate)",
+   "expected": "(SPAN 050 | @exam) & SPAN 051 & SPAN 103 & @standing & @restriction"
+  },
+  {
+   "code": "GASP 189A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 003 or GASP 061 or one course in the GASP 061 series or GASP 066 or one course in the GASP 066 or GASP 080 or GASP 081 or GASP 082 or one course in the GASP 080 series or one course in the GASP 081 series or one course in the GASP 082 series or GASP 161 or one course in the GASP 161 series or GASP 166 or one course in the GASP 166 series or GASP 180 or GASP 181 or GASP 182 or one course in the GASP 180 series or one course in the GASP 181 series or one course in the GASP 182 series",
+   "expected": "GASP 003 | GASP 061 | @other | GASP 066 | @other | GASP 080 | GASP 081 | GASP 082 | @other | @other | @other | GASP 161 | @other | GASP 166 | @other | GASP 180 | GASP 181 | GASP 182 | @other | @other | @other"
+  },
+  {
+   "code": "CSE 185",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (CSE 031 or EE 060) and CSE 100 and (MATH 024 or MATH 041). Open only to the following class level(s): Junior, Senior",
+   "expected": "(CSE 031 | EE 060) & CSE 100 & (MATH 024 | MATH 041) & @standing"
+  },
+  {
+   "code": "BIO 199",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "SPAN 095",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "ME 138",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENGR 120. Open only to the following class level(s): Junior, Senior",
+   "expected": "ENGR 120 & @standing"
+  },
+  {
+   "code": "NSED 054",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (NSED 023 or NSED 033) and (NSED 024 or NSED 034). Prerequisite Courses with Concurrent Option: NSED 053",
+   "expected": "(NSED 023 | NSED 033) & (NSED 024 | NSED 034) & NSED 053*"
+  },
+  {
+   "code": "PHYS 105",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: (PHYS 008 or PHYS 008H or PHYS 018 or equivalent exam) and (MATH 022 or equivalent exam). Prerequisite Courses with Concurrent Option: (MATH 023 or MATH 023H) and MATH 024",
+   "expected": "(PHYS 008 | PHYS 008H | PHYS 018 | @exam) & (MATH 022 | @exam) & (MATH 023* | MATH 023H*) & MATH 024*"
+  },
+  {
+   "code": "SPAN 146",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: SPAN 050 or SPAN 060 or CCST 060 or ENG 032 or equivalent exam",
+   "expected": "SPAN 050* | SPAN 060* | CCST 060* | ENG 032* | @exam"
+  },
+  {
+   "code": "MATH 095",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "CEE 140",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: ENVE 110 or CEE 110",
+   "expected": "ENVE 110 | CEE 110"
+  },
+  {
+   "code": "CHEM 115",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: CHEM 112",
+   "expected": "CHEM 112*"
+  },
+  {
+   "code": "GASP 172B",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: GASP 002",
+   "expected": "GASP 002"
+  },
+  {
+   "code": "WRI 125A",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: WRI 025 or WRI 090",
+   "expected": "WRI 025 | WRI 090"
+  },
+  {
+   "code": "COGS 110",
+   "group": "final",
+   "set": "random",
+   "prereq_text": "Prerequisite Courses: PHIL 001 or PHIL 002 or PHIL 003 or PHIL 004 or PHIL 005 or PHIL 006 or PHIL 008 or PHIL 009 or COGS 001",
+   "expected": "PHIL 001 | PHIL 002 | PHIL 003 | PHIL 004 | PHIL 005 | PHIL 006 | PHIL 008 | PHIL 009 | COGS 001"
+  },
+  {
+   "code": "ME 120",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ENGR 151",
+   "expected": "ENGR 151"
+  },
+  {
+   "code": "ESS 129",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (BIO 148 or ESS 148) and (one lower-division BIO or ESS course, or equivalent exam)",
+   "expected": "(BIO 148 | ESS 148) & (@other | @exam)"
+  },
+  {
+   "code": "BIO 182",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 018 or MATH 018 or MATH 032 or PSY 010 or ECON 010 or ENGR 080 or DSC 008 or DSC 011 or equivalent exam",
+   "expected": "BIO 018 | MATH 018 | MATH 032 | PSY 010 | ECON 010 | ENGR 080 | DSC 008 | DSC 011 | @exam"
+  },
+  {
+   "code": "COGS 191",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: COGS 105. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Cognitive Science (Undergraduate)",
+   "expected": "COGS 105 & @standing & @restriction"
+  },
+  {
+   "code": "EE 005",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: EE 001. Open only to following major/minor(s): Electrical Engineering (Undergraduate)",
+   "expected": "EE 001 & @restriction"
+  },
+  {
+   "code": "BIO 152",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 101 or BIO 110",
+   "expected": "BIO 101 | BIO 110"
+  },
+  {
+   "code": "ENGR 045",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (CHEM 002 or CHEM 002H or equivalent exam) and (MATH 021 or equivalent exam) and (PHYS 008 or PHYS 008H or equivalent exam)",
+   "expected": "(CHEM 002 | CHEM 002H | @exam) & (MATH 021 | @exam) & (PHYS 008 | PHYS 008H | @exam)"
+  },
+  {
+   "code": "MATH 011",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 005 or equivalent exam. Not open to following major/minor(s): - Applied Mathematical Sciences (Undergraduate) - MATH - Materials Sci & Engineering (Undergraduate) - MSE - Bioengineering (Undergraduate) - BENG - Environmental Engineering (Undergraduate) - ENVE - Physics (Undergraduate) - PHYS - Computer Science & Engineering (Undergraduate) - CSE - Mechanical Engineering (Undergraduate) - ME - Chemistry (Undergraduate) - CHM - Civil Engineering (Undergraduate) - CE - Undeclared Engineering (Undergraduate) - UENG - Electrical Engineering (Undergraduate) - EE - Chemical Engineering (Undergraduate) - ECHE - Economics BS (Undergraduate) - ECO - Aerospace Engineering (Undergraduate) - AE - Biochemical and Biomolecular Engineering (Undergraduate) - BCME - Biochemistry (Undergraduate) - BCHM Not open to Economics B.S. Quantitative Economics Emphasis",
+   "expected": "(MATH 005 | @exam) & @restriction"
+  },
+  {
+   "code": "BIO 154",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: BIO 110. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "BIO 110 & @standing"
+  },
+  {
+   "code": "PSY 149A",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "ECON 196",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 100 and ECON 110. Open only to following major/minor(s): Economics BA (Undergraduate), Economics BS (Undergraduate)",
+   "expected": "ECON 100 & ECON 110 & @restriction"
+  },
+  {
+   "code": "COGS 098",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  },
+  {
+   "code": "MATH 022",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 021 or equivalent exam. Open only to following major/minor(s): Environmental Systems Science (Undergraduate), Applied Mathematical Sciences (Undergraduate), Materials Sci & Engineering (Undergraduate), Bioengineering (Undergraduate), Environmental Engineering (Undergraduate), Physics (Undergraduate), Undeclared Engineering (Undergraduate), Computer Science & Engineering (Undergraduate), Mechanical Engineering (Undergraduate), Chemistry (Undergraduate), Civil Engineering (Undergraduate), Electrical Engineering (Undergraduate), Data Science and Analytics (Undergraduate), Data Science and Computing (Undergraduate), Economics BS (Undergraduate), Aerospace Engineering (Undergraduate), Biochemical and Biomolecular Engineering (Undergraduate), Chemical Engineering (Undergraduate), Psychology (Undergraduate)",
+   "expected": "(MATH 021 | @exam) & @restriction"
+  },
+  {
+   "code": "BIOE 135",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (BIOE 002 and (PHYS 009 or PHYS 009H or PHYS 019)) or ((BIO 002 or BIO 012) and (CHEM 010 or CHEM 010H or equivalent exam) and (MATH 021 or equivalent exam) and (PHYS 009 or PHYS 009H or PHYS 019))",
+   "expected": "(BIOE 002 & (PHYS 009 | PHYS 009H | PHYS 019)) | ((BIO 002 | BIO 012) & (CHEM 010 | CHEM 010H | @exam) & (MATH 021 | @exam) & (PHYS 009 | PHYS 009H | PHYS 019))"
+  },
+  {
+   "code": "BIOE 001",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Open only to the following class level(s): Freshman, Sophomore, Junior",
+   "expected": "@standing"
+  },
+  {
+   "code": "PHYS 008",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses with Concurrent Option: MATH 021 or equivalent exam. Corequisite Courses: PHYS 008L",
+   "expected": "(MATH 021* | @exam) & PHYS 008L*"
+  },
+  {
+   "code": "CHEM 152",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CHEM 111 or BIO 101. Open only to the following class level(s): Junior, Senior",
+   "expected": "(CHEM 111 | BIO 101) & @standing"
+  },
+  {
+   "code": "COGS 142",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: COGS 001 or PSY 001 or BIO 001 or equivalent exam. Open only to the following class level(s): Sophomore, Junior, Senior",
+   "expected": "(COGS 001 | PSY 001 | BIO 001 | @exam) & @standing"
+  },
+  {
+   "code": "PSY 151",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 015 or COGS 105",
+   "expected": "PSY 015 | COGS 105"
+  },
+  {
+   "code": "CSE 140",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 030. Prerequisite Courses with Concurrent Option: CSE 031 or EE 060",
+   "expected": "CSE 030 & (CSE 031* | EE 060*)"
+  },
+  {
+   "code": "PHYS 181",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PHYS 010 and (CSE 019 or CSE 022 or DSC 011 or ME 021 or BIOE 021 or equivalent exam) and (MATH 023 or MATH 023H) and MATH 024. Prior knowledge of basic programming is required. Prior knowledge of Python, and a passing grade in PHYS 116, is recommended",
+   "expected": "PHYS 010 & (CSE 019 | CSE 022 | DSC 011 | ME 021 | BIOE 021 | @exam) & (MATH 023 | MATH 023H) & MATH 024 & @other"
+  },
+  {
+   "code": "PHYS 172",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PHYS 137",
+   "expected": "PHYS 137"
+  },
+  {
+   "code": "MATH 101H",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 023 or MATH 023H",
+   "expected": "MATH 023 | MATH 023H"
+  },
+  {
+   "code": "PSY 152",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "BIOE 168",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (ENGR 065 or BIOE 065) and BIOE 021. Open only to the following class level(s): Junior, Senior. Open only to following major/minor(s): Bioengineering (Undergraduate)",
+   "expected": "(ENGR 065 | BIOE 065) & BIOE 021 & @standing & @restriction"
+  },
+  {
+   "code": "ESS 120",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (CHEM 010 or CHEM 010H or equivalent exam) and (ESS 001 or BIO 001 or BIO 011 or ENVE 020 or equivalent exam)",
+   "expected": "(CHEM 010 | CHEM 010H | @exam) & (ESS 001 | BIO 001 | BIO 011 | ENVE 020 | @exam)"
+  },
+  {
+   "code": "ECON 126",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: ECON 100 and ECON 101",
+   "expected": "ECON 100 & ECON 101"
+  },
+  {
+   "code": "CSE 190",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 031 and (MATH 024 or MATH 041) and CSE 100. Open only to following major/minor(s): Computer Science & Engineering (Undergraduate)",
+   "expected": "CSE 031 & (MATH 024 | MATH 041) & CSE 100 & @restriction"
+  },
+  {
+   "code": "BIOE 101",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: (MATH 021 or equivalent exam) and (PHYS 008 or PHYS 008H or equivalent exam) and (MATH 023 or MATH 023H) and BIO 001. MATH 024 recommended",
+   "expected": "(MATH 021 | @exam) & (PHYS 008 | PHYS 008H | @exam) & (MATH 023 | MATH 023H) & BIO 001"
+  },
+  {
+   "code": "CSE 177H",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: CSE 031 and CSE 100 and CSE 111 and MATH 024. Open only to the following class level(s): Junior, Senior",
+   "expected": "CSE 031 & CSE 100 & CSE 111 & MATH 024 & @standing"
+  },
+  {
+   "code": "PSY 123",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: PSY 001 or equivalent exam",
+   "expected": "PSY 001 | @exam"
+  },
+  {
+   "code": "MATH 132",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Prerequisite Courses: MATH 125 and (MATH 130 or MATH 131)",
+   "expected": "MATH 125 & (MATH 130 | MATH 131)"
+  },
+  {
+   "code": "PHYS 095",
+   "group": "final",
+   "set": "major",
+   "prereq_text": "Instructor Permission Required: Yes",
+   "expected": "@consent"
+  }
+ ]
+}
