@@ -460,24 +460,23 @@ Andrew approved features 1-8 and later items 9 (GE) and 10 (transfer credit), pl
 A review of the site against public design guidance (WCAG 2.2, GOV.UK and USWDS patterns, Nielsen Norman Group studies). Andrew: "yeah do all 17, all of b as well. go." Where the review gave options, the review's pick was used. Blue stays as it is (Andrew's call).
 
 Accessibility and small fixes (A1-A17):
-- **A1 focus after a view change:** the hashchange handler moves focus to the new view's heading when focus was lost (`focusNewView()` in `app.js`); the map and plan headings have ids and `tabindex=-1`.
-- **A2 current view:** `aria-current="page"` on the view link; the tab title says the view ("Plan: X · Stepwise").
-- **A3 one live line:** `#announce` (`announce()` in `map-panel.js`) replaces the `aria-live` on the panel and the plan message; `#notice` is `role="alert"`.
-- **A4 focus kept on redraw:** `keepFocus(box, draw, toHeading)` puts focus back on the same control (same tag and `data-*`, then a matching value, then the same index, then the heading). Used by the panel, plan grid, requirements, map and transfer view.
-- **A5 dialogs:** named by their headings (`aria-labelledby`); a click outside closes only when both press and release are outside (`closeOnBackdrop()`), so a drag out of a text box no longer closes them.
-- **A6 phone sheet:** the handle has `aria-expanded` and `aria-controls`; the folded sheet is `inert` (`syncSheet()`).
-- **A7 contrast:** text box underlines use `--muted`; the UCLA campus label is white.
-- **A8 text size:** body text 16px; inputs at least 16px on touch screens (no zoom on focus in iPhone Safari).
-- **A9 search:** "Did you mean X? (Enter)" when nothing matches, and Enter takes it; the box keeps focus after a pick except on phones.
-- **A10 map keys:** one tab stop for the map; arrow keys, Home and End move between courses (`setKeyboardBox()`, `boxInNextRow()` in `map-lines.js`); hint text under the map.
+- **A1 focus kept on redraw:** `keepFocus(box, draw, toHeading)` puts focus back on the same control (same tag and `data-*`, then a matching value, then the same index, then the heading). Used by the panel, plan grid, requirements, map and transfer view.
+- **A2 one live line:** `#announce` (`announce()` in `map-panel.js`) replaces the `aria-live` on the panel and the plan message. Two small live lines stay: `#taken-status` and `#across-results`.
+- **A3 status messages:** `#notice` is `role="alert"`; the transcript status is `role="status"`.
+- **A4 underline contrast:** text box underlines use `--muted`.
+- **A5 UCLA label:** white on the UCLA blue.
+- **A6 search:** "Did you mean X? (Enter)" when nothing matches, and Enter takes it; the box keeps focus after a pick except on phones.
+- **A7 focus after a view change:** the hashchange handler moves focus to the new view's heading when focus was lost (`focusNewView()` in `app.js`); the map and plan headings have ids and `tabindex=-1`.
+- **A8 names and states:** dialogs named by their headings (`aria-labelledby`); `aria-current="page"` on the view link and the view in the tab title ("Plan: X · Stepwise"); the phone sheet handle has `aria-expanded` and `aria-controls`, and the folded sheet is `inert` (`syncSheet()`); the masthead nav is "Site".
+- **A9 transcript labels:** the review table controls have `aria-label`s.
+- **A10 dialog backdrop:** a click outside closes only when both press and release are outside (`closeOnBackdrop()`), so a drag out of a text box no longer closes them.
 - **A11 reduced motion:** scrolls are instant when the system asks for less motion (`scrollBehavior()`).
-- **A12 labels:** the review table controls in the transcript reader have `aria-label`s; the masthead nav is "Site".
-- **A13 CSV name:** `ucsb-economics-ba-plan.csv` (campus and program stems) instead of one fixed name; the header says "Semester" at semester campuses.
-- **A14 empty plan:** "Nothing planned yet. Press Auto-fill the rest, or add courses from the requirements list."
-- **A15 plurals:** "1 unit".
-- **A16 phone header:** the taken-courses count shows on phones in the map view; in the plan and transfer views the campus picker is under Options.
-- **A17 leftovers:** dead CSS (`.tagline`, `.credit-lines`) and a stale comment removed.
-
+- **A12 text size:** body text 16px; inputs at least 16px on touch screens (no zoom on focus in iPhone Safari).
+- **A13 plurals:** "1 unit".
+- **A14 CSV name:** `ucsb-economics-ba-plan.csv` (campus and program stems) instead of one fixed name; the header says "Semester" at semester campuses.
+- **A15 empty plan:** "Nothing planned yet. Press Auto-fill the rest, or add courses from the requirements list."
+- **A16 map keys:** one tab stop for the map; arrow keys, Home and End move between courses (`setKeyboardBox()`, `boxInNextRow()` in `map-lines.js`); hint text under the map.
+- **A17 leftovers:** the 404 page says Stepwise; white theme color; dead CSS (`.tagline`, `.credit-lines`) and a stale comment removed; the taken-courses count shows on phones in the map view, and in the plan and transfer views the campus picker is under Options.
 Larger changes (B1-B9):
 - **B1 plan width on laptops:** from 801 to 1439px the requirements fold behind a "Requirements" button; they fold after Auto-fill unless the student opened them. Grid width at 1024px went from 304px to 674px (it fits now); at 1366px from 646px to 1016px. At 1440px and wider both show as before.
 - **B2 plan on phones:** one scroll area; the grid first, then the requirements; "Requirements" scrolls to them. The grid now starts at 214px on a 375px screen (the old test limit is 222px; it was 225px, a failure on main before this change).
@@ -486,8 +485,8 @@ Larger changes (B1-B9):
 - **B5 "needs":** a chip whose prerequisites are not met before its term says "needs X and N more"; the summary lists each such course as a button.
 - **B6 "?" once:** when more than half of the placed courses are assumed, one note says so, instead of a "?" on each chip.
 - **B7 short share links:** new links are "z" plus deflate-compressed data (a full plan went from 1,151 to 407 characters). Old links still open.
-- **B8 self-hosted type:** Libre Franklin and the campus heading faces are in `site/fonts/` (latin only, OFL); `build_single.py` embeds them in the one-file copy. The site makes no request to Google. `sw.js` cache is `stepwise-v2`.
-- **B9 brief cleanup:** no shadows or rounded corners left; weights only 400, 600, 800; no middots or arrows in buttons and labels; the panel handle says "show"/"hide".
+- **B8 self-hosted type:** Libre Franklin and the campus heading faces are in `site/fonts/` (latin only, OFL); `build_single.py` embeds Libre Franklin in the one-file copy (the campus heading faces were already left out there, as on main). The site makes no request to Google. `sw.js` cache is `stepwise-v2`.
+- **B9 brief cleanup:** no shadows or rounded corners left; weights only 400, 600, 800; no middots or arrows in buttons and labels; the panel handle says "show"/"hide". Kept: the small fold triangles on folded sections (a common sign for a fold), and "·" in tab titles.
 
 Tests:
 - New site part `review` (about 56 checks) for the items above.
