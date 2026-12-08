@@ -378,8 +378,10 @@ function syncReqs() {
 
 reqsButton.addEventListener("click", function () {
   if (isPhone()) {
-    planEl.reqs.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+    // (Focus first: moving focus stops a smooth scroll that's under way.)
     planEl.reqs.focus({ preventScroll: true });
+    const top = planEl.area.scrollTop + planEl.reqs.getBoundingClientRect().top - planEl.area.getBoundingClientRect().top - 8;
+    planEl.area.scrollTo({ top: top, behavior: scrollBehavior() });
     return;
   }
   reqsOpen = !reqsOpen;

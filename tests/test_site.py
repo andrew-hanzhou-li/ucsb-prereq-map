@@ -12,7 +12,8 @@ To run only some parts, name them after the port (the full run takes about
 2 minutes; "majors" takes about 1):
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
-ap, substitutes, about, single (9).
+ap, substitutes, about, explore, transfer, ge, review (the UI review of
+8 Dec 2026), single (9).
 
 What it checks:
   1. The front page lists every major and minor, and hides the empty panel.
@@ -2427,6 +2428,242 @@ def check_ge(p):
     browser.close()
 
 
+def check_ui_review(p):
+    """The UI review of 8 Dec 2026 (docs/PLAN-all-uc.md): keyboard focus kept
+    after redraws, names for dialogs and views, the plan's layout on laptops
+    and phones, Undo, Move to, warnings in the grid, the "?" said once,
+    shorter share links, the site's own typefaces."""
+    browser = p.chromium.launch()
+    outside = []
+    page = new_page(browser, viewport={"width": 1280, "height": 800})
+    page.on("request", lambda r: outside.append(r.url) if not r.url.startswith(SITE) and not r.url.startswith("data:") else None)
+
+    # The front page: picking a program by its link moves focus to the map's heading.
+    page.goto(SITE + "#ucsb/")
+    page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
+    check("review: body text is 16px", page.evaluate("getComputedStyle(document.body).fontSize") == "16px")
+    page.focus('#browse a[href="#ucsb/computer-engineering-bs"]')
+    page.keyboard.press("Enter")
+    page.wait_for_function("graph && graph.major.id === 'BSCMPEN'", timeout=15000)
+    page.wait_for_timeout(200)
+    check("review: a program picked from the list puts focus on the map's heading",
+          page.evaluate("document.activeElement.id") == "map-heading", page.evaluate("document.activeElement.outerHTML.slice(0, 80)"))
+    check("review: the Map link says it's the current view", page.get_attribute("#view-map", "aria-current") == "page")
+    check("review: the plan link doesn't", page.get_attribute("#view-plan", "aria-current") is None)
+
+    # The map: Tab stops at one course; the arrow keys move between them.
+    check("review: only one course on the map takes Tab",
+          page.evaluate("[...document.querySelectorAll('#stage .box')].filter(b => b.tabIndex === 0).length") == 1)
+    page.evaluate("document.querySelector('#stage .box').focus()")
+    first = page.evaluate("document.activeElement.dataset.code")
+    page.keyboard.press("ArrowRight")
+    second = page.evaluate("document.activeElement.dataset.code")
+    check("review: Arrow right moves to the next course", second and second != first, [first, second])
+    page.keyboard.press("ArrowDown")
+    below = page.evaluate("[document.activeElement.dataset.code, document.activeElement.getBoundingClientRect().top]")
+    check("review: Arrow down moves to a course in a lower row", below[0] and below[0] != second, below)
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(150)
+    check("review: Enter on a course selects it", page.evaluate("selected") == below[0])
+    check("review: the map's hint names the arrow keys", "arrow keys" in page.inner_text(".map-head"))
+    page.evaluate("selectCourse('ECE 1A', true)")
+    check("review: a 1-unit course says '1 unit'", "1 unit," in page.inner_text("#panel-body .facts") or
+          page.inner_text("#panel-body .facts").startswith("1 unit"), page.inner_text("#panel-body .facts"))
+    check("review: the panel itself isn't a live region", page.get_attribute("#panel", "aria-live") is None)
+    check("review: what the panel shows is read out in one short line",
+          page.wait_for_function("document.getElementById('announce').textContent.startsWith('ECE 1A')", timeout=2000) is not None)
+    check("review: the back button has no arrow", "←" not in page.inner_text("#panel-body"))
+
+    # Dialogs have names; a press inside and a release outside doesn't close one.
+    for box, title in (("about", "About this map"), ("credit", "Credit you already have"), ("transcript", "Read your transcript")):
+        label = page.get_attribute("#" + box, "aria-labelledby")
+        check("review: the %s box is named by its heading" % box,
+              label and page.evaluate("id => document.getElementById(id).textContent", label) == title, label)
+    page.click("#about-button")
+    rect = page.evaluate("(() => { const r = el.about.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })()")
+    page.mouse.click(rect[0] + 3, rect[1] + 3)
+    check("review: a click on the About box's own edge keeps it open", page.evaluate("el.about.open"))
+    page.mouse.move(rect[0] + 40, rect[1] + 60)
+    page.mouse.down()
+    page.mouse.move(rect[0] - 20, rect[3] + 20 if rect[3] + 20 < 800 else rect[1] - 5)
+    page.mouse.up()
+    check("review: a drag that ends outside keeps it open", page.evaluate("el.about.open"))
+    page.mouse.click(5, 795)
+    check("review: a click outside closes it", not page.evaluate("el.about.open"))
+
+    # Search: Enter takes "Did you mean"; the course box keeps focus after a pick.
+    page.fill("#major-input", "")
+    page.fill("#course-input", "ece 15")
+    page.press("#course-input", "Enter")
+    page.wait_for_timeout(150)
+    check("review: after picking a course, focus stays in the course box",
+          page.evaluate("document.activeElement.id") == "course-input")
+    page.fill("#major-input", "economcs")
+    page.wait_for_timeout(100)
+    has_guess = page.locator(".search-list [data-guess]").count() == 1
+    page.press("#major-input", "Enter")
+    page.wait_for_function("graph && graph.major.programs.length === 2", timeout=15000)
+    check("review: Enter takes the 'Did you mean' program", has_guess and "economics" in page.evaluate("location.hash"),
+          page.evaluate("location.hash"))
+
+    # The plan at 1280px: the requirements fold away after Auto-fill and the grid fits.
+    page.evaluate("localStorage.removeItem('prereq.ucsb.plan')")
+    page.goto(SITE + "#ucsb/plan/computer-engineering-bs")
+    page.reload()
+    page.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    check("review: the tab's title names the Plan view", page.title().startswith("Plan: Computer Engineering"), page.title())
+    check("review: an empty plan says what to do", "Nothing planned yet" in page.inner_text("#panel-body"))
+    check("review: with an empty plan the requirements are open", page.is_visible("#plan-reqs"))
+    page.click("#plan-autofill")
+    page.wait_for_timeout(500)
+    check("review: after Auto-fill at 1280px they fold away", not page.is_visible("#plan-reqs"))
+    fit = page.evaluate("[planEl.grid.scrollWidth, planEl.grid.clientWidth]")
+    check("review: ...and Fall, Winter and Spring fit beside the course panel", fit[0] <= fit[1], fit)
+    check("review: Auto-fill's message offers Undo", page.locator("#plan-message [data-plan-undo]").count() == 1)
+    page.click("#plan-reqs-button")
+    check("review: 'Requirements' shows them again", page.is_visible("#plan-reqs") and
+          page.get_attribute("#plan-reqs-button", "aria-expanded") == "true")
+    page.click("#plan-reqs-button")
+
+    # "?" once: UCSB lists terms for few courses.
+    check("review: one line above the grid says when courses are offered is assumed",
+          page.is_visible(".plan-assumed") and page.locator(".chip-assumed").count() == 0)
+    check("review: the courses are still marked assumed for the tooltip", page.locator(".chip.assumed").count() > 0)
+
+    # Keyboard focus stays on "later" after the course moves.
+    page.click('.chip[data-plan-show="ECE 152A"]')
+    before = page.evaluate("plan.placed['ECE 152A']")
+    page.focus('#panel-body [data-plan-move="1"]')
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(150)
+    check("review: after 'later', focus is still on 'later'",
+          page.evaluate("document.activeElement.dataset.planMove") == "1", page.evaluate("document.activeElement.outerHTML.slice(0, 80)"))
+    check("review: ...and the course moved", page.evaluate("plan.placed['ECE 152A']") != before)
+    page.keyboard.press("Control+z")
+    page.wait_for_timeout(150)
+    check("review: Ctrl+Z puts it back", page.evaluate("plan.placed['ECE 152A']") == before)
+
+    # Move to: any term in one step.
+    target = page.evaluate("planSlots()[planSlots().length - 2].id")
+    page.select_option("#panel-body [data-plan-move-to]", target)
+    page.wait_for_timeout(150)
+    check("review: 'Move to' moves the course to that term", page.evaluate("plan.placed['ECE 152A']") == target)
+
+    # A course planned before what it needs says so in its cell.
+    early = page.evaluate("""() => Object.keys(plan.placed).sort(bySortKey).find(c => {
+        const s = plan.placed[c]; plan.placed[c] = planSlots()[0].id;
+        const m = missingPrereqs(c).length; plan.placed[c] = s; return m; })""")
+    page.evaluate("c => { plan.placed[c] = planSlots()[0].id; planChanged(); showPlanSummary(); }", early)
+    chip = page.inner_text('.chip[data-plan-show="%s"]' % early)
+    check("review: a course planned too early says 'needs ...' in the grid", "needs " in chip, [early, chip])
+    check("review: the summary lists what each one needs", early + " needs" in page.inner_text("#panel-body .flag"))
+    page.keyboard.press("Control+z")
+
+    # Remove and Clear plan offer Undo; Clear asks nothing.
+    page.click('.chip[data-plan-show="ECE 152A"]')
+    page.click("#panel-body [data-plan-remove]")
+    check("review: remove says so and offers Undo", "removed" in page.inner_text("#plan-message") and
+          page.locator("#plan-message [data-plan-undo]").count() == 1)
+    page.click("#plan-message [data-plan-undo]")
+    check("review: Undo brings the removed course back", page.evaluate("Boolean(plan.placed['ECE 152A'])"))
+    dialogs = []
+    page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
+    count = page.evaluate("Object.keys(plan.placed).length")
+    plan_action(page, "plan-clear")
+    page.wait_for_timeout(150)
+    check("review: Clear plan asks nothing and empties the plan", not dialogs and page.evaluate("Object.keys(plan.placed).length") == 0, dialogs)
+    page.click("#plan-message [data-plan-undo]")
+    check("review: Undo brings the whole plan back", page.evaluate("Object.keys(plan.placed).length") == count)
+
+    # Shorter share links, and the old kind still opens.
+    short = page.evaluate("packPlanShort()")
+    old = page.evaluate("packPlan()")
+    check("review: a share link is compressed (starts with z, under half as long)", short.startswith("z") and len(short) * 2 < len(old),
+          [len(short), len(old)])
+    other = new_page(browser, viewport={"width": 1280, "height": 800})
+    other.goto(SITE + "#ucsb/plan/computer-engineering-bs/" + short)
+    other.wait_for_function("graph && currentView === 'plan' && Object.keys(plan.placed).length > 0", timeout=15000)
+    check("review: a compressed link opens the plan", other.evaluate("Object.keys(plan.placed).length") == count and
+          other.evaluate("location.hash") == "#ucsb/plan/computer-engineering-bs")
+    other.close()
+
+    # The download is named for the campus and the program.
+    with page.expect_download() as download:
+        plan_action(page, "plan-download")
+    check("review: the CSV is named for the campus and program",
+          download.value.suggested_filename == "ucsb-computer-engineering-bs-plan.csv", download.value.suggested_filename)
+    check("review: no request to another site (the typefaces are the site's own)",
+          not [u for u in outside if "fonts.g" in u], outside[:5])
+    check("review: Libre Franklin loads from the site",
+          page.evaluate("document.fonts.check('16px \"Libre Franklin\"') && [...document.fonts].some(f => f.family.includes('Libre Franklin') && f.status === 'loaded')"))
+    check("review: no JavaScript errors", not page.errors, page.errors)
+    page.close()
+
+    # Wide screens: the requirements stay beside the grid, no button.
+    wide = new_page(browser, viewport={"width": 1500, "height": 900})
+    wide.goto(SITE + "#ucsb/plan/computer-engineering-bs")
+    wide.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    wide.evaluate("autoFill(true); refreshPlan()")
+    check("review: at 1500px the requirements show with no button", wide.is_visible("#plan-reqs") and not wide.is_visible("#plan-reqs-button"))
+    wide.close()
+
+    # Berkeley plans semesters: the CSV says so.
+    ucb = new_page(browser, viewport={"width": 1280, "height": 800})
+    ucb.goto(SITE + "#ucb/")
+    ucb.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
+    stem = ucb.evaluate("majors.find(m => m.kind === 'major' && m.structured !== false).file.replace(/\\.json$/, '')")
+    ucb.goto(SITE + "#ucb/plan/" + stem)
+    ucb.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    ucb.evaluate("autoFill(true); refreshPlan()")
+    with ucb.expect_download() as download:
+        plan_action(ucb, "plan-download")
+    header = open(download.value.path(), encoding="utf-8").readline()
+    check("review: Berkeley's CSV has a Semester column", '"Semester"' in header and '"Quarter"' not in header, header)
+    ucb.close()
+
+    # Phones: the grid first, one scroll, the sheet out of reach while closed.
+    phone = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
+    phone.goto(SITE + "#ucsb/plan/computer-engineering-bs")
+    phone.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    phone.evaluate("autoFill(true); refreshPlan()")
+    tops = phone.evaluate("[planEl.grid.getBoundingClientRect().top, planEl.reqs.getBoundingClientRect().top]")
+    check("review phone: the grid comes before the requirements", tops[0] < tops[1], tops)
+    check("review phone: one scroll for the plan (no box inside a box)",
+          phone.evaluate("getComputedStyle(document.querySelector('.plan-body')).overflowY") == "visible" and
+          phone.evaluate("getComputedStyle(planEl.area).overflowY") == "auto")
+    check("review phone: the closed sheet is out of reach", phone.evaluate("el.panelBody.inert") and
+          phone.get_attribute("#panel-handle", "aria-expanded") == "false")
+    phone.tap('.chip[data-plan-show="ECE 152A"]')
+    phone.wait_for_timeout(300)
+    check("review phone: an open sheet can be used", not phone.evaluate("el.panelBody.inert") and
+          phone.get_attribute("#panel-handle", "aria-expanded") == "true")
+    phone.tap("#panel-handle")
+    phone.wait_for_timeout(300)
+    phone.tap("#plan-reqs-button")
+    try:        # (a smooth scroll: give it time)
+        phone.wait_for_function("Math.abs(planEl.reqs.getBoundingClientRect().top - planEl.area.getBoundingClientRect().top) < 40", timeout=4000)
+    except Exception:
+        pass
+    check("review phone: 'Requirements' goes down to the list",
+          abs(phone.evaluate("planEl.reqs.getBoundingClientRect().top - planEl.area.getBoundingClientRect().top")) < 40)
+    check("review phone: no JavaScript errors", not phone.errors, phone.errors)
+    phone.close()
+
+    # Reduced motion: no smooth scrolling.
+    still = new_page(browser, viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+    still.goto(SITE + "#ucsb/computer-engineering-bs")
+    still.wait_for_function("graph", timeout=15000)
+    check("review: with reduced motion, scrolling jumps", still.evaluate("scrollBehavior()") == "auto")
+    still.close()
+
+    # The 404 page has the site's name.
+    page = new_page(browser)
+    page.goto(SITE + "404.html")
+    check("review: the 404 page says Stepwise", "Stepwise" in page.title() and "Prereq" not in page.content())
+    page.close()
+    browser.close()
+
+
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
 # runs only those parts; tests/run_site_parts.py runs them all side by side.
 PARTS = {
@@ -2442,6 +2679,7 @@ PARTS = {
     "explore": check_explore,
     "transfer": check_transfer,
     "ge": check_ge,
+    "review": check_ui_review,
     "single": part_single_file,
 }
 
