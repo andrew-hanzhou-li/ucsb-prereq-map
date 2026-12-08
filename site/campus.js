@@ -340,11 +340,13 @@ function applyCampusTheme() {
       '<path d="M6 9H26M6 15H20M6 21H24" stroke="#fff" stroke-width="2"/>' +
       '<path d="M8 11C10 18 18 14 22 23" stroke="' + theme.gold + '" stroke-width="2" fill="none"/></svg>');
   }
+  // The heading typeface, from the site itself (fonts/nunito-sans.woff2 for
+  // "Nunito Sans"; one file holds every weight), not from Google.
   if (theme.font && THEME_MODE === "full" && !window.EMBEDDED) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=" + theme.font.replace(/ /g, "+") + ":wght@600;800&display=swap";
-    document.head.appendChild(link);
+    const face = document.createElement("style");
+    face.textContent = '@font-face { font-family: "' + theme.font + '"; font-weight: 600 800; font-display: swap; ' +
+      "src: url(fonts/" + theme.font.toLowerCase().replace(/ /g, "-") + '.woff2) format("woff2"); }';
+    document.head.appendChild(face);
     root.style.setProperty("--display", '"' + theme.font + '", var(--sans)');
   }
 }

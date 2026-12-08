@@ -292,7 +292,7 @@ function draw() {
     const codes = groups[key].sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
     const rule = describeGroupRule(key);
     html += '<section class="row elective-row"><h3 class="row-label">' + escapeHtml(groupTitle(key)) +
-            ' <span class="row-count">· ' + codes.length + " courses" + (rule ? " · " + escapeHtml(rule) : "") +
+            ' <span class="row-count">' + codes.length + " courses" + (rule ? "; " + escapeHtml(rule) : "") +
             "</span></h3>" + '<div class="grid">' + codes.map(boxHtml).join("") + "</div></section>";
   }
 

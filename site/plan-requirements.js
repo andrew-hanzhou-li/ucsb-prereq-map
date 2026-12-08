@@ -358,23 +358,23 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          '<button type="button" class="req-toggle" data-req-toggle="' + escapeHtml(key) + '" aria-expanded="' + !collapsed + '">' +
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
          (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
-         (collapsed ? ' <span class="req-hidden">· ' + count + (count === 1 ? " course" : " courses") + "</span>" : "") +
+         (collapsed ? ' <span class="req-hidden">(' + count + (count === 1 ? " course" : " courses") + ")</span>" : "") +
          "</button>" + slotButton +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
 }
 
-// "· at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
+// "; at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
 function limitWords(node) {
   return (node.limits || []).map(function (limit) {
     const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
                                          : limit.codes.join(", ");
     const amount = limit.units ? (limit.most !== undefined ? limit.most : limit.least) + " units" : (limit.most !== undefined ? limit.most : limit.least);
-    return limit.most !== undefined ? " · at most " + amount + " from " + codes
-                                    : " · at least " + amount + " from " + codes;
-  }).join("") + (node.min_units ? " · at least " + node.min_units + " units in all" : "") +
+    return limit.most !== undefined ? "; at most " + amount + " from " + codes
+                                    : "; at least " + amount + " from " + codes;
+  }).join("") + (node.min_units ? "; at least " + node.min_units + " units in all" : "") +
     (node.items || []).filter(item => item.type === "course" && item.weight > 1)
-      .map(item => " · " + item.code + " counts as " + item.weight + " courses").join("");
+      .map(item => "; " + item.code + " counts as " + item.weight + " courses").join("");
 }
 
 // Which groups the student has opened or closed (key -> true for open).
@@ -518,7 +518,7 @@ function creditSummaryHtml() {
   const full = items.map(i => i.text + (i.counts ? ": " + i.counts : "")).join("\n");
   const shown = items.length ? items.map(i => escapeHtml(i.text)).join(", ") : "none";
   return '<p class="req-credit one-line"' + (full ? ' title="' + escapeHtml(full) + '"' : "") + ">" +
-         '<span class="credit-label">AP and college credit:</span> <span class="credit-shown">' + shown + "</span> · " +
+         '<span class="credit-label">AP and college credit:</span> <span class="credit-shown">' + shown + "</span> " +
          '<button type="button" class="text-button" data-open-credit>' + (items.length ? "change" : "add") + "</button></p>";
 }
 

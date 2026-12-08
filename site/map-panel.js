@@ -100,7 +100,7 @@ function panelNav() {
   let html = '<div class="panel-nav">';
   if (last) {
     const name = last.startsWith("pool-") ? "previous list" : last;
-    html += '<button type="button" class="nav-button" data-back>← back to ' + escapeHtml(name) + "</button>";
+    html += '<button type="button" class="nav-button" data-back>back to ' + escapeHtml(name) + "</button>";
   }
   html += '<button type="button" class="nav-button" data-close>close</button></div>';
   return html;
@@ -127,7 +127,7 @@ function showCourse(course) {
   const facts = [];
   if (course.units) facts.push(escapeHtml(course.units) + (String(course.units) === "1" ? " unit" : " units"));
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
-  if (facts.length) html += '<p class="facts">' + facts.join(" · ") + "</p>";
+  if (facts.length) html += '<p class="facts">' + facts.join(", ") + "</p>";
   if (isRetired(course.id)) html += retiredNote(course.id);
 
   if (fromCredit) {

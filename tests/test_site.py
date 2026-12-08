@@ -802,6 +802,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     check("ucr: SOC 003 is retired (last listed 2024-25, with its old title) and Auto-fill only holds a place for it",
           got[0] and got[1] >= "2024-25" and got[2] == "Theoretical Perspectives in Sociology" and got[3], got)
     ucsd.evaluate("delete plan.placed['SOC 003']; delete plan.auto['SOC 003']; refreshPlan();")
+    show_requirements(ucsd)
     ucsd.click('#plan-reqs [data-plan-taken="SOC 003"]')
     ucsd.wait_for_timeout(200)
     got = ucsd.evaluate("""() => { const p = withAllocation(() => progress(graph.major.sections[0].requirement, 's0'));

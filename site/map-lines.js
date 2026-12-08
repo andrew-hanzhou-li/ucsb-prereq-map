@@ -123,7 +123,7 @@ function updateOffscreen() {
     let text;
     if (parts.length) {
       text = arrowSign + (side === "up" ? "Further up: " : "Further down: ") + focus.code + " " + parts.join("; ");
-      if (g.self) text += " · and " + focus.code + " itself";
+      if (g.self) text += "; and " + focus.code + " itself";
     } else if (g.self) {
       text = arrowSign + "Back to " + focus.code;
     } else {

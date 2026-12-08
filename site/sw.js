@@ -8,12 +8,12 @@
   What works offline is what was opened before: the page itself, and the
   campuses and programs already looked at.
 
-  Only this site's own files are kept (not the web font: offline, the page
-  uses the device's own font). The one-file copy isn't kept: it's a
+  Only this site's own files are kept; the typefaces are the site's own
+  (fonts/), so they work offline too. The one-file copy isn't kept: it's a
   download, and large.
 */
 
-const CACHE = "stepwise-v1";
+const CACHE = "stepwise-v2";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE).then(cache => cache.add("./")).catch(() => null));

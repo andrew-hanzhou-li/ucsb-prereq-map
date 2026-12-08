@@ -130,7 +130,7 @@ function drawTransfer() {
       if (state.kind !== "done") {
         actions += '<button type="button" class="text-button" data-transfer-took="' + escapeHtml(code) + '">I took it</button>';
         if (college && state.kind !== "college") {
-          actions += ' · <button type="button" class="text-button" data-transfer-plan="' + escapeHtml(code) + '">plan at college</button>';
+          actions += ' <button type="button" class="text-button" data-transfer-plan="' + escapeHtml(code) + '">plan at college</button>';
         }
       } else if (creditFor(code) && credit.transfer.includes(code)) {
         actions += '<button type="button" class="text-button" data-transfer-untake="' + escapeHtml(code) + '">undo</button>';

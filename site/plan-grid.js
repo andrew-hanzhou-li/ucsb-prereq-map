@@ -183,7 +183,7 @@ function showElectiveSlot(id) {
   const node = slot.key.startsWith("ge.") ? null : nodeForKey(slot.key);
   let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
   html += "<h2>" + escapeHtml(slotTitle(slot)) + "</h2>";
-  html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + " · " + slotUnits(slot) +
+  html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + ", " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
   if (typeof isGeSlot === "function" && isGeSlot(slot)) {
     html += geSlotHtml(slot);

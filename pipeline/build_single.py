@@ -4,7 +4,7 @@ browser, even offline, by double-clicking it.
 
     py pipeline/build_single.py
 
-Reads   site/index.html, site/style.css, site/app.js, site/favicon.svg
+Reads   site/index.html, site/style.css, site/fonts/, site/app.js, site/favicon.svg
         site/data/ucsb/majors.json and every graph in site/data/ucsb/
 Writes  site/ucsb-prereq-map.html     (published with the site, so the
                                       footer's download link works)
@@ -96,7 +96,15 @@ def main():
     icon = "data:image/svg+xml;base64," + base64.b64encode(read("favicon.svg").encode("utf-8")).decode("ascii")
 
     page = read("index.html")
-    page = replace_once(page, '<link rel="stylesheet" href="style.css">', "<style>\n" + read("style.css") + "</style>")
+    # The typeface goes inside too (fonts/, as data: addresses), so the copy
+    # looks the same opened from the disk; the early request for it goes.
+    style = read("style.css")
+    for name in re.findall(r"url\(fonts/([\w-]+\.woff2)\)", style):
+        with open(os.path.join(SITE, "fonts", name), "rb") as f:
+            font = "data:font/woff2;base64," + base64.b64encode(f.read()).decode("ascii")
+        style = style.replace("url(fonts/%s)" % name, "url(%s)" % font)
+    page = re.sub(r'  <!-- The typeface, from the site itself.*?-->\n  <link rel="preload"[^>]*>\n', "", page, flags=re.S)
+    page = replace_once(page, '<link rel="stylesheet" href="style.css">', "<style>\n" + style + "</style>")
     page = replace_once(page, 'href="favicon.svg"', 'href="' + icon + '"')
     # A file on the device can't be installed as an app (sw.js): no manifest.
     page = re.sub(r'  <!-- Installable as an app.*?-->\n  <link rel="manifest"[^>]*>\n  <link rel="apple-touch-icon"[^>]*>\n', "", page, flags=re.S)

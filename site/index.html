@@ -23,9 +23,8 @@
   <!-- Installable as an app, and opens offline (sw.js; registered in campus.js). -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- The typeface, from the site itself (style.css, @font-face), asked for early. -->
+  <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -154,7 +153,7 @@
         <span class="plan-buttons" id="plan-buttons">
           <button type="button" class="main-button" id="plan-autofill">Auto-fill the rest</button>
           <span class="plan-more">
-            <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-more-menu">More ▾</button>
+            <button type="button" class="text-button" id="plan-more-button" aria-expanded="false" aria-controls="plan-more-menu">More</button>
             <span class="plan-more-menu" id="plan-more-menu">
               <button type="button" class="text-button" id="plan-import">Read my transcript</button>
               <button type="button" class="text-button" id="plan-share">Copy share link</button>
@@ -201,7 +200,7 @@
       <li><strong>Steps.</strong> The required courses, and the courses from other departments they need, are listed in steps. A course's prerequisites are always in an earlier step. Steps are an order, not a schedule, so they work whether you started as a freshman, transferred or switched majors.</li>
       <li><strong>Electives</strong> follow the steps, one list for each set of electives, with its rule (for example "complete at least 6").</li>
       <li><strong>Point at or click a course.</strong> Red lines lead to it from everything it needs, all the way back; blue lines lead from it to what it unlocks; everything else fades. Clicking also opens the course's entry beside the map: its prerequisites in full and in the catalog's own words.</li>
-      <li><strong>Getting back.</strong> Press <kbd>esc</kbd>, or "close" beside the entry, to see the whole map again. "← back" returns to the course you looked at before. "All programs" returns to the list.</li>
+      <li><strong>Getting back.</strong> Press <kbd>esc</kbd>, or "close" beside the entry, to see the whole map again. "back to" returns to the course you looked at before. "All programs" returns to the list.</li>
       <li><strong>Mark courses as taken,</strong> and the ones you can take next are marked "next".</li>
     </ul>
 
