@@ -492,7 +492,7 @@ Tests:
 - New site part `review` (about 56 checks) for the items above.
 - `show_requirements(page)` in `test_site.py`: after Auto-fill at 1400px the requirements fold (B1), so tests that click inside them open them first. The tests check the same things as before.
 - The CSV name check expects the new name (A13).
-- Known flake, not changed: the `campuses` part can stop with "CAMPUS is not defined". Picking another campus reloads the page, and a poll of `wait_for_function` can run on the new page before `campus.js` loads, so the check throws instead of returning false. It also happens on main. A fix is `typeof CAMPUS !== 'undefined' &&` at the front of that check; it waits for Andrew's yes.
+- Fixed flake (Andrew: "yeah fix it", 2026-12-08): the `campuses` part could stop with "CAMPUS is not defined". Picking another campus reloads the page, and a poll of `wait_for_function` could run on the new page before `campus.js` loaded, so the check threw instead of returning false (on main too). The check now starts with `typeof CAMPUS !== 'undefined' &&`; it tests the same thing.
 - On Windows, `test_graph.py` needs `PYTHONUTF8=1` (it opens files without an encoding). CI on Linux is not affected.
 
 Not checked: a real screen reader, iPhone Safari.

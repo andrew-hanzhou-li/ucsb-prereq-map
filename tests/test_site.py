@@ -260,7 +260,11 @@ def check_campuses(p):
     page.wait_for_timeout(500)
     page.click("#campus-change")
     page.click("#campus-menu a[href='#ucd/']")
-    page.wait_for_function("CAMPUS === 'ucd' && typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
+    # The pick reloads the page. A poll can run on the new page before campus.js
+    # has defined CAMPUS, so test for the name first: a bare missing name throws
+    # and stops the run instead of waiting.
+    page.wait_for_function("typeof CAMPUS !== 'undefined' && CAMPUS === 'ucd' && "
+                           "typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
     check("campus: picking another campus in the list opens it directly",
           page.evaluate("location.hash") == "#ucd/" and not page.is_visible("#campus-screen") and
           "UC Davis" in page.inner_text("#campus-name"))
