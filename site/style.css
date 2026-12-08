@@ -892,13 +892,19 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .chip:hover { border-color: var(--ink); }
 .chip-code { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-units { color: var(--muted); }
-.chip.warn { border-color: var(--red); }
+.chip.warn { border-color: var(--red); flex-wrap: wrap; row-gap: 0; }
 .chip.warn .chip-code { color: var(--red); }
+/* "needs MATH 4A": what a course planned too early is missing, on its own line. */
+.chip-needs { flex-basis: 100%; min-width: 0; font-size: 0.8rem; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* One line above the grid in place of a "?" on most courses (plan-grid.js). */
+.plan-assumed { margin: 0 0 10px; max-width: 70ch; }
 .chip.selected { outline: 2px solid var(--blue); outline-offset: -1px; }
 .chip.elective-slot { border-style: dashed; }
 .chip.elective-slot .chip-code { font-weight: 400; font-style: italic; }
 .plan-years { font-size: 0.9rem; }
-.plan-actions { margin-top: 10px !important; }
+.plan-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 10px !important; }
+.move-to select { font: inherit; }
+.panel .flag ul { margin-top: 4px; }
 .pick-list { list-style: none; padding-left: 0 !important; max-height: 50vh; overflow-y: auto; }
 
 /* Phones only: the bar with "Settings" and "⋯". On wide screens the

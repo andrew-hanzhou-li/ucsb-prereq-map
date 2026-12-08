@@ -156,6 +156,12 @@ def classes(page, code):
     return box(page, code).get_attribute("class") or ""
 
 
+def show_requirements(page):
+    # Under 1440px wide (these pages are 1400), Auto-fill folds the
+    # requirements away so the grid has the room; "Requirements" shows them.
+    page.evaluate("if (getComputedStyle(planEl.reqs).display === 'none') reqsButton.click()")
+
+
 def find_course(page, code):
     page.fill("#course-input", code)
     page.press("#course-input", "Enter")
@@ -1544,6 +1550,7 @@ def part_map_and_plan(p):
     check("plan: without the calculus credit, ECON 10A says what it needs first",
           any("MATH" in m for m in page.evaluate("missingPrereqs('ECON 10A')")))
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(300)
     flagged = page.evaluate("Object.keys(plan.placed).filter(c => missingPrereqs(c).length)")
     check("plan: auto-fill adds the calculus and puts no course before its prerequisites (Economics)", not flagged, flagged)
@@ -1653,6 +1660,7 @@ def part_map_and_plan(p):
     check("plan: Clear empties it", page.evaluate("Object.keys(plan.placed).length") == 0)
     page.evaluate("credit.ap = {'Calculus BC': 4}; creditChanged(); refreshPlan()")
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(300)
     check("plan: with AP Calculus BC, auto-fill doesn't add MATH 2A, 2B, 3A or 3B",
           not page.evaluate("['MATH 2A','MATH 2B','MATH 3A','MATH 3B'].some(c => plan.placed[c])"))
@@ -1666,6 +1674,7 @@ def part_map_and_plan(p):
     page.goto(SITE + "#plan/computer-engineering-bs")
     page.wait_for_function("graph && graph.major.id === 'BSCMPEN' && currentView === 'plan'", timeout=15000)
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(500)
     flagged = page.evaluate("Object.keys(plan.placed).filter(c => missingPrereqs(c).length)")
     check("plan: auto-fill puts no course before its prerequisites (Computer Engineering)", not flagged, flagged)
@@ -1748,6 +1757,7 @@ def part_map_and_plan(p):
           page.evaluate("plan.startYear") == fall and page.locator(".plan-year").first.inner_text().startswith("Year 1, %d" % fall))
     check("item 4: the label says what the year means", "First quarter at UCSB" in page.inner_text(".plan-tools"))
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(500)
     capstones = page.evaluate("['CMPSC 189A', 'ECE 189A'].filter(c => plan.placed[c])")
     check("item 1: auto-fill schedules exactly one capstone sequence", len(capstones) == 1, capstones)
@@ -1832,6 +1842,7 @@ def part_map_and_plan(p):
     page.reload()
     page.wait_for_function("graph && graph.major.id === 'BAECON' && currentView === 'plan'", timeout=15000)
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(400)
     check("item 7: (setup) auto-fill planned MATH 2A and 2B", page.evaluate("Boolean(plan.placed['MATH 2A'] && plan.placed['MATH 2B'])"))
     page.click("#credit-button")
@@ -1853,6 +1864,7 @@ def part_map_and_plan(p):
     page.wait_for_function("graph && graph.major.programs.length === 2 && currentView === 'plan'", timeout=15000)
     page.evaluate("credit.ap = {'Calculus BC': 5}; creditChanged(); refreshPlan()")
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(500)
     flagged = page.evaluate("Object.keys(plan.placed).filter(c => missingPrereqs(c).length)")
     check("plan: CE + Statistical Science minor auto-fills with nothing before its prerequisites", not flagged, flagged)
@@ -2254,6 +2266,7 @@ def check_transfer(p):
     check("transfer plan: the college's years are labeled", page.locator(".college-year .college-name").count() == 2 and
           "Santa Barbara City College" in page.locator(".college-name").first.inner_text())
     page.click("#plan-autofill")       # the real button, for errors
+    show_requirements(page)
     page.wait_for_timeout(300)
     shared = page.evaluate("unpackPlan(packPlan())")
     check("transfer plan: a share link keeps the college", shared["college"] == "Santa Barbara City College")
@@ -2381,6 +2394,7 @@ def check_ge(p):
           not page.evaluate("(plan.electives || []).some(isGeSlot)"))
     page.evaluate("plan = emptyPlan(); savePlan(); refreshPlan()")
     page.click("#plan-autofill")
+    show_requirements(page)
     page.wait_for_timeout(500)
     check("ge: the Auto-fill button reports what it did", "Auto-fill placed" in page.inner_text("#plan-message") and
           "general education slots" in page.inner_text("#plan-message"), page.inner_text("#plan-message"))

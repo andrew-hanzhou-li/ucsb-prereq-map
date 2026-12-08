@@ -16,58 +16,93 @@
   A share link carries the plan itself in the address, so it works with no
   server: the plan as JSON, turned into URL-safe letters (base64). Grades
   are left out; they're the student's own business.
+
+  Links are made shorter by compressing the JSON first (the browser's own
+  CompressionStream, about 460 letters for a full plan instead of 1,200).
+  A compressed link starts with "z"; one from before starts with "e" (the
+  base64 of '{"'), and both open.
 */
-function packPlan() {
-  const data = {
+function planData() {
+  return {
     f: plan.firstYear, y: plan.years, s: plan.startYear, u: plan.summer ? 1 : 0, c: plan.cap,
     k: plan.college || undefined,
     g: plan.ge && (plan.ge.system || plan.ge.off) ? [plan.ge.system || "", plan.ge.off ? 1 : 0] : undefined,
     p: plan.placed, v: plan.units, e: (plan.electives || []).map(e => e.repeat ? [e.key, e.slot, e.repeat] : [e.key, e.slot]),
   };
-  return btoa(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function unpackPlan(text) {
+// The first kind of link: base64 of the JSON.
+function packPlan() {
+  return btoa(JSON.stringify(planData())).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// The shorter kind: "z", then base64 of the compressed JSON.
+async function packPlanShort() {
+  if (typeof CompressionStream === "undefined") return packPlan();
+  const stream = new Blob([JSON.stringify(planData())]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  let letters = "";
+  for (const b of bytes) letters += String.fromCharCode(b);
+  return "z" + btoa(letters).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// A link's plan, either kind; null if it can't be read.
+async function unpackSharedPlan(text) {
+  if (!text.startsWith("z")) return unpackPlan(text);
   try {
-    const data = JSON.parse(atob(text.replace(/-/g, "+").replace(/_/g, "/")));
-    // A link can hold anything, and what it holds is saved, so keep only
-    // what a real plan has: a start year near now, quarters like "1-F",
-    // numbers of units, and elective slots with a key and a quarter.
-    const start = Number(data.s);
-    const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
-    const placed = {};
-    for (const [code, slot] of Object.entries(data.p && typeof data.p === "object" ? data.p : {})) {
-      if (isSlot(slot)) placed[code] = slot;
-    }
-    const units = {};
-    for (const [code, n] of Object.entries(data.v && typeof data.v === "object" ? data.v : {})) {
-      if (typeof n === "number") units[code] = n;
-    }
-    const electives = (Array.isArray(data.e) ? data.e : [])
-      .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
-    return {
-      firstYear: data.f === 3 ? 3 : 1,
-      // (The community college, transfer.js: only with a transfer plan.)
-      college: data.f === 3 && typeof data.k === "string" ? data.k.slice(0, 80) : undefined,
-      years: Math.min(MAX_YEARS, Math.max(1, Number(data.y) || 4)),
-      startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
-      summer: Boolean(data.u),
-      cap: Number(data.c) || defaultTermCap(),
-      // (General education, ge.js: the rules chosen, and whether Auto-fill adds slots.)
-      ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
-      placed: placed,
-      units: units,
-      // (A third entry is a repeated course: [key, slot, "MUS A 42"].)
-      electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
-                                                       typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {})),
-    };
+    const letters = atob(text.slice(1).replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(letters, c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return planFromData(JSON.parse(await new Response(stream).text()));
   } catch (error) {
     return null;
   }
 }
 
-function shareLink() {
-  const url = location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + packPlan();
+function unpackPlan(text) {
+  try {
+    return planFromData(JSON.parse(atob(text.replace(/-/g, "+").replace(/_/g, "/"))));
+  } catch (error) {
+    return null;
+  }
+}
+
+function planFromData(data) {
+  // A link can hold anything, and what it holds is saved, so keep only
+  // what a real plan has: a start year near now, quarters like "1-F",
+  // numbers of units, and elective slots with a key and a quarter.
+  const start = Number(data.s);
+  const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
+  const placed = {};
+  for (const [code, slot] of Object.entries(data.p && typeof data.p === "object" ? data.p : {})) {
+    if (isSlot(slot)) placed[code] = slot;
+  }
+  const units = {};
+  for (const [code, n] of Object.entries(data.v && typeof data.v === "object" ? data.v : {})) {
+    if (typeof n === "number") units[code] = n;
+  }
+  const electives = (Array.isArray(data.e) ? data.e : [])
+    .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
+  return {
+    firstYear: data.f === 3 ? 3 : 1,
+    // (The community college, transfer.js: only with a transfer plan.)
+    college: data.f === 3 && typeof data.k === "string" ? data.k.slice(0, 80) : undefined,
+    years: Math.min(MAX_YEARS, Math.max(1, Number(data.y) || 4)),
+    startYear: Number.isInteger(start) && Math.abs(start - defaultStartYear()) <= 50 ? start : defaultStartYear(),
+    summer: Boolean(data.u),
+    cap: Number(data.c) || defaultTermCap(),
+    // (General education, ge.js: the rules chosen, and whether Auto-fill adds slots.)
+    ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
+    placed: placed,
+    units: units,
+    // (A third entry is a repeated course: [key, slot, "MUS A 42"].)
+    electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
+                                                     typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {})),
+  };
+}
+
+async function shareLink() {
+  const url = location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + await packPlanShort();
   if (navigator.clipboard && location.protocol !== "file:") {
     navigator.clipboard.writeText(url).then(
       () => say("Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."),
@@ -109,19 +144,64 @@ function downloadPlan() {
   say("Downloaded " + link.download + ".");
 }
 
+// No "Are you sure?": Undo brings the plan back.
 function clearPlan() {
-  if (!window.confirm("Clear every course and elective slot from your plan? Grades and credit stay.")) return;
   plan.placed = {};
   plan.electives = [];
   planSelected = null;
-  say("Plan cleared.");
   planChanged();
+  sayWithUndo("Plan cleared. Grades and credit stay.");
 }
+
+/*
+  Undo: the plan as it was before the last change (student.js keeps every
+  saved version while the page is open). Ctrl+Z (Cmd+Z on a Mac) in the
+  Plan view, or the "Undo" button after Clear plan, Auto-fill and remove.
+*/
+function undoPlan() {
+  if (!planHistory.length) {
+    say("Nothing to undo.");
+    return;
+  }
+  planSavedJson = planHistory.pop();
+  plan = Object.assign(emptyPlan(), JSON.parse(planSavedJson));
+  try {
+    localStorage.setItem(PLAN_KEY, planSavedJson);
+  } catch (error) {
+    // Storage unavailable: the plan still works until the page is closed.
+  }
+  doneChanged();
+  say("Undone.");
+  refreshPlan();
+  if (typeof drawTransfer === "function") drawTransfer();
+}
+
+// A message with an "Undo" button after it.
+function sayWithUndo(text) {
+  say(text);
+  offerUndo();
+}
+
+// The "Undo" button, after whatever the message says now.
+function offerUndo() {
+  if (!planHistory.length) return;
+  planEl.message.insertAdjacentHTML("beforeend", ' <button type="button" class="text-button" data-plan-undo>Undo</button>');
+}
+
+document.addEventListener("keydown", function (event) {
+  if (currentView !== "plan" || !(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
+  if (event.key.toLowerCase() !== "z" || document.querySelector("dialog[open]")) return;
+  // In a text box, Ctrl+Z undoes typing, as usual.
+  if (event.target.closest && event.target.closest("input, textarea, select, [contenteditable]")) return;
+  event.preventDefault();
+  undoPlan();
+});
 
 // (Not autoFill itself: the click event would be its "quiet" argument, and the
 // message would never show.)
 planEl.autofill.addEventListener("click", function () {
   autoFill();
+  offerUndo();
   foldReqsAfterFill();     // plan-grid.js
 });
 planEl.share.addEventListener("click", shareLink);
@@ -136,7 +216,9 @@ planEl.clear.addEventListener("click", clearPlan);
 planEl.area.addEventListener("click", function (event) {
   const target = event.target.closest("button");
   if (!target) return;
-  if (target.dataset.reqToggle) {
+  if ("planUndo" in target.dataset) {
+    undoPlan();
+  } else if (target.dataset.reqToggle) {
     const group = target.closest(".req-group");
     openGroups[target.dataset.reqToggle] = group.classList.contains("collapsed");
     drawRequirements();
@@ -184,10 +266,16 @@ el.panelBody.addEventListener("click", function (event) {
   if ("planClose" in target.dataset) {
     showPlanSummary();
     closeSheet();
+  } else if (target.dataset.planShow) {
+    // (A course named in the summary's warnings.)
+    showPlanCourse(target.dataset.planShow);
   } else if (target.dataset.planMove) {
     moveSelected(Number(target.dataset.planMove));
   } else if ("planRemove" in target.dataset) {
+    const elective = (plan.electives || []).find(e => e.id === planSelected);
+    const name = elective ? slotTitle(elective) : planSelected;
     removeSelected();
+    sayWithUndo(name + " removed from the plan.");
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
   } else if (target.dataset.planTaken) {
@@ -201,7 +289,14 @@ el.panelBody.addEventListener("click", function (event) {
   }
 });
 el.panelBody.addEventListener("change", function (event) {
-  if (currentView !== "plan" || !event.target.dataset.planUnits) return;
+  if (currentView !== "plan") return;
+  if ("planMoveTo" in event.target.dataset) {
+    // "Move to": any term in the plan, in one step.
+    moveTo(planSelected, event.target.value);
+    say((nodesById[planSelected] || plan.placed[planSelected] ? planSelected : "The slot") + " moved to " + slotName(event.target.value) + ".");
+    return;
+  }
+  if (!event.target.dataset.planUnits) return;
   plan.units[event.target.dataset.planUnits] = Number(event.target.value);
   planChanged();
 });

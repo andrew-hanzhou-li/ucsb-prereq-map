@@ -133,6 +133,12 @@ function defaultStartYear() {
 
 let plan = loadPlan();
 
+// Undo (plan-share.js): the plan as it was saved before each change, newest
+// last, while the page is open (up to 50 changes back).
+const PLAN_HISTORY_LIMIT = 50;
+let planHistory = [];
+let planSavedJson = JSON.stringify(plan);
+
 function loadPlan() {
   try {
     const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
@@ -146,8 +152,14 @@ function loadPlan() {
 function savePlan() {
   // Grades may have changed what counts as done (app.js).
   if (typeof doneChanged === "function") doneChanged();
+  const json = JSON.stringify(plan);
+  if (json !== planSavedJson) {
+    planHistory.push(planSavedJson);
+    if (planHistory.length > PLAN_HISTORY_LIMIT) planHistory.shift();
+    planSavedJson = json;
+  }
   try {
-    localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+    localStorage.setItem(PLAN_KEY, json);
   } catch (error) {
     // Storage unavailable: the plan still works until the page is closed.
   }
