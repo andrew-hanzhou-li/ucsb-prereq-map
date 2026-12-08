@@ -123,6 +123,7 @@ function makeSearch(input, find, pick, suggest) {
   input.parentElement.appendChild(list);
   let items = [];
   let active = 0;
+  let guess = null;      // the "Did you mean" item, when nothing matches
 
   function close() {
     list.hidden = true;
@@ -138,14 +139,15 @@ function makeSearch(input, find, pick, suggest) {
     }
     items = find(query).slice(0, 12);
     active = 0;
+    guess = null;
     if (!items.length) {
-      const guess = suggest ? suggest(query) : null;
+      // Nothing matches: offer the nearest name. A click on it, or Enter in
+      // the box, picks it; screen readers hear the offer (announce, map-panel.js).
+      guess = suggest ? suggest(query) : null;
       list.innerHTML = '<li class="search-none">No match for “' + escapeHtml(query) + "”." +
-        (guess ? ' Did you mean <button type="button" class="text-button" data-guess>' + escapeHtml(guess.label) + "</button>?" : "") + "</li>";
-      list.querySelector("[data-guess]") && (list.querySelector("[data-guess]").onmousedown = function (event) {
-        event.preventDefault();
-        choose(guess);
-      });
+        (guess ? ' Did you mean <button type="button" class="text-button" data-guess>' + escapeHtml(guess.label) + "</button>?" +
+                 ' <span class="search-hint">(Enter)</span>' : "") + "</li>";
+      announce("No match for " + query + "." + (guess ? " Did you mean " + guess.label + "? Press Enter to choose it." : ""));
     } else {
       list.innerHTML = items.map((item, i) =>
         '<li role="option" id="' + list.id + "-" + i + '" data-i="' + i + '"' + (i === active ? ' class="active" aria-selected="true"' : "") + ">" +
@@ -156,10 +158,12 @@ function makeSearch(input, find, pick, suggest) {
     if (items.length) input.setAttribute("aria-activedescendant", list.id + "-" + active);
   }
 
+  // Focus stays in the box, so the keyboard user carries on from there. On a
+  // phone the box lets go, so the on-screen keyboard closes over the result.
   function choose(item) {
     close();
     input.value = "";
-    input.blur();
+    if (isPhone()) input.blur();
     pick(item);
   }
 
@@ -188,13 +192,20 @@ function makeSearch(input, find, pick, suggest) {
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (list.hidden) show();
-      if (items.length) choose(items[active]); else show();
+      if (items.length) choose(items[active]);
+      else if (guess) choose(guess);
+      else show();
     } else if (event.key === "Escape") {
       close();
     }
   });
   // mousedown (not click), so the box doesn't lose focus and close first.
   list.addEventListener("mousedown", function (event) {
+    if (event.target.closest("[data-guess]")) {
+      event.preventDefault();
+      choose(guess);
+      return;
+    }
     const li = event.target.closest("li[data-i]");
     if (!li) return;
     event.preventDefault();

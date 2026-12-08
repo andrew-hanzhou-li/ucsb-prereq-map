@@ -31,6 +31,7 @@ function campusName() {
 let transferMessage = "";
 function transferSay(text) {
   transferMessage = text;
+  announce(text);     // read out (map-panel.js); the page is drawn again after
 }
 
 // Campuses in the Transfer Admission Guarantee (TAG) program.
@@ -87,7 +88,7 @@ function drawTransfer() {
 
   let html = '<div class="transfer-page">';
   html += "<h2>Transferring to " + escapeHtml(short) + "</h2>";
-  html += '<p class="transfer-message" aria-live="polite">' + escapeHtml(transferMessage) + "</p>";
+  html += '<p class="transfer-message">' + escapeHtml(transferMessage) + "</p>";
   html += '<p class="lede">Plan your years at a California community college and at ' + escapeHtml(short) +
           " together. The courses below are the lower-division part of " + escapeHtml(thisProgram()) +
           ": most can be taken at a community college before you transfer.</p>";
@@ -159,7 +160,7 @@ function drawTransfer() {
           '<p class="note">Rules change: check <a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" ' +
           'target="_blank" rel="noopener">UC transfer requirements</a> and talk to your college\'s transfer counselor.</p></section>';
   html += "</div>";
-  transferEl.area.innerHTML = html;
+  keepFocus(transferEl.area, function () { transferEl.area.innerHTML = html; });     // map-panel.js
   fillCollegeOptions();
 }
 

@@ -619,12 +619,13 @@ function showReview() {
     " courses read. Check them, fix anything wrong, untick any to leave out, then apply.</p>" +
     '<table class="review-table"><thead><tr><th>Use</th><th>Course</th><th>Term</th><th>Units</th><th>Grade</th></tr></thead><tbody>' +
     transcriptRows.map((r, i) =>
-      '<tr><td><input type="checkbox" data-row="' + i + '" data-field="use"' + (r.use ? " checked" : "") + "></td>" +
+      '<tr><td><input type="checkbox" data-row="' + i + '" data-field="use" aria-label="Use ' + escapeHtml(r.code) + '"' + (r.use ? " checked" : "") + "></td>" +
       "<td><strong>" + escapeHtml(r.code) + '</strong> <span class="note">' + escapeHtml(r.title) +
       (r.note ? " (" + escapeHtml(r.note) + ")" : "") + "</span></td>" +
       "<td>" + escapeHtml(r.transfer ? "credit" : termName(r.term)) + "</td>" +
-      '<td><input type="number" step="0.5" min="0" max="12" data-row="' + i + '" data-field="units" value="' + (r.units === null ? "" : r.units) + '"></td>' +
-      '<td><select data-row="' + i + '" data-field="grade">' + gradeOptions(r.grade) + "</select></td></tr>").join("") +
+      '<td><input type="number" step="0.5" min="0" max="12" data-row="' + i + '" data-field="units" aria-label="Units for ' + escapeHtml(r.code) +
+      '" value="' + (r.units === null ? "" : r.units) + '"></td>' +
+      '<td><select data-row="' + i + '" data-field="grade" aria-label="Grade for ' + escapeHtml(r.code) + '">' + gradeOptions(r.grade) + "</select></td></tr>").join("") +
     "</tbody></table>";
   transcriptEl.apply.hidden = false;
 }
@@ -732,6 +733,4 @@ transcriptEl.read.addEventListener("click", async function () {
 });
 
 transcriptEl.apply.addEventListener("click", applyTranscript);
-transcriptEl.box.addEventListener("click", function (event) {
-  if (event.target === transcriptEl.box) transcriptEl.box.close();
-});
+closeOnBackdrop(transcriptEl.box);     // map-panel.js

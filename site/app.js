@@ -183,7 +183,7 @@ async function start() {
 
   // The address bar remembers the major and course (#economics-ba/ECON+10A),
   // so a map can be shared as a link and the back button works.
-  window.addEventListener("hashchange", loadFromHash);
+  window.addEventListener("hashchange", function () { loadFromHash().then(focusNewView); });
   loadFromHash();
 
   // The single file doesn't need a link to download itself.
@@ -381,9 +381,13 @@ function showView(view, shared) {
   el.viewMap.href = hashFor(currentPrograms, null);
   el.viewPlan.href = planHashFor(currentPrograms);
   el.viewTransfer.href = transferHashFor(currentPrograms);
-  el.viewMap.classList.toggle("current", view === "map");
-  el.viewPlan.classList.toggle("current", view === "plan");
-  el.viewTransfer.classList.toggle("current", view === "transfer");
+  for (const [link, name] of [[el.viewMap, "map"], [el.viewPlan, "plan"], [el.viewTransfer, "transfer"]]) {
+    link.classList.toggle("current", view === name);
+    if (view === name) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  }
+  // The tab's title names the view too ("Plan: Economics (B.A.) · Stepwise").
+  const viewWord = { map: "", plan: "Plan: ", transfer: "Transfer: " }[view];
+  if (graph) document.title = viewWord + graph.major.name + " · " + SITE_NAME;
   el.views.hidden = false;
   el.mapArea.hidden = view !== "map";
   el.planArea.hidden = view !== "plan";
@@ -402,9 +406,10 @@ function showView(view, shared) {
 }
 
 // A message at the top of the front page, in place of the welcome text.
+// (#notice is role="alert": shown first, then filled, so it is read out.)
 function showNotice(html) {
-  el.notice.innerHTML = html;
   el.notice.hidden = false;
+  el.notice.innerHTML = html;
   el.welcome.hidden = true;
   el.empty.hidden = false;
   el.empty.scrollTop = 0;
@@ -600,6 +605,26 @@ async function loadPrograms(programs) {
   showMajorSummary();
   closeSheet();
   return true;
+}
+
+/*
+  After a link changes what's on the page (a program from the front page's
+  lists, a campus, the Map/Plan/Transfer links), the link that had focus is
+  often gone, and keyboard focus falls to the top of the page. Then focus
+  goes to the new view's heading, so a keyboard or screen reader user
+  starts there.
+*/
+function focusNewView() {
+  const active = document.activeElement;
+  if (active && active !== document.body && document.contains(active) && active.offsetParent !== null) return;
+  const heading = document.body.classList.contains("choosing-campus") ? document.querySelector("#campus-screen .campus-heading")
+                : !currentPrograms.length ? document.getElementById(el.notice.hidden ? "welcome-title" : "notice")
+                : currentView === "plan" ? document.getElementById("plan-heading")
+                : currentView === "transfer" ? el.transferArea.querySelector("h2")
+                : document.getElementById("map-heading");
+  if (!heading) return;
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
 }
 
 // Kept here, not in map-marks.js: `taken` is read from storage while this

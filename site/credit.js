@@ -173,6 +173,4 @@ creditEl.chosen.addEventListener("click", function (event) {
 document.addEventListener("click", function (event) {
   if (event.target.closest("[data-open-credit]")) openCreditBox();
 });
-creditEl.box.addEventListener("click", function (event) {
-  if (event.target === creditEl.box) creditEl.box.close();     // a click outside the box closes it
-});
+closeOnBackdrop(creditEl.box);     // map-panel.js

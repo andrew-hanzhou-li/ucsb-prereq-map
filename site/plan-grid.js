@@ -38,7 +38,7 @@ function drawGrid() {
   html += "</tbody></table>";
   html += '<p class="plan-years"><button type="button" class="text-button" data-plan-years="1">add a year</button>' +
           (plan.years > 1 ? ' <button type="button" class="text-button" data-plan-years="-1">remove the last year</button>' : "") + "</p>";
-  planEl.grid.innerHTML = html;
+  keepFocus(planEl.grid, function () { planEl.grid.innerHTML = html; });     // map-panel.js
 }
 
 function chipHtml(code) {
@@ -183,8 +183,14 @@ function showPlanSummary() {
   let html = "<h2>Your plan</h2>";
   html += '<p class="facts">' + escapeHtml(graph.major.name) + "</p>";
   const geSlots = (plan.electives || []).filter(e => e.key.startsWith("ge.")).length;
-  html += "<p>" + Object.keys(plan.placed).length + " courses, " + ((plan.electives || []).length - geSlots) +
-          " elective slots" + (geSlots ? " and " + geSlots + " general education slots" : "") + " planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
+  if (!Object.keys(plan.placed).length && !(plan.electives || []).length) {
+    // An empty plan says what to do, not "0 courses, 0 units".
+    html += "<p>Nothing planned yet. " + (onlyDepartmentMaps() ? "Add" : "Press <strong>Auto-fill the rest</strong>, or add") +
+            " courses from the requirements list.</p>";
+  } else {
+    html += "<p>" + Object.keys(plan.placed).length + " courses, " + ((plan.electives || []).length - geSlots) +
+            " elective slots" + (geSlots ? " and " + geSlots + " general education slots" : "") + " planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
+  }
   if (flagged.length) {
     html += '<p class="flag">' + flagged.length + (flagged.length === 1 ? " course is" : " courses are") +
             " planned before " + (flagged.length === 1 ? "its" : "their") + " prerequisites (marked !): " +
@@ -193,8 +199,9 @@ function showPlanSummary() {
   if (typeof exploreHtml === "function") html += exploreHtml("plan");
   if (typeof gpaSummaryHtml === "function") html += gpaSummaryHtml() + goalHtml();
   html += '<details class="how"><summary>How the plan works</summary>';
-  html += "<p>Click a course on the left to add it. It goes in the first " + TERM_WORD + " after its prerequisites, " +
-          "when it's usually offered, under " + plan.cap + " units. Drag courses to move them, or click one for its details.</p>";
+  html += "<p>Press “add” beside a course in the requirements list. It goes in the first " + TERM_WORD + " after its prerequisites, " +
+          "when it's usually offered, under " + plan.cap + " units. To move a course, select it and choose another " + TERM_WORD +
+          ", or drag it on a computer.</p>";
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + " and marked with a faint ? in the plan. Check the Schedule of Classes before you enroll.</p>";
@@ -306,8 +313,11 @@ function rebuildAfterTranscript(fromTranscript) {
   }
 }
 
+// The line under the plan's buttons. Screen readers hear it through the
+// announce box (map-panel.js), so the same message twice is read twice.
 function say(text) {
   planEl.message.textContent = text;
+  announce(text);
 }
 
 planEl.start.addEventListener("change", function () {

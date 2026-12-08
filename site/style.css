@@ -37,7 +37,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 16px;      /* the brief's body size; also stops phones zooming into text boxes */
   line-height: 1.45;
   font-variant-numeric: tabular-nums;   /* units and totals line up */
   display: flex;
@@ -57,6 +57,12 @@ kbd {
   padding: 0 4px;
   border: 1px solid var(--dots);
   border-bottom-width: 2px;
+}
+
+/* On touch screens a text box under 16px makes the phone zoom in when it's
+   tapped. (!important: the smaller sizes below are set on more specific rules.) */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em) !important; }
 }
 
 .visually-hidden {
@@ -158,6 +164,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 :root[data-campus] body:not(.choosing-campus) .top { border-bottom-color: var(--hi); }
 :root[data-campus] body:not(.choosing-campus) .mast { background: var(--campus); color: #fff; border-bottom-color: var(--campus); }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-label { color: rgba(255, 255, 255, 0.78); }
+/* UCLA's blue is the lightest band: its campus name is full white too (78% is 3.7:1 there). */
+:root[data-campus="ucla"] body:not(.choosing-campus) .mast .campus-label { color: #fff; }
 /* "change" is a control: full white, so it reads on the lightest blue (UCLA). */
 :root[data-campus] body:not(.choosing-campus) .mast #campus-change { color: #fff; }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: #fff; }
@@ -219,7 +227,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   padding: 2px 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--dots);
+  border-bottom: 1px solid var(--muted);    /* 3:1 or more against white, as text boxes need */
   border-radius: 0;
 }
 #major-input { width: 300px; max-width: 100%; }   /* fits "Add another major or department…" */
@@ -739,7 +747,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .ap-row select { font: inherit; }
 .ap-result { font-size: 0.88rem; color: var(--green); }
 .transfer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 18px; }
-.transfer-add-row input { font: inherit; border: 0; border-bottom: 1px solid var(--dots); background: transparent; width: 160px; }
+.transfer-add-row input { font: inherit; border: 0; border-bottom: 1px solid var(--muted); background: transparent; width: 160px; }
 @media (max-width: 800px) { .ap-row { grid-template-columns: 1fr; gap: 0; } }
 
 /* ------------------------------------------------------------ Map / Plan */
@@ -767,7 +775,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   font-size: 0.92rem;
 }
 .plan-tools select { font: inherit; }
-.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
+.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
 .plan-tools input[type="checkbox"] { accent-color: var(--ink); }
 .plan-buttons { display: inline-flex; align-items: baseline; gap: 4px 18px; margin-left: auto; }
 /* Auto-fill is the one main action; the rest wait in "More". */
@@ -903,7 +911,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .review-table th, .review-table td { text-align: left; padding: 3px 6px; border-bottom: 1px dotted var(--dots); }
 .review-table input[type="number"] { width: 60px; font: inherit; }
 .review-table select { font: inherit; }
-.goal-row input { width: 70px; font: inherit; border: 0; border-bottom: 1px solid var(--dots); background: transparent; }
+.goal-row input { width: 70px; font: inherit; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
 .goal-row select { font: inherit; }
 .target strong { font-family: var(--display); font-size: 1.15rem; }
 .ap-row .ap-name { justify-content: flex-start; align-items: baseline; gap: 6px; }

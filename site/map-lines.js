@@ -172,7 +172,7 @@ function jumpOffscreen(side) {
     ? targets.reduce((a, b) => (b.top < a.top ? b : a))
     : targets.reduce((a, b) => (b.bottom > a.bottom ? b : a));
   const shift = side === "down" ? target.top - view.top - 70 : target.bottom - view.bottom + 70;
-  el.map.scrollTo({ top: el.map.scrollTop + shift, behavior: "smooth" });
+  el.map.scrollTo({ top: el.map.scrollTop + shift, behavior: scrollBehavior() });
 }
 
 for (const [bar, side] of [[document.getElementById("offscreen-up"), "up"], [document.getElementById("offscreen-down"), "down"]]) {
@@ -330,7 +330,12 @@ function scrollToBox(code) {
   // On phones, keep the course in the strip above the open sheet.
   const visible = isPhone() ? el.map.clientHeight - window.innerHeight * 0.62 : el.map.clientHeight;
   const top = el.map.scrollTop + (r.top - map.top) - Math.max(16, (visible - r.height) / 2);
-  el.map.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  el.map.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
+}
+
+// Smooth scrolling, unless the device asks for less motion.
+function scrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
 el.allLink.addEventListener("click", function () {

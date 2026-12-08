@@ -125,7 +125,7 @@ function showCourse(course) {
   html += "<h2>" + escapeHtml(course.id) + "</h2>";
   html += '<p class="course-title">' + escapeHtml(course.title) + "</p>";
   const facts = [];
-  if (course.units) facts.push(escapeHtml(course.units) + " units");
+  if (course.units) facts.push(escapeHtml(course.units) + (String(course.units) === "1" ? " unit" : " units"));
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
   if (facts.length) html += '<p class="facts">' + facts.join(" · ") + "</p>";
   if (isRetired(course.id)) html += retiredNote(course.id);
@@ -260,12 +260,92 @@ function copyLink(button) {
     function () { done("Couldn't copy here; copy the address bar instead"); });
 }
 
+/*
+  The panel shows something new (another course, the plan's summary) or the
+  same thing again after a change (a course moved one quarter later). Only
+  something new is read out by screen readers, as one short line (announce),
+  and if keyboard focus was in the panel it goes to the new heading; the
+  same thing again keeps focus on the same button.
+*/
 function setPanel(html, handleText) {
-  el.panelBody.className = "";
-  el.panelBody.innerHTML = html;
-  el.panelBody.scrollTop = 0;
-  el.panel.scrollTop = 0;
+  const same = el.panelHandle.textContent === handleText && !el.panelBody.classList.contains("panel-empty");
+  keepFocus(el.panelBody, function () {
+    el.panelBody.className = "";
+    el.panelBody.innerHTML = html;
+  }, !same);
+  if (!same) {
+    el.panelBody.scrollTop = 0;
+    el.panel.scrollTop = 0;
+    announce(handleText.replace(/\s+/g, " "));
+  }
   el.panelHandle.textContent = handleText;
+}
+
+/*
+  Keeping keyboard focus when part of the page is drawn again. Most changes
+  redraw a part from scratch (innerHTML), which throws away the button that
+  had focus, and focus jumps to the top of the page. keepFocus notes which
+  control had focus inside `box`, runs draw(), then puts focus back on the
+  same control (the same data-... attributes), or else on one for the same
+  course, or else on the box's heading. With toHeading, it goes straight to
+  the heading (the box shows something new).
+*/
+const FOCUSABLE = "button, a[href], input, select, textarea, summary, [tabindex]";
+
+function keepFocus(box, draw, toHeading) {
+  const had = document.activeElement;
+  if (!had || had === box || !box.contains(had)) {
+    draw();
+    return;
+  }
+  const data = Array.from(had.attributes).filter(a => a.name.startsWith("data-")).map(a => [a.name, a.value]);
+  const index = Array.from(box.querySelectorAll(FOCUSABLE)).indexOf(had);
+  draw();
+  // Still there, or draw() put focus somewhere itself: leave it.
+  if (document.contains(had) || (document.activeElement && document.activeElement !== document.body)) return;
+  const all = Array.from(box.querySelectorAll(FOCUSABLE));
+  const codes = data.map(d => d[1]).filter(v => v.length > 2);
+  const candidates = toHeading ? [] : [
+    data.length && all.find(e => e.tagName === had.tagName && data.every(([name, value]) => e.getAttribute(name) === value)),
+    codes.length && all.find(e => Array.from(e.attributes).some(a => a.name.startsWith("data-") && codes.includes(a.value))),
+    !data.length && all[index] && all[index].tagName === had.tagName && all[index],
+  ];
+  const heading = box.querySelector("h2");
+  if (heading && !heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  candidates.push(heading);
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    candidate.focus();
+    if (document.activeElement === candidate) return;
+  }
+}
+
+// One short line for screen readers (the #announce box, out of sight). It is
+// emptied first, so the same words twice are read twice.
+let announceTimer = null;
+function announce(text) {
+  const box = document.getElementById("announce");
+  if (!box) return;
+  box.textContent = "";
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(function () { box.textContent = text; }, 60);
+}
+
+// A click outside a dialog box (on the dimmed page behind it) closes it.
+// Only when the press and the release are both outside: a click on the
+// box's own padding, or a text selection that ends outside, keeps it open.
+function closeOnBackdrop(dialog) {
+  let pressedOutside = false;
+  function outside(event) {
+    if (event.target !== dialog) return false;
+    const r = dialog.getBoundingClientRect();
+    return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+  }
+  dialog.addEventListener("pointerdown", function (event) { pressedOutside = outside(event); });
+  dialog.addEventListener("click", function (event) {
+    if (pressedOutside && outside(event)) dialog.close();
+    pressedOutside = false;
+  });
 }
 
 // Buttons inside the panel. One listener handles them all, using the
@@ -299,9 +379,17 @@ function isPhone() {
 
 // On phones the panel is a sheet at the bottom of the screen. Selecting a
 // course opens it; the handle at its top opens and closes it.
-function openSheet() { el.panel.classList.add("open"); }
-function closeSheet() { el.panel.classList.remove("open"); }
-el.panelHandle.addEventListener("click", function () { el.panel.classList.toggle("open"); });
+// While the sheet is closed, what's in it is out of reach of the keyboard
+// and screen readers (inert), and the handle says it's closed (aria-expanded).
+function syncSheet() {
+  const open = el.panel.classList.contains("open");
+  el.panelHandle.setAttribute("aria-expanded", open ? "true" : "false");
+  el.panelBody.inert = isPhone() && !open;
+}
+function openSheet() { el.panel.classList.add("open"); syncSheet(); }
+function closeSheet() { el.panel.classList.remove("open"); syncSheet(); }
+el.panelHandle.addEventListener("click", function () { el.panel.classList.toggle("open"); syncSheet(); });
+window.addEventListener("resize", syncSheet);
 
 // On phones, "Find a course" and the Show checkboxes sit behind an Options button.
 el.optionsButton.addEventListener("click", function () {
@@ -364,9 +452,7 @@ document.addEventListener("scroll", function (event) {
 document.getElementById("about-button").addEventListener("click", function () {
   el.about.showModal();
 });
-el.about.addEventListener("click", function (event) {
-  if (event.target === el.about) el.about.close();     // a click outside the box closes it
-});
+closeOnBackdrop(el.about);
 
 // Start once every script on the page has loaded (planner.js, grades.js…),
 // not as soon as this one has. In the one-file copy, a link straight to a
