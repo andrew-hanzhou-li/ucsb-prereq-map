@@ -652,7 +652,6 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   :root { --col-min: 140px; }
   .mast { padding: 12px 16px 8px; }
   .site-name { font-size: 1.35rem; }
-  .tagline { margin-left: 8px; font-size: 0.88rem; }
   .mast-nav { margin-left: 0; gap: 16px; }
   #footer-download { display: none; }
   .sub { padding: 6px 16px 7px; column-gap: 12px; }
@@ -676,6 +675,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .options-button { display: inline; }
   .top .more-options { display: none; }
   .top.show-options .more-options { display: flex; }
+  /* ...except, on a map, the count of courses taken, which stays in sight
+     until the header shrinks. */
+  body[data-view="map"] .top:not(.compact) .options-row.more-options { display: flex; }
+  .top:not(.show-options) .options-row .toggles { display: none; }
+  .top:not(.show-options) .options-row:has(.taken-status:empty) { display: none; }
 
   .layout { flex-direction: column; }
   .map-area { flex: 1; min-height: 0; margin-bottom: 46px; }   /* clear of the closed sheet */
@@ -729,7 +733,6 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   /* Scrolled down: a smaller header (app.js, section 8). */
   .top.compact .mast { padding: 6px 16px 4px; }
   .top.compact .site-name { font-size: 1.1rem; }
-  .top.compact .tagline,
   .top.compact .sub > .picker:not(.more-options) { display: none; }
   .top.compact .sub { padding: 4px 16px; }
 }
@@ -817,7 +820,6 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-credit.one-line .credit-label { color: var(--muted); }
 .req-credit.one-line .credit-shown { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .req-credit h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
-.credit-lines { margin: 0 0 6px; padding-left: 16px; }
 .credit-button { font: inherit; font-weight: 600; padding: 4px 10px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
 .req-list, .req-list ul { list-style: none; margin: 0; padding: 0; }
 .req-list li { padding: 2px 0; }

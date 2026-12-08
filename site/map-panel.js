@@ -436,7 +436,7 @@ document.addEventListener("keydown", function (event) {
 
 /*
   On phones the header shrinks once you scroll down the map or the plan
-  (the tagline and the "add a program" box go), and comes back at the top.
+  (the "add a program" box goes), and comes back at the top.
   Two thresholds, 80px and 10px, so it doesn't flicker in between.
   Scroll events don't bubble, so this listens in the capture phase.
 */

@@ -333,6 +333,60 @@ function scrollToBox(code) {
   el.map.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
 }
 
+/*
+  The keyboard on the map. Tab stops at one course and then goes on past the
+  map, instead of through every box (94 in Computer Engineering). The arrow
+  keys move between courses: left and right in reading order, up and down to
+  the nearest course in the row above or below; Home and End go to the first
+  and the last. Enter selects, as a click does.
+*/
+function setKeyboardBox(box) {
+  el.stage.querySelectorAll(".box").forEach(b => { b.tabIndex = b === box ? 0 : -1; });
+}
+
+// After the map is drawn: the selected course takes Tab, or else the first.
+function resetKeyboardBox() {
+  const first = el.stage.querySelector(".box");
+  if (first) setKeyboardBox((selected && boxFor(selected)) || first);
+}
+
+el.stage.addEventListener("focusin", function (event) {
+  const box = event.target.closest(".box");
+  if (box) setKeyboardBox(box);
+});
+
+el.stage.addEventListener("keydown", function (event) {
+  const box = event.target.closest && event.target.closest(".box");
+  if (!box || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const boxes = Array.from(el.stage.querySelectorAll(".box")).filter(b => b.offsetParent !== null);
+  const at = boxes.indexOf(box);
+  let next;
+  if (event.key === "ArrowRight") next = boxes[at + 1];
+  else if (event.key === "ArrowLeft") next = boxes[at - 1];
+  else if (event.key === "Home") next = boxes[0];
+  else if (event.key === "End") next = boxes[boxes.length - 1];
+  else if (event.key === "ArrowDown" || event.key === "ArrowUp") next = boxInNextRow(box, boxes, event.key === "ArrowDown");
+  else return;
+  event.preventDefault();
+  if (!next) return;
+  next.focus({ preventScroll: true });
+  next.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+});
+
+// The course in the row below (or above) nearest to `box` from side to side.
+function boxInNextRow(box, boxes, down) {
+  const here = box.getBoundingClientRect();
+  const middle = r => r.left + r.width / 2;
+  const beyond = boxes.map(b => [b, b.getBoundingClientRect()])
+    .filter(([, r]) => down ? r.top >= here.bottom - 2 : r.bottom <= here.top + 2);
+  if (!beyond.length) return null;
+  const tops = beyond.map(([, r]) => r.top);
+  const rowTop = down ? Math.min(...tops) : Math.max(...tops);
+  const row = beyond.filter(([, r]) => Math.abs(r.top - rowTop) < 4);
+  row.sort((a, b) => Math.abs(middle(a[1]) - middle(here)) - Math.abs(middle(b[1]) - middle(here)));
+  return row[0][0];
+}
+
 // Smooth scrolling, unless the device asks for less motion.
 function scrollBehavior() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";

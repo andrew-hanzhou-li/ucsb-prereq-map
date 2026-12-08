@@ -311,8 +311,8 @@ function draw() {
     html += '<p class="map-note">Nothing to show with these settings. Tick "Electives" or "Courses not offered now" above.</p>';
   }
 
-  el.stage.innerHTML = html;
-
+  keepFocus(el.stage, function () { el.stage.innerHTML = html; });     // map-panel.js
+  resetKeyboardBox();
 
   if (selected && (shown.has(selected) || nodesById[selected])) {
     focusOn(selected);
@@ -330,7 +330,8 @@ let howToReadOpen = false;
 
 function mapHeader() {
   return '<div class="map-head' + (howToReadOpen ? " open" : "") + '">' +
-    '<p><span class="wide-only">Point at or click a course to see what it needs and what it unlocks; <kbd>esc</kbd> clears it.</span>' +
+    '<p><span class="wide-only">Point at or click a course to see what it needs and what it unlocks; <kbd>esc</kbd> clears it. ' +
+    "The arrow keys move between courses.</span>" +
     '<span class="narrow-only">Tap a course to see what it needs and unlocks. ' +
     '<button type="button" class="text-button" data-how-to-read aria-expanded="' + howToReadOpen + '">' +
     (howToReadOpen ? "Hide the key" : "How to read this") + "</button></span></p>" +

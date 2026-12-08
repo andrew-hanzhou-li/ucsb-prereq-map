@@ -77,9 +77,16 @@ function shareLink() {
   }
 }
 
+// The plan's file name: the campus and the programs ("ucsb-economics-ba-plan.csv").
+function planFileName() {
+  return CAMPUS + "-" + currentPrograms.map(p => stem(p.file)).join("-and-") + "-plan.csv";
+}
+
 // The plan as a spreadsheet file (CSV opens in Excel, Numbers or Google Sheets).
+// ("Semester" at Berkeley and Merced.)
 function downloadPlan() {
-  const rows = [["Year", "Quarter", "Course", "Title", "Units", "Grade"]];
+  const term = TERM_WORD.charAt(0).toUpperCase() + TERM_WORD.slice(1);
+  const rows = [["Year", term, "Course", "Title", "Units", "Grade"]];
   for (const slot of planSlots()) {
     const codes = Object.keys(plan.placed).filter(c => plan.placed[c] === slot.id).sort(bySortKey);
     for (const code of codes) {
@@ -95,11 +102,11 @@ function downloadPlan() {
   const csv = rows.map(r => r.map(v => '"' + cell(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  link.download = "ucsb-plan.csv";
+  link.download = planFileName();
   document.body.appendChild(link);
   link.click();
   link.remove();
-  say("Downloaded ucsb-plan.csv.");
+  say("Downloaded " + link.download + ".");
 }
 
 function clearPlan() {

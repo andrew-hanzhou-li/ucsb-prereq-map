@@ -1635,7 +1635,8 @@ def part_map_and_plan(p):
     other.close()
     with page.expect_download() as download:
         plan_action(page, "plan-download")
-    check("plan: Download gives a CSV", download.value.suggested_filename == "ucsb-plan.csv")
+    check("plan: Download gives a CSV named for the campus and program",
+          download.value.suggested_filename == "ucsb-economics-ba-plan.csv", download.value.suggested_filename)
 
     # transfer students start in year 3
     page.check("#plan-transfer")

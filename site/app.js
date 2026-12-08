@@ -378,6 +378,7 @@ async function loadFromHash() {
 */
 function showView(view, shared) {
   currentView = view;
+  document.body.dataset.view = view;     // (style.css: what the phone header shows)
   el.viewMap.href = hashFor(currentPrograms, null);
   el.viewPlan.href = planHashFor(currentPrograms);
   el.viewTransfer.href = transferHashFor(currentPrograms);
@@ -435,6 +436,7 @@ function showHome() {
   el.welcome.hidden = false;
   el.allLink.hidden = true;
   currentView = "map";
+  document.body.dataset.view = "home";
   el.views.hidden = true;
   el.mapArea.hidden = false;
   el.planArea.hidden = true;
