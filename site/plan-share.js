@@ -120,7 +120,10 @@ function clearPlan() {
 
 // (Not autoFill itself: the click event would be its "quiet" argument, and the
 // message would never show.)
-planEl.autofill.addEventListener("click", () => autoFill());
+planEl.autofill.addEventListener("click", function () {
+  autoFill();
+  foldReqsAfterFill();     // plan-grid.js
+});
 planEl.share.addEventListener("click", shareLink);
 planEl.download.addEventListener("click", downloadPlan);
 planEl.print.addEventListener("click", printPlan);

@@ -807,7 +807,23 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 .plan-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
 .plan-reqs { overflow-y: auto; padding: 10px 20px 40px 28px; border-right: 1px solid var(--dots); font-size: 0.9rem; }
+.plan-reqs:focus { outline: none; }
 .plan-grid { overflow: auto; padding: 14px 24px 40px; }
+
+/* Laptops: the grid needs about 690px for Fall, Winter and Spring, so the
+   requirements fold behind "Requirements" (plan-grid.js) and the grid takes
+   the width. Open, they sit beside the grid as on a wide screen. */
+.plan-reqs-button { display: none; }
+@media (min-width: 801px) and (max-width: 1439px) {
+  .plan-reqs-button { display: inline; }
+  .plan-body { grid-template-columns: 1fr; }
+  .plan-reqs { display: none; }
+  .plan-area.show-reqs .plan-body { grid-template-columns: minmax(260px, 320px) 1fr; }
+  .plan-area.show-reqs .plan-reqs { display: block; }
+  .plan-grid { padding: 14px 20px 40px; }
+  .plan-grid .plan-table { min-width: 600px; }
+  .plan-grid .plan-table thead th:first-child { width: 84px; }
+}
 
 .req-section { margin-top: 10px; }
 .req-section > summary { list-style: none; cursor: pointer; }
@@ -847,6 +863,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 .plan-table { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; }
 .plan-table th { font-family: var(--display); font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 3px solid var(--ink); }
+/* (The table's columns are set by its first row: the year column is narrow, the terms share the rest.) */
+.plan-table thead th:first-child { width: 110px; }
 .plan-table th.plan-year { width: 110px; vertical-align: top; padding-top: 10px; font-size: 0.92rem; border-bottom: 1px solid var(--dots); }
 .plan-cell { vertical-align: top; padding: 6px 8px 8px; border-bottom: 1px solid var(--dots); border-left: 1px solid var(--dots); height: 92px; }
 .plan-cell.drop { background: #eef2f8; }
@@ -896,12 +914,22 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-buttons { order: 2; }
   .plan-message { order: 4; }
   .plan-message:empty { display: none; }
-  .plan-body { display: block; overflow-y: auto; }
-  .plan-reqs { border-right: 0; padding: 8px 16px; }
-  .plan-grid { padding: 8px 16px 70vh; overflow: visible; }
+  .plan-reqs-button { display: inline; order: 1; }
+  /* One scroll for the whole plan (no box inside a box), the grid first,
+     then the requirements under it; room at the end to scroll the last
+     year above the open sheet. */
+  .plan-area { min-height: 0; overflow-y: auto; margin-bottom: 46px; }
+  .plan-body { display: flex; flex-direction: column; overflow: visible; padding-bottom: 62vh; }
+  .plan-grid { order: 1; padding: 8px 16px; overflow: visible; }
+  .plan-reqs { order: 2; overflow: visible; border-right: 0; border-top: 3px solid var(--ink); margin: 12px 16px 0; padding: 4px 0; }
+  /* The plan's header is short: "add a program" waits behind Options, as
+     "Find a course" does on the map. */
+  body[data-view="plan"] .top:not(.show-options) .sub > .picker:not(.more-options),
+  body[data-view="transfer"] .top:not(.show-options) .sub > .picker:not(.more-options) { display: none; }
   /* One year at a time, quarters stacked. */
   .plan-table, .plan-table tbody, .plan-table tr, .plan-table td, .plan-table th { display: block; width: 100%; min-width: 0; }
   .plan-table thead { display: none; }
+  .plan-table th.plan-year { width: auto; }     /* the year's name on one line */
   .plan-cell { border-left: 0; height: auto; }
   .cell-name { display: block; font-size: 0.85rem; color: var(--muted); }
 }
@@ -942,7 +970,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .layout, .plan-area { display: block; overflow: visible; height: auto; }
   .plan-body { display: flex; flex-direction: column; }
   .plan-grid { order: 1; overflow: visible; padding: 0; }
-  .plan-reqs { order: 2; overflow: visible; border: 0; padding: 16px 0 0; break-before: page; }
+  .plan-reqs { display: block !important; order: 2; overflow: visible; border: 0; margin: 0; padding: 16px 0 0; break-before: page; }
   .plan-table { min-width: 0; }
   .plan-table tr { break-inside: avoid; }
   .plan-cell { height: auto; }

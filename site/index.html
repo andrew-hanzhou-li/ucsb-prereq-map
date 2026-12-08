@@ -138,6 +138,10 @@
         <!-- On phones the settings fold away behind "Settings", so the grid
              starts near the top (map-panel.js). On every screen, Auto-fill is
              the one main button and the rest are in the "More" menu. -->
+        <!-- Under 1440px wide the requirements fold away, so the grid has the
+             room; this shows them again. On phones they're under the grid,
+             and it goes there (plan-grid.js). -->
+        <button type="button" class="text-button plan-reqs-button" id="plan-reqs-button" aria-controls="plan-reqs">Requirements</button>
         <div class="plan-phone-bar">
           <button type="button" class="text-button" id="plan-settings-button" aria-expanded="false" aria-controls="plan-settings">Settings</button>
         </div>
@@ -163,7 +167,7 @@
         <p class="plan-message" id="plan-message"></p>
       </div>
       <div class="plan-body">
-        <div class="plan-reqs" id="plan-reqs"></div>
+        <div class="plan-reqs" id="plan-reqs" tabindex="-1" aria-label="Requirements"></div>
         <div class="plan-grid" id="plan-grid"></div>
       </div>
     </section>

@@ -229,6 +229,11 @@ function openPlan(shared) {
     history.replaceState(null, "", planHashFor(currentPrograms));
   }
   planEl.autofill.hidden = onlyDepartmentMaps();
+  // The requirements start open (where they fold away) only while the plan
+  // is empty: then they're where courses come from.
+  reqsOpen = !Object.keys(plan.placed).length && !(plan.electives || []).length;
+  reqsChosen = false;
+  closeSheet();      // (a course's sheet from the map doesn't cover the plan)
   refreshPlan();
   showPlanSummary();
 }
@@ -246,6 +251,7 @@ function refreshPlan() {
   planEl.cap.value = plan.cap;
   drawRequirements();
   drawGrid();
+  syncReqs();
   if (planSelected) {
     if ((plan.electives || []).some(e => e.id === planSelected)) showElectiveSlot(planSelected);
     else if (plan.placed[planSelected] || nodesById[planSelected]) showPlanCourse(planSelected);
@@ -315,6 +321,46 @@ function rebuildAfterTranscript(fromTranscript) {
 
 // The line under the plan's buttons. Screen readers hear it through the
 // announce box (map-panel.js), so the same message twice is read twice.
+/*
+  "Requirements": under 1440px wide the list folds away and this button
+  shows or hides it beside the grid (style.css). On phones the list is under
+  the grid, and the button scrolls down to it.
+*/
+const reqsButton = document.getElementById("plan-reqs-button");
+let reqsOpen = false;
+let reqsChosen = false;     // the student opened or closed them (not the default)
+
+function syncReqs() {
+  planEl.area.classList.toggle("show-reqs", reqsOpen);
+  if (isPhone()) {
+    reqsButton.removeAttribute("aria-expanded");
+    reqsButton.textContent = "Requirements";
+  } else {
+    reqsButton.setAttribute("aria-expanded", reqsOpen ? "true" : "false");
+    reqsButton.textContent = reqsOpen ? "Hide requirements" : "Requirements";
+  }
+}
+
+reqsButton.addEventListener("click", function () {
+  if (isPhone()) {
+    planEl.reqs.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+    planEl.reqs.focus({ preventScroll: true });
+    return;
+  }
+  reqsOpen = !reqsOpen;
+  reqsChosen = true;
+  syncReqs();
+});
+
+// After Auto-fill the grid is what matters: requirements that were open
+// only by default fold away.
+function foldReqsAfterFill() {
+  if (reqsChosen || !reqsOpen) return;
+  reqsOpen = false;
+  syncReqs();
+}
+window.addEventListener("resize", function () { if (currentView === "plan") syncReqs(); });
+
 function say(text) {
   planEl.message.textContent = text;
   announce(text);
