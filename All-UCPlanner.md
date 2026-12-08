@@ -27,6 +27,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
 Open work:
+- **UI review 2026-12-08:** A1-A17 and B1-B9 done; section 8m. Open: the `campuses` test flake (fix waits for Andrew).
 - **Review list 2026-12-05:** done and not done, with reasons: `docs/PLAN-all-uc.md`, "Changes from the review list".
 
 ## 3. Standing rules (from Andrew; binding)
@@ -333,6 +334,14 @@ Andrew approved the community college tab and "implement all features" (GE, item
 - **Transfer view:** `site/transfer.js` (tab "Transfer", hash `#<c>/transfer/<program>`). `plan.college` adds two college years (years 1-2) before a transfer plan's UC years; `planStartYear()`, `atCollege()`, `offeredInSlot()` in `planner.js`. Share links keep the college (`k`).
 - **GE:** `site/ge.js` (loaded after transfer.js), `pipeline/build_ge.py`, rules `data/ge/<c>_rules.json` (systems -> groups (`exclusive`) -> areas (`count` or `units`, `tags`, `early`, `note`)). UCSB, Santa Cruz, Irvine, Davis have it; Merced lacks rule counts; four campuses lack course data. GE slots are elective slots with keys `ge.<area>+...`; `courseInfo()` falls back to ge.json facts. `build_graph.py` keeps ge.json (`KEEP_IN_DATA`); the one-file copy embeds `ge` and `colleges`.
 - **Tests:** site parts `transfer` and `ge`; `test_graph.py` checks ge.json is current.
+
+## 8m. UI review changes (2026-12-08, on main)
+
+Andrew approved all of A1-A17 and B1-B9 from the UI review. Details, measurements and test notes: `docs/PLAN-all-uc.md`, "UI review changes".
+- **Focus and announcements:** `announce()`, `keepFocus()`, `closeOnBackdrop()`, `syncSheet()` in `map-panel.js`; `focusNewView()` in `app.js`. One live line (`#announce`); do not add `aria-live` elsewhere.
+- **Plan:** requirements fold behind "Requirements" from 801 to 1439px (`syncReqs()`, `foldReqsAfterFill()` in `plan-grid.js`); Undo (`undoPlan()`, `sayWithUndo()` in `plan-share.js`, history in `student.js`); Move to (`moveToHtml()`); "needs" chips; one "assumed" note; short share links (`packPlanShort()`, `unpackSharedPlan()`).
+- **Type:** fonts are served from `site/fonts/`; `campus.js` points campus faces there; `build_single.py` embeds them. No Google request.
+- **Tests:** site part `review`; `show_requirements(page)` opens the folded requirements before a test clicks inside them.
 
 ## 9. Earlier campuses: short notes
 

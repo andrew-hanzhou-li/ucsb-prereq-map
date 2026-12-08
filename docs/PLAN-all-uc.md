@@ -454,3 +454,46 @@ Andrew approved features 1-8 and later items 9 (GE) and 10 (transfer credit), pl
     - Berkeley, UCLA, UCSD, Riverside: no GE data in the course files yet.
   - Also fixed: the Auto-fill button passed its click event as `quiet`, so its message never showed.
   - Sweeps (`sweep_s26_*` against `sweep_s25_*`): UCSB no new short or flagged; Dance B.A. now complete but late, the same on main (the retired-course change completed it).
+
+## UI review changes (2026-12-08)
+
+A review of the site against public design guidance (WCAG 2.2, GOV.UK and USWDS patterns, Nielsen Norman Group studies). Andrew: "yeah do all 17, all of b as well. go." Where the review gave options, the review's pick was used. Blue stays as it is (Andrew's call).
+
+Accessibility and small fixes (A1-A17):
+- **A1 focus after a view change:** the hashchange handler moves focus to the new view's heading when focus was lost (`focusNewView()` in `app.js`); the map and plan headings have ids and `tabindex=-1`.
+- **A2 current view:** `aria-current="page"` on the view link; the tab title says the view ("Plan: X · Stepwise").
+- **A3 one live line:** `#announce` (`announce()` in `map-panel.js`) replaces the `aria-live` on the panel and the plan message; `#notice` is `role="alert"`.
+- **A4 focus kept on redraw:** `keepFocus(box, draw, toHeading)` puts focus back on the same control (same tag and `data-*`, then a matching value, then the same index, then the heading). Used by the panel, plan grid, requirements, map and transfer view.
+- **A5 dialogs:** named by their headings (`aria-labelledby`); a click outside closes only when both press and release are outside (`closeOnBackdrop()`), so a drag out of a text box no longer closes them.
+- **A6 phone sheet:** the handle has `aria-expanded` and `aria-controls`; the folded sheet is `inert` (`syncSheet()`).
+- **A7 contrast:** text box underlines use `--muted`; the UCLA campus label is white.
+- **A8 text size:** body text 16px; inputs at least 16px on touch screens (no zoom on focus in iPhone Safari).
+- **A9 search:** "Did you mean X? (Enter)" when nothing matches, and Enter takes it; the box keeps focus after a pick except on phones.
+- **A10 map keys:** one tab stop for the map; arrow keys, Home and End move between courses (`setKeyboardBox()`, `boxInNextRow()` in `map-lines.js`); hint text under the map.
+- **A11 reduced motion:** scrolls are instant when the system asks for less motion (`scrollBehavior()`).
+- **A12 labels:** the review table controls in the transcript reader have `aria-label`s; the masthead nav is "Site".
+- **A13 CSV name:** `ucsb-economics-ba-plan.csv` (campus and program stems) instead of one fixed name; the header says "Semester" at semester campuses.
+- **A14 empty plan:** "Nothing planned yet. Press Auto-fill the rest, or add courses from the requirements list."
+- **A15 plurals:** "1 unit".
+- **A16 phone header:** the taken-courses count shows on phones in the map view; in the plan and transfer views the campus picker is under Options.
+- **A17 leftovers:** dead CSS (`.tagline`, `.credit-lines`) and a stale comment removed.
+
+Larger changes (B1-B9):
+- **B1 plan width on laptops:** from 801 to 1439px the requirements fold behind a "Requirements" button; they fold after Auto-fill unless the student opened them. Grid width at 1024px went from 304px to 674px (it fits now); at 1366px from 646px to 1016px. At 1440px and wider both show as before.
+- **B2 plan on phones:** one scroll area; the grid first, then the requirements; "Requirements" scrolls to them. The grid now starts at 214px on a 375px screen (the old test limit is 222px; it was 225px, a failure on main before this change).
+- **B3 Undo:** Remove, Clear and Auto-fill can be undone (a button in the message, and Ctrl/Cmd+Z outside text boxes). History of 50 plans in `student.js` (`planHistory`). Clear no longer asks first.
+- **B4 Move to:** a term list on each placed course moves it to any term of the plan.
+- **B5 "needs":** a chip whose prerequisites are not met before its term says "needs X and N more"; the summary lists each such course as a button.
+- **B6 "?" once:** when more than half of the placed courses are assumed, one note says so, instead of a "?" on each chip.
+- **B7 short share links:** new links are "z" plus deflate-compressed data (a full plan went from 1,151 to 407 characters). Old links still open.
+- **B8 self-hosted type:** Libre Franklin and the campus heading faces are in `site/fonts/` (latin only, OFL); `build_single.py` embeds them in the one-file copy. The site makes no request to Google. `sw.js` cache is `stepwise-v2`.
+- **B9 brief cleanup:** no shadows or rounded corners left; weights only 400, 600, 800; no middots or arrows in buttons and labels; the panel handle says "show"/"hide".
+
+Tests:
+- New site part `review` (about 56 checks) for the items above.
+- `show_requirements(page)` in `test_site.py`: after Auto-fill at 1400px the requirements fold (B1), so tests that click inside them open them first. The tests check the same things as before.
+- The CSV name check expects the new name (A13).
+- Known flake, not changed: the `campuses` part can stop with "CAMPUS is not defined". Picking another campus reloads the page, and a poll of `wait_for_function` can run on the new page before `campus.js` loads, so the check throws instead of returning false. It also happens on main. A fix is `typeof CAMPUS !== 'undefined' &&` at the front of that check; it waits for Andrew's yes.
+- On Windows, `test_graph.py` needs `PYTHONUTF8=1` (it opens files without an encoding). CI on Linux is not affected.
+
+Not checked: a real screen reader, iPhone Safari.

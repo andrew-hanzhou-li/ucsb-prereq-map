@@ -10,6 +10,7 @@ A plain, dense tool that reads like a printed timetable or a departures board: b
 
 - **Libre Franklin** only: 400 for body text, 600 for labels and course codes, 800 for big names (campus list, the chosen major).
 - **Tabular figures** (`font-variant-numeric: tabular-nums`) wherever numbers line up: units, totals, GPA, counts.
+- **Served from the site** (`site/fonts/`, latin-only woff2, each with its OFL licence), not from Google Fonts: no request leaves the site, and the offline app has its type. Campus heading faces are in the same folder.
 - Sizes: body 16px; course codes 16px/600; section names 22px/800; campus names 34px/800 (26px on phones).
 
 ## Color
