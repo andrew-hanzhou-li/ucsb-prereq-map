@@ -2160,7 +2160,8 @@ def check_explore(p):
     check("explore: a switch counts what carries over", "of your courses count toward it" in result, result)
     page.evaluate("showPlanSummary()")
     check("explore: an opened section stays open when the panel is drawn again",
-          page.evaluate("document.getElementById('explore-compare').open && !document.getElementById('explore-next').open"))
+          page.evaluate("document.getElementById('explore-compare').open && !document.getElementById('explore-next').open"),
+          page.evaluate("[document.getElementById('explore-compare').open, document.getElementById('explore-next').open, [...openFolds]]"))
 
     page.goto(SITE + "#ucla/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
@@ -2700,6 +2701,8 @@ def check_past_grades(p):
               for i in range(len(entry["instructors"]) - 1)),
           page.evaluate("document.querySelector('.grade-people tbody tr').textContent"))
     check("grades: the source is named and linked", page.locator(".past-grades a[href*='dailynexusdata']").count() == 1)
+    about = page.evaluate("document.getElementById('about-past-grades').hidden ? '' : document.getElementById('about-past-grades').textContent")
+    check("grades: About names the campus's source", "Daily Nexus" in about and "Irvine" not in about, about)
     check("grades: no 'easy' or 'hard' labels", "easy" not in section.lower() and "hardest" not in section.lower())
     no_data = page.evaluate("Object.keys(nodesById).find(c => !pastGrades(c) && !isRetired(c))")
     if no_data:
@@ -2753,6 +2756,7 @@ def check_past_grades(p):
     ucla.wait_for_timeout(200)
     check("grades: a campus without data shows no section and fetches nothing",
           not ucla.locator(".past-grades").count() and not asked, asked)
+    check("grades: and its About box doesn't mention past grades", ucla.evaluate("document.getElementById('about-past-grades').hidden"))
     ucla.close()
     check("grades: no page errors", not errors, errors)
     browser.close()

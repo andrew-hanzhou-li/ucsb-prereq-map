@@ -32,11 +32,24 @@ function loadPastGrades() {
       : fetch(dataUrl("past-grades.json")).then(r => r.ok ? r.json() : null).catch(() => null))
       .then(data => {
         entry.data = data;
+        fillAboutPastGrades(data);
         return data;
       });
     pastGradesData = entry;
   }
   return pastGradesData.promise;
+}
+
+// The About box names the source, for campuses that have past grades.
+function fillAboutPastGrades(data) {
+  const line = document.getElementById("about-past-grades");
+  if (!line) return;
+  line.hidden = !data;
+  if (data) {
+    line.innerHTML = 'Past grades come from <a href="' + escapeHtml(data.url) + '" target="_blank" rel="noopener">' +
+                     escapeHtml(data.source) + "</a>: letter grades from " + escapeHtml(data.from) + " to " + escapeHtml(data.to) +
+                     ". Classes with fewer than 10 letter grades are left out.";
+  }
 }
 
 function pastGradesReady() {
