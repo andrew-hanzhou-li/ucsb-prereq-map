@@ -454,3 +454,16 @@ Andrew approved features 1-8 and later items 9 (GE) and 10 (transfer credit), pl
     - Berkeley, UCLA, UCSD, Riverside: no GE data in the course files yet.
   - Also fixed: the Auto-fill button passed its click event as `quiet`, so its message never showed.
   - Sweeps (`sweep_s26_*` against `sweep_s25_*`): UCSB no new short or flagged; Dance B.A. now complete but late, the same on main (the retired-course change completed it).
+
+## Past grades (2026-12-12)
+
+Andrew approved items 1 and 2 at UCSB and Irvine, "per instructor and per course".
+
+- **Sources** (both free to reuse; checked 2026-12-12):
+  - UCSB: the Daily Nexus `dailynexusdata/grades-data` repository, `courseGrades.csv` (Fall 2009 to Summer 2026, from Public Records Act requests to the Registrar; README: "All data is free to reuse"). Classes under 5 students are not in it.
+  - Irvine: Anteater API `/v2/rest/grades/raw` per year and quarter (ICS Student Council; public; limit 1000 calls an hour). Counts A-F only, so the section's own average (with + and -) is used.
+  - Not used: Berkeleytime (Registrar data, reuse terms unclear: ask its team), Bruinwalk (student-reported; scraping not allowed), RateMyProfessors (terms forbid scraping). The other campuses have no public source: a Public Records Act request to each Registrar is the way.
+- **Build:** `pipeline/fetch_past_grades.py` (into `data/grades/raw/`, gitignored), `pipeline/build_past_grades.py` -> `site/data/<c>/past-grades.json` (about 400 KB each; UCSB 4321 courses, Irvine 2512). Last five academic years; courses and instructors with fewer than 10 letter grades are left out; only current catalog codes (UCSB 91% of undergraduate codes match; the rest are retired or topics codes). A class with two instructors counts for each.
+- **Site:** `site/past-grades.js`, `CAMPUS_DETAILS.<c>.pastGrades`. Course panel (map and plan): average GPA, a letter-grade bar with a text legend, a folded table of instructors (most recent first: last term taught, grades, average). Pick lists (choose slots, GE slots and areas): "avg GPA" per course and a sort by it (`addPastGradesToPickLists()`, called from `setPanel()`). No "easy"/"hard" words. The one-file copy embeds UCSB's (`pastGrades`), 8.9 to 9.3 MB.
+- **Tests:** `test_graph.py` `test_past_grades_files()`; site part `grades` (17 checks) and a single-file check.
+- **To refresh:** run both scripts; the Nexus updates its file when new records arrive.

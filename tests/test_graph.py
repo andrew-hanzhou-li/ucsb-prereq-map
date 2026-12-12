@@ -275,7 +275,7 @@ SAME_COLUMN = {"ucsb": {
 
 def test_real_graphs(campus):
     files = [f for f in glob.glob(os.path.join("site", "data", campus, "*.json"))
-             if not f.endswith(("majors.json", "credit.json", "course-index.json", "requirements.json", "ge.json"))]   # not program graphs
+             if not f.endswith(("majors.json", "credit.json", "course-index.json", "requirements.json", "ge.json", "past-grades.json"))]   # not program graphs
     check("site/data/%s has graphs (run build_graph.py first)" % campus, len(files) > 0)
 
     for path in files:
@@ -368,6 +368,38 @@ def test_ge_files():
           ge_row("ucsb", "ANTH 2") and set(ge_row("ucsb", "ANTH 2")[0]) == {"D", "NWC"})
 
 
+def test_past_grades_files():
+    """site/data/<campus>/past-grades.json (build_past_grades.py): every
+    campus that CAMPUS_DETAILS marks pastGrades has one, its courses are in
+    the catalog, and nothing under the 10-grade minimum is written."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
+    import build_past_grades
+    with open(os.path.join("site", "campus.js"), encoding="utf-8") as f:
+        details = f.read().split("const CAMPUS_DETAILS", 1)[1]
+    for campus in ("ucsb", "uci"):
+        block = details.split("\n  %s: {" % campus, 1)[1].split("\n  },", 1)[0]
+        check("campus.js marks %s pastGrades" % campus, "pastGrades: true" in block)
+        with open(os.path.join("site", "data", campus, "past-grades.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        codes = build_past_grades.catalog_codes(campus)
+        rows = data["courses"]
+        check("%s past grades: over 2000 courses" % campus, len(rows) > 2000, len(rows))
+        check("%s past grades: five academic years" % campus,
+              len(data["terms"]) <= 20 and data["terms"][0] == data["from"] and data["terms"][-1] == data["to"], data["terms"])
+        bad = [code for code, row in rows.items()
+               if code not in codes or row[0] < build_past_grades.MIN_GRADES or sum(row[2]) != row[0]
+               or not 0 <= row[1] <= 4 or not 0 <= row[3] < len(data["terms"])
+               or any(p[1] < build_past_grades.MIN_GRADES or not 0 <= p[2] <= 4 for p in row[4])]
+        check("%s past grades: catalog codes, counts add up, 10 or more grades" % campus, not bad, bad[:5])
+        named = [p[0] for row in rows.values() for p in row[4]]
+        check("%s past grades: no STAFF instructors" % campus, not [n for n in named if n.upper().startswith("STAFF")])
+    check("tidy_name: 'DEAN C W' -> 'Dean, C. W.'", build_past_grades.tidy_name("DEAN C W") == "Dean, C. W.")
+    check("tidy_name: \"D'ANCA, C.\" -> \"D'Anca, C.\"", build_past_grades.tidy_name("D'ANCA, C.") == "D'Anca, C.")
+    check("term names: Fall 2021 starts the academic year with Winter 2022",
+          build_past_grades.term_name(build_past_grades.term_order("Winter", 2022)) == "Winter 2022" and
+          build_past_grades.term_order("Winter", 2022) == build_past_grades.term_order("Fall", 2021) + 1)
+
+
 def ge_row(campus, code):
     with open(os.path.join("site", "data", campus, "ge.json"), encoding="utf-8") as f:
         return json.load(f)["courses"].get(code)
@@ -384,5 +416,6 @@ if __name__ == "__main__":
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
     test_requirement_index()
     test_ge_files()
+    test_past_grades_files()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

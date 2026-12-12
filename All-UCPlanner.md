@@ -107,7 +107,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge grades single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -333,6 +333,13 @@ Andrew approved the community college tab and "implement all features" (GE, item
 - **Transfer view:** `site/transfer.js` (tab "Transfer", hash `#<c>/transfer/<program>`). `plan.college` adds two college years (years 1-2) before a transfer plan's UC years; `planStartYear()`, `atCollege()`, `offeredInSlot()` in `planner.js`. Share links keep the college (`k`).
 - **GE:** `site/ge.js` (loaded after transfer.js), `pipeline/build_ge.py`, rules `data/ge/<c>_rules.json` (systems -> groups (`exclusive`) -> areas (`count` or `units`, `tags`, `early`, `note`)). UCSB, Santa Cruz, Irvine, Davis have it; Merced lacks rule counts; four campuses lack course data. GE slots are elective slots with keys `ge.<area>+...`; `courseInfo()` falls back to ge.json facts. `build_graph.py` keeps ge.json (`KEEP_IN_DATA`); the one-file copy embeds `ge` and `colleges`.
 - **Tests:** site parts `transfer` and `ge`; `test_graph.py` checks ge.json is current.
+
+## 8m. Past grades (2026-12-12)
+
+Andrew approved per course and per instructor past grades at UCSB and Irvine (course panel and pick lists). Sources, limits and refresh: `docs/PLAN-all-uc.md`, "Past grades".
+- `pipeline/fetch_past_grades.py` (raw in `data/grades/raw/`, gitignored), `pipeline/build_past_grades.py` -> `site/data/<c>/past-grades.json` (`KEEP_IN_DATA`). Last five academic years, 10 or more letter grades.
+- `site/past-grades.js` (after ge.js), `CAMPUS_DETAILS.<c>.pastGrades`; `pastGradesHtml()` in the map and plan course panels; `addPastGradesToPickLists()` from `setPanel()`.
+- Other campuses: Berkeleytime needs its team's yes; others need Public Records Act requests (Andrew's call).
 
 ## 9. Earlier campuses: short notes
 
