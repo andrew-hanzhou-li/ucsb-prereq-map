@@ -91,8 +91,11 @@ def main():
         ge = json.load(f)
     with open(os.path.join(SITE, "data", "community_colleges.json"), encoding="utf-8") as f:
         colleges = json.load(f)
+    # Past grades per course and instructor (build_past_grades.py).
+    with open(os.path.join(SITE, "data", "ucsb", "past-grades.json"), encoding="utf-8") as f:
+        past_grades = json.load(f)
     embedded = {"majors": majors, "catalog_year": listing.get("catalog_year", ""), "built": listing.get("built", ""), "courses": courses, "programs": programs, "credit": credit_table,
-                "courseIndex": course_index, "ge": ge, "colleges": colleges}
+                "courseIndex": course_index, "ge": ge, "colleges": colleges, "pastGrades": past_grades}
     icon = "data:image/svg+xml;base64," + base64.b64encode(read("favicon.svg").encode("utf-8")).decode("ascii")
 
     page = read("index.html")

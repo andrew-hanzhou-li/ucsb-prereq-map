@@ -573,7 +573,9 @@ async function loadPrograms(programs) {
     return false;
   }
   // (General education, ge.js: loaded once per campus, before the plan needs it.)
-  if (typeof loadGe === "function") await loadGe();
+  // (Past grades, past-grades.js: the same, for campuses that have them.)
+  await Promise.all([typeof loadGe === "function" ? loadGe() : null,
+                     typeof loadPastGrades === "function" ? loadPastGrades() : null]);
   if (ticket !== loading) return false;     // another program was picked meanwhile
   currentPrograms = programs;
   graph = combine(programs, loaded);

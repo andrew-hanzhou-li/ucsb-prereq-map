@@ -184,6 +184,8 @@ function showCourse(course) {
     html += '<p class="note">You can take ' + partners[course.id].map(escapeHtml).join(" or ") + " instead.</p>";
   }
 
+  if (typeof pastGradesHtml === "function") html += pastGradesHtml(course.id);
+
   html += "<h3>More</h3><ul>";
   html += '<li><button type="button" class="text-button" data-copy-link>Copy a link to this course</button></li>';
   html += "<li>" + catalogLinkFor(course.id, course.url, course.last_catalog) + "</li>";
@@ -279,6 +281,7 @@ function setPanel(html, handleText) {
     announce(handleText.replace(/\s+/g, " "));
   }
   el.panelHandle.textContent = handleText;
+  if (typeof addPastGradesToPickLists === "function") addPastGradesToPickLists(el.panelBody);
 }
 
 /*

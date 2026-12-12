@@ -171,6 +171,7 @@ function showPlanCourse(code) {
   }
   html += "<p>" + catalogLinkFor(code, info.url, (nodesById[code] || {}).last_catalog) + "</p>";
   if (typeof gradeHtml === "function") html += gradeHtml(code);
+  if (typeof pastGradesHtml === "function") html += pastGradesHtml(code);
   setPanel(html, code + "  " + (info.title || ""));
   openSheet();
   drawGrid();

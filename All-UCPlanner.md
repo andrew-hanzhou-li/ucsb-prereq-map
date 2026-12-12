@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -342,6 +342,13 @@ Andrew approved all of A1-A17 and B1-B9 from the UI review. Details, measurement
 - **Plan:** requirements fold behind "Requirements" from 801 to 1439px (`syncReqs()`, `foldReqsAfterFill()` in `plan-grid.js`); Undo (`undoPlan()`, `sayWithUndo()` in `plan-share.js`, history in `student.js`); Move to (`moveToHtml()`); "needs" chips; one "assumed" note; short share links (`packPlanShort()`, `unpackSharedPlan()`).
 - **Type:** fonts are served from `site/fonts/`; `campus.js` points campus faces there; `build_single.py` embeds them. No Google request.
 - **Tests:** site part `review`; `show_requirements(page)` opens the folded requirements before a test clicks inside them.
+
+## 8n. Past grades (2026-12-12)
+
+Andrew approved per course and per instructor past grades at UCSB and Irvine (course panel and pick lists). Sources, limits and refresh: `docs/PLAN-all-uc.md`, "Past grades".
+- `pipeline/fetch_past_grades.py` (raw in `data/grades/raw/`, gitignored), `pipeline/build_past_grades.py` -> `site/data/<c>/past-grades.json` (`KEEP_IN_DATA`). Last five academic years, 10 or more letter grades.
+- `site/past-grades.js` (after ge.js), `CAMPUS_DETAILS.<c>.pastGrades`; `pastGradesHtml()` in the map and plan course panels; `addPastGradesToPickLists()` from `setPanel()`.
+- Other campuses: Berkeleytime needs its team's yes; others need Public Records Act requests (Andrew's call).
 
 ## 9. Earlier campuses: short notes
 

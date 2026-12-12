@@ -63,6 +63,8 @@ const CAMPUSES = [
 //                 campus's catalog or registrar (docs/PLAN-all-uc.md, "Graduation units")
 //   abbr          the campus's short name in sentences (default: CAMPUS in capitals)
 //   unitWord      what the catalog calls units (default "units")
+//   pastGrades    true: site/data/<c>/past-grades.json has past grades per
+//                 course and instructor (pipeline/build_past_grades.py)
 //   termCap       the most units a new plan puts in one term (16 when not given;
 //                 Santa Cruz's courses are 5 credits, and 19 is its usual limit)
 const CAMPUS_DETAILS = {
@@ -71,7 +73,7 @@ const CAMPUS_DETAILS = {
     about: ["MATH 2A", "MATH 2B", "PSY 1", "MATH 3A", "CMPSC 8", "CMPSC 9", "ECON 141"],
     catalog: "UCSB General Catalog", catalogHome: "https://catalog.ucsb.edu/",
     courseUrl: code => "https://catalog.ucsb.edu/courses/" + encodeURIComponent(code),
-    program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CMPSC 40",
+    program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CMPSC 40", pastGrades: true,
     transcript: { system: "GOLD", name: "transcript from GOLD", sample: "Fall 2025\nCMPSC 16  PROBLEM SOLVING I  4.0  A-\n…" },
     examples: [["economics-ba", "Economics (B.A.)"], ["statistics-and-data-science-bs", "Statistics and Data Science (B.S.)"],
                ["computer-engineering-bs", "Computer Engineering (B.S.)"]],
@@ -154,7 +156,7 @@ const CAMPUS_DETAILS = {
     about: ["MATH 2A", "MATH 2B", "PSY 9", "MATH 5A", "I&C SCI 31", "I&C SCI 32", null],
     catalog: "UC Irvine General Catalogue", catalogHome: "https://catalogue.uci.edu/",
     courseUrl: null,
-    program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "I&C SCI 46",
+    program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "I&C SCI 46", pastGrades: true,
     transcript: { system: "StudentAccess", name: "unofficial transcript from StudentAccess", format: "irvine", columns: "auto",
                   sample: "2025 Fall Quarter\nINTRO TO PROGRAMMING  I&C SCI  31  4.0  A-  14.8\n…" },
     examples: [["computer-science-b-s", "Computer Science (B.S.)"], ["economics-b-a", "Economics (B.A.)"],

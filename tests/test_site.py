@@ -2109,7 +2109,9 @@ def part_single_file(p):
         box(page, "ECE 152A").click()
         page.wait_for_timeout(150)
         check("single file: course descriptions are there",
-              page.locator("#panel-body details").count() == 1)
+              page.locator("#panel-body details", has_text="Course description").count() == 1)
+        check("single file: past grades are in the course panel",
+              page.locator("#panel-body .past-grades .grade-bar").count() == 1)
         page.click("#all-link")
         page.wait_for_timeout(300)
         check("single file: 'All majors and minors' works", page.is_visible("#welcome"))
@@ -2665,6 +2667,94 @@ def check_ui_review(p):
     page.goto(SITE + "404.html")
     check("review: the 404 page says Stepwise", "Stepwise" in page.title() and "Prereq" not in page.content())
     page.close()
+
+
+def check_past_grades(p):
+    """19. Past grades (past-grades.js, data/<campus>/past-grades.json): the
+    course panel on the map and in the plan, per course and per instructor;
+    each course's average in pick lists, and the sort by it; none at a
+    campus without data."""
+    browser = p.chromium.launch()
+    errors = []
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(SITE + "#ucsb/computer-science-bs/CMPSC+16")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && pastGradesReady() && document.querySelector('#panel-body .past-grades')",
+                           timeout=20000)
+    entry = page.evaluate("pastGrades('CMPSC 16')")
+    section = page.inner_text("#panel-body .past-grades")
+    check("grades: CMPSC 16 on the map shows its average GPA", "Average GPA " + "%.2f" % entry["gpa"] in section, section[:200])
+    check("grades: the letter-grade bar has a part per letter given and a text legend",
+          page.locator(".past-grades .grade-bar span").count() == sum(1 for n in entry["letters"] if n) and
+          page.get_attribute(".past-grades .grade-bar", "aria-label").startswith("A ") and "F " in section)
+    shares = page.evaluate("[...document.querySelectorAll('.past-grades .grade-bar span')].reduce((t, s) => t + parseFloat(s.style.width), 0)")
+    check("grades: the bar's parts add up to 100%", abs(shares - 100) < 0.5, shares)
+    check("grades: one table row per instructor, folded", page.locator(".grade-people tbody tr").count() == len(entry["instructors"]) > 3 and
+          not page.evaluate("document.querySelector('.grade-people').open"))
+    first = entry["instructors"][0]
+    check("grades: the most recent instructor first, with name, term, grades and average",
+          page.evaluate("[...document.querySelectorAll('.grade-people tbody tr:first-child td')].map(td => td.textContent)") ==
+          [first["name"], first["last"], "{:,}".format(first["n"]), "%.2f" % first["gpa"]] and
+          all(page.evaluate("pastGrades('CMPSC 16').instructors.map(p => pastGradesReady().terms.indexOf(p.last))")[i] >=
+              page.evaluate("pastGrades('CMPSC 16').instructors.map(p => pastGradesReady().terms.indexOf(p.last))")[i + 1]
+              for i in range(len(entry["instructors"]) - 1)),
+          page.evaluate("document.querySelector('.grade-people tbody tr').textContent"))
+    check("grades: the source is named and linked", page.locator(".past-grades a[href*='dailynexusdata']").count() == 1)
+    check("grades: no 'easy' or 'hard' labels", "easy" not in section.lower() and "hardest" not in section.lower())
+    no_data = page.evaluate("Object.keys(nodesById).find(c => !pastGrades(c) && !isRetired(c))")
+    if no_data:
+        page.evaluate("code => showCourse(nodesById[code])", no_data)
+        check("grades: a course with no grades says so (%s)" % no_data,
+              "No letter grades for this course" in page.inner_text("#panel-body .past-grades"))
+
+    # The plan: the course panel, and a pick list with averages and a sort.
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && pastGradesReady() && geReady()", timeout=20000)
+    page.evaluate("plan = emptyPlan(); credit.transfer = []; creditChanged(); savePlan();" + AUTO_FILL)
+    page.evaluate("showPlanCourse('ECON 1')")
+    check("grades: the plan's course panel has past grades (ECON 1)",
+          "Average GPA" in page.inner_text("#panel-body .past-grades"))
+    slot = page.evaluate("plan.electives.find(e => e.key.startsWith('ge.A1')).id")
+    page.evaluate("id => showElectiveSlot(id)", slot)
+    items = page.locator(".pick-list li")
+    check("grades: a GE pick list shows each course's average where there is one",
+          page.locator(".pick-list .avg-gpa").count() >= 2 and "avg GPA" in page.inner_text(".pick-list"))
+    order = [t.split(" ")[0] + " " + t.split(" ")[1] for t in items.all_inner_texts()]
+    page.click("button[data-pick-sort=gpa]")
+    gpas = page.evaluate("[...document.querySelectorAll('.pick-list li')].map(li => li.dataset.gpa ? Number(li.dataset.gpa) : -1)")
+    check("grades: 'highest average GPA' sorts the list, courses with none last", gpas == sorted(gpas, reverse=True), gpas)
+    check("grades: the pressed sort button is marked", page.get_attribute("button[data-pick-sort=gpa]", "aria-pressed") == "true")
+    page.click("button[data-pick-sort=order]")
+    check("grades: 'list order' puts it back",
+          [t.split(" ")[0] + " " + t.split(" ")[1] for t in items.all_inner_texts()] == order)
+    page.fill("#ge-filter", "engineers")
+    check("grades: the GE filter still works after sorting", page.locator(".pick-list li:not([hidden])").count() >= 1 and
+          page.locator(".pick-list li:not([hidden])").count() < len(order))
+    page.click(".pick-list li:not([hidden]) button[data-plan-fill]")
+    check("grades: choosing from the list still fills the slot", not page.evaluate("id => plan.electives.some(e => e.id === id)", slot))
+    page.close()
+
+    # Irvine has them; UCLA doesn't, and doesn't ask for the file.
+    uci = new_page(browser, viewport={"width": 1400, "height": 900})
+    uci.on("pageerror", lambda e: errors.append(str(e)))
+    uci.goto(SITE + "#uci/computer-science-b-s/I%26C+SCI+46")
+    uci.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelector('#panel-body .past-grades')", timeout=20000)
+    check("grades: Irvine I&C SCI 46 shows its average and instructors",
+          "Average GPA" in uci.inner_text("#panel-body .past-grades") and uci.locator(".grade-people tbody tr").count() > 3 and
+          uci.locator(".past-grades a[href*='icssc']").count() == 1)
+    uci.close()
+    ucla = new_page(browser, viewport={"width": 1400, "height": 900})
+    asked = []
+    ucla.on("request", lambda r: asked.append(r.url) if "past-grades.json" in r.url else None)
+    ucla.on("pageerror", lambda e: errors.append(str(e)))
+    ucla.goto(SITE + "#ucla/computer-science-bs")
+    ucla.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=20000)
+    ucla.locator(".box").first.click()
+    ucla.wait_for_timeout(200)
+    check("grades: a campus without data shows no section and fetches nothing",
+          not ucla.locator(".past-grades").count() and not asked, asked)
+    ucla.close()
+    check("grades: no page errors", not errors, errors)
     browser.close()
 
 
@@ -2684,6 +2774,7 @@ PARTS = {
     "transfer": check_transfer,
     "ge": check_ge,
     "review": check_ui_review,
+    "grades": check_past_grades,
     "single": part_single_file,
 }
 
