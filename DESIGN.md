@@ -1,8 +1,10 @@
-# Design: UCSB Prereq Planner
+# Design: Stepwise
 
-A static web app that turns the UCSB General Catalog into a prerequisite map for every major and minor (190 programs: 134 majors and 56 minors), plus a quarter-by-quarter planner with AP and college credit, grades and GPA.
+Stepwise is a static web app that turns the General Catalogs of all nine undergraduate UC campuses into prerequisite maps for 1,781 majors and minors, plus a term-by-term planner with AP and college credit, grades and GPA.
 
-It combines two ideas: a prerequisite map, like the Computer Engineering department's flowchart but for every program, and a four-year planner, like the Economics department's, with three of its gaps fixed. Courses go in with a click instead of a drag, credit a student already has counts toward prerequisites, and programs can be combined.
+It started as a UCSB-only site, so this file uses UCSB's pipeline as the worked example, and its numbers are UCSB's unless it says otherwise. The other eight campuses share the graph builder and the whole site. Each of them has its own fetcher, prerequisite reader and program converter in `pipeline/campuses/<campus>/`. The [README](README.md) summarizes them, and [docs/PLAN-all-uc.md](docs/PLAN-all-uc.md) has the details for each campus.
+
+It combines two ideas from UCSB departments: a prerequisite map, like the Computer Engineering department's flowchart but for every program, and a four-year planner, like the Economics department's, with three of its gaps fixed. Courses go in with a click instead of a drag, credit a student already has counts toward prerequisites, and programs can be combined.
 
 ## Constraints
 
@@ -10,13 +12,13 @@ These shaped most of the decisions below.
 
 - **No backend, no accounts.** The site is static files.
 - **Student data stays on the student's device.** Plans live in the browser and in the share link. Transcripts are read in the browser and never uploaded.
-- **No GOLD login.** The site never asks for a NetID or password. Uploading a transcript replaces it.
+- **No campus login.** The site never asks for a campus ID or password (GOLD at UCSB, TritonLink at UC San Diego and so on). Uploading a transcript replaces it.
 - **Honest about accuracy.** Every course links to its official catalog entry, and the site says it's unofficial.
 - **Plain code.** Python and JavaScript with no framework.
 
 ## Architecture
 
-There are two halves: a Python pipeline that runs once per catalog update, and a static site that runs entirely in the browser.
+There are two halves: a Python pipeline that runs once per catalog update, and a static site that runs entirely in the browser. The diagram and the table below show UCSB's pipeline. The other campuses go through the same stages with their own scripts, and `build_graph.py --campus <c>` writes each one's graphs to `site/data/<c>/`.
 
 ```mermaid
 flowchart TD
@@ -42,19 +44,28 @@ The site is one page with one plain script per job:
 
 | File | Job |
 |---|---|
+| `campus.js` | Which campus the page shows, its details (catalog, terms, transcript layout, AP chart), its theme, and the campus screen. Loaded first |
 | `student.js` | The student's credit, plan and grades, saved in the browser |
 | `search.js` | Program and course search, with nicknames |
 | `app.js` | The map, the program picker, the address bar, switching views |
+| `map-marks.js`, `map-layout.js`, `map-lines.js`, `map-panel.js` | The map, cut into files by section: taken marks, layout, arrows and highlighting, and the side panel |
 | `credit.js` | The AP and college-credit box |
-| `planner.js` | The plan grid: placement, auto-fill, requirement progress |
+| `planner.js`, `plan-requirements.js`, `plan-grid.js`, `plan-autofill.js`, `plan-share.js` | The Plan view, cut into files by section: terms and course facts, requirement progress, the grid, placement and Auto-fill, and sharing |
 | `grades.js` | Grades, GPA, goal-GPA targets |
-| `transcript.js` | Reading a GOLD transcript in the browser |
+| `transcript.js` | Reading a transcript from each campus's student portal in the browser |
+| `explore.js` | Units to graduate, next term, schedule risks, close programs, the same major at other UCs |
+| `transfer.js` | The Transfer view: community college years before the UC years |
+| `ge.js` | General education rules and progress (four campuses) |
+| `past-grades.js` | Past grades per course and instructor (UCSB and Irvine) |
+| `sw.js` | The offline copy for the installed app |
 
 ## Key decisions
 
-### Read the catalog's API instead of scraping pages
+### Read the catalog's API instead of scraping pages (UCSB)
 
 `fetch.py` sends the same requests catalog.ucsb.edu makes to its Coursedog backend. That returns exactly what the catalog shows, without cleaning up HTML, and eight requests cover every course. The cost is depending on an undocumented endpoint, and the catalog ID and date must be updated each year.
+
+The other campuses are read from whatever their catalogs offer: the same Coursedog system at Berkeley, CourseLoop JSON at UCLA, a 653-page PDF at Riverside, and catalog pages at the rest.
 
 ### A hand-written parser for prerequisite English
 
@@ -68,6 +79,8 @@ The result is a tree of four node types: `course`, `condition`, `and`, `or`. A r
 
 Unclear cases such as "ECE 10C and 10CL or 2C" are flagged, not guessed silently. Corrections live in `data/overrides.json`. CMPSC 16 is one: its sentence uses commas to mean both "and" and "or".
 
+Each other campus has its own rule-based reader (`pipeline/campuses/<campus>/build_prereqs.py`), written for that catalog's wording and scored the same way.
+
 ### Requirements: translate, don't parse
 
 Major requirements already arrive as structured rules ("complete at least 6 of these courses"), so there was no need for a second parser. `build_majors.py` normalizes the catalog's eight rule types into five of our own: `course`, `text`, `all`, `choose`, `units`.
@@ -75,6 +88,8 @@ Major requirements already arrive as structured rules ("complete at least 6 of t
 `completedAnyOf` and `completedAtLeastXOf` both become `choose` with an explicit `count`. `allOf` and `completedAllOf` both become `all`, because each item carries its own type. So `build_graph.py` and `planner.js` never need to know the catalog's format, and a format change touches one script.
 
 The same step checks each course against the current course list, applies corrections from `data/program_overrides.json` for rules stated only in notes, and leaves out 66 retired programs.
+
+Most other campuses write some or all of their requirements as sentences. Those were translated into the same five types with AI help, at most campuses following a written guide (`data/<campus>/TRANSLATE.md`), and then audited against the catalog pages. At the five campuses done last, the audits repeated until no misleading problem was left. Six campuses keep those fixes in `data/<campus>/section_choices.json`. Converter code that several campuses share lives in `pipeline/convert/`, and `pipeline/check_converters.py` shows which campuses a converter change touches.
 
 ### Do the heavy work at build time
 
@@ -98,7 +113,7 @@ Memoization means each course is computed once, however many courses depend on i
 
 ### The map: steps, and arrows on demand
 
-Courses sit in numbered steps, with each course's prerequisites in an earlier step. Arrows appear only when you point at or click a course: red for what it needs, blue for what it unlocks. A hundred courses with every arrow drawn is unreadable, so this follows the department flowchart, which hides arrows until hover. Steps come from the prerequisites, so all 190 programs lay themselves out.
+Courses sit in numbered steps, with each course's prerequisites in an earlier step. Arrows appear only when you point at or click a course: red for what it needs, blue for what it unlocks. A hundred courses with every arrow drawn is unreadable, so this follows the department flowchart, which hides arrows until hover. Steps come from the prerequisites, so all 1,781 programs lay themselves out.
 
 An earlier version used the dagre layout library. The step layout replaced it.
 
@@ -120,7 +135,7 @@ The AP chart is typed into `data/ap_credit.json` from the catalog, and `build_cr
 
 ### Smart placement
 
-Clicking a course runs `earliestSlot()`, which picks the first quarter where its prerequisites are done or planned earlier, it's usually offered, and the quarter stays under the unit cap (16 by default). ECON 1 goes to Fall, ECON 2 to Winter, ECON 10A to Spring.
+Clicking a course runs `earliestSlot()`, which picks the first quarter where its prerequisites are done or planned earlier, it's usually offered, and the quarter stays under the unit cap (16 by default, 19 at Santa Cruz and 18 at Merced). ECON 1 goes to Fall, ECON 2 to Winter, ECON 10A to Spring.
 
 Auto-fill orders courses with a topological sort (`prerequisiteOrder`), makes a safety pass (`repairOrder`), then spreads elective slots across the lightest quarters from year 3 on. The first version ordered by map column, which put ECE 10A before MATH 4B in Computer Engineering plus the Statistical Science minor, because the two programs' columns disagreed. The topological sort fixed that.
 
@@ -128,17 +143,17 @@ Auto-fill orders courses with a topological sort (`prerequisiteOrder`), makes a 
 
 Plans are saved in localStorage and packed into the share link after the `#`, which browsers don't send to the server. Grades are left out of share links.
 
-Transcripts are read in the browser, from a PDF through pdf.js or from pasted text, and shown in a review table before anything is applied. The student's name and perm number are never kept.
+Transcripts are read in the browser, from a PDF through pdf.js, a saved web page or pasted text, and shown in a review table before anything is applied. Only the courses and grades the student approves are kept.
 
 pdf.js 4.10.38 is downloaded with a fixed SHA-384 hash and run from a local copy, so a changed file is refused. Versions before 4.2.67 let a crafted PDF run code (CVE-2024-4367).
 
 ### The one-file copy
 
-`build_single.py` puts the whole site and all 190 programs into one 8.7 MB HTML file that opens offline. Course details are stored once instead of once per program, which cuts 18 MB to under 9 MB.
+`build_single.py` puts the UCSB site and all 190 of UCSB's programs into one HTML file (9.4 MB now) that opens offline. Course details are stored once instead of once per program. When this was first built, that cut the file from 18 MB to under 9 MB.
 
 ## Testing and accuracy
 
-### Parser accuracy
+### Parser accuracy (UCSB)
 
 The parser is scored by `measure.py` on 450 test courses in three groups of 150. Each group has 100 random courses and 50 from math, stats, econ, ECE, CS and physics. The test answers were generated with AI, not written by a person.
 
@@ -152,12 +167,16 @@ Two parser bugs were fixed later, and rerunning the final group now gives 91%. T
 
 The gap between 98% and the first held-out score is the point of this setup: a score on examples used to build a parser says little about new text.
 
+The other campuses' readers were scored on sets of 100 labeled courses. At seven of them, the score to quote comes from a final set scored once after the reader was frozen, and UCLA's covers all 300 of its labeled courses. The README lists each campus's score.
+
 **How the answer key was checked.** The parser was graded against the answer key, and the answer key was spot-checked against the catalog. 30 randomly chosen answers from the final group (20 ordinary courses and 10 from the major departments) were checked by hand, deciding what each catalog sentence meant before seeing the answer. All 30 agreed. This is a sanity check, not proof: 30 is a small sample, many of the sentences were simple, and the same AI-assisted process produced both the parser and its test answers.
 
 ### Automated tests
 
-- `tests/test_graph.py`: 30,466 checks over every program's graph, such as every prerequisite being in an earlier step and there being no loops.
-- `tests/test_site.py`: 1,560 browser checks with Playwright, covering every program loading, phone sizes, search, the planner, reading a transcript from a generated PDF, and the one-file copy.
+- `tests/test_graph.py`: 77,504 checks (on 2026-12-12) over every program's graph on all nine campuses, such as every prerequisite being in an earlier step and there being no loops.
+- `tests/test_parser.py` and `tests/test_<campus>.py`: each prerequisite reader on catalog lines whose reading once went wrong, and for most campuses a floor on its score.
+- `tests/test_site.py`: browser checks with Playwright, in parts that can run alone. They cover every program loading, phone sizes, search, the planner, each campus's transcript layout, themes, AP charts, the Explore, Transfer and GE features, and the one-file copy.
+- `tests/live_check.py`: after each deploy, opens a major on every campus of the live site and checks that the map draws with no script error.
 
 ### Data checks
 
@@ -165,14 +184,14 @@ Ten random courses were checked by hand against their catalog pages, and all ten
 
 ## Known limits
 
-- **When courses are offered** is the weakest data: known for 124 of 7,973 courses. The rest are assumed Fall, Winter and Spring, and marked with a "?".
+- **When courses are offered** is the weakest data. UCSB's catalog gave quarters for only 124 of its 7,973 courses when this was written, and Davis publishes no schedule data. Most other campuses take terms from their class schedules. Courses with no known term are assumed to run every regular term and are marked with a "?".
 - **Minimum grades** ("C or better") are shown but not enforced.
-- **Difficulty-weighted GPA targets** aren't built. They need grade-distribution data whose terms of use allow it.
-- **Transcript reading** depends on GOLD's layout. If it changes, the patterns need updating.
+- **Difficulty-weighted GPA targets** aren't built. Past grade averages are shown at UCSB and Irvine, the two campuses with grade data whose terms allow reuse, but the targets don't use them yet.
+- **Transcript reading** depends on each portal's layout. If one changes, its patterns need updating. The Riverside, Irvine and Santa Cruz layouts were inferred from other sources and need a real transcript to confirm them.
 - **Catalog updates** are a manual rerun of the pipeline, and nothing yet lists what changed between runs.
 - **Unofficial:** requirements change, so students should confirm with a department advisor.
 
-## What's next
+## What's next (UCSB)
 
 - A `compare_catalog.py` that re-downloads into a temporary folder and lists courses added or removed and prerequisites reworded before anything is overwritten.
 - Better "when offered" data from past class schedules. UCSB's class-search API has it but needs an API key.

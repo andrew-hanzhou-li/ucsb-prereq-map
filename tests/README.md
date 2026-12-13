@@ -1,9 +1,12 @@
 # tests
 
-Run from the repo root.
+Run from the repo root. On Windows, set `PYTHONUTF8=1` first (`test_graph.py` needs it).
 
-- `test_graph.py`: data checks over every program's graph. Run with `py tests/test_graph.py`.
-- `test_parser.py`: checks for the prerequisite parser and notation, plus a floor on its score against `test_labels.json`. Run with `py tests/test_parser.py`.
-- `test_pipeline.py`: checks for `build_majors.py`, `fetch.py` and `build_credit.py` on made-up data. Run with `py tests/test_pipeline.py`.
-- `test_site.py`: browser tests with Playwright. Serve `site/` first, then run `py tests/test_site.py`.
-- `test_labels.json`: 450 courses with AI-generated answers that `pipeline/measure.py` scores the parser against.
+- `test_graph.py`: data checks over every program's graph on all nine campuses, and checks that the index, GE and past-grade files are current. Run with `py tests/test_graph.py`.
+- `test_parser.py`: checks for UCSB's prerequisite parser and notation, plus a floor on its score against `test_labels.json`.
+- `test_ucsd.py`, `test_ucd.py`, `test_ucsc.py`, `test_ucr.py`, `test_uci.py`, `test_ucm.py`: each campus's prerequisite reader on catalog lines whose reading once went wrong. All but `test_ucsd.py` also hold a floor on the reader's score.
+- `test_pipeline.py`: checks for `build_majors.py`, `fetch.py` and `build_credit.py` on made-up data.
+- `test_site.py`: browser tests with Playwright. Serve `site/` first, then run `py tests/test_site.py 8765`. Add part names to run only some of them, for example `py tests/test_site.py 8765 map ap`.
+- `transcript_samples.py`: made-up transcripts in each campus's layout, for the transcript reader tests.
+- `live_check.py`: run after each deploy. It opens a major on every campus of the live site and checks that the map draws with no script error.
+- `test_labels.json` (UCSB, 450 courses) and `<campus>_labels.json`: labeled courses that `pipeline/measure.py` scores each reader against. The labels were made with AI help.

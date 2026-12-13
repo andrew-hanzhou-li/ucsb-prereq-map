@@ -1,6 +1,8 @@
 # Plan: the prerequisite map for every UC
 
-Status: plan only. Nothing is built until Andrew answers the open questions at the end.
+Status: built, and this plan is now history. By 2026-12-05 all nine campuses were live at https://stepwise.duckdns.org. The first line of the original plan read "Status: plan only. Nothing is built until Andrew answers the open questions at the end." The plan below is kept as it was written. The sections from "Decisions (Andrew, 2026-11-27)" on record what was decided and built, campus by campus.
+
+Some parts of the plan were built differently or not at all. The static course pages and sitemap of phase 4 weren't built. UCSB's scripts stayed at the top of `pipeline/` instead of moving into `pipeline/common/`, and shared converter code went into `pipeline/convert/`. The transfer view links to ASSIST and doesn't read its data (see "Explore features, UI cleanup, transfer and GE"). For the current state, read the code, the [README](../README.md) and `All-UCPlanner.md`.
 
 ## Goal
 
