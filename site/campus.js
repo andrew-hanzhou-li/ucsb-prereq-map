@@ -522,3 +522,36 @@ if ("serviceWorker" in navigator && !window.EMBEDDED &&
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline use is a bonus */ });
   });
 }
+
+// Andrew's chat with Claude (claude-chat.js). Loaded only on a browser that
+// has set it up, or when the address has "?claude"; other visitors never
+// download it, and the one-file copy leaves it out. From here on it also
+// notes script errors, so a message can say what went wrong on the page.
+function wantsClaudeChat() {
+  if (window.EMBEDDED || location.protocol === "file:") return false;
+  if (/[?&]claude\b/.test(location.search)) return true;
+  try {
+    return localStorage.getItem("stepwise-claude-chat") !== null;
+  } catch (error) {
+    return false;
+  }
+}
+
+if (wantsClaudeChat()) {
+  window.stepwiseErrors = [];
+  const noteError = function (text) {
+    window.stepwiseErrors.push(text);
+    if (window.stepwiseErrors.length > 10) window.stepwiseErrors.shift();
+  };
+  window.addEventListener("error", function (event) {
+    noteError(event.message + " (" + (event.filename || "").split("/").pop() + ":" + event.lineno + ")");
+  });
+  window.addEventListener("unhandledrejection", function (event) {
+    noteError("Unhandled: " + (event.reason && event.reason.message ? event.reason.message : event.reason));
+  });
+  window.addEventListener("load", function () {
+    const script = document.createElement("script");
+    script.src = "claude-chat.js";
+    document.body.appendChild(script);
+  });
+}

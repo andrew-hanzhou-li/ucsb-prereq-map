@@ -119,5 +119,6 @@ The other campuses' catalog downloads aren't in the repo, so a rebuild of one of
 - [docs/design-brief.md](docs/design-brief.md): how it looks, and why.
 - [docs/PLAN-all-uc.md](docs/PLAN-all-uc.md): how the site grew from UCSB to every UC, with each campus's sources, scores, audits and known limits.
 - [All-UCPlanner.md](All-UCPlanner.md): the project record, with campus status, the code layout and the commands.
+- [docs/claude-chat.md](docs/claude-chat.md): the chat box, for Andrew only, that sends his requests and the page he's on to Claude through a GitHub workflow.
 
 Stepwise is an unofficial student project. Requirements change, so confirm your plan with a department advisor.

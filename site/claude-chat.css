@@ -1,0 +1,68 @@
+/* claude-chat.css: Andrew's chat box (claude-chat.js). Loaded only with it,
+   so other visitors never download it. The design brief's rules: ink rules,
+   no shadows, no rounded corners. */
+
+.claude-chat-open {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 14px;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  cursor: pointer;
+}
+
+.claude-chat {
+  position: fixed;
+  right: 16px;
+  bottom: 60px;
+  z-index: 60;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-top: 3px solid var(--ink);
+  padding: 10px 14px 12px;
+  box-sizing: border-box;
+}
+.claude-chat[hidden], .claude-chat [hidden] { display: none !important; }   /* over the display rules below */
+
+.claude-chat-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--dots); padding-bottom: 6px; }
+.claude-chat-head h2 { font-size: 22px; font-weight: 800; margin: 0 auto 0 0; }
+
+.claude-chat-form { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.claude-chat-form label { font-weight: 600; }
+.claude-chat-form input[type="password"], .claude-chat-form textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 6px;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+}
+.claude-chat-form .main-button { align-self: flex-start; }
+.claude-chat-check { font-weight: 400 !important; }
+.claude-chat-buttons { display: flex; gap: 16px; align-items: center; justify-content: flex-end; }
+
+#claude-chat-talk { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.claude-chat-messages { list-style: none; margin: 8px 0 0; padding: 0; overflow-y: auto; flex: 1; min-height: 80px; max-height: 50vh; }
+.claude-chat-messages li { padding: 8px 0; border-bottom: 1px solid var(--dots); }
+.claude-chat-who { display: block; font-weight: 600; font-size: 14px; color: var(--muted); }
+.claude-chat-words { white-space: pre-wrap; overflow-wrap: anywhere; }
+.claude-chat-words pre { white-space: pre-wrap; background: #f4f5f7; padding: 6px; margin: 4px 0; font-size: 14px; }
+.claude-chat-words code { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .claude-chat { right: 0; left: 0; bottom: 0; width: auto; max-width: none; max-height: 85vh; border-left: 0; border-right: 0; }
+  .claude-chat-open { right: 8px; bottom: 8px; }
+}
+
+@media print {
+  .claude-chat, .claude-chat-open { display: none !important; }
+}

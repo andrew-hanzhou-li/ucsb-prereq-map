@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades chat single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -349,6 +349,14 @@ Andrew approved per course and per instructor past grades at UCSB and Irvine (co
 - `pipeline/fetch_past_grades.py` (raw in `data/grades/raw/`, gitignored), `pipeline/build_past_grades.py` -> `site/data/<c>/past-grades.json` (`KEEP_IN_DATA`). Last five academic years, 10 or more letter grades.
 - `site/past-grades.js` (after ge.js), `CAMPUS_DETAILS.<c>.pastGrades`; `pastGradesHtml()` in the map and plan course panels; `addPastGradesToPickLists()` from `setPanel()`.
 - Other campuses: Berkeleytime needs its team's yes; others need Public Records Act requests (Andrew's call).
+
+## 8o. Claude chat on the site (2026-12-17, branch `claude-chat`)
+
+Andrew asked for a chat box on the site that reaches Claude directly, with voice, that only he can use. He chose the GitHub route ("Build A") over a server. Details and setup: `docs/claude-chat.md`.
+- `site/claude-chat.js` and `site/claude-chat.css`, loaded by `wantsClaudeChat()` in `campus.js` only on a set-up browser or with `?claude`; not in the one-file copy. `window.stepwiseErrors` keeps the last 10 script errors for the page state.
+- Messages are issues and comments starting `@claude`, with a folded "Page state" block. `.github/workflows/claude.yml` (claude-code-action v1, `CLAUDE_CODE_OAUTH_TOKEN` secret, `GITHUB_TOKEN`, commits as andrew-hanzhou-li) answers only Andrew's account.
+- The GitHub token is checked to be Andrew's, then locked with his password (PBKDF2 and AES-GCM); voice is the browser's SpeechRecognition.
+- Tests: site part `chat` (GitHub faked with `page.route`).
 
 ## 9. Earlier campuses: short notes
 
