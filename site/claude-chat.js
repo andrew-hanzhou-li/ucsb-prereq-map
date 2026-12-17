@@ -48,6 +48,7 @@ let chatPollTimer = null;
 let chatWaitingSince = 0;  // when the last message was sent (0: not waiting)
 let chatListening = null;  // the speech recognizer while it listens
 let chatSeenReply = "";    // Claude's last reply text, to mark a new one on the button
+let chatSentCount = 0;     // how many of his messages the chat should hold, after a send
 
 // ---------------------------------------------------------------------------
 // 1. Saving: the locked token and the open chat's issue number
@@ -450,6 +451,7 @@ function forgetDevice() {
 
 function newChat() {
   setChatIssue(null);
+  chatSentCount = 0;
   chatWaitingSince = 0;
   clearTimeout(chatPollTimer);
   chatEl("claude-chat-messages").innerHTML = "";
@@ -486,6 +488,7 @@ async function sendMessage(event) {
   chatEl("claude-chat-text").value = "";
   chatEl("claude-chat-plan").checked = false;
   chatSay("Sent.");
+  chatSentCount = chatSentCount + 1;
   chatWaitingSince = Date.now();
   refreshChat();
 }
@@ -509,12 +512,17 @@ async function refreshChat() {
     return;
   }
   drawMessages(chat.messages);
+  // GitHub can list a new comment a moment after it's made. Until his last
+  // message is in the list, Claude's earlier reply isn't the answer to it.
+  const mine = chat.messages.filter(m => m.from === "you").length;
+  if (mine > chatSentCount) chatSentCount = mine;
+  const notListedYet = mine < chatSentCount;
   const last = chat.messages[chat.messages.length - 1];
   const status = chatEl("claude-chat-status");
   let waiting = false;
   if (!last) {
     status.textContent = "";
-  } else if (last.from === "you") {
+  } else if (last.from === "you" || notListedYet) {
     status.textContent = "Waiting for Claude to start. That takes a minute or two.";
     waiting = true;
   } else if (isWorking(last.text) && !isFinished(last.text)) {

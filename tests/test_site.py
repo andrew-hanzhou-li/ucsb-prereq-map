@@ -2800,6 +2800,8 @@ def check_claude_chat(p):
             return route.fulfill(status=401, json={"message": "Bad credentials"})
         if url.endswith("/issues/7/comments") and request.method == "POST":
             github["sent"].append(request.post_data_json)
+            if github.get("list_comments"):   # as GitHub does, unless the test holds it back
+                github["comments"].append({"user": {"login": "andrew-hanzhou-li", "type": "User"}, "body": request.post_data_json["body"]})
             return route.fulfill(status=201, json={"id": 1})
         if url.endswith("/issues/7/comments"):
             return route.fulfill(json=github["comments"])
@@ -2885,12 +2887,22 @@ def check_claude_chat(p):
     page.click("#claude-chat-speak")
     page.wait_for_function("document.getElementById('claude-chat-text').value.includes('make the map wider')", timeout=5000)
     check("chat: Speak puts the words in the message box", page.input_value("#claude-chat-text") == "make the map wider")
+    # GitHub lists the new comment late here: the box must keep waiting
+    # instead of taking Claude's earlier reply as the answer.
     page.check("#claude-chat-plan")
     page.click("#claude-chat-submit")
     page.wait_for_function("document.getElementById('claude-chat-message').textContent === 'Sent.'", timeout=5000)
     later = github["sent"][-1]["body"] if len(github["sent"]) > 1 else ""
     check("chat: a later message is a comment on the same chat, with the plan when ticked",
           len(github["sent"]) == 2 and later.startswith("@claude make the map wider") and "Plan link: " in later and "#ucsb/plan/" in later, later[:300])
+    page.wait_for_timeout(600)
+    check("chat: until GitHub lists the new message, the box keeps waiting",
+          "Waiting for Claude" in page.inner_text("#claude-chat-status"), page.inner_text("#claude-chat-status"))
+    github["comments"].append({"user": {"login": "andrew-hanzhou-li", "type": "User"}, "body": later})
+    github["list_comments"] = True
+    page.wait_for_function("document.querySelectorAll('#claude-chat-messages .claude-chat-you').length === 2", timeout=5000)
+    check("chat: then the new message shows and the box still waits for Claude",
+          "Waiting for Claude" in page.inner_text("#claude-chat-status"))
 
     # A shared plan in the address goes only with "Attach my plan".
     page.evaluate("history.replaceState(null, '', '#ucsb/plan/computer-engineering-bs/zSECRETPLAN')")
