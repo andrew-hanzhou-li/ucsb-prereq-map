@@ -2796,6 +2796,8 @@ def check_claude_chat(p):
         if url.endswith("/issues") and request.method == "POST":
             github["sent"].append(request.post_data_json)
             return route.fulfill(status=201, json={"number": 7})
+        if github.get("expired"):
+            return route.fulfill(status=401, json={"message": "Bad credentials"})
         if url.endswith("/issues/7/comments") and request.method == "POST":
             github["sent"].append(request.post_data_json)
             return route.fulfill(status=201, json={"id": 1})
@@ -2889,6 +2891,20 @@ def check_claude_chat(p):
     later = github["sent"][-1]["body"] if len(github["sent"]) > 1 else ""
     check("chat: a later message is a comment on the same chat, with the plan when ticked",
           len(github["sent"]) == 2 and later.startswith("@claude make the map wider") and "Plan link: " in later and "#ucsb/plan/" in later, later[:300])
+
+    # A shared plan in the address goes only with "Attach my plan".
+    page.evaluate("history.replaceState(null, '', '#ucsb/plan/computer-engineering-bs/zSECRETPLAN')")
+    without, with_plan = page.evaluate("Promise.all([pageState(false), pageState(true)])")
+    check("chat: a shared plan in the address is cut off unless attached",
+          "zSECRETPLAN" not in without and "#ucsb/plan/computer-engineering-bs\n" in without + "\n" and "zSECRETPLAN" in with_plan, without[:120])
+    page.evaluate("history.replaceState(null, '', '#ucsb/computer-engineering-bs/CMPSC+16')")
+
+    # An expired token: say so, and stop asking GitHub.
+    github["expired"] = True
+    page.evaluate("refreshChat()")
+    page.wait_for_function("document.getElementById('claude-chat-status').textContent.includes('Forget this device')", timeout=5000)
+    check("chat: an expired token says what to do", True)
+    github["expired"] = False
 
     # Lock, then a new tab: the password unlocks it again.
     page.click("#claude-chat-lock")

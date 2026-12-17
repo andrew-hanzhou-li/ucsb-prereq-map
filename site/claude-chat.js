@@ -179,7 +179,10 @@ async function sendToClaude(text, withPlan) {
 // Comments from anyone else on the issue are left out.
 async function loadChat(issue) {
   const opened = await github("/repos/" + CHAT.repo + "/issues/" + issue);
-  const comments = await github("/repos/" + CHAT.repo + "/issues/" + issue + "/comments?per_page=100");
+  // GitHub gives at most 100 comments a page: read the last page, so the
+  // newest reply is always there (a very long chat shows its latest part).
+  const lastPage = Math.max(1, Math.ceil((opened.comments || 0) / 100));
+  const comments = await github("/repos/" + CHAT.repo + "/issues/" + issue + "/comments?per_page=100&page=" + lastPage);
   const messages = [];
   for (const item of [opened].concat(comments)) {
     const login = item.user ? item.user.login : "";
@@ -204,8 +207,11 @@ async function pageState(withPlan) {
   const course = view === "plan" ? (typeof planSelected !== "undefined" ? planSelected : null)
                                  : (typeof selected !== "undefined" ? selected : null);
   const errors = window.stepwiseErrors || [];
+  // An address can hold a shared plan (#ucsb/plan/<programs>/<plan>): that
+  // part goes only when "Attach my plan" is ticked.
+  const address = withPlan ? location.href : location.href.replace(/(#[^/]*\/plan\/[^/]*)\/.+$/, "$1");
   const lines = [
-    "Page: " + location.href,
+    "Page: " + address,
     "Campus: " + (typeof CAMPUS !== "undefined" && CAMPUS ? CAMPUS : "none (the campus screen)"),
     "View: " + view,
     "Programs: " + (programs.length ? programs.map(p => p.name + " (" + p.file + ")").join(", ") : "none"),
@@ -308,7 +314,7 @@ function buildChatBox() {
       '<label for="claude-chat-token">GitHub token</label>' +
       '<input id="claude-chat-token" type="password" autocomplete="off" spellcheck="false" required>' +
       '<label for="claude-chat-new-password">Password for this device</label>' +
-      '<input id="claude-chat-new-password" type="password" autocomplete="new-password" minlength="8" required>' +
+      '<input id="claude-chat-new-password" type="password" autocomplete="new-password" minlength="12" required>' +
       '<button type="submit" class="main-button">Save</button>' +
     '</form>' +
     // Later visits: the password.
@@ -344,6 +350,7 @@ function buildChatBox() {
   chatEl("claude-chat-unlock").addEventListener("submit", unlockChat);
   chatEl("claude-chat-send").addEventListener("submit", sendMessage);
   chatEl("claude-chat-text").addEventListener("keydown", function (event) {
+    if (chatListening && event.key.length === 1) stopListening();
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
       chatEl("claude-chat-send").requestSubmit();
@@ -393,7 +400,7 @@ async function setUpChat(event) {
   event.preventDefault();
   const token = chatEl("claude-chat-token").value.trim();
   const password = chatEl("claude-chat-new-password").value;
-  if (password.length < 8) return chatSay("Choose a password of at least 8 characters.");
+  if (password.length < 12) return chatSay("Choose a password of at least 12 characters (a few words is easiest).");
   chatSay("Checking the token with GitHub...");
   let login = null;
   try {
@@ -493,6 +500,10 @@ async function refreshChat() {
   try {
     chat = await loadChat(issue);
   } catch (error) {
+    if (error.status === 401) {
+      chatEl("claude-chat-status").textContent = "GitHub refused the token. It may have expired: use Forget this device, then set it up again.";
+      return;
+    }
     chatEl("claude-chat-status").textContent = "Couldn't read the chat (" + error.message + "). Trying again soon.";
     chatPollTimer = setTimeout(refreshChat, CHAT.pollMs);
     return;
@@ -507,7 +518,8 @@ async function refreshChat() {
     status.textContent = "Waiting for Claude to start. That takes a minute or two.";
     waiting = true;
   } else if (isWorking(last.text) && !isFinished(last.text)) {
-    status.textContent = "Claude is working on it.";
+    status.innerHTML = 'Claude is working on it (<a href="https://github.com/' + CHAT.repo +
+      '/actions/workflows/claude.yml" target="_blank" rel="noopener">see the run</a>).';
     waiting = true;
   } else {
     status.innerHTML = '<a href="' + escapeHtml(chat.url) + '" target="_blank" rel="noopener">Open this chat on GitHub</a>';

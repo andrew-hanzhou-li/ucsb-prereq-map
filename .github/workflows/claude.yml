@@ -6,7 +6,8 @@
 # message, and the action itself also refuses anyone without write access.
 #
 # Claude works on a branch (claude/issue-N-...) and replies with a link to
-# open a pull request; it never pushes to main. Its commits are authored as
+# open a pull request. It is told never to push to main; a branch rule on
+# main (pull request required) makes that sure. Its commits are authored as
 # andrew-hanzhou-li (bot_name, bot_id).
 #
 # Needs one repository secret, CLAUDE_CODE_OAUTH_TOKEN: run
@@ -31,11 +32,6 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # One run at a time per chat, so two quick messages don't edit the same
-    # branch at once.
-    concurrency:
-      group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
-      cancel-in-progress: false
     permissions:
       contents: write
       issues: write
@@ -63,6 +59,9 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           bot_id: "350656691"
           bot_name: "andrew-hanzhou-li"
+          # The issues are public, so anyone can comment on a chat. Claude
+          # reads only Andrew's comments and the workflow's own replies.
+          include_comments_by_actor: "andrew-hanzhou-li,github-actions[bot]"
           claude_args: |
             --allowedTools "Bash(python3 tests/*),Bash(python tests/*),Bash(python3 pipeline/*),Bash(python pipeline/*),Bash(python3 -m http.server *),Bash(python -m http.server *)"
             --append-system-prompt "This request is from Andrew, the owner of Stepwise. Most come from the chat box on the site (site/claude-chat.js). His message comes first. The folded Page state block after it describes the page he was looking at: its address, campus, view, programs, selected course, window size, script errors, and sometimes a plan link. To see what he saw, serve site/ (python3 -m http.server 8765 -d site &) and open that address with Playwright at that window size. Follow CLAUDE.md and All-UCPlanner.md. He often types by voice, so read transcription errors generously. Run the tests that cover your change: the Python suites, and for site changes python3 tests/test_site.py 8765 with the parts that apply. Never edit, skip or loosen a test to make it pass; if a test looks wrong, say why. Never push to main or merge. Reply in plain, short English: what you changed, how you checked it, what you could not check, and the link to open the pull request. No Claude attribution lines in commits or pull requests."
