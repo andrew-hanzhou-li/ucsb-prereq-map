@@ -38,8 +38,31 @@ function retiredNote(code) {
          "Took the course that replaced it? Mark that course instead.</p>";
 }
 
+// "Clear all marks", then an "Undo" in its place, as Clear plan has, so a
+// slip of the finger costs nothing. Focus moves to Undo, since the button
+// that had it is gone; the line is read out (aria-live in index.html).
+let takenBeforeClear = null;
+
 function clearTaken() {
+  takenBeforeClear = new Set(taken);
   taken = new Set();
+  marksChanged();
+  el.takenStatus.innerHTML = 'Marks cleared. <button type="button" class="text-button" id="undo-clear-taken">Undo</button>';
+  const undo = document.getElementById("undo-clear-taken");
+  undo.addEventListener("click", undoClearTaken);
+  undo.focus();
+}
+
+function undoClearTaken() {
+  if (!takenBeforeClear) return;
+  taken = takenBeforeClear;
+  takenBeforeClear = null;
+  marksChanged();
+  const again = document.getElementById("clear-taken");
+  if (again) again.focus();
+}
+
+function marksChanged() {
   doneChanged();
   saveTaken();
   updateTakenStatus();

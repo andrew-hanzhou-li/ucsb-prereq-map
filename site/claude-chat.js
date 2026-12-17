@@ -346,7 +346,11 @@ function buildChatBox() {
   chatEl("claude-chat-close").addEventListener("click", () => showChatBox(false));
   chatEl("claude-chat-lock").addEventListener("click", lockChat);
   chatEl("claude-chat-new").addEventListener("click", newChat);
-  chatEl("claude-chat-forget").addEventListener("click", forgetDevice);
+  // Forgetting can't be undone, so the button is held to confirm (motion.js).
+  if (typeof holdToConfirm === "function") holdToConfirm(chatEl("claude-chat-forget"), forgetDevice);
+  else chatEl("claude-chat-forget").addEventListener("click", function () {
+    if (confirm("Remove the locked token and the open chat from this device? The chats stay on GitHub.")) forgetDevice();
+  });
   chatEl("claude-chat-setup").addEventListener("submit", setUpChat);
   chatEl("claude-chat-unlock").addEventListener("submit", unlockChat);
   chatEl("claude-chat-send").addEventListener("submit", sendMessage);
@@ -441,7 +445,6 @@ function lockChat() {
 }
 
 function forgetDevice() {
-  if (!confirm("Remove the locked token and the open chat from this device? The chats stay on GitHub.")) return;
   try { localStorage.removeItem(CHAT.saveKey); } catch (error) { /* nothing saved */ }
   rememberUnlocked(null);
   clearTimeout(chatPollTimer);

@@ -476,6 +476,7 @@ function setCampusMenu(open) {
     if (over > 0) menu.style.left = -over + "px";
     const here = menu.querySelector("li.current a") || menu.querySelector("a");
     if (here) here.focus();
+    if (typeof growFrom === "function") growFrom(menu, button);     // motion.js
   }
 }
 

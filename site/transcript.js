@@ -140,7 +140,8 @@ function loadPdfJs() {
   A PDF stores text as separate pieces placed on the page, not as lines.
   To get lines back, pieces at the same height (y) are joined left to right.
 */
-async function pdfText(file) {
+// onPage(done, total), if given, hears after each page (the Read button's bar).
+async function pdfText(file, onPage) {
   const pdfjs = await loadPdfJs();
   // isEvalSupported: false: never build code from what's in the PDF (the
   // CVE above came through that path; it's off as a second guard).
@@ -149,6 +150,7 @@ async function pdfText(file) {
   for (let n = 1; n <= pdf.numPages; n++) {
     const page = await pdf.getPage(n);
     const content = await page.getTextContent();
+    if (onPage) onPage(n, pdf.numPages);
     // UCLA's transcript is printed in two columns: read the left one down
     // the page, then the right one, so a line never mixes two terms.
     // "auto" (Davis prints two columns; the other campuses one): two when
@@ -714,22 +716,38 @@ transcriptEl.open.addEventListener("click", function () {
   transcriptEl.box.showModal();
 });
 
+// While it reads, the button is its own progress bar: a PDF fills it page
+// by page (motion.js, buttonProgress). The status line says the same in words.
 transcriptEl.read.addEventListener("click", async function () {
+  if (transcriptEl.read.getAttribute("aria-disabled") === "true") return;     // already reading
   transcriptEl.status.textContent = "Reading…";
+  const bar = typeof buttonProgress === "function" ? buttonProgress(transcriptEl.read) : { step() {}, done() {} };
+  let ok = true;
   try {
     let text = transcriptEl.text.value;
     const file = transcriptEl.file.files[0];
     if (!text.trim() && file) {
-      text = /\.pdf$/i.test(file.name) || file.type === "application/pdf" ? await pdfText(file) : await file.text();
+      if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
+        bar.step(0.1, "Opening…");
+        text = await pdfText(file, function (n, total) {
+          bar.step(0.15 + 0.75 * n / total, "Page " + n + " of " + total);
+          transcriptEl.status.textContent = "Reading page " + n + " of " + total + "…";
+        });
+      } else {
+        text = await file.text();
+      }
       if (/\.html?$/i.test(file.name) || /^\s*</.test(text)) text = htmlText(text);
     }
+    bar.step(0.92, "Matching courses");
     if (!(creditTable && creditTable.subjects)) await loadTranscriptCodes();
     transcriptRows = parseTranscript(text);
     transcriptEl.status.textContent = "";
     showReview();
   } catch (error) {
     transcriptEl.status.textContent = "Couldn't read that file (" + error.message + "). Try pasting its text instead.";
+    ok = false;
   }
+  bar.done(ok);
 });
 
 transcriptEl.apply.addEventListener("click", applyTranscript);

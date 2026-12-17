@@ -108,6 +108,7 @@ def main():
         style = style.replace("url(fonts/%s)" % name, "url(%s)" % font)
     page = re.sub(r'  <!-- The typeface, from the site itself.*?-->\n  <link rel="preload"[^>]*>\n', "", page, flags=re.S)
     page = replace_once(page, '<link rel="stylesheet" href="style.css">', "<style>\n" + style + "</style>")
+    page = replace_once(page, '<link rel="stylesheet" href="motion.css">', "<style>\n" + read("motion.css") + "</style>")
     page = replace_once(page, 'href="favicon.svg"', 'href="' + icon + '"')
     # A file on the device can't be installed as an app (sw.js): no manifest.
     page = re.sub(r'  <!-- Installable as an app.*?-->\n  <link rel="manifest"[^>]*>\n  <link rel="apple-touch-icon"[^>]*>\n', "", page, flags=re.S)

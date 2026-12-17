@@ -42,7 +42,12 @@ The map keeps its working colors: red for "what it needs", blue for "what it unl
 
 ## Motion
 
-Only in answer to a click (the course panel opening). `prefers-reduced-motion` turns it off.
+Only in answer to something the student does: a click, a key, a drag, the pointer near the main button, or a program loading after a click. Andrew asked for ten small movements on 2026-12-17 (`docs/ui-polish.md`); they are the only motion besides the course panel opening.
+
+- Only `transform` and `opacity` move.
+- `prefers-reduced-motion` turns all of it off, and the page then changes at once.
+- The pointer-following ones (the magnetic button, the drag tilt) never run on a touch screen.
+- Movement never carries meaning alone: each state is also in the text, the color or the screen reader's words.
 
 ## Checks before shipping
 

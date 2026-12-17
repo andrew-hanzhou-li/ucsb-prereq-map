@@ -1107,3 +1107,62 @@ table.across .others { color: var(--muted); font-weight: normal; }
 .pick-sort { font-size: 0.9rem; color: var(--muted); }
 .pick-sort button[aria-pressed="true"] { font-weight: 600; text-decoration: none; color: var(--ink); }
 .grade-table th, .grade-table td:nth-child(n+2) { white-space: nowrap; }
+
+/* ------------------------------------------------------- touch targets */
+/* On touch screens (phones, tablets) every control can be hit across at
+   least 44 by 44px, so a finger gets the one it means (Andrew, 2026-12-17;
+   WCAG 2.5.5). Links inside a sentence keep the text's size, as WCAG
+   allows. A mouse gets the compact layout above.
+   - In the header and the plan's tools the touch area is an invisible
+     ::before around the control, so the header doesn't grow and the map
+     and plan still start near the top of a small phone.
+   - In lists (requirements, menus, the plan grid) the rows themselves
+     are 44px tall, so neighbors' touch areas don't overlap. */
+@media (pointer: coarse) {
+  .top .text-button, .top .views a, .top .mast-nav > a, .top .site-name a, .top .chosen .remove, .top .heart,
+  .top .toggles label, .top .picker, .plan-tools .text-button, .plan-tools .main-button, .plan-tools label {
+    position: relative;
+  }
+  .top .text-button::before, .top .views a::before, .top .mast-nav > a::before, .top .site-name a::before,
+  .top .chosen .remove::before, .top .heart::before, .top .toggles label::before, .top .picker::before,
+  .plan-tools .text-button::before, .plan-tools .main-button::before, .plan-tools label::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  .req-code, .req-toggle, .chip, .link-button, .search-list li, .campus-menu a, .plan-more-menu .text-button,
+  .req-list .text-button, .transfer-area .text-button, .plan-years .text-button, .credit-button, .panel .text-button {
+    min-height: 44px;
+  }
+  .req-code, .chip, .link-button, .req-list .text-button, .transfer-area .text-button, .plan-years .text-button,
+  .credit-button, .panel .text-button {
+    display: inline-flex;
+    align-items: center;
+  }
+  .req-code, .req-list .text-button, .transfer-area .text-button { min-width: 44px; justify-content: center; }
+  .search-list li, .campus-menu a { display: flex; align-items: center; }
+  .req-toggle { display: block; width: 100%; text-align: left; }
+  summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+  dialog select, dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .main-area select, .plan-reqs select, .transfer-area input, .transfer-area select, .credit input, .compare-form input,
+  .compare-form button, dialog .text-button { min-height: 44px; }
+}
+
+/* The skip link (access.js): off screen until it has keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
