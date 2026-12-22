@@ -272,7 +272,10 @@ planEl.area.addEventListener("click", function (event) {
 function markRetiredTaken(code) {
   if (taken.has(code)) taken.delete(code); else taken.add(code);
   // (Taken already: the place held for its substitute goes.)
-  if (taken.has(code)) delete plan.placed[code];
+  if (taken.has(code)) {
+    delete plan.placed[code];
+    savePlan();
+  }
   doneChanged();
   saveTaken();
   updateTakenStatus();

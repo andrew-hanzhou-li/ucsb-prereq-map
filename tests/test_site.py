@@ -3414,6 +3414,7 @@ def check_plans(p):
     check_plans_summer_courses(page)
     check_plans_moved_by_hand(page)
     check_plans_links(page)
+    check_plans_retired_taken(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3705,6 +3706,20 @@ def check_plans_links(page):
     page.evaluate("text => { plan = Object.assign(emptyPlan(), planFromData(JSON.parse(text))); planChanged(); showPlanCourse('ZZ 1'); }", bad)
     got = page.evaluate("[document.querySelectorAll('img[src=x]').length, window.hurt || 0, Object.keys(plan.info)]")
     check("plans: a title from a link is shown as text, and units that aren't a number are dropped", got == [0, 0, ["ZZ 1"]], got)
+
+
+
+def check_plans_retired_taken(page):
+    """"I took this course" on a retired one takes its place out of the saved plan too."""
+    open_empty_plan(page, "ucr", "art-history-religious-studies-b-a-asian-concentration")
+    page.evaluate("autoFill(true)")
+    held = page.evaluate("Object.keys(plan.placed).find(isSubstitute)")
+    page.evaluate("code => showPlanCourse(code)", held)
+    page.click("#panel-body [data-plan-taken]")
+    page.reload()
+    page.wait_for_function("graph && currentView === 'plan'", timeout=20000)
+    got = page.evaluate("code => [code in plan.placed, taken.has(code)]", held)
+    check("plans: a retired course marked taken stays out of the plan after a reload", got == [False, True], [held, got])
 
 
 
