@@ -13,7 +13,8 @@ To run only some parts, name them after the port (the full run takes about
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
 ap, substitutes, about, explore, transfer, ge, review (the UI review of
-8 Dec 2026), grades, chat (Andrew's Claude chat box), single (9).
+8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), chat
+(Andrew's Claude chat box), single (9).
 
 What it checks:
   1. The front page lists every major and minor, and hides the empty panel.
@@ -2776,6 +2777,129 @@ window.SpeechRecognition = class {
 """
 
 
+def open_empty_plan(page, campus, stem):
+    page.goto("about:blank")
+    page.goto(SITE + "#" + campus + "/plan/" + stem)
+    page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && creditTable !== null", timeout=20000)
+    page.evaluate("""() => { plan = emptyPlan(); taken.clear(); saveTaken(); credit = { ap: {}, transfer: [] }; saveCredit();
+                             creditChanged(); planChanged(); }""")
+
+
+def read_transcript(page, text, apply=True):
+    """Paste a transcript, press Read, and (unless told not to) Apply. Returns the review table's rows."""
+    if page.is_visible("#transcript"):
+        page.keyboard.press("Escape")
+    plan_action(page, "plan-import")
+    page.fill("#transcript-text", text)
+    page.click("#transcript-read")
+    page.wait_for_selector(".review-table", timeout=10000)
+    rows = page.evaluate("transcriptRows.map(r => [r.code, r.grade, r.units, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null])")
+    if apply:
+        page.click("#transcript-apply")
+        page.wait_for_timeout(200)
+    else:
+        page.keyboard.press("Escape")
+    return rows
+
+
+def check_student_records(p):
+    """21. The student's own record, end to end through the page: transcripts
+    of repeated, dropped and in-progress courses, failed courses in the plan,
+    credit, the GPA, college years, and the site open in two tabs."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    check_records_transcript(page)
+    check("records: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
+def check_records_transcript(page):
+    import transcript_samples as ts
+
+    # Every campus's codes become the catalog's own ("MATH 9B" is MATH 009B), through the Read button.
+    open_empty_plan(page, "ucr", "computer-science-b-s")
+    page.evaluate("plan.placed['MATH 9B'] = '1-F'; plan.grades['MATH 9B'] = 'B+'; planChanged();")     # as read before
+    rows = read_transcript(page, ts.RIVERSIDE)
+    check("records: pasted codes are matched to the catalog's spelling", rows == ts.RIVERSIDE_WANT, rows)
+    got = page.evaluate("[isDone('MATH 009B'), 'MATH 009B' in plan.placed, 'MATH 9B' in plan.placed]")
+    check("records: the course counts under the catalog's code, once", got == [True, True, False], got)
+
+    # UCSD lists the newest term first; the latest attempt is still the one used.
+    ucsd = """Term: Winter Qtr 2025
+MATH 20A Calculus/Science & Engineering 4.00 B 12.00 R
+Term: Fall Qtr 2024
+MATH 20A Calculus/Science & Engineering 4.00 F 0.00
+CSE 11 Intro to Programming 4.00 A 16.00"""
+    open_empty_plan(page, "ucsd", "computer-science-bs")
+    rows = read_transcript(page, ucsd)
+    check("records: a repeated course keeps its latest grade when the newest term comes first",
+          rows[0][:2] == ["MATH 20A", "B"] and rows[0][3] and not rows[1][3] and
+          page.evaluate("plan.grades['MATH 20A']") == "B", rows)
+
+    # A letter at the end of a title isn't a grade; a grade has points after the units.
+    progress = """INSTITUTION CREDIT
+Term: Fall Semester 2026
+WRI 100 Main UG Advanced Writing B 4.000 12.00
+COURSES IN PROGRESS
+Term: Spring Semester 2027
+WRI 180A Main UG Capstone in Writing Studies A 4.000"""
+    open_empty_plan(page, "ucm", "computer-science-and-engineering-b-s")
+    rows = read_transcript(page, progress, apply=False)
+    check("records: a title ending in a letter (Merced) is still in progress",
+          [r[1] for r in rows] == ["B", "IP"] and page.evaluate("transcriptRows[1].title").endswith("Studies A"), rows)
+    open_empty_plan(page, "ucd", "computer-science-bs")
+    rows = read_transcript(page, """FALL QUARTER 2026
+ECS 036A PROGRAMMING B+ 4.00 13.20
+WORK IN PROGRESS:
+ECS 032C IMPLEMENTATION OF DATA STRUCTURES IN C 4.00""", apply=False)
+    check("records: a title ending in a letter (Davis) is still in progress", [r[1] for r in rows] == ["B+", "IP"], rows)
+
+    # A dash inside a title doesn't make the title a course code.
+    open_empty_plan(page, "uci", "computer-science-b-s")
+    rows = read_transcript(page, """2025 Fall Quarter
+TOPICS IN 20TH-CENTURY LITERATURE  ENGLISH  102D  4.0  A  16.0""", apply=False)
+    check("records: Irvine's 'TOPICS IN 20TH-CENTURY ...' is ENGLISH 102D", [r[:2] for r in rows] == [["ENGLISH 102D", "A"]], rows)
+
+    # Dropped with a W since the last reading: not planned any more.
+    open_empty_plan(page, "ucsb", "economics-ba")
+    first = "Fall 2025\nECON 1 -PRIN ECON-MICRO 30111 5.0 0.0 0.0 0.00\nMATH 3A -CALC 30112 4.0 0.0 0.0 0.00"
+    later = "Fall 2025\nECON 1 -PRIN ECON-MICRO W 30111 5.0 0.0 0.0 0.00"
+    read_transcript(page, first)
+    before = page.evaluate("Object.keys(plan.placed).sort()")
+    read_transcript(page, later)
+    got = page.evaluate("[Object.keys(plan.placed), plan.grades, planEl.message.textContent]")
+    check("records: a course withdrawn since the last reading leaves the plan, and the page says so",
+          before == ["ECON 1", "MATH 3A"] and got[0] == ["MATH 3A"] and "ECON 1" not in got[1] and "withdrawn" in got[2], got)
+    # ... but not when the plan has it in another term, as a course to take again.
+    page.evaluate("plan.placed['ECON 1'] = '2-F'; planChanged();")
+    read_transcript(page, later)
+    check("records: a withdrawn course planned for a later term stays", page.evaluate("plan.placed['ECON 1']") == "2-F")
+
+    # Nothing is left out without a word.
+    open_empty_plan(page, "ucsb", "economics-ba")
+    read_transcript(page, "ECON 1 -PRIN ECON-MICRO B 30111 5.0 5.0 5.0 15.00")
+    check("records: with no term on the transcript, the box stays open and says why",
+          page.is_visible("#transcript") and "no term" in page.inner_text("#transcript-status"),
+          page.inner_text("#transcript-status"))
+    read_transcript(page, "ECON 1 -PRIN ECON-MICRO B 30111 5.0 5.0 5.0 15.00\nFall 2016\nMATH 3A -CALC A 30112 4.0 4.0 4.0 16.00\n"
+                          "Fall 2026\nECON 2 -PRIN ECON-MACRO A 30113 5.0 5.0 5.0 20.00")
+    said = page.evaluate("planEl.message.textContent")
+    check("records: the message names a course with no term, and one past the plan's last year",
+          "no term found: ECON 1" in said and "ECON 2 can't be seen" in said, said)
+
+    # The box is empty after Apply, and a file chosen later beats text pasted before it.
+    plan_action(page, "plan-import")
+    check("records: the text box is empty after Apply", page.input_value("#transcript-text") == "")
+    page.fill("#transcript-text", "Fall 2025\nECON 1 -PRIN ECON-MICRO B 30111 5.0 5.0 5.0 15.00")
+    page.set_input_files("#transcript-file", files=[{"name": "new.txt", "mimeType": "text/plain",
+                         "buffer": b"Fall 2025\nMATH 3B -CALC A 30112 4.0 4.0 4.0 16.00"}])
+    page.click("#transcript-read")
+    page.wait_for_selector(".review-table", timeout=10000)
+    got = page.evaluate("transcriptRows.map(r => r.code)")
+    check("records: a file chosen after pasting text is the one read", got == ["MATH 3B"], got)
+    page.keyboard.press("Escape")
+
+
 def check_claude_chat(p):
     """20. Andrew's chat with Claude (claude-chat.js): hidden from other
     visitors; set up only with Andrew's own GitHub token, kept locked with a
@@ -2973,6 +3097,7 @@ PARTS = {
     "ge": check_ge,
     "review": check_ui_review,
     "grades": check_past_grades,
+    "records": check_student_records,
     "chat": check_claude_chat,
     "single": part_single_file,
 }

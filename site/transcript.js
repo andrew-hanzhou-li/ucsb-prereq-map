@@ -209,9 +209,9 @@ function htmlText(html) {
 // ===========================================================================
 
 /*
-  The campuses without an AP chart have no subject list in credit.json, so
-  their subjects (and every catalog code, to match "CS 10A" to "CS 010A")
-  come from the course index, loaded before reading.
+  Every catalog code, to match "CS 10A" to "CS 010A", comes from the course
+  index, loaded before reading. So do the subjects, for a campus without an
+  AP chart (credit.json has the subject list).
 */
 let transcriptCodes = null;       // Set of the catalog's course codes
 let transcriptSubjects = null;    // subject codes, longest first
@@ -286,11 +286,15 @@ const GRADE_PATTERN = "(?:T?[A-D][+\\-]?|T?F|T?P|NP|S|U|I|IP|W|NG|NR|Y|DR|TC)\\*
     Irvine      title  units  grade  points        (after its subject and number)
   A course in progress has no grade (and no points). A title that wrapped
   can come after the numbers, so the numbers are found anywhere.
+  Davis and Banner put the grade right after the title, so a title's last
+  letter can look like one: "Capstone in Writing Studies A 4.000". A graded
+  course has its points after the units, so a single letter without points
+  stays in the title.
 */
 function readLayoutCourse(code, text, format) {
-  let match = null, units = null, gradeWord = null, title = text;
+  let match = null, units = null, gradeWord = null, title = text, titleLetter = "";
   const g = "(" + GRADE_PATTERN + ")";
-  const cut = m => (text.slice(0, m.index) + " " + text.slice(m.index + m[0].length)).trim();
+  const cut = m => (text.slice(0, m.index) + " " + titleLetter + " " + text.slice(m.index + m[0].length)).trim();
   if (format === "davis") {
     match = text.match(new RegExp("(?:\\s" + g + ")?\\s+(\\d+\\.\\d\\d)(?:\\s+(\\d*\\.\\d\\d))?(?=\\s|$)"));
     if (match) { gradeWord = match[1]; units = Number(match[2]); }
@@ -305,6 +309,10 @@ function readLayoutCourse(code, text, format) {
     // Berkeley and Irvine: units, then grade, then points.
     match = text.match(new RegExp("\\s(\\d{1,2}\\.\\d{1,3})(?:\\s+" + g + ")?(?:\\s+(\\d{1,3}\\.\\d{1,3}))?(?=\\s|$)"));
     if (match) { units = Number(match[1]); gradeWord = match[2]; }
+  }
+  if (match && (format === "davis" || format === "banner") && /^[A-Z]$/.test(gradeWord || "") && !match[3]) {
+    titleLetter = gradeWord;
+    gradeWord = null;
   }
   if (match) title = cut(match);
   const read = plainGrade(gradeWord);
@@ -414,7 +422,7 @@ function parseTranscript(text) {
       continue;
     }
     if (layout === "banner" && /^(INSTITUTION CREDIT|COURSES IN PROGRESS)/i.test(line)) bannerTransfer = false;
-    const start = courseStart(line, subjects, Boolean(layout)) ||
+    const start = courseStart(line, subjects, Boolean(layout), !format) ||
       (layout === "irvine" ? titleFirstCourse(" " + line, subjects) : null) ||
       (layout === "berkeley" ? extensionCourse(line, subjects) : null);
     if (start) {
@@ -455,12 +463,15 @@ function parseTranscript(text) {
     that counts is used ("repeated: F replaced by B"); earlier ones stay in
     the table, unticked, so nothing disappears without explanation. The
     plan keeps one grade per course, so only one attempt can be applied.
+    UCSD lists the newest term first, so attempts are put in order of their
+    terms. (Transfer rows have no term; with one, the order read is kept.)
   */
   const attempts = {};
   for (const row of rows) (attempts[row.code] = attempts[row.code] || []).push(row);
   for (const code of Object.keys(attempts)) {
     const list = attempts[code];
     if (list.length < 2) continue;
+    if (list.every(r => r.term)) list.sort((a, b) => compareTermNames(termName(a.term), termName(b.term)));     // explore.js
     const kept = list.slice().reverse().find(r => r.use) || list[list.length - 1];
     const others = list.filter(r => r !== kept);
     for (const r of others) {
@@ -478,11 +489,13 @@ function parseTranscript(text) {
     GOLD's:  "HIST 202 -HISTORICAL", "HIST 295LA-WORKSHOP" (a dash after the
              number). Any subject made of capital letters counts, since old
              transcripts can have subject codes the catalog has since dropped.
+             Only for the campuses whose records are written this way
+             (`dashed`): at Irvine, "TOPICS IN 20TH-CENTURY LITERATURE" is a title.
     plain:   "ECE 15A Fund of Logic Design 4.0 A-" (no dash). Only a real
              catalog subject counts, so ordinary text isn't mistaken for one.
 */
-function courseStart(line, subjects, prefixed) {
-  const gold = line.match(/^([A-Z][A-Z&]*(?: [A-Z&]+){0,2}) (\d{1,3}[A-Z]{0,4}) ?-(.*)$/);
+function courseStart(line, subjects, prefixed, dashed) {
+  const gold = dashed && line.match(/^([A-Z][A-Z&]*(?: [A-Z&]+){0,2}) (\d{1,3}[A-Z]{0,4}) ?-(.*)$/);
   if (gold) return { code: gold[1] + " " + gold[2], rest: gold[3] };
   const upper = line.toUpperCase();
   const subject = subjects.find(s => upper.startsWith(s + " "));
@@ -648,17 +661,61 @@ function slotForTerm(term) {
   return { year: year, id: year + "-" + q };
 }
 
+/*
+  Courses to take out of the plan before the new rows go in:
+    - withdrawn on this transcript, and still In Progress in the plan in
+      that same term (from an earlier reading): it isn't planned any more
+    - the same course saved under another spelling ("MATH 9B", now read as
+      "MATH 009B"), which would count twice
+*/
+function replacedByTranscript(rows) {
+  const read = new Set(rows.map(r => r.code));
+  const withdrawn = transcriptRows.filter(r => !r.use && r.term && /withdrawn/.test(r.note) && !read.has(r.code) &&
+    plan.grades[r.code] === "IP" && plan.placed[r.code] === slotForTerm(r.term).id).map(r => r.code);
+  const respelled = Object.keys(plan.placed).filter(c => !read.has(c) && read.has(catalogCode(c)));
+  return { withdrawn: Array.from(new Set(withdrawn)), respelled: respelled };
+}
+
+function removeFromPlan(code) {
+  for (const kept of [plan.placed, plan.grades, plan.units, plan.auto || {}]) delete kept[code];
+}
+
+// The box is done: nothing from this transcript is left to be read again.
+function closeTranscript() {
+  transcriptRows = [];
+  transcriptEl.text.value = "";
+  transcriptEl.file.value = "";
+  transcriptEl.box.close();
+}
+
+// "1 course was" / "3 courses were"
+function coursesWere(count) {
+  return count + (count === 1 ? " course was" : " courses were");
+}
+
 function applyTranscript() {
   const credits = transcriptRows.filter(r => r.use && r.transfer && r.code);
   const rows = transcriptRows.filter(r => r.use && r.term && !r.transfer);
-  if (!rows.length && !credits.length) return;
+  const noTerm = transcriptRows.filter(r => r.use && !r.term && !r.transfer).map(r => r.code);
+  const old = replacedByTranscript(rows);
+  if (!rows.length && !credits.length && !old.withdrawn.length) {
+    transcriptEl.status.textContent = noTerm.length
+      ? "Nothing was added: no term was found for these courses. Put the term above them (like “Fall 2025”), paste the text and read it again."
+      : "Nothing was added: no course is ticked.";
+    return;
+  }
+  old.withdrawn.concat(old.respelled).forEach(removeFromPlan);
+  // What the message adds: courses taken out, left out, or out of sight.
+  let more = "";
+  if (old.withdrawn.length) more += " " + old.withdrawn.join(", ") + (old.withdrawn.length === 1 ? " is" : " are") + " no longer in your plan (withdrawn).";
+  if (noTerm.length) more += " " + coursesWere(noTerm.length) + " left out, with no term found: " + noTerm.join(", ") + ".";
   // AP and transfer courses (UCSD's Academic History lists them) become credit.
   for (const r of credits) if (!credit.transfer.includes(r.code)) credit.transfer.push(r.code);
   if (!rows.length) {
-    transcriptRows = [];
-    transcriptEl.box.close();
-    say(credits.length + " transfer and AP courses are now in your credit.");
-    creditUpdated();
+    closeTranscript();
+    say(((credits.length ? credits.length + " transfer and AP courses are now in your credit." : "") + more).trim());
+    if (credits.length) creditUpdated();
+    if (old.withdrawn.length) planChanged();
     return;
   }
   // Start the plan at the first term on the transcript, if that's earlier.
@@ -691,13 +748,14 @@ function applyTranscript() {
       : { title: r.title, units: String(r.units === null ? 4 : r.units), offered: [] };
   }
   for (const r of rows) delete (plan.auto || {})[r.code];
+  const pastEnd = rows.filter(r => slotIndex(plan.placed[r.code]) < 0).map(r => r.code);
+  if (pastEnd.length) more += " The plan shows " + MAX_YEARS + " years, so " + pastEnd.join(", ") + " can't be seen in it.";
   pruneCovered();
   rebuildAfterTranscript(new Set(rows.map(r => r.code)));
-  transcriptRows = [];
-  transcriptEl.box.close();
+  closeTranscript();
   say(rows.length + " courses from your transcript are in your plan, with their grades" +
       (credits.length ? ", and " + credits.length + " transfer and AP courses are in your credit" : "") +
-      ". The rest of your plan now starts after them.");
+      ". The rest of your plan now starts after them." + more);
   if (credits.length) creditUpdated();
   planChanged();
   if (graph) draw();
@@ -714,6 +772,11 @@ transcriptEl.open.addEventListener("click", function () {
   transcriptEl.box.showModal();
 });
 
+// A file chosen now is the one to read, not text pasted before it.
+transcriptEl.file.addEventListener("change", function () {
+  if (transcriptEl.file.files.length) transcriptEl.text.value = "";
+});
+
 transcriptEl.read.addEventListener("click", async function () {
   transcriptEl.status.textContent = "Reading…";
   try {
@@ -723,7 +786,7 @@ transcriptEl.read.addEventListener("click", async function () {
       text = /\.pdf$/i.test(file.name) || file.type === "application/pdf" ? await pdfText(file) : await file.text();
       if (/\.html?$/i.test(file.name) || /^\s*</.test(text)) text = htmlText(text);
     }
-    if (!(creditTable && creditTable.subjects)) await loadTranscriptCodes();
+    await loadTranscriptCodes();
     transcriptRows = parseTranscript(text);
     transcriptEl.status.textContent = "";
     showReview();
