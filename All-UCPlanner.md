@@ -72,7 +72,7 @@ Node types:
 - `units {units, items}`;
 - `text {text}` (shown, not counted).
 
-Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`.
+Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
 
 ## 5. How a campus is built (the standard)
 
@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades chat single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -272,7 +272,7 @@ python3 pipeline/build_graph.py --campus ucm
 - A list item that is a choice of series ("PHYSICS 3A-3C or 7C-7E") is filled like a list; H-numbered courses count as honors (`isHonors()`).
 - `prerequisiteOrder()` places the longest chain first (`chainAfter()`, over the whole map), leaving out mutual corequisite pairs.
 - An "at least" limit plans first the courses that fit earliest.
-- `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go.
+- `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go. Nothing moves into a quarter up to the last graded course (`firstOpenIndex()`).
 - `metAt()`: an option of a "one of" that is planned or done counts over a retired option beside it (narrower than the reverted 8b change).
 - Auto-fill's missing-prerequisite step adds a required course's outright prerequisites even when they were skipped options of a list (DANCE 163 for DANCE 164).
 - **Check:** sweeps `sweep_s20_*` against `sweep_s17_*`: no new short, flagged or late major on any campus; late down at UCLA (2 to 1), Berkeley (3 to 1), Davis (1 to 0), Riverside (11 to 9); flagged down at UCSD (9 to 8), UCLA (6 to 4).

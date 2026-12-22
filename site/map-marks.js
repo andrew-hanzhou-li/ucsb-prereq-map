@@ -89,14 +89,15 @@ function doneDirectly(code) {
   Online twins. Many courses have an online version with "W" in the
   subject: PSTATW 120A for PSTAT 120A, CMPSCW 8 for CMPSC 8, ENGR W 3 for
   ENGR 3. They're the same course, so the map shows one card ("or online
-  PSTATW 120A"), and taking either counts for both.
+  PSTATW 120A"), and taking either counts for both. Davis writes it as a "V"
+  after the number instead: SOC 100V for SOC 100.
     onlineBase("PSTATW 120A") -> "PSTAT 120A"   (null if not a twin)
     onlineTwin("PSTAT 120A")  -> "PSTATW 120A"  (null if it has none)
 */
 let twinOfBase = {};
 
 function onlineBase(code) {
-  const match = String(code).match(/^(.+?)\s?W (\S+)$/);
+  const match = String(code).match(CAMPUS === "ucd" ? /^(\S+) (\S+)V$/ : /^(.+?)\s?W (\S+)$/);
   if (!match) return null;
   const base = match[1] + " " + match[2];
   return nodesById[base] ? base : null;
@@ -121,7 +122,11 @@ function findTwins() {
   the map's "next" marks and the planner. Only prerequisites every way
   through need ("and"), not one option of a "one of" (passing CMPSC 16
   doesn't say which of CMPSC 8, ECE 3 or prior experience you had), and
-  not "may be taken at the same time" ones.
+  not "may be taken at the same time" ones. A course with an F or NP isn't
+  one of them: passing the next course doesn't give credit for it.
+  An AP score is not a course passed here, so it says less: French credit
+  for FRNCH 4 covers FRNCH 3, but Macroeconomics (ECON 2) says nothing about
+  ECON 1, which another exam gives (otherExamGives, student.js).
   Worked out once and kept until something changes (doneChanged).
 */
 let impliedCache = null;
@@ -129,20 +134,30 @@ let impliedCache = null;
 function impliedDone() {
   if (impliedCache) return impliedCache;
   impliedCache = new Set();
-  const stack = Object.keys(nodesById).filter(doneDirectly);
-  while (stack.length) {
-    const node = nodesById[stack.pop()];
-    (function walk(req) {
-      if (!req) return;
-      if (req.type === "and") return req.items.forEach(walk);
-      if (req.type !== "course" || req.concurrent || req.code === node.id) return;
-      if (!impliedCache.has(req.code) && !doneDirectly(req.code)) {
-        impliedCache.add(req.code);
-        if (nodesById[req.code]) stack.push(req.code);
-      }
-    })(node && node.requires);
+  // Add what the courses in `stack` need, and what those need.
+  function follow(stack, leftOut) {
+    while (stack.length) {
+      const node = nodesById[stack.pop()];
+      (function walk(req) {
+        if (!req) return;
+        if (req.type === "and") return req.items.forEach(walk);
+        if (req.type !== "course" || req.concurrent || req.code === node.id) return;
+        if (!impliedCache.has(req.code) && !doneDirectly(req.code) && !failingGrade(req.code) && !leftOut(req.code)) {
+          impliedCache.add(req.code);
+          if (nodesById[req.code]) stack.push(req.code);
+        }
+      })(node && node.requires);
+    }
   }
+  const done = Object.keys(nodesById).filter(doneDirectly);
+  follow(done.filter(code => !onlyFromExam(code)), () => false);
+  done.filter(onlyFromExam).forEach(code => follow([code], needed => otherExamGives(needed, code)));
   return impliedCache;
+}
+
+// Is a course done through an AP score alone (not passed here or at a college)?
+function onlyFromExam(code) {
+  return ![code, onlineTwin(code), onlineBase(code)].some(c => c && (taken.has(c) || passedCourse(c) || credit.transfer.includes(c)));
 }
 
 // Call after taken marks, credit, grades or the programs change.

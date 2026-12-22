@@ -13,7 +13,8 @@ To run only some parts, name them after the port (the full run takes about
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
 ap, substitutes, about, explore, transfer, ge, review (the UI review of
-8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), chat
+8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), plans
+(which requirement a course counts for, Auto-fill, sharing and settings), chat
 (Andrew's Claude chat box), polish (small movements, saved programs, keyboard
 helps, touch areas), single (9).
 
@@ -3243,9 +3244,15 @@ def check_records_failed_course(page):
     got = page.evaluate("[plan.placed['ECON 1'], everyRequirementPlanned(), missingPrereqs('ECON 2'), planEl.message.textContent.includes('Every requirement')]")
     check("records: planned again, it counts, and the course after it isn't flagged", got == ["1-S", True, [], True], got)
 
-    # Passed a course that needs it: it was made up some way (as for a course that was never on the transcript).
+    # Passing a course that needs it doesn't give credit for it (a pass on the transcript would replace the F).
+    # A tick does: it was made up some way the plan can't show.
     page.evaluate("plan.grades['ECON 1'] = 'F'; plan.grades['ECON 2'] = 'B'; planChanged();")
-    check("records: a failed course counts once a course that needs it is passed", page.evaluate("willBeDone('ECON 1') && !failedCourse('ECON 1')"))
+    check("records: a failed course stays failed when a course that needs it is passed",
+          page.evaluate("failedCourse('ECON 1') && !willBeDone('ECON 1') && !everyRequirementPlanned()"))
+    check("records: a course with no grade counts then", page.evaluate("delete plan.grades['ECON 1']; planChanged(); isDone('ECON 1')"))
+    page.evaluate("plan.grades['ECON 1'] = 'F'; taken.add('ECON 1'); saveTaken(); planChanged();")
+    check("records: a failed course that's ticked as taken counts", page.evaluate("willBeDone('ECON 1') && !failedCourse('ECON 1')"))
+    page.evaluate("taken.clear(); saveTaken(); planChanged();")
 
     # General education counts it the same way.
     page.evaluate("async () => { loadGe(); await geData.promise; plan = emptyPlan(); plan.placed['PHIL 1'] = '1-F'; planChanged(); }")
@@ -3349,6 +3356,33 @@ def check_records_one_exam_one_course(page):
     page.evaluate(AUTO_FILL)
     check("records exams: Auto-fill plans the other one", page.evaluate("everyRequirementPlanned()"))
 
+    # A course done means its prerequisites are done too. But a score on one exam doesn't stand for the
+    # course that another exam gives: Macroeconomics isn't ECON 1, which Microeconomics gives.
+    done = "codes => codes.map(isDone)"
+    open_empty_plan(page, "ucla", "economics-ba")
+    page.evaluate(set_exams, {"Macroeconomics (taken May 2021 or after)": 5})
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: AP Macroeconomics gives ECON 2 and not ECON 1 (UCLA)", got == [True, False], got)
+    page.evaluate(AUTO_FILL)
+    check("records exams: so Auto-fill plans ECON 1", page.evaluate("Boolean(plan.placed['ECON 1'])"))
+    page.evaluate(set_exams, {"Macroeconomics (taken May 2021 or after)": 5, "Microeconomics (taken May 2021 or after)": 3})
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: a Microeconomics score too low for credit doesn't change that", got == [True, False], got)
+    page.evaluate("taken.add('ECON 2'); saveTaken(); doneChanged();")
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: ECON 2 passed at UCLA still means ECON 1 is done", got == [True, True], got)
+    page.evaluate("taken.clear(); saveTaken(); doneChanged();")
+    open_empty_plan(page, "ucla", "european-languages-and-transcultural-studies-with-french-and-francophone-ba")
+    page.evaluate(set_exams, {"French Language and Culture": 4})
+    got = page.evaluate("Object.keys(nodesById).filter(c => /^FRNCH [1-3]$/.test(c) && !isDone(c))")
+    check("records exams: a language score still covers the courses before it", got == [], got)
+    open_empty_plan(page, "ucsb", "biological-sciences-bs")
+    page.evaluate(set_exams, {"Physics C: Electricity and Magnetism": 5})
+    got = page.evaluate(done, ["PHYS 6B", "PHYS 6A"])
+    page.evaluate(set_exams, {"Physics C: Electricity and Magnetism": 5, "Physics C: Mechanics": 5})
+    got += page.evaluate(done, ["PHYS 6B", "PHYS 6A"])
+    check("records exams: Physics C: E&M gives PHYS 6B, and 6A needs Mechanics (UCSB)", got == [True, False, True, True], got)
+
     # Davis: Calculus BC is 017A, or 021A and 021B. The major needs one of 017A/021A, then one of 017B/021B.
     open_empty_plan(page, "ucd", "mathematical-scientific-computation-bs")
     page.evaluate(set_exams, {"Calculus BC": 5})
@@ -3419,6 +3453,686 @@ def check_records_two_tabs(browser):
     check("records: a score saved by a tab with the old exam names moves to the new name", names[0] == [names[1]], names)
     check("records: no JavaScript errors in two tabs", not errors, errors)
     context.close()
+
+
+def check_plans(p):
+    """22. The degree plan's logic: which requirement each course counts for,
+    where Auto-fill puts and moves courses, elective slots, shared plans, and
+    the summer and year settings."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    check_plans_right_list(page)
+    check_plans_limits(page)
+    check_plans_past_quarters(page)
+    check_plans_order(page)
+    check_plans_stay_put(page)
+    check_plans_slot_programs(page)
+    check_plans_bad_quarters(page)
+    check_plans_summer_off(page)
+    check_plans_summer_courses(page)
+    check_plans_moved_by_hand(page)
+    check_plans_links(page)
+    check_plans_retired_taken(page)
+    check_plans_unit_cap(page)
+    check_plans_exam_counts_once(page)
+    check_plans_transcript_order(page)
+    check_plans_one_of(page)
+    check_plans_counts_once(page)
+    check_plans_tracks(page)
+    check_plans_count_tries(page)
+    check_plans_early_years(page)
+    check_plans_lab_marks(page)
+    check_plans_added(page)
+    check_plans_link_units(page)
+    check_plans_add_year(page)
+    check_plans_davis_online(page)
+    check_plans_older_slots(page)
+    check("plans: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
+def requirement_counts(page, keys, took=None):
+    """The progress of the requirements at `keys` ("4/5"), after marking the courses in `took` as taken."""
+    if took is not None:
+        page.evaluate("codes => { taken = new Set(codes); saveTaken(); planChanged(); }", took)
+    return page.evaluate("""keys => withAllocation(() => keys.map(k => { const p = progress(nodeForKey(k), k); return p.have + "/" + p.need; }))""", keys)
+
+
+def check_plans_right_list(page):
+    """A course goes to the list that needs it, not to the first list that names it."""
+    # An elective slot fills its place: a course picked for one list isn't taken by another that is full with slots.
+    open_empty_plan(page, "uci", "computer-science-b-s")
+    page.click("#plan-autofill")
+    before = requirement_counts(page, ["s1"])
+    slot = page.evaluate("plan.electives.find(e => e.key === 's1.2').id")
+    page.click('#plan-grid [data-plan-show="%s"]' % slot)
+    page.click('#panel [data-plan-fill="COMPSCI 112"]')
+    check("plans: a course picked for an elective slot counts where it was picked",
+          page.evaluate("everyRequirementPlanned()") and requirement_counts(page, ["s1"]) == before, requirement_counts(page, ["s1"]))
+    slots = page.evaluate("plan.electives.length")
+    page.click("#plan-autofill")
+    check("plans: and Auto-fill adds no slot beside it", page.evaluate("plan.electives.length") == slots)
+
+    # The four fields of Political Science: POL S 120 is in two of them, and 121 in one.
+    open_empty_plan(page, "ucsb", "political-science-ba")
+    fields = ["s2.0", "s2.1", "s2.2", "s2.3"]
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 121", "POL S 120"])
+    check("plans: one course for each of four fields counts for all four", got == ["1/1"] * 4, got)
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 120"])
+    check("plans: but one course doesn't count for two fields", sorted(got) == ["0/1", "1/1", "1/1", "1/1"], got)
+
+    # Courses named by a focus the student isn't following stay free for the technical electives.
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    focus = ["SE 163", "SE 164", "SE 165", "SE 167", "SE 168"]
+    got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A", "SE 192"])
+    check("plans: another focus's courses count as technical electives", got == ["1/1", "3/3"], got)
+    got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A"])
+    check("plans: and with two of the three, one is still needed", got == ["1/1", "2/3"], got)
+
+    # MATH 10A and 10B are both in "One mathematics course" and in the list after it.
+    open_empty_plan(page, "ucsd", "psychology-bs-clinical-psychology")
+    got = requirement_counts(page, ["s0.1.0", "s0.1.1"], ["MATH 10A", "MATH 10B"])
+    check("plans: MATH 10A and 10B are two Formal Skills courses (San Diego Psychology)", got == ["1/1", "1/1"], got)
+    got = requirement_counts(page, ["s0.1"], ["MATH 10A"])
+    check("plans: and MATH 10A alone is one", got == ["1/2"], got)
+
+
+def check_plans_limits(page):
+    """Limits ("at most two from ...", "at least one ...", "12 units in all")
+    also see the courses of a cross-listed "one of" and of a lecture and its lab."""
+    open_empty_plan(page, "ucb", "economics-ba")
+    outside = ["ENVECON 131", "ENVECON 141"]
+    econ = ["ECON 104", "ECON 105"]
+    got = requirement_counts(page, ["s1.4"], outside + ["ENVECON C176"] + econ)
+    check("plans: at most two outside courses, a cross-listed one included (Berkeley Economics)", got == ["4/5"], got)
+    got = requirement_counts(page, ["s1.4"], outside + econ + ["ECON 113"])
+    check("plans: and five courses with two outside ones are complete", got == ["5/5"], got)
+
+    open_empty_plan(page, "ucd", "human-development-bs")
+    got = requirement_counts(page, ["s2.0"], ["ENL 003", "UWP 001", "UWP 101"])
+    check("plans: UWP 101, one of three versions, is the upper-division course (Davis Human Development)", got == ["3/3"], got)
+    got = requirement_counts(page, ["s2.0"], ["ENL 003", "UWP 001", "UWP 001V"])
+    check("plans: without an upper-division course it's short", got[0] != "3/3", got)
+
+    open_empty_plan(page, "ucm", "neuroscience-b-s")
+    got = requirement_counts(page, ["s4"], ["CSE 173", "PHYS 104", "PSY 134"])
+    check("plans: one cross-listed course from each area, 12 units (Merced Neuroscience)", got == ["3/3"], got)
+    got = requirement_counts(page, ["s4"], ["CSE 173", "COGS 130", "PSY 134"])
+    check("plans: two from one area and none from another isn't enough", got == ["2/3"], got)
+
+    # PHIL 110A is COGS 110A by another name, so it isn't the one Philosophy course that may replace a Cognitive Science one.
+    open_empty_plan(page, "ucm", "cognitive-science-b-a")
+    got = requirement_counts(page, ["s6"], ["PHIL 110A", "PHIL 101", "COGS 123", "COGS 140"])
+    check("plans: a course cross-listed inside the major isn't an outside one (Merced Cognitive Science)", got == ["4/4"], got)
+    got = requirement_counts(page, ["s6"], ["PHIL 102", "PHIL 101", "COGS 123", "COGS 140"])
+    check("plans: and of two Philosophy courses, one counts", got == ["3/4"], got)
+
+
+def check_plans_past_quarters(page):
+    """A student who is behind finishes later: Auto-fill's last step, which
+    brings year-5 courses back, doesn't use quarters that are over."""
+    open_empty_plan(page, "ucsb", "mechanical-engineering-bs")
+    got = page.evaluate("""() => {
+      const took = { "MATH 3A": "2-F", "MATH 3B": "2-F", "PHYS 7A": "2-F", "CHEM 1A": "2-F", "ENGR 3": "2-F", "ME 10": "2-S", "CHEM 1B": "2-S" };
+      for (const code in took) { plan.placed[code] = took[code]; plan.grades[code] = "B"; }
+      doneChanged();
+      autoFill(true);
+      const over = slot => slotIndex(slot) <= slotIndex("2-S");
+      return [Object.keys(plan.placed).filter(c => !took[c] && over(plan.placed[c])),
+              plan.electives.filter(e => over(e.slot)).length, everyRequirementPlanned()];
+    }""")
+    check("plans: Auto-fill puts nothing in quarters that are over, and still plans everything", got == [[], 0, True], got)
+
+
+def check_plans_order(page):
+    """Auto-fill's repair pass: no course before a prerequisite it planned later."""
+    open_empty_plan(page, "ucsb", "earth-science-bs-geophysics-emphasis+actuarial-science-bs")
+    got = page.evaluate("""() => { autoFill(true);
+      return Object.keys(plan.placed).filter(c => missingPrereqs(c).some(m => m.includes("(planned for"))); }""")
+    check("plans: Auto-fill repairs the order until it's right (two programs at UCSB)", got == [], got)
+    # ARMENI 1A needs 1B and 1B needs 1A, so no order is right: the two moved past each other, to year 8.
+    open_empty_plan(page, "ucb", "armenian-studies-minor")
+    got = page.evaluate("() => { autoFill(true); return [plan.years, plan.placed]; }")
+    check("plans: two courses that need each other don't make the plan longer (Berkeley Armenian)", got[0] == 4, got)
+    # But ECI 193A waits for ECI 140CN, though 140CN itself lacks two courses that the plan doesn't take.
+    open_empty_plan(page, "ucd", "civil-engineering-bs")
+    got = page.evaluate("() => { autoFill(true); return [plan.placed['ECI 140CN'], plan.placed['ECI 193A'], missingPrereqs('ECI 193A')]; }")
+    check("plans: a course still moves after one that lacks something else (Davis ECI 193A)", got[2] == [], got)
+
+
+def check_plans_stay_put(page):
+    """Auto-fill moves only the courses it placed. One the student placed, or is
+    taking now, stays where it is when Auto-fill plans its prerequisite later."""
+    open_empty_plan(page, "ucsb", "computer-science-bs")
+    got = page.evaluate("""() => {
+      for (const code of ["MATH 4A", "CMPSC 16"]) { moveTo(code, "1-F"); plan.grades[code] = "IP"; }
+      planChanged();
+      autoFill(true);
+      return [plan.placed["MATH 4A"], plan.placed["CMPSC 16"], plan.grades, missingPrereqs("MATH 4A").length > 0];
+    }""")
+    check("plans: Auto-fill leaves courses in progress in their term, with the 'needs' mark",
+          got == ["1-F", "1-F", {"MATH 4A": "IP", "CMPSC 16": "IP"}, True], got)
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    got = page.evaluate("""() => { moveTo("ECON 10A", "1-W"); autoFill(true);
+      return [plan.placed["ECON 10A"], missingPrereqs("ECON 10A").length > 0]; }""")
+    check("plans: Auto-fill leaves a course the student placed where it is", got == ["1-W", True], got)
+    page.click('#plan-grid [data-plan-show="ECON 10A"]')
+    check("plans: and its panel says what it needs", "MATH" in page.inner_text("#panel-body"), page.inner_text("#panel-body")[:300])
+
+
+def check_plans_slot_programs(page):
+    """An elective slot stays with its program's list when the student adds,
+    removes or switches programs."""
+    done = "graph.major.sections.map((s, i) => { const p = progress(s.requirement, 's' + i); return p.have + '/' + p.need; })"
+    loaded = "wanted => currentPrograms.length === 1 && stem(currentPrograms[0].file) === wanted && currentView === 'plan'"
+    open_empty_plan(page, "ucsb", "economics-ba+statistical-science-minor")
+    before = page.evaluate("() => { autoFill(true); const minor = graph.major.programs[1].first; return %s.slice(minor); }" % done)
+    page.locator("#chosen [data-remove]").first.click()
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    after = page.evaluate(done)
+    check("plans: removing one of two programs leaves the other's progress as it was", after == before, [before, after])
+    names = page.evaluate("plan.electives.filter(e => !isGeSlot(e) && !slotKey(e)).map(slotTitle)")
+    check("plans: the slots of the removed program say whose they are",
+          len(names) > 0 and set(names) == {"Economics (B.A.) elective"}, names)
+    page.evaluate("showElectiveSlot(plan.electives.find(e => !isGeSlot(e) && !slotKey(e)).id)")
+    check("plans: and the slot's panel says it doesn't count here", "isn't on screen" in page.inner_text("#panel-body"), page.inner_text("#panel-body")[:300])
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    economics = page.evaluate("() => { autoFill(true); return %s; }" % done)
+    link = page.evaluate("packPlan()")
+    page.goto(SITE + "#ucsb/plan/sociology-ba")
+    page.wait_for_function(loaded, arg="sociology-ba", timeout=20000)
+    got = page.evaluate("[plan.electives.filter(e => !isGeSlot(e)).length, plan.electives.filter(e => !isGeSlot(e) && slotKey(e)).length]")
+    check("plans: Economics's slots don't count for Sociology", got[0] > 0 and got[1] == 0, got)
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function(loaded, arg="economics-ba", timeout=20000)
+    check("plans: and count again back in Economics", page.evaluate(done) == economics, [economics, page.evaluate(done)])
+
+    # Slots saved before they had a program, and links from before, still load and count.
+    got = page.evaluate("""link => {
+      const read = JSON.parse(atob(link.replace(/-/g, "+").replace(/_/g, "/")));
+      const have = electives => { plan = Object.assign(emptyPlan(), planFromData(Object.assign({}, read, { e: electives }))); doneChanged(); return %s; };
+      return [have(read.e), have(read.e.map(e => e.slice(0, 2)))];
+    }""" % done, link)
+    check("plans: a link's slots count, from this version and from an older one", got == [economics, economics], got)
+
+
+def check_plans_bad_quarters(page):
+    """A quarter the campus or the plan doesn't have, from a link or a saved
+    plan, doesn't break the program's page, and a plan broken by one recovers."""
+    def open_link(campus, plan):
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus)
+        page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+        page.evaluate("localStorage.clear()")
+        packed = base64.b64encode(plan.encode()).decode().replace("+", "-").replace("/", "_").rstrip("=")
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus + "/plan/economics-ba/" + packed)
+        page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/economics-ba/')", timeout=20000)
+
+    def reopen(campus, view):
+        """The program's page as a later visit gets it: [courses, chips in the grid, or boxes on the map]."""
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus + "/" + view + "economics-ba")
+        page.wait_for_function("graph && !el.views.hidden", timeout=20000)
+        return page.evaluate("[plan.placed, document.querySelectorAll(currentView === 'plan' ? '#plan-grid .chip' : '#stage .box').length > 0]")
+
+    link = '{"f":1,"y":4,"s":2026,"u":0,"c":%s,"p":{"ECON 1":"%s"},"v":{},"e":[["s1","%s"]]}'
+    for campus, slot, fixed in [("ucb", "1-W", "1-F"), ("ucsb", "-1-F", "1-F"), ("ucsb", "99-F", "10-F")]:
+        open_link(campus, link % (16, slot, slot))
+        got = [page.evaluate("[plan.placed['ECON 1'], plan.electives[0].slot]"), page.locator('#plan-grid [data-plan-show="ECON 1"]').count()]
+        check("plans: a link with a quarter the plan can't have (%s, %s) opens, and shows the course" % (campus, slot),
+              got == [[fixed, fixed], 1], got)
+        check("plans: and the program's Plan and Map open on later visits (%s, %s)" % (campus, slot),
+              reopen(campus, "plan/")[1] and reopen(campus, "")[1])
+    open_link("ucsb", link % ("1e999", "1-F", "1-W"))
+    check("plans: a link's unit limit stays within the settings", page.evaluate("plan.cap") == 30, page.evaluate("plan.cap"))
+
+    # Plans broken before: saved as they were then.
+    for campus, saved in [("ucb", {"placed": {"ECON 1": "1-W"}, "cap": None}),
+                          ("ucsb", {"placed": {"ECON 1": "-1-F"}, "grades": {"ECON 1": "IP"}, "electives": [{"id": "e1", "key": "s1", "slot": "-1-S"}]}),
+                          ("ucsb", {"placed": {"ECON 1": "5-F"}, "years": 4, "electives": [{"id": "e1", "key": "s1", "slot": "2-U"}]})]:
+        page.evaluate("([key, saved]) => localStorage.setItem(key, JSON.stringify(saved))", ["prereq." + campus + ".plan", saved])
+        got = reopen(campus, "plan/")
+        chips = page.locator('#plan-grid .chip').count()
+        check("plans: a saved plan with a bad quarter recovers (%s, %s)" % (campus, saved["placed"]["ECON 1"]),
+              list(got[0]) == ["ECON 1"] and chips == 1 + len(saved.get("electives", [])) and page.evaluate("plan.cap >= 4"), [got, chips])
+
+    # "Not at a college" with a course in progress in year 1, then no longer a transfer student.
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("moveTo('ECON 1', '1-F'); moveTo('ECON 2', '1-W'); plan.grades['ECON 1'] = 'IP'; planChanged(); setCollege('Santa Barbara City College'); clearCollege();")
+    got = page.evaluate("[plan.placed, slotName(plan.placed['ECON 1']) === 'Fall ' + defaultStartYear(), plan.firstYear, plan.years]")
+    check("plans: 'not at a college' keeps a graded course in its term, in a year the plan has", got == [{"ECON 1": "1-F"}, True, 1, 4], got)
+    page.evaluate("planEl.transfer.checked = true; planEl.transfer.dispatchEvent(new Event('change')); planEl.transfer.checked = false; planEl.transfer.dispatchEvent(new Event('change'));")
+    check("plans: and 'transfer student' on and off leaves it there", page.evaluate("plan.placed") == {"ECON 1": "1-F"}, page.evaluate("plan.placed"))
+
+
+def check_plans_summer_off(page):
+    """Turning summer off moves what was there to the next Fall, in sight; a graded course keeps summer on."""
+    def tick_summer(on):
+        page.evaluate("on => { planEl.summer.checked = on; planEl.summer.dispatchEvent(new Event('change')); }", on)
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    tick_summer(True)
+    page.evaluate("""() => { moveTo("ECON 1", "4-U"); moveTo("ECON 2", "1-U"); addElectiveSlot("s1.0"); plan.electives[0].slot = "2-U"; planChanged(); }""")
+    tick_summer(False)
+    got = page.evaluate("[plan.placed, plan.electives[0].slot, plan.years, plan.summer, document.querySelectorAll('#plan-grid .chip').length]")
+    check("plans: with summer off, its courses and elective slots show in the next Fall",
+          got == [{"ECON 1": "5-F", "ECON 2": "2-F"}, "3-F", 5, False, 3], got)
+
+    tick_summer(True)
+    page.evaluate("() => { moveTo('ECON 1', '1-U'); plan.grades['ECON 1'] = 'A'; planChanged(); }")
+    tick_summer(False)
+    got = page.evaluate("[plan.placed['ECON 1'], plan.summer, planEl.summer.checked, planEl.message.textContent]")
+    check("plans: a graded course in summer keeps summer on, and the message says so",
+          got[:3] == ["1-U", True, True] and "Summer stays on: ECON 1" in got[3], got)
+
+
+def check_plans_summer_courses(page):
+    """With summer on, Auto-fill puts a course in summer only if its list of terms
+    has Summer, or it has no list. (Not at UCSB, Berkeley and Santa Cruz, whose lists rarely say Summer.)"""
+    in_summer = """() => { plan.summer = true; autoFill(true);
+      const summer = Object.keys(plan.placed).filter(c => plan.placed[c].endsWith("-U"));
+      return [summer.length, summer.filter(c => courseInfo(c).offered.length && !courseInfo(c).offered.includes("Summer"))]; }"""
+    open_empty_plan(page, "uci", "computer-science-b-s")
+    got = page.evaluate(in_summer)
+    check("plans: no Fall-only or Winter-only course in summer (Irvine)", got[0] > 0 and got[1] == [], got)
+    open_empty_plan(page, "ucsb", "computer-science-bs")
+    got = page.evaluate(in_summer)
+    check("plans: at UCSB, whose lists leave summer out, summer quarters are still used", got[0] > 0, got)
+
+
+def check_plans_moved_by_hand(page):
+    """A course moved with "earlier" or "later" is the student's choice, as with "Move to": Auto-fill leaves it there."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("autoFill(true); plan.years = 5; planChanged()")
+    page.click('#plan-grid [data-plan-show="ECON 140A"]')
+    before = page.evaluate("plan.placed['ECON 140A']")
+    for _ in range(20):
+        if page.evaluate("plan.placed['ECON 140A']") == "5-F":
+            break
+        page.click("#panel-body [data-plan-move='1']")
+    page.evaluate("autoFill(true)")
+    got = page.evaluate("plan.placed['ECON 140A']")
+    check("plans: Auto-fill leaves a course moved with 'later' where it is", before != "5-F" and got == "5-F", [before, got])
+
+
+
+def check_plans_links(page):
+    """A share link carries the title and units of courses from a program that
+    isn't on screen, and one that can't be read says so."""
+    open_empty_plan(page, "ucla", "economics-ba")
+    page.evaluate("autoFill(true)")
+    page.goto(SITE + "#ucla/plan/sociology-ba")
+    page.wait_for_function("currentPrograms.length === 1 && currentPrograms[0].file === 'sociology-ba.json' && currentView === 'plan'", timeout=20000)
+    facts = "Object.keys(plan.placed).sort().map(c => [c, unitsOf(c), courseInfo(c).title])"
+    sent, link = page.evaluate(facts), page.evaluate("packPlanShort()")
+    page.evaluate("localStorage.clear()")
+    page.goto("about:blank")
+    page.goto(SITE + "#ucla/plan/sociology-ba/" + link)
+    page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/sociology-ba/')", timeout=20000)
+    got = page.evaluate(facts)
+    check("plans: a link keeps the units and titles of another program's courses", got == sent and ["ECON 103L", 1] in [g[:2] for g in got],
+          [g for g in got if g not in sent][:4])
+
+    page.goto("about:blank")
+    page.goto(SITE + "#ucla/plan/sociology-ba/" + link[:-20])
+    page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/sociology-ba/')", timeout=20000)
+    got = [page.inner_text("#plan-message"), page.evaluate(facts) == sent]
+    check("plans: a link that's cut off says it couldn't be read, and leaves the reader's plan",
+          "couldn't be read" in got[0] and "your own" in got[0] and got[1], got)
+    bad = '{"f":1,"y":4,"s":2026,"p":{"ZZ 1":"1-F","ZZ 2":"1-F"},"i":{"ZZ 1":["<img src=x onerror=window.hurt=1>","4"],"ZZ 2":["T","<b>"]}}'
+    page.evaluate("text => { plan = Object.assign(emptyPlan(), planFromData(JSON.parse(text))); planChanged(); showPlanCourse('ZZ 1'); }", bad)
+    got = page.evaluate("[document.querySelectorAll('img[src=x]').length, window.hurt || 0, Object.keys(plan.info)]")
+    slots = '{"f":1,"y":4,"s":2026,"p":{},"e":[["s1","1-F","","sociology-ba",["s1"]],["s1","1-W","","sociology-ba","s1.0"]]}'
+    here = page.evaluate("text => planFromData(JSON.parse(text)).electives.map(e => [e.program || '', e.at || ''])", slots)
+    check("plans: a slot's position in a link must be text", here == [["", ""], ["sociology-ba", "s1.0"]], here)
+    check("plans: a title from a link is shown as text, and units that aren't a number are dropped", got == [0, 0, ["ZZ 1"]], got)
+
+
+
+def check_plans_retired_taken(page):
+    """"I took this course" on a retired one takes its place out of the saved plan too."""
+    open_empty_plan(page, "ucr", "art-history-religious-studies-b-a-asian-concentration")
+    page.evaluate("autoFill(true)")
+    held = page.evaluate("Object.keys(plan.placed).find(isSubstitute)")
+    page.evaluate("code => showPlanCourse(code)", held)
+    page.click("#panel-body [data-plan-taken]")
+    page.reload()
+    page.wait_for_function("graph && currentView === 'plan'", timeout=20000)
+    got = page.evaluate("code => [code in plan.placed, taken.has(code)]", held)
+    check("plans: a retired course marked taken stays out of the plan after a reload", got == [False, True], [held, got])
+
+
+
+def check_plans_unit_cap(page):
+    """A variable-unit course planned for more units doesn't take its quarter over the unit limit."""
+    open_empty_plan(page, "ucla", "film-and-television-ba")
+    got = page.evaluate("""() => { autoFill(true);
+      return [planSlots().filter(s => quarterUnits(s.id) > plan.cap).map(s => s.id), everyRequirementPlanned(),
+              Object.keys(plan.placed).filter(c => missingPrereqs(c).length)]; }""")
+    check("plans: Auto-fill keeps every quarter within the unit limit (UCLA Film and Television)", got[0] == [] and got[1], got)
+
+
+
+def check_plans_exam_counts_once(page):
+    """An AP exam that is "HISTORY 21B or 21C" counts as one of them, so a
+    program that needs both still needs the other one taken: it can be planned."""
+    open_empty_plan(page, "uci", "global-cultures-b-a")
+    page.evaluate("() => { credit.ap['World History'] = 5; saveCredit(); creditUpdated(); }")
+    show_requirements(page)
+    code = page.evaluate("['HISTORY 21B', 'HISTORY 21C'].find(c => allocateCourses().sameExam.has(c))")
+    row = page.evaluate("""code => { document.querySelectorAll('#plan-reqs details').forEach(d => { d.open = true; });
+      const li = document.querySelector('#plan-reqs [data-plan-show="' + code + '"]').closest('li');
+      return [li.innerText, Boolean(li.querySelector('[data-plan-add]'))]; }""", code)
+    check("plans: a course whose AP exam counts as another one can be added from its row",
+          "same AP exam: counted once" in row[0] and row[1], row)
+    page.evaluate("code => showPlanCourse(code)", code)
+    can_add = page.query_selector('#panel [data-plan-add="%s"]' % code) is not None
+    if can_add:
+        page.click('#panel [data-plan-add="%s"]' % code)
+    check("plans: and from its panel", can_add and page.evaluate("code => Boolean(plan.placed[code])", code),
+          page.inner_text("#panel")[:200])
+    got = page.evaluate("""code => { const need = graph.major.sections.map((s, i) => i).find(i => coursesInRequirement(graph.major.sections[i].requirement).includes(code));
+      const row = document.querySelector('#plan-reqs [data-plan-show="' + code + '"]').closest('li').innerText;
+      const last = planSlots().slice(-1)[0].id;
+      if (plan.placed[code]) moveTo(code, last);
+      return [allocateCourses().somewhere.has(code), /credit/.test(row), plan.placed[code] === last, isDone(code)]; }""", code)
+    check("plans: planned, it counts, its row shows the term, it can be moved, and prerequisites still call it done",
+          got == [True, False, True, True], got)
+
+    # Auto-fill plans it, once, and it stays when the credit is looked at again.
+    page.evaluate("() => { plan = emptyPlan(); planChanged(); autoFill(true); }")
+    got = page.evaluate("code => [everyRequirementPlanned(), Boolean(plan.placed[code]), Object.keys(plan.placed).filter(c => missingPrereqs(c).length)]", code)
+    check("plans: Auto-fill plans it, and every requirement is planned (Irvine Global Cultures)", got == [True, True, []], got)
+    words = page.evaluate("""() => withAllocation(() => graph.major.sections.map((s, i) => progress(s.requirement, "s" + i))
+      .filter(p => p.need && p.have >= p.need && p.done >= p.need).length)""")
+    check("plans: a requirement with a course still to take reads planned, not done", words == 0, words)
+    before = page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])")
+    page.evaluate("autoFill(true)")
+    check("plans: a second Auto-fill changes nothing", page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])") == before)
+    removed = page.evaluate("pruneCovered()")
+    check("plans: and it isn't taken out as covered by credit",
+          removed == 0 and page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])") == before, removed)
+
+    # Planned before the exam was entered: one of the two comes out, not both.
+    got = page.evaluate("""() => { credit.ap = {}; saveCredit(); creditUpdated(); plan = emptyPlan(); planChanged(); autoFill(true);
+      const had = ['HISTORY 21B', 'HISTORY 21C'].filter(c => plan.placed[c]).length;
+      credit.ap['World History'] = 5; saveCredit(); creditUpdated();
+      return [had, ['HISTORY 21B', 'HISTORY 21C'].filter(c => plan.placed[c]).length, everyRequirementPlanned()]; }""")
+    check("plans: an exam entered later takes out one of its two courses", got == [2, 1, True], got)
+
+    # "One of two series" of three courses, with an exam in each.
+    open_empty_plan(page, "uci", "history-b-a-specialization-in-history-for-future-teachers")
+    got = page.evaluate("""() => { credit.ap = { 'World History': 5, 'United States History': 5 }; saveCredit(); creditUpdated();
+      autoFill(true); return [everyRequirementPlanned(), Object.keys(plan.placed).filter(c => /^HISTORY (21|40)[ABC]$/.test(c)).sort()]; }""")
+    check("plans: with an exam in each of two series, Auto-fill completes one series (Irvine History)",
+          got[0] and len(got[1]) == 2 and len({c[:-1] for c in got[1]}) == 1, got)
+
+    # An exam that is a required course or an elective covers the required one: nothing to take again.
+    open_empty_plan(page, "ucsd", "electrical-engineering-bs-power-engineering")
+    got = page.evaluate("""() => { credit.ap = { 'Physics C: Mechanics': 5 }; saveCredit(); creditUpdated();
+      autoFill(true); return [everyRequirementPlanned(), Boolean(plan.placed['PHYS 2A']), pruneCovered()]; }""")
+    check("plans: Auto-fill doesn't plan a required course the exam covers (San Diego Electrical Engineering)", got == [True, False, 0], got)
+
+
+def check_plans_transcript_order(page):
+    """Reading a transcript plans the rest again: an elective the student chose
+    goes after its prerequisites, and stays the student's own course."""
+    apply = """rows => { transcriptRows = rows.map(([code, grade]) => ({ use: true, code: code, title: "", grade: grade, units: null, note: "",
+        term: { quarter: "Fall", year: 2026 } })); applyTranscript();
+      return { needs: missingPrereqs("PSTAT 173"), at: plan.placed["PSTAT 173"] || null, own: !plan.auto["PSTAT 173"],
+               first: rows.map(([code]) => plan.placed[code]) }; }"""
+
+    def choose_elective():
+        open_empty_plan(page, "ucsb", "actuarial-science-bs")
+        page.evaluate("""() => { autoFill(true);
+          const slot = plan.electives.find(e => (nodeForKey(slotKey(e)).items || []).some(i => i.code === "PSTAT 173"));
+          plan.electives = plan.electives.filter(e => e !== slot); moveTo("PSTAT 173", slot.slot); }""")
+
+    choose_elective()
+    got = page.evaluate(apply, [["MATH 2A", "B"], ["CMPSC 8", "IP"]])
+    check("plans: after a transcript, a chosen elective comes after its prerequisites (UCSB Actuarial Science)",
+          got["at"] and got["needs"] == [], got)
+    check("plans: it is still the student's own course, and the transcript's courses stay in their term",
+          got["own"] and got["first"] == ["1-F", "1-F"], got)
+    after = page.evaluate("""() => { const removed = pruneCovered(); moveTo("PSTAT 173", "2-F"); autoFill(true);
+      return [removed, plan.placed["PSTAT 173"], missingPrereqs("PSTAT 173").length > 0]; }""")
+    check("plans: and a later Auto-fill leaves it where the student puts it", after == [0, "2-F", True], after)
+
+    # A prerequisite failed on the transcript: the elective stays in the plan, with its mark.
+    choose_elective()
+    got = page.evaluate(apply, [["MATH 2A", "B"], ["PSTAT 120A", "F"]])
+    check("plans: with a prerequisite failed on the transcript, the chosen elective stays in the plan",
+          bool(got["at"]) and got["own"] and got["first"] == ["1-F", "1-F"], got)
+
+    # A chosen lecture that is placed with its lab: both go after what they need.
+    open_empty_plan(page, "ucr", "psychology-law-and-society-b-a")
+    got = page.evaluate("""() => { autoFill(true);
+      const slot = plan.electives.find(e => (nodeForKey(slotKey(e)).items || []).some(i => i.code === "CHEM 001B"));
+      plan.electives = plan.electives.filter(e => e !== slot); moveTo("CHEM 001B", slot.slot); autoFill(true);
+      transcriptRows = ["PSYC 001", "PSYC 002"].map(code => ({ use: true, code: code, title: "", grade: "B", units: null, note: "",
+        term: { quarter: "Fall", year: 2026 } })); applyTranscript();
+      return ["CHEM 001B", "CHEM 01LB"].map(code => [plan.placed[code] || null, missingPrereqs(code)]); }""")
+    check("plans: after a transcript, a chosen lecture and its lab both come after what they need (Riverside CHEM 001B)",
+          got[0][0] and got[0] == got[1] and got[0][1] == [], got)
+
+
+def planned_of(page, codes, took=()):
+    """Auto-fill an empty plan, with the courses in `took` taken: which of `codes` it plans, and whether every requirement is planned."""
+    return page.evaluate("""([codes, took]) => { taken = new Set(took); saveTaken(); planChanged(); autoFill(true);
+      return [codes.filter(code => plan.placed[code]), everyRequirementPlanned()]; }""", [codes, list(took)])
+
+
+def check_plans_one_of(page):
+    """Auto-fill plans one option of a "take one of" list, also when an option
+    is itself a "one of" (a course and its online twin) or has a list in it."""
+    programming = ["CMPSC 8", "CMPSCW 8", "CMPSC 9", "CMPSC 16", "ENGR 3"]
+    open_empty_plan(page, "ucsb", "financial-mathematics-and-statistics-bs")
+    got = planned_of(page, programming)
+    check("plans: one programming course is planned, not four (UCSB Financial Mathematics)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsb", "financial-mathematics-and-statistics-bs")
+    got = planned_of(page, programming, ["CMPSC 16"])
+    check("plans: and none when the student took one", got == [[], True], got)
+
+    open_empty_plan(page, "ucsb", "mathematics-bs")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"])
+    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 3A", "MATH 3B"], True], got)
+    open_empty_plan(page, "ucsb", "mathematics-bs")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 2A"])
+    check("plans: and the series the student started is the one that goes on", got == [["MATH 2B"], True], got)
+
+    open_empty_plan(page, "ucsd", "political-science-ba-public-law")
+    got = planned_of(page, ["POLI 30", "POLI 30D"], ["POLI 30"])
+    check("plans: a course taken is the choice, not its twin that runs in more quarters (San Diego POLI 30)", got == [[], True], got)
+
+    open_empty_plan(page, "ucsb", "physical-geography-bs")
+    got = planned_of(page, ["GEOG 172", "PSTAT 120A", "PSTATW 120A", "EEMB 146", "EARTH 134"])
+    check("plans: one of the four statistics courses is planned (UCSB Physical Geography)", len(got[0]) == 1 and got[1], got)
+
+    open_empty_plan(page, "ucsb", "east-asian-studies-ba")
+    got = planned_of(page, [])
+    check("plans: a written rule isn't chosen over courses, so every requirement is planned (UCSB East Asian Studies)", got == [[], True], got)
+    open_empty_plan(page, "ucsb", "earth-science-bs-geobiology-paleobiology-emphasis")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 34B"])
+    late = page.evaluate("missingPrereqs('EARTH 134')")
+    check("plans: another option's courses still come when a required course needs them, one series of them (UCSB EARTH 134)",
+          len(got[0]) == 2 and late == [], got + [late])
+    open_empty_plan(page, "ucd", "statistics-bs")
+    got = planned_of(page, ["STA 130A", "STA 131A"])
+    check("plans: of tracks that all have lists in them, one is planned (Davis Statistics)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsc", "environmental-sciences-b-s")
+    got = planned_of(page, ["ESCI 191", "ESCI 195"])
+    check("plans: one course is the choice of two lists that share it (Santa Cruz ESCI 191 or 195)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsc", "jewish-studies-b-a")
+    got = planned_of(page, ["JWST 195A", "JWST 195B"])
+    check("plans: a seminar from a list is planned, not a thesis of two courses (Santa Cruz Jewish Studies)", got == [[], True], got)
+
+    # Four field courses and "plus a rule in words" is shorter than the Forestry specialization, but not all of what it takes.
+    open_empty_plan(page, "ucb", "ecosystem-management-and-forestry-bs-042e7u")
+    got = planned_of(page, ["ESPM 105A", "ESPM 108A", "ESPM 182", "ESPM 185"])
+    check("plans: an option with no written rule in it is planned first (Berkeley Forestry)", len(got[0]) == 4 and got[1], got)
+
+    # Four focuses, one of them with a written rule in its capstone. All four were planned.
+    focuses = {"civil": ["SE 103", "SE 150A"], "aerospace": ["SE 142", "SE 160A", "SE 160B", "SE 171"],
+               "geotechnical": ["SE 182", "SE 184"], "monitoring": ["SE 163", "SE 164", "SE 167", "SE 168"]}
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    got = planned_of(page, sum(focuses.values(), []))
+    whole = [name for name, codes in focuses.items() if all(code in got[0] for code in codes)]
+    check("plans: one focus is planned (San Diego Structural Engineering)", len(whole) == 1 and got[1], [whole] + got)
+    check("plans: and it takes four years", page.evaluate("plan.years") == 4, page.evaluate("plan.years"))
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    got = planned_of(page, focuses["monitoring"], ["SE 163", "SE 164"])
+    check("plans: the focus the student started is the one planned", got == [["SE 167", "SE 168"], True], got)
+
+
+def check_plans_counts_once(page):
+    """A list whose courses may also count in another one ("may share") still counts each of its own once."""
+    open_empty_plan(page, "uci", "european-studies-b-a-specialization-in-italian-studies")
+    got = page.evaluate("""() => { plan.ge = { off: true }; autoFill(true); const whole = everyRequirementPlanned();
+      delete plan.placed["ITALIAN 150"]; planChanged(); return [whole, everyRequirementPlanned()]; }""")
+    check("plans: without one of its courses, a shared list is short (Irvine European Studies)", got == [True, False], got)
+
+    # 9 units of MECENG: one 3-unit course and one slot are 7.
+    open_empty_plan(page, "ucb", "mechanical-engineering-and-business-administration-bs")
+    got = page.evaluate("""() => { moveTo("MECENG 101", "1-F"); autoFill(true); const list = "s3.1.3";
+      return [everyRequirementPlanned(), allocateCourses()[list].filter(c => c === "MECENG 101").length,
+              totalUnits(allocateCourses()[list]) + slotsOf(list).reduce((sum, e) => sum + slotUnits(e), 0) >= nodeForKey(list).units]; }""")
+    check("plans: Auto-fill fills a shared list counted in units (Berkeley Mechanical Engineering and Business)", got == [True, 1, True], got)
+
+
+def check_plans_tracks(page):
+    """A track with two lists short is mended list by list, and a lecture with its lab can fill a place."""
+    open_empty_plan(page, "ucd", "sociology-ab")
+    codes = ["SOC 001", "SOC 046", "SOC 056", "SOC 002", "ANT 002", "HIS 017A", "PHI 005", "SOC 100", "SOC 125", "SOC 130", "SOC 104",
+             "SOC 118", "SOC 120", "SOC 122", "SOC 150", "SOC 138", "SOC 145A", "SOC 164"]
+    got = requirement_counts(page, ["s0"], codes)
+    check("plans: a finished track reads as finished (Davis Sociology)", got == ["1/1"], got)
+    short = [code for code in codes[7:] if requirement_counts(page, ["s0"], [c for c in codes if c != code]) != ["0/1"]]
+    check("plans: and without any one of its courses it doesn't", short == [], short)
+
+    open_empty_plan(page, "ucd", "economics-ab")
+    codes = ["ECN 121A", "ECN 121B", "ARE 133", "ARE 166", "ECN 152", "ECN 167"]
+    got = requirement_counts(page, ["s2"], codes) + requirement_counts(page, ["s2"], codes[:-1])
+    check("plans: Behavior & Strategy is finished with its six courses, and not with five (Davis Economics)", got == ["1/1", "0/1"], got)
+
+    open_empty_plan(page, "ucm", "bioengineering-b-s")
+    codes = ["BIO 011", "CHEM 008", "CHEM 008L", "EE 060", "BIOE 100", "BIOE 115", "BIOE 140", "BIOE 145"]
+    got = requirement_counts(page, ["s2"], codes) + requirement_counts(page, ["s2"], codes + ["BIO 011L"])
+    check("plans: adding a course's lab doesn't make a list shorter (Merced Bioengineering)", got == ["7/7", "7/7"], got)
+
+
+def check_plans_count_tries(page):
+    """A list that can't be raised is seen at once: Dance B.F.A. has long lists of the same courses, all short while the plan fills up."""
+    open_empty_plan(page, "ucsb", "dance-bfa")
+    got = page.evaluate("""() => { let tries = 0; const fill = fillGroups;
+      fillGroups = (...input) => { tries += 1; return fill(...input); };
+      try { autoFill(true); } finally { fillGroups = fill; } return [tries < 100, tries]; }""")
+    check("plans: Auto-fill doesn't try swaps that can't help (Dance B.F.A.)", got[0], got)
+
+
+def check_plans_early_years(page):
+    """Graded courses saved in years before the first one come back in the terms they were taken."""
+    got = page.evaluate("""() => { const p = cleanPlan({ firstYear: 1, years: 4, startYear: 2026, grades: { "ECON 1": "B", "MATH 2A": "A" },
+        placed: { "MATH 2A": "-1-F", "ECON 1": "0-W", "ECON 2": "1-F" }, electives: [{ id: "e1", key: "s1", slot: "2-S" }] });
+      return [p.placed, p.electives[0].slot, p.startYear, p.years]; }""")
+    check("plans: a saved plan with graded courses before its first year starts that much earlier",
+          got == [{"MATH 2A": "1-F", "ECON 1": "2-W", "ECON 2": "3-F"}, "4-S", 2024, 6], got)
+
+
+def check_plans_lab_marks(page):
+    """A lab that Auto-fill places with its lecture is Auto-fill's too, so it can move and be removed like the lecture."""
+    open_empty_plan(page, "ucm", "bioengineering-b-s")
+    got = page.evaluate("""() => { moveTo("BIO 108", "2-S"); moveTo("BIOE 108", "2-S"); autoFill(true);
+      return [Object.keys(plan.placed).filter(code => !plan.auto[code]).sort(), missingPrereqs("BIO 012L")]; }""")
+    check("plans: Auto-fill marks the lab it places with a lecture as its own (Merced Bioengineering)", got == [["BIO 108", "BIOE 108"], []], got)
+
+
+def check_plans_added(page):
+    """A course chosen with "add" has a term the site picked, so Auto-fill may
+    move it after its prerequisites, until the student picks a term or gives a grade."""
+    chosen = ["PSTAT 183", "PSTAT 174", "PSTATW 160A"]
+    fill = """(codes) => { autoFill(true); return [codes.filter(c => plan.placed[c] && missingPrereqs(c).length), codes.filter(c => plan.placed[c] && !(plan.auto || {})[c])]; }"""
+    open_empty_plan(page, "ucsb", "actuarial-science-bs")
+    page.evaluate("codes => codes.forEach(addCourse)", chosen)
+    saved = page.evaluate("[localStorage.getItem(PLAN_KEY), packPlan()]")
+    got = page.evaluate(fill, chosen)
+    check("plans: Auto-fill puts added courses after their prerequisites, and they stay the student's", got == [[], chosen], got)
+
+    got = page.evaluate("async saved => { plan = cleanPlan(JSON.parse(saved)); planChanged(); return (%s)(%s); }" % (fill, chosen), saved[0])
+    check("plans: also after the plan was saved and opened again", got == [[], chosen], got)
+    got = page.evaluate("async link => { plan = emptyPlan(); planChanged(); await openPlan(link); return (%s)(%s); }" % (fill, chosen), saved[1])
+    check("plans: and in a plan opened from a link", got == [[], chosen], got)
+    got = page.evaluate("""codes => { clearPlan(); codes.forEach(addCourse); clearPlan(); undoPlan(); return (%s)(codes); }""" % fill, chosen)
+    check("plans: and after Undo", got == [[], chosen], got)
+
+    got = page.evaluate("""() => { clearPlan(); addCourse("PSTAT 174"); moveTo("PSTAT 174", "1-W"); addCourse("PSTAT 183");
+      plan.grades["PSTAT 183"] = "IP"; const own = Object.assign({}, plan.placed); autoFill(true); return [own, plan.placed["PSTAT 174"], plan.placed["PSTAT 183"]]; }""")
+    check("plans: but one moved to a term or in progress stays there", got[1:] == ["1-W", got[0]["PSTAT 183"]], got)
+    got = page.evaluate("""() => { plan = cleanPlan({ firstYear: 1, years: 4, placed: { "PSTAT 174": "1-F" } }); planChanged(); autoFill(true); return plan.placed["PSTAT 174"]; }""")
+    check("plans: and so does a course of a plan saved before there was such a mark", got == "1-F", got)
+
+
+def check_plans_link_units(page):
+    """The units in someone's link don't change the units of the reader's own graded courses."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    got = page.evaluate("""async () => { plan.grades = { "ECON 1": "B", "ECON 2": "A" }; plan.units = { "ECON 1": 4 }; planChanged(); const usual = unitsOf("ECON 2");
+      const link = btoa(JSON.stringify({ f: 1, y: 4, s: 2026, p: { "ECON 5": "1-W" }, v: { "ECON 1": 900, "ECON 2": 900, "ECON 5": 3 }, e: [] }));
+      await openPlan(link); return [plan.placed, plan.units, unitsOf("ECON 1"), unitsOf("ECON 2") === usual]; }""")
+    check("plans: a link's units don't replace those of courses the reader has a grade in",
+          got == [{"ECON 5": "1-W"}, {"ECON 1": 4, "ECON 5": 3}, 4, True], got)
+
+
+def check_plans_add_year(page):
+    """"Add a year" never takes one away."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("""() => { plan.years = 8; plan.summer = true; moveTo("ECON 2", "8-U");
+      planEl.summer.checked = false; planEl.summer.dispatchEvent(new Event("change")); }""")
+    page.locator("#plan-area [data-plan-years='1']").first.dispatch_event("click")
+    got = [page.evaluate("[plan.years, plan.placed['ECON 2']]"), page.locator('#plan-grid [data-plan-show="ECON 2"]').count()]
+    check("plans: 'add a year' keeps a ninth year that has a course in it", got == [[9, "9-F"], 1], got)
+
+
+def check_plans_davis_online(page):
+    """At Davis "SOC 100V" is the online version of SOC 100: one course, taken once."""
+    for passed, other in [("SOC 100", "SOC 100V"), ("SOC 100V", "SOC 100")]:
+        open_empty_plan(page, "ucd", "sociology-ab")
+        got = page.evaluate("""([passed, other]) => { plan.placed[passed] = "1-F"; plan.grades[passed] = "B"; planChanged(); autoFill(true);
+          return [other in plan.placed, everyRequirementPlanned()]; }""", [passed, other])
+        check("plans: with %s passed, Auto-fill doesn't plan %s (Davis)" % (passed, other), got == [False, True], got)
+    # ARE 100B needs "ECN 001A and 001B, or ECN 001BV": with 001B planned it has both, so it waits for neither.
+    open_empty_plan(page, "ucd", "managerial-economics-minor")
+    got = page.evaluate("() => { autoFill(true); return [plan.placed['ARE 100B'] || null, everyRequirementPlanned()]; }")
+    check("plans: a planned course does for its online version in a prerequisite (Davis ARE 100B)", got[0] is not None and got[1], got)
+
+
+def check_plans_older_slots(page):
+    """Slots saved before they had a program get theirs when the student changes programs."""
+    done = "graph.major.sections.map((s, i) => { const p = progress(s.requirement, 's' + i); return p.have + '/' + p.need; })"
+    loaded = "wanted => currentPrograms.length === 1 && stem(currentPrograms[0].file) === wanted && currentView === 'plan'"
+
+    def older_plan(programs):
+        open_empty_plan(page, "ucsb", programs)
+        return page.evaluate("""() => { autoFill(true); plan.electives.forEach(e => { delete e.program; delete e.at; }); planChanged();
+          return %s; }""" % done)
+
+    before = older_plan("economics-ba+statistical-science-minor")
+    minor = page.evaluate("graph.major.programs[1].first")
+    page.locator("#chosen [data-remove]").first.click()
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    got = page.evaluate(done)
+    check("plans: with an older plan too, removing one of two programs leaves the other's progress as it was", got == before[minor:], [before, got])
+
+    # Opened first with one of the programs, the plan's slots don't all fit: they wait for the other one.
+    before = older_plan("economics-ba+statistical-science-minor")
+    page.goto("about:blank")
+    page.goto(SITE + "#ucsb/plan/statistical-science-minor")
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    page.goto(SITE + "#ucsb/plan/economics-ba+statistical-science-minor")
+    page.wait_for_function("currentPrograms.length === 2 && currentView === 'plan'", timeout=20000)
+    got = page.evaluate(done)
+    check("plans: and an older plan opened with one of its programs still fits both later", got == before, [before, got])
 
 
 def check_claude_chat(p):
@@ -4162,6 +4876,7 @@ PARTS = {
     "review": check_ui_review,
     "grades": check_past_grades,
     "records": check_student_records,
+    "plans": check_plans,
     "chat": check_claude_chat,
     "polish": check_polish,
     "single": part_single_file,
