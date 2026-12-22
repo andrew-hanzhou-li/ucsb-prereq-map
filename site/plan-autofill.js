@@ -830,7 +830,11 @@ function moveSelected(step) {
     plan.years += 1;
   }
   const target = planSlots()[index].id;
-  if (elective) elective.slot = target; else plan.placed[planSelected] = target;
+  if (elective) elective.slot = target;
+  else {
+    plan.placed[planSelected] = target;
+    delete (plan.auto || {})[planSelected];     // (the student's choice now, as in moveTo)
+  }
   planChanged();
 }
 

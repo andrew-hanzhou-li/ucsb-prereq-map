@@ -3412,6 +3412,7 @@ def check_plans(p):
     check_plans_bad_quarters(page)
     check_plans_summer_off(page)
     check_plans_summer_courses(page)
+    check_plans_moved_by_hand(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3658,6 +3659,22 @@ def check_plans_summer_courses(page):
     open_empty_plan(page, "ucsb", "computer-science-bs")
     got = page.evaluate(in_summer)
     check("plans: at UCSB, whose lists leave summer out, summer quarters are still used", got[0] > 0, got)
+
+
+def check_plans_moved_by_hand(page):
+    """A course moved with "earlier" or "later" is the student's choice, as with "Move to": Auto-fill leaves it there."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("autoFill(true); plan.years = 5; planChanged()")
+    page.click('#plan-grid [data-plan-show="ECON 140A"]')
+    before = page.evaluate("plan.placed['ECON 140A']")
+    for _ in range(20):
+        if page.evaluate("plan.placed['ECON 140A']") == "5-F":
+            break
+        page.click("#panel-body [data-plan-move='1']")
+    page.evaluate("autoFill(true)")
+    got = page.evaluate("plan.placed['ECON 140A']")
+    check("plans: Auto-fill leaves a course moved with 'later' where it is", before != "5-F" and got == "5-F", [before, got])
+
 
 
 def check_claude_chat(p):
