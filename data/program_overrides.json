@@ -10,6 +10,18 @@
      ],
      "why": "Area D's note says \"ECON 191AA-ZZ\": any lettered ECON 191 topic counts. These are the two in the current catalog."
     }
+   },
+   "exclude": {
+    "courses": [
+     "ECON 199RA"
+    ],
+    "why": "\"Economics 199RA does not count towards the UD major.\""
+   },
+   "change": {
+    "VGj1frfe": {
+     "node": {"items": [{"items_of": "VGj1frfe"}, {"courses_of": ["pngKx5Ir"]}]},
+     "why": "\"One additional UD Economics elective course from Area D (above) or from the following\". The catalog stores only the courses listed there."
+    }
    }
   },
   "BSCMPEN": {
@@ -59,6 +71,12 @@
      "PSTAT 193"
     ],
     "why": "Area B's note: \"These courses will NOT apply to the major: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   },
+   "change": {
+    "su5zPStZ": {
+     "node": {"items": [{"items_of": "su5zPStZ"}, {"courses_of": ["UL4xmu5p"]}]},
+     "why": "\"Or additional Upper Division Statistics Courses from the same list of courses in Area C\". The catalog stores only the other courses. (This is Area C; the statistics list is Area B's.)"
+    }
    }
   },
   "BSSTSDS": {
@@ -72,6 +90,12 @@
      "PSTAT 193"
     ],
     "why": "Area C's note: \"These courses will NOT apply to the major: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   },
+   "change": {
+    "OvP4tizc": {
+     "node": {"items": [{"items_of": "OvP4tizc"}, {"courses_of": ["Sox63ssM"]}]},
+     "why": "\"Or additional Upper Division Statistics Courses from the same list of courses in Area C\". The catalog stores only the other courses."
+    }
    }
   },
   "BAGEOGGEOGISCI": {
@@ -1438,6 +1462,35 @@
      },
      "note": "The catalog: electives to bring the total to 48 units. The rest of this section comes to 45 units, so this list needs 3.",
      "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
+    }
+   }
+  },
+  "BAECACC": {
+   "exclude": {
+    "courses": [
+     "ECON 199RA"
+    ],
+    "why": "\"Economics 199RA does not count towards the UD major.\""
+   }
+  },
+  "BAHSARTARCHENVO": {
+   "change": {
+    "auLPSkiB": {
+     "node": {"items": [{"items_of": "auLPSkiB"}, {"courses_of": ["u9JfrlKk"]}]},
+     "why": "\"Two additional courses from Area C above and/or from any UD Art History electives\". The catalog stores only the Art History list."
+    }
+   }
+  },
+  "IvcgpnZwqTTIFhwhaa4l": {
+   "change": {
+    "ODHfseUx": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "items": [{"courses_of": ["zPkw6HFc", "WxdiJT8i"]}],
+      "limits": [{"least": 3, "codes": [{"courses_of": ["zPkw6HFc"]}]}]
+     },
+     "why": "\"20 UD units from the following courses, taken from at least 3 different departments, and at least 3 courses taken from Area A (Humanities courses)\". The catalog stores three courses from Area A and one from Area B: 16 units. The three departments can't be checked here."
     }
    }
   }

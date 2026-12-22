@@ -463,6 +463,8 @@ CORRECTED_RULES = [
     ("jewish-studies-minor", "B21p26BK", "choose 1"),
     ("spanish-ba", "q5plI2h7", "choose 4"),
     ("global-studies-ba", "vHBI6lCy", "choose 1"),
+    # Lists that lacked courses the catalog's words allow.
+    ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3)"),
 ]
 
 # Courses a program's notes say don't count.
@@ -481,12 +483,18 @@ RULED_OUT = {
     "zoology-bs": ["EEMB 184"],
     "history-ba": ["HIST 174Q", "HIST 196SJ"],
     "history-minor": ["HIST 174Q", "HIST 196SJ"],
+    "economics-ba": ["ECON 199RA"],
+    "economics-and-accounting-ba": ["ECON 199RA"],
 }
 
 # Courses that a list lacked though its words allow them: program, rule, one of them.
 ADDED = [
     ("electrical-engineering-bs", "GttsdMau", "ECE 194C"),
     ("actuarial-science-bs", "hNCaHO5F", "PSTAT 115"),
+    ("economics-ba", "VGj1frfe", "ECON 100C"),
+    ("statistics-and-data-science-bs", "OvP4tizc", "PSTAT 100"),
+    ("statistics-and-data-science-ba", "su5zPStZ", "PSTAT 100"),
+    ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
 ]
 
 
