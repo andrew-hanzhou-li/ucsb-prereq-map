@@ -272,7 +272,7 @@ python3 pipeline/build_graph.py --campus ucm
 - A list item that is a choice of series ("PHYSICS 3A-3C or 7C-7E") is filled like a list; H-numbered courses count as honors (`isHonors()`).
 - `prerequisiteOrder()` places the longest chain first (`chainAfter()`, over the whole map), leaving out mutual corequisite pairs.
 - An "at least" limit plans first the courses that fit earliest.
-- `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go.
+- `pullLateCourses()`: a course past the regular years moves back when a course in an earlier quarter of its season can move later; its prerequisites are pulled back first, up to four deep. Elective slots past the regular years move into them, and empty years go. Nothing moves into a quarter up to the last graded course (`firstOpenIndex()`).
 - `metAt()`: an option of a "one of" that is planned or done counts over a retired option beside it (narrower than the reverted 8b change).
 - Auto-fill's missing-prerequisite step adds a required course's outright prerequisites even when they were skipped options of a list (DANCE 163 for DANCE 164).
 - **Check:** sweeps `sweep_s20_*` against `sweep_s17_*`: no new short, flagged or late major on any campus; late down at UCLA (2 to 1), Berkeley (3 to 1), Davis (1 to 0), Riverside (11 to 9); flagged down at UCSD (9 to 8), UCLA (6 to 4).

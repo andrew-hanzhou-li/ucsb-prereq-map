@@ -3405,6 +3405,7 @@ def check_plans(p):
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_plans_right_list(page)
     check_plans_limits(page)
+    check_plans_past_quarters(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3484,6 +3485,22 @@ def check_plans_limits(page):
     check("plans: a course cross-listed inside the major isn't an outside one (Merced Cognitive Science)", got == ["4/4"], got)
     got = requirement_counts(page, ["s6"], ["PHIL 102", "PHIL 101", "COGS 123", "COGS 140"])
     check("plans: and of two Philosophy courses, one counts", got == ["3/4"], got)
+
+
+def check_plans_past_quarters(page):
+    """A student who is behind finishes later: Auto-fill's last step, which
+    brings year-5 courses back, doesn't use quarters that are over."""
+    open_empty_plan(page, "ucsb", "mechanical-engineering-bs")
+    got = page.evaluate("""() => {
+      const took = { "MATH 3A": "2-F", "MATH 3B": "2-F", "PHYS 7A": "2-F", "CHEM 1A": "2-F", "ENGR 3": "2-F", "ME 10": "2-S", "CHEM 1B": "2-S" };
+      for (const code in took) { plan.placed[code] = took[code]; plan.grades[code] = "B"; }
+      doneChanged();
+      autoFill(true);
+      const over = slot => slotIndex(slot) <= slotIndex("2-S");
+      return [Object.keys(plan.placed).filter(c => !took[c] && over(plan.placed[c])),
+              plan.electives.filter(e => over(e.slot)).length, everyRequirementPlanned()];
+    }""")
+    check("plans: Auto-fill puts nothing in quarters that are over, and still plans everything", got == [[], 0, True], got)
 
 
 def check_claude_chat(p):

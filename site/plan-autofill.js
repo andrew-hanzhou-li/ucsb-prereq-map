@@ -612,7 +612,8 @@ function chainAfter(code) {
   (Irvine's CHEM 145A waits on CHEM 132A-C, which wait on CHEM 5). A move
   is kept only if no course's prerequisites stop being met. Elective slots
   past the regular years then move to a regular quarter with room, and
-  empty years go.
+  empty years go. Quarters already over (firstOpenIndex, planner.js) get
+  nothing: a student who is behind finishes later.
 */
 function pullLateCourses() {
   const regularYears = plan.firstYear === 3 ? 2 : 4;
@@ -620,7 +621,8 @@ function pullLateCourses() {
   const yearOf = slot => Number(slot.split("-")[0]);
   const auto = plan.auto || {};
   const flagged = () => Object.keys(plan.placed).filter(c => missingPrereqs(c).length).sort().join("|");
-  const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U");
+  const open = firstOpenIndex();
+  const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U" && slotIndex(s.id) >= open);
   const movable = c => auto[c] && !isDone(c) && !concurrentPartners(c).length;
   const fits = (code, slot) => offeredInSlot(code, slot) && slot.year >= placementYear(code) &&
     quarterUnits(slot.id, code) + unitsOf(code) <= plan.cap && metAt(courseInfo(code).requires, slotIndex(slot.id), code, true);
@@ -699,8 +701,8 @@ function pullLateCourses() {
   for (const entry of plan.electives || []) {
     if (yearOf(entry.slot) <= lastRegular || entry.repeat) continue;
     let best = null;
-    for (const slot of planSlots()) {
-      if (slot.year > lastRegular || slot.q === "U" || slot.year < Math.min(3, lastRegular)) continue;
+    for (const slot of regular) {
+      if (slot.year < Math.min(3, lastRegular)) continue;
       const used = quarterUnits(slot.id);
       if (used + slotUnits(entry) <= plan.cap && (best === null || used < quarterUnits(best.id))) best = slot;
     }
