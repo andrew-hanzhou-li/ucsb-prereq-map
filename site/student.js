@@ -226,7 +226,10 @@ window.addEventListener("storage", function (event) {
     plan = loadPlan();
     rememberPlan();
   }
-  if (changed(CREDIT_KEY)) credit = loadCredit();
+  if (changed(CREDIT_KEY)) {
+    credit = loadCredit();
+    if (creditTable) moveRenamedExams();     // (saved by a tab that still has the old names)
+  }
   if (changed(SAVE_KEY)) taken = loadTaken();
   creditCache = null;
   doneChanged();

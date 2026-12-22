@@ -32,13 +32,13 @@ All nine catalogs are the 2026-27 editions. For eight campuses, the score comes 
 
 - **Map:** courses sit in numbered steps, so a course's prerequisites are always in an earlier step. Point at a course to see what it needs in red and what it unlocks in blue. Every course links to its entry in the official catalog.
 - **Plan:** a term grid with Auto-fill, Undo and Move to. A course whose prerequisites aren't done before its term gets a "needs" note. A plan can combine a major with a minor or a second major.
-- **Credit:** each campus's AP chart, plus college credit and courses you've already taken.
+- **Credit:** each campus's AP chart, plus college credit and courses you've already taken. An exam that can stand for one of several courses counts as one.
 - **Transcripts:** a reader for each campus's student portal (GOLD, TritonLink, MyUCLA, CalCentral and the others). It reads the transcript in your browser and shows every row for you to check before anything is applied.
 - **Transfer view:** two community college years before the UC years, the program's lower-division courses, and links to ASSIST.
 - **General education:** GE rules and progress at Santa Barbara, Santa Cruz, Irvine and Davis.
 - **Past grades:** average GPA and letter grades for each course and instructor at Santa Barbara and Irvine, from public grade data.
 - **Explore:** units left to graduate, what you can take next term, the courses that would push back graduation if you delayed them, programs you're close to finishing, and the same major at the other UCs.
-- **Grades and GPA:** a GPA calculator that also gives the grades you'd need to reach a goal GPA.
+- **Grades and GPA:** a GPA calculator that also gives the grades you'd need to reach a goal GPA. Community college grades are left out, because they aren't part of a UC GPA. A course you failed stays in its term, and its requirement stays open.
 - **Sharing and offline use:** a plan fits in a short share link. The site installs as an app and works offline, and UCSB also has a one-file copy.
 - **Saved programs:** the heart beside a program's name saves it, and the front page lists your saved programs.
 - **Access:** keyboard and screen reader support throughout, a skip link, <kbd>/</kbd> to jump to search, 44px touch areas on phones, and no motion when your device asks for less.
