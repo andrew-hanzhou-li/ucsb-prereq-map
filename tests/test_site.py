@@ -3706,6 +3706,9 @@ def check_plans_links(page):
     bad = '{"f":1,"y":4,"s":2026,"p":{"ZZ 1":"1-F","ZZ 2":"1-F"},"i":{"ZZ 1":["<img src=x onerror=window.hurt=1>","4"],"ZZ 2":["T","<b>"]}}'
     page.evaluate("text => { plan = Object.assign(emptyPlan(), planFromData(JSON.parse(text))); planChanged(); showPlanCourse('ZZ 1'); }", bad)
     got = page.evaluate("[document.querySelectorAll('img[src=x]').length, window.hurt || 0, Object.keys(plan.info)]")
+    slots = '{"f":1,"y":4,"s":2026,"p":{},"e":[["s1","1-F","","sociology-ba",["s1"]],["s1","1-W","","sociology-ba","s1.0"]]}'
+    here = page.evaluate("text => planFromData(JSON.parse(text)).electives.map(e => [e.program || '', e.at || ''])", slots)
+    check("plans: a slot's position in a link must be text", here == [["", ""], ["sociology-ba", "s1.0"]], here)
     check("plans: a title from a link is shown as text, and units that aren't a number are dropped", got == [0, 0, ["ZZ 1"]], got)
 
 

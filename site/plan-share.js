@@ -119,7 +119,7 @@ function planFromData(data) {
     // slot's program and the position inside it, slotKey.)
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
                                                      typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {},
-                                                     typeof e[3] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
+                                                     typeof e[3] === "string" && typeof e[4] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
   });
 }
 
