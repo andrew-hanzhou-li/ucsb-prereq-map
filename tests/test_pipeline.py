@@ -6,8 +6,9 @@ test_pipeline.py: checks for the smaller pipeline scripts, on made-up data.
 - build_majors.py: the catalog's rule types become our five requirement
   types, and hand corrections (program_overrides.json) are applied.
 - fetch.py: catalog records become the flat shape in raw_courses.json.
-- build_credit.py: "PSTAT 5AA-ZZ" expands to the current courses, and an
-  exam with two rows for one score is found.
+- build_credit.py: "PSTAT 5AA-ZZ" expands to the current courses, an exam
+  with two rows for one score is found, and so is an alternative ("one of")
+  that isn't one of the exam's courses.
 - campuses/ucla/build_ap.py: two AP exams under one short name are split.
 
 Nothing here reads data/ or the network.
@@ -247,6 +248,15 @@ def test_build_credit():
     two = [{"name": "US", "rows": [{"scores": [3, 4, 5]}, {"scores": [5]}]}, {"name": "Biology", "rows": [{"scores": [3]}, {"scores": [4, 5]}]}]
     check("repeated_scores: two rows of one exam for the same score", build_credit.repeated_scores(two) == ["US: score 5"],
           build_credit.repeated_scores(two))
+
+    choice = ["COMM 87", "PSTAT 5AA-ZZ", ["MATH 2A", "MATH 2B"]]
+    got = build_credit.expand_choice(choice, current)
+    check("one_of: AA-ZZ is expanded there too, and a pair stays a pair",
+          got == ["COMM 87", "PSTAT 5AB", "PSTAT 5LS", ["MATH 2A", "MATH 2B"]], got)
+    row = {"equivalents": ["MATH 2A", "MATH 3A"], "one_of": [["MATH 2A", ["MATH 3A", "MATH 3B"]]]}
+    check("one_of: a course that isn't an equivalent is found", build_credit.not_equivalents(row) == ["MATH 3B"],
+          build_credit.not_equivalents(row))
+    check("one_of: a row without it is fine", build_credit.not_equivalents({"equivalents": ["MATH 2A"]}) == [])
 
 
 def test_ucla_ap_names():

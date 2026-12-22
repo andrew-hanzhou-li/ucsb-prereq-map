@@ -115,6 +115,12 @@
       "MATH 10A",
       "MATH 20A"
      ],
+     "one_of": [
+      [
+       "MATH 20A",
+       "MATH 10A"
+      ]
+     ],
      "note": "Counts as MATH 20A or MATH 10A"
     }
    ]
@@ -132,6 +138,15 @@
       "MATH 10B",
       "MATH 20A"
      ],
+     "one_of": [
+      [
+       "MATH 20A",
+       [
+        "MATH 10A",
+        "MATH 10B"
+       ]
+      ]
+     ],
      "note": "Counts as MATH 20A, or MATH 10A and 10B"
     },
     {
@@ -145,6 +160,18 @@
       "MATH 10B",
       "MATH 20A",
       "MATH 20B"
+     ],
+     "one_of": [
+      [
+       [
+        "MATH 20A",
+        "MATH 20B"
+       ],
+       [
+        "MATH 10A",
+        "MATH 10B"
+       ]
+      ]
      ],
      "note": "Counts as MATH 20A and 20B, or MATH 10A and 10B; 8-unit maximum with Calculus AB"
     }
@@ -636,6 +663,12 @@
       "PHYS 1B",
       "PHYS 2B"
      ],
+     "one_of": [
+      [
+       "PHYS 1B",
+       "PHYS 2B"
+      ]
+     ],
      "note": "Counts as PHYS 1B or PHYS 2B; 8-unit maximum for all physics tests"
     }
    ]
@@ -662,6 +695,12 @@
      "equivalents": [
       "PHYS 1A",
       "PHYS 2A"
+     ],
+     "one_of": [
+      [
+       "PHYS 1A",
+       "PHYS 2A"
+      ]
      ],
      "note": "Counts as PHYS 1A or PHYS 2A; 8-unit maximum for all physics tests"
     }

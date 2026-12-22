@@ -142,11 +142,26 @@ function geCountedCourses() {
     .sort((a, b) => (isDone(b) - isDone(a)) || bySortKey(a, b));
   // (An online twin counts once: DANCEW 36 is DANCE 36.)
   const seen = new Set();
-  return codes.filter(code => {
+  return oncePerExam(codes.filter(code => {
     if ([onlineTwin(code), onlineBase(code)].some(t => t && seen.has(t))) return false;
     seen.add(code);
     return true;
-  });
+  }));
+}
+
+// Without the extra courses of an AP exam that counts as one of several
+// (student.js, examSpent). An option with more GE courses goes first: of
+// "11A, or 19A and 19B", the pair.
+function oncePerExam(codes) {
+  const choices = examChoices();
+  if (!choices.length) return codes;
+  const inOption = code => Math.max(0, ...choices.flat().filter(option => option.includes(code))
+                                                        .map(option => option.filter(c => codes.includes(c)).length));
+  const kept = [];
+  for (const code of codes.slice().sort((a, b) => inOption(b) - inOption(a))) {
+    if (!examSpent(code, kept, choices)) kept.push(code);
+  }
+  return codes.filter(code => kept.includes(code));
 }
 
 /*

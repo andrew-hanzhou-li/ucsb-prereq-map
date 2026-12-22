@@ -6,6 +6,7 @@
   "Each row: the scores that earn it, the units, and the UCSB courses the exam counts as ('equivalents').",
   "A code ending in 'AA-ZZ' means every current lettered version (PSTAT 5AA-ZZ -> PSTAT 5LS).",
   "Rows only for exams students entering now could have: Computer Science A before S18, Computer Science Principles S17-S18, and Physics B (last offered S14) are left out.",
+  "'one_of': the equivalents that are alternatives, so the exam counts as one of each list. From the catalog's own course comments: MATH 2A and 34A are 'not open for credit to students who have completed Math 3A', WRIT 2E to those who completed WRIT 2, COMM 87 to those who completed PSTAT 5AA-ZZ or PSY 5, MCDB 20 to those who completed EEMB 22, and so on.",
   "Scores of 1 or 2 earn no credit."
  ],
  "exams": [
@@ -13,9 +14,9 @@
   {"name": "3-D Art and Design", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": []}]},
   {"name": "African American Studies", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": []}]},
   {"name": "Art History", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["ARTHI 1"]}]},
-  {"name": "Biology", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["EEMB 22", "MCDB 20"]}]},
-  {"name": "Calculus AB (or the AB subscore of BC)", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["MATH 2A", "MATH 3A", "MATH 34A"]}]},
-  {"name": "Calculus BC", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B", "MATH 34A", "MATH 34B"]}]},
+  {"name": "Biology", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["EEMB 22", "MCDB 20"], "one_of": [["EEMB 22", "MCDB 20"]]}]},
+  {"name": "Calculus AB (or the AB subscore of BC)", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["MATH 2A", "MATH 3A", "MATH 34A"], "one_of": [["MATH 2A", "MATH 3A", "MATH 34A"]]}]},
+  {"name": "Calculus BC", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B", "MATH 34A", "MATH 34B"], "one_of": [["MATH 2A", "MATH 3A", "MATH 34A"], ["MATH 2B", "MATH 3B", "MATH 34B"]]}]},
   {"name": "Chemistry", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": []}]},
   {"name": "Chinese Language and Culture", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": [], "note": "See the department for level placement."}]},
   {"name": "Comparative Government and Politics", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": []}]},
@@ -27,9 +28,9 @@
    {"scores": [4, 5], "units": 8, "equivalents": ["CMPSC 4"]}]},
   {"name": "Drawing", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": ["ART 18"]}]},
   {"name": "English Language or Literature and Composition", "rows": [
-   {"scores": [3], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E"]},
-   {"scores": [4], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E", "WRIT 2", "WRIT 2E", "WRIT 2LK"]},
-   {"scores": [5], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E", "WRIT 2", "WRIT 2E", "WRIT 2LK", "WRIT 50", "WRIT 50E"]}]},
+   {"scores": [3], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E"], "one_of": [["WRIT 1", "WRIT 1E"]]},
+   {"scores": [4], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E", "WRIT 2", "WRIT 2E", "WRIT 2LK"], "one_of": [["WRIT 1", "WRIT 1E"], ["WRIT 2", "WRIT 2E", "WRIT 2LK"]]},
+   {"scores": [5], "units": 8, "equivalents": ["WRIT 1", "WRIT 1E", "WRIT 2", "WRIT 2E", "WRIT 2LK", "WRIT 50", "WRIT 50E"], "one_of": [["WRIT 1", "WRIT 1E"], ["WRIT 2", "WRIT 2E", "WRIT 2LK"], ["WRIT 50", "WRIT 50E"]]}]},
   {"name": "Environmental Science", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["ENV S 2"]}]},
   {"name": "European History", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": []}]},
   {"name": "French Language and Culture", "rows": [
@@ -63,7 +64,7 @@
    {"scores": [3], "units": 8, "equivalents": ["SPAN 1", "SPAN 2", "SPAN 3", "SPAN 4"]},
    {"scores": [4], "units": 8, "equivalents": ["SPAN 1", "SPAN 2", "SPAN 3", "SPAN 4", "SPAN 5"]},
    {"scores": [5], "units": 8, "equivalents": ["SPAN 1", "SPAN 2", "SPAN 3", "SPAN 4", "SPAN 5", "SPAN 6"]}]},
-  {"name": "Statistics", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["COMM 87", "PSTAT 5AA-ZZ", "PSY 5"]}]},
+  {"name": "Statistics", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["COMM 87", "PSTAT 5AA-ZZ", "PSY 5"], "one_of": [["COMM 87", "PSTAT 5AA-ZZ", "PSY 5"]]}]},
   {"name": "United States Government and Politics", "rows": [{"scores": [3, 4, 5], "units": 4, "equivalents": ["POL S 12"]}]},
   {"name": "United States History", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": []}]},
   {"name": "World History: Modern", "rows": [{"scores": [3, 4, 5], "units": 8, "equivalents": []}]}

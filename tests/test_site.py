@@ -2812,6 +2812,7 @@ def check_student_records(p):
     check_records_failed_course(page)
     check_records_credit_box(page)
     check_records_ucla_exams(page)
+    check_records_one_exam_one_course(page)
     check_records_college_years(page)
     check_records_two_tabs(browser)
     check("records: no JavaScript errors", not page.errors, page.errors)
@@ -3015,6 +3016,52 @@ def check_records_ucla_exams(page):
     got = page.evaluate("[credit.ap, hasCredit('ECON 2'), JSON.parse(localStorage.getItem(CREDIT_KEY)).ap]")
     want = {"United States Government and Politics": 4, "Macroeconomics (taken May 2021 or after)": 5}
     check("records ucla: scores saved under the old names move to the exams they counted as", got == [want, True, want], got)
+
+
+def check_records_one_exam_one_course(page):
+    """An AP exam that counts as one of several courses is done for every
+    prerequisite, but counts once in the requirements and in GE."""
+    set_exams = "async ap => { credit = { ap: ap, transfer: [] }; creditChanged(); loadGe(); await geData.promise; planChanged(); }"
+    ge_have = "key => geProgress(geSystem())[key].have"
+    section = """name => withAllocation(() => { const i = graph.major.sections.findIndex(s => s.name.includes(name));
+                 const p = progress(graph.major.sections[i].requirement, 's' + i); return [p.have, p.need]; })"""
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate(set_exams, {"Calculus AB (or the AB subscore of BC)": 5})
+    got = page.evaluate("['MATH 2A', 'MATH 3A', 'MATH 34A'].map(isDone)")
+    check("records exams: AP Calculus is done as 2A, 3A and 34A, for prerequisites", got == [True, True, True], got)
+    got = page.evaluate(ge_have, "C")
+    check("records exams: but it's one Area C course, not three", got == 1, got)
+    page.evaluate("taken.add('MATH 34A'); saveTaken(); doneChanged();")
+    got = page.evaluate(ge_have, "C")
+    check("records exams: a course the student also took counts as its own", got == 2, got)
+    page.evaluate("taken.clear(); saveTaken(); doneChanged();")
+
+    open_empty_plan(page, "uci", "economics-b-a")
+    page.evaluate(set_exams, {"Microeconomics": 5})
+    got = page.evaluate(ge_have, "III")
+    check("records exams: Irvine's Microeconomics is one GE III course (ECON 20A or MGMT 4A)", got == 1, got)
+
+    open_empty_plan(page, "ucm", "data-science-and-analytics-b-a")
+    page.evaluate(set_exams, {"Calculus AB": 4})
+    got = page.evaluate(section, "")
+    listed = page.evaluate("planEl.reqs.textContent.split('same AP exam: counted once').length - 1")
+    check("records exams: Merced's Calculus AB fills one place of 'Mathematics Requirement', and the list says why",
+          got[0] == 1 and listed > 0, (got, listed))
+    page.evaluate(AUTO_FILL)
+    check("records exams: Auto-fill plans the other one", page.evaluate("everyRequirementPlanned()"))
+
+    # Davis: Calculus BC is 017A, or 021A and 021B. The major needs one of 017A/021A, then one of 017B/021B.
+    open_empty_plan(page, "ucd", "mathematical-scientific-computation-bs")
+    page.evaluate(set_exams, {"Calculus BC": 5})
+    got = page.evaluate("[...allocateCourses().somewhere].sort()")
+    check("records exams: a pair from one exam counts as both, where that fills more", got == ["MAT 021A", "MAT 021B"], got)
+
+    # San Diego: Calculus BC is 10A and 10B: "one mathematics course", and "one additional formal skills course".
+    open_empty_plan(page, "ucsd", "experimental-psychology-bs")
+    page.evaluate(set_exams, {"Calculus BC": 5})
+    got = page.evaluate(section, "Lower-Division")
+    check("records exams: and each of the pair can meet its own requirement", got[0] == 2, got)
 
 
 def check_records_college_years(page):

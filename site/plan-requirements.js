@@ -34,12 +34,29 @@
     - a list takes only as many courses as it needs, leaving the rest free.
   Each program of a double major is counted on its own: a course may count
   toward both majors.
+  An AP exam that counts as one of several courses counts once too: when
+  MATH 2A counts, the same exam's MATH 3A doesn't (examSpent, student.js).
   The result maps a course's place in the tree ("s1.3.0") to true, and a
   units list's place to the courses it took.
 */
 let activeAllocation = null;    // set while drawing, so it's worked out once
 
+// Davis's Calculus BC counts as MAT 017A, or as 021A and 021B. Where the
+// first course listed (017A) shuts out a pair that fills more places, count
+// the pair instead: it's what the student would choose.
 function allocateCourses() {
+  let best = allocateWith([]);
+  if (!best.sameExam.size) return best;
+  const filled = counted => Object.values(counted).flat().length;
+  for (const pair of examChoices().flat().filter(option => option.length > 1)) {
+    const other = allocateWith(pair);
+    if (filled(other) > filled(best)) best = other;
+  }
+  return best;
+}
+
+// (`first`: courses a list counts before its others.)
+function allocateWith(first) {
   const sectionsByProgram = {};
   const labels = (graph.major.programs || []).map(p => p.label);
   graph.major.sections.forEach(function (section, i) {
@@ -49,6 +66,9 @@ function allocateCourses() {
   const counted = {};
   const countedSomewhere = new Set();
   Object.defineProperty(counted, "somewhere", { value: countedSomewhere });   // every course counted anywhere
+  const choices = examChoices();
+  const sameExam = new Set();
+  Object.defineProperty(counted, "sameExam", { value: sameExam });   // left out: another course of its AP exam counts
   for (const sections of Object.values(sectionsByProgram)) {
     const groups = [];
     const oneOf = new Set();      // places of "one of" choices: their options never meet
@@ -107,6 +127,9 @@ function allocateCourses() {
       return i < x.length && i < y.length && oneOf.has(x.slice(0, i).join("."));
     }
     const outrightAt = new Set();
+    const places = [];      // [course, place] of everything counted, for the exams
+    const spent = option => choices.length > 0 &&
+      examSpent(option.code, places.filter(([, place]) => !apart(place, option.key)).map(([code]) => code), choices);
     const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
       apart(other, key) || (outright && outrightAt.has(other)));
     // Each list's count so far, and how many of each limit's courses it has.
@@ -137,6 +160,8 @@ function allocateCourses() {
       if (full(group)) return false;
       if (!countsInPlan(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
       if (!allowed(group, option)) return false;
+      if (spent(option)) { sameExam.add(option.code); return false; }
+      places.push([option.code, option.key]);
       (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
       st.units += unitsOf(option.code);
       if (group.outright) outrightAt.add(option.key);
@@ -166,12 +191,30 @@ function allocateCourses() {
         }
       });
     }
+    // Is another option of a "one of" above this place complete already?
+    // Then a second course of an exam waits: San Diego's Calculus BC is 10A
+    // and 10B, and once 10A is "one mathematics course", 10B can be the "one
+    // additional course" of the next list.
+    const complete = function (branch) {
+      const inside = groups.filter(g => g.key === branch || g.key.startsWith(branch + "."));
+      return inside.length > 0 && inside.every(full);
+    };
+    const metByAnother = key => [...oneOf].some(function (place) {
+      const depth = place.split(".").length + 1;
+      const branches = new Set(groups.filter(g => g.key.startsWith(place + ".")).map(g => g.key.split(".").slice(0, depth).join(".")));
+      return key.startsWith(place + ".") && [...branches].some(b => apart(b, key) && complete(b));
+    });
+    const fromExam = new Set(choices.flat(2));
+    const waiting = [];
+    const isFirst = option => first.includes(option.code) ? 1 : 0;
     for (const group of groups) {
-      for (const option of group.options) {
+      for (const option of group.options.slice().sort((a, b) => isFirst(b) - isFirst(a))) {
         if (full(group)) break;
-        take(group, option);
+        if (fromExam.has(option.code) && metByAnother(option.key)) waiting.push([group, option]);
+        else take(group, option);
       }
     }
+    waiting.forEach(([group, option]) => take(group, option));
   }
   return counted;
 }
@@ -315,8 +358,10 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
       (activeAllocation[parts.slice(0, i).join(".")] || []).includes?.(node.code));
     const elsewhere = activeAllocation && !activeAllocation[key] && !inUnitsAbove &&
                       activeAllocation.somewhere.has(node.code);
+    const sameExam = activeAllocation && !activeAllocation[key] && !inUnitsAbove && activeAllocation.sameExam.has(node.code);
     return "<li>" + requirementCourse(node.code) +
-           (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>' : "") + "</li>";
+           (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>'
+            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + "</li>";
   }
   const p = progress(node, key);
   let rule = "";

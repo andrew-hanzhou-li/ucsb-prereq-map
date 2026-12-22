@@ -24,6 +24,19 @@ the courses that exist now (PSTAT 5LS).
 One exam can't have two rows for the same score: the site uses the first
 row with the score (apRow, site/student.js), so the other would never count.
 That happens when two exams end up under one name, so it stops the script.
+
+`equivalents` lists every course a row names, because each one is done as
+far as prerequisites go. Where the exam counts as only one of them, the row
+also has `one_of`, so that one exam isn't counted as three courses in a
+requirement or in GE (examSpent, site/student.js):
+
+    "one_of": [["MATH 2A", "MATH 3A", "MATH 34A"]]          one of the three
+    "one_of": [[["MATH 11A", "MATH 11B"], ["MATH 19A", "MATH 19B"]]]
+                                                            one pair or the other
+
+A row can have several such lists (2A or 3A, and 2B or 3B). Equivalents in
+none of them all count. Only what a chart or a catalog says goes in here;
+the script stops if a list names a course that isn't an equivalent.
 """
 
 import json
@@ -49,6 +62,24 @@ def repeated_scores(exams):
     return repeated
 
 
+def expand_all(codes, current):
+    return [c for code in codes for c in expand(code, current)]
+
+
+def expand_choice(choice, current):
+    """One list of a row's `one_of`, expanded. An option is a course, or a list of courses that go together."""
+    options = []
+    for option in choice:
+        options += [expand_all(option, current)] if isinstance(option, list) else expand(option, current)
+    return options
+
+
+def not_equivalents(row):
+    """The courses a row's `one_of` names that aren't among its equivalents."""
+    named = [c for choice in row.get("one_of", []) for option in choice for c in (option if isinstance(option, list) else [option])]
+    return sorted(set(named) - set(row["equivalents"]))
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     campus = sys.argv[sys.argv.index("--campus") + 1] if "--campus" in sys.argv[:-1] else "ucsb"
@@ -67,7 +98,11 @@ def main():
     missing = set()
     for exam in table["exams"]:
         for row in exam["rows"]:
-            row["equivalents"] = [c for code in row["equivalents"] for c in expand(code, current)]
+            row["equivalents"] = expand_all(row["equivalents"], current)
+            if "one_of" in row:
+                row["one_of"] = [expand_choice(choice, current) for choice in row["one_of"]]
+            if not_equivalents(row):
+                sys.exit("%s: one_of names courses that aren't equivalents: %s" % (exam["name"], ", ".join(not_equivalents(row))))
             missing.update(c for c in row["equivalents"] if c not in current)
 
     # Every subject code in the catalog ("ECE", "CMPSC", "ENV S"), so the

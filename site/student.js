@@ -73,6 +73,34 @@ function creditSources() {
   return sources;
 }
 
+/*
+  An exam that counts as "MATH 2A, 3A or 34A" is one course, not three: all
+  three are done for a prerequisite, but only one can count toward the
+  requirements or toward GE. The chart's rows say which courses are such
+  alternatives (`one_of`, described in pipeline/build_credit.py):
+    examChoices()   those lists, for the student's exams; each is a list of
+                    options, and an option is the courses that go together
+                    ([["MATH 11A", "MATH 11B"], ["MATH 19A", "MATH 19B"]])
+    examSpent()     is this course only an exam's, with another option of
+                    the exam already among the `counted` courses?
+*/
+function examChoices() {
+  const rows = Object.keys(credit.ap).map(exam => apRow(exam, credit.ap[exam])).filter(Boolean);
+  return rows.flatMap(row => row.one_of || []).map(options => options.map(option => [].concat(option)));
+}
+
+function examSpent(code, counted, choices) {
+  // (Also done or planned as a course of its own: then it doesn't need the exam.)
+  const ownCourse = taken.has(code) || credit.transfer.includes(code) ||
+                    (plan.placed[code] && !["F", "NP"].includes(plan.grades[code]));
+  if (ownCourse) return false;
+  return choices.some(function (options) {
+    if (!options.some(option => option.includes(code))) return false;
+    const together = counted.filter(c => options.some(option => option.includes(c))).concat(code);
+    return !options.some(option => together.every(c => option.includes(c)));
+  });
+}
+
 // Exams that got their full name on the chart (`was` is the old one: UCLA's
 // "US" is United States History or Government): move a score saved under
 // the old name to the new one. Called when the chart has loaded (app.js).
