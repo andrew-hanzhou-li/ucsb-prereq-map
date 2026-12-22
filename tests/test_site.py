@@ -3423,6 +3423,7 @@ def check_plans(p):
     check_plans_tracks(page)
     check_plans_count_tries(page)
     check_plans_early_years(page)
+    check_plans_lab_marks(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3940,6 +3941,14 @@ def check_plans_early_years(page):
       return [p.placed, p.electives[0].slot, p.startYear, p.years]; }""")
     check("plans: a saved plan with graded courses before its first year starts that much earlier",
           got == [{"MATH 2A": "1-F", "ECON 1": "2-W", "ECON 2": "3-F"}, "4-S", 2024, 6], got)
+
+
+def check_plans_lab_marks(page):
+    """A lab that Auto-fill places with its lecture is Auto-fill's too, so it can move and be removed like the lecture."""
+    open_empty_plan(page, "ucm", "bioengineering-b-s")
+    got = page.evaluate("""() => { moveTo("BIO 108", "2-S"); moveTo("BIOE 108", "2-S"); autoFill(true);
+      return [Object.keys(plan.placed).filter(code => !plan.auto[code]).sort(), missingPrereqs("BIO 012L")]; }""")
+    check("plans: Auto-fill marks the lab it places with a lecture as its own (Merced Bioengineering)", got == [["BIO 108", "BIOE 108"], []], got)
 
 
 def check_claude_chat(p):

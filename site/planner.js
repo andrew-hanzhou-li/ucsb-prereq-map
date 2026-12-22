@@ -574,6 +574,7 @@ function placeCourse(code) {
   [code].concat(partners).forEach(c => {
     plan.placed[c] = slot;
     delete (plan.auto || {})[c];           // auto-fill marks its own afterwards
+    if (autoFilling && c !== code) (plan.auto = plan.auto || {})[c] = true;     // (but knows of no lab placed with it)
     const info = courseInfo(c);
     plan.info = plan.info || {};
     plan.info[c] = { title: info.title, units: info.units, offered: info.offered };
