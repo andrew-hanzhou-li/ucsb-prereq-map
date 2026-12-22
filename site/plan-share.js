@@ -264,7 +264,9 @@ planEl.area.addEventListener("click", function (event) {
       say("Year " + last + " has courses in it; move them first.");
       return;
     }
-    plan.years = Math.min(MAX_YEARS - plan.firstYear + 1, Math.max(1, plan.years + change));
+    // (A plan that is longer already, because its last summer was turned off, keeps its years.)
+    const most = Math.max(plan.years, MAX_YEARS - plan.firstYear + 1);
+    plan.years = Math.min(most, Math.max(1, plan.years + change));
     planChanged();
   }
 });

@@ -3426,6 +3426,7 @@ def check_plans(p):
     check_plans_lab_marks(page)
     check_plans_added(page)
     check_plans_link_units(page)
+    check_plans_add_year(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3986,6 +3987,16 @@ def check_plans_link_units(page):
       await openPlan(link); return [plan.placed, plan.units, unitsOf("ECON 1"), unitsOf("ECON 2") === usual]; }""")
     check("plans: a link's units don't replace those of courses the reader has a grade in",
           got == [{"ECON 5": "1-W"}, {"ECON 1": 4, "ECON 5": 3}, 4, True], got)
+
+
+def check_plans_add_year(page):
+    """"Add a year" never takes one away."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("""() => { plan.years = 8; plan.summer = true; moveTo("ECON 2", "8-U");
+      planEl.summer.checked = false; planEl.summer.dispatchEvent(new Event("change")); }""")
+    page.locator("#plan-area [data-plan-years='1']").first.dispatch_event("click")
+    got = [page.evaluate("[plan.years, plan.placed['ECON 2']]"), page.locator('#plan-grid [data-plan-show="ECON 2"]').count()]
+    check("plans: 'add a year' keeps a ninth year that has a course in it", got == [[9, "9-F"], 1], got)
 
 
 def check_claude_chat(p):
