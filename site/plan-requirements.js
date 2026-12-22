@@ -335,7 +335,7 @@ function fillGroups(lists, first, kept) {
   const slotsIn = new Map(groups.map(g => [g, slotsOf(g.key)]));
   const unitsIn = slots => slots.reduce((sum, e) => sum + slotUnits(e), 0);
   const state = new Map(groups.map(g => [g, { got: g.kind === "units" ? unitsIn(slotsIn.get(g)) : slotsIn.get(g).length,
-                                              units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0) }]));
+                                              units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: new Set() }]));
   // Is a course one of a limit's? (Merced's PHIL 110A is also COGS 110A, so
   // it can count as that one, and "at most one Philosophy course" leaves it out.)
   const inLimit = (limit, option) => limit.most !== undefined && option.names ? option.names.every(code => limit.codes.includes(code))
@@ -371,6 +371,7 @@ function fillGroups(lists, first, kept) {
     if (full(group)) return false;
     const courses = coursesOf(option);
     if (!courses.every(c => lists.planned.has(c.code) && (group.share || free(c.code, c.key, group.outright)))) return false;
+    if (courses.some(c => st.has.has(same(c.code)))) return false;      // (a shared list, too, counts a course once)
     if (option.place && Object.keys(counted).some(key => key.startsWith(option.place + "."))) return false;     // its place is filled
     if (!allowed(group, option)) return false;
     const left = courses.filter(spent);
@@ -380,6 +381,7 @@ function fillGroups(lists, first, kept) {
     st.units += totalUnits(courses.map(c => c.code));
     if (group.outright) outrightAt.add(option.key);
     for (const c of courses) {
+      st.has.add(same(c.code));
       if (!group.share) (usedAt[same(c.code)] = usedAt[same(c.code)] || []).push(c.key);
       countedSomewhere.add(c.code);
     }

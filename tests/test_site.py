@@ -3419,6 +3419,7 @@ def check_plans(p):
     check_plans_exam_counts_once(page)
     check_plans_transcript_order(page)
     check_plans_one_of(page)
+    check_plans_counts_once(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3882,6 +3883,21 @@ def check_plans_one_of(page):
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
     got = planned_of(page, focuses["monitoring"], ["SE 163", "SE 164"])
     check("plans: the focus the student started is the one planned", got == [["SE 167", "SE 168"], True], got)
+
+
+def check_plans_counts_once(page):
+    """A list whose courses may also count in another one ("may share") still counts each of its own once."""
+    open_empty_plan(page, "uci", "european-studies-b-a-specialization-in-italian-studies")
+    got = page.evaluate("""() => { plan.ge = { off: true }; autoFill(true); const whole = everyRequirementPlanned();
+      delete plan.placed["ITALIAN 150"]; planChanged(); return [whole, everyRequirementPlanned()]; }""")
+    check("plans: without one of its courses, a shared list is short (Irvine European Studies)", got == [True, False], got)
+
+    # 9 units of MECENG: one 3-unit course and one slot are 7.
+    open_empty_plan(page, "ucb", "mechanical-engineering-and-business-administration-bs")
+    got = page.evaluate("""() => { moveTo("MECENG 101", "1-F"); autoFill(true); const list = "s3.1.3";
+      return [everyRequirementPlanned(), allocateCourses()[list].filter(c => c === "MECENG 101").length,
+              totalUnits(allocateCourses()[list]) + slotsOf(list).reduce((sum, e) => sum + slotUnits(e), 0) >= nodeForKey(list).units]; }""")
+    check("plans: Auto-fill fills a shared list counted in units (Berkeley Mechanical Engineering and Business)", got == [True, 1, True], got)
 
 
 def check_claude_chat(p):
