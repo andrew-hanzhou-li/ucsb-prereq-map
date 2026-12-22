@@ -139,6 +139,17 @@ const PLAN_HISTORY_LIMIT = 50;
 let planHistory = [];
 let planSavedJson = JSON.stringify(plan);
 
+// Keep the version before this one for Undo. Returns the plan as text.
+function rememberPlan() {
+  const json = JSON.stringify(plan);
+  if (json !== planSavedJson) {
+    planHistory.push(planSavedJson);
+    if (planHistory.length > PLAN_HISTORY_LIMIT) planHistory.shift();
+    planSavedJson = json;
+  }
+  return json;
+}
+
 function loadPlan() {
   try {
     const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
@@ -152,15 +163,39 @@ function loadPlan() {
 function savePlan() {
   // Grades may have changed what counts as done (app.js).
   if (typeof doneChanged === "function") doneChanged();
-  const json = JSON.stringify(plan);
-  if (json !== planSavedJson) {
-    planHistory.push(planSavedJson);
-    if (planHistory.length > PLAN_HISTORY_LIMIT) planHistory.shift();
-    planSavedJson = json;
-  }
+  const json = rememberPlan();
   try {
     localStorage.setItem(PLAN_KEY, json);
   } catch (error) {
     // Storage unavailable: the plan still works until the page is closed.
   }
 }
+
+/*
+  The site open in two tabs: each has its own copy of the plan, the credit
+  and the courses taken, and saves the whole copy. The browser sends this
+  event to the other tabs when one of them saves; without taking the new
+  version over, this tab's next change would erase it. Nothing is saved
+  here, so two tabs can't answer each other forever. (The functions are in
+  later files, loaded by the time another tab saves.)
+*/
+window.addEventListener("storage", function (event) {
+  const changed = key => event.key === key || event.key === null;     // (null: everything was cleared)
+  if (!changed(PLAN_KEY) && !changed(CREDIT_KEY) && !changed(SAVE_KEY)) return;
+  if (changed(PLAN_KEY)) {
+    plan = loadPlan();
+    rememberPlan();
+  }
+  if (changed(CREDIT_KEY)) credit = loadCredit();
+  if (changed(SAVE_KEY)) taken = loadTaken();
+  creditCache = null;
+  doneChanged();
+  if (creditEl.box.open) fillCreditBox();
+  if (!graph) return;
+  draw();
+  refreshPlan();
+  drawTransfer();
+  if (currentView === "map") {
+    if (selected) showDetails(selected); else showMajorSummary();
+  }
+});
