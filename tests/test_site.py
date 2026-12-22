@@ -2065,7 +2065,99 @@ def part_map_and_plan(p):
     response = page.goto(SITE + "404.html")
     check("404 page loads", response.ok and page.inner_text("h2") == "Page not found")
     check("no JavaScript errors in sections 3-7", not page.errors, page.errors)
+    check_getting_around(browser)
     browser.close()
+
+
+def check_getting_around(browser):
+    """Loading and Back: the open program stays the one in the address, the
+    course panel comes back from the plan, "Clear all marks" and the Show boxes
+    redraw what they change, a failed load can be tried again, Esc works after
+    ticking "I've taken this course"."""
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    open_major(page, SITE, "economics-ba", "BAECON")
+
+    # Back while the next program is still loading (held back here).
+    held = []
+    page.route("**/data/ucsb/computer-engineering-bs.json", lambda route: held.append(route))
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_timeout(300)
+    page.go_back()
+    page.wait_for_timeout(300)
+    for route in held:
+        route.continue_()
+    page.wait_for_timeout(800)
+    check("Back while a program loads: the program in the address stays on screen",
+          held and page.evaluate("location.hash") == "#ucsb/economics-ba" and page.evaluate("graph.major.id") == "BAECON"
+          and "Economics" in page.inner_text("#chosen"), page.evaluate("[location.hash, graph.major.id]"))
+    page.unroute("**/data/ucsb/computer-engineering-bs.json")
+
+    # A course on the map, then the plan, a resized window, then Back.
+    page.goto("about:blank")
+    open_major(page, SITE, "economics-ba", "BAECON")
+    box(page, "ECON 10A").click()
+    page.click("#view-plan")
+    page.wait_for_function("currentView === 'plan'")
+    page.set_viewport_size({"width": 1200, "height": 800})
+    page.wait_for_timeout(300)
+    page.go_back()
+    page.wait_for_function("currentView === 'map'")
+    page.wait_for_timeout(300)
+    check("map, plan, Back: the panel shows the selected course again",
+          page.locator("#panel-body h2").first.inner_text() == "ECON 10A", page.inner_text("#panel-body")[:60])
+    drawn = page.evaluate("[...document.querySelectorAll('path.arrow')].map(a => a.getBoundingClientRect().height)")
+    check("map, plan, Back: its arrows are drawn between the boxes", drawn and max(drawn) > 40, drawn[:5])
+
+    # Clear all marks, in the plan and in the Transfer view.
+    page.evaluate("for (const code of ['ECON 1', 'ECON 2', 'ECON 10A']) toggleTaken(code)")
+    page.click("#view-plan")
+    page.wait_for_function("currentView === 'plan'")
+    before = page.evaluate("planEl.reqs.innerText")
+    page.click("#clear-taken")
+    cleared = page.evaluate("planEl.reqs.innerText")
+    panel = page.inner_text("#panel-body h2")
+    page.evaluate("refreshPlan()")
+    check("Clear all marks in the plan: the requirements are counted again",
+          cleared != before and cleared == page.evaluate("planEl.reqs.innerText"))
+    check("Clear all marks in the plan: the panel stays the plan's", panel == "Your plan", panel)
+    page.evaluate("for (const code of ['ECON 1', 'ECON 2']) toggleTaken(code)")
+    page.click("#view-transfer")
+    page.wait_for_function("currentView === 'transfer'")
+    before = page.inner_text("#transfer-area")
+    page.click("#clear-taken")
+    cleared = page.inner_text("#transfer-area")
+    check("Clear all marks in the Transfer view: its courses aren't taken any more", "✓ taken" in before and "✓ taken" not in cleared)
+
+    # A program that didn't load, tried again once the connection is back.
+    page.route("**/data/ucsb/computer-engineering-bs.json", lambda route: route.abort())
+    page.goto(SITE + "#ucsb/computer-engineering-bs")
+    page.wait_for_selector("#notice:not([hidden])")
+    check("a program that didn't load says so", "didn't load" in page.inner_text("#notice"))
+    page.unroute("**/data/ucsb/computer-engineering-bs.json")
+    again = page.locator("#notice button")
+    if again.count():
+        again.click()
+    page.wait_for_timeout(1000)
+    check("... and 'try again' loads it", page.evaluate("graph && graph.major.id") == "BSCMPEN" and not page.is_visible("#notice"))
+    if page.evaluate("!graph"):
+        open_major(page, SITE, "economics-ba", "BAECON")
+        open_major(page, SITE, "computer-engineering-bs", "BSCMPEN")
+
+    # The summary counts the courses the Show boxes add.
+    page.click("#show-outside")
+    outside = page.evaluate("[...shown].filter(code => !nodesById[code].in_major).length")
+    check("Show 'every outside course': the summary counts them",
+          "plus %d from other departments" % outside in page.inner_text("#panel-body"), (outside, page.inner_text("#panel-body")[:160]))
+    page.click("#show-outside")
+
+    # Esc right after ticking the box in the course's panel.
+    box(page, "ECE 10A").click()
+    page.click("#panel-body [data-taken]")
+    page.keyboard.press("Escape")
+    check("Esc after ticking 'I've taken this course' clears the selection", page.evaluate("selected") is None)
+    page.evaluate("clearTaken()")
+    check("getting around: no JavaScript errors", not page.errors, page.errors)
+    page.close()
 
 
 def part_phone(p):
