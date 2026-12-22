@@ -788,7 +788,9 @@ function lacksOnlyEachOther(code) {
   const ready = (c, concurrent) => readyBy(c, index, concurrent);
   const needsThis = c => plan.placed[c] && plannable(courseInfo(c).requires) &&
                          !canBeMet(courseInfo(c).requires, other => other !== code && inPlanOrDone(other));
-  return !canBeMet(requires, ready) && canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (!concurrent && needsThis(c)));
+  // (A lab that may be taken with its lecture, Riverside's CHEM 08LB, can still move to the lecture's term.)
+  if (canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (concurrent && needsThis(c)))) return false;
+  return canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (!concurrent && needsThis(c)));
 }
 
 function repairOrder() {
