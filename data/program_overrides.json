@@ -235,7 +235,39 @@
     "HnVLxtGz": {
      "node": {"type": "all"},
      "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    },
+    "p8YYntMc": {
+     "node": {
+      "items": [
+       {"items_of": "p8YYntMc"},
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 132A", "MATH 132B"]}, {"type": "all", "items": ["MATH 108C", "MATH 132A"]}]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 137A", "MATH 137B"]}, {"type": "all", "items": ["MATH 116", "MATH 137A"]}]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 147A", "MATH 147B"]}, {"type": "all", "items": ["MATH 145", "MATH 147A"]}]
+       }
+      ]
+     },
+     "why": "The note on the three sequences: \"Alternatives: Either 132A-B or 108C-132A; Either 137A-B or 116-137A; Either 147A-B or 145-147A\". The catalog's list leaves these sequences out."
+    },
+    "x46WIpe6": {
+     "node": {"limits": [{"least": 8, "units": true, "codes": [{"numbered": "MATH 100-199"}]}]},
+     "why": "\"40 UD units are required, at least 28 of which must be in Mathematics\". The other courses of this concentration give 20 units of Mathematics, so 8 more must be among the electives."
     }
+   },
+   "one_of_sections": {
+    "sections": ["UPPER-DIVISION MAJOR - CONCENTRATION I", "UPPER-DIVISION MAJOR - CONCENTRATION II: High School Teaching"],
+    "name": "UPPER-DIVISION MAJOR - one concentration",
+    "why": "The catalog lists Concentration I and Concentration II one after the other, each with the whole major's units (\"40 UD units are required\"). A student takes one."
    }
   },
   "BSAMATH": {
@@ -1492,6 +1524,65 @@
      },
      "why": "\"20 UD units from the following courses, taken from at least 3 different departments, and at least 3 courses taken from Area A (Humanities courses)\". The catalog stores three courses from Area A and one from Area B: 16 units. The three departments can't be checked here."
     }
+   }
+  },
+  "BAPHIL": {
+   "change": {
+    "HbTqU7UC": {
+     "node": {"optional": true},
+     "why": "\"Up to three lower-division courses in Philosophy\": they are allowed and not required. They count in the electives of either concentration."
+    },
+    "yQF5PNPt": {
+     "node": {
+      "items": [{"items_of": "yQF5PNPt"}, {"courses_of": ["HbTqU7UC"]}],
+      "limits": [{"most": 12, "units": true, "codes": [{"courses_of": ["HbTqU7UC"]}]}]
+     },
+     "why": "\"to bring total units in major to 48 (which must include at least 36 UD units)\": with the 28 upper-division units of A, B and C, 12 of these 20 may be the \"up to three lower-division courses\"."
+    },
+    "erjyJZSt": {
+     "node": {
+      "items": [{"items_of": "erjyJZSt"}, {"courses_of": ["HbTqU7UC"]}],
+      "limits": [{"most": 12, "units": true, "codes": [{"courses_of": ["HbTqU7UC"]}]}]
+     },
+     "why": "\"36 UD units are required (and at least 48 total units are required towards the major overall)\": with the 28 upper-division units of A to D, 12 of these 20 may be the \"up to three lower-division courses\"."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["Concentration I - Core Philosophy", "Concentration II - Ethics and Public Policy"],
+    "name": "Upper-Division Major - one concentration",
+    "why": "\"Students must follow the requirements of one of the two concentrations: Core Philosophy and Ethics and Public Policy.\" The catalog stores both."
+   }
+  },
+  "yhWlSEg2CDzz84k4AqlQ": {
+   "change": {
+    "hIhDmQ61": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "items": [{"courses_of": ["hIhDmQ61"]}],
+      "limits": [{"least": 1, "codes": [{"courses_of": ["Q7xHuo39"]}]}]
+     },
+     "why": "\"20 UD units are required, chosen from the following, with at least one course from area A\". The catalog stores two courses."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["OPTION I: LANGUAGE FOCUS", "OPTION II: HISTORY & CULTURE FOCUS"],
+    "name": "One option",
+    "why": "\"Students must choose either Option I or II.\" The catalog stores both."
+   }
+  },
+  "m3ZHQZLHiTKeKmI76gF3": {
+   "change": {
+    "DgAkqrt2": {
+     "node": {"notes": "", "type": "units", "units": 12},
+     "note": "The catalog: electives to bring the total to 20 units. The rest of this section comes to 8 units, so this list needs 12.",
+     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one course."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["UPPER-DIVISION - Plan 1 - Core Plan", "UPPER-DIVISION - Plan 2 - Thematic Plan"],
+    "name": "UPPER-DIVISION - one plan",
+    "why": "The minor has two plans, each with its own 20 units (\"20 UD units are required\"; \"20 UD units of English electives chosen around a central theme\"). A student takes one."
    }
   }
  }

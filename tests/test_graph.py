@@ -465,6 +465,12 @@ CORRECTED_RULES = [
     ("global-studies-ba", "vHBI6lCy", "choose 1"),
     # Lists that lacked courses the catalog's words allow.
     ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3)"),
+    # Mathematics BA, and minors with two options.
+    ("mathematics-ba", "x46WIpe6", "units 12 (least 8 units)"),
+    ("philosophy-ba", "yQF5PNPt", "units 20 (most 12 units)"),
+    ("philosophy-ba", "erjyJZSt", "units 20 (most 12 units)"),
+    ("iranian-studies-minor", "hIhDmQ61", "units 20 (least 1)"),
+    ("english-minor", "DgAkqrt2", "units 12"),
 ]
 
 # Courses a program's notes say don't count.
@@ -495,6 +501,15 @@ ADDED = [
     ("statistics-and-data-science-bs", "OvP4tizc", "PSTAT 100"),
     ("statistics-and-data-science-ba", "su5zPStZ", "PSTAT 100"),
     ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
+    ("mathematics-ba", "p8YYntMc", "MATH 147B"),
+]
+
+# Two concentrations or plans, of which a student takes one.
+ONE_OF_SECTIONS = [
+    ("mathematics-ba", "UPPER-DIVISION MAJOR - one concentration"),
+    ("philosophy-ba", "Upper-Division Major - one concentration"),
+    ("iranian-studies-minor", "One option"),
+    ("english-minor", "UPPER-DIVISION - one plan"),
 ]
 
 
@@ -541,6 +556,10 @@ def test_ucsb_corrections():
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
     for program, rule_id, course_code in ADDED:
         check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    for program, name in ONE_OF_SECTIONS:
+        ways = [section["requirement"] for section in read(program) if section["name"] == name]
+        check("%s: one of two ways through" % program,
+              len(ways) == 1 and in_short(ways[0]) == "choose 1" and len(ways[0]["items"]) == 2, ways)
 
 
 if __name__ == "__main__":
