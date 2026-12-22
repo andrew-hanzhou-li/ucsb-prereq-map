@@ -432,6 +432,28 @@ CORRECTED_RULES = [
     ("electrical-engineering-bs", "GttsdMau", "units 36 (most 4 units, most 1)"),
     ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
     ("mechanical-engineering-bs", "uRpwLE1N", "units 9 (most 4 units, most 1)"),
+    # Courses from several areas.
+    ("sociology-ba", "vzTcaQCk", "choose 1"),
+    ("medieval-studies-ba", "yY0KljwZ", "all: choose 3, choose 2"),
+    ("medieval-studies-ba", "LGkLsXCy", "all: choose 2, choose 2"),
+    ("medieval-studies-minor", "L6wTtB7R", "choose 3"),
+    ("medieval-studies-minor", "piuc24GP", "choose 2"),
+    ("religious-studies-ba", "U7GWBG0j", "choose 2"),
+    ("religious-studies-ba", "TkDgd5mw", "choose 1"),
+    ("religious-studies-minor", "jlgnSDAf", "choose 2"),
+    ("history-ba", "mUyl0qtP", "choose 4"),
+    ("history-ba", "IV5SI2SX", "all: units 36, all"),
+    ("childhood-and-youth-studies-minor", "AoULDXe2", "all: choose 2, choose 1"),
+    ("geography-ba-geographic-information-science-emphasis", "YV6kCVjs", "choose 1"),
+    ("geography-ba-geographic-information-science-emphasis", "dUTmtJRd", "units 4"),
+    ("geography-ba", "GXMXK5AH", "units 4"),
+    ("geography-ba", "dTi63k67", "units 12"),
+    ("latin-american-and-iberian-studies-ba", "ZFjcfpZk", "choose 1"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5", "all: choose 1, choose 1, choose 1, units 4"),
+    ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
+    ("jewish-studies-minor", "B21p26BK", "choose 1"),
+    ("spanish-ba", "q5plI2h7", "choose 4"),
+    ("global-studies-ba", "vHBI6lCy", "choose 1"),
 ]
 
 # Courses a program's notes say don't count.
@@ -441,6 +463,8 @@ RULED_OUT = {
     "mathematics-ba": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
     "applied-mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
     "mathematics-minor": ["MATH 193"],
+    "history-ba": ["HIST 174Q", "HIST 196SJ"],
+    "history-minor": ["HIST 174Q", "HIST 196SJ"],
 }
 
 # Courses that a list lacked though its words allow them: program, rule, one of them.

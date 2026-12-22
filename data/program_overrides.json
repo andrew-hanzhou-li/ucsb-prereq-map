@@ -86,6 +86,75 @@
      "note": "The catalog says \"Complete all\" for this list; read here as at least one course (see Area D). Confirm with the Geography department.",
      "why": "The catalog marks Areas C (20 courses) and E (15 courses) \"Complete all\", which no student does: Area B over a similar list is \"Complete at least 1\", and Area D (\"4 additional Units from either Area B or Area C\") only makes sense if B and C each ask for a set amount. Each is read as at least one course; confirm with the department."
     }
+   },
+   "change": {
+    "YV6kCVjs": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "A1. Air Photos and Remote Sensing",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["pFuFYjPR"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["ZJ2FaJTQ", "j9uwHCff"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "A2. Geographic Information Systems and Cartography",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["ZJ2FaJTQ"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["pFuFYjPR", "j9uwHCff"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "A3. Quantitative Techniques and Theoretical Methods",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["j9uwHCff"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["pFuFYjPR", "ZJ2FaJTQ"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Students must choose three courses from one concentration, and any three courses from the remaining two concentrations\". The catalog stores one course."
+    },
+    "dUTmtJRd": {
+     "node": {"type": "units", "units": 4, "items": [{"courses_of": ["PZIASev0", "dgiNovoS"]}]},
+     "why": "\"4 additional Units from either Area B or Area C\". The catalog has these words and no course list, so nothing was counted."
+    }
    }
   },
   "HktKyCJK0ZSb1IoIKtyk": {
@@ -357,6 +426,761 @@
       "limits": [{"most": 4, "units": true, "codes": ["ME 197", "ME 199"]}, {"most": 1, "codes": ["TMP 120", "TMP 122"]}]
      },
      "why": "\"Four units maximum from ME 197 and ME 199 combined\" and \"Max of 1 TMP course may be applied\"."
+    }
+   }
+  },
+  "BASOC": {
+   "change": {
+    "vzTcaQCk": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. Culture",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["GLs72u7L"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Law, Deviance, and Social Control",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["cxzt6yAR"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Feminist and Gender Studies",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["XB3G0gwQ"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Global and International Studies",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["QAnDr0ni"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "5. Inequality, Institutions, Networks",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["rlDc2Pgd"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "6. Language Use and Social Interaction",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["ZLENqTN7"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "7. Life Course, Socialization, and Interpersonal Relations",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["PrkYrrnS"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "8. Race/ Ethnicity/ Nation",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["xXN6qgPL"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "9. Social Movements and Social Change",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["FG8cGmeK"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL"]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Two courses chosen from one of the following 9 subject areas\" and, as words with no list, \"Two additional courses chosen from any of the eight remaining subject areas\". The catalog stores one course from each of two areas, and nothing for the two additional courses."
+    }
+   }
+  },
+  "BAMDVST": {
+   "change": {
+    "yY0KljwZ": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "One course from each of three areas",
+        "items": [{"items_of": "yY0KljwZ"}]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Two more courses from any of the areas",
+        "items": [{"courses_of": ["yY0KljwZ"]}]
+       }
+      ]
+     },
+     "why": "\"Must complete at least Five courses from at least three different areas below\". The catalog stores one course."
+    },
+    "LGkLsXCy": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"type": "choose", "count": 2, "label": "One course from each of two areas", "items": [{"items_of": "LGkLsXCy"}]},
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Two more courses from any of the areas",
+        "items": [{"courses_of": ["LGkLsXCy"]}]
+       }
+      ]
+     },
+     "why": "\"Must complete at least Four courses from at least two different areas/diaspora below\". The catalog stores one course."
+    },
+    "gn96NV0R": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "yY0KljwZ"},
+       {"rule": "LGkLsXCy"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One additional course",
+        "items": [{"courses_of": ["yY0KljwZ", "LGkLsXCy"]}]
+       }
+      ]
+     },
+     "why": "\"48 total units are required towards the major overall, so at least one additional LD or UD course is also required from the following courses\". The two preparation courses and the nine breadth courses come to 44 units."
+    }
+   }
+  },
+  "EIQ4TR7moZGokxM6aSiE": {
+   "change": {
+    "L6wTtB7R": {
+     "node": {"count": 3},
+     "why": "\"Must complete at least Three courses from at least three different areas below\". The catalog stores one course."
+    },
+    "piuc24GP": {
+     "node": {"count": 2},
+     "why": "\"Must complete at least Two courses from at least two different areas/diaspora below\". The catalog stores one course."
+    },
+    "JKHReJPz": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "L6wTtB7R"},
+       {"rule": "piuc24GP"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course, to 24 units",
+        "items": [{"courses_of": ["L6wTtB7R", "piuc24GP"]}]
+       }
+      ]
+     },
+     "why": "\"24 total units are required ... from all courses listed below\". The five breadth courses come to 20."
+    }
+   }
+  },
+  "BARGSTD": {
+   "change": {
+    "U7GWBG0j": {
+     "node": {"count": 2},
+     "why": "\"Two lower-division Religious Studies courses\": \"Students may select 1 lower-division course from Area A and 1 lower-division course from Area B\". The catalog stores one course."
+    },
+    "TkDgd5mw": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. South Asian, Central Asian, and East Asian Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["nqEOPPG6"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["GcagBAUQ"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Mediterranean, European, and Christian Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["Tymd4XVs"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Traditions of the Americas",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["kKRlxexo"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {"rule": "u6eLqVAm"}
+      ]
+     },
+     "why": "\"6 courses (24 units) chosen from the following five areas, including at least 3 courses (12 units) in one area of emphasis and at least 2 courses (8 units) in a second area of emphasis\". The catalog stores one course. \"Up to 4 units of RG ST 199 (Independent Study) may apply toward Area A\", so RG ST 199 is in the list for the sixth course. The fifth area is by petition."
+    }
+   }
+  },
+  "zdijRccrH4dKMxKgbxij": {
+   "change": {
+    "jlgnSDAf": {
+     "node": {"count": 2},
+     "why": "\"Two lower-division Religious Studies courses\": \"Students may select 1 lower-division course from Area A and 1 lower-division course from Area B\". The catalog stores one course."
+    },
+    "ECJPWMl6": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. South Asian, Central Asian, and East Asian Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["k97xrLTM"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["XUFXrbca", "VaLaNZyY", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["XUFXrbca"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "VaLaNZyY", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Mediterranean, European, and Christian Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["VaLaNZyY"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "XUFXrbca", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Traditions of the Americas",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["aWskPCJ3"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "XUFXrbca", "VaLaNZyY"]}]
+         }
+        ]
+       },
+       {"rule": "VhshTXcX"}
+      ]
+     },
+     "why": "\"At least 2 courses (8 units) chosen from one of the following five areas of emphasis, and at least 2 courses (8 units) from other areas\". The catalog stores one course. The fifth area is by petition."
+    }
+   }
+  },
+  "BAHIST": {
+   "exclude": {
+    "courses": [
+     "HIST 174Q",
+     "HIST 196SJ"
+    ],
+    "why": "\"History 174Q and 196SJ cannot be applied towards the major.\""
+   },
+   "change": {
+    "mUyl0qtP": {
+     "node": {"count": 4},
+     "why": "\"At least one course in at least 4 of the following 6 categories\". The catalog stores one."
+    },
+    "jejaL4zF": {
+     "node": {"may_share": true},
+     "why": "\"The breadth requirement may be fulfilled at the lower-division and/or upper-division level, and the same course may fulfill a chronological and regional requirement simultaneously\", so breadth courses also count in the preparation and the electives."
+    },
+    "IV5SI2SX": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "label": "Upper-division History electives",
+        "type": "units",
+        "units": 36,
+        "items": [{"numbered": "HIST 100-199"}]
+       },
+       {"rule": "jejaL4zF"}
+      ]
+     },
+     "why": "\"Complete 36 upper division units of history electives\". The catalog stores the breadth requirement and not the units."
+    }
+   }
+  },
+  "ihw0fKkjh8z4pCIEWq5A": {
+   "exclude": {
+    "courses": [
+     "HIST 174Q",
+     "HIST 196SJ"
+    ],
+    "why": "\"History 174Q and 196SJ cannot be applied towards the minor.\""
+   }
+  },
+  "ezSSULONnfvtTpFQBLrw": {
+   "change": {
+    "AoULDXe2": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"type": "choose", "count": 2, "label": "One course from each of two areas", "items": [{"items_of": "AoULDXe2"}]},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from any of the areas",
+        "items": [{"courses_of": ["AoULDXe2"]}]
+       }
+      ]
+     },
+     "why": "\"Complete 3 courses from at least 2 subject areas listed below\". The catalog stores one course."
+    }
+   }
+  },
+  "BAGEOG": {
+   "change": {
+    "GXMXK5AH": {
+     "node": {"type": "units", "units": 4, "items": [{"courses_of": ["uriPb6YE", "pKgGOSFm"]}]},
+     "why": "\"4 additional units from either A1 or A2 above\". The catalog has these words and no course list, so nothing was counted."
+    },
+    "dTi63k67": {
+     "node": {"type": "units", "units": 12, "items": [{"courses_of": ["uriPb6YE", "pKgGOSFm", "nFK4RbNj", "XIUOwKz0"]}]},
+     "why": "\"12 Additional units from areas A-C to bring total UD units to 40\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BALAIS": {
+   "change": {
+    "ZFjcfpZk": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "B and C.",
+      "items": [
+       {
+        "type": "all",
+        "label": "Area A: Social Sciences",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["d9fig1sg"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area B: Arts and Humanities",
+          "items": [{"courses_of": ["RepwQkNr"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area C: Language",
+          "items": [{"courses_of": ["WgeOCFsg"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["RepwQkNr", "WgeOCFsg"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Area B: Arts and Humanities",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["RepwQkNr"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area A: Social Sciences",
+          "items": [{"courses_of": ["d9fig1sg"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area C: Language",
+          "items": [{"courses_of": ["WgeOCFsg"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["d9fig1sg", "WgeOCFsg"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Area C: Language",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["WgeOCFsg"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area A: Social Sciences",
+          "items": [{"courses_of": ["d9fig1sg"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area B: Arts and Humanities",
+          "items": [{"courses_of": ["RepwQkNr"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["d9fig1sg", "RepwQkNr"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"A minimum of 16 units must be taken from one of the 3 areas below\" and, as words with no list, \"16 additional units selected from the remaining 2 areas, with a minimum of 1 course in each area\". The catalog stores one course."
+    }
+   }
+  },
+  "vCUbrNOAhXsbxWVqDrg5": {
+   "change": {
+    "w8b2bDI5": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"type": "choose", "count": 1, "label": "Area A: SOCIAL SCIENCES", "items": [{"courses_of": ["RAqyl3PI"]}]},
+       {"rule": "lSwyfPzh"},
+       {"rule": "HniHiPv5"},
+       {
+        "label": "4 more units from any of the areas",
+        "type": "units",
+        "units": 4,
+        "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
+       }
+      ]
+     },
+     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list."
+    }
+   }
+  },
+  "WekJwhc027jYXvSB3hkl": {
+   "change": {
+    "wj0dXRLN": {
+     "node": {"type": "choose", "count": 1, "items": [{"courses_of": ["hJhZfY82", "nX6yd8p6", "mepHa1r7", "UuwsSgqo"]}]},
+     "why": "\"One additional course chosen from any of the areas above\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "l0T2AKxZV6exHw8q3HzD": {
+   "change": {
+    "B21p26BK": {
+     "node": {"type": "choose", "count": 1, "items": [{"courses_of": ["wqd49Dfd", "okVvzPB9"]}]},
+     "why": "\"One additional course from either Area B or C\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BASPAN": {
+   "change": {
+    "q5plI2h7": {
+     "node": {"type": "choose", "count": 4, "items": [{"courses_of": ["fKhaZQII", "R6k3TuTL", "m3Wwlu5e", "sybGEHTf"]}]},
+     "why": "\"Four additional UD courses from Areas C-F above\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BAGLOBL": {
+   "change": {
+    "P40t0YMP": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "x5ELEopD"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course",
+        "items": [
+         {"rule": "lOJsJAD6", "label": "From Area B"},
+         {"rule": "x5ELEopD", "count": 1, "label": "Or one more from Area A"}
+        ]
+       }
+      ]
+     },
+     "why": "\"Two or three courses selected from the following electives in Global Topics (at least TWO from Area A)\". The third may come from Area A too; the catalog stores it from Area B only."
+    },
+    "vHBI6lCy": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {"rule": "y3LSTfoT", "count": 2},
+       {"rule": "qzABBo1U", "count": 2},
+       {"rule": "cauBSjb4", "count": 2},
+       {"rule": "pEHm4F8y", "count": 2},
+       {"rule": "l7Sy48WR", "count": 2},
+       {"rule": "kciAVKUT", "count": 2},
+       {"rule": "vBZwyGJT", "count": 2}
+      ]
+     },
+     "why": "\"Two or Three courses selected from one of the following geographic regions\". The catalog stores one course."
     }
    }
   }
