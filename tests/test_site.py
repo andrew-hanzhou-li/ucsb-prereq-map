@@ -3418,6 +3418,7 @@ def check_plans(p):
     check_plans_unit_cap(page)
     check_plans_exam_counts_once(page)
     check_plans_transcript_order(page)
+    check_plans_one_of(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3840,6 +3841,47 @@ def check_plans_transcript_order(page):
       return ["CHEM 001B", "CHEM 01LB"].map(code => [plan.placed[code] || null, missingPrereqs(code)]); }""")
     check("plans: after a transcript, a chosen lecture and its lab both come after what they need (Riverside CHEM 001B)",
           got[0][0] and got[0] == got[1] and got[0][1] == [], got)
+
+
+def planned_of(page, codes, took=()):
+    """Auto-fill an empty plan, with the courses in `took` taken: which of `codes` it plans, and whether every requirement is planned."""
+    return page.evaluate("""([codes, took]) => { taken = new Set(took); saveTaken(); planChanged(); autoFill(true);
+      return [codes.filter(code => plan.placed[code]), everyRequirementPlanned()]; }""", [codes, list(took)])
+
+
+def check_plans_one_of(page):
+    """Auto-fill plans one option of a "take one of" list, also when an option
+    is itself a "one of" (a course and its online twin) or has a list in it."""
+    programming = ["CMPSC 8", "CMPSCW 8", "CMPSC 9", "CMPSC 16", "ENGR 3"]
+    open_empty_plan(page, "ucsb", "financial-mathematics-and-statistics-bs")
+    got = planned_of(page, programming)
+    check("plans: one programming course is planned, not four (UCSB Financial Mathematics)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsb", "financial-mathematics-and-statistics-bs")
+    got = planned_of(page, programming, ["CMPSC 16"])
+    check("plans: and none when the student took one", got == [[], True], got)
+
+    open_empty_plan(page, "ucsb", "mathematics-bs")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"])
+    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 3A", "MATH 3B"], True], got)
+    open_empty_plan(page, "ucsb", "mathematics-bs")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 2A"])
+    check("plans: and the series the student started is the one that goes on", got == [["MATH 2B"], True], got)
+
+    open_empty_plan(page, "ucsb", "physical-geography-bs")
+    got = planned_of(page, ["GEOG 172", "PSTAT 120A", "PSTATW 120A", "EEMB 146", "EARTH 134"])
+    check("plans: one of the four statistics courses is planned (UCSB Physical Geography)", len(got[0]) == 1 and got[1], got)
+
+    # Four focuses, one of them with a written rule in its capstone. All four were planned.
+    focuses = {"civil": ["SE 103", "SE 150A"], "aerospace": ["SE 142", "SE 160A", "SE 160B", "SE 171"],
+               "geotechnical": ["SE 182", "SE 184"], "monitoring": ["SE 163", "SE 164", "SE 167", "SE 168"]}
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    got = planned_of(page, sum(focuses.values(), []))
+    whole = [name for name, codes in focuses.items() if all(code in got[0] for code in codes)]
+    check("plans: one focus is planned (San Diego Structural Engineering)", len(whole) == 1 and got[1], [whole] + got)
+    check("plans: and it takes four years", page.evaluate("plan.years") == 4, page.evaluate("plan.years"))
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    got = planned_of(page, focuses["monitoring"], ["SE 163", "SE 164"])
+    check("plans: the focus the student started is the one planned", got == [["SE 167", "SE 168"], True], got)
 
 
 def check_claude_chat(p):
