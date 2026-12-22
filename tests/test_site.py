@@ -3415,6 +3415,7 @@ def check_plans(p):
     check_plans_moved_by_hand(page)
     check_plans_links(page)
     check_plans_retired_taken(page)
+    check_plans_unit_cap(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3720,6 +3721,16 @@ def check_plans_retired_taken(page):
     page.wait_for_function("graph && currentView === 'plan'", timeout=20000)
     got = page.evaluate("code => [code in plan.placed, taken.has(code)]", held)
     check("plans: a retired course marked taken stays out of the plan after a reload", got == [False, True], [held, got])
+
+
+
+def check_plans_unit_cap(page):
+    """A variable-unit course planned for more units doesn't take its quarter over the unit limit."""
+    open_empty_plan(page, "ucla", "film-and-television-ba")
+    got = page.evaluate("""() => { autoFill(true);
+      return [planSlots().filter(s => quarterUnits(s.id) > plan.cap).map(s => s.id), everyRequirementPlanned(),
+              Object.keys(plan.placed).filter(c => missingPrereqs(c).length)]; }""")
+    check("plans: Auto-fill keeps every quarter within the unit limit (UCLA Film and Television)", got[0] == [] and got[1], got)
 
 
 

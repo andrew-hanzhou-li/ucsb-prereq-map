@@ -525,6 +525,8 @@ function pickCourses(node, key) {
         const range = unitRange(code);
         const missingUnits = node.units - progress(node, key).have;
         if (range[1] > range[0] && missingUnits > 0) plan.units[code] = Math.min(range[1], unitsOf(code) + missingUnits);
+        // (With more units its quarter can go over the limit: then it goes to the first one with room.)
+        if (plan.units[code] && quarterUnits(plan.placed[code]) > plan.cap && placeCourse(code)) plan.auto[code] = true;
       });
     }
     // A course that only counts elsewhere doesn't help this list: take it back.
