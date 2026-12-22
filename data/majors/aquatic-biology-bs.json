@@ -601,8 +601,7 @@
       "label": "D. Physical Environment"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -973,18 +972,6 @@
        {
         "type": "course",
         "code": "EEMB 180",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
-        "code": "EEMB 183",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
-        "code": "EEMB 184",
         "status": "active",
         "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
        },
@@ -1599,12 +1586,63 @@
         "code": "MCDB W 138",
         "status": "active",
         "from_list": "Upper Division Molecular, Cellular and Dev. Bio Courses"
+       },
+       {
+        "type": "course",
+        "code": "ENV S 152",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EARTH 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENV S 168",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 144",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 162",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 165",
+        "status": "active"
        }
       ],
       "catalog_rule_id": "jTRzrbBy",
       "label": "E. Electives",
       "description": "Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48",
-      "notes": "Recommended courses: EEMB 143, 179"
+      "notes": "Recommended courses: EEMB 143, 179 The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here.",
+      "units": 4
      }
     ],
     "catalog_rule_id": "KDFhnse0",
@@ -1613,6 +1651,10 @@
    },
    "notes": "Courses listed in more than one area may be applied to only one area.\nNotes: Laboratory courses are underlined in areas A-E above. The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR. In addition, no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199. Finally, a minimum 32 units must be completed through courses within the EEMB Department."
   }
+ ],
+ "overrides_applied": [
+  "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\".",
+  "\"Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
  ],
  "courses": [
   {
@@ -2042,16 +2084,6 @@
   },
   {
    "code": "EEMB 180",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "EEMB 183",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "EEMB 184",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },

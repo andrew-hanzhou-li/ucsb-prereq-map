@@ -1183,6 +1183,263 @@
      "why": "\"Two or Three courses selected from one of the following geographic regions\". The catalog stores one course."
     }
    }
+  },
+  "BSBIOSC": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR",
+     "MCDB 194MP"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR\"."
+   },
+   "change": {
+    "fHDAEvkx": {
+     "node": {"may_share": true},
+     "why": "\"Courses listed in B7 may also satisfy B1-B6 where listed\": a lab course taken for B1-B6 is also the B7 lab."
+    },
+    "x7rWppbU": {
+     "node": {
+      "type": "units",
+      "units": 16,
+      "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 32 units, so this list needs 16; if yours comes to less, take the difference here.",
+     "why": "\"Additional upper-division courses in EEMB and MCDB to bring the total to 48 units\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\"."
+    }
+   }
+  },
+  "BABIOSC": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR",
+     "MCDB 194MP"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR\"."
+   },
+   "change": {
+    "INJxNOR0": {
+     "node": {
+      "type": "units",
+      "units": 16,
+      "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+     },
+     "note": "The catalog: electives to bring the total to 36 units. The rest of this section usually comes to 20 units, so this list needs 16; if yours comes to less, take the difference here.",
+     "why": "\"Additional UD courses offered in EEMB and MCDB to bring the total to 36 units\". The catalog stores one course. \"no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\"."
+    }
+   }
+  },
+  "BSAQBIO": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
+   },
+   "change": {
+    "jTRzrbBy": {
+     "node": {"type": "units", "units": 4, "items": [{"items_of": "jTRzrbBy"}, {"courses_of": ["YMkLrBXb", "sYJi0Lpn"]}]},
+     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here.",
+     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BAECOEV": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "CodZY2Il": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "pJzqsgqn"},
+       {"rule": "spXR49wO"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from B1 or B2",
+        "items": [{"courses_of": ["pJzqsgqn", "spXR49wO"]}]
+       }
+      ]
+     },
+     "why": "\"Three courses required from the following, including at least one each from B1 and B2\". The catalog stores one from each."
+    },
+    "K8o8apC2": {
+     "node": {
+      "type": "units",
+      "units": 4,
+      "items": [
+       {"courses_of": ["PibIh4hR"]},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Courses of other departments",
+        "items": [
+         "ENV S 111",
+         "ENV S 119",
+         "ENV S 128",
+         "ENV S 133",
+         "ENV S 152",
+         "ENV S 171",
+         "EARTH 111",
+         "EARTH 111L",
+         "EARTH 141",
+         "EARTH 148",
+         "MCDB 170",
+         "MCDB 172",
+         {"courses_of": ["enXL9yjC"]}
+        ],
+        "optional": true
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here. At least 32 of the 48 units must be EEMB courses.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BSECOEV": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "A9EiSAy5": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "tpOwBZgs"},
+       {"rule": "TeshgEK1"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from B1 or B2",
+        "items": [{"courses_of": ["tpOwBZgs", "TeshgEK1"]}]
+       }
+      ]
+     },
+     "why": "\"Three courses required from the following, including at least one each from B1 and B2\". The catalog stores one from each."
+    },
+    "SGaIYE23": {
+     "node": {
+      "type": "units",
+      "units": 4,
+      "items": [{"items_of": "SGaIYE23"}, {"courses_of": ["A9EiSAy5", "XTLRNSya", "WwdS7Rma"]}]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BSPHYSY": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
+   }
+  },
+  "BSZOOL": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "imKmcNlk": {
+     "node": {
+      "type": "units",
+      "units": 3,
+      "items": [
+       {"items_of": "imKmcNlk"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Courses of other departments",
+        "items": [
+         "ENV S 128",
+         "ENV S 133",
+         "ANTH 121",
+         "ANTH 121T",
+         "ANTH 153T",
+         "EARTH 144",
+         "EARTH 149",
+         "EARTH 111",
+         "GEOG 149",
+         "MCDB 101AH",
+         "MCDB 101B",
+         "MCDB 101L",
+         "MCDB 103",
+         "MCDB 111",
+         "MCDB 111H",
+         "MCDB 112",
+         "MCDB 112H",
+         "MCDB 112L",
+         "MCDB 133",
+         "MCDB 134",
+         "MCDB 151",
+         "MCDB 151H",
+         "MCDB 170"
+        ],
+        "optional": true
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. The rest of this section comes to 45 units, so this list needs 3.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
+    }
+   }
   }
  }
 }

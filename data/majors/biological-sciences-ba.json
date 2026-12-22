@@ -768,8 +768,7 @@
       "label": "E. Biodiversity and Systematics"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -1140,18 +1139,6 @@
        {
         "type": "course",
         "code": "EEMB 180",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
-        "code": "EEMB 183",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
-        "code": "EEMB 184",
         "status": "active",
         "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
        },
@@ -1771,7 +1758,63 @@
       "catalog_rule_id": "INJxNOR0",
       "label": "F. Electives",
       "description": "Additional UD courses offered in EEMB and MCDB to bring the total to 36 units",
-      "notes": "The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR. In addition, no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199."
+      "notes": "The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR. In addition, no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199. The catalog: electives to bring the total to 36 units. The rest of this section usually comes to 20 units, so this list needs 16; if yours comes to less, take the difference here.",
+      "units": 16,
+      "limits": [
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "EEMB 185",
+         "EEMB 188RE",
+         "EEMB 190",
+         "EEMB 192",
+         "EEMB 194",
+         "EEMB 194BC",
+         "EEMB 194BD",
+         "EEMB 194CA",
+         "EEMB 194CB",
+         "EEMB 194CM",
+         "EEMB 194CO",
+         "EEMB 194D",
+         "EEMB 194EV",
+         "EEMB 194GC",
+         "EEMB 194GE",
+         "EEMB 194M",
+         "EEMB 194MM",
+         "EEMB 194P",
+         "EEMB 194PE",
+         "EEMB 194Q",
+         "EEMB 194R",
+         "EEMB 194RR",
+         "EEMB 194RS",
+         "EEMB 194T",
+         "EEMB 194TE",
+         "EEMB 194WG",
+         "EEMB 197",
+         "EEMB 198",
+         "EEMB 199",
+         "MCDB 187",
+         "MCDB 188",
+         "MCDB 192",
+         "MCDB 194",
+         "MCDB 194BG",
+         "MCDB 194CE",
+         "MCDB 194CM",
+         "MCDB 194DV",
+         "MCDB 194JS",
+         "MCDB 194M",
+         "MCDB 194NC",
+         "MCDB 194RF",
+         "MCDB 194SK",
+         "MCDB 194SM",
+         "MCDB 194ZM",
+         "MCDB 197",
+         "MCDB 198",
+         "MCDB 199"
+        ]
+       }
+      ]
      }
     ],
     "catalog_rule_id": "e96hCZWo",
@@ -1780,6 +1823,10 @@
     "notes": "Courses listed in more than one area may be applied to only one area."
    }
   }
+ ],
+ "overrides_applied": [
+  "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR\".",
+  "\"Additional UD courses offered in EEMB and MCDB to bring the total to 36 units\". The catalog stores one course. \"no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\"."
  ],
  "courses": [
   {
@@ -2229,16 +2276,6 @@
   },
   {
    "code": "EEMB 180",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "EEMB 183",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "EEMB 184",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },

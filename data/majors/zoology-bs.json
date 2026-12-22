@@ -537,8 +537,7 @@
       "label": "D. Biodiversity and Systematics"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -914,18 +913,6 @@
        },
        {
         "type": "course",
-        "code": "EEMB 183",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
-        "code": "EEMB 184",
-        "status": "active",
-        "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
-       },
-       {
-        "type": "course",
         "code": "EEMB 185",
         "status": "active",
         "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
@@ -1103,19 +1090,162 @@
         "code": "EEMB W 146",
         "status": "active",
         "from_list": "Upper Division Ecology, Evolution and Marine Biology Courses"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Courses of other departments",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENV S 128",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENV S 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 121",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 121T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 153T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EARTH 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EARTH 149",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EARTH 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEOG 149",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 101AH",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 101L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 111H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 112H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 112L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 133",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 151H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MCDB 170",
+          "status": "active"
+         }
+        ],
+        "optional": true
        }
       ],
       "catalog_rule_id": "imKmcNlk",
       "label": "E. Electives",
       "description": "Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48.",
-      "notes": "- ANTH 121\n- ANTH 121T\n- ANTH 153T\n- EARTH 144\n- EARTH 149\n- EARTH 111 (GEOG 149)\n- MCDB 101AH\n- MCDB 101B\n- MCDB 101L\n- MCDB 103\n- MCDB 111\n- MCDB 111H\n- MCDB 112,\n- MCDB 112H\n- MCDB 112L\n- MCDB 133\n- MCDB 134\n- MCDB 151\n- MCDB 151H\n- MCDB 170"
+      "notes": "- ANTH 121\n- ANTH 121T\n- ANTH 153T\n- EARTH 144\n- EARTH 149\n- EARTH 111 (GEOG 149)\n- MCDB 101AH\n- MCDB 101B\n- MCDB 101L\n- MCDB 103\n- MCDB 111\n- MCDB 111H\n- MCDB 112,\n- MCDB 112H\n- MCDB 112L\n- MCDB 133\n- MCDB 134\n- MCDB 151\n- MCDB 151H\n- MCDB 170 The catalog: electives to bring the total to 48 units. The rest of this section comes to 45 units, so this list needs 3.",
+      "units": 3
      }
     ]
    },
    "notes": "48 UD units are required in biological sciences, distributed as follows:\nThe following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189. In addition, no more than 8 units of the following courses combined will apply: EEMB 185-199. Finally, a minimum of 32 units must be completed through courses within the EEMB Department."
   }
  ],
+ "overrides_applied": [
+  "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\".",
+  "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
+ ],
  "courses": [
+  {
+   "code": "ANTH 121",
+   "status": "inactive",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "ANTH 121T",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "ANTH 153T",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
   {
    "code": "CHEM 1A",
    "status": "active",
@@ -1193,6 +1323,16 @@
   },
   {
    "code": "EARTH 121",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "EARTH 144",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "EARTH 149",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },
@@ -1522,16 +1662,6 @@
    "section": "UPPER-DIVISION MAJOR"
   },
   {
-   "code": "EEMB 183",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "EEMB 184",
-   "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
    "code": "EEMB 185",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
@@ -1692,6 +1822,11 @@
    "section": "UPPER-DIVISION MAJOR"
   },
   {
+   "code": "GEOG 149",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
    "code": "MATH 3A",
    "status": "active",
    "section": "PREPARATION FOR THE MAJOR"
@@ -1728,6 +1863,76 @@
   },
   {
    "code": "MCDB 101A",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 101AH",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 101B",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 101L",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 103",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 111",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 111H",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 112",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 112H",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 112L",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 133",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 134",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 151",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 151H",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "MCDB 170",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },
