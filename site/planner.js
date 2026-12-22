@@ -265,13 +265,28 @@ function quarterUnits(slotId, except) {
 function readyBy(code, index, concurrent) {
   if (isDone(code)) return true;
   const slot = plan.placed[code];
-  if (!slot) return false;
+  if (!slot || failedCourse(code)) return false;
   const at = slotIndex(slot);
   return at >= 0 && (concurrent ? at <= index : at < index);
 }
 
 function inPlanOrDone(code) {
   return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c]);
+}
+
+// Done, or done once the plan is followed: a failed course (F or NP) is in
+// the plan but meets nothing. (inPlanOrDone still says it's there, so
+// Auto-fill and the pick lists don't place it again, which would move it.)
+function willBeDone(code) {
+  return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c] && !failedCourse(c));
+}
+
+// Does a course count toward a requirement? While Auto-fill works, a failed
+// one does, so nothing is added in its place (another option of a "one of",
+// a second track): taking it again is the student's to plan.
+let autoFilling = false;
+function countsInPlan(code) {
+  return autoFilling ? inPlanOrDone(code) : willBeDone(code);
 }
 
 // How many courses a part of a prerequisite tree would add to the plan:
@@ -331,10 +346,14 @@ function retired(code) {
 }
 
 function plannable(node) {
+  return canBeMet(node, inPlanOrDone);
+}
+
+function canBeMet(node, have) {
   if (!node || node.type === "condition") return true;
-  if (node.type === "course") return inPlanOrDone(node.code) || retired(node.code);
-  if (node.type === "and") return node.items.every(plannable);
-  return node.items.filter(hasCourses).some(plannable);
+  if (node.type === "course") return have(node.code) || retired(node.code);
+  if (node.type === "and") return node.items.every(item => canBeMet(item, have));
+  return node.items.filter(hasCourses).some(item => canBeMet(item, have));
 }
 
 /*
@@ -351,7 +370,7 @@ function metAt(node, index, self, relaxed) {
     // A requisite naming a course no longer in the catalog (UCLA's LIFESCI
     // 23L, replaced by 7L) can't be planned, so it doesn't hold a course back.
     if (retired(node.code)) return true;
-    if (relaxed && !inPlanOrDone(node.code)) return true;
+    if (relaxed && !willBeDone(node.code)) return true;
     return readyBy(node.code, index, node.concurrent);
   }
   if (node.type === "and") return node.items.every(item => metAt(item, index, self, relaxed));
@@ -360,14 +379,14 @@ function metAt(node, index, self, relaxed) {
   // options is planned or done yet, a relaxed check lets it through.
   const options = node.items.filter(hasCourses);
   if (!options.length) return true;
-  const available = options.filter(plannable);
+  const available = options.filter(option => canBeMet(option, willBeDone));
   if (!available.length) return relaxed;
   // (An option the student has planned or done is the way in: a retired
   // option beside it doesn't meet the "one of" by itself. Irvine's CHEM 51A
   // needs CHEM 1C, H2C, M2C or M3C; H2C and M3C are retired, and with M2C
   // planned, CHEM 51A waits for it.)
   const chosen = available.filter(option => coursesIn(option).length &&
-                                            coursesIn(option).every(c => inPlanOrDone(c) && !retired(c)));
+                                            coursesIn(option).every(c => willBeDone(c) && !retired(c)));
   return (chosen.length ? chosen : available).some(option => metAt(option, index, self, false));
 }
 
@@ -377,8 +396,9 @@ function missingPrereqs(code) {
   const slot = plan.placed[code];
   if (!slot) return [];
   // A course already passed (or ticked as taken, or credited) is never
-  // flagged: whatever it needed, the student evidently had.
-  if (isDone(code)) return [];
+  // flagged: whatever it needed, the student evidently had. Nor is one that
+  // was failed: that attempt is over (it has its own mark, failedNote).
+  if (isDone(code) || failedCourse(code)) return [];
   const index = slotIndex(slot);
   const requires = courseInfo(code).requires;
   const missing = [];
@@ -389,6 +409,7 @@ function missingPrereqs(code) {
   if (metAt(requires, index, code, false)) return missing;
   function why(c) {
     if (!plan.placed[c]) return c + " (not in your plan)";
+    if (failedCourse(c)) return c + " (failed, take it again)";
     return c + " (planned for " + slotName(plan.placed[c]) + ")";
   }
   function collect(node) {
@@ -398,7 +419,8 @@ function missingPrereqs(code) {
     } else if (node.type === "and") {
       node.items.forEach(collect);
     } else if (!metAt(node, index, code, false)) {
-      const options = node.items.filter(hasCourses).map(option => coursesIn(option).join(" and "));
+      const options = node.items.filter(hasCourses).map(option =>
+        coursesIn(option).map(c => failedCourse(c) ? c + " (failed)" : c).join(" and "));
       missing.push("one of " + options.join(", or "));
     }
   }

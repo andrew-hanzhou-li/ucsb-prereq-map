@@ -73,8 +73,9 @@ function transferCourses() {
 function transferState(code) {
   if (isDone(code)) return { kind: "done", text: creditFor(code) ? "✓ credit" : "✓ taken" };
   const slot = plan.placed[code];
-  if (slot && atCollege(slot)) return { kind: "college", text: "at " + plan.college + ", " + slotName(slot) };
-  if (slot) return { kind: "uc", text: "at " + campusName() + ", " + slotName(slot) };
+  const when = slot ? slotName(slot) + (failedCourse(code) ? " (failed)" : "") : "";
+  if (slot && atCollege(slot)) return { kind: "college", text: "at " + plan.college + ", " + when };
+  if (slot) return { kind: "uc", text: "at " + campusName() + ", " + when };
   return { kind: "none", text: "" };
 }
 

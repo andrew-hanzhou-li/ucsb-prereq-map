@@ -39,6 +39,23 @@ function passedCourse(code) {
   return grade in GRADE_POINTS && grade !== "F";
 }
 
+// Failed, and not done another way (credit, or a course that needs it passed).
+function failedCourse(code) {
+  return ["F", "NP"].includes(plan.grades[code]) && !isDone(code);
+}
+
+/*
+  A failed course stays in the plan, in the term it was taken, with its
+  grade, but it doesn't count as planned (planner.js, willBeDone). The plan
+  keeps one term and one grade for each course, so Auto-fill can't add the
+  second attempt; this says how the student can.
+*/
+function failedNote(code) {
+  return '<div class="flag"><p><strong>Failed (' + escapeHtml(plan.grades[code]) + ").</strong> It doesn't count toward your requirements, " +
+         "and the courses that need it are marked !. The plan holds one attempt of each course: to plan the next one, set the grade " +
+         "below to “no grade yet” and move the course to the term you'll take it again. (This grade then leaves the GPA shown here.)</p></div>";
+}
+
 /*
   The GPA over the courses with letter grades, optionally only those
   planned up to a quarter (for "GPA at the end of year 2"). Returns

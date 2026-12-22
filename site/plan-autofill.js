@@ -44,6 +44,12 @@ function isHonors(code) {
 
 function autoFill(quiet) {
   if (onlyDepartmentMaps()) return;
+  autoFilling = true;       // (planner.js, countsInPlan)
+  try { fillPlan(quiet); } finally { autoFilling = false; }
+  planChanged();
+}
+
+function fillPlan(quiet) {
   const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
   const skip = new Set();
   // "Take one of": keep an option already done or planned, else the first
@@ -356,16 +362,18 @@ function autoFill(quiet) {
   const ge = typeof planGeSlots === "function" ? planGeSlots() : { added: 0, left: 0 };
   if (!quiet) {
     // When nothing is left to plan, the campus's own cheer (campus.js).
-    const cheer = campusCheer() && everyRequirementPlanned() && !ge.left ? " Every requirement is planned. " + campusCheer() : "";
+    const failed = Object.keys(plan.placed).filter(failedCourse);
+    const again = failed.length ? " " + failed.join(", ") + (failed.length === 1 ? " was failed, so it doesn't" : " were failed, so they don't") +
+      " count: click " + (failed.length === 1 ? "it" : "each one") + " to plan it again." : "";
+    const cheer = campusCheer() && everyRequirementPlanned() && !ge.left && !failed.length ? " Every requirement is planned. " + campusCheer() : "";
     const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
       " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
       " (dashed). Ask your department which course to take instead." : "";
     const geWords = ge.added ? " It added " + ge.added + " general education slots" +
       (ge.left ? "; " + ge.left + " more didn't fit" : "") + "." : (ge.left ? " " + ge.left + " general education slots didn't fit." : "");
     say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." +
-        geWords + holds + cheer);
+        geWords + holds + again + cheer);
   }
-  planChanged();
 }
 
 /*
@@ -712,6 +720,9 @@ function repairOrder() {
       if (isDone(code) || !missingPrereqs(code).length) continue;
       const before = plan.placed[code];
       const wasAuto = (plan.auto || {})[code];
+      // (A graded course stays in the term it was taken. And one the student
+      // placed after a course they failed stays: moving it can't help.)
+      if (plan.grades[code] || (!wasAuto && coursesIn(courseInfo(code).requires).some(failedCourse))) continue;
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
       if (wasAuto) plan.auto[code] = true;

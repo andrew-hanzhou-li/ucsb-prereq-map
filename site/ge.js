@@ -138,7 +138,7 @@ function geSlotTitle(key) {
 function geCountedCourses() {
   const data = geReady();
   if (!data) return [];
-  const codes = Object.keys(data.courses).filter(code => inPlanOrDone(code))
+  const codes = Object.keys(data.courses).filter(countsInPlan)
     .sort((a, b) => (isDone(b) - isDone(a)) || bySortKey(a, b));
   // (An online twin counts once: DANCEW 36 is DANCE 36.)
   const seen = new Set();

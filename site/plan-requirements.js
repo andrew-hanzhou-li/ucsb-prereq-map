@@ -14,7 +14,7 @@
 
 /*
   Progress through a requirement, as { have, need }:
-    course           need 1; have 1 if it's done or planned
+    course           need 1; have 1 if it's done or planned (and not failed)
     all of           the sum of its parts
     choose N         need N; have = how many of its parts are complete
                      (or planned), plus elective slots for it, up to N
@@ -135,7 +135,7 @@ function allocateCourses() {
     const take = function (group, option) {
       const st = state.get(group);
       if (full(group)) return false;
-      if (!inPlanOrDone(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
+      if (!countsInPlan(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
       if (!allowed(group, option)) return false;
       (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
       st.units += unitsOf(option.code);
@@ -218,7 +218,7 @@ function progressWith(node, key, counted) {
   if (node.type === "course") {
     if (!node.code) return { have: 0, done: 0, need: 1 };
     const counts = counted[key] === true;
-    return { have: counts && inPlanOrDone(node.code) ? 1 : 0, done: counts && isDone(node.code) ? 1 : 0, need: 1 };
+    return { have: counts && countsInPlan(node.code) ? 1 : 0, done: counts && isDone(node.code) ? 1 : 0, need: 1 };
   }
   if (node.type === "text") return { have: 0, done: 0, need: 0 };
   const kept = withoutTwins(node.items);
@@ -259,7 +259,7 @@ function progressWith(node, key, counted) {
   // (An "at least one astronomy course" not yet met holds back the last place.)
   const short = (node.limits || []).reduce(function (most, limit) {
     if (limit.least === undefined) return most;
-    const inside = countedCourses.filter(item => limit.codes.includes(item.code) && inPlanOrDone(item.code));
+    const inside = countedCourses.filter(item => limit.codes.includes(item.code) && countsInPlan(item.code));
     const taken = inside.reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
     return Math.max(most, limit.units ? Math.ceil((limit.least - taken) / 4) : limit.least - taken);
   }, 0);
@@ -271,7 +271,7 @@ function progressWith(node, key, counted) {
     return Math.max(0, Math.ceil((node.min_units - units) / 4));
   };
   const cap = which => node.count - Math.max(short, unitsShort(which));
-  return { have: Math.min(cap(inPlanOrDone), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
+  return { have: Math.min(cap(countsInPlan), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
 }
 
 // Every course named anywhere inside a requirement.
@@ -418,7 +418,8 @@ function requirementCourse(code) {
             (isRetired(code) ? ' <span class="req-retired">retired</span>' : "");
   } else if (plan.placed[code]) {
     state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>" +
-            (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "");
+            (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "") +
+            (failedCourse(code) ? ' <span class="flag">failed, take it again</span>' : "");
   }
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +

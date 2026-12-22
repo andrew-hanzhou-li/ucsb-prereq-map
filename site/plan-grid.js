@@ -62,8 +62,9 @@ function drawGrid() {
 
 function chipHtml(code) {
   const problems = missingPrereqs(code);
+  const failed = failedCourse(code);
   const classes = ["chip"];
-  if (problems.length) classes.push("warn");
+  if (problems.length || failed) classes.push("warn");
   if (code === planSelected) classes.push("selected");
   // A place held for the course that replaces a retired one (planSubstitutes).
   const substitute = isSubstitute(code);
@@ -72,6 +73,7 @@ function chipHtml(code) {
   const assumed = isAssumed(code);
   if (assumed) classes.push("assumed");
   const hover = substitute ? "Not in the current catalog: this place is for the course your department names instead"
+              : failed ? "Failed: it doesn't count, so plan it again"
               : problems.length ? "Needs first: " + problems.join("; ")
               : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
@@ -79,7 +81,7 @@ function chipHtml(code) {
   const needs = problems.length && !substitute
     ? '<span class="chip-needs">needs ' + escapeHtml(problems[0].replace(/ \((planned for|not in your plan)[^)]*\)$/, "")) +
       (problems.length > 1 ? " and " + (problems.length - 1) + " more" : "") + "</span>"
-    : "";
+    : failed ? '<span class="chip-needs">failed, take it again</span>' : "";
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
          '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
@@ -146,6 +148,7 @@ function showPlanCourse(code) {
   if (isDone(code)) {
     html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
   }
+  if (failedCourse(code)) html += failedNote(code);      // grades.js
   if (plan.placed[code]) {
     html += "<p>Planned for <strong>" + escapeHtml(slotName(plan.placed[code])) + "</strong>.</p>";
     const problems = missingPrereqs(code);
@@ -222,6 +225,12 @@ function showPlanSummary() {
   } else {
     html += "<p>" + Object.keys(plan.placed).length + " courses, " + ((plan.electives || []).length - geSlots) +
             " elective slots" + (geSlots ? " and " + geSlots + " general education slots" : "") + " planned" + (typeof unitsHtml === "function" && campusDetails().degree ? "." : ", " + total + " units.") + "</p>";
+  }
+  const failed = Object.keys(plan.placed).filter(failedCourse);
+  if (failed.length) {
+    html += '<div class="flag"><p>Failed, so not counted: plan ' + (failed.length === 1 ? "it" : "them") + " again.</p><ul>" +
+            failed.map(c => '<li><button type="button" class="text-button" data-plan-show="' + escapeHtml(c) + '">' + escapeHtml(c) +
+                            "</button> " + escapeHtml(plan.grades[c]) + " in " + escapeHtml(slotName(plan.placed[c])) + "</li>").join("") + "</ul></div>";
   }
   if (flagged.length) {
     html += '<div class="flag"><p>' + flagged.length + (flagged.length === 1 ? " course is" : " courses are") +

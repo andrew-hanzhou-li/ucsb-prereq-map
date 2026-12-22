@@ -2809,6 +2809,7 @@ def check_student_records(p):
     browser = p.chromium.launch()
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_records_transcript(page)
+    check_records_failed_course(page)
     check_records_credit_box(page)
     check_records_ucla_exams(page)
     check_records_college_years(page)
@@ -2902,6 +2903,56 @@ TOPICS IN 20TH-CENTURY LITERATURE  ENGLISH  102D  4.0  A  16.0""", apply=False)
     got = page.evaluate("transcriptRows.map(r => r.code)")
     check("records: a file chosen after pasting text is the one read", got == ["MATH 3B"], got)
     page.keyboard.press("Escape")
+
+
+def check_records_failed_course(page):
+    """A failed course (F or NP) stays in the plan with its grade, but nothing counts it as planned."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    read_transcript(page, "Fall 2026\nECON 1 -PRIN ECON-MICRO F 30111 5.0 0.0 5.0 0.00\n"
+                          "MATH 3A -CALC NP 30112 4.0 0.0 0.0 0.00\nWinter 2027\nMATH 3B -CALC 30113 4.0 0.0 0.0 0.00")
+    units = page.evaluate("unitTotals().planned")
+    check("records: a failed course's units aren't planned units", units == page.evaluate("unitsOf('MATH 3B')"), units)
+    page.click("#plan-autofill")
+    got = page.evaluate("[['ECON 1', 'MATH 3A', 'MATH 3B'].map(c => plan.placed[c]), plan.grades, planEl.message.textContent]")
+    check("records: Auto-fill leaves failed and in-progress courses, and their grades, where they are",
+          got[:2] == [["1-F", "1-F", "1-W"], {"ECON 1": "F", "MATH 3A": "NP", "MATH 3B": "IP"}], got)
+    check("records: Auto-fill says they don't count, not that every requirement is planned",
+          "ECON 1, MATH 3A were failed" in got[2] and "Every requirement" not in got[2] and
+          not page.evaluate("everyRequirementPlanned()"), got[2])
+    got = page.evaluate("Object.keys(plan.placed).filter(c => /^MATH/.test(c)).sort()")
+    check("records: Auto-fill adds no other calculus in a failed one's place", got == ["MATH 3A", "MATH 3B"], got)
+    got = page.evaluate("[missingPrereqs('ECON 2'), missingPrereqs('ECON 10A').join('; '), missingPrereqs('ECON 1')]")
+    check("records: the courses after a failed one are flagged, and say why",
+          got[0] == ["ECON 1 (failed, take it again)"] and "MATH 3A (failed)" in got[1] and got[2] == [], got)
+    got = page.evaluate("nextTermCourses({ key: 'S', name: 'Spring 2027' }).map(n => n.id)")
+    check("records: a failed course is one to take next, and the one after it isn't", "ECON 1" in got and "ECON 2" not in got, got)
+    chip = page.locator('#plan-grid [data-plan-show="ECON 1"]')
+    check("records: the grid marks the failed course", "failed" in chip.inner_text() and "warn" in chip.get_attribute("class"), chip.inner_text())
+    show_requirements(page)
+    row = page.evaluate("requirementCourse('ECON 1')")
+    check("records: so does the requirement list", "failed, take it again" in row, row)
+    page.evaluate("showPlanSummary()")
+    check("records: and the summary", "Failed, so not counted" in page.inner_text("#panel"))
+    chip.click()
+    check("records: the course's panel says how to plan it again", "no grade yet" in page.inner_text("#panel .flag"))
+
+    # As the panel says: no grade, and a later term. Then it counts, and what follows it can be planned.
+    page.select_option('[data-plan-grade="ECON 1"]', "")
+    page.select_option("[data-plan-move-to]", "1-S")
+    page.evaluate("plan.grades['MATH 3A'] = 'C'; planChanged();")
+    page.click("#plan-autofill")
+    got = page.evaluate("[plan.placed['ECON 1'], everyRequirementPlanned(), missingPrereqs('ECON 2'), planEl.message.textContent.includes('Every requirement')]")
+    check("records: planned again, it counts, and the course after it isn't flagged", got == ["1-S", True, [], True], got)
+
+    # Passed a course that needs it: it was made up some way (as for a course that was never on the transcript).
+    page.evaluate("plan.grades['ECON 1'] = 'F'; plan.grades['ECON 2'] = 'B'; planChanged();")
+    check("records: a failed course counts once a course that needs it is passed", page.evaluate("willBeDone('ECON 1') && !failedCourse('ECON 1')"))
+
+    # General education counts it the same way.
+    page.evaluate("async () => { loadGe(); await geData.promise; plan = emptyPlan(); plan.placed['PHIL 1'] = '1-F'; planChanged(); }")
+    before = page.evaluate("geCountedCourses()")
+    page.evaluate("plan.grades['PHIL 1'] = 'F'; planChanged();")
+    check("records: a failed course doesn't count for general education", before == ["PHIL 1"] and page.evaluate("geCountedCourses()") == [], before)
 
 
 def check_records_credit_box(page):
