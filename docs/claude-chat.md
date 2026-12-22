@@ -5,7 +5,7 @@ A chat box on Stepwise that sends Andrew's requests to Claude, with the page he'
 ## How it works
 
 1. `site/campus.js` loads `site/claude-chat.js` only on a browser that has set the box up, or on an address with `?claude`. Other visitors never download it, and the one-file copy leaves it out.
-2. Each message becomes a GitHub issue (the first message of a chat) or a comment on that issue. It starts with `@claude`, and a folded "Page state" block holds the page address, campus, view, programs, selected course, window size, browser, recent script errors and, when "Attach my plan" is ticked, the plan's share link. Without the tick, a plan in the page address is cut off too.
+2. Each message becomes a GitHub issue (the first message of a chat) or a comment on that issue. It starts with `@claude`, and a folded "Page state" block holds the page address, campus, view, programs, selected course, window size, browser, recent script errors and, when "Attach my plan" is ticked, the plan's share link. The address is put together from the campus, programs and course that the site knows, so text somebody added to a link isn't sent. Without the tick, a plan in the page address is cut off too.
 3. The "Claude" workflow (`.github/workflows/claude.yml`) runs `anthropics/claude-code-action`. Claude reads the repo's `CLAUDE.md`, makes the change on a `claude/issue-N-...` branch, runs the tests and replies on the issue with a link to open a pull request. Its commits are authored as andrew-hanzhou-li. It is told never to push to `main`. The branch rule in setup step 4 makes sure of that.
 4. The box checks the issue every 15 seconds while Claude works and shows the reply as plain text. Every HTML tag in a reply is dropped first, and only `https` links are kept.
 
