@@ -3407,6 +3407,7 @@ def check_plans(p):
     check_plans_limits(page)
     check_plans_past_quarters(page)
     check_plans_order(page)
+    check_plans_stay_put(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3510,6 +3511,27 @@ def check_plans_order(page):
     got = page.evaluate("""() => { autoFill(true);
       return Object.keys(plan.placed).filter(c => missingPrereqs(c).some(m => m.includes("(planned for"))); }""")
     check("plans: Auto-fill repairs the order until it's right (two programs at UCSB)", got == [], got)
+
+
+def check_plans_stay_put(page):
+    """Auto-fill moves only the courses it placed. One the student placed, or is
+    taking now, stays where it is when Auto-fill plans its prerequisite later."""
+    open_empty_plan(page, "ucsb", "computer-science-bs")
+    got = page.evaluate("""() => {
+      for (const code of ["MATH 4A", "CMPSC 16"]) { moveTo(code, "1-F"); plan.grades[code] = "IP"; }
+      planChanged();
+      autoFill(true);
+      return [plan.placed["MATH 4A"], plan.placed["CMPSC 16"], plan.grades, missingPrereqs("MATH 4A").length > 0];
+    }""")
+    check("plans: Auto-fill leaves courses in progress in their term, with the 'needs' mark",
+          got == ["1-F", "1-F", {"MATH 4A": "IP", "CMPSC 16": "IP"}, True], got)
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    got = page.evaluate("""() => { moveTo("ECON 10A", "1-W"); autoFill(true);
+      return [plan.placed["ECON 10A"], missingPrereqs("ECON 10A").length > 0]; }""")
+    check("plans: Auto-fill leaves a course the student placed where it is", got == ["1-W", True], got)
+    page.click('#plan-grid [data-plan-show="ECON 10A"]')
+    check("plans: and its panel says what it needs", "MATH" in page.inner_text("#panel-body"), page.inner_text("#panel-body")[:300])
 
 
 def check_claude_chat(p):

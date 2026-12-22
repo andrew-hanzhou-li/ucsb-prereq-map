@@ -717,14 +717,14 @@ function repairOrder() {
     let moved = false;
     for (const code of Object.keys(plan.placed)) {
       if (isDone(code) || !missingPrereqs(code).length) continue;
+      // (A course with a grade, one in progress and one the student placed stay
+      // where they are, with their "needs" mark: the student may have AP credit
+      // or a placement score the plan doesn't know.)
+      if (plan.grades[code] || !(plan.auto || {})[code]) continue;
       const before = plan.placed[code];
-      const wasAuto = (plan.auto || {})[code];
-      // (A graded course stays in the term it was taken. And one the student
-      // placed after a course they failed stays: moving it can't help.)
-      if (plan.grades[code] || (!wasAuto && coursesIn(courseInfo(code).requires).some(failedCourse))) continue;
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
-      if (wasAuto) plan.auto[code] = true;
+      plan.auto[code] = true;
       if (plan.placed[code] !== before) moved = true;
     }
     if (!moved) return;
