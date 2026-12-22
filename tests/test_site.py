@@ -3536,6 +3536,10 @@ def check_plans_order(page):
     open_empty_plan(page, "ucb", "armenian-studies-minor")
     got = page.evaluate("() => { autoFill(true); return [plan.years, plan.placed]; }")
     check("plans: two courses that need each other don't make the plan longer (Berkeley Armenian)", got[0] == 4, got)
+    # But ECI 193A waits for ECI 140CN, though 140CN itself lacks two courses that the plan doesn't take.
+    open_empty_plan(page, "ucd", "civil-engineering-bs")
+    got = page.evaluate("() => { autoFill(true); return [plan.placed['ECI 140CN'], plan.placed['ECI 193A'], missingPrereqs('ECI 193A')]; }")
+    check("plans: a course still moves after one that lacks something else (Davis ECI 193A)", got[2] == [], got)
 
 
 def check_plans_stay_put(page):

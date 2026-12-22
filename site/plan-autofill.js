@@ -786,7 +786,8 @@ function lacksOnlyEachOther(code) {
   const index = slotIndex(plan.placed[code]);
   const requires = courseInfo(code).requires;
   const ready = (c, concurrent) => readyBy(c, index, concurrent);
-  const needsThis = c => plan.placed[c] && !canBeMet(courseInfo(c).requires, other => other !== code && inPlanOrDone(other));
+  const needsThis = c => plan.placed[c] && plannable(courseInfo(c).requires) &&
+                         !canBeMet(courseInfo(c).requires, other => other !== code && inPlanOrDone(other));
   return !canBeMet(requires, ready) && canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (!concurrent && needsThis(c)));
 }
 
