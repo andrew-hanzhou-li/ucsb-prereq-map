@@ -43,6 +43,8 @@ function passedCourse(code) {
   The GPA over the courses with letter grades, optionally only those
   planned up to a quarter (for "GPA at the end of year 2"). Returns
   { gpa, units, points } (gpa null if nothing's graded yet).
+  Courses in the community college years are left out: a UC GPA has only
+  UC courses.
 */
 function gpaOf(untilSlotIndex) {
   let units = 0;
@@ -50,6 +52,7 @@ function gpaOf(untilSlotIndex) {
   for (const code of Object.keys(plan.grades)) {
     const grade = plan.grades[code];
     if (!(grade in GRADE_POINTS)) continue;
+    if (plan.placed[code] && atCollege(plan.placed[code])) continue;
     if (untilSlotIndex !== undefined) {
       const slot = plan.placed[code];
       if (slot && slotIndex(slot) > untilSlotIndex) continue;
@@ -84,7 +87,8 @@ function gpaSummaryHtml() {
          " graded units" + (inProgress ? ", " + inProgress + " in progress" : "") + ".</p>" +
          '<p class="note">Only courses in this plan count, so it matches your UC GPA' + (CAMPUS === "ucsb" ? " on GOLD" : "") + ' only if the plan has every graded course ' +
          "you've taken" + (CAMPUS === "ucsb" ? " (reading your transcript adds them all)" : "") + ". P/NP and In Progress don't count. A repeated course counts once, " +
-         "with its latest grade; the UC replaces only D, F and NP grades, for the first 16 repeated units, so your official GPA may differ.</p>";
+         "with its latest grade; the UC replaces only D, F and NP grades, for the first 16 repeated units, so your official GPA may differ." +
+         (plan.college ? " Grades from " + escapeHtml(plan.college) + " aren't part of a UC GPA, so they're left out." : "") + "</p>";
 }
 
 el.panelBody.addEventListener("change", function (event) {
@@ -121,13 +125,13 @@ function targetFor(goal, year) {
   let remaining = 0;
   for (const code of Object.keys(plan.placed)) {
     const index = slotIndex(plan.placed[code]);
-    if (index < 0 || index > last) continue;
+    if (index < 0 || index > last || atCollege(plan.placed[code])) continue;
     const grade = plan.grades[code];
     if (!grade || grade === "IP") remaining += unitsOf(code);
   }
   for (const e of plan.electives || []) {
     const index = slotIndex(e.slot);
-    if (index >= 0 && index <= last) remaining += slotUnits(e);
+    if (index >= 0 && index <= last && !atCollege(e.slot)) remaining += slotUnits(e);
   }
   if (!remaining) return { needed: null, remaining: 0, sofar: sofar };
   const needed = (goal * (sofar.units + remaining) - sofar.points) / remaining;

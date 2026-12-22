@@ -171,7 +171,10 @@ function setCollege(name) {
   if (plan.firstYear !== 3) {
     // A four-year plan becomes a transfer plan: years 1 and 2 are now the
     // college's, so upper-division courses there go to the UC years.
+    // The plan still starts the same Fall, so the first Fall at the UC
+    // (startYear) is two years later.
     plan.firstYear = 3;
+    plan.startYear += 2;
     plan.years = Math.max(2, plan.years - 2);
   }
   plan.college = college;

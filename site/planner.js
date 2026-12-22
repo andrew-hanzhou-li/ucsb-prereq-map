@@ -217,9 +217,12 @@ function unitRange(code) {
 
 // Units counted for a course: the student's choice for a variable-unit
 // course, otherwise the catalog's (the smallest, for a range they haven't set).
+// A graded course keeps the units it was taken for (from the transcript),
+// even if the catalog has changed them since.
 function unitsOf(code) {
   const range = unitRange(code);
   const chosen = plan.units[code];
+  if (plan.grades[code] && chosen !== undefined) return chosen;
   if (chosen >= range[0] && chosen <= range[1]) return chosen;
   return range[0];
 }

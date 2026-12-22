@@ -276,10 +276,12 @@ async function openPlan(shared) {
 
 function refreshPlan() {
   if (!graph || currentView !== "plan") return;
-  // "First quarter at UCSB": the last eight Falls and the next one.
+  // "First quarter at UCSB": the last eight Falls and the next one (three,
+  // for someone who may be starting community college now).
   const thisFall = defaultStartYear();
+  const lastFall = thisFall + (plan.college ? 3 : 1);
   const years = [];
-  for (let y = Math.min(plan.startYear, thisFall - 8); y <= Math.max(plan.startYear, thisFall + 1); y++) years.push(y);
+  for (let y = Math.min(plan.startYear, thisFall - 8); y <= Math.max(plan.startYear, lastFall); y++) years.push(y);
   planEl.start.innerHTML = years.map(y => '<option value="' + y + '">' + y + "</option>").join("");
   planEl.start.value = plan.startYear;
   planEl.transfer.checked = plan.firstYear === 3;
@@ -413,10 +415,11 @@ planEl.start.addEventListener("change", function () {
 // A transfer student starts in year 3, with two years to plan.
 planEl.transfer.addEventListener("change", function () {
   // A plan with community college years (transfer.js) becomes four UC years:
-  // the courses stay where they are, now at the UC.
+  // the courses stay where they are (and in the same years), now at the UC.
   if (!planEl.transfer.checked && plan.college) {
     delete plan.college;
     plan.firstYear = 1;
+    plan.startYear -= 2;
     plan.years += 2;
     planChanged();
     return;
