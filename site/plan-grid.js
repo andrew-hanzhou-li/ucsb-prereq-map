@@ -275,7 +275,12 @@ async function openPlan(shared) {
     if (incoming) {
       const hasOwn = Object.keys(plan.placed).length > 0;
       if (!hasOwn || window.confirm("Replace your saved plan with the one in this link?")) {
-        plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades });
+        // (The reader's own grades stay, with the units they were earned for.)
+        const units = Object.assign({}, incoming.units);
+        for (const code of Object.keys(plan.grades)) {
+          if (code in plan.units) units[code] = plan.units[code]; else delete units[code];
+        }
+        plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades, units: units });
         savePlan();
       }
     } else unread = true;

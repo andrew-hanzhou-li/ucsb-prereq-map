@@ -3425,6 +3425,7 @@ def check_plans(p):
     check_plans_early_years(page)
     check_plans_lab_marks(page)
     check_plans_added(page)
+    check_plans_link_units(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3975,6 +3976,16 @@ def check_plans_added(page):
     check("plans: but one moved to a term or in progress stays there", got[1:] == ["1-W", got[0]["PSTAT 183"]], got)
     got = page.evaluate("""() => { plan = cleanPlan({ firstYear: 1, years: 4, placed: { "PSTAT 174": "1-F" } }); planChanged(); autoFill(true); return plan.placed["PSTAT 174"]; }""")
     check("plans: and so does a course of a plan saved before there was such a mark", got == "1-F", got)
+
+
+def check_plans_link_units(page):
+    """The units in someone's link don't change the units of the reader's own graded courses."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    got = page.evaluate("""async () => { plan.grades = { "ECON 1": "B", "ECON 2": "A" }; plan.units = { "ECON 1": 4 }; planChanged(); const usual = unitsOf("ECON 2");
+      const link = btoa(JSON.stringify({ f: 1, y: 4, s: 2026, p: { "ECON 5": "1-W" }, v: { "ECON 1": 900, "ECON 2": 900, "ECON 5": 3 }, e: [] }));
+      await openPlan(link); return [plan.placed, plan.units, unitsOf("ECON 1"), unitsOf("ECON 2") === usual]; }""")
+    check("plans: a link's units don't replace those of courses the reader has a grade in",
+          got == [{"ECON 5": "1-W"}, {"ECON 1": 4, "ECON 5": 3}, 4, True], got)
 
 
 def check_claude_chat(p):
