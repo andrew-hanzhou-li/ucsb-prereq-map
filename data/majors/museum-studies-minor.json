@@ -336,18 +336,57 @@
         "type": "course",
         "code": "RG ST 179",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EACS 130",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "EACS 180",
+        "status": "inactive"
        }
       ],
       "catalog_rule_id": "AvVOoBIz",
       "label": "B.",
       "description": "16 units from the following courses, with at least two courses in Art History:",
-      "notes": "Courses outside the department may have required prerequisites.\nEACS 130 and 180 also included\nSubstitutions and waivers are subject to approval by the chair of the department."
+      "notes": "Courses outside the department may have required prerequisites.\nEACS 130 and 180 also included\nSubstitutions and waivers are subject to approval by the chair of the department.",
+      "limits": [
+       {
+        "least": 2,
+        "codes": [
+         "ARTHI 107C",
+         "ARTHI 115E",
+         "ARTHI 121F",
+         "ARTHI 138G",
+         "ARTHI 141A",
+         "ARTHI 141D",
+         "ARTHI 141G",
+         "ARTHI 141H",
+         "ARTHI 141MH",
+         "ARTHI 143E",
+         "ARTHI 143F",
+         "ARTHI 148C",
+         "ARTHI 186RW",
+         "ARTHI 187A",
+         "ARTHI 187B",
+         "ARTHI 187C",
+         "ARTHI 187H",
+         "ARTHI 187W",
+         "ARTHI 187Z"
+        ]
+       }
+      ]
      }
     ],
     "catalog_rule_id": "ysGvlGe8",
     "description": "20 upper-division units required, distributed as follows:"
    }
   }
+ ],
+ "overrides_applied": [
+  "\"16 units from the following courses, with at least two courses in Art History\" and \"EACS 130 and 180 also included\"."
  ],
  "courses": [
   {
@@ -601,8 +640,18 @@
    "section": "UPPER DIVISION"
   },
   {
+   "code": "EACS 130",
+   "status": "inactive",
+   "section": "UPPER DIVISION"
+  },
+  {
    "code": "EACS 179",
    "status": "active",
+   "section": "UPPER DIVISION"
+  },
+  {
+   "code": "EACS 180",
+   "status": "inactive",
    "section": "UPPER DIVISION"
   },
   {

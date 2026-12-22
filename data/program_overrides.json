@@ -1510,6 +1510,10 @@
     "auLPSkiB": {
      "node": {"items": [{"items_of": "auLPSkiB"}, {"courses_of": ["u9JfrlKk"]}]},
      "why": "\"Two additional courses from Area C above and/or from any UD Art History electives\". The catalog stores only the Art History list."
+    },
+    "SG7lcPUX": {
+     "node": {"limits": [{"least": 1, "codes": [{"numbered": "ARTHI 1-99"}, {"numbered": "ARTHIW 1-99"}]}]},
+     "why": "\"At least one course in Area C must come from Art History\"."
     }
    }
   },
@@ -1792,6 +1796,282 @@
       "items": [{"courses_of": ["T3hZ9BuY"]}, {"rule": "QaUdhUQR"}, {"rule": "JB1J0kQ1"}, {"rule": "M8YVNWjm"}]
      },
      "why": "\"36 UD History units from the following courses, distributed as follows\". The catalog stores one course."
+    }
+   }
+  },
+  "6jRikJ0kTEiFJgF5KRqY": {
+   "change": {
+    "j7V5WhTl": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "limits": [
+       {"most": 16, "units": true, "codes": [{"numbered": "ANTH 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "CH ST 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "ENGL 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "ENV S 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "HIST 1-299"}]}
+      ]
+     },
+     "why": "\"20 UD units from at least 2 different departments, chosen from the list of courses below\". The catalog marks the whole list \"complete all\" (44 courses). At most 16 units from one department leaves at least one course for a second; these five departments are the ones with more than 16 units in the list."
+    }
+   }
+  },
+  "AXni4dsrCMDpQ9DHAxdG": {
+   "change": {
+    "acAyXBvE": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"One course from World Cultures\". The catalog marks the whole list \"complete all\"."
+    },
+    "hiluDKo3": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"One Art History course from an additional field\". The catalog marks the whole list \"complete all\"."
+    }
+   }
+  },
+  "BADANCE": {
+   "change": {
+    "n7Sh55fB": {
+     "node": {"type": "units", "units": 6},
+     "note": "The catalog: electives to bring the total to 36 units. The rest of this section comes to at least 30 units, so this list needs 6.",
+     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\"."
+    }
+   }
+  },
+  "1Y81tx7rjeP3wMSGIBfV": {
+   "change": {
+    "JCENVyKT": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "vaZ59lud"},
+       {"rule": "ZeQ0gAeF"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One focus",
+        "items": [
+         {
+          "type": "all",
+          "label": "Paleobiology focus",
+          "items": [
+           {"rule": "Egy2LBGZ"},
+           {
+            "label": "C. More electives, to 54 units (12-14 for this focus)",
+            "type": "units",
+            "units": 13,
+            "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "label": "Geobiology focus",
+          "items": [
+           {"rule": "NVyt5pCz"},
+           {
+            "label": "C. More electives, to 54 units (15-16 for this focus)",
+            "type": "units",
+            "units": 15,
+            "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Additional elective units to bring the total in the UD major to 54 (15-16 units for the Geobiology focus or 12-14 units for the Paleobiology focus)\", and \"Additional courses allowed if not used in the requirements above: Earth 141, 143, 144, 148, or 149\". The catalog stores both focuses and every elective as required. The other courses come to 41 units with the Paleobiology focus and 39 with Geobiology (with EARTH 104A), so 13 and 15 are left."
+    }
+   }
+  },
+  "BALINGGERMAN": {
+   "change": {
+    "BZQNlVdx": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BALINGSLAVIC": {
+   "change": {
+    "sw8WgrH6": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BALINGSPANISH": {
+   "change": {
+    "nTgAGL9E": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BAFAMST": {
+   "change": {
+    "rk1Srqqk": {
+     "node": {
+      "items": [
+       {"items_of": "rk1Srqqk"},
+       {"numbered": "FAMST 113"},
+       {"numbered": "FAMST 122"},
+       {"numbered": "FAMST 125"},
+       {"numbered": "FAMST 128"},
+       {"numbered": "FAMST 148"},
+       {"numbered": "FAMST 150"},
+       {"numbered": "FAMST 151"},
+       {"numbered": "FAMST 155"},
+       {"numbered": "FAMST 165"},
+       {"numbered": "FAMST 166"}
+      ]
+     },
+     "why": "The list's note names \"FAMST 113AA-ZZ, 122AA-ZZ, 125AA-ZZ, 128AA-ZZ, 148AA-ZZ, 150AA-ZZ, 151AA-ZZ, 155AA-ZZ, 165AA-ZZ, 166AA-ZZ\"; the list leaves them out."
+    },
+    "udZuRV1g": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "IMS0wu4q"},
+       {"rule": "rk1Srqqk"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course (4 units)",
+        "items": [
+         {"rule": "qTZJqBdU"},
+         {"type": "choose", "count": 1, "label": "Or one more from area A", "items": [{"courses_of": ["IMS0wu4q"]}]},
+         {"type": "choose", "count": 1, "label": "Or one more from area B", "items": [{"courses_of": ["rk1Srqqk"]}]}
+        ]
+       }
+      ]
+     },
+     "why": "\"16 elective units to be chosen from the following courses, with at least 4 units from area A, and at least 8 units from area B\": the last 4 units may come from any area. The catalog stores one course from area C."
+    }
+   }
+  },
+  "vWNTsyXphvYy0lSOkCEn": {
+   "change": {
+    "G7UcEtcu": {
+     "node": {
+      "items": [{"items_of": "G7UcEtcu"}, {"numbered": "ARTHI 136"}, {"numbered": "ARTHI 137"}, {"numbered": "ARTHI 142"}],
+      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}]
+     },
+     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. (It also names ARTHI 186, but only \"approved\" ones, so those stay out.)"
+    }
+   }
+  },
+  "u7cr9KDjDnnB8CYvYhAY": {
+   "change": {
+    "AvVOoBIz": {
+     "node": {
+      "items": [{"items_of": "AvVOoBIz"}, "EACS 130", "EACS 180"],
+      "limits": [{"least": 2, "codes": [{"numbered": "ARTHI 100-199"}]}]
+     },
+     "why": "\"16 units from the following courses, with at least two courses in Art History\" and \"EACS 130 and 180 also included\"."
+    }
+   }
+  },
+  "BAHSARTMUSEUMST": {
+   "change": {
+    "Wx01s29H": {
+     "node": {"limits": [{"least": 3, "codes": [{"numbered": "ARTHI 100-199"}]}]},
+     "why": "\"20 units from the following courses, with at least three courses in Art History\"."
+    }
+   }
+  },
+  "Ww0LJ9rq4EamyT5dYkhC": {
+   "change": {
+    "O5UBwEI4": {
+     "node": {
+      "items": [{"items_of": "O5UBwEI4"}, "GER 177A", "LATIN 100", "SPAN 117B", "WRIT 105PS", "WRIT 107L"],
+      "limits": [
+       {"most": 16, "units": true, "codes": [{"numbered": "HIST 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "RG ST 1-299"}]},
+       {"most": 1, "codes": ["GER 177A", "LATIN 100", "SPAN 117B", "WRIT 105PS", "WRIT 107L"]}
+      ]
+     },
+     "why": "\"20 UD units from at least two different departments\": at most 16 units from one leaves at least one course for a second (only History and Religious Studies have more than 16 units in the list). \"up to one course from the following list may be applied to the minor: German 177A; Latin 100; Spanish 117B; Writing 105PS, 107L\"."
+    }
+   }
+  },
+  "RR5QOChfokC7bLMu9qre": {
+   "change": {
+    "kwonnbbu": {
+     "node": {
+      "limits": [
+       {"most": 3, "codes": [{"numbered": "AS AM 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "CH ST 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "HIST 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "SOC 1-299"}]}
+      ]
+     },
+     "why": "\"Four courses selected from at least two different disciplines\": at most three from one. (Only these four have more than three courses in the list.)"
+    }
+   }
+  },
+  "BSCHEME": {
+   "change": {
+    "IduScaJQ": {
+     "node": {
+      "limits": [
+       {
+        "least": 9,
+        "units": true,
+        "codes": [{"numbered": "CH E 1-299"}, {"numbered": "ECE 1-299"}, {"numbered": "MATRL 1-299"}, {"numbered": "ME 1-299"}]
+       },
+       {"most": 3, "units": true, "codes": ["CH E 196", "CH E 198"]}
+      ]
+     },
+     "why": "\"At least 9 of the 15 units must be in the following departments in the College of Engineering: CH E, ECE, MATRL, ME\" and \"Three units maximum from CH E 196 and CH E 198 combined\"."
+    }
+   }
+  },
+  "gEIEmbbwlSAWFuGAZIs3": {
+   "change": {
+    "TvcYZzyF": {
+     "node": {"limits": [{"most": 5, "units": true, "codes": ["PHYS 198", "PHYS 199", "EARTH 198", "EARTH 199"]}]},
+     "why": "\"no more than 5 units from Physics 198, 199 and Earth Science 198, 199 will be accepted toward the minor\"."
+    }
+   }
+  },
+  "BSBIPSY": {
+   "change": {
+    "lF1lsTE1": {
+     "node": {
+      "items": [{"items_of": "lF1lsTE1"}, {"numbered": "PSY 163"}],
+      "limits": [{"most": 3, "codes": [{"numbered": "PSY 163"}]}]
+     },
+     "why": "The note adds \"PSY 163AA-ZZ\", which the list leaves out, and says \"Maximum of three courses in PSY 163AA-ZZ may be taken for major credit\"."
+    }
+   }
+  },
+  "9OhtTSghSQhujt3wDlFC": {
+   "change": {
+    "RNiHTL4c": {
+     "node": {"limits": [{"most": 6, "units": true, "codes": ["MUS 108", {"numbered": "MUS 120-133"}]}]},
+     "why": "\"No more than 6 units of performance/composition courses (Music 108,120-133) may be applied to the minor\"."
+    }
+   }
+  },
+  "BACLASSGRECOROM": {
+   "change": {
+    "CHEMwjGV": {
+     "node": {
+      "type": "choose",
+      "count": 5,
+      "items": [{"courses_of": ["CHEMwjGV"]}, {"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}],
+      "limits": [
+       {"least": 3, "codes": [{"numbered": "CLASS 100-199"}]},
+       {"most": 3, "codes": [{"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}]},
+       {"most": 4, "codes": [{"courses_of": ["zx7ftBPQ"]}]},
+       {"most": 4, "codes": [{"courses_of": ["YwDCQbQ4"]}]},
+       {"most": 4, "codes": [{"courses_of": ["lD4xzWcq"]}]},
+       {"most": 4, "codes": [{"courses_of": ["s5TpGcnv"]}]}
+      ]
+     },
+     "why": "\"Five courses in at least two areas, of which at least three courses must be Classics courses\" and \"Up to 3 upper-division courses in Latin or Greek may be applied\". The catalog asks for 8 of the 4 areas, which nobody can finish. At most four from one area leaves one for a second."
     }
    }
   }

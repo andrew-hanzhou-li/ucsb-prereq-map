@@ -486,6 +486,29 @@ CORRECTED_RULES = [
     ("philosophy-ba", "erjyJZSt", "units 20 (most 12 units)"),
     ("iranian-studies-minor", "hIhDmQ61", "units 20 (least 1)"),
     ("english-minor", "DgAkqrt2", "units 12"),
+    # Whole lists marked "complete all" where the words say to pick from them.
+    ("american-indian-and-indigenous-studies-minor", "j7V5WhTl",
+     "units 20 (most 16 units, most 16 units, most 16 units, most 16 units, most 16 units)"),
+    ("history-of-art-architecture-minor", "acAyXBvE", "choose 1"),
+    ("history-of-art-architecture-minor", "hiluDKo3", "choose 1"),
+    ("dance-ba", "n7Sh55fB", "units 6"),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", "JCENVyKT", "all: all, all, choose 1"),
+    ("classics-ba-greek-and-roman-culture-emphasis", "CHEMwjGV", "choose 5 (least 3, most 3, most 4, most 4, most 4, most 4)"),
+    # "With at least ..." and "no more than ...".
+    ("linguistics-ba-german-emphasis", "BZQNlVdx", "units 12 (most 4 units)"),
+    ("linguistics-ba-slavic-emphasis", "sw8WgrH6", "units 12 (most 4 units)"),
+    ("linguistics-ba-spanish-emphasis", "nTgAGL9E", "units 12 (most 4 units)"),
+    ("film-and-media-studies-ba", "udZuRV1g", "all: units 4, units 8, choose 1"),
+    ("architecture-urban-history-minor", "G7UcEtcu", "units 20 (least 12 units)"),
+    ("museum-studies-minor", "AvVOoBIz", "units 16 (least 2)"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "Wx01s29H", "units 20 (least 3)"),
+    ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "SG7lcPUX", "choose 3 (least 1)"),
+    ("legal-humanities-minor", "O5UBwEI4", "units 20 (most 16 units, most 16 units, most 1)"),
+    ("labor-studies-minor", "kwonnbbu", "choose 4 (most 3, most 3, most 3, most 3)"),
+    ("chemical-engineering-bs", "IduScaJQ", "units 15 (least 9 units, most 3 units)"),
+    ("astronomy-and-planetary-science-minor", "TvcYZzyF", "units 10 (most 5 units)"),
+    ("biopsychology-bs", "lF1lsTE1", "choose 6 (most 3)"),
+    ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
 ]
 
 # Courses a program's notes say don't count.

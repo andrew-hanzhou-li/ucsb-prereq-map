@@ -355,11 +355,54 @@
         "type": "course",
         "code": "PSY 162",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163AA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163BG",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163IT",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163ME",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSY 163TS",
+        "status": "active"
        }
       ],
       "catalog_rule_id": "lF1lsTE1",
       "label": "C.",
-      "notes": "- PSY 163AA-ZZ\nMaximum of three courses in PSY 163AA-ZZ may be taken for major credit."
+      "notes": "- PSY 163AA-ZZ\nMaximum of three courses in PSY 163AA-ZZ may be taken for major credit.",
+      "limits": [
+       {
+        "most": 3,
+        "codes": [
+         "PSY 163",
+         "PSY 163AA",
+         "PSY 163BG",
+         "PSY 163IT",
+         "PSY 163ME",
+         "PSY 163TS"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",
@@ -919,6 +962,9 @@
    "notes": "- Enrollment in PSY 110 or higher courses is contingent upon satisfying pre-major requirements.\n- 197A-B-C, 199, 199P require faculty consent and departmental approval for enrollment."
   }
  ],
+ "overrides_applied": [
+  "The note adds \"PSY 163AA-ZZ\", which the list leaves out, and says \"Maximum of three courses in PSY 163AA-ZZ may be taken for major credit\"."
+ ],
  "courses": [
   {
    "code": "CHEM 1A",
@@ -1442,6 +1488,11 @@
   },
   {
    "code": "PSY 163IT",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSY 163ME",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },

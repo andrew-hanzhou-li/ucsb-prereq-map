@@ -705,12 +705,61 @@
       "catalog_rule_id": "IduScaJQ",
       "label": "Technical Elective requirement",
       "description": "Prior approval of the student’s technical electives must be obtained from the undergraduate adviser.\nAt least 9 of the 15 units must be in the following departments in the College of Engineering: CH E, ECE, MATRL, ME",
-      "notes": "Three units maximum from CH E 196 and CH E 198 combined; only for students with GPA of 3.0 or higher."
+      "notes": "Three units maximum from CH E 196 and CH E 198 combined; only for students with GPA of 3.0 or higher.",
+      "limits": [
+       {
+        "least": 9,
+        "units": true,
+        "codes": [
+         "CH E 102",
+         "CH E 121",
+         "CH E 124",
+         "CH E 125",
+         "CH E 126",
+         "CH E 141",
+         "CH E 146",
+         "CH E 152B",
+         "CH E 154",
+         "CH E 160",
+         "CH E 166",
+         "CH E 171",
+         "CH E 173",
+         "CH E 174",
+         "CH E 196",
+         "CH E 198",
+         "ECE 130A",
+         "ECE 130B",
+         "ECE 130C",
+         "MATRL 100A",
+         "MATRL 100B",
+         "MATRL 135",
+         "MATRL 160",
+         "MATRL 185",
+         "ME 110",
+         "ME 112",
+         "ME 128",
+         "ME 134",
+         "ME 169",
+         "ME 185"
+        ]
+       },
+       {
+        "most": 3,
+        "units": true,
+        "codes": [
+         "CH E 196",
+         "CH E 198"
+        ]
+       }
+      ]
      }
     ]
    },
    "notes": "To satisfy major requirements, courses taken inside or outside the Department of Electrical and Computer Engineering, must be taken for a letter grade."
   }
+ ],
+ "overrides_applied": [
+  "\"At least 9 of the 15 units must be in the following departments in the College of Engineering: CH E, ECE, MATRL, ME\" and \"Three units maximum from CH E 196 and CH E 198 combined\"."
  ],
  "courses": [
   {
