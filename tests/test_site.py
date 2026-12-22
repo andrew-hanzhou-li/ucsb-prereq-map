@@ -3250,6 +3250,26 @@ def check_polish(p):
     check("read it: pasted text is read while a PDF is stuck, and stays when the PDF fails",
           "ECON 1" in page.inner_text("#transcript-review") and "Couldn't" not in page.inner_text("#transcript-status"),
           page.inner_text("#transcript-status"))
+
+    # So is another file. (The same file again isn't: it's still being read.)
+    stuck.clear()
+    before = page.evaluate("transcriptRun")
+    page.evaluate("transcriptRows = null; if (!transcriptEl.box.open) transcriptEl.box.showModal()")
+    page.fill("#transcript-text", "")
+    page.set_input_files("#transcript-file", {"name": "x.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 fake"})
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(300)
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(200)
+    check("read it: pressed again with the same file, it doesn't start over", page.evaluate("transcriptRun") == before + 1)
+    page.set_input_files("#transcript-file", {"name": "fall.txt", "mimeType": "text/plain",
+                                              "buffer": b"Fall 2024\nECON 2  PRINCIPLES OF ECONOMICS  4.0  B\n"})
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(600)
+    check("read it: another file is read while a PDF is stuck",
+          page.evaluate("(transcriptRows || []).map(r => r.code)") == ["ECON 2"], page.evaluate("transcriptRows"))
+    for route in stuck:
+        route.abort()
     check("polish: no JavaScript errors (heart, skeleton, keys)", not page.errors, page.errors)
     page.close()
 
