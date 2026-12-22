@@ -3409,6 +3409,7 @@ def check_plans(p):
     check_plans_order(page)
     check_plans_stay_put(page)
     check_plans_slot_programs(page)
+    check_plans_bad_quarters(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3570,6 +3571,56 @@ def check_plans_slot_programs(page):
       return [have(read.e), have(read.e.map(e => e.slice(0, 2)))];
     }""" % done, link)
     check("plans: a link's slots count, from this version and from an older one", got == [economics, economics], got)
+
+
+def check_plans_bad_quarters(page):
+    """A quarter the campus or the plan doesn't have, from a link or a saved
+    plan, doesn't break the program's page, and a plan broken by one recovers."""
+    def open_link(campus, plan):
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus)
+        page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+        page.evaluate("localStorage.clear()")
+        packed = base64.b64encode(plan.encode()).decode().replace("+", "-").replace("/", "_").rstrip("=")
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus + "/plan/economics-ba/" + packed)
+        page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/economics-ba/')", timeout=20000)
+
+    def reopen(campus, view):
+        """The program's page as a later visit gets it: [courses, chips in the grid, or boxes on the map]."""
+        page.goto("about:blank")
+        page.goto(SITE + "#" + campus + "/" + view + "economics-ba")
+        page.wait_for_function("graph && !el.views.hidden", timeout=20000)
+        return page.evaluate("[plan.placed, document.querySelectorAll(currentView === 'plan' ? '#plan-grid .chip' : '#stage .box').length > 0]")
+
+    link = '{"f":1,"y":4,"s":2026,"u":0,"c":%s,"p":{"ECON 1":"%s"},"v":{},"e":[["s1","%s"]]}'
+    for campus, slot, fixed in [("ucb", "1-W", "1-F"), ("ucsb", "-1-F", "1-F"), ("ucsb", "99-F", "10-F")]:
+        open_link(campus, link % (16, slot, slot))
+        got = [page.evaluate("[plan.placed['ECON 1'], plan.electives[0].slot]"), page.locator('#plan-grid [data-plan-show="ECON 1"]').count()]
+        check("plans: a link with a quarter the plan can't have (%s, %s) opens, and shows the course" % (campus, slot),
+              got == [[fixed, fixed], 1], got)
+        check("plans: and the program's Plan and Map open on later visits (%s, %s)" % (campus, slot),
+              reopen(campus, "plan/")[1] and reopen(campus, "")[1])
+    open_link("ucsb", link % ("1e999", "1-F", "1-W"))
+    check("plans: a link's unit limit stays within the settings", page.evaluate("plan.cap") == 30, page.evaluate("plan.cap"))
+
+    # Plans broken before: saved as they were then.
+    for campus, saved in [("ucb", {"placed": {"ECON 1": "1-W"}, "cap": None}),
+                          ("ucsb", {"placed": {"ECON 1": "-1-F"}, "grades": {"ECON 1": "IP"}, "electives": [{"id": "e1", "key": "s1", "slot": "-1-S"}]}),
+                          ("ucsb", {"placed": {"ECON 1": "5-F"}, "years": 4, "electives": [{"id": "e1", "key": "s1", "slot": "2-U"}]})]:
+        page.evaluate("([key, saved]) => localStorage.setItem(key, JSON.stringify(saved))", ["prereq." + campus + ".plan", saved])
+        got = reopen(campus, "plan/")
+        chips = page.locator('#plan-grid .chip').count()
+        check("plans: a saved plan with a bad quarter recovers (%s, %s)" % (campus, saved["placed"]["ECON 1"]),
+              list(got[0]) == ["ECON 1"] and chips == 1 + len(saved.get("electives", [])) and page.evaluate("plan.cap >= 4"), [got, chips])
+
+    # "Not at a college" with a course in progress in year 1, then no longer a transfer student.
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("moveTo('ECON 1', '1-F'); moveTo('ECON 2', '1-W'); plan.grades['ECON 1'] = 'IP'; planChanged(); setCollege('Santa Barbara City College'); clearCollege();")
+    got = page.evaluate("[plan.placed, slotName(plan.placed['ECON 1']) === 'Fall ' + defaultStartYear(), plan.firstYear, plan.years]")
+    check("plans: 'not at a college' keeps a graded course in its term, in a year the plan has", got == [{"ECON 1": "1-F"}, True, 1, 4], got)
+    page.evaluate("planEl.transfer.checked = true; planEl.transfer.dispatchEvent(new Event('change')); planEl.transfer.checked = false; planEl.transfer.dispatchEvent(new Event('change'));")
+    check("plans: and 'transfer student' on and off leaves it there", page.evaluate("plan.placed") == {"ECON 1": "1-F"}, page.evaluate("plan.placed"))
 
 
 def check_claude_chat(p):

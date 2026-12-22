@@ -75,6 +75,7 @@ function planFromData(data) {
   // A link can hold anything, and what it holds is saved, so keep only
   // what a real plan has: a start year near now, quarters like "1-F",
   // numbers of units, and elective slots with a key and a quarter.
+  // (cleanPlan, student.js, then puts the quarters inside the plan.)
   const start = Number(data.s);
   const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
   const placed = {};
@@ -83,11 +84,11 @@ function planFromData(data) {
   }
   const units = {};
   for (const [code, n] of Object.entries(data.v && typeof data.v === "object" ? data.v : {})) {
-    if (typeof n === "number") units[code] = n;
+    if (Number.isFinite(n) && n >= 0) units[code] = n;
   }
   const electives = (Array.isArray(data.e) ? data.e : [])
     .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
-  return {
+  return cleanPlan({
     firstYear: data.f === 3 ? 3 : 1,
     // (The community college, transfer.js: only with a transfer plan.)
     college: data.f === 3 && typeof data.k === "string" ? data.k.slice(0, 80) : undefined,
@@ -104,7 +105,7 @@ function planFromData(data) {
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
                                                      typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {},
                                                      typeof e[3] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
-  };
+  });
 }
 
 async function shareLink() {

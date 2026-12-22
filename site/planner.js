@@ -58,7 +58,6 @@ const QUARTERS = SEMESTERS ? [
 const TERM_WORD = SEMESTERS ? "semester" : "quarter";
 // The terms a course is assumed to run in when the catalog doesn't say.
 const REGULAR_TERMS = QUARTERS.filter(q => q.key !== "U").map(q => q.name);
-const MAX_YEARS = 8;
 const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
 /*

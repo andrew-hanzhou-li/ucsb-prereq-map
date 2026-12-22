@@ -427,7 +427,7 @@ function slotsOf(key) {
   slot saves its program, and its position inside that program.)
 */
 function slotKey(e) {
-  if (!e.program) return e.key;
+  if (!e.program || !e.at) return e.key;
   const program = graph.major.programs.find(p => p.stem === e.program);
   return program ? moveSection(e.at, program.first) : "";
 }

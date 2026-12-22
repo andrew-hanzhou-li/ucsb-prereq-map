@@ -190,14 +190,21 @@ function setCollege(name) {
 }
 
 // Not at a college after all: the college years go, and what was planned
-// there is taken out of the plan.
+// there is taken out of the plan. Courses with a grade stay in their terms,
+// so with any there, years 1 and 2 stay too, as years at the UC.
 function clearCollege() {
   for (const code of Object.keys(plan.placed)) {
     if (atCollege(plan.placed[code]) && !plan.grades[code]) delete plan.placed[code];
   }
   plan.electives = (plan.electives || []).filter(e => !atCollege(e.slot));
-  delete plan.college;
-  transferSay("Your college years are out of the plan.");
+  const graded = Object.keys(plan.placed).filter(code => atCollege(plan.placed[code]));
+  if (graded.length) {
+    makeFourYears(plan);     // student.js
+    transferSay("Your plan is a four-year one again: " + graded.join(", ") + (graded.length === 1 ? " has a grade, so it stays" : " have grades, so they stay") + " in years 1 and 2.");
+  } else {
+    delete plan.college;
+    transferSay("Your college years are out of the plan.");
+  }
   planChanged();
 }
 

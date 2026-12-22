@@ -433,10 +433,7 @@ planEl.transfer.addEventListener("change", function () {
   // A plan with community college years (transfer.js) becomes four UC years:
   // the courses stay where they are (and in the same years), now at the UC.
   if (!planEl.transfer.checked && plan.college) {
-    delete plan.college;
-    plan.firstYear = 1;
-    plan.startYear -= 2;
-    plan.years += 2;
+    makeFourYears(plan);     // student.js
     planChanged();
     return;
   }
