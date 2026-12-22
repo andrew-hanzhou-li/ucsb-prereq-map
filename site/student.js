@@ -215,6 +215,17 @@ function cleanPlan(saved) {
   if (p.firstYear === 3 && !p.college && years().some(year => year === 1 || year === 2)) makeFourYears(p);
 
   const first = p.college ? 1 : p.firstYear;
+  // (Graded courses before the first year, where turning "transfer student" off
+  // used to put them: the plan starts that much earlier, so they keep their terms.)
+  const early = first - Math.min(first, ...Object.keys(p.placed).filter(code => p.grades[code] && read(p.placed[code]))
+    .map(code => Number(read(p.placed[code])[1])));
+  if (early > 0 && early <= MAX_YEARS) {
+    const later = slot => read(slot) ? Number(read(slot)[1]) + early + "-" + read(slot)[2] : slot;
+    for (const code of Object.keys(p.placed)) p.placed[code] = later(p.placed[code]);
+    p.electives.forEach(e => { e.slot = later(e.slot); });
+    p.startYear -= early;
+    p.years += early;
+  }
   const last = MAX_YEARS + 2;       // (a transfer plan starts in year 3)
   const nearest = function (slot, graded) {
     const term = read(slot);

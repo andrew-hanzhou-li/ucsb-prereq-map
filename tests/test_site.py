@@ -3422,6 +3422,7 @@ def check_plans(p):
     check_plans_counts_once(page)
     check_plans_tracks(page)
     check_plans_count_tries(page)
+    check_plans_early_years(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3930,6 +3931,15 @@ def check_plans_count_tries(page):
       fillGroups = (...input) => { tries += 1; return fill(...input); };
       try { autoFill(true); } finally { fillGroups = fill; } return [tries < 100, tries]; }""")
     check("plans: Auto-fill doesn't try swaps that can't help (Dance B.F.A.)", got[0], got)
+
+
+def check_plans_early_years(page):
+    """Graded courses saved in years before the first one come back in the terms they were taken."""
+    got = page.evaluate("""() => { const p = cleanPlan({ firstYear: 1, years: 4, startYear: 2026, grades: { "ECON 1": "B", "MATH 2A": "A" },
+        placed: { "MATH 2A": "-1-F", "ECON 1": "0-W", "ECON 2": "1-F" }, electives: [{ id: "e1", key: "s1", slot: "2-S" }] });
+      return [p.placed, p.electives[0].slot, p.startYear, p.years]; }""")
+    check("plans: a saved plan with graded courses before its first year starts that much earlier",
+          got == [{"MATH 2A": "1-F", "ECON 1": "2-W", "ECON 2": "3-F"}, "4-S", 2024, 6], got)
 
 
 def check_claude_chat(p):
