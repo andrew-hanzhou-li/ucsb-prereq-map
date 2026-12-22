@@ -265,6 +265,7 @@ function showPlanSummary() {
 // Called by app.js when the Plan view opens. `shared` is a plan from a link
 // (a compressed one, starting "z", is read in the background: plan-share.js).
 async function openPlan(shared) {
+  let unread = false;
   if (shared) {
     const incoming = shared.startsWith("z") ? await unpackSharedPlan(shared) : unpackPlan(shared);
     if (currentView !== "plan") return;     // another view was opened meanwhile
@@ -274,7 +275,7 @@ async function openPlan(shared) {
         plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades });
         savePlan();
       }
-    }
+    } else unread = true;
     history.replaceState(null, "", planHashFor(currentPrograms));
   }
   planEl.autofill.hidden = onlyDepartmentMaps();
@@ -285,6 +286,10 @@ async function openPlan(shared) {
   closeSheet();      // (a course's sheet from the map doesn't cover the plan)
   refreshPlan();
   showPlanSummary();
+  if (unread) {
+    say("This link couldn't be read; part of it may be missing. Ask for it again." +
+        (Object.keys(plan.placed).length ? " The plan here is your own." : ""));
+  }
 }
 
 function refreshPlan() {

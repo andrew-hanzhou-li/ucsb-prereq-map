@@ -3413,6 +3413,7 @@ def check_plans(p):
     check_plans_summer_off(page)
     check_plans_summer_courses(page)
     check_plans_moved_by_hand(page)
+    check_plans_links(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3674,6 +3675,36 @@ def check_plans_moved_by_hand(page):
     page.evaluate("autoFill(true)")
     got = page.evaluate("plan.placed['ECON 140A']")
     check("plans: Auto-fill leaves a course moved with 'later' where it is", before != "5-F" and got == "5-F", [before, got])
+
+
+
+def check_plans_links(page):
+    """A share link carries the title and units of courses from a program that
+    isn't on screen, and one that can't be read says so."""
+    open_empty_plan(page, "ucla", "economics-ba")
+    page.evaluate("autoFill(true)")
+    page.goto(SITE + "#ucla/plan/sociology-ba")
+    page.wait_for_function("currentPrograms.length === 1 && currentPrograms[0].file === 'sociology-ba.json' && currentView === 'plan'", timeout=20000)
+    facts = "Object.keys(plan.placed).sort().map(c => [c, unitsOf(c), courseInfo(c).title])"
+    sent, link = page.evaluate(facts), page.evaluate("packPlanShort()")
+    page.evaluate("localStorage.clear()")
+    page.goto("about:blank")
+    page.goto(SITE + "#ucla/plan/sociology-ba/" + link)
+    page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/sociology-ba/')", timeout=20000)
+    got = page.evaluate(facts)
+    check("plans: a link keeps the units and titles of another program's courses", got == sent and ["ECON 103L", 1] in [g[:2] for g in got],
+          [g for g in got if g not in sent][:4])
+
+    page.goto("about:blank")
+    page.goto(SITE + "#ucla/plan/sociology-ba/" + link[:-20])
+    page.wait_for_function("graph && currentView === 'plan' && !location.hash.includes('/sociology-ba/')", timeout=20000)
+    got = [page.inner_text("#plan-message"), page.evaluate(facts) == sent]
+    check("plans: a link that's cut off says it couldn't be read, and leaves the reader's plan",
+          "couldn't be read" in got[0] and "your own" in got[0] and got[1], got)
+    bad = '{"f":1,"y":4,"s":2026,"p":{"ZZ 1":"1-F","ZZ 2":"1-F"},"i":{"ZZ 1":["<img src=x onerror=window.hurt=1>","4"],"ZZ 2":["T","<b>"]}}'
+    page.evaluate("text => { plan = Object.assign(emptyPlan(), planFromData(JSON.parse(text))); planChanged(); showPlanCourse('ZZ 1'); }", bad)
+    got = page.evaluate("[document.querySelectorAll('img[src=x]').length, window.hurt || 0, Object.keys(plan.info)]")
+    check("plans: a title from a link is shown as text, and units that aren't a number are dropped", got == [0, 0, ["ZZ 1"]], got)
 
 
 
