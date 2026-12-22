@@ -504,6 +504,8 @@ CORRECTED_RULES = [
     ("film-and-media-studies-ba", "udZuRV1g", "all: units 4, units 8, choose 1"),
     ("architecture-urban-history-minor", "G7UcEtcu", "units 20 (least 12 units)"),
     ("museum-studies-minor", "AvVOoBIz", "units 16 (least 2)"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "GKj698a2", "units 4"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "hWXHFVPK", "choose 1"),
     ("history-of-art-and-architecture-ba-museum-studies-emphasis", "Wx01s29H", "units 20 (least 3)"),
     ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "SG7lcPUX", "choose 3 (least 1)"),
     ("legal-humanities-minor", "O5UBwEI4", "units 20 (most 16 units, most 16 units, most 1)"),
