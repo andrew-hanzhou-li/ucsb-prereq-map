@@ -419,6 +419,9 @@ function foldPlanTools(part) {
     const open = name === part && !planTools.classList.contains("show-" + name);
     planTools.classList.toggle("show-" + name, open);
     document.getElementById("plan-" + name + "-button").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && name === "more" && typeof growFrom === "function") {
+      growFrom(document.getElementById("plan-more-menu"), document.getElementById("plan-more-button"));     // motion.js
+    }
   }
 }
 document.getElementById("plan-settings-button").addEventListener("click", function () { foldPlanTools("settings"); });

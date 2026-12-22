@@ -57,6 +57,9 @@ The site is one page with one plain script per job:
 | `transfer.js` | The Transfer view: community college years before the UC years |
 | `ge.js` | General education rules and progress (four campuses) |
 | `past-grades.js` | Past grades per course and instructor (UCSB and Irvine) |
+| `saved.js` | Saved programs: the heart beside a program's name, and "Saved:" on the front page |
+| `motion.js` (styles: `motion.css`) | Small movements that answer a click, a key or a drag, all off with less motion (`docs/ui-polish.md`) |
+| `access.js` | The skip link and "/" to jump to the search box |
 | `sw.js` | The offline copy for the installed app |
 
 ## Key decisions
