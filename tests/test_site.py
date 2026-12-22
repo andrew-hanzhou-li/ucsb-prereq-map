@@ -202,6 +202,53 @@ STEP_ORDER = """() => {
 }"""
 
 
+# Run in the page: courses that need a "one of" none of whose options on the
+# map comes first. (A "one of" that an exam or consent can meet doesn't count.)
+ONE_OF_ORDER = """() => {
+    const wrong = [];
+    function inTime(node, code) {
+        if (node.type === 'condition') return true;
+        if (node.type === 'and') return node.items.every(i => inTime(i, code));
+        if (node.type === 'or') return node.items.some(i => inTime(i, code));
+        if (!shown.has(node.code)) return false;
+        if (!stepOf[node.code]) return true;       // an elective has no step
+        return node.concurrent ? stepOf[node.code] <= stepOf[code] : stepOf[node.code] < stepOf[code];
+    }
+    function visit(node, code) {
+        if (!node || !node.items) return;
+        if (node.type === 'and') return node.items.forEach(i => visit(i, code));
+        if (!node.items.every(hasCourses) || !node.items.some(i => coursesIn(i).every(c => shown.has(c)))) return;
+        if (!inTime(node, code)) wrong.push(code);
+    }
+    for (const code of Object.keys(stepOf)) visit(nodesById[code].requires, code);
+    return wrong;
+}"""
+
+
+def check_one_of_steps(browser):
+    """A course that needs "one of" several courses on the map sits below the
+    earliest of them (map-layout.js, afterOneOfs)."""
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+
+    def steps(address, *codes):
+        page.goto("about:blank")
+        page.goto(SITE + "#" + address)
+        page.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=20000)
+        wrong = page.evaluate(ONE_OF_ORDER)
+        check("steps: %s: one option of every 'one of' comes first" % address, not wrong, wrong)
+        return page.evaluate("codes => codes.map(c => stepOf[c])", list(codes))
+    math, phys = steps("ucsd/aerospace-engineering-bs", "MATH 20A", "PHYS 2A")
+    check("steps: UCSD PHYS 2A is right after MATH 20A", phys == math + 1, (math, phys))
+    calc, algebra = steps("ucla/atmospheric-and-oceanic-sciences-bs", "MATH 31B", "MATH 33A")
+    check("steps: UCLA MATH 33A is after MATH 31B", algebra > calc, (calc, algebra))
+    steps("ucm/aerospace-engineering-b-s")
+    steps("ucb/environmental-earth-science-ba")
+    # Lecture and lab that need each other share a step; the lab doesn't stay in step one.
+    lecture, lab = steps("ucsc/physics-b-s-general-major", "PHYS 15A", "PHYS 5L")
+    check("steps: Santa Cruz PHYS 5L is beside PHYS 15A, the lecture it goes with", lab == lecture, (lecture, lab))
+    page.close()
+
+
 def check_campuses(p):
     """10. Choosing a campus (campus.js): the campus screen, remembering the
     choice, old links, saved data moving to the new names, and a campus
@@ -910,6 +957,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     check("campus: the campus screen fits a phone",
           phone.evaluate("document.documentElement.scrollWidth") <= 360)
     phone.close()
+    check_one_of_steps(browser)
     browser.close()
 
 

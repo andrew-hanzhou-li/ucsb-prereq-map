@@ -227,7 +227,8 @@ function bySortKey(a, b) {
   The column for "MATH 4A or 4AI" counts the earlier of the two, but the map
   may show only MATH 4A. So each course is then pushed below the
   prerequisites it actually shows (to the same step, for "may be taken at
-  the same time"). Only steps that have a course in them are numbered.
+  the same time"), and below the earliest option of each "one of"
+  (afterOneOfs). Only steps that have a course in them are numbered.
 */
 function assignSteps(codes) {
   const level = {};
@@ -235,18 +236,64 @@ function assignSteps(codes) {
   for (let pass = 0; pass < codes.length; pass++) {
     let moved = false;
     for (const code of codes) {
+      let needed = afterOneOfs(code, level);
       for (const p of prereqsOnMap(code)) {
         if (p.type !== "required" || level[p.from] === undefined) continue;
-        const needed = level[p.from] + (p.concurrent ? 0 : 1);
-        if (level[code] < needed) {
-          level[code] = needed;
-          moved = true;
-        }
+        needed = Math.max(needed, level[p.from] + (p.concurrent ? 0 : 1));
+      }
+      if (level[code] < needed) {
+        level[code] = needed;
+        moved = true;
       }
     }
     if (!moved) break;
   }
   return level;
+}
+
+/*
+  The first level a course can have after the "one of"s it needs: below the
+  option that comes first. (UCSD's PHYS 2A needs MATH 20A, 20B or 20C, so it
+  goes below MATH 20A.) Only options with all their courses on the map count.
+  An exam, consent or another non-course option, or an elective (it has no
+  step), doesn't hold a course back.
+*/
+function afterOneOfs(code, level) {
+  function after(node) {
+    if (node.type === "condition") return 0;
+    if (node.type === "course") {
+      if (needsFirst(node, code)) return Infinity;
+      return level[node.code] === undefined ? 0 : level[node.code] + (node.concurrent ? 0 : 1);
+    }
+    if (node.type === "and") return Math.max(...node.items.map(after));
+    const onMap = node.items.filter(item => coursesIn(item).every(c => shown.has(c)));
+    return Math.min(...onMap.map(after));
+  }
+  function oneOfs(node) {
+    if (!node || !node.items) return [];
+    return node.type === "or" ? [node] : node.items.flatMap(oneOfs);
+  }
+  return Math.max(0, ...oneOfs(nodesById[code].requires).map(after).filter(Number.isFinite));
+}
+
+// Does this option need `code` itself first? Then it can't be the way into
+// `code`, and pushing one below the other would never end. A lecture and lab
+// that must be taken together are fine: they share a step.
+function needsFirst(option, code) {
+  if (option.code === code) return true;
+  const seen = new Set();
+  const stack = [{ code: option.code, earlier: !option.concurrent }];
+  while (stack.length) {
+    const at = stack.pop();
+    for (const p of prereqsOnMap(at.code)) {
+      const earlier = at.earlier || !p.concurrent;
+      if (p.from === code && earlier) return true;
+      if (p.from === code || seen.has(p.from + earlier)) continue;
+      seen.add(p.from + earlier);
+      stack.push({ code: p.from, earlier: earlier });
+    }
+  }
+  return false;
 }
 
 function core() {
