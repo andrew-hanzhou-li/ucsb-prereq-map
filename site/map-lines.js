@@ -318,7 +318,8 @@ document.addEventListener("keydown", function (event) {
   // Esc inside the About or Credit box closes the box, nothing else.
   if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
   if (document.body.classList.contains("choosing-campus")) return;
-  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+  // In a search box, Esc closes its list. (A checkbox, like "I've taken this course", has no use for it.)
+  if (document.activeElement && document.activeElement.matches("input:not([type=checkbox])")) return;
   if (selected) clearSelection();
 });
 

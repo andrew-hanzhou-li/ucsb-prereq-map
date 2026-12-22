@@ -18,12 +18,18 @@ A "Title/Course #" with numbers names the UCLA courses the exam counts as
 "Unassigned") is credit with no particular course. The College of Letters
 and Science's page is used, and where Engineering's differs a row says what
 Engineering students get instead.
+
+Some exams have only half their name in the first column ("US", "European",
+"If taken May 2021 or after"), because the other half is in a heading, and two
+exams can share one ("US" is Government and also History). FULL_NAMES below
+gives each its own full name.
 """
 
 import html
 import json
 import os
 import re
+import sys
 import urllib.request
 
 PAGES = {
@@ -32,6 +38,22 @@ PAGES = {
 }
 OUTPUT = os.path.join("data", "ucla", "ap_credit.json")
 USER_AGENT = "prereq-planner (student project)"
+
+# The name in the table: what tells its exams apart (a course or a subject its
+# rows name), and each one's full name. ECON 2 is UCLA's macroeconomics course
+# and ECON 1 its microeconomics course (their catalog descriptions).
+FULL_NAMES = {
+    "US": {"POL SCI": "United States Government and Politics", "HIST": "United States History"},
+    "Comparative": {"POL SCI": "Comparative Government and Politics"},
+    "European": {"HIST": "European History"},
+    "World": {"HIST": "World History"},
+    "If taken May 2021 or after": {"ECON 2": "Macroeconomics (taken May 2021 or after)",
+                                   "ECON 1": "Microeconomics (taken May 2021 or after)"},
+    "If taken prior to May 2021": {"ECON 2": "Macroeconomics (taken before May 2021)",
+                                   "ECON 1": "Microeconomics (taken before May 2021)"},
+    "Language/Composition": {"ENGCOMP 3": "English Language and Composition"},
+    "Literature/Composition": {"ENGCOMP 3": "English Literature and Composition"},
+}
 
 
 def cells(row):
@@ -89,9 +111,46 @@ def read_page(url):
     return exams
 
 
+def split_exams(rows):
+    """Rows under one name, as one list per exam: a score that comes again starts the next exam."""
+    parts = []
+    for row in rows:
+        if not parts or any(set(row["scores"]) & set(r["scores"]) for r in parts[-1]):
+            parts.append([])
+        parts[-1].append(row)
+    return parts
+
+
+def full_name(short, rows):
+    for sign, name in FULL_NAMES[short].items():
+        if any(sign in r["equivalents"] or r["note"].startswith("credit as " + sign + " (") for r in rows):
+            return name
+    sys.exit("UCLA's AP table has an exam under \"%s\" that FULL_NAMES doesn't know: %s" % (short, rows))
+
+
+def name_exams(exams):
+    """
+    The exams by their full names, and {full name: the short name it had}.
+    Browsers can have a score saved under the short name, which counted as
+    the first exam under it, so only that one is listed.
+    """
+    named = {}
+    was = {}
+    for short, rows in exams.items():
+        if short not in FULL_NAMES:
+            named[short] = rows
+            continue
+        for i, part in enumerate(split_exams(rows)):
+            name = full_name(short, part)
+            named[name] = part
+            if i == 0:
+                was[name] = short
+    return named, was
+
+
 def main():
-    college = read_page(PAGES["college"])
-    engineering = read_page(PAGES["engineering"])
+    college, was = name_exams(read_page(PAGES["college"]))
+    engineering, _ = name_exams(read_page(PAGES["engineering"]))
     exams = []
     for name in sorted(college):
         rows = college[name]
@@ -100,7 +159,10 @@ def main():
             if other and other["equivalents"] != row["equivalents"]:
                 said = ", ".join(other["equivalents"]) if other["equivalents"] else "no particular course"
                 row["note"] = (row["note"] + "; " if row["note"] else "") + "Engineering students: " + said
-        exams.append({"name": name, "rows": rows})
+        exam = {"name": name, "rows": rows}
+        if name in was:
+            exam["was"] = was[name]
+        exams.append(exam)
     chart = {
         "source": PAGES["college"],
         "catalog_year": "2026-27",

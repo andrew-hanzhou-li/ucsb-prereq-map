@@ -52,6 +52,7 @@ function isUpperDivision(code) {
 function unitTotals() {
   let planned = 0, earned = 0, upper = 0;
   for (const code of Object.keys(plan.placed)) {
+    if (failedCourse(code)) continue;      // (no units for a failed course)
     const units = unitsOf(code);
     planned += units;
     if (isUpperDivision(code)) upper += units;
@@ -129,10 +130,10 @@ function nextTermCourses(term) {
   const season = QUARTERS.find(q => q.key === term.key).name;
   const rank = { required: 0, choice: 1, prerequisite: 2, elective: 3 };
   const skip = optionsNotNeeded();
-  // Courses planned for this term or earlier are under way, not next.
+  // Courses planned for this term or earlier are under way, not next (a failed one is over).
   const names = planSlots().map(x => slotName(x.id));
   const nextAt = names.indexOf(term.name);
-  const before = code => plan.placed[code] && nextAt >= 0 && names.indexOf(slotName(plan.placed[code])) < nextAt;
+  const before = code => plan.placed[code] && !failedCourse(code) && nextAt >= 0 && names.indexOf(slotName(plan.placed[code])) < nextAt;
   return graph.nodes.filter(function (n) {
     if (isDone(n.id) || n.status !== "active" || skip.has(n.id) || before(n.id)) return false;
     // Prerequisites done, or planned before that term (the plan's own order).
@@ -157,7 +158,7 @@ function nextTermCourses(term) {
 */
 function optionsNotNeeded() {
   const skip = new Set();
-  const have = code => isDone(code) || Boolean(plan.placed[code]);
+  const have = code => isDone(code) || Boolean(plan.placed[code] && !failedCourse(code));
   function codes(node) {
     if (!node) return [];
     if (node.type === "course") return node.code ? [node.code] : [];
@@ -196,7 +197,7 @@ function nextTermHtml() {
   let html = foldStart("explore-next", "You can take in " + term.name, list.length);
   if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></details>";
   html += "<ul class=\"course-list\">" + list.slice(0, NEXT_SHOWN).map(function (n) {
-    const where = plan.placed[n.id] ? ' <span class="note">in your plan, ' + escapeHtml(slotName(plan.placed[n.id])) + "</span>" : "";
+    const where = plan.placed[n.id] ? ' <span class="note">' + (failedCourse(n.id) ? "failed in " : "in your plan, ") + escapeHtml(slotName(plan.placed[n.id])) + "</span>" : "";
     return '<li><button type="button" class="link-button" data-explore-course="' + escapeHtml(n.id) + '">' +
            escapeHtml(n.id) + "</button> " + escapeHtml(n.title || "") + where + "</li>";
   }).join("") + "</ul>";
@@ -347,7 +348,7 @@ function sharedHtml() {
            '<button type="button" class="link-button" data-explore-focus>Choose another program</button></details>';
   }
   const shared = graph.nodes.filter(n => n.programs && n.programs.length > 1 &&
-                                         (plan.placed[n.id] || isDone(n.id))).map(n => n.id).sort();
+                                         willBeDone(n.id)).map(n => n.id).sort();
   let html = foldStart("explore-shared", "Shared by your programs", shared.length);
   if (!shared.length) return html + "<p>No course in your plan counts toward more than one of them.</p></details>";
   html += "<p>" + shared.length + (shared.length === 1 ? " course counts" : " courses count") +
@@ -418,7 +419,7 @@ function programLeft(program, have, index) {
 
 // Done and planned courses, the starting point for both parts.
 function haveSet(index) {
-  const have = new Set(Object.keys(plan.placed));
+  const have = new Set(Object.keys(plan.placed).filter(code => !failedCourse(code)));
   for (const code of Object.keys(index.courses)) if (isDone(code)) have.add(code);
   return have;
 }

@@ -73,8 +73,9 @@ function transferCourses() {
 function transferState(code) {
   if (isDone(code)) return { kind: "done", text: creditFor(code) ? "✓ credit" : "✓ taken" };
   const slot = plan.placed[code];
-  if (slot && atCollege(slot)) return { kind: "college", text: "at " + plan.college + ", " + slotName(slot) };
-  if (slot) return { kind: "uc", text: "at " + campusName() + ", " + slotName(slot) };
+  const when = slot ? slotName(slot) + (failedCourse(code) ? " (failed)" : "") : "";
+  if (slot && atCollege(slot)) return { kind: "college", text: "at " + plan.college + ", " + when };
+  if (slot) return { kind: "uc", text: "at " + campusName() + ", " + when };
   return { kind: "none", text: "" };
 }
 
@@ -171,7 +172,10 @@ function setCollege(name) {
   if (plan.firstYear !== 3) {
     // A four-year plan becomes a transfer plan: years 1 and 2 are now the
     // college's, so upper-division courses there go to the UC years.
+    // The plan still starts the same Fall, so the first Fall at the UC
+    // (startYear) is two years later.
     plan.firstYear = 3;
+    plan.startYear += 2;
     plan.years = Math.max(2, plan.years - 2);
   }
   plan.college = college;
@@ -186,14 +190,21 @@ function setCollege(name) {
 }
 
 // Not at a college after all: the college years go, and what was planned
-// there is taken out of the plan.
+// there is taken out of the plan. Courses with a grade stay in their terms,
+// so with any there, years 1 and 2 stay too, as years at the UC.
 function clearCollege() {
   for (const code of Object.keys(plan.placed)) {
     if (atCollege(plan.placed[code]) && !plan.grades[code]) delete plan.placed[code];
   }
   plan.electives = (plan.electives || []).filter(e => !atCollege(e.slot));
-  delete plan.college;
-  transferSay("Your college years are out of the plan.");
+  const graded = Object.keys(plan.placed).filter(code => atCollege(plan.placed[code]));
+  if (graded.length) {
+    makeFourYears(plan);     // student.js
+    transferSay("Your plan is a four-year one again: " + graded.join(", ") + (graded.length === 1 ? " has a grade, so it stays" : " have grades, so they stay") + " in years 1 and 2.");
+  } else {
+    delete plan.college;
+    transferSay("Your college years are out of the plan.");
+  }
   planChanged();
 }
 

@@ -6,7 +6,8 @@
   Only when the site can't be reached does the page get the kept copy. So the
   site is never older than the last visit, and a catalog update shows at once.
   What works offline is what was opened before: the page itself, and the
-  campuses and programs already looked at.
+  campuses and programs already looked at. (On a first visit the page asks
+  again for the files it loaded before this worker started: campus.js.)
 
   Only this site's own files are kept; the typefaces are the site's own
   (fonts/), so they work offline too. The one-file copy isn't kept: it's a
@@ -32,7 +33,12 @@ self.addEventListener("fetch", function (event) {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("ucsb-prereq-map.html")) return;
-  event.respondWith(fetch(request).then(function (response) {
+  // "no-cache": the browser asks the site whether its own copy of a file is
+  // still right, instead of using it for ten minutes. Otherwise, just after an
+  // update, a new page could run with old scripts, or the other way round.
+  // (A page request can't be changed, only asked for again by its address.)
+  const asked = request.mode === "navigate" ? new Request(request.url, { redirect: "manual" }) : request;
+  event.respondWith(fetch(asked, { cache: "no-cache" }).then(function (response) {
     if (response.ok && response.type === "basic") {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(request, copy));

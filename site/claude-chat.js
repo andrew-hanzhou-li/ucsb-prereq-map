@@ -49,12 +49,15 @@ let chatWaitingSince = 0;  // when the last message was sent (0: not waiting)
 let chatListening = null;  // the speech recognizer while it listens
 let chatSeenReply = "";    // Claude's last reply text, to mark a new one on the button
 let chatSentCount = 0;     // how many of his messages the chat should hold, after a send
+let chatPage = 0;          // which page of GitHub's comments that count is for
+let chatKept = null;       // what the browser wouldn't store (blocked storage), until the tab closes
 
 // ---------------------------------------------------------------------------
 // 1. Saving: the locked token and the open chat's issue number
 // ---------------------------------------------------------------------------
 
 function chatSaved() {
+  if (chatKept) return chatKept;
   try {
     return JSON.parse(localStorage.getItem(CHAT.saveKey)) || null;
   } catch (error) {
@@ -65,7 +68,10 @@ function chatSaved() {
 function saveChat(saved) {
   try {
     localStorage.setItem(CHAT.saveKey, JSON.stringify(saved));
-  } catch (error) { /* private window: the box works until the tab closes */ }
+    chatKept = null;
+  } catch (error) {
+    chatKept = saved;      // private window: the box works until the tab closes
+  }
 }
 
 function chatIssue() {
@@ -190,13 +196,27 @@ async function loadChat(issue) {
     if (login === CHAT.owner) messages.push({ from: "you", text: ownWords(item.body || "") });
     else if (item.user && item.user.type === "Bot") messages.push({ from: "claude", text: item.body || "" });
   }
-  return { messages: messages, url: opened.html_url };
+  return { messages: messages, url: opened.html_url, page: lastPage };
 }
 
 // Andrew's message without the "@claude" in front and the page state after.
 function ownWords(body) {
   const cut = body.indexOf(CHAT.stateMark);
   return (cut < 0 ? body : body.slice(0, cut)).replace(/^\s*@claude\s*/i, "").trim();
+}
+
+// The page's address, put together from the parts the site knows. Text that
+// somebody added to a link must not reach Claude inside Andrew's message.
+function pageAddress(withPlan) {
+  const page = location.origin + location.pathname;
+  if (typeof readHash !== "function") return page;
+  if (!CAMPUS || document.body.classList.contains("choosing-campus")) return page + "#campus";
+  const asked = readHash();
+  const programs = asked.stems.map(s => majors.find(m => stem(m.file) === s)).filter(Boolean);
+  if (asked.view === "transfer") return page + transferHashFor(programs);
+  if (asked.view === "map") return page + hashFor(programs, nodesById[asked.course] ? asked.course : null);
+  // A shared plan's address holds the plan: it goes only when "Attach my plan" is ticked.
+  return page + planHashFor(programs) + (withPlan && asked.shared ? "/" + asked.shared : "");
 }
 
 // What the page looked like when he sent the message.
@@ -208,11 +228,8 @@ async function pageState(withPlan) {
   const course = view === "plan" ? (typeof planSelected !== "undefined" ? planSelected : null)
                                  : (typeof selected !== "undefined" ? selected : null);
   const errors = window.stepwiseErrors || [];
-  // An address can hold a shared plan (#ucsb/plan/<programs>/<plan>): that
-  // part goes only when "Attach my plan" is ticked.
-  const address = withPlan ? location.href : location.href.replace(/(#[^/]*\/plan\/[^/]*)\/.+$/, "$1");
   const lines = [
-    "Page: " + address,
+    "Page: " + pageAddress(withPlan),
     "Campus: " + (typeof CAMPUS !== "undefined" && CAMPUS ? CAMPUS : "none (the campus screen)"),
     "View: " + view,
     "Programs: " + (programs.length ? programs.map(p => p.name + " (" + p.file + ")").join(", ") : "none"),
@@ -442,6 +459,7 @@ function lockChat() {
 
 function forgetDevice() {
   if (!confirm("Remove the locked token and the open chat from this device? The chats stay on GitHub.")) return;
+  chatKept = null;
   try { localStorage.removeItem(CHAT.saveKey); } catch (error) { /* nothing saved */ }
   rememberUnlocked(null);
   clearTimeout(chatPollTimer);
@@ -503,6 +521,7 @@ async function refreshChat() {
   try {
     chat = await loadChat(issue);
   } catch (error) {
+    if (chatIssue() !== issue) return;
     if (error.status === 401) {
       chatEl("claude-chat-status").textContent = "GitHub refused the token. It may have expired: use Forget this device, then set it up again.";
       return;
@@ -511,11 +530,14 @@ async function refreshChat() {
     chatPollTimer = setTimeout(refreshChat, CHAT.pollMs);
     return;
   }
+  if (chatIssue() !== issue) return;     // "New chat" was pressed meanwhile
   drawMessages(chat.messages);
   // GitHub can list a new comment a moment after it's made. Until his last
   // message is in the list, Claude's earlier reply isn't the answer to it.
   const mine = chat.messages.filter(m => m.from === "you").length;
-  if (mine > chatSentCount) chatSentCount = mine;
+  // (Only the last page of a long chat is read, so on a new page the count starts again.)
+  if (mine > chatSentCount || chat.page !== chatPage) chatSentCount = mine;
+  chatPage = chat.page;
   const notListedYet = mine < chatSentCount;
   const last = chat.messages[chat.messages.length - 1];
   const status = chatEl("claude-chat-status");

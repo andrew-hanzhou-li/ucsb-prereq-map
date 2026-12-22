@@ -157,6 +157,7 @@ async function start() {
   try {
     if (!campusDetails().apChart) throw new Error("no AP chart for this campus yet");
     creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
+    moveRenamedExams();      // student.js
   } catch (error) {
     creditTable = null;
   }
@@ -178,7 +179,10 @@ async function start() {
 
 
   for (const box of [el.showElectives, el.showOutside, el.showInactive]) {
-    box.addEventListener("change", function () { draw(); });
+    box.addEventListener("change", function () {
+      draw();
+      if (selected) showDetails(selected); else showMajorSummary();     // both count what's on the map
+    });
   }
 
   // The address bar remembers the major and course (#economics-ba/ECON+10A),
@@ -362,11 +366,14 @@ async function loadFromHash() {
   }
   if (programs.map(p => p.id).join("+") !== currentPrograms.map(p => p.id).join("+")) {
     if (!(await loadPrograms(programs))) return;
+  } else {
+    loading += 1;           // Back to the open program: one still loading mustn't replace it
   }
   showView(wanted.view, wanted.shared);
   if (wanted.view !== "map") return;
   if (wanted.course && nodesById[wanted.course]) {
-    if (wanted.course !== selected) selectCourse(wanted.course, true);
+    // Already selected (Back from the plan): the panel and the arrows still need drawing.
+    selectCourse(wanted.course, wanted.course !== selected);
   } else if (selected) {
     clearSelection();
   }
@@ -419,6 +426,7 @@ function showNotice(html) {
 // Back to the front page: no map, the welcome text and the lists.
 function showHome() {
   loading += 1;           // any load still in progress is no longer wanted
+  giveSlotsPrograms();    // plan-requirements.js
   currentPrograms = [];
   showChosen();
   graph = null;
@@ -500,13 +508,15 @@ function combine(entries, graphs) {
   if (graphs.length === 1) {
     const only = graphs[0];
     only.major.name = labels[0];
-    only.major.programs = [{ id: entries[0].id, name: labels[0], label: labels[0], source: only.major.source }];
+    only.major.programs = [{ id: entries[0].id, name: labels[0], label: labels[0], source: only.major.source,
+                             stem: stem(entries[0].file), first: 0 }];
     for (const node of only.nodes) node.programs = node.in_major ? [labels[0]] : [];
     return only;
   }
   const strength = { prerequisite: 0, elective: 1, choice: 2, required: 3 };
   const byId = {};
   const sections = [];
+  const firsts = [];       // where each program's sections start (plan-requirements.js, slotKey)
   const narrative = [];
   const pools = [];
   graphs.forEach(function (g, i) {
@@ -525,6 +535,7 @@ function combine(entries, graphs) {
       if (strength[node.role] > strength[merged.role]) merged.role = node.role;
       merged.column = Math.min(merged.column, node.column);
     }
+    firsts.push(sections.length);
     for (const section of g.major.sections) sections.push(Object.assign({}, section, { name: label + " — " + section.name }));
     for (const text of g.major.narrative) narrative.push(label + ": " + text);
     for (const pool of g.pools) pools.push(Object.assign({}, pool, { id: "p" + i + "-" + pool.id, section: label + " — " + pool.section }));
@@ -539,7 +550,8 @@ function combine(entries, graphs) {
       source: graphs[0].major.source,
       sections: sections,
       narrative: narrative,
-      programs: entries.map((e, i) => ({ id: e.id, name: labels[i], label: labels[i], source: graphs[i].major.source })),
+      programs: entries.map((e, i) => ({ id: e.id, name: labels[i], label: labels[i], source: graphs[i].major.source,
+                                         stem: stem(e.file), first: firsts[i] })),
     },
     nodes: nodes,
     pools: pools,
@@ -569,7 +581,9 @@ async function loadPrograms(programs) {
     if (ticket !== loading) return false;
     showHome();
     showNotice("<h2>" + escapeHtml(programs.map(p => displayName(p.name)).join(" + ")) + " didn't load</h2>" +
-               "<p>Check your internet connection, then refresh the page.</p>");
+               '<p>Check your internet connection, then <button type="button" class="text-button">try again</button>.</p>');
+    // (Its link in the list can't: the address already names it, so nothing would change.)
+    el.notice.querySelector("button").addEventListener("click", function () { loadFromHash().then(focusNewView); });
     return false;
   }
   // (General education, ge.js: loaded once per campus, before the plan needs it.)
@@ -577,6 +591,7 @@ async function loadPrograms(programs) {
   await Promise.all([typeof loadGe === "function" ? loadGe() : null,
                      typeof loadPastGrades === "function" ? loadPastGrades() : null]);
   if (ticket !== loading) return false;     // another program was picked meanwhile
+  giveSlotsPrograms();     // plan-requirements.js
   currentPrograms = programs;
   graph = combine(programs, loaded);
   doneChanged();
