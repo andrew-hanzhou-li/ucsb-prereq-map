@@ -3421,6 +3421,7 @@ def check_plans(p):
     check_plans_one_of(page)
     check_plans_counts_once(page)
     check_plans_tracks(page)
+    check_plans_count_tries(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3920,6 +3921,15 @@ def check_plans_tracks(page):
     codes = ["BIO 011", "CHEM 008", "CHEM 008L", "EE 060", "BIOE 100", "BIOE 115", "BIOE 140", "BIOE 145"]
     got = requirement_counts(page, ["s2"], codes) + requirement_counts(page, ["s2"], codes + ["BIO 011L"])
     check("plans: adding a course's lab doesn't make a list shorter (Merced Bioengineering)", got == ["7/7", "7/7"], got)
+
+
+def check_plans_count_tries(page):
+    """A list that can't be raised is seen at once: Dance B.F.A. has long lists of the same courses, all short while the plan fills up."""
+    open_empty_plan(page, "ucsb", "dance-bfa")
+    got = page.evaluate("""() => { let tries = 0; const fill = fillGroups;
+      fillGroups = (...input) => { tries += 1; return fill(...input); };
+      try { autoFill(true); } finally { fillGroups = fill; } return [tries < 100, tries]; }""")
+    check("plans: Auto-fill doesn't try swaps that can't help (Dance B.F.A.)", got[0], got)
 
 
 def check_claude_chat(p):

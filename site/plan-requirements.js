@@ -120,8 +120,8 @@ function settled(code) {
   count for American Politics), or is a track the student isn't following.
   Every try is filled again from the start under the same rules (limits, one
   place per course, AP exams), so a mended count is as strict as the first.
-  A search ends after MOST_MOVES tries: two long lists of the same courses,
-  both short (Dance B.F.A.), have thousands of swaps that can't help.
+  Most short lists can't be raised, and canBeRaised sees that without trying.
+  The other searches end after MOST_MOVES tries.
 */
 const MOST_MOVES = 200;
 
@@ -131,6 +131,7 @@ function countProgram(sections, first) {
   const codes = lists.groups.flatMap(g => g.options).flatMap(o => [o].concat(o.with || [])).map(o => o.code);
   lists.planned = new Set(codes.filter(countsInPlan));
   lists.sameAs = new Map(codes.map(code => [code, onlineBase(code) || code]));
+  lists.slotsIn = new Map(lists.groups.map(g => [g, slotsOf(g.key)]));
   // (Only what's done or planned matters from here on: a list can name 300 courses.)
   for (const group of lists.groups) {
     if (group.kind !== "course") group.options = group.options.filter(option => lists.planned.has(option.code));
@@ -150,7 +151,7 @@ function countProgram(sections, first) {
     raised = false;
     tops.forEach(function (top, i) {
       lists.moves = 0;
-      const next = best.have[i] < top.need && raiseList(found, best, i, [], 2);
+      const next = best.have[i] < top.need && canBeRaised(found, best, i) && raiseList(found, best, i, [], 2);
       if (next) { best = next; raised = true; }
     });
   }
@@ -177,6 +178,54 @@ function partsOf(node, key) {
   if (node.type === "units" || node.type === "course") return [{ node: node, key: key }];
   return (node.items || []).flatMap((item, i) => item.type === "choose" && item.count === 1
     ? partsOf(item, key + "." + i) : [{ node: item, key: key + "." + i }]);
+}
+
+/*
+  Can list number `i` be raised at all? It needs a course from another list,
+  which needs one in return, and so on, until one of them takes a course that is
+  free: planned, but counted nowhere, or where nothing is lost without it. If
+  none can be reached, every swap leaves some list shorter. The answer is also
+  yes where a swap alone could help, so that raiseList tries:
+    - a list with limits, or one counted as shared;
+    - a list with more units than it needs, or a place filled by two courses;
+    - a 4-unit course of a list counted in courses, for a 2-unit one of a list
+      counted in units.
+*/
+function canBeRaised(found, start, i) {
+  const { tops, lists } = found;
+  const isIn = (key, top) => key === top.key || key.startsWith(top.key + ".");
+  const known = {};
+  const shorterWithout = function (key, code) {      // the lists that are
+    const place = key + " " + code;
+    if (known[place]) return known[place];
+    const without = Object.assign({}, start.counted, { [key]: start.counted[key] === true ? false : start.counted[key].filter(c => c !== code) });
+    return known[place] = tops.map((top, j) => j).filter(j => isIn(key, tops[j]) && progressWith(tops[j].node, tops[j].key, without).have < start.have[j]);
+  };
+  const reached = new Set([i]);
+  const swaps = { choose: [], units: [] };      // units of the courses a list in courses, or in units, could give the other kind
+  for (const j of reached) {      // (it grows on the way)
+    const top = tops[j];
+    const inside = lists.groups.filter(g => isIn(g.key, top));
+    const plain = inside.every(g => !(g.limits || []).length && !g.minUnits && !g.share && g.options.every(o => !o.with && (o.weight || 1) === 1));
+    if (!plain || !inside.length) return true;      // (no list of its own: a pair, inside the list that names it)
+    const slots = inside.flatMap(g => lists.slotsIn.get(g));
+    const courses = inside.flatMap(g => g.kind === "units" ? start.counted[g.key] || [] : g.options.filter(o => start.counted[o.key]).map(o => o.code));
+    if (top.node.type === "units" ? totalUnits(courses) + slots.reduce((sum, e) => sum + slotUnits(e), 0) > top.need
+                                  : courses.length + slots.length > start.have[j]) return true;
+    for (const option of inside.flatMap(g => g.options)) {
+      if (!lists.planned.has(option.code) || isCountedAt(start.counted, option)) continue;
+      const held = start.usedAt[lists.sameAs.get(option.code)] || [];
+      const losers = held.flatMap(([key, code]) => shorterWithout(key, code));
+      if (!losers.length) return true;
+      // (A course required by name: its list has no other to take.)
+      if (losers.some(k => tops[k].node.type === "course")) continue;
+      losers.forEach(k => {
+        reached.add(k);
+        if ((tops[k].node.type === "units") !== (top.node.type === "units")) swaps[tops[k].node.type].push(unitsOf(option.code));
+      });
+    }
+  }
+  return swaps.choose.length > 0 && swaps.units.length > 0 && Math.max(...swaps.choose) > Math.min(...swaps.units);
 }
 
 /*
@@ -218,7 +267,7 @@ function raiseTrack(found, start, track, tried, depth) {
   const inside = Object.assign({}, found, { tops: tops });
   let now = Object.assign({}, start, { have: tops.map((top, i) => i < found.tops.length ? start.have[i] : progressWith(top.node, top.key, start.counted).have) });
   for (let i = found.tops.length; i < tops.length; i++) {
-    while (now && now.have[i] < tops[i].need) now = raiseList(inside, now, i, tried, depth);
+    while (now && now.have[i] < tops[i].need) now = canBeRaised(inside, now, i) && raiseList(inside, now, i, tried, depth);
     if (!now) return null;
   }
   return Object.assign({}, now, { have: now.have.slice(0, found.tops.length) });
@@ -290,6 +339,7 @@ function requirementGroups(sections) {
     node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
   }
   sections.forEach(([key, requirement]) => visit(requirement, key, false));
+  groups.forEach(g => g.options.forEach(option => { option.group = g; }));
   groups.forEach((g, order) => { g.order = order; });
   // (On a tie, a course required by name goes before a list that also
   // names it: CIVENG 93 is required outright, and is also one option of a
@@ -332,7 +382,7 @@ function fillGroups(lists, first, kept) {
   const countedSomewhere = new Set();
   const choices = examChoices();
   const sameExam = new Set();
-  const usedAt = {};      // course -> the places it already counts
+  const usedAt = {};      // course -> the places it already counts, [key, code]
   const same = code => lists.sameAs.get(code);     // a course and its online twin are one course
   // Two places in different options of one "one of" choice can share a
   // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
@@ -348,11 +398,11 @@ function fillGroups(lists, first, kept) {
   const coursesOf = option => [option].concat(option.with || []);      // (a pair: both)
   const spent = option => choices.length > 0 &&
     examSpent(option.code, places.flatMap(coursesOf).filter(place => !apart(place.key, option.key)).map(place => place.code), choices);
-  const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
+  const free = (code, key, outright) => (usedAt[same(code)] || []).every(([other]) =>
     apart(other, key) || (outright && outrightAt.has(other)));
   // Each list's count so far, and how many of each limit's courses it has.
   // (Its elective slots fill places from the start.)
-  const slotsIn = new Map(groups.map(g => [g, slotsOf(g.key)]));
+  const slotsIn = lists.slotsIn;
   const unitsIn = slots => slots.reduce((sum, e) => sum + slotUnits(e), 0);
   const state = new Map(groups.map(g => [g, { got: g.kind === "units" ? unitsIn(slotsIn.get(g)) : slotsIn.get(g).length,
                                               units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: new Set() }]));
@@ -402,7 +452,7 @@ function fillGroups(lists, first, kept) {
     if (group.outright) outrightAt.add(option.key);
     for (const c of courses) {
       st.has.add(same(c.code));
-      if (!group.share) (usedAt[same(c.code)] = usedAt[same(c.code)] || []).push(c.key);
+      if (!group.share) (usedAt[same(c.code)] = usedAt[same(c.code)] || []).push([c.key, c.code]);
       countedSomewhere.add(c.code);
     }
     if (group.kind === "units") {
@@ -414,7 +464,7 @@ function fillGroups(lists, first, kept) {
     }
     return true;
   };
-  for (const option of kept) take(groups.find(g => g.options.includes(option)), option);
+  for (const option of kept) take(option.group, option);
   // First, an "at least two upper-division" limit takes its courses, so a
   // shorter list that also names them (and could use others) doesn't use them up.
   // (But not a course the major requires by name: Nuclear Engineering's
@@ -465,7 +515,7 @@ function fillGroups(lists, first, kept) {
     state.get(group).units -= unitsIn(slots);
     group.options.filter(option => !waits(option)).forEach(option => take(group, option));
   }
-  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, places: places };
+  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, places: places, usedAt: usedAt };
 }
 
 // A list's elective slots: each fills a place until its course is chosen.
@@ -574,14 +624,7 @@ function progressWith(node, key, counted) {
     return { have: counts && countsInPlan(node.code) ? 1 : 0, done: counts && finished(node.code) ? 1 : 0, need: 1 };
   }
   if (node.type === "text") return { have: 0, done: 0, need: 0 };
-  const kept = withoutTwins(node.items);
-  const parts = node.items.map((item, i) => progressWith(item, key + "." + i, counted)).filter((p, i) => kept.includes(node.items[i]));
   const keySlots = slotsOf(key);
-  const slots = keySlots.length;
-  if (node.type === "all") {
-    return parts.reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),
-                        { have: 0, done: 0, need: 0 });
-  }
   if (node.type === "units") {
     let units = keySlots.reduce((sum, e) => sum + slotUnits(e), 0);
     let done = 0;
@@ -599,6 +642,14 @@ function progressWith(node, key, counted) {
       return Math.max(most, (limit.least - countedInLimit(node, key, limit, counted)) * (limit.units ? 1 : 4));
     }, 0);
     return { have: Math.min(node.units - shortUnits, units), done: Math.min(node.units - shortUnits, done), need: node.units };
+  }
+  // (After "units": a list of 390 electives has no parts to work out.)
+  const kept = withoutTwins(node.items);
+  const parts = node.items.map((item, i) => progressWith(item, key + "." + i, counted)).filter((p, i) => kept.includes(node.items[i]));
+  const slots = keySlots.length;
+  if (node.type === "all") {
+    return parts.reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),
+                        { have: 0, done: 0, need: 0 });
   }
   // choose N
   // (A course that stands for a series, like Japanese 100S, counts as that many.)
