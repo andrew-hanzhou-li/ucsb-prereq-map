@@ -354,7 +354,7 @@ Andrew approved per course and per instructor past grades at UCSB and Irvine (co
 
 Andrew asked for a chat box on the site that reaches Claude directly, with voice, that only he can use. He chose the GitHub route ("Build A") over a server. Details and setup: `docs/claude-chat.md`.
 - `site/claude-chat.js` and `site/claude-chat.css`, loaded by `wantsClaudeChat()` in `campus.js` only on a set-up browser or with `?claude`; not in the one-file copy. `window.stepwiseErrors` keeps the last 10 script errors for the page state.
-- Messages are issues and comments starting `@claude`, with a folded "Page state" block. `.github/workflows/claude.yml` (claude-code-action v1, `CLAUDE_CODE_OAUTH_TOKEN` secret, `GITHUB_TOKEN`, commits as andrew-hanzhou-li) answers only Andrew's account.
+- Messages are issues and comments starting `@claude`, with a folded "Page state" block. `.github/workflows/claude.yml` (claude-code-action v1, `CLAUDE_CODE_OAUTH_TOKEN` secret, `GITHUB_TOKEN`, commits as andrew-hanzhou-li) answers only Andrew's account, and only on issues and pull requests he opened.
 - The GitHub token is checked to be Andrew's, then locked with his password (PBKDF2 and AES-GCM); voice is the browser's SpeechRecognition.
 - Tests: site part `chat` (GitHub faked with `page.route`).
 

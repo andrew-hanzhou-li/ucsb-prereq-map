@@ -521,6 +521,20 @@ if ("serviceWorker" in navigator && !window.EMBEDDED &&
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline use is a bonus */ });
   });
+  // On a first visit the worker starts after the page has loaded its files,
+  // so it hasn't kept them. Once it's running, ask for those files again (the
+  // browser still has them), and the site opens offline after one visit.
+  // (An observer, because some of them may still be on their way.)
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      const started = performance.now();
+      new PerformanceObserver(function (list) {
+        for (const file of list.getEntries()) {
+          if (file.startTime < started && file.name.startsWith(location.origin)) fetch(file.name).catch(() => null);
+        }
+      }).observe({ type: "resource", buffered: true });
+    }, { once: true });
+  }
 }
 
 // Andrew's chat with Claude (claude-chat.js). Loaded only on a browser that

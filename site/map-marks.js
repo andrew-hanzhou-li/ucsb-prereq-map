@@ -44,7 +44,11 @@ function clearTaken() {
   saveTaken();
   updateTakenStatus();
   applyProgress();
-  if (selected) showDetails(selected); else showMajorSummary();
+  // The plan and the Transfer view count the marks too.
+  if (currentView === "plan") refreshPlan();
+  else if (currentView === "transfer") drawTransfer();
+  else if (selected) showDetails(selected);
+  else showMajorSummary();
 }
 
 // A course is done if it's ticked as taken, the student has credit for it

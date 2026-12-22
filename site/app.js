@@ -179,7 +179,10 @@ async function start() {
 
 
   for (const box of [el.showElectives, el.showOutside, el.showInactive]) {
-    box.addEventListener("change", function () { draw(); });
+    box.addEventListener("change", function () {
+      draw();
+      if (selected) showDetails(selected); else showMajorSummary();     // both count what's on the map
+    });
   }
 
   // The address bar remembers the major and course (#economics-ba/ECON+10A),
@@ -363,11 +366,14 @@ async function loadFromHash() {
   }
   if (programs.map(p => p.id).join("+") !== currentPrograms.map(p => p.id).join("+")) {
     if (!(await loadPrograms(programs))) return;
+  } else {
+    loading += 1;           // Back to the open program: one still loading mustn't replace it
   }
   showView(wanted.view, wanted.shared);
   if (wanted.view !== "map") return;
   if (wanted.course && nodesById[wanted.course]) {
-    if (wanted.course !== selected) selectCourse(wanted.course, true);
+    // Already selected (Back from the plan): the panel and the arrows still need drawing.
+    selectCourse(wanted.course, wanted.course !== selected);
   } else if (selected) {
     clearSelection();
   }
@@ -570,7 +576,9 @@ async function loadPrograms(programs) {
     if (ticket !== loading) return false;
     showHome();
     showNotice("<h2>" + escapeHtml(programs.map(p => displayName(p.name)).join(" + ")) + " didn't load</h2>" +
-               "<p>Check your internet connection, then refresh the page.</p>");
+               '<p>Check your internet connection, then <button type="button" class="text-button">try again</button>.</p>');
+    // (Its link in the list can't: the address already names it, so nothing would change.)
+    el.notice.querySelector("button").addEventListener("click", function () { loadFromHash().then(focusNewView); });
     return false;
   }
   // (General education, ge.js: loaded once per campus, before the plan needs it.)
