@@ -239,7 +239,26 @@
     "p8YYntMc": {
      "node": {
       "items": [
-       {"items_of": "p8YYntMc"},
+       {"type": "all", "items": ["MATH 104A", "MATH 104B"]},
+       {
+        "type": "all",
+        "items": [
+         "MATH 108B",
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more upper-division course",
+          "items": [{"courses_of": ["eWLfzp8Q"]}]
+         }
+        ]
+       },
+       {"type": "all", "items": ["MATH 111A", "MATH 111B"]},
+       {"type": "all", "items": ["MATH 115A", "MATH 115B"]},
+       {"type": "all", "items": ["MATH 118A", "MATH 118B"]},
+       {"type": "all", "items": ["MATH 119A", "MATH 119B"]},
+       {"type": "all", "items": ["MATH 122A", "MATH 122B"]},
+       {"type": "all", "items": ["MATH 124A", "MATH 124B"]},
+       {"type": "all", "items": ["PSTAT 120A", "PSTAT 120B"]},
        {
         "type": "choose",
         "count": 1,
@@ -257,7 +276,8 @@
        }
       ]
      },
-     "why": "The note on the three sequences: \"Alternatives: Either 132A-B or 108C-132A; Either 137A-B or 116-137A; Either 147A-B or 145-147A\". The catalog's list leaves these sequences out."
+     "note": "Three sequences, MATH 108A and 12 units of electives are 40 units. MATH 108A counts above, so if 108A-B is one of your three, take one more course.",
+     "why": "The note on the three sequences: \"Alternatives: Either 132A-B or 108C-132A; Either 137A-B or 116-137A; Either 147A-B or 145-147A\". The catalog's list leaves these sequences out. And \"40 UD units are required\": MATH 108A is asked for above, so 108A-B adds only MATH 108B here, and the concentration would stop at 36 units. With 108B goes one more course."
     },
     "x46WIpe6": {
      "node": {"limits": [{"least": 8, "units": true, "codes": [{"numbered": "MATH 100-199"}]}]},

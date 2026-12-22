@@ -545,6 +545,7 @@ ADDED = [
     ("statistics-and-data-science-ba", "su5zPStZ", "PSTAT 100"),
     ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
     ("mathematics-ba", "p8YYntMc", "MATH 147B"),
+    ("mathematics-ba", "p8YYntMc", "MATH 117"),
 ]
 
 # Two concentrations or plans, of which a student takes one.
