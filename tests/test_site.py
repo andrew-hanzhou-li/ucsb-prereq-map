@@ -3140,6 +3140,22 @@ ECS 036A PROGRAMMING B+ 4.00 13.20
 WORK IN PROGRESS:
 ECS 032C IMPLEMENTATION OF DATA STRUCTURES IN C 4.00""", apply=False)
     check("records: a title ending in a letter (Davis) is still in progress", [r[1] for r in rows] == ["B+", "IP"], rows)
+    # ...but in a past term it is one, also when the transcript leaves the points out.
+    rows = read_transcript(page, """FALL QUARTER 2024
+MAT 021A CALCULUS W 4.00
+ECS 032A INTRO TO PROGRAMMING F 4.00
+UWP 001 INTRO TO ACADEMIC LIT P 4.00""", apply=False)
+    check("records: W, F and P with no points in a past term (Davis)",
+          [(r[1], r[3]) for r in rows] == [("IP", False), ("F", True), ("P", True)], rows)
+    open_empty_plan(page, "ucr", "computer-science-b-s")
+    rows = read_transcript(page, """INSTITUTION CREDIT
+Term: Fall Quarter 2024
+MATH 009A Main UG First Year Calculus W 4.000
+CS 010A UG C++ Programming I P 4.000
+CS 010B UG C++ Programming II F 4.000
+CS 100 UG Software Construction A 4.000 16.000""", apply=False)
+    check("records: W, P and F with no points, and points with three decimals (Riverside)",
+          [(r[1], r[3]) for r in rows] == [("IP", False), ("P", True), ("F", True), ("A", True)], rows)
 
     # A dash inside a title doesn't make the title a course code.
     open_empty_plan(page, "uci", "computer-science-b-s")
@@ -3392,6 +3408,14 @@ def check_records_two_tabs(browser):
     check("records: courses added in two tabs are both saved", saved == ["ECON 1", "ECON 10A"], saved)
     second.evaluate("undoPlan()")
     check("records: Undo takes back the last change only", second.evaluate("Object.keys(plan.placed)") == ["ECON 1"])
+    # UCLA renamed some AP exams: a tab opened before that still saves the old name.
+    for tab in tabs:
+        tab.goto(SITE + "#ucla/plan/economics-ba")
+        tab.wait_for_function("typeof graph !== 'undefined' && graph && CAMPUS === 'ucla' && currentView === 'plan' && creditTable && creditTable.ap.some(e => e.was === 'US')", timeout=20000)
+    first.evaluate("localStorage.setItem(CREDIT_KEY, JSON.stringify(Object.assign({}, credit, { ap: { US: 4 } })))")
+    second.wait_for_function("Object.keys(credit.ap).length > 0", timeout=5000)
+    names = second.evaluate("[Object.keys(credit.ap), creditTable.ap.find(e => e.was === 'US').name]")
+    check("records: a score saved by a tab with the old exam names moves to the new name", names[0] == [names[1]], names)
     check("records: no JavaScript errors in two tabs", not errors, errors)
     context.close()
 

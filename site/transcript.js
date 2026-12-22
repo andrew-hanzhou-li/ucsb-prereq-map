@@ -287,11 +287,11 @@ const GRADE_PATTERN = "(?:T?[A-D][+\\-]?|T?F|T?P|NP|S|U|I|IP|W|NG|NR|Y|DR|TC)\\*
   A course in progress has no grade (and no points). A title that wrapped
   can come after the numbers, so the numbers are found anywhere.
   Davis and Banner put the grade right after the title, so a title's last
-  letter can look like one: "Capstone in Writing Studies A 4.000". A graded
-  course has its points after the units, so a single letter without points
-  stays in the title.
+  letter can look like one: "Capstone in Writing Studies A 4.000". Both list
+  the courses in progress under a heading of their own (`inProgress`): there,
+  a single letter without points stays in the title.
 */
-function readLayoutCourse(code, text, format) {
+function readLayoutCourse(code, text, format, inProgress) {
   let match = null, units = null, gradeWord = null, title = text, titleLetter = "";
   const g = "(" + GRADE_PATTERN + ")";
   const cut = m => (text.slice(0, m.index) + " " + titleLetter + " " + text.slice(m.index + m[0].length)).trim();
@@ -310,7 +310,7 @@ function readLayoutCourse(code, text, format) {
     match = text.match(new RegExp("\\s(\\d{1,2}\\.\\d{1,3})(?:\\s+" + g + ")?(?:\\s+(\\d{1,3}\\.\\d{1,3}))?(?=\\s|$)"));
     if (match) { units = Number(match[1]); gradeWord = match[2]; }
   }
-  if (match && (format === "davis" || format === "banner") && /^[A-Z]$/.test(gradeWord || "") && !match[3]) {
+  if (inProgress && match && /^[A-Z]$/.test(gradeWord || "") && !match[3]) {
     titleLetter = gradeWord;
     gradeWord = null;
   }
@@ -361,7 +361,7 @@ function parseTranscript(text) {
 
   function finish() {
     if (!pending) return;
-    const course = layout ? readLayoutCourse(pending.code, pending.text, layout) : readCourse(pending.code, pending.text);
+    const course = layout ? readLayoutCourse(pending.code, pending.text, layout, pending.inProgress) : readCourse(pending.code, pending.text);
     course.code = catalogCode(course.code);
     course.term = pending.term;
     if (pending.note) course.note = course.note ? course.note + "; " + pending.note : pending.note;
@@ -378,6 +378,7 @@ function parseTranscript(text) {
 
   let transfer = false;     // in UCSD's "Transfer Courses" section
   let bannerTransfer = false;   // in Banner's "Transfer Credit Accepted by Institution"
+  let inProgress = false;       // under Banner's "Courses in Progress" or Davis's "Work in Progress"
   const ucla = (campusDetails().transcript || {}).format === "ucla";
   let columnTerms = [];     // UCLA, pasted with both columns on one line: each column's term
 
@@ -422,12 +423,16 @@ function parseTranscript(text) {
       continue;
     }
     if (layout === "banner" && /^(INSTITUTION CREDIT|COURSES IN PROGRESS)/i.test(line)) bannerTransfer = false;
+    if (layout === "banner" || layout === "davis") {
+      if (/^(COURSES|WORK) IN PROGRESS/i.test(line)) inProgress = true;
+      else if (/^(IN PROGRESS CREDITS|INSTITUTION CREDIT|TRANSCRIPT TOTALS)/i.test(line)) inProgress = false;
+    }
     const start = courseStart(line, subjects, Boolean(layout), !format) ||
       (layout === "irvine" ? titleFirstCourse(" " + line, subjects) : null) ||
       (layout === "berkeley" ? extensionCourse(line, subjects) : null);
     if (start) {
       finish();
-      pending = { code: start.code, text: start.rest, term: term, note: start.note || "", transfer: bannerTransfer };
+      pending = { code: start.code, text: start.rest, term: term, note: start.note || "", transfer: bannerTransfer, inProgress: inProgress };
       continue;
     }
     // Year first: "2022 Fall Quarter" (Irvine, Santa Cruz).
