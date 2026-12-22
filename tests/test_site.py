@@ -3420,6 +3420,7 @@ def check_plans(p):
     check_plans_transcript_order(page)
     check_plans_one_of(page)
     check_plans_counts_once(page)
+    check_plans_tracks(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3898,6 +3899,27 @@ def check_plans_counts_once(page):
       return [everyRequirementPlanned(), allocateCourses()[list].filter(c => c === "MECENG 101").length,
               totalUnits(allocateCourses()[list]) + slotsOf(list).reduce((sum, e) => sum + slotUnits(e), 0) >= nodeForKey(list).units]; }""")
     check("plans: Auto-fill fills a shared list counted in units (Berkeley Mechanical Engineering and Business)", got == [True, 1, True], got)
+
+
+def check_plans_tracks(page):
+    """A track with two lists short is mended list by list, and a lecture with its lab can fill a place."""
+    open_empty_plan(page, "ucd", "sociology-ab")
+    codes = ["SOC 001", "SOC 046", "SOC 056", "SOC 002", "ANT 002", "HIS 017A", "PHI 005", "SOC 100", "SOC 125", "SOC 130", "SOC 104",
+             "SOC 118", "SOC 120", "SOC 122", "SOC 150", "SOC 138", "SOC 145A", "SOC 164"]
+    got = requirement_counts(page, ["s0"], codes)
+    check("plans: a finished track reads as finished (Davis Sociology)", got == ["1/1"], got)
+    short = [code for code in codes[7:] if requirement_counts(page, ["s0"], [c for c in codes if c != code]) != ["0/1"]]
+    check("plans: and without any one of its courses it doesn't", short == [], short)
+
+    open_empty_plan(page, "ucd", "economics-ab")
+    codes = ["ECN 121A", "ECN 121B", "ARE 133", "ARE 166", "ECN 152", "ECN 167"]
+    got = requirement_counts(page, ["s2"], codes) + requirement_counts(page, ["s2"], codes[:-1])
+    check("plans: Behavior & Strategy is finished with its six courses, and not with five (Davis Economics)", got == ["1/1", "0/1"], got)
+
+    open_empty_plan(page, "ucm", "bioengineering-b-s")
+    codes = ["BIO 011", "CHEM 008", "CHEM 008L", "EE 060", "BIOE 100", "BIOE 115", "BIOE 140", "BIOE 145"]
+    got = requirement_counts(page, ["s2"], codes) + requirement_counts(page, ["s2"], codes + ["BIO 011L"])
+    check("plans: adding a course's lab doesn't make a list shorter (Merced Bioengineering)", got == ["7/7", "7/7"], got)
 
 
 def check_claude_chat(p):

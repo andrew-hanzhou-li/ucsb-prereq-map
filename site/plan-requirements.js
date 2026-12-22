@@ -135,19 +135,21 @@ function countProgram(sections, first) {
   for (const group of lists.groups) {
     if (group.kind !== "course") group.options = group.options.filter(option => lists.planned.has(option.code));
   }
-  const tops = topLists(sections);
+  const tops = listsInside(sections.filter(([key]) => !graph.major.sections[Number(key.slice(1))].optional));
   let best = fillGroups(lists, first, []);
   best.have = tops.map(top => progressWith(top.node, top.key, best.counted).have);
   if (tops.every((top, i) => best.have[i] >= top.need)) return best;
-  const options = lists.groups.flatMap(g => g.options);
+  const options = lists.groups.flatMap(g => g.options).filter(option => lists.planned.has(option.code));
   // (As if every course counted everywhere: the most each part of a list could have.)
   const everywhere = {};
-  lists.groups.forEach(g => g.options.forEach(o => { everywhere[o.key] = g.kind === "units" ? g.options.map(x => x.code) : true; }));
+  lists.groups.forEach(g => g.options.forEach(o => [o].concat(o.with || []).forEach(place => {
+    everywhere[place.key] = g.kind === "units" ? g.options.map(x => x.code) : true;
+  })));
   const found = { lists: lists, options: options, everywhere: everywhere, tops: tops, first: first };
   for (let raised = true; raised;) {
     raised = false;
     tops.forEach(function (top, i) {
-      found.moves = 0;
+      lists.moves = 0;
       const next = best.have[i] < top.need && raiseList(found, best, i, [], 2);
       if (next) { best = next; raised = true; }
     });
@@ -155,24 +157,24 @@ function countProgram(sections, first) {
   return best;
 }
 
-// The lists (and required courses) every student must complete: those
-// reached through "all of" only.
-function topLists(sections) {
+// The lists (and required courses) reached through "all of" only: of a
+// program's sections, what every student must complete.
+function listsInside(nodes) {
   const tops = [];
-  (function visit(nodes) {
-    for (const [key, node] of nodes) {
+  (function visit(inside) {
+    for (const [key, node] of inside) {
       if (node.optional || node.type === "text") continue;
       if (node.type === "all") visit(node.items.map((item, i) => [key + "." + i, item]));
       else tops.push({ key: key, node: node, need: progressWith(node, key, {}).need });
     }
-  })(sections.filter(([key]) => !graph.major.sections[Number(key.slice(1))].optional));
+  })(nodes);
   return tops;
 }
 
 // The parts of a list that each fill a place in it: its courses, pairs and
 // lists, and for a "one of" inside it, that one's parts.
 function partsOf(node, key) {
-  if (node.type === "units") return [{ node: node, key: key }];
+  if (node.type === "units" || node.type === "course") return [{ node: node, key: key }];
   return (node.items || []).flatMap((item, i) => item.type === "choose" && item.count === 1
     ? partsOf(item, key + "." + i) : [{ node: item, key: key + "." + i }]);
 }
@@ -188,13 +190,18 @@ function raiseList(found, start, i, tried, depth) {
     // (A track the student has too few courses for can't fill a place.)
     const most = progressWith(part.node, part.key, found.everywhere);
     if (part.key !== top.key && most.have < most.need) continue;
+    if (part.node.type === "all") {
+      const next = raiseTrack(found, start, part, tried, depth);
+      if (next && next.have[i] > start.have[i]) return next;
+      continue;
+    }
     const has = result => progressWith(part.node, part.key, result.counted).have;
     const options = found.options.filter(o => o.key === part.key || o.key.startsWith(part.key + "."));
     let now = start;
-    // (A track that lacks two courses needs both before it fills its place.)
+    // (A list that lacks two courses needs both before it fills its place.)
     for (const option of options) {
       if (tried.includes(option.code) || isCountedAt(now.counted, option)) continue;
-      if (found.moves >= MOST_MOVES) return null;
+      if (found.lists.moves >= MOST_MOVES) return null;
       const next = moveCourse(found, now, option, tried, depth);
       if (!next || has(next) <= has(now)) continue;
       now = next;
@@ -204,6 +211,19 @@ function raiseList(found, start, i, tried, depth) {
   return null;
 }
 
+// A track (or a pair) fills its place only when each of its lists is full. So
+// they are raised one by one, as lists that may not lose a course to another.
+function raiseTrack(found, start, track, tried, depth) {
+  const tops = found.tops.concat(listsInside([[track.key, track.node]]));
+  const inside = Object.assign({}, found, { tops: tops });
+  let now = Object.assign({}, start, { have: tops.map((top, i) => i < found.tops.length ? start.have[i] : progressWith(top.node, top.key, start.counted).have) });
+  for (let i = found.tops.length; i < tops.length; i++) {
+    while (now && now.have[i] < tops[i].need) now = raiseList(inside, now, i, tried, depth);
+    if (!now) return null;
+  }
+  return Object.assign({}, now, { have: now.have.slice(0, found.tops.length) });
+}
+
 function isCountedAt(counted, option) {
   return counted[option.key] === true || (counted[option.key] || []).includes(option.code);
 }
@@ -211,7 +231,7 @@ function isCountedAt(counted, option) {
 // Count a course at `option`, and find the list that loses it another one.
 // null if a list would be left with less than it had.
 function moveCourse(found, start, option, tried, depth) {
-  found.moves += 1;
+  found.lists.moves += 1;
   let next = fillGroups(found.lists, found.first, [option].concat(start.places));
   // (A list that counts the same courses has the same count, so only the others are worked out.)
   const changed = Object.keys(Object.assign({}, start.counted, next.counted))
