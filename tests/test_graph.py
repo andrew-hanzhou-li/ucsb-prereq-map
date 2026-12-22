@@ -660,6 +660,9 @@ def test_ucsb_corrections():
             check("%s: the %d units count the courses of every list" % (program, total),
                   node["items"][1].get("may_share") and beside(top, node, set()) <= codes(node["items"][1]),
                   sorted(beside(top, node, set()) - codes(node["items"][1])))
+            # (Earth Science's 45 units also counted 117 ENV S courses, from a list the catalog attaches by mistake.)
+            more = codes(node["items"][1]) - beside(top, node, set()) - codes(node["items"][0])
+            check("%s: the %d units count no course of another list" % (program, total), not more, sorted(more)[:8])
     for program, total, lists in UNITS_IN_ALL:
         tops = [section["requirement"] for section in read(program)]
         words = "units %d (%s)" % (total, ", ".join(["least 1"] * lists))

@@ -3528,6 +3528,12 @@ def check_plans_right_list(page):
     got = requirement_counts(page, ["s1"], areas + ["ANTH 117"])
     check("plans: and 20 units with every area met are finished", got == ["24/24"], got)
 
+    # Environmental Studies courses are not the Earth Science electives of its 45 units.
+    open_empty_plan(page, "ucsb", "earth-science-ba")
+    earth = ["EARTH 104A", "EARTH 105", "EARTH 114", "EARTH 134", "EARTH 103", "EARTH 122"]
+    got = requirement_counts(page, ["s1.1"], earth + ["ENV S 101", "ENV S 105", "ENV S 111", "ENV S 113", "ENV S 128"])
+    check("plans: ENV S courses are no Earth Science electives", got == ["0/1"], got)
+
     # Courses named by a focus the student isn't following stay free for the technical electives.
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
     focus = ["SE 163", "SE 164", "SE 165", "SE 167", "SE 168"]
