@@ -136,8 +136,7 @@
     "type": "all",
     "items": [
      {
-      "type": "choose",
-      "count": 4,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -171,7 +170,8 @@
        }
       ],
       "catalog_rule_id": "GKj698a2",
-      "label": "A. Internship"
+      "label": "A. Internship",
+      "units": 4
      },
      {
       "type": "units",
@@ -320,7 +320,26 @@
       ],
       "catalog_rule_id": "Wx01s29H",
       "label": "B.",
-      "description": "20 units from the following courses, with at least three courses in Art History"
+      "description": "20 units from the following courses, with at least three courses in Art History",
+      "limits": [
+       {
+        "least": 3,
+        "codes": [
+         "ARTHI 107C",
+         "ARTHI 115E",
+         "ARTHI 121F",
+         "ARTHI 138G",
+         "ARTHI 141A",
+         "ARTHI 141D",
+         "ARTHI 141G",
+         "ARTHI 141H",
+         "ARTHI 141MH",
+         "ARTHI 143E",
+         "ARTHI 143F",
+         "ARTHI 148C"
+        ]
+       }
+      ]
      },
      {
       "type": "units",
@@ -962,48 +981,54 @@
       "description": "Eight elective units in any additional Art History upper division courses"
      },
      {
-      "type": "all",
+      "type": "choose",
       "items": [
        {
         "type": "course",
         "code": "ARTHI 187A",
-        "status": "active",
-        "from_list": "Art History 187 Seminar Series"
+        "status": "active"
        },
        {
         "type": "course",
         "code": "ARTHI 187B",
-        "status": "active",
-        "from_list": "Art History 187 Seminar Series"
+        "status": "active"
        },
        {
         "type": "course",
         "code": "ARTHI 187C",
-        "status": "active",
-        "from_list": "Art History 187 Seminar Series"
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARTHI 187D",
+        "status": "active"
        },
        {
         "type": "course",
         "code": "ARTHI 187H",
-        "status": "active",
-        "from_list": "Art History 187 Seminar Series"
+        "status": "active"
        },
        {
         "type": "course",
         "code": "ARTHI 187Z",
-        "status": "active",
-        "from_list": "Art History 187 Seminar Series"
+        "status": "active"
        }
       ],
       "catalog_rule_id": "hWXHFVPK",
       "label": "D.",
       "description": "At least one seminar from the Art History 187- series (the application of an Art History 186- series courses to Area D in lieu of a 187 requires department approval by petition)",
-      "notes": "Note: Any additional ARTHI 186-series and 187-series courses will apply towards Area C automatically and may be applied towards Area B by petition"
+      "notes": "Note: Any additional ARTHI 186-series and 187-series courses will apply towards Area C automatically and may be applied towards Area B by petition",
+      "count": 1
      }
     ]
    },
    "notes": "36 UD units are required, as follows\nNote: Students wishing to pursue an Honors thesis should consult with Faculty Undergraduate Advisor and must take at least one ARTHI 186/187 seminar prior to beginning their honors thesis."
   }
+ ],
+ "overrides_applied": [
+  "\"20 units from the following courses, with at least three courses in Art History\".",
+  "\"At least one seminar from the Art History 187- series\". The catalog marks the five seminars \"complete all\".",
+  "\"36 UD units are required\": areas B, C and D are 20, 8 and 4 units, so the internship is 4 units, as in the Museum Studies minor. The catalog stores 4 courses."
  ],
  "courses": [
   {
@@ -1608,6 +1633,11 @@
   },
   {
    "code": "ARTHI 187C",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "ARTHI 187D",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },

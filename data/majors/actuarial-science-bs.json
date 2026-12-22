@@ -271,8 +271,7 @@
       "label": "Area C"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -300,20 +299,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PSTAT 160B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSTAT 172B",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PSTAT 160B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 172B",
+        "status": "active"
        },
        {
         "type": "course",
@@ -341,16 +334,100 @@
         "status": "active"
        }
       ],
-      "units": 8,
       "catalog_rule_id": "sq263rXN",
       "label": "Area D",
       "description": "8 Units from the any of the following:",
-      "notes": "PSTAT 160B or PSTAT 172B may be used if not used in Area C."
+      "notes": "PSTAT 160B or PSTAT 172B may be used if not used in Area C.",
+      "units": 8
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
+       {
+        "type": "course",
+        "code": "PSTAT 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 115",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 122",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 123",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 132",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 133",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 134",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 135",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 140",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 194",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 194CS",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 194FM",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 194TR",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 197A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 197B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 197C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PSTAT 199",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "MATH 104A",
@@ -459,12 +536,17 @@
       ],
       "catalog_rule_id": "hNCaHO5F",
       "label": "Area E",
-      "description": "4 units from other PSTAT courses not listed in other Areas, or:"
+      "description": "4 units from other PSTAT courses not listed in other Areas, or:",
+      "units": 4
      }
     ]
    },
    "notes": "Recommended electives:\n- Econ 134A (VEE), 130 (SAS)\n- For SOA track: PSTAT 172B, 173, 175, 131; For CAS track: PSTAT 127, 131, 160B, 173, 183\nNote: Math 100A-B, 101A-B, 102A-B, 193; PSTAT 109, 182T (or W 182T), 188, 190, 193 will NOT apply to the major."
   }
+ ],
+ "overrides_applied": [
+  "\"8 Units from the any of the following\". The catalog stores one course.",
+  "\"4 units from other PSTAT courses not listed in other Areas, or:\" the courses listed. The list leaves the PSTAT courses out. These are the current ones that no other area lists, without those the section's note rules out (\"PSTAT 109, 182T (or W 182T), 188, 190, 193 will NOT apply to the major\")."
  ],
  "courses": [
   {
@@ -648,7 +730,17 @@
    "section": "PRE-MAJOR"
   },
   {
+   "code": "PSTAT 100",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
    "code": "PSTAT 105",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 115",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },
@@ -664,6 +756,16 @@
   },
   {
    "code": "PSTAT 120C",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 122",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 123",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },
@@ -684,6 +786,31 @@
   },
   {
    "code": "PSTAT 131",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 132",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 133",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 134",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 135",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 140",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },
@@ -744,6 +871,46 @@
   },
   {
    "code": "PSTAT 183",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 194",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 194CS",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 194FM",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 194TR",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 197A",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 197B",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 197C",
+   "status": "active",
+   "section": "UPPER-DIVISION MAJOR"
+  },
+  {
+   "code": "PSTAT 199",
    "status": "active",
    "section": "UPPER-DIVISION MAJOR"
   },

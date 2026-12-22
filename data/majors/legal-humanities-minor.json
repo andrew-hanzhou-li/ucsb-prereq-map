@@ -212,14 +212,81 @@
       "type": "course",
       "code": "RG ST 156CI",
       "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GER 177A",
+      "status": "inactive"
+     },
+     {
+      "type": "course",
+      "code": "LATIN 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SPAN 117B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "WRIT 105PS",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "WRIT 107L",
+      "status": "active"
      }
     ],
     "catalog_rule_id": "O5UBwEI4",
     "label": "Upper-Division Requirements",
     "description": "20 UD units from at least two different departments, chosen from the electives below",
-    "notes": "Note that up to one course from the following list may be applied to the minor: German 177A; Latin 100; Spanish 117B; Writing 105PS, 107L"
+    "notes": "Note that up to one course from the following list may be applied to the minor: German 177A; Latin 100; Spanish 117B; Writing 105PS, 107L",
+    "limits": [
+     {
+      "most": 16,
+      "units": true,
+      "codes": [
+       "HIST 112E",
+       "HIST 142AL",
+       "HIST 142R",
+       "HIST 148B",
+       "HIST 164C",
+       "HIST 168A"
+      ]
+     },
+     {
+      "most": 16,
+      "units": true,
+      "codes": [
+       "RG ST 102A",
+       "RG ST 112A",
+       "RG ST 119A",
+       "RG ST 133C",
+       "RG ST 141D",
+       "RG ST 141E",
+       "RG ST 152",
+       "RG ST 156CC",
+       "RG ST 156CI"
+      ]
+     },
+     {
+      "most": 1,
+      "codes": [
+       "GER 177A",
+       "LATIN 100",
+       "SPAN 117B",
+       "WRIT 105PS",
+       "WRIT 107L"
+      ]
+     }
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "\"20 UD units from at least two different departments\": at most 16 units from one leaves at least one course for a second (only History and Religious Studies have more than 16 units in the list). \"up to one course from the following list may be applied to the minor: German 177A; Latin 100; Spanish 117B; Writing 105PS, 107L\"."
  ],
  "courses": [
   {
@@ -268,6 +335,11 @@
    "section": "UPPER DIVISION"
   },
   {
+   "code": "GER 177A",
+   "status": "inactive",
+   "section": "UPPER DIVISION"
+  },
+  {
    "code": "HIST 28",
    "status": "active",
    "section": "PREPARATION"
@@ -299,6 +371,11 @@
   },
   {
    "code": "HIST 168A",
+   "status": "active",
+   "section": "UPPER DIVISION"
+  },
+  {
+   "code": "LATIN 100",
    "status": "active",
    "section": "UPPER DIVISION"
   },
@@ -384,6 +461,21 @@
   },
   {
    "code": "RG ST 156CI",
+   "status": "active",
+   "section": "UPPER DIVISION"
+  },
+  {
+   "code": "SPAN 117B",
+   "status": "active",
+   "section": "UPPER DIVISION"
+  },
+  {
+   "code": "WRIT 105PS",
+   "status": "active",
+   "section": "UPPER DIVISION"
+  },
+  {
+   "code": "WRIT 107L",
    "status": "active",
    "section": "UPPER DIVISION"
   }

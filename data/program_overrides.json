@@ -1,5 +1,5 @@
 {
- "about": "Hand corrections to the catalog's structured major requirements. The catalog sometimes states a rule only in a note (\"ECON 191AA-ZZ\", \"These courses will NOT apply to the major\"), which the structured data can't express. Each correction names the rule it changes by the rule's catalog id, says why, and quotes the catalog note it comes from. build_majors.py warns if a rule id no longer exists. \"count\" turns a \"complete all\" rule over a long list into \"choose N\".",
+ "about": "Hand corrections to the catalog's structured major requirements. The catalog sometimes states a rule only in words (\"ECON 191AA-ZZ\", \"These courses will NOT apply to the major\", \"40 UD units are required\"), and its structured data leaves the rule out. Each correction names the rule it changes by the rule's catalog id, says why, and quotes the catalog words it comes from. build_majors.py warns if a rule id no longer exists. The kinds: \"add\" puts courses into a list. \"exclude\" takes courses out of the whole program. \"count\" turns a \"complete all\" rule over a long list into \"choose N\". \"choose\" makes one choice of several groups the catalog lists as all required. \"change\" replaces parts of a rule (its type, count, units, limits or items); what it leaves out stays as the catalog has it. \"one_of_sections\" joins sections of which a student takes only one. How to write the items and limits of a \"change\" is in build_majors.py (written_node). Where the catalog gives only a total (\"electives to bring the total to 48 units\"), the units left for the list depend on the units of the student's other courses. Where those can differ, the list has two ways: enough units of electives, or the catalog's total over all the lists (a second list with \"may_share\", which counts courses without using them up). Where they are always the same, the units were worked out by hand from the other areas. A \"note\" on the list says which.",
  "programs": {
   "BAECON": {
    "add": {
@@ -9,6 +9,18 @@
       "ECON 191M"
      ],
      "why": "Area D's note says \"ECON 191AA-ZZ\": any lettered ECON 191 topic counts. These are the two in the current catalog."
+    }
+   },
+   "exclude": {
+    "courses": [
+     "ECON 199RA"
+    ],
+    "why": "\"Economics 199RA does not count towards the UD major.\""
+   },
+   "change": {
+    "VGj1frfe": {
+     "node": {"items": [{"items_of": "VGj1frfe"}, {"courses_of": ["pngKx5Ir"]}]},
+     "why": "\"One additional UD Economics elective course from Area D (above) or from the following\". The catalog stores only the courses listed there."
     }
    }
   },
@@ -59,6 +71,12 @@
      "PSTAT 193"
     ],
     "why": "Area B's note: \"These courses will NOT apply to the major: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   },
+   "change": {
+    "su5zPStZ": {
+     "node": {"items": [{"items_of": "su5zPStZ"}, {"courses_of": ["UL4xmu5p"]}]},
+     "why": "\"Or additional Upper Division Statistics Courses from the same list of courses in Area C\". The catalog stores only the other courses. (This is Area C; the statistics list is Area B's.)"
+    }
    }
   },
   "BSSTSDS": {
@@ -72,6 +90,12 @@
      "PSTAT 193"
     ],
     "why": "Area C's note: \"These courses will NOT apply to the major: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   },
+   "change": {
+    "OvP4tizc": {
+     "node": {"items": [{"items_of": "OvP4tizc"}, {"courses_of": ["Sox63ssM"]}]},
+     "why": "\"Or additional Upper Division Statistics Courses from the same list of courses in Area C\". The catalog stores only the other courses."
+    }
    }
   },
   "BAGEOGGEOGISCI": {
@@ -85,6 +109,2410 @@
      "count": 1,
      "note": "The catalog says \"Complete all\" for this list; read here as at least one course (see Area D). Confirm with the Geography department.",
      "why": "The catalog marks Areas C (20 courses) and E (15 courses) \"Complete all\", which no student does: Area B over a similar list is \"Complete at least 1\", and Area D (\"4 additional Units from either Area B or Area C\") only makes sense if B and C each ask for a set amount. Each is read as at least one course; confirm with the department."
+    }
+   },
+   "change": {
+    "YV6kCVjs": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "A1. Air Photos and Remote Sensing",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["pFuFYjPR"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["ZJ2FaJTQ", "j9uwHCff"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "A2. Geographic Information Systems and Cartography",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["ZJ2FaJTQ"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["pFuFYjPR", "j9uwHCff"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "A3. Quantitative Techniques and Theoretical Methods",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["j9uwHCff"]}]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from the other two concentrations",
+          "items": [{"courses_of": ["pFuFYjPR", "ZJ2FaJTQ"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Students must choose three courses from one concentration, and any three courses from the remaining two concentrations\". The catalog stores one course."
+    },
+    "dUTmtJRd": {
+     "node": {"type": "units", "units": 4, "items": [{"courses_of": ["PZIASev0", "dgiNovoS"]}]},
+     "why": "\"4 additional Units from either Area B or Area C\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "HktKyCJK0ZSb1IoIKtyk": {
+   "exclude": {
+    "courses": [
+     "PSTAT 109",
+     "PSTAT 182T",
+     "PSTATW 182T",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The electives' note: \"These courses will NOT be counted towards the minor: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   }
+  },
+  "BSMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   },
+   "change": {
+    "CRzo6LTg": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "BAMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will not apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   },
+   "change": {
+    "HnVLxtGz": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    },
+    "p8YYntMc": {
+     "node": {
+      "items": [
+       {"type": "all", "items": ["MATH 104A", "MATH 104B"]},
+       {
+        "type": "all",
+        "items": [
+         "MATH 108B",
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more upper-division course",
+          "items": [{"courses_of": ["eWLfzp8Q"]}]
+         }
+        ]
+       },
+       {"type": "all", "items": ["MATH 111A", "MATH 111B"]},
+       {"type": "all", "items": ["MATH 115A", "MATH 115B"]},
+       {"type": "all", "items": ["MATH 118A", "MATH 118B"]},
+       {"type": "all", "items": ["MATH 119A", "MATH 119B"]},
+       {"type": "all", "items": ["MATH 122A", "MATH 122B"]},
+       {"type": "all", "items": ["MATH 124A", "MATH 124B"]},
+       {"type": "all", "items": ["PSTAT 120A", "PSTAT 120B"]},
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 132A", "MATH 132B"]}, {"type": "all", "items": ["MATH 108C", "MATH 132A"]}]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 137A", "MATH 137B"]}, {"type": "all", "items": ["MATH 116", "MATH 137A"]}]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [{"type": "all", "items": ["MATH 147A", "MATH 147B"]}, {"type": "all", "items": ["MATH 145", "MATH 147A"]}]
+       }
+      ]
+     },
+     "note": "Three sequences, MATH 108A and 12 units of electives are 40 units. MATH 108A counts above, so if 108A-B is one of your three, take one more course.",
+     "why": "The note on the three sequences: \"Alternatives: Either 132A-B or 108C-132A; Either 137A-B or 116-137A; Either 147A-B or 145-147A\". The catalog's list leaves these sequences out. And \"40 UD units are required\": MATH 108A is asked for above, so 108A-B adds only MATH 108B here, and the concentration would stop at 36 units. With 108B goes one more course."
+    },
+    "x46WIpe6": {
+     "node": {"limits": [{"least": 8, "units": true, "codes": [{"numbered": "MATH 100-199"}]}]},
+     "why": "\"40 UD units are required, at least 28 of which must be in Mathematics\". The other courses of this concentration give 20 units of Mathematics, so 8 more must be among the electives."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["UPPER-DIVISION MAJOR - CONCENTRATION I", "UPPER-DIVISION MAJOR - CONCENTRATION II: High School Teaching"],
+    "name": "UPPER-DIVISION MAJOR - one concentration",
+    "why": "The catalog lists Concentration I and Concentration II one after the other, each with the whole major's units (\"40 UD units are required\"). A student takes one."
+   }
+  },
+  "BSAMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   }
+  },
+  "hRoE0M3erWvxWAcOTOFJ": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the minor: Math 100A-B, 193, 195A-B\". The catalog's 'Upper Division Math Courses' list includes some of them anyway."
+   },
+   "change": {
+    "OVxYNXk2": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "MuHphlTKZnEnZQXTRz3y": {
+   "change": {
+    "sCLCUTlu": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "BAPOLS": {
+   "change": {
+    "D3Anbiq6": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "One course from each of three subfields",
+        "items": [{"rule": "tSqD7t0a"}, {"rule": "haXrdnZP"}, {"rule": "n6cZM8G7"}, {"rule": "q5Eh7buk"}]
+       },
+       {
+        "type": "all",
+        "label": "More upper-division Political Science, to 40 units",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "label": "More electives",
+            "type": "units",
+            "units": 28,
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+           },
+           {
+            "label": "Or 40 upper-division units in all, counting the three subfield courses",
+            "may_share": true,
+            "type": "units",
+            "units": 40,
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"40 UD Political Science units are required, with at least one course from at least three different subfields\". The catalog stores one course from each of the four subfields and no units. Three courses (12 units) and 28 more units make the 40; a subfield course with its lab has 6 units, so 40 units over all the courses is a second way. A course counts in one subfield only (\"can only be applied to one subfield\"). \"Up to 4 units of Pol S 192 ... may be applied to the major\"."
+    }
+   }
+  },
+  "BSCMPSC": {
+   "change": {
+    "uTi3hqSv": {
+     "node": {
+      "limits": [{"least": 7, "codes": [{"numbered": "CMPSC 100-199"}]}, {"most": 1, "codes": ["CMPSC 192", "CMPSC 196"]}]
+     },
+     "why": "\"14 courses selected from the following list (at least 7 courses must be CMPSC courses)\" and \"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 14 courses."
+    }
+   }
+  },
+  "mcAVHSCZnQkOVw0EAf1m": {
+   "change": {
+    "fojqiY0Q": {
+     "node": {"limits": [{"most": 1, "codes": ["CMPSC 192", "CMPSC 196"]}]},
+     "why": "\"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 9 courses."
+    }
+   }
+  },
+  "BSPBS": {
+   "change": {
+    "kZfnMTAk": {
+     "node": {
+      "type": "units",
+      "units": 16,
+      "items": [{"courses_of": ["aDP5Vwrm", "u8SJROtt", "i2aFxvTs"]}],
+      "limits": [
+       {"most": 12, "units": true, "codes": [{"courses_of": ["u8SJROtt"]}]},
+       {"most": 8, "units": true, "codes": [{"courses_of": ["i2aFxvTs"]}]}
+      ]
+     },
+     "why": "\"16 additional units chosen from a combination of the following\": \"Up to 16 units\" of PSY 110-195, \"Up to 12 units\" of research or honors and \"Up to 8 units\" of interdisciplinary courses. The catalog stores one course from any of the three."
+    }
+   }
+  },
+  "BSACTSC": {
+   "change": {
+    "sq263rXN": {
+     "node": {"type": "units", "units": 8, "items": [{"courses_of": ["sq263rXN"]}]},
+     "why": "\"8 Units from the any of the following\". The catalog stores one course."
+    },
+    "hNCaHO5F": {
+     "node": {
+      "type": "units",
+      "units": 4,
+      "items": [
+       "PSTAT 100",
+       "PSTAT 115",
+       "PSTAT 122",
+       "PSTAT 123",
+       "PSTAT 132",
+       "PSTAT 133",
+       "PSTAT 134",
+       "PSTAT 135",
+       "PSTAT 140",
+       "PSTAT 194",
+       "PSTAT 194CS",
+       "PSTAT 194FM",
+       "PSTAT 194TR",
+       "PSTAT 197A",
+       "PSTAT 197B",
+       "PSTAT 197C",
+       "PSTAT 199",
+       {"courses_of": ["hNCaHO5F"]}
+      ]
+     },
+     "why": "\"4 units from other PSTAT courses not listed in other Areas, or:\" the courses listed. The list leaves the PSTAT courses out. These are the current ones that no other area lists, without those the section's note rules out (\"PSTAT 109, 182T (or W 182T), 188, 190, 193 will NOT apply to the major\")."
+    }
+   }
+  },
+  "BACOMM": {
+   "change": {
+    "ChtyZ6ug": {
+     "node": {
+      "type": "units",
+      "units": 40,
+      "items": [{"courses_of": ["f8T4amgS", "fdVIE4wJ"]}],
+      "limits": [
+       {"most": 8, "units": true, "codes": [{"courses_of": ["fdVIE4wJ"]}]},
+       {
+        "most": 16,
+        "units": true,
+        "codes": ["COMM 180", "COMM 181A", "COMM 181B", "COMM 194", "COMM 199", "COMM 199RA"]
+       },
+       {"most": 12, "units": true, "codes": ["COMM 194", "COMM 199", "COMM 199RA"]},
+       {"most": 8, "units": true, "codes": [{"numbered": "COMM 175"}]}
+      ]
+     },
+     "why": "The major is 40 units. \"Students may apply up to 8 units from outside the Department of Communication\", \"A maximum of 16 units combined of Communication 180, 181A-B, 194, 199, 199RA\", \"no more than 12 units of 194, 199, 199RA combined\" and \"a maximum of 8 units of senior capstone courses (Comm 175AA-ZZ)\". The catalog stores the outside list as an alternative to the 40 units, so one outside course finished the major."
+    }
+   }
+  },
+  "BSEE": {
+   "add": {
+    "GttsdMau": {
+     "courses": [
+      "ECE 194BB",
+      "ECE 194C",
+      "ECE 194D",
+      "ECE 194E",
+      "ECE 194M",
+      "ECE 194N",
+      "ECE 194P",
+      "ECE 194Q",
+      "ECE 194T",
+      "ECE 194U"
+     ],
+     "why": "The electives note says \"ECE 194AA-ZZ (excluding ECE 194R)\". These are the lettered ECE 194 courses in the current catalog; none is 194R."
+    }
+   },
+   "change": {
+    "GttsdMau": {
+     "node": {
+      "limits": [{"most": 4, "units": true, "codes": ["ECE 192", "ECE 196"]}, {"most": 1, "codes": ["TMP 120", "TMP 122"]}]
+     },
+     "why": "\"ECE 192 or 196 (4 units combined max)\" and \"TMP 120, 122 (1 course max)\"."
+    }
+   }
+  },
+  "BSME": {
+   "change": {
+    "GKROlYLA": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One L1 course",
+        "items": ["BIOE 120A", "ME 163", "ME 127", "ME 141A", "ME 166", "ME 152B"]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One L2 course",
+        "items": ["BIOE 120B", "ME 155A", "ME 129", "ME 141B", "ME 154", "ME 151C"]
+       }
+      ]
+     },
+     "why": "\"Two courses required: Either a group, or 1 course from L1 and 1 course from L2\". Each group is one L1 course and one L2 course, so both ways come to one of each. The catalog stores the groups only."
+    },
+    "uRpwLE1N": {
+     "node": {
+      "limits": [{"most": 4, "units": true, "codes": ["ME 197", "ME 199"]}, {"most": 1, "codes": ["TMP 120", "TMP 122"]}]
+     },
+     "why": "\"Four units maximum from ME 197 and ME 199 combined\" and \"Max of 1 TMP course may be applied\"."
+    }
+   }
+  },
+  "BASOC": {
+   "change": {
+    "vzTcaQCk": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. Culture",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["GLs72u7L"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Law, Deviance, and Social Control",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["cxzt6yAR"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Feminist and Gender Studies",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["XB3G0gwQ"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Global and International Studies",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["QAnDr0ni"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "5. Inequality, Institutions, Networks",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["rlDc2Pgd"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "6. Language Use and Social Interaction",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["ZLENqTN7"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "PrkYrrnS", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "7. Life Course, Socialization, and Interpersonal Relations",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["PrkYrrnS"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "xXN6qgPL", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "8. Race/ Ethnicity/ Nation",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["xXN6qgPL"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "FG8cGmeK"]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "9. Social Movements and Social Change",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["FG8cGmeK"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other eight areas",
+          "items": [
+           {
+            "courses_of": ["GLs72u7L", "cxzt6yAR", "XB3G0gwQ", "QAnDr0ni", "rlDc2Pgd", "ZLENqTN7", "PrkYrrnS", "xXN6qgPL"]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Two courses chosen from one of the following 9 subject areas\" and, as words with no list, \"Two additional courses chosen from any of the eight remaining subject areas\". The catalog stores one course from each of two areas, and nothing for the two additional courses."
+    }
+   }
+  },
+  "BAMDVST": {
+   "change": {
+    "yY0KljwZ": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "One course from each of three areas",
+        "items": [{"items_of": "yY0KljwZ"}]
+       },
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Two more courses from any of the areas",
+        "items": [{"courses_of": ["yY0KljwZ"]}]
+       }
+      ]
+     },
+     "why": "\"Must complete at least Five courses from at least three different areas below\". The catalog stores one course."
+    },
+    "LGkLsXCy": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"type": "choose", "count": 2, "label": "One course from each of two areas", "items": [{"items_of": "LGkLsXCy"}]},
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Two more courses from any of the areas",
+        "items": [{"courses_of": ["LGkLsXCy"]}]
+       }
+      ]
+     },
+     "why": "\"Must complete at least Four courses from at least two different areas/diaspora below\". The catalog stores one course."
+    },
+    "gn96NV0R": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "yY0KljwZ"},
+       {"rule": "LGkLsXCy"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One additional course",
+        "items": [{"courses_of": ["yY0KljwZ", "LGkLsXCy"]}]
+       }
+      ]
+     },
+     "why": "\"48 total units are required towards the major overall, so at least one additional LD or UD course is also required from the following courses\". The two preparation courses and the nine breadth courses come to 44 units."
+    }
+   }
+  },
+  "EIQ4TR7moZGokxM6aSiE": {
+   "change": {
+    "L6wTtB7R": {
+     "node": {"count": 3},
+     "why": "\"Must complete at least Three courses from at least three different areas below\". The catalog stores one course."
+    },
+    "piuc24GP": {
+     "node": {"count": 2},
+     "why": "\"Must complete at least Two courses from at least two different areas/diaspora below\". The catalog stores one course."
+    },
+    "JKHReJPz": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "L6wTtB7R"},
+       {"rule": "piuc24GP"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course, to 24 units",
+        "items": [{"courses_of": ["L6wTtB7R", "piuc24GP"]}]
+       }
+      ]
+     },
+     "why": "\"24 total units are required ... from all courses listed below\". The five breadth courses come to 20."
+    }
+   }
+  },
+  "BARGSTD": {
+   "change": {
+    "U7GWBG0j": {
+     "node": {"count": 2},
+     "why": "\"Two lower-division Religious Studies courses\": \"Students may select 1 lower-division course from Area A and 1 lower-division course from Area B\". The catalog stores one course."
+    },
+    "TkDgd5mw": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. South Asian, Central Asian, and East Asian Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["nqEOPPG6"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["GcagBAUQ"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Mediterranean, European, and Christian Traditions",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["Tymd4XVs"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "4. Traditions of the Americas",
+            "items": [{"courses_of": ["kKRlxexo"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Traditions of the Americas",
+        "items": [
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three courses from this area",
+          "items": [{"courses_of": ["kKRlxexo"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from a second area",
+          "items": [
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "1. South Asian, Central Asian, and East Asian Traditions",
+            "items": [{"courses_of": ["nqEOPPG6"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+            "items": [{"courses_of": ["GcagBAUQ"]}]
+           },
+           {
+            "type": "choose",
+            "count": 2,
+            "label": "3. Mediterranean, European, and Christian Traditions",
+            "items": [{"courses_of": ["Tymd4XVs"]}]
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more course from any area",
+          "items": [{"rule": "nqEOPPG6"}, {"rule": "GcagBAUQ"}, {"rule": "Tymd4XVs"}, {"rule": "kKRlxexo"}, "RG ST 199"]
+         }
+        ]
+       },
+       {"rule": "u6eLqVAm"}
+      ]
+     },
+     "why": "\"6 courses (24 units) chosen from the following five areas, including at least 3 courses (12 units) in one area of emphasis and at least 2 courses (8 units) in a second area of emphasis\". The catalog stores one course. \"Up to 4 units of RG ST 199 (Independent Study) may apply toward Area A\", so RG ST 199 is in the list for the sixth course. The fifth area is by petition."
+    }
+   }
+  },
+  "zdijRccrH4dKMxKgbxij": {
+   "change": {
+    "jlgnSDAf": {
+     "node": {"count": 2},
+     "why": "\"Two lower-division Religious Studies courses\": \"Students may select 1 lower-division course from Area A and 1 lower-division course from Area B\". The catalog stores one course."
+    },
+    "ECJPWMl6": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "1. South Asian, Central Asian, and East Asian Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["k97xrLTM"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["XUFXrbca", "VaLaNZyY", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "2. Near Eastern, Jewish, and Islamic Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["XUFXrbca"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "VaLaNZyY", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "3. Mediterranean, European, and Christian Traditions",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["VaLaNZyY"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "XUFXrbca", "aWskPCJ3"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "4. Traditions of the Americas",
+        "items": [
+         {"type": "choose", "count": 2, "label": "Two courses from this area", "items": [{"courses_of": ["aWskPCJ3"]}]},
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two courses from the other areas",
+          "items": [{"courses_of": ["k97xrLTM", "XUFXrbca", "VaLaNZyY"]}]
+         }
+        ]
+       },
+       {"rule": "VhshTXcX"}
+      ]
+     },
+     "why": "\"At least 2 courses (8 units) chosen from one of the following five areas of emphasis, and at least 2 courses (8 units) from other areas\". The catalog stores one course. The fifth area is by petition."
+    }
+   }
+  },
+  "BAHIST": {
+   "exclude": {
+    "courses": [
+     "HIST 174Q",
+     "HIST 196SJ"
+    ],
+    "why": "\"History 174Q and 196SJ cannot be applied towards the major.\""
+   },
+   "change": {
+    "mUyl0qtP": {
+     "node": {"count": 4},
+     "why": "\"At least one course in at least 4 of the following 6 categories\". The catalog stores one."
+    },
+    "jejaL4zF": {
+     "node": {"may_share": true},
+     "why": "\"The breadth requirement may be fulfilled at the lower-division and/or upper-division level, and the same course may fulfill a chronological and regional requirement simultaneously\", so breadth courses also count in the preparation and the electives."
+    },
+    "IV5SI2SX": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "label": "Upper-division History electives",
+        "type": "units",
+        "units": 36,
+        "items": [{"numbered": "HIST 100-199"}]
+       },
+       {"rule": "jejaL4zF"}
+      ]
+     },
+     "why": "\"Complete 36 upper division units of history electives\". The catalog stores the breadth requirement and not the units."
+    }
+   }
+  },
+  "ihw0fKkjh8z4pCIEWq5A": {
+   "exclude": {
+    "courses": [
+     "HIST 174Q",
+     "HIST 196SJ"
+    ],
+    "why": "\"History 174Q and 196SJ cannot be applied towards the minor.\""
+   }
+  },
+  "ezSSULONnfvtTpFQBLrw": {
+   "change": {
+    "AoULDXe2": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"type": "choose", "count": 2, "label": "One course from each of two areas", "items": [{"items_of": "AoULDXe2"}]},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from any of the areas",
+        "items": [{"courses_of": ["AoULDXe2"]}]
+       }
+      ]
+     },
+     "why": "\"Complete 3 courses from at least 2 subject areas listed below\". The catalog stores one course."
+    }
+   }
+  },
+  "BAGEOG": {
+   "change": {
+    "GXMXK5AH": {
+     "node": {"type": "units", "units": 4, "items": [{"courses_of": ["uriPb6YE", "pKgGOSFm"]}]},
+     "why": "\"4 additional units from either A1 or A2 above\". The catalog has these words and no course list, so nothing was counted."
+    },
+    "dTi63k67": {
+     "node": {"type": "units", "units": 12, "items": [{"courses_of": ["uriPb6YE", "pKgGOSFm", "nFK4RbNj", "XIUOwKz0"]}]},
+     "why": "\"12 Additional units from areas A-C to bring total UD units to 40\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BALAIS": {
+   "change": {
+    "ZFjcfpZk": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "B and C.",
+      "items": [
+       {
+        "type": "all",
+        "label": "Area A: Social Sciences",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["d9fig1sg"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area B: Arts and Humanities",
+          "items": [{"courses_of": ["RepwQkNr"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area C: Language",
+          "items": [{"courses_of": ["WgeOCFsg"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["RepwQkNr", "WgeOCFsg"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Area B: Arts and Humanities",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["RepwQkNr"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area A: Social Sciences",
+          "items": [{"courses_of": ["d9fig1sg"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area C: Language",
+          "items": [{"courses_of": ["WgeOCFsg"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["d9fig1sg", "WgeOCFsg"]}]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Area C: Language",
+        "items": [
+         {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["WgeOCFsg"]}]},
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area A: Social Sciences",
+          "items": [{"courses_of": ["d9fig1sg"]}]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One course from Area B: Arts and Humanities",
+          "items": [{"courses_of": ["RepwQkNr"]}]
+         },
+         {
+          "label": "8 more units from those two areas",
+          "type": "units",
+          "units": 8,
+          "items": [{"courses_of": ["d9fig1sg", "RepwQkNr"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"A minimum of 16 units must be taken from one of the 3 areas below\" and, as words with no list, \"16 additional units selected from the remaining 2 areas, with a minimum of 1 course in each area\". The catalog stores one course."
+    }
+   }
+  },
+  "vCUbrNOAhXsbxWVqDrg5": {
+   "change": {
+    "w8b2bDI5": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "label": "20 upper-division units in all, counting the course for list A",
+        "may_share": true,
+        "type": "units",
+        "units": 20,
+        "items": [{"courses_of": ["ngd3u15e", "RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}],
+        "limits": [
+         {"least": 1, "codes": [{"courses_of": ["RAqyl3PI"]}]},
+         {"least": 1, "codes": [{"courses_of": ["lSwyfPzh"]}]},
+         {"least": 1, "codes": [{"courses_of": ["HniHiPv5"]}]}
+        ]
+       },
+       {"type": "choose", "count": 1, "label": "Area A: SOCIAL SCIENCES", "items": [{"courses_of": ["RAqyl3PI"]}]},
+       {"rule": "lSwyfPzh"},
+       {"rule": "HniHiPv5"}
+      ]
+     },
+     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list. A course can be on list A and on an area's list, and it counts once, so the units are asked for over all four lists: 20, the minor's \"20 UD units are required\"."
+    }
+   }
+  },
+  "WekJwhc027jYXvSB3hkl": {
+   "change": {
+    "wj0dXRLN": {
+     "node": {"type": "choose", "count": 1, "items": [{"courses_of": ["hJhZfY82", "nX6yd8p6", "mepHa1r7", "UuwsSgqo"]}]},
+     "why": "\"One additional course chosen from any of the areas above\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "l0T2AKxZV6exHw8q3HzD": {
+   "change": {
+    "B21p26BK": {
+     "node": {"type": "choose", "count": 1, "items": [{"courses_of": ["wqd49Dfd", "okVvzPB9"]}]},
+     "why": "\"One additional course from either Area B or C\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BASPAN": {
+   "change": {
+    "q5plI2h7": {
+     "node": {"type": "choose", "count": 4, "items": [{"courses_of": ["fKhaZQII", "R6k3TuTL", "m3Wwlu5e", "sybGEHTf"]}]},
+     "why": "\"Four additional UD courses from Areas C-F above\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BAGLOBL": {
+   "change": {
+    "vHBI6lCy": {
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "label": "Three Global Topics courses and two from one region",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more Global Topics course (three in all)",
+          "items": [
+           {"rule": "lOJsJAD6", "label": "From Global Topics, Area B"},
+           {"rule": "x5ELEopD", "count": 1, "label": "Or one more from Global Topics, Area A"}
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from one region",
+          "items": [
+           {"rule": "y3LSTfoT", "count": 2},
+           {"rule": "qzABBo1U", "count": 2},
+           {"rule": "cauBSjb4", "count": 2},
+           {"rule": "pEHm4F8y", "count": 2},
+           {"rule": "l7Sy48WR", "count": 2},
+           {"rule": "kciAVKUT", "count": 2},
+           {"rule": "vBZwyGJT", "count": 2}
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Or two Global Topics courses and three from one region",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Three courses from one region",
+          "items": [
+           {"rule": "y3LSTfoT", "count": 3},
+           {"rule": "qzABBo1U", "count": 3},
+           {"rule": "cauBSjb4", "count": 3},
+           {"rule": "pEHm4F8y", "count": 3},
+           {"rule": "l7Sy48WR", "count": 3},
+           {"rule": "kciAVKUT", "count": 3},
+           {"rule": "vBZwyGJT", "count": 3}
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Two or three courses\" in Global Topics and \"Two or Three courses selected from one of the following geographic regions\", with \"36 UD units\" in all: the four core courses are 16 units, so five more courses are left, 3 and 2 or 2 and 3. The catalog stores one course from a region."
+    },
+    "P40t0YMP": {
+     "node": {"type": "all", "items": [{"rule": "x5ELEopD"}]},
+     "why": "\"Two or three courses selected from the following electives in Global Topics (at least TWO from Area A)\". The third course is in part III, because it goes with the number of courses from the region."
+    }
+   }
+  },
+  "BSBIOSC": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR",
+     "MCDB 194MP"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR\"."
+   },
+   "change": {
+    "fHDAEvkx": {
+     "node": {"may_share": true},
+     "why": "\"Courses listed in B7 may also satisfy B1-B6 where listed\": a lab course taken for B1-B6 is also the B7 lab."
+    },
+    "x7rWppbU": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 17,
+          "items": [{"items_of": "x7rWppbU"}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["WwOwSknS", "x7rWppbU"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 17 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional upper-division courses in EEMB and MCDB to bring the total to 48 units\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply to the major: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 17 units of electives, the most anyone needs, or 48 units over all the upper-division lists."
+    }
+   }
+  },
+  "BABIOSC": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR",
+     "MCDB 194MP"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MP, 194MR\"."
+   },
+   "change": {
+    "INJxNOR0": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 16,
+          "items": [{"items_of": "INJxNOR0"}],
+          "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 36 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 36,
+          "items": [{"courses_of": ["e96hCZWo", "INJxNOR0"]}],
+          "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 36 units. 16 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB and MCDB to bring the total to 36 units\". The catalog stores one course. \"no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 16 units of electives, the most anyone needs, or 36 units over all the upper-division lists."
+    }
+   }
+  },
+  "BSAQBIO": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
+   },
+   "change": {
+    "jTRzrbBy": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 8,
+          "items": [{"items_of": "jTRzrbBy"}, {"courses_of": ["YMkLrBXb", "sYJi0Lpn"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["KDFhnse0", "jTRzrbBy"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 8 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 8 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BAECOEV": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "CodZY2Il": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "pJzqsgqn"},
+       {"rule": "spXR49wO"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from B1 or B2",
+        "items": [{"courses_of": ["pJzqsgqn", "spXR49wO"]}]
+       }
+      ]
+     },
+     "why": "\"Three courses required from the following, including at least one each from B1 and B2\". The catalog stores one from each."
+    },
+    "K8o8apC2": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives, outside areas A to D",
+          "type": "units",
+          "units": 9,
+          "items": [
+            "EEMB 102H", "EEMB 111H", "EEMB 120AL", "EEMB 120BL", {"numbered": "EEMB 125"}, "EEMB 137L",
+            "EEMB 142AL", "EEMB 142B", "EEMB 142BL", "EEMB 142C", "EEMB 142CL", {"numbered": "EEMB 155-157"},
+            {"numbered": "EEMB 165-167"}, {"numbered": "EEMB 170"}, "EEMB 179H", {"numbered": "EEMB 185-199"}, "EEMB W 146",
+            {"courses_of": ["enXL9yjC"]}
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [
+           {"courses_of": ["sg110ZTh", "K8o8apC2"]},
+           {"courses_of": ["PibIh4hR", "enXL9yjC"]},
+           "ENV S 111",
+           "ENV S 119",
+           "ENV S 128",
+           "ENV S 133",
+           "ENV S 152",
+           "ENV S 171",
+           "EARTH 111",
+           "EARTH 111L",
+           "EARTH 141",
+           "EARTH 148",
+           "MCDB 170",
+           "MCDB 172"
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together, also more courses of areas A to D.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The 9 units leave out the courses of areas A to D, so that they stay free for their area; more of them count in the 48 units. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BSECOEV": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "A9EiSAy5": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "tpOwBZgs"},
+       {"rule": "TeshgEK1"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course from B1 or B2",
+        "items": [{"courses_of": ["tpOwBZgs", "TeshgEK1"]}]
+       }
+      ]
+     },
+     "why": "\"Three courses required from the following, including at least one each from B1 and B2\". The catalog stores one from each."
+    },
+    "SGaIYE23": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives, outside areas A to D",
+          "type": "units",
+          "units": 9,
+          "items": [
+            "EEMB 102H", "EEMB 111H", "EEMB 120AL", "EEMB 120BL", {"numbered": "EEMB 125"}, "EEMB 137L",
+            "EEMB 142AL", "EEMB 142B", "EEMB 142BL", "EEMB 142C", "EEMB 142CL", {"numbered": "EEMB 155-157"},
+            {"numbered": "EEMB 165-167"}, {"numbered": "EEMB 170"}, "EEMB 179H", {"numbered": "EEMB 185-199"}, "EEMB W 146",
+            "MCDB 101AH", "MCDB 101B", "MCDB 101BH", "MCDB 101L", {"numbered": "MCDB 103-161"}, {"numbered": "MCDB 187-192"},
+            "MCDB 194", "MCDB 194BG", "MCDB 194CE", "MCDB 194CM", "MCDB 194DV", "MCDB 194JS", "MCDB 194M", "MCDB 194NC",
+            "MCDB 194RF", "MCDB 194SK", "MCDB 194SM", "MCDB 194ZM", {"numbered": "MCDB 197-199"}, "MCDB W 108A", "MCDB W 111", "MCDB W 138"
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["CF8Mxloj", "A9EiSAy5", "XTLRNSya", "WwdS7Rma", "SGaIYE23"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together, also more courses of areas A to D.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The 9 units leave out the courses of areas A to D, so that they stay free for their area; more of them count in the 48 units. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BSPHYSY": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189",
+     "MCDB 183",
+     "MCDB 184",
+     "MCDB 194D",
+     "MCDB 194KF",
+     "MCDB 194MO",
+     "MCDB 194MR"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
+   },
+   "change": {
+    "ZZ8aUaLJ": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 4,
+          "items": [{"items_of": "ZZ8aUaLJ"}, {"courses_of": ["H1Lb2UUw", "vhB1BvGr", "BsJniSOK"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["N2DdTaFp", "ZZ8aUaLJ"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 4 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas B, C or D above to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 4 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
+    }
+   }
+  },
+  "BSZOOL": {
+   "exclude": {
+    "courses": [
+     "EEMB 182",
+     "EEMB 183",
+     "EEMB 184",
+     "EEMB 189"
+    ],
+    "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189\"."
+   },
+   "change": {
+    "imKmcNlk": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 3,
+          "items": [
+           {"items_of": "imKmcNlk"},
+           {
+            "type": "choose",
+            "count": 1,
+            "label": "Courses of other departments",
+            "items": [
+             "ENV S 128",
+             "ENV S 133",
+             "ANTH 121",
+             "ANTH 121T",
+             "ANTH 153T",
+             "EARTH 144",
+             "EARTH 149",
+             "EARTH 111",
+             "GEOG 149",
+             "MCDB 101AH",
+             "MCDB 101B",
+             "MCDB 101L",
+             "MCDB 103",
+             "MCDB 111",
+             "MCDB 111H",
+             "MCDB 112",
+             "MCDB 112H",
+             "MCDB 112L",
+             "MCDB 133",
+             "MCDB 134",
+             "MCDB 151",
+             "MCDB 151H",
+             "MCDB 170"
+            ],
+            "optional": true
+           }
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [
+           {"courses_of": ["E7sp6wPJ", "f1aPAhUU", "PH7PoFe0", "hEkbH6vu", "imKmcNlk"]},
+           "ENV S 128",
+           "ENV S 133",
+           "ANTH 121",
+           "ANTH 121T",
+           "ANTH 153T",
+           "EARTH 144",
+           "EARTH 149",
+           "EARTH 111",
+           "GEOG 149",
+           "MCDB 101AH",
+           "MCDB 101B",
+           "MCDB 101L",
+           "MCDB 103",
+           "MCDB 111",
+           "MCDB 111H",
+           "MCDB 112",
+           "MCDB 112H",
+           "MCDB 112L",
+           "MCDB 133",
+           "MCDB 134",
+           "MCDB 151",
+           "MCDB 151H",
+           "MCDB 170"
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 3 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 3 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
+    }
+   }
+  },
+  "BAECACC": {
+   "exclude": {
+    "courses": [
+     "ECON 199RA"
+    ],
+    "why": "\"Economics 199RA does not count towards the UD major.\""
+   }
+  },
+  "BAHSARTARCHENVO": {
+   "change": {
+    "auLPSkiB": {
+     "node": {"items": [{"items_of": "auLPSkiB"}, {"courses_of": ["u9JfrlKk"]}]},
+     "why": "\"Two additional courses from Area C above and/or from any UD Art History electives\". The catalog stores only the Art History list."
+    },
+    "SG7lcPUX": {
+     "node": {"limits": [{"least": 1, "codes": [{"numbered": "ARTHI 1-99"}, {"numbered": "ARTHIW 1-99"}]}]},
+     "why": "\"At least one course in Area C must come from Art History\"."
+    }
+   }
+  },
+  "IvcgpnZwqTTIFhwhaa4l": {
+   "change": {
+    "ODHfseUx": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "items": [{"courses_of": ["zPkw6HFc", "WxdiJT8i"]}],
+      "limits": [{"least": 3, "codes": [{"courses_of": ["zPkw6HFc"]}]}]
+     },
+     "why": "\"20 UD units from the following courses, taken from at least 3 different departments, and at least 3 courses taken from Area A (Humanities courses)\". The catalog stores three courses from Area A and one from Area B: 16 units. The three departments can't be checked here."
+    }
+   }
+  },
+  "BAPHIL": {
+   "change": {
+    "HbTqU7UC": {
+     "node": {"optional": true},
+     "why": "\"Up to three lower-division courses in Philosophy\": they are allowed and not required. They count in the electives of either concentration."
+    },
+    "yQF5PNPt": {
+     "node": {
+      "items": [{"items_of": "yQF5PNPt"}, {"courses_of": ["HbTqU7UC"]}],
+      "limits": [{"most": 12, "units": true, "codes": [{"courses_of": ["HbTqU7UC"]}]}]
+     },
+     "why": "\"to bring total units in major to 48 (which must include at least 36 UD units)\": with the 28 upper-division units of A, B and C, 12 of these 20 may be the \"up to three lower-division courses\"."
+    },
+    "erjyJZSt": {
+     "node": {
+      "items": [{"items_of": "erjyJZSt"}, {"courses_of": ["HbTqU7UC"]}],
+      "limits": [{"most": 12, "units": true, "codes": [{"courses_of": ["HbTqU7UC"]}]}]
+     },
+     "why": "\"36 UD units are required (and at least 48 total units are required towards the major overall)\": with the 28 upper-division units of A to D, 12 of these 20 may be the \"up to three lower-division courses\"."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["Concentration I - Core Philosophy", "Concentration II - Ethics and Public Policy"],
+    "name": "Upper-Division Major - one concentration",
+    "why": "\"Students must follow the requirements of one of the two concentrations: Core Philosophy and Ethics and Public Policy.\" The catalog stores both."
+   }
+  },
+  "yhWlSEg2CDzz84k4AqlQ": {
+   "change": {
+    "hIhDmQ61": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "items": [{"courses_of": ["hIhDmQ61"]}],
+      "limits": [{"least": 1, "codes": [{"courses_of": ["Q7xHuo39"]}]}]
+     },
+     "why": "\"20 UD units are required, chosen from the following, with at least one course from area A\". The catalog stores two courses."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["OPTION I: LANGUAGE FOCUS", "OPTION II: HISTORY & CULTURE FOCUS"],
+    "name": "One option",
+    "why": "\"Students must choose either Option I or II.\" The catalog stores both."
+   }
+  },
+  "m3ZHQZLHiTKeKmI76gF3": {
+   "change": {
+    "iEZDHqdS": {
+     "node": {"items": [{"numbered": "ENGL 1-99"}]},
+     "why": "The list is called \"Lower Division English - All\" (\"All LD ENGL Courses\"), but the catalog's filter for it takes the courses numbered 100 to 199, so no lower-division course counted."
+    },
+    "MtP8TVH7": {
+     "node": {
+      "items": [
+       {
+        "label": "20 upper-division units in all: the courses of areas A and B, and C. Elective units in UD English",
+        "may_share": true,
+        "type": "units",
+        "units": 20,
+        "items": [{"courses_of": ["MtP8TVH7"]}],
+        "limits": [
+         {"least": 1, "codes": [{"courses_of": ["xGYCG9yS"]}]},
+         {"least": 1, "codes": [{"courses_of": ["m3oF3to9"]}]}
+        ]
+       },
+       {"rule": "xGYCG9yS"},
+       {"rule": "m3oF3to9"}
+      ]
+     },
+     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one elective course. Some courses of areas A and B have 1 unit, so the units are asked for over the three lists."
+    }
+   },
+   "one_of_sections": {
+    "sections": ["UPPER-DIVISION - Plan 1 - Core Plan", "UPPER-DIVISION - Plan 2 - Thematic Plan"],
+    "name": "UPPER-DIVISION - one plan",
+    "why": "The minor has two plans, each with its own 20 units (\"20 UD units are required\"; \"20 UD units of English electives chosen around a central theme\"). A student takes one."
+   }
+  },
+  "BACHEM": {
+   "exclude": {
+    "courses": [
+     "CHEM 102",
+     "CHEM 149",
+     "CHEM 183",
+     "CHEM 184",
+     "CHEM 192",
+     "CHEM 193",
+     "CHEM 194",
+     "CHEM 196",
+     "CHEM 198",
+     "CHEM 199"
+    ],
+    "why": "\"The following courses will not apply toward the major: Chemistry 102, 149, 183, 184, 192, 193, 194, 196, 198, and 199\"."
+   },
+   "change": {
+    "W5KRtTGl": {
+     "node": {"type": "units", "units": 3},
+     "note": "The catalog: electives to bring the total to 44 units. The rest of this section comes to 41 units, so this list needs 3.",
+     "why": "\"Complete the remainder of units required to reach 44 units after completing areas A and B\". The catalog stores one course."
+    }
+   }
+  },
+  "BSCHEM": {
+   "exclude": {
+    "courses": [
+     "CHEM 102",
+     "CHEM 149",
+     "CHEM 183",
+     "CHEM 184",
+     "CHEM 192",
+     "CHEM 193",
+     "CHEM 194",
+     "CHEM 196",
+     "CHEM 198",
+     "CHEM 199"
+    ],
+    "why": "\"The following courses will not apply toward the major: Chemistry 102, 149, 183, 184, 192, 193, 194, 196, 198, and 199\"."
+   },
+   "change": {
+    "Tzx6GiZQ": {
+     "node": {"type": "units", "units": 12},
+     "note": "The catalog: electives to bring the total to 53 units. The rest of this section comes to 41 units, so this list needs 12.",
+     "why": "\"Upper-Division Chemistry electives ... to bring the total completed units to 53\". The catalog stores one course."
+    }
+   }
+  },
+  "OnVSShnabOoErNazCEMl": {
+   "exclude": {
+    "courses": [
+     "CHEM 102",
+     "CHEM 149",
+     "CHEM 183",
+     "CHEM 184",
+     "CHEM 192",
+     "CHEM 193",
+     "CHEM 194",
+     "CHEM 196",
+     "CHEM 198",
+     "CHEM 199"
+    ],
+    "why": "\"The following courses will not apply toward the minor: Chemistry 102, 149, 183, 184, 192, 193, 194, 196, 198, and 199\"."
+   }
+  },
+  "BALINGLASPTECH": {
+   "change": {
+    "WJRFk911": {
+     "node": {
+      "type": "units",
+      "units": 11,
+      "limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193", "LING 199"]}]
+     },
+     "note": "The catalog: electives to bring the total to 40 units. The rest of this section comes to 29 units, so this list needs 11.",
+     "why": "\"Additional upper-division courses in Linguistics to bring the total to 40\", with \"up to 4 units from combinations of practica (Linguistics 191, 192), research (Linguistics 193), or independent studies (Linguistics 199)\". The catalog stores one course."
+    }
+   }
+  },
+  "BALING": {
+   "change": {
+    "SipzaeZ1": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}], "min_units": 20},
+     "why": "\"Up to 4 units of Linguistics 191, 192, or 193 may be applied\". They can be taken for 1 unit, so the five courses must also come to 20 of the 40 units the major asks for (\"40 UD units are required\")."
+    },
+    "ZGkMlquL": {
+     "node": {
+      "type": "text",
+      "text": "Foreign language, one of these two: completion of the sixth quarter (or equivalent) of a foreign language, or completion of the third quarter (or equivalent) of TWO foreign languages",
+      "items": []
+     },
+     "note": "Students are encouraged to take at least one language outside the Indo-European family; however, the study of two Indo-European languages will satisfy this requirement provided both are not members of either the Germanic, Slavic, or Romance families. Native speakers of languages other than English may petition to count either English or their native language as fulfilling one of the language requirements.",
+     "why": "\"Complete ONE of the following options\": both options are only words, with no courses to plan, so the choice could never be met. It is shown as words, like the language requirement of the other Linguistics emphases."
+    }
+   }
+  },
+  "BALINGSLDS": {
+   "change": {
+    "Da0hyd5I": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}], "min_units": 12},
+     "why": "\"Up to 4 units of Linguistics 191, 192, or 193 may be applied\". They can be taken for 1 unit, so the three courses must also come to 12 of the 40 units the major asks for (\"40 UD units are required\")."
+    }
+   }
+  },
+  "VeH4o1l3qkynM7REkGLP": {
+   "exclude": {
+    "courses": [
+     "LING 191",
+     "LING 192"
+    ],
+    "why": "\"Two additional upper-division courses in linguistics\", \"Excluding LING 191 and 192\"."
+   }
+  },
+  "F8N6GPVhwoni0ywNg2Cp": {
+   "change": {
+    "W8LJoHa9": {
+     "node": {"type": "units", "units": 3},
+     "why": "\"This may comprise a regular 4-unit course or 3 units from combinations of practica (Linguistics 191, 192), research (Linguistics 193), or independent studies (Linguistics 199)\". The catalog stores one course, so 1 unit was enough."
+    }
+   }
+  },
+  "ABW8eM1cgyNrdxM30jua": {
+   "change": {
+    "X5Q98aqu": {
+     "node": {"type": "units", "units": 12, "items": [{"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}]},
+     "why": "\"12 units of Greek and or Latin courses not used in the preparation for the major\". The catalog stores four courses, all of them required, so a student with Greek only could not reach 12 units."
+    }
+   }
+  },
+  "BAFR": {
+   "change": {
+    "igbqTL1g": {
+     "node": {"type": "units", "units": 14, "items": [{"courses_of": ["mZg9hAyo", "zoIyQlU1"]}]},
+     "why": "\"14 units of electives from courses numbered French 105-199, with or without 191F. Or from the following: ...\". The catalog stores one course."
+    }
+   }
+  },
+  "BSENVST": {
+   "change": {
+    "NHOvLtNg": {
+     "node": {
+      "type": "units",
+      "units": 12,
+      "items": [{"numbered": "ENV S 100-199"}],
+      "limits": [
+       {"most": 8, "units": true, "codes": ["ENV S 192", "ENV S 194", "ENV S 199", "ENV S 199RA"]},
+       {"most": 4, "units": true, "codes": ["ENV S 192"]},
+       {"most": 4, "units": true, "codes": ["ENV S 194"]},
+       {"most": 4, "units": true, "codes": ["ENV S 199"]},
+       {"most": 4, "units": true, "codes": ["ENV S 199RA"]}
+      ]
+     },
+     "why": "Area B is \"32 UD Environmental Studies elective units not used in Area A, including at least 20 units from B-1\", so B-2 is the other 12: \"Any courses in upper-division Environmental Studies, with no more than 8 units combined and 4 units each from Environmental Studies 192, 194, 199, 199RA\". The catalog stores one of those four courses."
+    }
+   }
+  },
+  "BAENVST": {
+   "change": {
+    "xIuyj07O": {
+     "node": {
+      "type": "units",
+      "units": 28,
+      "items": [{"numbered": "ENV S 100-199"}],
+      "limits": [
+       {"most": 8, "units": true, "codes": ["ENV S 192", "ENV S 194", "ENV S 199", "ENV S 199RA"]},
+       {"most": 4, "units": true, "codes": ["ENV S 192"]},
+       {"most": 4, "units": true, "codes": ["ENV S 194"]},
+       {"most": 4, "units": true, "codes": ["ENV S 199"]},
+       {"most": 4, "units": true, "codes": ["ENV S 199RA"]}
+      ]
+     },
+     "why": "\"Any 28 upper-division elective units in Environmental Studies not used in Area A, with no more than 8 units combined and 4 units each from Environmental Studies 192, 194, 199, and 199RA\". The catalog has these words and no course list, so nothing was counted."
+    }
+   }
+  },
+  "BAEARTH": {
+   "change": {
+    "TLABfPJN": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 20,
+          "items": [{"numbered": "EARTH 100-199"}],
+          "limits": [{"most": 2, "units": true, "codes": ["EARTH 160"]}]
+         },
+         {
+          "label": "Or 45 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 45,
+          "items": [{"courses_of": ["nhYVN7gW"]}, {"numbered": "EARTH 100-199"}],
+          "limits": [{"most": 2, "units": true, "codes": ["EARTH 160"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 45 units. 20 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional upper-division Earth Science electives to bring the total upper-division units in major to 45\" and \"A maximum of 2 total units of Earth 160 can be applied to the major\". The catalog attaches its Environmental Studies list by mistake, so no Earth Science course counted. How many units that leaves depends on the units of the student's other courses, so there are two ways: 20 units of electives, the most anyone needs, or 45 units over all the upper-division lists."
+    }
+   }
+  },
+  "Mh7tNXlDWPz5nIQRR94e": {
+   "change": {
+    "QtPndTTR": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["CNCSP 199", "CNCSP 199RA", "ED 199", "ED 199RA"]}]},
+     "why": "\"Students may apply 4 units of CNCSP or ED 199 or 199RA toward the elective requirement\"."
+    }
+   }
+  },
+  "JbuncR3fvgtCcGMntnjz": {
+   "change": {
+    "zDSh9L3y": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 5,
+          "items": [{"items_of": "zDSh9L3y"}],
+          "limits": [{"most": 5, "units": true, "codes": ["ED 199", "ED 199RA"]}]
+         },
+         {
+          "label": "Or 23 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 23,
+          "items": [{"courses_of": ["Uw6xvYAc", "NG86bVm9", "zDSh9L3y"]}],
+          "limits": [{"most": 5, "units": true, "codes": ["ED 199", "ED 199RA"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 23 units. 5 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"To bring total to 23 UD units\" and \"ED 199/199RA Limit of 5 units\". The catalog stores one course. How many units that leaves depends on the units of the student's other courses, so there are two ways: 5 units of electives, the most anyone needs, or 23 units over all the upper-division lists."
+    }
+   }
+  },
+  "BABLKST": {
+   "change": {
+    "KnfLBDM0": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": [{"numbered": "BL ST 191"}, {"numbered": "BL ST 193"}]}]},
+     "why": "\"No more than 4 units from Black Studies 191AA-ZZ or 193AA-ZZ will apply to the major\"."
+    }
+   }
+  },
+  "BAHISPL": {
+   "change": {
+    "bwONV6Bt": {
+     "node": {
+      "type": "units",
+      "units": 36,
+      "items": [{"courses_of": ["T3hZ9BuY"]}, {"rule": "QaUdhUQR"}, {"rule": "JB1J0kQ1"}, {"rule": "M8YVNWjm"}]
+     },
+     "why": "\"36 UD History units from the following courses, distributed as follows\". The catalog stores one course."
+    }
+   }
+  },
+  "6jRikJ0kTEiFJgF5KRqY": {
+   "change": {
+    "j7V5WhTl": {
+     "node": {
+      "type": "units",
+      "units": 20,
+      "limits": [
+       {"most": 16, "units": true, "codes": [{"numbered": "ANTH 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "CH ST 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "ENGL 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "ENV S 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "HIST 1-299"}]}
+      ]
+     },
+     "why": "\"20 UD units from at least 2 different departments, chosen from the list of courses below\". The catalog marks the whole list \"complete all\" (44 courses). At most 16 units from one department leaves at least one course for a second; these five departments are the ones with more than 16 units in the list."
+    }
+   }
+  },
+  "AXni4dsrCMDpQ9DHAxdG": {
+   "change": {
+    "acAyXBvE": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"One course from World Cultures\". The catalog marks the whole list \"complete all\"."
+    },
+    "hiluDKo3": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"One Art History course from an additional field\". The catalog marks the whole list \"complete all\"."
+    }
+   }
+  },
+  "BADANCE": {
+   "change": {
+    "n7Sh55fB": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {"label": "More electives", "type": "units", "units": 6, "items": [{"items_of": "n7Sh55fB"}]},
+         {
+          "label": "Or 36 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 36,
+          "items": [{"courses_of": ["n09C29Hs", "n7Sh55fB"]}],
+          "limits": [
+           {
+            "most": 4,
+            "units": true,
+            "codes": [
+             "THTR 143",
+             "THTR 160C",
+             "THTR 180A",
+             "THTR 180B",
+             "THTR 180C",
+             "THTR 180D",
+             "THTR 180E",
+             "THTR 180F",
+             "THTR 180G",
+             "THTR 183",
+             "THTR 184"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 36 units. 6 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 6 units of electives, the most anyone needs, or 36 units over all the upper-division lists. These Theater courses count only for area F (one course), so at most 4 units of them are in the 36."
+    }
+   }
+  },
+  "1Y81tx7rjeP3wMSGIBfV": {
+   "change": {
+    "JCENVyKT": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "vaZ59lud"},
+       {"rule": "ZeQ0gAeF"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One focus",
+        "items": [
+         {
+          "type": "all",
+          "label": "Paleobiology focus",
+          "items": [
+           {"rule": "Egy2LBGZ"},
+           {
+            "type": "all",
+            "label": "C. More electives, to 54 units (12-14 for this focus)",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "label": "More electives",
+                "type": "units",
+                "units": 14,
+                "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+               },
+               {
+                "label": "Or 54 upper-division units in all, counting the courses of every area",
+                "may_share": true,
+                "type": "units",
+                "units": 54,
+                "items": [
+                 {"courses_of": ["vaZ59lud", "ZeQ0gAeF", "Egy2LBGZ", "FgJCrN2T"]},
+                 "EARTH 141",
+                 "EARTH 143",
+                 "EARTH 144",
+                 "EARTH 148",
+                 "EARTH 149"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "label": "Geobiology focus",
+          "items": [
+           {"rule": "NVyt5pCz"},
+           {
+            "type": "all",
+            "label": "C. More electives, to 54 units (15-16 for this focus)",
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "label": "More electives",
+                "type": "units",
+                "units": 16,
+                "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+               },
+               {
+                "label": "Or 54 upper-division units in all, counting the courses of every area",
+                "may_share": true,
+                "type": "units",
+                "units": 54,
+                "items": [
+                 {"courses_of": ["vaZ59lud", "ZeQ0gAeF", "NVyt5pCz", "FgJCrN2T"]},
+                 "EARTH 141",
+                 "EARTH 143",
+                 "EARTH 144",
+                 "EARTH 148",
+                 "EARTH 149"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "\"Additional elective units to bring the total in the UD major to 54 (15-16 units for the Geobiology focus or 12-14 units for the Paleobiology focus)\", and \"Additional courses allowed if not used in the requirements above: Earth 141, 143, 144, 148, or 149\". The catalog stores both focuses and every elective as required. How many elective units a student needs depends on the other courses, so there are two ways: the most the catalog names (14 or 16), or 54 units over all the upper-division lists."
+    }
+   }
+  },
+  "BALINGGERMAN": {
+   "change": {
+    "BZQNlVdx": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BALINGSLAVIC": {
+   "change": {
+    "sw8WgrH6": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BALINGSPANISH": {
+   "change": {
+    "nTgAGL9E": {
+     "node": {"limits": [{"most": 4, "units": true, "codes": ["LING 191", "LING 192", "LING 193"]}]},
+     "why": "\"up to 4 units of Linguistics 191, 192, or 193 may be applied\"."
+    }
+   }
+  },
+  "BAFAMST": {
+   "change": {
+    "rk1Srqqk": {
+     "node": {
+      "items": [
+       {"items_of": "rk1Srqqk"},
+       {"numbered": "FAMST 113"},
+       {"numbered": "FAMST 122"},
+       {"numbered": "FAMST 125"},
+       {"numbered": "FAMST 128"},
+       {"numbered": "FAMST 148"},
+       {"numbered": "FAMST 150"},
+       {"numbered": "FAMST 151"},
+       {"numbered": "FAMST 155"},
+       {"numbered": "FAMST 165"},
+       {"numbered": "FAMST 166"}
+      ]
+     },
+     "why": "The list's note names \"FAMST 113AA-ZZ, 122AA-ZZ, 125AA-ZZ, 128AA-ZZ, 148AA-ZZ, 150AA-ZZ, 151AA-ZZ, 155AA-ZZ, 165AA-ZZ, 166AA-ZZ\"; the list leaves them out."
+    },
+    "udZuRV1g": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"rule": "IMS0wu4q"},
+       {"rule": "rk1Srqqk"},
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One more course (4 units)",
+        "items": [
+         {"rule": "qTZJqBdU"},
+         {"type": "choose", "count": 1, "label": "Or one more from area A", "items": [{"courses_of": ["IMS0wu4q"]}]},
+         {"type": "choose", "count": 1, "label": "Or one more from area B", "items": [{"courses_of": ["rk1Srqqk"]}]}
+        ]
+       }
+      ]
+     },
+     "why": "\"16 elective units to be chosen from the following courses, with at least 4 units from area A, and at least 8 units from area B\": the last 4 units may come from any area. The catalog stores one course from area C."
+    }
+   }
+  },
+  "vWNTsyXphvYy0lSOkCEn": {
+   "change": {
+    "G7UcEtcu": {
+     "node": {
+      "items": [{"items_of": "G7UcEtcu"}, {"numbered": "ARTHI 136"}, {"numbered": "ARTHI 137"}, {"numbered": "ARTHI 142"}],
+      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}]
+     },
+     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. (It also names ARTHI 186, but only \"approved\" ones, so those stay out.)"
+    }
+   }
+  },
+  "u7cr9KDjDnnB8CYvYhAY": {
+   "change": {
+    "AvVOoBIz": {
+     "node": {
+      "items": [{"items_of": "AvVOoBIz"}, "EACS 130", "EACS 180"],
+      "limits": [{"least": 2, "codes": [{"numbered": "ARTHI 100-199"}]}]
+     },
+     "why": "\"16 units from the following courses, with at least two courses in Art History\" and \"EACS 130 and 180 also included\"."
+    }
+   }
+  },
+  "BAHSARTMUSEUMST": {
+   "change": {
+    "Wx01s29H": {
+     "node": {"limits": [{"least": 3, "codes": [{"numbered": "ARTHI 100-199"}]}]},
+     "why": "\"20 units from the following courses, with at least three courses in Art History\"."
+    },
+    "hWXHFVPK": {
+     "node": {"type": "choose", "count": 1, "items": [{"numbered": "ARTHI 187"}]},
+     "why": "\"At least one seminar from the Art History 187- series\". The catalog marks the five seminars \"complete all\"."
+    },
+    "GKj698a2": {
+     "node": {"type": "units", "units": 4},
+     "why": "\"36 UD units are required\": areas B, C and D are 20, 8 and 4 units, so the internship is 4 units, as in the Museum Studies minor. The catalog stores 4 courses."
+    }
+   }
+  },
+  "Ww0LJ9rq4EamyT5dYkhC": {
+   "change": {
+    "O5UBwEI4": {
+     "node": {
+      "items": [{"items_of": "O5UBwEI4"}, "GER 177A", "LATIN 100", "SPAN 117B", "WRIT 105PS", "WRIT 107L"],
+      "limits": [
+       {"most": 16, "units": true, "codes": [{"numbered": "HIST 1-299"}]},
+       {"most": 16, "units": true, "codes": [{"numbered": "RG ST 1-299"}]},
+       {"most": 1, "codes": ["GER 177A", "LATIN 100", "SPAN 117B", "WRIT 105PS", "WRIT 107L"]}
+      ]
+     },
+     "why": "\"20 UD units from at least two different departments\": at most 16 units from one leaves at least one course for a second (only History and Religious Studies have more than 16 units in the list). \"up to one course from the following list may be applied to the minor: German 177A; Latin 100; Spanish 117B; Writing 105PS, 107L\"."
+    }
+   }
+  },
+  "RR5QOChfokC7bLMu9qre": {
+   "change": {
+    "kwonnbbu": {
+     "node": {
+      "limits": [
+       {"most": 3, "codes": [{"numbered": "AS AM 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "CH ST 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "HIST 1-299"}]},
+       {"most": 3, "codes": [{"numbered": "SOC 1-299"}]}
+      ]
+     },
+     "why": "\"Four courses selected from at least two different disciplines\": at most three from one. (Only these four have more than three courses in the list.)"
+    }
+   }
+  },
+  "BSCHEME": {
+   "change": {
+    "IduScaJQ": {
+     "node": {
+      "limits": [
+       {
+        "least": 9,
+        "units": true,
+        "codes": [{"numbered": "CH E 1-299"}, {"numbered": "ECE 1-299"}, {"numbered": "MATRL 1-299"}, {"numbered": "ME 1-299"}]
+       },
+       {"most": 3, "units": true, "codes": ["CH E 196", "CH E 198"]}
+      ]
+     },
+     "why": "\"At least 9 of the 15 units must be in the following departments in the College of Engineering: CH E, ECE, MATRL, ME\" and \"Three units maximum from CH E 196 and CH E 198 combined\"."
+    }
+   }
+  },
+  "gEIEmbbwlSAWFuGAZIs3": {
+   "change": {
+    "TvcYZzyF": {
+     "node": {"limits": [{"most": 5, "units": true, "codes": ["PHYS 198", "PHYS 199", "EARTH 198", "EARTH 199"]}]},
+     "why": "\"no more than 5 units from Physics 198, 199 and Earth Science 198, 199 will be accepted toward the minor\"."
+    }
+   }
+  },
+  "BSBIPSY": {
+   "change": {
+    "lF1lsTE1": {
+     "node": {
+      "items": [{"items_of": "lF1lsTE1"}, {"numbered": "PSY 163"}],
+      "limits": [{"most": 3, "codes": [{"numbered": "PSY 163"}]}]
+     },
+     "why": "The note adds \"PSY 163AA-ZZ\", which the list leaves out, and says \"Maximum of three courses in PSY 163AA-ZZ may be taken for major credit\"."
+    }
+   }
+  },
+  "9OhtTSghSQhujt3wDlFC": {
+   "change": {
+    "RNiHTL4c": {
+     "node": {"limits": [{"most": 6, "units": true, "codes": ["MUS 108", {"numbered": "MUS 120-133"}]}]},
+     "why": "\"No more than 6 units of performance/composition courses (Music 108,120-133) may be applied to the minor\"."
+    }
+   }
+  },
+  "BACLASSGRECOROM": {
+   "change": {
+    "CHEMwjGV": {
+     "node": {
+      "type": "choose",
+      "count": 5,
+      "items": [{"courses_of": ["CHEMwjGV"]}, {"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}],
+      "limits": [
+       {"least": 3, "codes": [{"numbered": "CLASS 100-199"}]},
+       {"most": 3, "codes": [{"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}]},
+       {"most": 4, "codes": [{"courses_of": ["zx7ftBPQ"]}]},
+       {"most": 4, "codes": [{"courses_of": ["YwDCQbQ4"]}]},
+       {"most": 4, "codes": [{"courses_of": ["lD4xzWcq"]}]},
+       {"most": 4, "codes": [{"courses_of": ["s5TpGcnv"]}]}
+      ]
+     },
+     "why": "\"Five courses in at least two areas, of which at least three courses must be Classics courses\" and \"Up to 3 upper-division courses in Latin or Greek may be applied\". The catalog asks for 8 of the 4 areas, which nobody can finish. At most four from one area leaves one for a second."
     }
    }
   }
