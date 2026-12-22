@@ -3597,6 +3597,10 @@ def check_plans_order(page):
     open_empty_plan(page, "ucd", "civil-engineering-bs")
     got = page.evaluate("() => { autoFill(true); return [plan.placed['ECI 140CN'], plan.placed['ECI 193A'], missingPrereqs('ECI 193A')]; }")
     check("plans: a course still moves after one that lacks something else (Davis ECI 193A)", got[2] == [], got)
+    # CHEM 08LB may be taken with CHEM 008B, so the lab moves to its lecture's quarter.
+    open_empty_plan(page, "ucr", "bioengineering-b-s")
+    got = page.evaluate("() => { autoFill(true); return [plan.placed['CHEM 008B'], plan.placed['CHEM 08LB'], missingPrereqs('CHEM 08LB')]; }")
+    check("plans: a lab isn't left before the lecture it goes with (Riverside CHEM 08LB)", bool(got[0] and got[1]) and got[2] == [], got)
 
 
 def check_plans_stay_put(page):
