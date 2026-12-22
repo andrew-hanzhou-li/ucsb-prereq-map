@@ -476,6 +476,8 @@ CORRECTED_RULES = [
     ("latin-american-iberian-studies-minor", "w8b2bDI5", "all: choose 1, choose 1, choose 1, all"),
     ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
     ("jewish-studies-minor", "B21p26BK", "choose 1"),
+    # A choice between two rules in words: nothing in it to plan.
+    ("linguistics-ba", "ZGkMlquL", "text"),
     ("spanish-ba", "q5plI2h7", "choose 4"),
     ("global-studies-ba", "P40t0YMP", "all: choose 2"),
     ("global-studies-ba", "vHBI6lCy", "choose 1: all, all"),
@@ -547,6 +549,8 @@ ADDED = [
     ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
     ("mathematics-ba", "p8YYntMc", "MATH 147B"),
     ("mathematics-ba", "p8YYntMc", "MATH 117"),
+    ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "GREEK 110"),
+    ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
 ]
 
 # Two concentrations or plans, of which a student takes one.
