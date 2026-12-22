@@ -3903,6 +3903,11 @@ def check_plans_one_of(page):
     got = planned_of(page, ["JWST 195A", "JWST 195B"])
     check("plans: a seminar from a list is planned, not a thesis of two courses (Santa Cruz Jewish Studies)", got == [[], True], got)
 
+    # Four field courses and "plus a rule in words" is shorter than the Forestry specialization, but not all of what it takes.
+    open_empty_plan(page, "ucb", "ecosystem-management-and-forestry-bs-042e7u")
+    got = planned_of(page, ["ESPM 105A", "ESPM 108A", "ESPM 182", "ESPM 185"])
+    check("plans: an option with no written rule in it is planned first (Berkeley Forestry)", len(got[0]) == 4 and got[1], got)
+
     # Four focuses, one of them with a written rule in its capstone. All four were planned.
     focuses = {"civil": ["SE 103", "SE 150A"], "aerospace": ["SE 142", "SE 160A", "SE 160B", "SE 171"],
                "geotechnical": ["SE 182", "SE 184"], "monitoring": ["SE 163", "SE 164", "SE 167", "SE 168"]}

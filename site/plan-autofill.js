@@ -828,7 +828,8 @@ function optionParts(item) {
     return parts.find(p => p.codes.every(inPlanOrDone)) || parts.find(p => p.codes.some(inPlanOrDone)) ||
       parts.find(p => offered(p) && !p.open) || parts.find(offered) || parts[0] || { codes: [], open: 1 };
   }
-  return { codes: [], open: 1 };
+  // (A written rule is worse than any list: no slot in the plan stands for it.)
+  return { codes: [], open: item.type === "text" ? 10 : 1 };
 }
 
 // The courses the map shows for an option: all but those of its longer lists.
