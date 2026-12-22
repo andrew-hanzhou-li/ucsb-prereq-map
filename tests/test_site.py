@@ -3877,9 +3877,25 @@ def check_plans_one_of(page):
     got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 2A"])
     check("plans: and the series the student started is the one that goes on", got == [["MATH 2B"], True], got)
 
+    open_empty_plan(page, "ucsd", "political-science-ba-public-law")
+    got = planned_of(page, ["POLI 30", "POLI 30D"], ["POLI 30"])
+    check("plans: a course taken is the choice, not its twin that runs in more quarters (San Diego POLI 30)", got == [[], True], got)
+
     open_empty_plan(page, "ucsb", "physical-geography-bs")
     got = planned_of(page, ["GEOG 172", "PSTAT 120A", "PSTATW 120A", "EEMB 146", "EARTH 134"])
     check("plans: one of the four statistics courses is planned (UCSB Physical Geography)", len(got[0]) == 1 and got[1], got)
+
+    open_empty_plan(page, "ucsb", "east-asian-studies-ba")
+    got = planned_of(page, [])
+    check("plans: a written rule isn't chosen over courses, so every requirement is planned (UCSB East Asian Studies)", got == [[], True], got)
+    open_empty_plan(page, "ucsb", "earth-science-bs-geobiology-paleobiology-emphasis")
+    got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 34B"])
+    late = page.evaluate("missingPrereqs('EARTH 134')")
+    check("plans: another option's courses still come when a required course needs them, one series of them (UCSB EARTH 134)",
+          len(got[0]) == 2 and late == [], got + [late])
+    open_empty_plan(page, "ucd", "statistics-bs")
+    got = planned_of(page, ["STA 130A", "STA 131A"])
+    check("plans: of tracks that all have lists in them, the first is planned (Davis Statistics)", got == [["STA 130A"], True], got)
 
     # Four focuses, one of them with a written rule in its capstone. All four were planned.
     focuses = {"civil": ["SE 103", "SE 150A"], "aerospace": ["SE 142", "SE 160A", "SE 160B", "SE 171"],

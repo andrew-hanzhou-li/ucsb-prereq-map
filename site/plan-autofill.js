@@ -65,7 +65,7 @@ function fillPlan(quiet) {
     Array.from(choices).some(([other, chosen]) => other !== set && other.required && chosen.includes(code))).length;
   for (const set of sets) {
     const options = set.options;
-    const offered = option => option.every(code => nodesById[code] && nodesById[code].status === "active");
+    const offered = option => option.length > 0 && option.every(code => nodesById[code] && nodesById[code].status === "active");
     // Prefer an option already started (a course done or planned); then one
     // that isn't honors; then the one with the fewest courses still to take
     // (with AP Calculus AB, MATH 2A-B or 3A-B each need one more); then one
@@ -73,7 +73,7 @@ function fillPlan(quiet) {
     const toTake = option => option.filter(code => !inPlanOrDone(code)).length;
     // (An honors sequence such as MATH 31AH-BH-CH is shorter than the
     // regular one but isn't what most students take.)
-    const started = option => option.some(code => inPlanOrDone(code)) || (set.begun && set.begun[options.indexOf(option)]);
+    const started = option => option.some(code => inPlanOrDone(code)) || Boolean(set.begun && set.begun[options.indexOf(option)]);
     const honors = option => option.filter(isHonors).length;
     // (And one taught in Fall, Winter or Spring: UCSD's POLI 30 ran only in
     // summer lately, while POLI 30D runs all year.)
@@ -90,7 +90,7 @@ function fillPlan(quiet) {
     // of all an option that is only courses by name, with no list left to fill.)
     const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
                                                   (alsoChosen(set, a) - alsoChosen(set, b)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
-                                                  (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
+                                                  (regular(b) - regular(a)) || (leftOpen(set, a) ? 0 : toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
     choices.set(set, ranked.find(offered) || ranked[0]);
   }
@@ -164,14 +164,18 @@ function fillPlan(quiet) {
     for (const option of options) {
       // (A course in both options, like MATH 20D, stays: the chosen one needs it.)
       // (Nor a course the major requires anyway, like CSE 151B in AI.)
+      // (In a list read by optionParts it isn't planned for the list, but a later
+      // course that needs it can bring it: EARTH 134 needs MATH 3A-B, also when
+      // the student took MATH 34A-B for the list.)
       if (option !== chosen) option.forEach(code => {
-        if (!chosen.includes(code) && !(nodesById[code] && nodesById[code].role === "required")) skip.add(code);
+        if (chosen.includes(code) || isRequired(code)) return;
+        if (set.open) needed.delete(code); else skip.add(code);
       });
     }
     (set.others || []).forEach((codes, i) => codes.forEach(code => {
       if (chosen.includes(code) || inPlanOrDone(code)) return;
-      if (!set.node || options[i] !== chosen) skip.add(code);
-      else if (besideNeeded(code)) chosenCodes.add(code);
+      if (!set.open) skip.add(code);
+      else if (options[i] === chosen && besideNeeded(code)) chosenCodes.add(code);
       else if (!isRequired(code)) needed.delete(code);
     }));
   }
@@ -365,7 +369,9 @@ function fillPlan(quiet) {
         const options = node.items.filter(hasCourses);
         // (plannable: a cross-listed twin inside an option is a "one of",
         // so Merced's "EE 102, EE 105 and EE 122 (or ME 141)" is met.)
-        if (options.some(plannable)) return;
+        // (Nor when a course found just before brings one: EARTH 134 takes MATH
+        // 2A-B or 3A-B, and EARTH 124IG the same two the other way round.)
+        if (options.some(o => canBeMet(o, code => inPlanOrDone(code) || missing.has(code)))) return;
         // (The first option, unless it brings a course with no term in the
         // recent schedule: then the option, of those that don't, that adds
         // the fewest courses with their prerequisites. Merced's ENGR 194
@@ -824,7 +830,7 @@ function namedCourses(item) {
   return item.items && (isAllOf(item) || isShortOneOf(item)) ? item.items.flatMap(namedCourses) : [];
 }
 
-const leftOpen = (set, option) => set.open ? set.open[set.options.indexOf(option)] : 0;
+const leftOpen = (set, option) => set.open && set.open[set.options.indexOf(option)] ? 1 : 0;
 
 function pickOneSets() {
   const sets = [];
