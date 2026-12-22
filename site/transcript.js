@@ -718,8 +718,12 @@ transcriptEl.open.addEventListener("click", function () {
 
 // While it reads, the button is its own progress bar: a PDF fills it page
 // by page (motion.js, buttonProgress). The status line says the same in words.
+let transcriptRun = 0;     // the newest reading; an older one stops without touching the page
+
 transcriptEl.read.addEventListener("click", async function () {
-  if (transcriptEl.read.getAttribute("aria-disabled") === "true") return;     // already reading
+  // Already reading a file. Pasted text starts over instead, in case the file is stuck.
+  if (transcriptEl.read.getAttribute("aria-disabled") === "true" && !transcriptEl.text.value.trim()) return;
+  const run = ++transcriptRun;
   transcriptEl.status.textContent = "Reading…";
   const bar = typeof buttonProgress === "function" ? buttonProgress(transcriptEl.read) : { step() {}, done() {} };
   let ok = true;
@@ -730,6 +734,7 @@ transcriptEl.read.addEventListener("click", async function () {
       if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
         bar.step(0.1, "Opening…");
         text = await pdfText(file, function (n, total) {
+          if (run !== transcriptRun) return;
           bar.step(0.15 + 0.75 * n / total, "Page " + n + " of " + total);
           transcriptEl.status.textContent = "Reading page " + n + " of " + total + "…";
         });
@@ -740,10 +745,12 @@ transcriptEl.read.addEventListener("click", async function () {
     }
     bar.step(0.92, "Matching courses");
     if (!(creditTable && creditTable.subjects)) await loadTranscriptCodes();
+    if (run !== transcriptRun) return;
     transcriptRows = parseTranscript(text);
     transcriptEl.status.textContent = "";
     showReview();
   } catch (error) {
+    if (run !== transcriptRun) return;
     transcriptEl.status.textContent = "Couldn't read that file (" + error.message + "). Try pasting its text instead.";
     ok = false;
   }

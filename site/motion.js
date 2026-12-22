@@ -92,14 +92,15 @@ function holdToConfirm(button, action) {
 
   button.addEventListener("pointerdown", function (event) {
     if (event.button !== 0) return;
-    justHeld = false;
+    justHeld = letGo = false;         // a new press: what ended the last one no longer counts
     start(true);
   });
-  for (const name of ["pointerup", "pointerleave", "pointercancel"]) button.addEventListener(name, stop);
+  // (blur: Esc or Tab during a Space hold moves the focus, so no keyup comes here.)
+  for (const name of ["pointerup", "pointerleave", "pointercancel", "blur"]) button.addEventListener(name, stop);
   // A long press on a phone would open the browser's menu instead.
   button.addEventListener("contextmenu", function (event) { event.preventDefault(); });
   button.addEventListener("keydown", function (event) {
-    justHeld = false;
+    justHeld = letGo = false;
     if (event.key !== " ") return;
     event.preventDefault();           // Space would click on its way up
     if (!event.repeat) start(false);
@@ -203,18 +204,18 @@ function placeViewPill() {
 // If a program takes more than 150 ms to load, grey rows stand in for it.
 // When it's ready, the skeleton slides off to the right; its bright front
 // edge is the shimmer band, so the map appears behind the band. A quick
-// load shows no skeleton at all. app.js (loadFromHash) calls these.
-let skeletonPending = 0;
+// load shows no skeleton at all. app.js calls these: whatever is drawn next
+// (a program, the front page, the campus screen) ends the skeleton, so a
+// load that was given up can't leave it over a page that is ready.
 let skeletonTimer = null;
 
 function startSkeleton() {
-  skeletonPending += 1;
   const layout = document.querySelector("main.layout");
   if (!layout) return;
   layout.setAttribute("aria-busy", "true");
   clearTimeout(skeletonTimer);
   skeletonTimer = setTimeout(function () {
-    if (!skeletonPending || layout.querySelector(".skeleton-clip")) return;
+    if (layout.querySelector(".skeleton-clip")) return;
     const rows = [5, 4, 5, 3].map(function (n) {
       return '<div class="skeleton-row"><span class="skeleton-label"></span>' + '<span class="skeleton-box"></span>'.repeat(n) + "</div>";
     }).join("");
@@ -225,8 +226,6 @@ function startSkeleton() {
 }
 
 function endSkeleton() {
-  skeletonPending = Math.max(0, skeletonPending - 1);
-  if (skeletonPending) return;          // a newer load is still coming
   clearTimeout(skeletonTimer);
   const layout = document.querySelector("main.layout");
   if (!layout) return;

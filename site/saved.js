@@ -14,8 +14,12 @@ function savedKey() {
   return "stepwise-saved-" + CAMPUS;
 }
 
+// The list, only when the browser can't store it: then it lasts until the page closes.
+let unstoredStems = null;
+
 // The saved programs' file stems ("economics-ba"), oldest first.
 function savedStems() {
+  if (unstoredStems) return unstoredStems;
   try {
     const list = JSON.parse(localStorage.getItem(savedKey()) || "[]");
     return Array.isArray(list) ? list.filter(s => typeof s === "string") : [];
@@ -27,8 +31,9 @@ function savedStems() {
 function setSavedStems(list) {
   try {
     localStorage.setItem(savedKey(), JSON.stringify(list));
+    unstoredStems = null;
   } catch (error) {
-    // Storage unavailable: saving lasts until the page closes.
+    unstoredStems = list;
   }
 }
 

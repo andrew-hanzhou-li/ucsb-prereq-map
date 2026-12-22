@@ -3163,6 +3163,27 @@ def check_polish(p):
     check("skeleton: then it's gone and the map is there",
           page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None and box(page, "PSTAT 120A").is_visible())
     page.unroute("**/data/ucsb/statistics-and-data-science-bs.json")
+    # A load given up with Back, or for another program, leaves no skeleton behind.
+    page.goto(SITE + "#ucsb/")
+    page.wait_for_selector("#browse a")
+    held = []
+    page.route("**/data/ucsb/computer-engineering-bs.json", lambda route: held.append(route))
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_selector(".skeleton-clip")
+    page.go_back()
+    page.wait_for_timeout(800)
+    check("skeleton: Back during a slow load leaves the front page clear",
+          page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_selector(".skeleton-clip")
+    page.evaluate("location.hash = '#ucsb/economics-ba'")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.wait_for_timeout(800)
+    check("skeleton: another program picked meanwhile isn't covered",
+          page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
+    for route in held:
+        route.abort()
+    page.unroute("**/data/ucsb/computer-engineering-bs.json")
     page.evaluate("""() => { window.skeletons = 0; new MutationObserver(r => r.forEach(m => m.addedNodes.forEach(n => {
       if (n.classList && n.classList.contains('skeleton-clip')) window.skeletons += 1; }))).observe(document.querySelector('main.layout'), {childList: true}); }""")
     page.evaluate("location.hash = '#ucsb/economics-ba'")
@@ -3206,8 +3227,43 @@ def check_polish(p):
     page.wait_for_timeout(300)
     page.keyboard.press("/")
     check("/: in the plan, it jumps to the program search", page.evaluate("document.activeElement.id") == "major-input")
+    page.evaluate("document.activeElement.blur(); location.hash = '#ucsb/'")
+    page.wait_for_function("!currentPrograms.length")
+    page.keyboard.press("/")
+    check("/: on the front page, it jumps to the program search", page.evaluate("document.activeElement.id") == "major-input")
+
+    # Pasted text is read at once, even while the PDF reader is stuck loading.
+    stuck = []
+    page.route(lambda url: "pdf" in url.lower() and "localhost" not in url, lambda route: stuck.append(route))
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    page.evaluate("transcriptEl.box.showModal()")
+    page.set_input_files("#transcript-file", {"name": "x.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 fake"})
+    page.click("#transcript-read")
+    page.wait_for_timeout(300)
+    page.fill("#transcript-text", "Fall 2024\nECON 1  PRINCIPLES OF ECONOMICS  4.0  A\n")
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(600)
+    for route in stuck:
+        route.abort()
+    page.wait_for_timeout(300)
+    check("read it: pasted text is read while a PDF is stuck, and stays when the PDF fails",
+          "ECON 1" in page.inner_text("#transcript-review") and "Couldn't" not in page.inner_text("#transcript-status"),
+          page.inner_text("#transcript-status"))
     check("polish: no JavaScript errors (heart, skeleton, keys)", not page.errors, page.errors)
     page.close()
+
+    # Storage blocked: a saved program lasts until the page closes.
+    blocked = new_page(browser, viewport={"width": 1280, "height": 800})
+    blocked.add_init_script("Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('blocked', 'SecurityError'); }})")
+    blocked.goto(SITE + "#ucsb/economics-ba")
+    blocked.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    blocked.click("button.heart")
+    blocked.evaluate("location.hash = '#ucsb/'")
+    blocked.wait_for_function("!currentPrograms.length")
+    check("heart: with storage blocked, the front page still lists it", blocked.is_visible("#welcome-saved") and
+          blocked.inner_text("#welcome-saved") == "Saved: Economics (B.A.)")
+    blocked.close()
 
     # Less motion: nothing moves, and everything still works.
     still = new_page(browser, viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
@@ -3252,6 +3308,32 @@ def check_polish(p):
     rows = phone.evaluate("""() => [...document.querySelectorAll('.plan-reqs .req-code, .plan-reqs .req-list .text-button')].filter(e => e.offsetParent)
       .map(e => Math.round(e.getBoundingClientRect().height)).filter(h => h < 44)""")
     check("phone: requirement codes and their buttons are 44px tall", not rows, rows[:5])
+    # A touch on the part you can see of a control goes to that control, not to a neighbor's touch area.
+    wrong_targets = """() => {
+      const owner = h => { const c = h && h.closest('a[href], button, input, select, label'); return c && c.tagName === 'LABEL' && c.control ? c.control : c; };
+      const wrong = [];
+      for (const e of document.querySelectorAll('.top a[href], .top button, .top input, .plan-tools button, .plan-tools input, .plan-tools select')) {
+        const r = e.getBoundingClientRect();
+        if (!e.offsetParent || e.closest('.visually-hidden') || r.width < 4) continue;
+        for (const x of [0.15, 0.5, 0.85]) for (const y of [0.2, 0.5, 0.8]) {
+          const hit = owner(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y));
+          if (hit !== e) wrong.push((e.id || e.textContent.trim()) + ' -> ' + (hit ? hit.id || hit.textContent.trim() : 'nothing'));
+        }
+      }
+      return [...new Set(wrong)]; }"""
+    phone.click("#plan-settings-button")
+    phone.wait_for_timeout(200)
+    wrong = phone.evaluate(wrong_targets)
+    check("phone: in the plan, a touch on a control never lands on its neighbor", not wrong, wrong)
+    phone.click("#plan-settings-button")
+    phone.goto(SITE + "#ucsb/economics-ba+statistical-science-minor")
+    phone.wait_for_function("graph && currentView === 'map'", timeout=15000)
+    phone.click("#options-button")
+    phone.wait_for_timeout(200)
+    wrong = phone.evaluate(wrong_targets)
+    check("phone: on the map, a touch on a control never lands on its neighbor", not wrong, wrong)
+    phone.goto(SITE + "#ucsb/plan/economics-ba")
+    phone.wait_for_function("graph && currentView === 'plan'", timeout=15000)
     phone.evaluate("document.querySelector('.chip') || autoFill(true)")
     phone.evaluate("refreshPlan()")
     check("phone: the magnetic button never leans on a touch screen",
@@ -3268,6 +3350,14 @@ def check_polish(p):
     chat.evaluate("showChatBox(true); showChatPart('unlock')")
     check("chat: Forget this device is a hold-to-confirm button",
           "hold-button" in (chat.get_attribute("#claude-chat-forget", "class") or ""))
+    chat.evaluate("localStorage.setItem(CHAT.saveKey, '{}')")
+    chat.focus("#claude-chat-forget")
+    chat.keyboard.down(" ")
+    chat.wait_for_timeout(300)
+    chat.keyboard.press("Tab")
+    chat.keyboard.up(" ")
+    chat.wait_for_timeout(1300)
+    check("chat: a Space hold ends when the focus moves away", chat.evaluate("localStorage.getItem(CHAT.saveKey)") == "{}")
     chat.focus("#claude-chat-forget")
     chat.keyboard.press("Enter")
     chat.keyboard.press("Enter")

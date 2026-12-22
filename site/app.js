@@ -338,6 +338,7 @@ async function loadFromHash() {
   const campus = campusForAddress(CAMPUS);
   if (campus === CAMPUS_SCREEN) {
     loading += 1;           // a map still loading mustn't appear over the campus screen
+    if (typeof endSkeleton === "function") endSkeleton();
     showCampusScreen();
     return;
   }
@@ -361,19 +362,15 @@ async function loadFromHash() {
     return;
   }
   // A slow load shows a skeleton until the view is drawn (motion.js).
-  let skeleton = false;
   if (programs.map(p => p.id).join("+") !== currentPrograms.map(p => p.id).join("+")) {
-    skeleton = typeof startSkeleton === "function";
-    if (skeleton) startSkeleton();
-    if (!(await loadPrograms(programs))) {
-      if (skeleton) endSkeleton();
-      return;
-    }
+    if (typeof startSkeleton === "function") startSkeleton();
+    // Not loaded: a newer choice is on its way and ends the skeleton, or showHome() did.
+    if (!(await loadPrograms(programs))) return;
   }
   try {
     showView(wanted.view, wanted.shared);
   } finally {
-    if (skeleton) endSkeleton();     // even if drawing the view failed
+    if (typeof endSkeleton === "function") endSkeleton();     // even if drawing the view failed
   }
   if (wanted.view !== "map") return;
   if (wanted.course && nodesById[wanted.course]) {
@@ -431,6 +428,7 @@ function showNotice(html) {
 // Back to the front page: no map, the welcome text and the lists.
 function showHome() {
   loading += 1;           // any load still in progress is no longer wanted
+  if (typeof endSkeleton === "function") endSkeleton();     // motion.js
   currentPrograms = [];
   showChosen();
   graph = null;

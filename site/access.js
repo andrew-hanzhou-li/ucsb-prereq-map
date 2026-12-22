@@ -24,9 +24,10 @@ document.addEventListener("keydown", function (event) {
   if (document.querySelector("dialog[open]")) return;
   const target = event.target;
   if (target.closest && target.closest("input, textarea, select, [contenteditable]")) return;
-  const choices = document.body.classList.contains("choosing-campus")
-    ? [document.getElementById("across-input")]
-    : [document.getElementById("course-input"), document.getElementById("major-input")];
+  // The front page has a course search too, but there the program search comes first.
+  const inputs = currentPrograms.length ? ["course-input", "major-input"] : ["major-input", "course-input"];
+  const choices = (document.body.classList.contains("choosing-campus") ? ["across-input"] : inputs)
+    .map(id => document.getElementById(id));
   const box = choices.find(input => input && !input.disabled && input.offsetParent !== null);
   if (!box) return;
   event.preventDefault();      // or the "/" would be typed into the box

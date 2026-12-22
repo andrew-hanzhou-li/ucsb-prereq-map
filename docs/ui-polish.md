@@ -49,7 +49,7 @@ What it found: axe reported no WCAG 2.2 AA violations on the branch. Nothing scr
 
 What changed:
 
-- **44px touch areas on phones and tablets.** Many controls were 21 to 29px tall. On touch screens (`pointer: coarse`) every control now answers across at least 44 by 44px (a switch through its label). That is WCAG's stricter AAA size; AA asks for 24px, which the site already met. In lists (requirements, menus, the plan grid) the rows grew to 44px. In the header and the plan's tools, the touch area is an invisible layer around the control, so the header doesn't grow and the map and plan still start near the top of a small phone (two existing tests check that). One limit: on a small phone the header's "Map" link and the plan's "Settings" sit about 20px apart, so their touch areas overlap by about 10px. A touch there still goes to one of the two, never to nothing.
+- **44px touch areas on phones and tablets.** Many controls were 21 to 29px tall. On touch screens (`pointer: coarse`) controls now answer across 44 by 44px (a switch through its label), except where another control is closer than that, and in the search boxes. That is WCAG's stricter AAA size; AA asks for 24px, which the site already met. In lists (requirements, menus, the plan grid), the switches and the plan's settings, the rows grew to 44px. In the rest of the header and the plan's tools, the touch area is an invisible layer around the control, so the header doesn't grow and the map and plan still start near the top of a small phone (two existing tests check that). A layer never covers the part of another control you can see: a touch goes to the control under the finger (the `polish` part checks this). The search boxes have no layer, because it would stop a touch from placing the cursor. One limit: on a small phone the header's "Map" link and the plan's "Settings" sit about 20px apart, so their touch areas overlap by about 10px. A touch there still goes to one of the two, never to nothing.
 - **"Reduce motion" now reaches everything.** The old rule stopped animations on elements but not on `::before` and `::after`, which the new switch and search line use. They are named in `motion.css`.
 - **High contrast mode (Windows):** the switches use system colors, so their state still shows.
 
@@ -85,7 +85,7 @@ What changed:
    py tests/test_site.py 8765 polish
    ```
 
-   The `polish` part (66 checks) covers each movement, its keyboard path, "reduce motion", touch screens, the saved programs, Undo, the skip link and "/". On the branch, the full site suite passes 2,011 checks with none failing, and the Python suites pass too.
+   The `polish` part (74 checks) covers each movement, its keyboard path, "reduce motion", touch screens, the saved programs, Undo, the skip link and "/". On the branch, the full site suite passes 2,011 checks with none failing, and the Python suites pass too.
 
 ## What isn't verified
 

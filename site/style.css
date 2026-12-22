@@ -1116,16 +1116,20 @@ table.across .others { color: var(--muted); font-weight: normal; }
    - In the header and the plan's tools the touch area is an invisible
      ::before around the control, so the header doesn't grow and the map
      and plan still start near the top of a small phone.
-   - In lists (requirements, menus, the plan grid) the rows themselves
-     are 44px tall, so neighbors' touch areas don't overlap. */
+   - Rows of settings (the switches, the plan's settings) and lists
+     (requirements, menus, the plan grid) are 44px tall themselves. An
+     invisible area there would cover the row above or below it, and a
+     touch would change the wrong setting.
+   - The search boxes keep their own size: an area over a text box would
+     stop a touch from placing the cursor. */
 @media (pointer: coarse) {
   .top .text-button, .top .views a, .top .mast-nav > a, .top .site-name a, .top .chosen .remove, .top .heart,
-  .top .toggles label, .top .picker, .plan-tools .text-button, .plan-tools .main-button, .plan-tools label {
+  .plan-tools .text-button, .plan-tools .main-button {
     position: relative;
   }
   .top .text-button::before, .top .views a::before, .top .mast-nav > a::before, .top .site-name a::before,
-  .top .chosen .remove::before, .top .heart::before, .top .toggles label::before, .top .picker::before,
-  .plan-tools .text-button::before, .plan-tools .main-button::before, .plan-tools label::before {
+  .top .chosen .remove::before, .top .heart::before,
+  .plan-tools .text-button::before, .plan-tools .main-button::before {
     content: "";
     position: absolute;
     left: 50%;
@@ -1134,6 +1138,15 @@ table.across .others { color: var(--muted); font-weight: normal; }
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
   }
+  /* These sit 3 to 6px under another row, and a later control's area lies
+     over an earlier one. So theirs reach up only 3px and the rest down. */
+  .top .mast-nav > a::before, .top .mast-nav > button::before, .top .chosen .heart::before, .top .chosen .remove::before {
+    top: -3px;
+    transform: translateX(-50%);
+  }
+  /* On a small phone "Requirements" sits 4px above "Auto-fill the rest", so its area goes up. */
+  #plan-reqs-button { z-index: 1; }
+  #plan-reqs-button::before { top: auto; bottom: -3px; transform: translateX(-50%); }
   .req-code, .req-toggle, .chip, .link-button, .search-list li, .campus-menu a, .plan-more-menu .text-button,
   .req-list .text-button, .transfer-area .text-button, .plan-years .text-button, .credit-button, .panel .text-button {
     min-height: 44px;
@@ -1144,9 +1157,12 @@ table.across .others { color: var(--muted); font-weight: normal; }
     align-items: center;
   }
   .req-code, .req-list .text-button, .transfer-area .text-button { min-width: 44px; justify-content: center; }
-  .search-list li, .campus-menu a { display: flex; align-items: center; }
+  .top .toggles label, .plan-settings label { display: inline-block; box-sizing: border-box; min-height: 44px; padding: 11px 0; }
+  .search-list li, .campus-menu a { display: flex; align-items: center; gap: 6px; }
+  .search-list li.search-none { display: block; }
   .req-toggle { display: block; width: 100%; text-align: left; }
   summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+  .req-section > summary h3 { flex: 1; }      /* its line still runs the full width */
   dialog select, dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   .main-area select, .plan-reqs select, .transfer-area input, .transfer-area select, .credit input, .compare-form input,
   .compare-form button, dialog .text-button { min-height: 44px; }
