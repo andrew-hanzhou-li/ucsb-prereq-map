@@ -3410,6 +3410,7 @@ def check_plans(p):
     check_plans_stay_put(page)
     check_plans_slot_programs(page)
     check_plans_bad_quarters(page)
+    check_plans_summer_off(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3621,6 +3622,27 @@ def check_plans_bad_quarters(page):
     check("plans: 'not at a college' keeps a graded course in its term, in a year the plan has", got == [{"ECON 1": "1-F"}, True, 1, 4], got)
     page.evaluate("planEl.transfer.checked = true; planEl.transfer.dispatchEvent(new Event('change')); planEl.transfer.checked = false; planEl.transfer.dispatchEvent(new Event('change'));")
     check("plans: and 'transfer student' on and off leaves it there", page.evaluate("plan.placed") == {"ECON 1": "1-F"}, page.evaluate("plan.placed"))
+
+
+def check_plans_summer_off(page):
+    """Turning summer off moves what was there to the next Fall, in sight; a graded course keeps summer on."""
+    def tick_summer(on):
+        page.evaluate("on => { planEl.summer.checked = on; planEl.summer.dispatchEvent(new Event('change')); }", on)
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    tick_summer(True)
+    page.evaluate("""() => { moveTo("ECON 1", "4-U"); moveTo("ECON 2", "1-U"); addElectiveSlot("s1.0"); plan.electives[0].slot = "2-U"; planChanged(); }""")
+    tick_summer(False)
+    got = page.evaluate("[plan.placed, plan.electives[0].slot, plan.years, plan.summer, document.querySelectorAll('#plan-grid .chip').length]")
+    check("plans: with summer off, its courses and elective slots show in the next Fall",
+          got == [{"ECON 1": "5-F", "ECON 2": "2-F"}, "3-F", 5, False, 3], got)
+
+    tick_summer(True)
+    page.evaluate("() => { moveTo('ECON 1', '1-U'); plan.grades['ECON 1'] = 'A'; planChanged(); }")
+    tick_summer(False)
+    got = page.evaluate("[plan.placed['ECON 1'], plan.summer, planEl.summer.checked, planEl.message.textContent]")
+    check("plans: a graded course in summer keeps summer on, and the message says so",
+          got[:3] == ["1-U", True, True] and "Summer stays on: ECON 1" in got[3], got)
 
 
 def check_claude_chat(p):

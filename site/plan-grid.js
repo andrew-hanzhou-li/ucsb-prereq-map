@@ -455,12 +455,28 @@ planEl.transfer.addEventListener("change", function () {
 });
 
 planEl.summer.addEventListener("change", function () {
+  const inSummer = slot => slot.endsWith("-U");
+  const graded = Object.keys(plan.placed).filter(c => plan.grades[c] && inSummer(plan.placed[c]));
+  if (!planEl.summer.checked && graded.length) {
+    // (A course with a grade stays in the term it was taken.)
+    planEl.summer.checked = true;
+    say("Summer stays on: " + graded.map(c => c + " has a grade in " + slotName(plan.placed[c])).join(", ") + ".");
+    return;
+  }
   plan.summer = planEl.summer.checked;
   if (!plan.summer) {
-    // Courses in summer quarters move to the next Fall.
+    // Courses and elective slots in summer quarters move to the next Fall,
+    // in a year added to the plan if it's the last summer.
+    const nextFall = function (slot) {
+      const year = Number(slot.split("-")[0]) + 1;
+      plan.years = Math.max(plan.years, year - plan.firstYear + 1);
+      return year + "-F";
+    };
     for (const code of Object.keys(plan.placed)) {
-      const [year, q] = plan.placed[code].split("-");
-      if (q === "U") plan.placed[code] = (Number(year) + 1) + "-F";
+      if (inSummer(plan.placed[code])) plan.placed[code] = nextFall(plan.placed[code]);
+    }
+    for (const e of plan.electives || []) {
+      if (inSummer(e.slot)) e.slot = nextFall(e.slot);
     }
   }
   planChanged();
