@@ -188,6 +188,72 @@ def test_build_majors():
     check("department_name: none known", build_majors.department_name(["XX"], {}) == "Other programs")
 
 
+def test_changed_rules():
+    """The corrections "change" (a rule asks for more than its structure
+    says) and "one_of_sections" (a student takes only one of them)."""
+    program = {
+        "programGroupId": "math", "name": "Math - BA", "type": "Major", "departments": ["MATH"],
+        "requisites": {"requisitesSimple": [
+            {"name": "Preparation", "rules": [courses_rule("completedAllOf", ["ECON 1"], id="prep")]},
+            {"name": "Concentration I", "notes": "The first.", "rules": [
+                courses_rule("completedAnyOf", ["MATH 104A", "MATH 108A", "ECON 2"], id="list", name="A.", notes="Any three.")]},
+            {"name": "Concentration II", "rules": [courses_rule("completedAllOf", ["ECON 10A", "ECON 141"], id="two")]},
+        ]},
+    }
+
+    def corrected(fix):
+        """The program with this correction, and the warnings printed."""
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            result = converter({"math": fix}).program(program)
+        return result, printed.getvalue().count("WARNING")
+
+    def changed(node, **more):
+        result, warnings = corrected({"change": {"list": dict({"node": node, "why": "the text says so"}, **more)}})
+        return build_majors.find_rule(result, "list")
+
+    node = changed({"type": "units", "units": 12}, note="Twelve units.")
+    check("change: a new type and number, the rest stays",
+          (node["type"], node.get("units"), node["label"], codes(node)) == ("units", 12, "A.", ["MATH 104A", "MATH 108A", "ECON 2"])
+          and "count" not in node, node)
+    check("change: a note goes after the catalog's own", node["notes"] == "Any three. Twelve units.", node["notes"])
+
+    node = changed({"limits": [{"most": 4, "units": True, "codes": ["ECON 2", "ECON 1", {"numbered": "MATH 100-107"}]}]})
+    check("change: a limit names only courses of its own list",
+          node["type"] == "choose" and node["limits"] == [{"most": 4, "units": True, "codes": ["ECON 2", "MATH 104A"]}], node)
+
+    node = changed({"type": "all", "items": [
+        "ECON 1", {"numbered": "ECON 10"}, {"rule": "two", "label": "Theory"},
+        {"type": "choose", "count": 2, "items": [{"courses_of": ["list", "prep"]}]}, {"items_of": "prep"}]})
+    check("change: items by code, by number, by rule and by the courses of rules",
+          codes(node)[:2] == ["ECON 1", "ECON 10A"] and node["items"][2]["label"] == "Theory" and codes(node["items"][2]) == ["ECON 10A", "ECON 141"]
+          and codes(node["items"][3]) == ["MATH 104A", "MATH 108A", "ECON 2", "ECON 1"] and codes(node)[4] == "ECON 1", node)
+
+    result, warnings = corrected({"exclude": {"courses": ["ECON 10A"], "why": "ruled out"},
+                                  "change": {"list": {"node": {"items": [{"numbered": "ECON 1-141"}]}, "why": "y"}}})
+    check("change: numbered courses are the current ones and retired ones the program names, without those it rules out",
+          codes(build_majors.find_rule(result, "list")) == ["ECON 1", "ECON 2", "ECON 141"], result["sections"])
+
+    result, warnings = corrected({"change": {"gone": {"node": {"count": 2}, "why": "x"},
+                                             "list": {"node": {"type": "all", "items": [{"rule": "gone too"}]}, "why": "y"}}})
+    check("change: a rule that isn't found is a warning, and nothing changes",
+          warnings == 2 and result["overrides_applied"] == []
+          and build_majors.find_rule(result, "list")["type"] == "choose", (warnings, result))
+
+    both = {"sections": ["Concentration I", "Concentration II"], "name": "Concentrations", "why": "one of the two"}
+    result, warnings = corrected({"one_of_sections": both})
+    joined = result["sections"][1]
+    check("one_of_sections: the two become one section, 'one of' them",
+          [s["name"] for s in result["sections"]] == ["Preparation", "Concentrations"]
+          and (joined["requirement"]["type"], joined["requirement"]["count"]) == ("choose", 1)
+          and [option["label"] for option in joined["requirement"]["items"]] == ["Concentration I", "Concentration II"], result["sections"])
+    check("one_of_sections: a section's notes stay with it",
+          joined["requirement"]["items"][0]["notes"] == "The first.\nAny three.", joined["requirement"]["items"][0])
+    result, warnings = corrected({"one_of_sections": dict(both, sections=["Concentration I", "Concentration III"])})
+    check("one_of_sections: a name that isn't found is a warning, and nothing changes",
+          warnings == 1 and len(result["sections"]) == 3, (warnings, result["sections"]))
+
+
 # ---------------------------------------------------------------------------
 # fetch.py
 # ---------------------------------------------------------------------------
@@ -324,6 +390,7 @@ def test_claude_workflow():
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_build_majors()
+    test_changed_rules()
     test_fetch()
     test_build_credit()
     test_ucla_ap_names()
