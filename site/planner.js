@@ -364,7 +364,7 @@ function plannable(node) {
 
 function canBeMet(node, have) {
   if (!node || node.type === "condition") return true;
-  if (node.type === "course") return have(node.code) || retired(node.code);
+  if (node.type === "course") return have(node.code, node.concurrent) || retired(node.code);
   if (node.type === "and") return node.items.every(item => canBeMet(item, have));
   return node.items.filter(hasCourses).some(item => canBeMet(item, have));
 }

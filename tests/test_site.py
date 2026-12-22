@@ -3532,6 +3532,10 @@ def check_plans_order(page):
     got = page.evaluate("""() => { autoFill(true);
       return Object.keys(plan.placed).filter(c => missingPrereqs(c).some(m => m.includes("(planned for"))); }""")
     check("plans: Auto-fill repairs the order until it's right (two programs at UCSB)", got == [], got)
+    # ARMENI 1A needs 1B and 1B needs 1A, so no order is right: the two moved past each other, to year 8.
+    open_empty_plan(page, "ucb", "armenian-studies-minor")
+    got = page.evaluate("() => { autoFill(true); return [plan.years, plan.placed]; }")
+    check("plans: two courses that need each other don't make the plan longer (Berkeley Armenian)", got[0] == 4, got)
 
 
 def check_plans_stay_put(page):

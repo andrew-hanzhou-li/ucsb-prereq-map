@@ -779,6 +779,17 @@ function pullLateCourses() {
   while (plan.years > regularYears && !used.some(slot => yearOf(slot) === plan.firstYear + plan.years - 1)) plan.years -= 1;
 }
 
+// Two courses that each need the other one first (Berkeley's ARMENI 1A and 1B)
+// can't be put in order: each repair would move one of them after the other, a
+// term later every time. Is that all that a course lacks where it is?
+function lacksOnlyEachOther(code) {
+  const index = slotIndex(plan.placed[code]);
+  const requires = courseInfo(code).requires;
+  const ready = (c, concurrent) => readyBy(c, index, concurrent);
+  const needsThis = c => plan.placed[c] && !canBeMet(courseInfo(c).requires, other => other !== code && inPlanOrDone(other));
+  return !canBeMet(requires, ready) && canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (!concurrent && needsThis(c)));
+}
+
 function repairOrder() {
   for (let round = 0; round < 6; round++) {      // (a course moved later can leave the next one before it)
     let moved = false;
@@ -789,6 +800,7 @@ function repairOrder() {
       // or a placement score the plan doesn't know.)
       const own = !(plan.auto || {})[code];
       if (plan.grades[code] || (own && !placingAgain.has(code) && !plan.added[code])) continue;
+      if (lacksOnlyEachOther(code)) continue;
       const before = plan.placed[code];
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
