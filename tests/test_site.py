@@ -3417,6 +3417,7 @@ def check_plans(p):
     check_plans_retired_taken(page)
     check_plans_unit_cap(page)
     check_plans_exam_counts_once(page)
+    check_plans_transcript_order(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3797,6 +3798,37 @@ def check_plans_exam_counts_once(page):
     got = page.evaluate("""() => { credit.ap = { 'Physics C: Mechanics': 5 }; saveCredit(); creditUpdated();
       autoFill(true); return [everyRequirementPlanned(), Boolean(plan.placed['PHYS 2A']), pruneCovered()]; }""")
     check("plans: Auto-fill doesn't plan a required course the exam covers (San Diego Electrical Engineering)", got == [True, False, 0], got)
+
+
+def check_plans_transcript_order(page):
+    """Reading a transcript plans the rest again: an elective the student chose
+    goes after its prerequisites, and stays the student's own course."""
+    apply = """rows => { transcriptRows = rows.map(([code, grade]) => ({ use: true, code: code, title: "", grade: grade, units: null, note: "",
+        term: { quarter: "Fall", year: 2026 } })); applyTranscript();
+      return { needs: missingPrereqs("PSTAT 173"), at: plan.placed["PSTAT 173"] || null, own: !plan.auto["PSTAT 173"],
+               first: rows.map(([code]) => plan.placed[code]) }; }"""
+
+    def choose_elective():
+        open_empty_plan(page, "ucsb", "actuarial-science-bs")
+        page.evaluate("""() => { autoFill(true);
+          const slot = plan.electives.find(e => (nodeForKey(slotKey(e)).items || []).some(i => i.code === "PSTAT 173"));
+          plan.electives = plan.electives.filter(e => e !== slot); moveTo("PSTAT 173", slot.slot); }""")
+
+    choose_elective()
+    got = page.evaluate(apply, [["MATH 2A", "B"], ["CMPSC 8", "IP"]])
+    check("plans: after a transcript, a chosen elective comes after its prerequisites (UCSB Actuarial Science)",
+          got["at"] and got["needs"] == [], got)
+    check("plans: it is still the student's own course, and the transcript's courses stay in their term",
+          got["own"] and got["first"] == ["1-F", "1-F"], got)
+    after = page.evaluate("""() => { const removed = pruneCovered(); moveTo("PSTAT 173", "2-F"); autoFill(true);
+      return [removed, plan.placed["PSTAT 173"], missingPrereqs("PSTAT 173").length > 0]; }""")
+    check("plans: and a later Auto-fill leaves it where the student puts it", after == [0, "2-F", True], after)
+
+    # A prerequisite failed on the transcript: the elective stays in the plan, with its mark.
+    choose_elective()
+    got = page.evaluate(apply, [["MATH 2A", "B"], ["PSTAT 120A", "F"]])
+    check("plans: with a prerequisite failed on the transcript, the chosen elective stays in the plan",
+          bool(got["at"]) and got["own"] and got["first"] == ["1-F", "1-F"], got)
 
 
 def check_claude_chat(p):

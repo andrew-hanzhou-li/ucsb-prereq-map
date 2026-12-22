@@ -366,6 +366,8 @@ function pruneCovered() {
   transcript is placed again, after the last quarter on it, so there's no
   gap and nothing sits before what it needs. Courses the student chose are
   kept (just moved); auto-fill's picks are dropped and auto-fill runs again.
+  During that run it may move the chosen courses too, because their
+  prerequisites are planned again after them. They stay the student's own.
 */
 function rebuildAfterTranscript(fromTranscript) {
   const chosen = [];
@@ -381,7 +383,8 @@ function rebuildAfterTranscript(fromTranscript) {
   for (const code of prerequisiteOrder(chosen.filter(c => nodesById[c]))) placeCourse(code);
   for (const code of chosen.filter(c => !nodesById[c])) placeCourse(code);
   if (hadAuto) {
-    autoFill(true);
+    placingAgain = new Set(chosen);
+    try { autoFill(true); } finally { placingAgain = new Set(); }
   } else {
     for (const e of slots) {
       if (isGeSlot(e)) addGeSlot(e.key);

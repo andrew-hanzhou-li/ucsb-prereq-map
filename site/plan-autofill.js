@@ -644,7 +644,7 @@ function pullLateCourses() {
   const flagged = () => Object.keys(plan.placed).filter(c => missingPrereqs(c).length).sort().join("|");
   const open = firstOpenIndex();
   const regular = planSlots().filter(s => s.year <= lastRegular && s.q !== "U" && slotIndex(s.id) >= open);
-  const movable = c => auto[c] && !isDone(c) && !concurrentPartners(c).length;
+  const movable = c => (auto[c] || placingAgain.has(c)) && !isDone(c) && !concurrentPartners(c).length;
   const fits = (code, slot) => offeredInSlot(code, slot) && slot.year >= placementYear(code) &&
     quarterUnits(slot.id, code) + unitsOf(code) <= plan.cap && metAt(courseInfo(code).requires, slotIndex(slot.id), code, true);
   let before = "";
@@ -741,11 +741,12 @@ function repairOrder() {
       // (A course with a grade, one in progress and one the student placed stay
       // where they are, with their "needs" mark: the student may have AP credit
       // or a placement score the plan doesn't know.)
-      if (plan.grades[code] || !(plan.auto || {})[code]) continue;
+      const own = !(plan.auto || {})[code];
+      if (plan.grades[code] || (own && !placingAgain.has(code))) continue;
       const before = plan.placed[code];
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
-      plan.auto[code] = true;
+      if (!own) plan.auto[code] = true;
       if (plan.placed[code] !== before) moved = true;
     }
     if (!moved) return;

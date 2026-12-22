@@ -298,6 +298,10 @@ function countsInPlan(code) {
   return autoFilling ? inPlanOrDone(code) : willBeDone(code);
 }
 
+// The student's own courses that a transcript is placing again
+// (rebuildAfterTranscript): only then may Auto-fill move them into order.
+let placingAgain = new Set();
+
 // How many courses a part of a prerequisite tree would add to the plan:
 // its courses not planned or done, with their own prerequisites, a few
 // levels deep ("one of": the cheapest option). `seen` counts each once.
