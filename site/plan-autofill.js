@@ -713,7 +713,7 @@ function pullLateCourses() {
 }
 
 function repairOrder() {
-  for (let round = 0; round < 4; round++) {
+  for (let round = 0; round < 6; round++) {      // (a course moved later can leave the next one before it)
     let moved = false;
     for (const code of Object.keys(plan.placed)) {
       if (isDone(code) || !missingPrereqs(code).length) continue;
@@ -725,7 +725,7 @@ function repairOrder() {
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
       if (wasAuto) plan.auto[code] = true;
-      else if (plan.placed[code] !== before) moved = true;
+      if (plan.placed[code] !== before) moved = true;
     }
     if (!moved) return;
   }

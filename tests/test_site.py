@@ -3406,6 +3406,7 @@ def check_plans(p):
     check_plans_right_list(page)
     check_plans_limits(page)
     check_plans_past_quarters(page)
+    check_plans_order(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3501,6 +3502,14 @@ def check_plans_past_quarters(page):
               plan.electives.filter(e => over(e.slot)).length, everyRequirementPlanned()];
     }""")
     check("plans: Auto-fill puts nothing in quarters that are over, and still plans everything", got == [[], 0, True], got)
+
+
+def check_plans_order(page):
+    """Auto-fill's repair pass: no course before a prerequisite it planned later."""
+    open_empty_plan(page, "ucsb", "earth-science-bs-geophysics-emphasis+actuarial-science-bs")
+    got = page.evaluate("""() => { autoFill(true);
+      return Object.keys(plan.placed).filter(c => missingPrereqs(c).some(m => m.includes("(planned for"))); }""")
+    check("plans: Auto-fill repairs the order until it's right (two programs at UCSB)", got == [], got)
 
 
 def check_claude_chat(p):
