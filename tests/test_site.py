@@ -3404,6 +3404,7 @@ def check_plans(p):
     browser = p.chromium.launch()
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_plans_right_list(page)
+    check_plans_limits(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3452,6 +3453,37 @@ def check_plans_right_list(page):
     check("plans: MATH 10A and 10B are two Formal Skills courses (San Diego Psychology)", got == ["1/1", "1/1"], got)
     got = requirement_counts(page, ["s0.1"], ["MATH 10A"])
     check("plans: and MATH 10A alone is one", got == ["1/2"], got)
+
+
+def check_plans_limits(page):
+    """Limits ("at most two from ...", "at least one ...", "12 units in all")
+    also see the courses of a cross-listed "one of" and of a lecture and its lab."""
+    open_empty_plan(page, "ucb", "economics-ba")
+    outside = ["ENVECON 131", "ENVECON 141"]
+    econ = ["ECON 104", "ECON 105"]
+    got = requirement_counts(page, ["s1.4"], outside + ["ENVECON C176"] + econ)
+    check("plans: at most two outside courses, a cross-listed one included (Berkeley Economics)", got == ["4/5"], got)
+    got = requirement_counts(page, ["s1.4"], outside + econ + ["ECON 113"])
+    check("plans: and five courses with two outside ones are complete", got == ["5/5"], got)
+
+    open_empty_plan(page, "ucd", "human-development-bs")
+    got = requirement_counts(page, ["s2.0"], ["ENL 003", "UWP 001", "UWP 101"])
+    check("plans: UWP 101, one of three versions, is the upper-division course (Davis Human Development)", got == ["3/3"], got)
+    got = requirement_counts(page, ["s2.0"], ["ENL 003", "UWP 001", "UWP 001V"])
+    check("plans: without an upper-division course it's short", got[0] != "3/3", got)
+
+    open_empty_plan(page, "ucm", "neuroscience-b-s")
+    got = requirement_counts(page, ["s4"], ["CSE 173", "PHYS 104", "PSY 134"])
+    check("plans: one cross-listed course from each area, 12 units (Merced Neuroscience)", got == ["3/3"], got)
+    got = requirement_counts(page, ["s4"], ["CSE 173", "COGS 130", "PSY 134"])
+    check("plans: two from one area and none from another isn't enough", got == ["2/3"], got)
+
+    # PHIL 110A is COGS 110A by another name, so it isn't the one Philosophy course that may replace a Cognitive Science one.
+    open_empty_plan(page, "ucm", "cognitive-science-b-a")
+    got = requirement_counts(page, ["s6"], ["PHIL 110A", "PHIL 101", "COGS 123", "COGS 140"])
+    check("plans: a course cross-listed inside the major isn't an outside one (Merced Cognitive Science)", got == ["4/4"], got)
+    got = requirement_counts(page, ["s6"], ["PHIL 102", "PHIL 101", "COGS 123", "COGS 140"])
+    check("plans: and of two Philosophy courses, one counts", got == ["3/4"], got)
 
 
 def check_claude_chat(p):

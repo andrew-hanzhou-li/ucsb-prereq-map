@@ -198,16 +198,7 @@ function fillPlan(quiet) {
       // an elective slot could be anything, so it can't count for it.
       // (Counted as progress counts them: a planned A&O SCI 101 that another
       // list takes doesn't count for this one.)
-      const countedHere = limit => {
-        const counted = allocateCourses();
-        if (node.type === "units") {
-          const inside = (counted[key] || []).filter(code => limit.codes.includes(code));
-          return limit.units ? inside.reduce((sum, code) => sum + unitsOf(code), 0) : inside.length;
-        }
-        return node.items.filter((item, j) => item.type === "course" && limit.codes.includes(item.code) &&
-                                              counted[key + "." + j] === true)
-          .reduce((sum, item) => sum + (limit.units ? unitsOf(item.code) : (item.weight || 1)), 0);
-      };
+      const countedHere = limit => countedInLimit(node, key, limit, allocateCourses());
       for (const limit of node.limits || []) {
         if (limit.least === undefined) continue;
         // (Courses whose prerequisites are planned already, and that run in
