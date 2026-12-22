@@ -482,7 +482,10 @@ function reportLinkHtml(program, section) {
   if (!REPO_URL) return "";
   const where = program + (section ? ": " + section : "");
   const title = "[" + campusById(CAMPUS).name + "] " + where;
-  const body = "Page: " + location.href + "\n" +
+  // The one-file copy's address is a folder on the user's computer, often with
+  // their name in it, and issues are public: only the part after the # goes.
+  const page = location.protocol === "file:" ? "one-file copy, " + location.hash : location.href;
+  const body = "Page: " + page + "\n" +
                "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
                "What is wrong:\n\n\n" +
                "What the official catalog says (a link helps):\n";

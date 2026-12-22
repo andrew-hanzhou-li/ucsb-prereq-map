@@ -2220,6 +2220,22 @@ def part_phone(p):
     browser.close()
 
 
+def check_report_link(browser):
+    """"Report a problem" fills in a public issue. From a page on the disk (the
+    one-file copy) it must not carry the folder, which often holds a name."""
+    link = "decodeURIComponent(reportLinkHtml('Economics (B.A.)', ''))"
+    page = new_page(browser)
+    page.goto(pathlib.Path("site", "index.html").resolve().as_uri() + "#ucsb/economics-ba")
+    page.wait_for_function("typeof reportLinkHtml === 'function'")
+    html = page.evaluate(link)
+    check("report link: a page on the disk leaves out the folder",
+          "file:" not in html and "Page: one-file copy, #ucsb/economics-ba\n" in html, html[:200])
+    page.goto(SITE + "#ucsb/economics-ba")
+    page.wait_for_function("typeof reportLinkHtml === 'function'")
+    check("report link: the site gives its address", "Page: " + SITE + "#ucsb/economics-ba\n" in page.evaluate(link))
+    page.close()
+
+
 def part_single_file(p):
     """9. The single file, opened from the disk."""
     listed, majors = ucsb_listing()
@@ -2286,6 +2302,7 @@ def part_single_file(p):
         check("single file: 'All majors and minors' works", page.is_visible("#welcome"))
         check("single file: no app manifest (a file can't be installed)", 'rel="manifest"' not in page.content())
         check("single file: no JavaScript errors", not page.errors, page.errors)
+        check_report_link(browser)
         browser.close()
 
 
