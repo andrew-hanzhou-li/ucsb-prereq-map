@@ -39,9 +39,14 @@ function passedCourse(code) {
   return grade in GRADE_POINTS && grade !== "F";
 }
 
-// Failed, and not done another way (credit, or a course that needs it passed).
+// Failed, and not done another way (ticked, credit, or its online twin passed).
 function failedCourse(code) {
   return ["F", "NP"].includes(plan.grades[code]) && !isDone(code);
+}
+
+// Does a course, or its online twin, have an F or NP?
+function failingGrade(code) {
+  return [code, onlineTwin(code), onlineBase(code)].some(c => c && ["F", "NP"].includes(plan.grades[c]));
 }
 
 /*
@@ -114,6 +119,7 @@ el.panelBody.addEventListener("change", function (event) {
   if (event.target.value) plan.grades[code] = event.target.value;
   else delete plan.grades[code];
   delete (plan.auto || {})[code];          // graded: definitely the student's
+  delete plan.added[code];
   pruneCovered();
   planChanged();
   if (graph) draw();      // the map's ✓ and "next" marks follow grades too

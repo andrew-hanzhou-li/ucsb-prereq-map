@@ -147,6 +147,9 @@ function showPlanCourse(code) {
 
   if (isDone(code)) {
     html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
+    if (stillToTake(code) || plannedAgain(code, allocateCourses())) {
+      html += "<p>That exam already counts as another course, so this one counts too only if you take it.</p>";
+    }
   }
   if (failedCourse(code)) html += failedNote(code);      // grades.js
   if (plan.placed[code]) {
@@ -169,7 +172,7 @@ function showPlanCourse(code) {
   } else if (isRetired(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
             (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
-  } else if (!isDone(code)) {
+  } else if (!settled(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add to plan</button></p>';
   }
   html += "<p>" + catalogLinkFor(code, info.url, (nodesById[code] || {}).last_catalog) + "</p>";
@@ -184,18 +187,22 @@ function showPlanCourse(code) {
 function showElectiveSlot(id) {
   planSelected = id;
   const slot = plan.electives.find(e => e.id === id);
-  const node = slot.key.startsWith("ge.") ? null : nodeForKey(slot.key);
+  const key = slotKey(slot);
+  const node = !key || key.startsWith("ge.") ? null : nodeForKey(key);
   let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
   html += "<h2>" + escapeHtml(slotTitle(slot)) + "</h2>";
   html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + ", " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
   if (typeof isGeSlot === "function" && isGeSlot(slot)) {
     html += geSlotHtml(slot);
+  } else if (!key) {
+    html += "<p>This slot is for a list of " + escapeHtml(slotProgramName(slot)) + ". That program isn't on screen, so the slot " +
+            "counts for nothing here. Add the program again, or remove the slot.</p>";
   } else if (slot.repeat) {
-    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
+    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
-    const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
+    const options = node.items.filter(i => i.type === "course" && i.code && !settled(i.code) &&
                                            (nodesById[i.code] || {}).status !== "inactive");
     html += "<p>Choose the course for this slot:</p><ul class=\"pick-list\">" + options.map(i =>
       '<li><button type="button" class="text-button" data-plan-fill="' + escapeHtml(i.code) + '">' + escapeHtml(i.code) +
@@ -261,16 +268,22 @@ function showPlanSummary() {
 // Called by app.js when the Plan view opens. `shared` is a plan from a link
 // (a compressed one, starting "z", is read in the background: plan-share.js).
 async function openPlan(shared) {
+  let unread = false;
   if (shared) {
     const incoming = shared.startsWith("z") ? await unpackSharedPlan(shared) : unpackPlan(shared);
     if (currentView !== "plan") return;     // another view was opened meanwhile
     if (incoming) {
       const hasOwn = Object.keys(plan.placed).length > 0;
       if (!hasOwn || window.confirm("Replace your saved plan with the one in this link?")) {
-        plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades });
+        // (The reader's own grades stay, with the units they were earned for.)
+        const units = Object.assign({}, incoming.units);
+        for (const code of Object.keys(plan.grades)) {
+          if (code in plan.units) units[code] = plan.units[code]; else delete units[code];
+        }
+        plan = Object.assign(emptyPlan(), incoming, { grades: plan.grades, units: units });
         savePlan();
       }
-    }
+    } else unread = true;
     history.replaceState(null, "", planHashFor(currentPrograms));
   }
   planEl.autofill.hidden = onlyDepartmentMaps();
@@ -281,6 +294,10 @@ async function openPlan(shared) {
   closeSheet();      // (a course's sheet from the map doesn't cover the plan)
   refreshPlan();
   showPlanSummary();
+  if (unread) {
+    say("This link couldn't be read; part of it may be missing. Ask for it again." +
+        (Object.keys(plan.placed).length ? " The plan here is your own." : ""));
+  }
 }
 
 function refreshPlan() {
@@ -320,19 +337,28 @@ function planChanged() {
   After credit, grades or a transcript change what's done: take out the
   courses auto-fill placed that are now done, or no longer needed (CMPSC 8
   once CMPSC 16 is passed). Courses the student chose, moved or graded
-  stay. Returns how many were removed.
+  stay, and so does one a requirement is short without: its exam counts as
+  another course (stillToTake). Returns how many were removed.
 */
 function pruneCovered() {
   if (!graph) return 0;
   doneChanged();
   const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  const met = () => graph.major.sections.reduce((sum, s, i) => sum + progress(s.requirement, "s" + i).have, 0);
   let removed = 0;
   for (const code of Object.keys(plan.placed)) {
     if (!(plan.auto || {})[code] || plan.grades[code]) continue;
     const node = nodesById[code];
     const unneeded = node && !node.in_major && !needed.has(code);
     if (isDone(code) || unneeded) {
+      const all = plan.placed;
+      const before = met();
+      plan.placed = Object.assign({}, all);
       delete plan.placed[code];
+      if (met() < before) {
+        plan.placed = all;
+        continue;
+      }
       delete plan.auto[code];
       removed += 1;
     }
@@ -345,6 +371,8 @@ function pruneCovered() {
   transcript is placed again, after the last quarter on it, so there's no
   gap and nothing sits before what it needs. Courses the student chose are
   kept (just moved); auto-fill's picks are dropped and auto-fill runs again.
+  During that run it may move the chosen courses too, because their
+  prerequisites are planned again after them. They stay the student's own.
 */
 function rebuildAfterTranscript(fromTranscript) {
   const chosen = [];
@@ -355,14 +383,19 @@ function rebuildAfterTranscript(fromTranscript) {
     delete plan.placed[code];
   }
   plan.auto = {};
-  const slots = (plan.electives || []).map(e => e.key);
+  const slots = plan.electives || [];
   plan.electives = [];
   for (const code of prerequisiteOrder(chosen.filter(c => nodesById[c]))) placeCourse(code);
   for (const code of chosen.filter(c => !nodesById[c])) placeCourse(code);
   if (hadAuto) {
-    autoFill(true);
+    // (With the lab that placeCourse put beside a chosen lecture.)
+    placingAgain = new Set(Object.keys(plan.placed).filter(code => !fromTranscript.has(code) && !plan.grades[code]));
+    try { autoFill(true); } finally { placingAgain = new Set(); }
   } else {
-    slots.forEach(key => key.startsWith("ge.") ? addGeSlot(key) : addElectiveSlot(key));
+    for (const e of slots) {
+      if (isGeSlot(e)) addGeSlot(e.key);
+      else addElectiveSlot(e.key, e.repeat, e.program ? { program: e.program, at: e.at } : {});
+    }
   }
 }
 
@@ -426,10 +459,7 @@ planEl.transfer.addEventListener("change", function () {
   // A plan with community college years (transfer.js) becomes four UC years:
   // the courses stay where they are (and in the same years), now at the UC.
   if (!planEl.transfer.checked && plan.college) {
-    delete plan.college;
-    plan.firstYear = 1;
-    plan.startYear -= 2;
-    plan.years += 2;
+    makeFourYears(plan);     // student.js
     planChanged();
     return;
   }
@@ -451,12 +481,28 @@ planEl.transfer.addEventListener("change", function () {
 });
 
 planEl.summer.addEventListener("change", function () {
+  const inSummer = slot => slot.endsWith("-U");
+  const graded = Object.keys(plan.placed).filter(c => plan.grades[c] && inSummer(plan.placed[c]));
+  if (!planEl.summer.checked && graded.length) {
+    // (A course with a grade stays in the term it was taken.)
+    planEl.summer.checked = true;
+    say("Summer stays on: " + graded.map(c => c + " has a grade in " + slotName(plan.placed[c])).join(", ") + ".");
+    return;
+  }
   plan.summer = planEl.summer.checked;
   if (!plan.summer) {
-    // Courses in summer quarters move to the next Fall.
+    // Courses and elective slots in summer quarters move to the next Fall,
+    // in a year added to the plan if it's the last summer.
+    const nextFall = function (slot) {
+      const year = Number(slot.split("-")[0]) + 1;
+      plan.years = Math.max(plan.years, year - plan.firstYear + 1);
+      return year + "-F";
+    };
     for (const code of Object.keys(plan.placed)) {
-      const [year, q] = plan.placed[code].split("-");
-      if (q === "U") plan.placed[code] = (Number(year) + 1) + "-F";
+      if (inSummer(plan.placed[code])) plan.placed[code] = nextFall(plan.placed[code]);
+    }
+    for (const e of plan.electives || []) {
+      if (inSummer(e.slot)) e.slot = nextFall(e.slot);
     }
   }
   planChanged();
