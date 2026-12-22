@@ -7,6 +7,7 @@
   and a failed search just cleared the box. This is a small dropdown of our
   own instead:
     - case and spaces don't matter: "cs 16", "CMPSC16", "cmpsc 16"
+    - nor do the zeros some campuses write: "psc 1" finds Davis's PSC 001
     - common nicknames work: CS -> CMPSC / Computer Science, Stats ->
       PSTAT / Statistics, EE / CE, Econ, Poli Sci, Psych… (NICKNAMES)
     - arrow keys move, Enter picks, Esc closes; clicking into the box
@@ -28,9 +29,34 @@ const PROGRAM_NICKNAMES = {
   env: ["environmental"], ds: ["data science"], ai: ["artificial intelligence"], geo: ["geography", "earth"],
   phil: ["philosophy"], art: ["art"], film: ["film"],
 };
+// Each campus has its own subject codes ("cs" is CMPSC at UCSB, CSE at San
+// Diego, COM SCI at UCLA), so each has its own list. The codes come from the
+// campus's own courses (data/<campus>/course-index.json). A word that could
+// mean two subjects there is left out ("bio" at Santa Cruz: BIOL or BIOE).
 const COURSE_NICKNAMES = {
-  cs: "cmpsc", compsci: "cmpsc", stats: "pstat", stat: "pstat", ee: "ece", ce: "ece", econ: "econ",
-  polisci: "pols", poli: "pols", psych: "psy", writing: "writ", envs: "envs", env: "envs", bio: "mcdb",
+  ucsb: {
+    cs: "cmpsc", compsci: "cmpsc", stats: "pstat", stat: "pstat", ee: "ece", ce: "ece", econ: "econ",
+    polisci: "pols", poli: "pols", psych: "psy", writing: "writ", envs: "envs", env: "envs", bio: "mcdb",
+  },
+  ucb: {
+    cs: "compsci", stats: "stat", ee: "eleng", polisci: "polsci", poli: "polsci", bio: "biology", phys: "physics",
+  },
+  ucd: {
+    cs: "ecs", compsci: "ecs", stats: "sta", stat: "sta", ee: "eec", econ: "ecn", polisci: "pol", poli: "pol",
+    psych: "psc", writing: "uwp", math: "mat", chem: "che", phys: "phy",
+  },
+  uci: {
+    cs: "compsci", ics: "icsci", stat: "stats", ee: "eecs", polisci: "polsci", poli: "polsci", psych: "psy",
+    bio: "biosci", phys: "physics",
+  },
+  ucla: {
+    cs: "comsci", compsci: "comsci", stat: "stats", ee: "ecengr", ece: "ecengr", polisci: "polsci", poli: "polsci",
+    ls: "lifesci", phys: "physics",
+  },
+  ucm: { cs: "cse", compsci: "cse", polisci: "poli", psych: "psy", writing: "wri" },
+  ucr: { compsci: "cs", stats: "stat", polisci: "posc", poli: "posc", psych: "psyc", bio: "biol" },
+  ucsc: { cs: "cse", compsci: "cse", stats: "stat", ee: "ece", ce: "ece", polisci: "poli", psych: "psyc", env: "envs" },
+  ucsd: { cs: "cse", compsci: "cse", ee: "ece", ce: "ece", polisci: "poli", psych: "psyc" },
 };
 
 // Lowercase letters and digits only: "PSTAT W 120A" -> "pstatw120a".
@@ -68,17 +94,20 @@ function programScore(query, name) {
 /*
   Does a course code (or title) match? "cs 16" -> "cmpsc16" starts
   "cmpsc16"; "pstat w120a" -> "pstatw120a"; "linear alg" matches a title.
+  Davis, Riverside and Merced write "PSC 001": it matches as "psc1" too.
 */
 function courseScore(query, code, title) {
   const typed = squash(query);
   if (!typed) return null;
   const tries = [typed];
   const lead = query.trim().toLowerCase().match(/^([a-z]+)\s*(.*)$/);
-  if (lead && COURSE_NICKNAMES[lead[1]]) tries.push(COURSE_NICKNAMES[lead[1]] + squash(lead[2]));
+  const nicknames = COURSE_NICKNAMES[CAMPUS] || {};
+  if (lead && nicknames[lead[1]]) tries.push(nicknames[lead[1]] + squash(lead[2]));
   const compact = squash(code);
+  const withoutZeros = squash(code.replace(/ 0+(?=\d)/, " "));
   for (const t of tries) {
-    if (compact === t) return 0;
-    if (compact.startsWith(t)) return 1 + compact.length / 100;
+    if (compact === t || withoutZeros === t) return 0;
+    if (compact.startsWith(t) || withoutZeros.startsWith(t)) return 1 + compact.length / 100;
   }
   const titleWords = words(title || "");
   if (words(query).length && words(query).every(w => titleWords.some(t => t.startsWith(w)))) return 5;

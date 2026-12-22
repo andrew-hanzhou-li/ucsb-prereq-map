@@ -249,6 +249,34 @@ def check_one_of_steps(browser):
     page.close()
 
 
+def check_course_codes(browser):
+    """The course box on each campus: codes typed the way students write them
+    (search.js, COURSE_NICKNAMES and the zeros in "PSC 001")."""
+    typed = {
+        "ucsb": {"cs 16": "CMPSC 16", "stats 120a": "PSTAT 120A", "pstat120a": "PSTAT 120A"},
+        "ucb": {"cs 61a": "COMPSCI 61A", "bio 1a": "BIOLOGY 1A"},
+        "ucd": {"psc 1": "PSC 001", "PSC 001": "PSC 001", "mat21a": "MAT 021A", "cs 36a": "ECS 036A", "chem 2a": "CHE 002A"},
+        "uci": {"cs 161": "COMPSCI 161", "ics 31": "I&C SCI 31"},
+        "ucla": {"cs 31": "COM SCI 31", "ee 3": "EC ENGR 3"},
+        "ucm": {"cse 30": "CSE 030", "cs 30": "CSE 030", "math 21": "MATH 021"},
+        "ucr": {"chem 1a": "CHEM 001A", "cs 10a": "CS 010A", "math 9ha": "MATH 09HA"},
+        "ucsc": {"cs 101": "CSE 101", "psych 1": "PSYC 1"},
+        "ucsd": {"cs 12": "CSE 12", "ee 35": "ECE 35"},
+    }
+    for campus, searches in typed.items():
+        page = new_page(browser, viewport={"width": 1400, "height": 900})
+        page.goto(SITE + "#" + campus + "/")
+        page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
+        page.evaluate("loadCourseIndex()")
+        found = page.evaluate("queries => queries.map(q => (findCourses(q)[0] || {}).value)", list(searches))
+        check("search: %s finds codes typed the usual ways" % campus, found == list(searches.values()), list(zip(searches, found)))
+        unknown = page.evaluate("""() => {
+            const subjects = new Set(Object.keys(courseIndex).map(code => squash(code.replace(/\\S+$/, ''))));
+            return Object.values(COURSE_NICKNAMES[CAMPUS] || {}).filter(subject => !subjects.has(subject)); }""")
+        check("search: every %s nickname is one of its own subjects" % campus, not unknown, unknown)
+        page.close()
+
+
 def check_campuses(p):
     """10. Choosing a campus (campus.js): the campus screen, remembering the
     choice, old links, saved data moving to the new names, and a campus
@@ -958,6 +986,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
           phone.evaluate("document.documentElement.scrollWidth") <= 360)
     phone.close()
     check_one_of_steps(browser)
+    check_course_codes(browser)
     browser.close()
 
 
