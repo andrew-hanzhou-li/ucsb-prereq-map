@@ -584,6 +584,8 @@ ELECTIVES_TO_TOTAL = [
     ("educational-studies-minor", 5, 23),
 ]
 
+ELECTIVES_OUTSIDE_AREAS = ["ecology-and-evolution-ba", "ecology-and-evolution-bs"]
+
 # A minor of N units in all with a course from each of its lists: one list for
 # the units, which asks for a course of each: (program, N, how many lists).
 UNITS_IN_ALL = [
@@ -664,6 +666,10 @@ def test_ucsb_corrections():
             # (Earth Science's 45 units also counted 117 ENV S courses, from a list the catalog attaches by mistake.)
             more = codes(node["items"][1]) - beside(top, node, set()) - codes(node["items"][0])
             check("%s: the %d units count no course of another list" % (program, total), not more, sorted(more)[:8])
+            # (With the areas' courses in it, the electives list kept some that an area of a finished student needed.)
+            if program in ELECTIVES_OUTSIDE_AREAS:
+                both = beside(top, node, set()) & codes(node["items"][0])
+                check("%s: its %d units of electives are outside the areas" % (program, electives), not both, sorted(both)[:8])
     for program, total, lists in UNITS_IN_ALL:
         tops = [section["requirement"] for section in read(program)]
         words = "units %d (%s)" % (total, ", ".join(["least 1"] * lists))

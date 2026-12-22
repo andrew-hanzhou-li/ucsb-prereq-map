@@ -3536,6 +3536,14 @@ def check_plans_right_list(page):
     got = requirement_counts(page, ["s0", "s1"], ["ENGL 105A", "ENGL 103A", "ENGL 110A", "ENGL 152B", "ENGL 184"])
     check("plans: 20 units finish its plan, but not its lower-division course", got == ["0/1", "1/1"], got)
 
+    # 48 units with every area met: the electives list must not keep a course that an area needs.
+    ecology = ["EEMB 120", "EEMB 131", "EEMB 129", "EEMB 146", "EEMB 153", "EEMB 101", "EEMB 180", "EEMB 140",
+               "EEMB 140L", "EEMB 106", "EEMB 157A", "MCDB 170"]
+    for major in ("ecology-and-evolution-ba", "ecology-and-evolution-bs"):
+        open_empty_plan(page, "ucsb", major)
+        got = requirement_counts(page, ["s1"], ecology)
+        check("plans: 48 units with every area met are finished (%s)" % major, got == ["12/12"], got)
+
     # Environmental Studies courses are not the Earth Science electives of its 45 units.
     open_empty_plan(page, "ucsb", "earth-science-ba")
     earth = ["EARTH 104A", "EARTH 105", "EARTH 114", "EARTH 134", "EARTH 103", "EARTH 122"]
