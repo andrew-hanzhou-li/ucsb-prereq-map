@@ -3528,6 +3528,14 @@ def check_plans_right_list(page):
     got = requirement_counts(page, ["s1"], areas + ["ANTH 117"])
     check("plans: and 20 units with every area met are finished", got == ["24/24"], got)
 
+    # One-unit seminars fill the English minor's areas A and B, but not its 20 units.
+    open_empty_plan(page, "ucsb", "english-minor")
+    seminars = ["ENGL 101S", "ENGL 103AS", "ENGL 110A", "ENGL 152B", "ENGL 184"]
+    got = requirement_counts(page, ["s0", "s1"], ["ENGL 10", "ENGL 104AS"] + seminars)
+    check("plans: 15 of the English minor's 20 units are short", got == ["1/1", "0/1"], got)
+    got = requirement_counts(page, ["s0", "s1"], ["ENGL 105A", "ENGL 103A", "ENGL 110A", "ENGL 152B", "ENGL 184"])
+    check("plans: 20 units finish its plan, but not its lower-division course", got == ["0/1", "1/1"], got)
+
     # Environmental Studies courses are not the Earth Science electives of its 45 units.
     open_empty_plan(page, "ucsb", "earth-science-ba")
     earth = ["EARTH 104A", "EARTH 105", "EARTH 114", "EARTH 134", "EARTH 103", "EARTH 122"]

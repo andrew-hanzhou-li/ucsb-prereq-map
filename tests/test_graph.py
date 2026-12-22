@@ -489,7 +489,7 @@ CORRECTED_RULES = [
     ("philosophy-ba", "yQF5PNPt", "units 20 (most 12 units)"),
     ("philosophy-ba", "erjyJZSt", "units 20 (most 12 units)"),
     ("iranian-studies-minor", "hIhDmQ61", "units 20 (least 1)"),
-    ("english-minor", "DgAkqrt2", "all: choose 1"),
+    ("english-minor", "MtP8TVH7", "all: units 20 (least 1, least 1), choose 1, choose 1"),
     # Whole lists marked "complete all" where the words say to pick from them.
     ("american-indian-and-indigenous-studies-minor", "j7V5WhTl",
      "units 20 (most 16 units, most 16 units, most 16 units, most 16 units, most 16 units)"),
@@ -552,6 +552,7 @@ ADDED = [
     ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
     ("mathematics-ba", "p8YYntMc", "MATH 147B"),
     ("mathematics-ba", "p8YYntMc", "MATH 117"),
+    ("english-minor", "iEZDHqdS", "ENGL 10"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "GREEK 110"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
 ]
@@ -581,12 +582,12 @@ ELECTIVES_TO_TOTAL = [
     ("earth-science-bs-geobiology-paleobiology-emphasis", 16, 54),
     ("political-science-ba", 28, 40),
     ("educational-studies-minor", 5, 23),
-    ("english-minor", 12, 20),
 ]
 
 # A minor of N units in all with a course from each of its lists: one list for
 # the units, which asks for a course of each: (program, N, how many lists).
 UNITS_IN_ALL = [
+    ("english-minor", 20, 2),
     ("latin-american-iberian-studies-minor", 20, 3),
 ]
 

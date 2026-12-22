@@ -1853,28 +1853,29 @@
   },
   "m3ZHQZLHiTKeKmI76gF3": {
    "change": {
-    "DgAkqrt2": {
+    "iEZDHqdS": {
+     "node": {"items": [{"numbered": "ENGL 1-99"}]},
+     "why": "The list is called \"Lower Division English - All\" (\"All LD ENGL Courses\"), but the catalog's filter for it takes the courses numbered 100 to 199, so no lower-division course counted."
+    },
+    "MtP8TVH7": {
      "node": {
-      "type": "all",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {"label": "More electives", "type": "units", "units": 12, "items": [{"items_of": "DgAkqrt2"}]},
-         {
-          "label": "Or 20 upper-division units in all, counting the courses of every area",
-          "may_share": true,
-          "type": "units",
-          "units": 20,
-          "items": [{"courses_of": ["MtP8TVH7", "DgAkqrt2"]}]
-         }
+        "label": "20 upper-division units in all: the courses of areas A and B, and C. Elective units in UD English",
+        "may_share": true,
+        "type": "units",
+        "units": 20,
+        "items": [{"courses_of": ["MtP8TVH7"]}],
+        "limits": [
+         {"least": 1, "codes": [{"courses_of": ["xGYCG9yS"]}]},
+         {"least": 1, "codes": [{"courses_of": ["m3oF3to9"]}]}
         ]
-       }
+       },
+       {"rule": "xGYCG9yS"},
+       {"rule": "m3oF3to9"}
       ]
      },
-     "note": "The catalog: electives to bring the total to 20 units. With the usual courses in the other areas that is 12 units, and the second list counts all your upper-division courses together.",
-     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one course. How many units that leaves depends on the units of the student's other courses, so there are two ways: 12 units of electives, which is what the usual courses leave, or 20 units over all the upper-division lists."
+     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one elective course. Some courses of areas A and B have 1 unit, so the units are asked for over the three lists."
     }
    },
    "one_of_sections": {
