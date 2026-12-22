@@ -473,7 +473,8 @@ CORRECTED_RULES = [
     ("geography-ba", "GXMXK5AH", "units 4"),
     ("geography-ba", "dTi63k67", "units 12"),
     ("latin-american-and-iberian-studies-ba", "ZFjcfpZk", "choose 1"),
-    ("latin-american-iberian-studies-minor", "w8b2bDI5", "all: choose 1, choose 1, choose 1, all"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5",
+     "all: units 20 (least 1, least 1, least 1), choose 1, choose 1, choose 1"),
     ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
     ("jewish-studies-minor", "B21p26BK", "choose 1"),
     # A choice between two rules in words: nothing in it to plan.
@@ -565,24 +566,28 @@ ONE_OF_SECTIONS = [
 
 # Electives "to bring the total to N units". How many units that leaves depends
 # on the student's other courses, so there are two ways: units of electives,
-# or N units over all the lists (of one rule, if it is named):
-# (program, units of electives, N, "" or the rule).
+# or N units over all the lists of the section: (program, units of electives, N).
 ELECTIVES_TO_TOTAL = [
-    ("biological-sciences-bs", 17, 48, ""),
-    ("biological-sciences-ba", 16, 36, ""),
-    ("aquatic-biology-bs", 8, 48, ""),
-    ("ecology-and-evolution-ba", 9, 48, ""),
-    ("ecology-and-evolution-bs", 9, 48, ""),
-    ("physiology-bs", 4, 48, ""),
-    ("zoology-bs", 3, 48, ""),
-    ("dance-ba", 6, 36, ""),
-    ("earth-science-ba", 20, 45, ""),
-    ("earth-science-bs-geobiology-paleobiology-emphasis", 14, 54, ""),
-    ("earth-science-bs-geobiology-paleobiology-emphasis", 16, 54, ""),
-    ("political-science-ba", 28, 40, ""),
-    ("educational-studies-minor", 5, 23, ""),
-    ("english-minor", 12, 20, ""),
-    ("latin-american-iberian-studies-minor", 4, 16, "w8b2bDI5"),
+    ("biological-sciences-bs", 17, 48),
+    ("biological-sciences-ba", 16, 36),
+    ("aquatic-biology-bs", 8, 48),
+    ("ecology-and-evolution-ba", 9, 48),
+    ("ecology-and-evolution-bs", 9, 48),
+    ("physiology-bs", 4, 48),
+    ("zoology-bs", 3, 48),
+    ("dance-ba", 6, 36),
+    ("earth-science-ba", 20, 45),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 14, 54),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 16, 54),
+    ("political-science-ba", 28, 40),
+    ("educational-studies-minor", 5, 23),
+    ("english-minor", 12, 20),
+]
+
+# A minor of N units in all with a course from each of its lists: one list for
+# the units, which asks for a course of each: (program, N, how many lists).
+UNITS_IN_ALL = [
+    ("latin-american-iberian-studies-minor", 20, 3),
 ]
 
 
@@ -633,7 +638,7 @@ def test_ucsb_corrections():
         ways = [section["requirement"] for section in read(program) if section["name"] == name]
         check("%s: one of two ways through" % program,
               len(ways) == 1 and in_short(ways[0]) == "choose 1" and len(ways[0]["items"]) == 2, ways)
-    # The second way counts every course of the lists beside it, also one that
+    # Units in all count every course of the lists beside them, also one that
     # one of them already counts.
     def beside(node, target, others):
         if node is target:
@@ -645,9 +650,9 @@ def test_ucsb_corrections():
                 return found
         return None
 
-    for program, electives, total, rule_id in ELECTIVES_TO_TOTAL:
+    for program, electives, total in ELECTIVES_TO_TOTAL:
         words = ["units %d" % electives, "units %d" % total]
-        tops = [rule(program, rule_id)] if rule_id else [section["requirement"] for section in read(program)]
+        tops = [section["requirement"] for section in read(program)]
         found = [(top, node) for top in tops for node in nodes(top)
                  if in_short(node) == "choose 1" and [in_short(way).split(" (")[0] for way in node["items"]] == words]
         check("%s: %d units of electives, or %d in all" % (program, electives, total), len(found) == 1, len(found))
@@ -655,6 +660,17 @@ def test_ucsb_corrections():
             check("%s: the %d units count the courses of every list" % (program, total),
                   node["items"][1].get("may_share") and beside(top, node, set()) <= codes(node["items"][1]),
                   sorted(beside(top, node, set()) - codes(node["items"][1])))
+    for program, total, lists in UNITS_IN_ALL:
+        tops = [section["requirement"] for section in read(program)]
+        words = "units %d (%s)" % (total, ", ".join(["least 1"] * lists))
+        found = [(top, node) for top in tops for node in nodes(top) if in_short(node) == words and node.get("may_share")]
+        check("%s: %d units in all, with a course of %d lists" % (program, total, lists), len(found) == 1, len(found))
+        for top, node in found:
+            check("%s: the %d units count the courses of every list" % (program, total),
+                  beside(top, node, set()) <= codes(node), sorted(beside(top, node, set()) - codes(node)))
+            # A course that fills another section would count in both.
+            elsewhere = set().union(*[codes(other) for other in tops if other is not top]) & codes(node)
+            check("%s: no course of the %d units also fills another section" % (program, total), not elsewhere, sorted(elsewhere)[:8])
 
 
 if __name__ == "__main__":

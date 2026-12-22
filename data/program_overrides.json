@@ -1203,37 +1203,24 @@
      "node": {
       "type": "all",
       "items": [
+       {
+        "label": "20 upper-division units in all, counting the course for list A",
+        "may_share": true,
+        "type": "units",
+        "units": 20,
+        "items": [{"courses_of": ["ngd3u15e", "RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}],
+        "limits": [
+         {"least": 1, "codes": [{"courses_of": ["RAqyl3PI"]}]},
+         {"least": 1, "codes": [{"courses_of": ["lSwyfPzh"]}]},
+         {"least": 1, "codes": [{"courses_of": ["HniHiPv5"]}]}
+        ]
+       },
        {"type": "choose", "count": 1, "label": "Area A: SOCIAL SCIENCES", "items": [{"courses_of": ["RAqyl3PI"]}]},
        {"rule": "lSwyfPzh"},
-       {"rule": "HniHiPv5"},
-       {
-        "type": "all",
-        "label": "4 more units from any of the areas, to 16",
-        "items": [
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "label": "More electives",
-            "type": "units",
-            "units": 4,
-            "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
-           },
-           {
-            "label": "Or 16 units in the three areas in all",
-            "may_share": true,
-            "type": "units",
-            "units": 16,
-            "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
-           }
-          ]
-         }
-        ]
-       }
+       {"rule": "HniHiPv5"}
       ]
      },
-     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list. One course from each area usually comes to 12 units; if it comes to more, 16 units over the three areas is a second way."
+     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list. A course can be on list A and on an area's list, and it counts once, so the units are asked for over all four lists: 20, the minor's \"20 UD units are required\"."
     }
    }
   },

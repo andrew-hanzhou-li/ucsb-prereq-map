@@ -3520,6 +3520,14 @@ def check_plans_right_list(page):
     got = requirement_counts(page, fields, ["POL S 110U", "POL S 120"])
     check("plans: but one course doesn't count for two fields", got == ["2/3", "0/1"], got)
 
+    # LAIS 103 is on the minor's list A and on an area's list. It fills A, so it is not 4 of the areas' 16 units too.
+    open_empty_plan(page, "ucsb", "latin-american-iberian-studies-minor")
+    areas = ["LAIS 103", "ANTH 113", "ARTHI 109B", "BL ST 130B"]
+    got = requirement_counts(page, ["s1"], areas)
+    check("plans: 16 of the minor's 20 units are short (Latin American and Iberian Studies)", got == ["20/24"], got)
+    got = requirement_counts(page, ["s1"], areas + ["ANTH 117"])
+    check("plans: and 20 units with every area met are finished", got == ["24/24"], got)
+
     # Courses named by a focus the student isn't following stay free for the technical electives.
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
     focus = ["SE 163", "SE 164", "SE 165", "SE 167", "SE 168"]
