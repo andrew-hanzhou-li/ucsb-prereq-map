@@ -61,16 +61,20 @@ function fillPlan(quiet) {
   // How many of an option's courses another list's choice has already: a course
   // counts once, so "MATH 10A or 20A" in two lists needs a second course.
   // (Asked only for the lists read by optionParts, like leftOpen.)
-  const alsoChosen = (set, option) => !set.open ? 0 : option.filter(code =>
-    Array.from(choices).some(([other, chosen]) => other !== set && other.required && chosen.includes(code))).length;
+  const chosenElsewhere = (set, code, shared) => Array.from(choices).some(([other, chosen]) =>
+    other !== set && other.required && Boolean(set.share || other.share) === shared && chosen.includes(code));
+  const alsoChosen = (set, option) => !set.open ? 0 : option.filter(code => chosenElsewhere(set, code, false)).length;
+  // (But where a list shares its courses, one choice does for both: Santa Cruz's
+  // ESCI 191 or 195 is the capstone and the writing course.)
+  const doesForBoth = (set, option) => set.required && option.length > 0 && option.every(code => chosenElsewhere(set, code, true)) ? 1 : 0;
   for (const set of sets) {
     const options = set.options;
-    const offered = option => option.length > 0 && option.every(code => nodesById[code] && nodesById[code].status === "active");
+    const offered = option => leftOpen(set, option) < Infinity && option.every(code => nodesById[code] && nodesById[code].status === "active");
     // Prefer an option already started (a course done or planned); then one
     // that isn't honors; then the one with the fewest courses still to take
     // (with AP Calculus AB, MATH 2A-B or 3A-B each need one more); then one
     // the catalog still offers.
-    const toTake = option => option.filter(code => !inPlanOrDone(code)).length;
+    const toTake = option => option.length || !set.open ? option.filter(code => !inPlanOrDone(code)).length : set.toChoose[options.indexOf(option)];
     // (An honors sequence such as MATH 31AH-BH-CH is shorter than the
     // regular one but isn't what most students take.)
     const started = option => option.some(code => inPlanOrDone(code)) || Boolean(set.begun && set.begun[options.indexOf(option)]);
@@ -88,9 +92,9 @@ function fillPlan(quiet) {
     // (Honors before readiness: with "CHEM 20B or 20BH" as a choice, the regular
     // course is the plan, even if its own requisites aren't chosen yet. And first
     // of all an option that is only courses by name, with no list left to fill.)
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (doesForBoth(set, b) - doesForBoth(set, a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
                                                   (alsoChosen(set, a) - alsoChosen(set, b)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
-                                                  (regular(b) - regular(a)) || (leftOpen(set, a) ? 0 : toTake(a) - toTake(b)) ||
+                                                  (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
     choices.set(set, ranked.find(offered) || ranked[0]);
   }
@@ -144,6 +148,7 @@ function fillPlan(quiet) {
       const better = (a, b) => score(a) - score(b) || maybe(a, b);
       const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0 &&
                                                 leftOpen(set, option) <= leftOpen(set, choices.get(set)) &&
+                                                doesForBoth(set, option) >= doesForBoth(set, choices.get(set)) &&
                                                 alsoChosen(set, option) <= alsoChosen(set, choices.get(set)))
         .sort((a, b) => better(b, a))[0];
       // (An option the student already started stays.)
@@ -800,8 +805,10 @@ function repairOrder() {
   student must take one of them (not one option among electives).
   A required list with an option that isn't courses only (a "one of", a list
   or a written rule inside it) is read by optionParts, and also has { node,
-  open, begun }: for each option, how many of its parts aren't courses by name,
-  and whether the student has a course in one of those.
+  open, begun, toChoose }: for each option, how many of its parts aren't courses
+  by name, and whether the student has a course in one of those. An option that
+  is only a list has no open part, but the number of courses to choose from it;
+  one that is only a written rule can't be planned (open: Infinity).
 */
 const isShortOneOf = node => node.type === "choose" && node.count === 1 && node.items.length <= 4;
 const isAllOf = node => node.type === "all" ||
@@ -830,7 +837,7 @@ function namedCourses(item) {
   return item.items && (isAllOf(item) || isShortOneOf(item)) ? item.items.flatMap(namedCourses) : [];
 }
 
-const leftOpen = (set, option) => set.open && set.open[set.options.indexOf(option)] ? 1 : 0;
+const leftOpen = (set, option) => set.open ? set.open[set.options.indexOf(option)] : 0;
 
 function pickOneSets() {
   const sets = [];
@@ -852,9 +859,10 @@ function pickOneSets() {
     }
     return null;
   }
-  (function visitAll(nodes, required) {
+  (function visitAll(nodes, required, share) {
     for (const [key, node] of nodes) {
       if (node.optional) continue;      // (an honors program isn't filled in)
+      const shared = share || !!node.may_share;
       // "One of" up to four courses, or of any number of course groups
       // (Data Science: one of five two-course pairs). A longer list of
       // single courses is an elective list and gets a slot instead.
@@ -867,21 +875,23 @@ function pickOneSets() {
           const others = node.items.map(item => item.type !== "all" ? [] : item.items
             .filter(i => i.type === "choose" && i.count === 1).flatMap(i => i.items.map(c => c.code).filter(Boolean))
             .filter(code => !codesOf(item).includes(code)));
-          sets.push({ options: options, others: others, required: required });
+          sets.push({ options: options, others: others, required: required, share: shared });
           continue;
         }
         const parts = node.items.map(optionParts);
         if (required && node.items.length <= 4 && parts.some(p => p.codes.length)) {
-          sets.push({ node: node, options: parts.map(p => p.codes), open: parts.map(p => p.open), required: true,
+          sets.push({ node: node, options: parts.map(p => p.codes), required: true, share: shared,
+                      open: parts.map((p, i) => p.codes.length ? p.open : coursesInRequirement(node.items[i]).length ? 0 : Infinity),
+                      toChoose: node.items.map((item, i) => progress(item, key + "." + i)).map(p => p.need - p.have),
                       begun: node.items.map((item, i) => parts[i].open > 0 && progress(item, key + "." + i).have > 0),
                       others: node.items.map((item, i) => namedCourses(item).filter(code => !parts[i].codes.includes(code))) });
           continue;
         }
       }
       // ("Choose 5" of exactly five items is all of them.)
-      if (node.items) visitAll(node.items.map((item, i) => [key + "." + i, item]), required && isAllOf(node));
+      if (node.items) visitAll(node.items.map((item, i) => [key + "." + i, item]), required && isAllOf(node), shared);
     }
-  })(graph.major.sections.map((s, i) => ["s" + i, s.requirement]), true);
+  })(graph.major.sections.map((s, i) => ["s" + i, s.requirement]), true, false);
   return sets;
 }
 

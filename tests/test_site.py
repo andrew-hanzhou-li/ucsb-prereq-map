@@ -3895,7 +3895,13 @@ def check_plans_one_of(page):
           len(got[0]) == 2 and late == [], got + [late])
     open_empty_plan(page, "ucd", "statistics-bs")
     got = planned_of(page, ["STA 130A", "STA 131A"])
-    check("plans: of tracks that all have lists in them, the first is planned (Davis Statistics)", got == [["STA 130A"], True], got)
+    check("plans: of tracks that all have lists in them, one is planned (Davis Statistics)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsc", "environmental-sciences-b-s")
+    got = planned_of(page, ["ESCI 191", "ESCI 195"])
+    check("plans: one course is the choice of two lists that share it (Santa Cruz ESCI 191 or 195)", len(got[0]) == 1 and got[1], got)
+    open_empty_plan(page, "ucsc", "jewish-studies-b-a")
+    got = planned_of(page, ["JWST 195A", "JWST 195B"])
+    check("plans: a seminar from a list is planned, not a thesis of two courses (Santa Cruz Jewish Studies)", got == [[], True], got)
 
     # Four focuses, one of them with a written rule in its capstone. All four were planned.
     focuses = {"civil": ["SE 103", "SE 150A"], "aerospace": ["SE 142", "SE 160A", "SE 160B", "SE 171"],
