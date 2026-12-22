@@ -4,6 +4,10 @@
 #
 # Only Andrew can start it. The job runs only when his account wrote the
 # message, and the action itself also refuses anyone without write access.
+# It also has to be his own issue or pull request: Claude reads the title and
+# the text of the issue it was called on, so a stranger's would reach it as
+# part of Andrew's request. For a problem somebody else reported, Andrew opens
+# an issue of his own.
 #
 # Claude works on a branch (claude/issue-N-...) and replies with a link to
 # open a pull request. It is told never to push to main; a branch rule on
@@ -26,7 +30,8 @@ on:
 jobs:
   claude:
     if: |
-      github.actor == 'andrew-hanzhou-li' && (
+      github.actor == 'andrew-hanzhou-li' &&
+      (github.event.issue.user.login || github.event.pull_request.user.login) == 'andrew-hanzhou-li' && (
         (github.event_name == 'issues' && contains(github.event.issue.body, '@claude')) ||
         (github.event_name != 'issues' && contains(github.event.comment.body, '@claude'))
       )

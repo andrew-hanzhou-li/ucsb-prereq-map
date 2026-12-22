@@ -7,6 +7,7 @@ test_pipeline.py: checks for the smaller pipeline scripts, on made-up data.
   types, and hand corrections (program_overrides.json) are applied.
 - fetch.py: catalog records become the flat shape in raw_courses.json.
 - build_credit.py: "PSTAT 5AA-ZZ" expands to the current courses.
+- .github/workflows/claude.yml: who can start the Claude workflow.
 
 Nothing here reads data/ or the network.
 """
@@ -14,6 +15,7 @@ Nothing here reads data/ or the network.
 import contextlib
 import io
 import os
+import re
 import sys
 
 # The pipeline scripts live in pipeline/; tell Python to look there for them.
@@ -241,10 +243,55 @@ def test_build_credit():
     check("expand: other codes are unchanged", build_credit.expand("MATH 3A", current) == ["MATH 3A"])
 
 
+# ---------------------------------------------------------------------------
+# .github/workflows/claude.yml
+# ---------------------------------------------------------------------------
+
+def starts_claude(event):
+    """The workflow's "if:", worked out here for a made-up event. The names
+    in it (github.event.issue.user.login) are looked up in `event`; one that
+    isn't there is empty, as on GitHub."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "claude.yml")
+    with open(path, encoding="utf-8") as f:
+        condition = re.search(r"if: \|\n(.*?)\n    runs-on:", f.read(), re.S).group(1)
+
+    def look_up(match):
+        value = event
+        for name in match.group(0).split(".")[1:]:
+            value = value.get(name, {})
+        return repr(value or "")
+    condition = re.sub(r"github(\.\w+)+", look_up, condition)
+    condition = condition.replace("&&", " and ").replace("||", " or ")
+    return bool(eval("(" + condition + ")", {"contains": lambda text, part: part in text}))
+
+
+def test_claude_workflow():
+    andrew = {"login": "andrew-hanzhou-li"}
+    other = {"login": "somebody-else"}
+
+    def event(kind, actor, author, text="@claude fix this"):
+        """An issue, a comment on one, or a review comment on a pull request."""
+        about = {"user": author}
+        body = {"body": text}
+        inside = {"issues": {"issue": dict(about, **body)},
+                  "issue_comment": {"issue": dict(about, body="A report"), "comment": body},
+                  "pull_request_review_comment": {"pull_request": about, "comment": body}}[kind]
+        return {"actor": actor["login"], "event_name": kind, "event": inside}
+
+    for kind in ("issues", "issue_comment", "pull_request_review_comment"):
+        check("claude workflow: %s: Andrew on his own starts it" % kind, starts_claude(event(kind, andrew, andrew)))
+        check("claude workflow: %s: nobody else can" % kind, not starts_claude(event(kind, other, other)))
+        check("claude workflow: %s: only with @claude" % kind, not starts_claude(event(kind, andrew, andrew, "thanks")))
+    for kind in ("issue_comment", "pull_request_review_comment"):
+        check("claude workflow: %s: not where somebody else wrote the text above" % kind, not starts_claude(event(kind, andrew, other)))
+        check("claude workflow: %s: a stranger can't use Andrew's" % kind, not starts_claude(event(kind, other, andrew)))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_build_majors()
     test_fetch()
     test_build_credit()
+    test_claude_workflow()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

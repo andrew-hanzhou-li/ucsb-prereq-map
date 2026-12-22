@@ -14,6 +14,7 @@ A chat box on Stepwise that sends Andrew's requests to Claude, with the page he'
 - The box sends with a GitHub token that Andrew makes for this repository only. It won't save a token that belongs to any other account.
 - On the device, the token is locked with a password (PBKDF2 with 310,000 rounds, then AES-GCM, both in the browser). After a tab is unlocked, the token stays in that tab's session storage until the tab closes or Lock is pressed.
 - The workflow runs only for messages from Andrew's account, and the action also refuses anyone without write access to the repository.
+- It runs only on issues and pull requests that Andrew opened himself. Claude reads the title and text of the issue it's called on, so a stranger's words would reach it as part of Andrew's request. `@claude` in a comment on somebody else's issue does nothing: open a new issue, or use the box, and say what to fix.
 - Anyone can comment on a public issue, so other people's comments are left out twice: the box doesn't show them, and the workflow gives Claude only Andrew's comments and its own replies (`include_comments_by_actor`).
 - The token can only write issues, but an issue from Andrew's account starts Claude, and Claude can change code on a branch. So treat the token and the password like a key to the repository. If a device is lost, delete the token on GitHub (Settings, Developer settings, Personal access tokens).
 
