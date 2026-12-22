@@ -1,5 +1,5 @@
 {
- "about": "Hand corrections to the catalog's structured major requirements. The catalog sometimes states a rule only in words (\"ECON 191AA-ZZ\", \"These courses will NOT apply to the major\", \"40 UD units are required\"), and its structured data leaves the rule out. Each correction names the rule it changes by the rule's catalog id, says why, and quotes the catalog words it comes from. build_majors.py warns if a rule id no longer exists. The kinds: \"add\" puts courses into a list. \"exclude\" takes courses out of the whole program. \"count\" turns a \"complete all\" rule over a long list into \"choose N\". \"choose\" makes one choice of several groups the catalog lists as all required. \"change\" replaces parts of a rule (its type, count, units, limits or items); what it leaves out stays as the catalog has it. \"one_of_sections\" joins sections of which a student takes only one. How to write the items and limits of a \"change\" is in build_majors.py (written_node). Where the catalog gives only a total (\"electives to bring the total to 48 units\"), the units left for the list were worked out by hand from the other areas, with the usual units of their courses, and a \"note\" on the list says so.",
+ "about": "Hand corrections to the catalog's structured major requirements. The catalog sometimes states a rule only in words (\"ECON 191AA-ZZ\", \"These courses will NOT apply to the major\", \"40 UD units are required\"), and its structured data leaves the rule out. Each correction names the rule it changes by the rule's catalog id, says why, and quotes the catalog words it comes from. build_majors.py warns if a rule id no longer exists. The kinds: \"add\" puts courses into a list. \"exclude\" takes courses out of the whole program. \"count\" turns a \"complete all\" rule over a long list into \"choose N\". \"choose\" makes one choice of several groups the catalog lists as all required. \"change\" replaces parts of a rule (its type, count, units, limits or items); what it leaves out stays as the catalog has it. \"one_of_sections\" joins sections of which a student takes only one. How to write the items and limits of a \"change\" is in build_majors.py (written_node). Where the catalog gives only a total (\"electives to bring the total to 48 units\"), the units left for the list depend on the units of the student's other courses. Where those can differ, the list has two ways: enough units of electives, or the catalog's total over all the lists (a second list with \"may_share\", which counts courses without using them up). Where they are always the same, the units were worked out by hand from the other areas. A \"note\" on the list says which.",
  "programs": {
   "BAECON": {
    "add": {
@@ -345,15 +345,35 @@
         "items": [{"rule": "tSqD7t0a"}, {"rule": "haXrdnZP"}, {"rule": "n6cZM8G7"}, {"rule": "q5Eh7buk"}]
        },
        {
+        "type": "all",
         "label": "More upper-division Political Science, to 40 units",
-        "type": "units",
-        "units": 28,
-        "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
-        "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "label": "More electives",
+            "type": "units",
+            "units": 28,
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+           },
+           {
+            "label": "Or 40 upper-division units in all, counting the three subfield courses",
+            "may_share": true,
+            "type": "units",
+            "units": 40,
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+           }
+          ]
+         }
+        ]
        }
       ]
      },
-     "why": "\"40 UD Political Science units are required, with at least one course from at least three different subfields\". The catalog stores one course from each of the four subfields and no units. Three courses (12 units) and 28 more units make the 40. A course counts in one subfield only (\"can only be applied to one subfield\"). \"Up to 4 units of Pol S 192 ... may be applied to the major\"."
+     "why": "\"40 UD Political Science units are required, with at least one course from at least three different subfields\". The catalog stores one course from each of the four subfields and no units. Three courses (12 units) and 28 more units make the 40; a subfield course with its lab has 6 units, so 40 units over all the courses is a second way. A course counts in one subfield only (\"can only be applied to one subfield\"). \"Up to 4 units of Pol S 192 ... may be applied to the major\"."
     }
    }
   },
@@ -1187,14 +1207,33 @@
        {"rule": "lSwyfPzh"},
        {"rule": "HniHiPv5"},
        {
-        "label": "4 more units from any of the areas",
-        "type": "units",
-        "units": 4,
-        "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
+        "type": "all",
+        "label": "4 more units from any of the areas, to 16",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "label": "More electives",
+            "type": "units",
+            "units": 4,
+            "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
+           },
+           {
+            "label": "Or 16 units in the three areas in all",
+            "may_share": true,
+            "type": "units",
+            "units": 16,
+            "items": [{"courses_of": ["RAqyl3PI", "lSwyfPzh", "HniHiPv5"]}]
+           }
+          ]
+         }
+        ]
        }
       ]
      },
-     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list."
+     "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list. One course from each area usually comes to 12 units; if it comes to more, 16 units over the three areas is a second way."
     }
    }
   },
@@ -1284,12 +1323,33 @@
     },
     "x7rWppbU": {
      "node": {
-      "type": "units",
-      "units": 16,
-      "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 17,
+          "items": [{"items_of": "x7rWppbU"}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["WwOwSknS", "x7rWppbU"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 32 units, so this list needs 16; if yours comes to less, take the difference here.",
-     "why": "\"Additional upper-division courses in EEMB and MCDB to bring the total to 48 units\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\"."
+     "note": "The catalog: electives to bring the total to 48 units. 17 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional upper-division courses in EEMB and MCDB to bring the total to 48 units\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply to the major: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 17 units of electives, the most anyone needs, or 48 units over all the upper-division lists."
     }
    }
   },
@@ -1313,12 +1373,33 @@
    "change": {
     "INJxNOR0": {
      "node": {
-      "type": "units",
-      "units": 16,
-      "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 16,
+          "items": [{"items_of": "INJxNOR0"}],
+          "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 36 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 36,
+          "items": [{"courses_of": ["e96hCZWo", "INJxNOR0"]}],
+          "limits": [{"most": 4, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
      },
-     "note": "The catalog: electives to bring the total to 36 units. The rest of this section usually comes to 20 units, so this list needs 16; if yours comes to less, take the difference here.",
-     "why": "\"Additional UD courses offered in EEMB and MCDB to bring the total to 36 units\". The catalog stores one course. \"no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\"."
+     "note": "The catalog: electives to bring the total to 36 units. 16 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB and MCDB to bring the total to 36 units\". The catalog stores one course. \"no more than 4 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 16 units of electives, the most anyone needs, or 36 units over all the upper-division lists."
     }
    }
   },
@@ -1340,9 +1421,34 @@
    },
    "change": {
     "jTRzrbBy": {
-     "node": {"type": "units", "units": 4, "items": [{"items_of": "jTRzrbBy"}, {"courses_of": ["YMkLrBXb", "sYJi0Lpn"]}]},
-     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here.",
-     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 8,
+          "items": [{"items_of": "jTRzrbBy"}, {"courses_of": ["YMkLrBXb", "sYJi0Lpn"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["KDFhnse0", "jTRzrbBy"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 8 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas C and D above to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 8 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
     }
    }
   },
@@ -1375,35 +1481,71 @@
     },
     "K8o8apC2": {
      "node": {
-      "type": "units",
-      "units": 4,
+      "type": "all",
       "items": [
-       {"courses_of": ["PibIh4hR"]},
        {
         "type": "choose",
         "count": 1,
-        "label": "Courses of other departments",
         "items": [
-         "ENV S 111",
-         "ENV S 119",
-         "ENV S 128",
-         "ENV S 133",
-         "ENV S 152",
-         "ENV S 171",
-         "EARTH 111",
-         "EARTH 111L",
-         "EARTH 141",
-         "EARTH 148",
-         "MCDB 170",
-         "MCDB 172",
-         {"courses_of": ["enXL9yjC"]}
-        ],
-        "optional": true
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 9,
+          "items": [
+           {"courses_of": ["PibIh4hR"]},
+           {
+            "type": "choose",
+            "count": 1,
+            "label": "Courses of other departments",
+            "items": [
+             "ENV S 111",
+             "ENV S 119",
+             "ENV S 128",
+             "ENV S 133",
+             "ENV S 152",
+             "ENV S 171",
+             "EARTH 111",
+             "EARTH 111L",
+             "EARTH 141",
+             "EARTH 148",
+             "MCDB 170",
+             "MCDB 172",
+             {"courses_of": ["enXL9yjC"]}
+            ],
+            "optional": true
+           }
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [
+           {"courses_of": ["sg110ZTh", "K8o8apC2"]},
+           {"courses_of": ["PibIh4hR", "enXL9yjC"]},
+           "ENV S 111",
+           "ENV S 119",
+           "ENV S 128",
+           "ENV S 133",
+           "ENV S 152",
+           "ENV S 171",
+           "EARTH 111",
+           "EARTH 111L",
+           "EARTH 141",
+           "EARTH 148",
+           "MCDB 170",
+           "MCDB 172"
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
        }
       ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here. At least 32 of the 48 units must be EEMB courses.",
-     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
     }
    }
   },
@@ -1436,12 +1578,33 @@
     },
     "SGaIYE23": {
      "node": {
-      "type": "units",
-      "units": 4,
-      "items": [{"items_of": "SGaIYE23"}, {"courses_of": ["A9EiSAy5", "XTLRNSya", "WwdS7Rma"]}]
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 9,
+          "items": [{"items_of": "SGaIYE23"}, {"courses_of": ["A9EiSAy5", "XTLRNSya", "WwdS7Rma"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["CF8Mxloj", "A9EiSAy5", "XTLRNSya", "WwdS7Rma", "SGaIYE23"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
+       }
+      ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. The rest of this section usually comes to 44 units, so this list needs 4; if yours comes to less, take the difference here.",
-     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other areas' lists it names are added to the list."
+     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
     }
    }
   },
@@ -1460,6 +1623,38 @@
      "MCDB 194MR"
     ],
     "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
+   },
+   "change": {
+    "ZZ8aUaLJ": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 4,
+          "items": [{"items_of": "ZZ8aUaLJ"}, {"courses_of": ["H1Lb2UUw", "vhB1BvGr", "BsJniSOK"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [{"courses_of": ["N2DdTaFp", "ZZ8aUaLJ"]}],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}, {"numbered": "MCDB 185-199"}]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 48 units. 4 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB or MCDB or from Areas B, C or D above to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199; MCDB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 4 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other areas' lists it names are added to the list."
+    }
    }
   },
   "BSZOOL": {
@@ -1475,45 +1670,91 @@
    "change": {
     "imKmcNlk": {
      "node": {
-      "type": "units",
-      "units": 3,
+      "type": "all",
       "items": [
-       {"items_of": "imKmcNlk"},
        {
         "type": "choose",
         "count": 1,
-        "label": "Courses of other departments",
         "items": [
-         "ENV S 128",
-         "ENV S 133",
-         "ANTH 121",
-         "ANTH 121T",
-         "ANTH 153T",
-         "EARTH 144",
-         "EARTH 149",
-         "EARTH 111",
-         "GEOG 149",
-         "MCDB 101AH",
-         "MCDB 101B",
-         "MCDB 101L",
-         "MCDB 103",
-         "MCDB 111",
-         "MCDB 111H",
-         "MCDB 112",
-         "MCDB 112H",
-         "MCDB 112L",
-         "MCDB 133",
-         "MCDB 134",
-         "MCDB 151",
-         "MCDB 151H",
-         "MCDB 170"
-        ],
-        "optional": true
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 3,
+          "items": [
+           {"items_of": "imKmcNlk"},
+           {
+            "type": "choose",
+            "count": 1,
+            "label": "Courses of other departments",
+            "items": [
+             "ENV S 128",
+             "ENV S 133",
+             "ANTH 121",
+             "ANTH 121T",
+             "ANTH 153T",
+             "EARTH 144",
+             "EARTH 149",
+             "EARTH 111",
+             "GEOG 149",
+             "MCDB 101AH",
+             "MCDB 101B",
+             "MCDB 101L",
+             "MCDB 103",
+             "MCDB 111",
+             "MCDB 111H",
+             "MCDB 112",
+             "MCDB 112H",
+             "MCDB 112L",
+             "MCDB 133",
+             "MCDB 134",
+             "MCDB 151",
+             "MCDB 151H",
+             "MCDB 170"
+            ],
+            "optional": true
+           }
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         },
+         {
+          "label": "Or 48 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 48,
+          "items": [
+           {"courses_of": ["E7sp6wPJ", "f1aPAhUU", "PH7PoFe0", "hEkbH6vu", "imKmcNlk"]},
+           "ENV S 128",
+           "ENV S 133",
+           "ANTH 121",
+           "ANTH 121T",
+           "ANTH 153T",
+           "EARTH 144",
+           "EARTH 149",
+           "EARTH 111",
+           "GEOG 149",
+           "MCDB 101AH",
+           "MCDB 101B",
+           "MCDB 101L",
+           "MCDB 103",
+           "MCDB 111",
+           "MCDB 111H",
+           "MCDB 112",
+           "MCDB 112H",
+           "MCDB 112L",
+           "MCDB 133",
+           "MCDB 134",
+           "MCDB 151",
+           "MCDB 151H",
+           "MCDB 170"
+          ],
+          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+         }
+        ]
        }
       ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. The rest of this section comes to 45 units, so this list needs 3.",
-     "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
+     "note": "The catalog: electives to bring the total to 48 units. 3 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 3 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
     }
    }
   },
@@ -1598,9 +1839,27 @@
   "m3ZHQZLHiTKeKmI76gF3": {
    "change": {
     "DgAkqrt2": {
-     "node": {"notes": "", "type": "units", "units": 12},
-     "note": "The catalog: electives to bring the total to 20 units. The rest of this section comes to 8 units, so this list needs 12.",
-     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one course."
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {"label": "More electives", "type": "units", "units": 12, "items": [{"items_of": "DgAkqrt2"}]},
+         {
+          "label": "Or 20 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 20,
+          "items": [{"courses_of": ["MtP8TVH7", "DgAkqrt2"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 20 units. With the usual courses in the other areas that is 12 units, and the second list counts all your upper-division courses together.",
+     "why": "\"20 UD units are required, distributed as follows\": one course each in A and B, and \"Elective units in UD English\". The catalog stores one course. How many units that leaves depends on the units of the student's other courses, so there are two ways: 12 units of electives, which is what the usual courses leave, or 20 units over all the upper-division lists."
     }
    },
    "one_of_sections": {
@@ -1777,8 +2036,34 @@
   "BAEARTH": {
    "change": {
     "TLABfPJN": {
-     "node": {"items": [{"numbered": "EARTH 100-199"}]},
-     "why": "\"Additional upper-division Earth Science electives to bring the total upper-division units in major to 45\". The catalog attaches its Environmental Studies list by mistake, so no Earth Science course counted."
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 20,
+          "items": [{"numbered": "EARTH 100-199"}],
+          "limits": [{"most": 2, "units": true, "codes": ["EARTH 160"]}]
+         },
+         {
+          "label": "Or 45 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 45,
+          "items": [{"courses_of": ["nhYVN7gW", "TLABfPJN"]}, {"numbered": "EARTH 100-199"}],
+          "limits": [{"most": 2, "units": true, "codes": ["EARTH 160"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 45 units. 20 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"Additional upper-division Earth Science electives to bring the total upper-division units in major to 45\" and \"A maximum of 2 total units of Earth 160 can be applied to the major\". The catalog attaches its Environmental Studies list by mistake, so no Earth Science course counted. How many units that leaves depends on the units of the student's other courses, so there are two ways: 20 units of electives, the most anyone needs, or 45 units over all the upper-division lists."
     }
    }
   },
@@ -1793,9 +2078,34 @@
   "JbuncR3fvgtCcGMntnjz": {
    "change": {
     "zDSh9L3y": {
-     "node": {"type": "units", "units": 3, "limits": [{"most": 5, "units": true, "codes": ["ED 199", "ED 199RA"]}]},
-     "note": "The catalog: electives to bring the total to 23 units. The rest of this section usually comes to 20 units, so this list needs 3; if yours comes to less, take the difference here.",
-     "why": "\"To bring total to 23 UD units\" and \"ED 199/199RA Limit of 5 units\". The catalog stores one course."
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "label": "More electives",
+          "type": "units",
+          "units": 5,
+          "items": [{"items_of": "zDSh9L3y"}],
+          "limits": [{"most": 5, "units": true, "codes": ["ED 199", "ED 199RA"]}]
+         },
+         {
+          "label": "Or 23 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 23,
+          "items": [{"courses_of": ["Uw6xvYAc", "NG86bVm9", "zDSh9L3y"]}],
+          "limits": [{"most": 5, "units": true, "codes": ["ED 199", "ED 199RA"]}]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 23 units. 5 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"To bring total to 23 UD units\" and \"ED 199/199RA Limit of 5 units\". The catalog stores one course. How many units that leaves depends on the units of the student's other courses, so there are two ways: 5 units of electives, the most anyone needs, or 23 units over all the upper-division lists."
     }
    }
   },
@@ -1852,9 +2162,46 @@
   "BADANCE": {
    "change": {
     "n7Sh55fB": {
-     "node": {"type": "units", "units": 6},
-     "note": "The catalog: electives to bring the total to 36 units. The rest of this section comes to at least 30 units, so this list needs 6.",
-     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\"."
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {"label": "More electives", "type": "units", "units": 6, "items": [{"items_of": "n7Sh55fB"}]},
+         {
+          "label": "Or 36 upper-division units in all, counting the courses of every area",
+          "may_share": true,
+          "type": "units",
+          "units": 36,
+          "items": [{"courses_of": ["n09C29Hs", "n7Sh55fB"]}],
+          "limits": [
+           {
+            "most": 4,
+            "units": true,
+            "codes": [
+             "THTR 143",
+             "THTR 160C",
+             "THTR 180A",
+             "THTR 180B",
+             "THTR 180C",
+             "THTR 180D",
+             "THTR 180E",
+             "THTR 180F",
+             "THTR 180G",
+             "THTR 183",
+             "THTR 184"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "note": "The catalog: electives to bring the total to 36 units. 6 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 6 units of electives, the most anyone needs, or 36 units over all the upper-division lists. These Theater courses count only for area F (one course), so at most 4 units of them are in the 36."
     }
    }
   },
@@ -1877,10 +2224,36 @@
           "items": [
            {"rule": "Egy2LBGZ"},
            {
+            "type": "all",
             "label": "C. More electives, to 54 units (12-14 for this focus)",
-            "type": "units",
-            "units": 13,
-            "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "label": "More electives",
+                "type": "units",
+                "units": 14,
+                "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+               },
+               {
+                "label": "Or 54 upper-division units in all, counting the courses of every area",
+                "may_share": true,
+                "type": "units",
+                "units": 54,
+                "items": [
+                 {"courses_of": ["vaZ59lud", "ZeQ0gAeF", "Egy2LBGZ", "FgJCrN2T"]},
+                 "EARTH 141",
+                 "EARTH 143",
+                 "EARTH 144",
+                 "EARTH 148",
+                 "EARTH 149"
+                ]
+               }
+              ]
+             }
+            ]
            }
           ]
          },
@@ -1890,10 +2263,36 @@
           "items": [
            {"rule": "NVyt5pCz"},
            {
+            "type": "all",
             "label": "C. More electives, to 54 units (15-16 for this focus)",
-            "type": "units",
-            "units": 15,
-            "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+            "items": [
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "label": "More electives",
+                "type": "units",
+                "units": 16,
+                "items": [{"items_of": "FgJCrN2T"}, "EARTH 141", "EARTH 143", "EARTH 144", "EARTH 148", "EARTH 149"]
+               },
+               {
+                "label": "Or 54 upper-division units in all, counting the courses of every area",
+                "may_share": true,
+                "type": "units",
+                "units": 54,
+                "items": [
+                 {"courses_of": ["vaZ59lud", "ZeQ0gAeF", "NVyt5pCz", "FgJCrN2T"]},
+                 "EARTH 141",
+                 "EARTH 143",
+                 "EARTH 144",
+                 "EARTH 148",
+                 "EARTH 149"
+                ]
+               }
+              ]
+             }
+            ]
            }
           ]
          }
@@ -1901,7 +2300,7 @@
        }
       ]
      },
-     "why": "\"Additional elective units to bring the total in the UD major to 54 (15-16 units for the Geobiology focus or 12-14 units for the Paleobiology focus)\", and \"Additional courses allowed if not used in the requirements above: Earth 141, 143, 144, 148, or 149\". The catalog stores both focuses and every elective as required. The other courses come to 41 units with the Paleobiology focus and 39 with Geobiology (with EARTH 104A), so 13 and 15 are left."
+     "why": "\"Additional elective units to bring the total in the UD major to 54 (15-16 units for the Geobiology focus or 12-14 units for the Paleobiology focus)\", and \"Additional courses allowed if not used in the requirements above: Earth 141, 143, 144, 148, or 149\". The catalog stores both focuses and every elective as required. How many elective units a student needs depends on the other courses, so there are two ways: the most the catalog names (14 or 16), or 54 units over all the upper-division lists."
     }
    }
   },

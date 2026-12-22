@@ -422,7 +422,7 @@ CORRECTED_RULES = [
     ("mathematics-minor", "OVxYNXk2", "all"),
     ("mathematics-for-high-school-teaching-minor", "sCLCUTlu", "all"),
     # Units, and limits inside a list.
-    ("political-science-ba", "D3Anbiq6", "all: choose 3, units 28 (most 4 units)"),
+    ("political-science-ba", "D3Anbiq6", "all: choose 3, all"),
     ("computer-science-bs", "uTi3hqSv", "choose 14 (least 7, most 1)"),
     ("artificial-intelligence-bs", "fojqiY0Q", "choose 9 (most 1)"),
     ("psychological-brain-sciences-bs", "kZfnMTAk", "units 16 (most 12 units, most 8 units)"),
@@ -433,14 +433,14 @@ CORRECTED_RULES = [
     ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
     ("mechanical-engineering-bs", "uRpwLE1N", "units 9 (most 4 units, most 1)"),
     # Biology: "electives to bring the total to 48 units".
-    ("biological-sciences-bs", "x7rWppbU", "units 16 (most 8 units)"),
-    ("biological-sciences-ba", "INJxNOR0", "units 16 (most 4 units)"),
-    ("aquatic-biology-bs", "jTRzrbBy", "units 4"),
+    ("biological-sciences-bs", "x7rWppbU", "all: choose 1"),
+    ("biological-sciences-ba", "INJxNOR0", "all: choose 1"),
+    ("aquatic-biology-bs", "jTRzrbBy", "all: choose 1"),
     ("ecology-and-evolution-ba", "CodZY2Il", "all: choose 1, choose 1, choose 1"),
-    ("ecology-and-evolution-ba", "K8o8apC2", "units 4"),
+    ("ecology-and-evolution-ba", "K8o8apC2", "all: choose 1"),
     ("ecology-and-evolution-bs", "A9EiSAy5", "all: choose 1, choose 1, choose 1"),
-    ("ecology-and-evolution-bs", "SGaIYE23", "units 4"),
-    ("zoology-bs", "imKmcNlk", "units 3"),
+    ("ecology-and-evolution-bs", "SGaIYE23", "all: choose 1"),
+    ("zoology-bs", "imKmcNlk", "all: choose 1"),
     # Other lists that asked for one course where the catalog asks for units.
     ("chemistry-ba", "W5KRtTGl", "units 3"),
     ("chemistry-bs", "Tzx6GiZQ", "units 12"),
@@ -453,7 +453,7 @@ CORRECTED_RULES = [
     ("environmental-studies-bs", "NHOvLtNg", "units 12 (most 8 units, most 4 units, most 4 units, most 4 units, most 4 units)"),
     ("environmental-studies-ba", "xIuyj07O", "units 28 (most 8 units, most 4 units, most 4 units, most 4 units, most 4 units)"),
     ("applied-psychology-minor", "QtPndTTR", "units 12 (most 4 units)"),
-    ("educational-studies-minor", "zDSh9L3y", "units 3 (most 5 units)"),
+    ("educational-studies-minor", "zDSh9L3y", "all: choose 1"),
     ("black-studies-ba", "KnfLBDM0", "units 20 (most 4 units)"),
     ("history-of-policy-law-and-governance-ba", "bwONV6Bt", "units 36"),
     # Courses from several areas.
@@ -473,7 +473,7 @@ CORRECTED_RULES = [
     ("geography-ba", "GXMXK5AH", "units 4"),
     ("geography-ba", "dTi63k67", "units 12"),
     ("latin-american-and-iberian-studies-ba", "ZFjcfpZk", "choose 1"),
-    ("latin-american-iberian-studies-minor", "w8b2bDI5", "all: choose 1, choose 1, choose 1, units 4"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5", "all: choose 1, choose 1, choose 1, all"),
     ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
     ("jewish-studies-minor", "B21p26BK", "choose 1"),
     ("spanish-ba", "q5plI2h7", "choose 4"),
@@ -485,13 +485,13 @@ CORRECTED_RULES = [
     ("philosophy-ba", "yQF5PNPt", "units 20 (most 12 units)"),
     ("philosophy-ba", "erjyJZSt", "units 20 (most 12 units)"),
     ("iranian-studies-minor", "hIhDmQ61", "units 20 (least 1)"),
-    ("english-minor", "DgAkqrt2", "units 12"),
+    ("english-minor", "DgAkqrt2", "all: choose 1"),
     # Whole lists marked "complete all" where the words say to pick from them.
     ("american-indian-and-indigenous-studies-minor", "j7V5WhTl",
      "units 20 (most 16 units, most 16 units, most 16 units, most 16 units, most 16 units)"),
     ("history-of-art-architecture-minor", "acAyXBvE", "choose 1"),
     ("history-of-art-architecture-minor", "hiluDKo3", "choose 1"),
-    ("dance-ba", "n7Sh55fB", "units 6"),
+    ("dance-ba", "n7Sh55fB", "all: choose 1"),
     ("earth-science-bs-geobiology-paleobiology-emphasis", "JCENVyKT", "all: all, all, choose 1"),
     ("classics-ba-greek-and-roman-culture-emphasis", "CHEMwjGV", "choose 5 (least 3, most 3, most 4, most 4, most 4, most 4)"),
     # "With at least ..." and "no more than ...".
@@ -556,6 +556,28 @@ ONE_OF_SECTIONS = [
     ("english-minor", "UPPER-DIVISION - one plan"),
 ]
 
+# Electives "to bring the total to N units". How many units that leaves depends
+# on the student's other courses, so there are two ways: units of electives,
+# or N units over all the lists (of one rule, if it is named):
+# (program, units of electives, N, "" or the rule).
+ELECTIVES_TO_TOTAL = [
+    ("biological-sciences-bs", 17, 48, ""),
+    ("biological-sciences-ba", 16, 36, ""),
+    ("aquatic-biology-bs", 8, 48, ""),
+    ("ecology-and-evolution-ba", 9, 48, ""),
+    ("ecology-and-evolution-bs", 9, 48, ""),
+    ("physiology-bs", 4, 48, ""),
+    ("zoology-bs", 3, 48, ""),
+    ("dance-ba", 6, 36, ""),
+    ("earth-science-ba", 20, 45, ""),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 14, 54, ""),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 16, 54, ""),
+    ("political-science-ba", 28, 40, ""),
+    ("educational-studies-minor", 5, 23, ""),
+    ("english-minor", 12, 20, ""),
+    ("latin-american-iberian-studies-minor", 4, 16, "w8b2bDI5"),
+]
+
 
 def in_short(node):
     """A requirement in a few words: "units 28 (most 4 units)"."""
@@ -604,6 +626,28 @@ def test_ucsb_corrections():
         ways = [section["requirement"] for section in read(program) if section["name"] == name]
         check("%s: one of two ways through" % program,
               len(ways) == 1 and in_short(ways[0]) == "choose 1" and len(ways[0]["items"]) == 2, ways)
+    # The second way counts every course of the lists beside it, also one that
+    # one of them already counts.
+    def beside(node, target, others):
+        if node is target:
+            return others
+        for item in node.get("items", []):
+            rest = [codes(other) for other in node["items"] if other is not item] if node["type"] == "all" else []
+            found = beside(item, target, others.union(*rest))
+            if found is not None:
+                return found
+        return None
+
+    for program, electives, total, rule_id in ELECTIVES_TO_TOTAL:
+        words = ["units %d" % electives, "units %d" % total]
+        tops = [rule(program, rule_id)] if rule_id else [section["requirement"] for section in read(program)]
+        found = [(top, node) for top in tops for node in nodes(top)
+                 if in_short(node) == "choose 1" and [in_short(way).split(" (")[0] for way in node["items"]] == words]
+        check("%s: %d units of electives, or %d in all" % (program, electives, total), len(found) == 1, len(found))
+        for top, node in found:
+            check("%s: the %d units count the courses of every list" % (program, total),
+                  node["items"][1].get("may_share") and beside(top, node, set()) <= codes(node["items"][1]),
+                  sorted(beside(top, node, set()) - codes(node["items"][1])))
 
 
 if __name__ == "__main__":
