@@ -62,9 +62,11 @@ const MAX_YEARS = 8;
 const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
 /*
-  An elective slot is { id, key, slot }: a course still to choose from the
-  list at `key`, in quarter `slot` (a key starting "ge." is a general
-  education slot, ge.js). A repeat slot also has `repeat`, a
+  An elective slot is { id, key, slot, program, at }: a course still to choose
+  from the list at `key`, in quarter `slot` (a key starting "ge." is a general
+  education slot, ge.js). `program` and `at` say whose list it is, so it stays
+  with that program when the programs change (slotKey, plan-requirements.js);
+  slots saved before Dec 2026 don't have them. A repeat slot also has `repeat`, a
   course the catalog asks for more than once (six quarters of the MUS A 42
   ensemble): it counts that course's units, and needs no choosing.
 */
@@ -75,7 +77,8 @@ function slotUnits(e) {
 function slotTitle(e) {
   // (A GE slot's key starts "ge.": ge.js.)
   if (typeof isGeSlot === "function" && isGeSlot(e)) return geSlotTitle(e.key);
-  return e.repeat ? e.repeat + " again" : electiveLabel(e.key);
+  if (e.repeat) return e.repeat + " again";
+  return slotKey(e) ? electiveLabel(slotKey(e)) : slotProgramName(e) + " elective";
 }
 
 const planEl = {

@@ -23,11 +23,15 @@
   base64 of '{"'), and both open.
 */
 function planData() {
+  // (A slot's program and position are last: a tab still on an older version
+  // reads only the first three, so the key is the one for these programs.)
+  const slotData = e => e.program ? [slotKey(e) || e.key, e.slot, e.repeat || "", e.program, e.at]
+                                  : e.repeat ? [e.key, e.slot, e.repeat] : [e.key, e.slot];
   return {
     f: plan.firstYear, y: plan.years, s: plan.startYear, u: plan.summer ? 1 : 0, c: plan.cap,
     k: plan.college || undefined,
     g: plan.ge && (plan.ge.system || plan.ge.off) ? [plan.ge.system || "", plan.ge.off ? 1 : 0] : undefined,
-    p: plan.placed, v: plan.units, e: (plan.electives || []).map(e => e.repeat ? [e.key, e.slot, e.repeat] : [e.key, e.slot]),
+    p: plan.placed, v: plan.units, e: (plan.electives || []).map(slotData),
   };
 }
 
@@ -95,9 +99,11 @@ function planFromData(data) {
     ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
     placed: placed,
     units: units,
-    // (A third entry is a repeated course: [key, slot, "MUS A 42"].)
+    // (A third entry is a repeated course: [key, slot, "MUS A 42"]. Then the
+    // slot's program and the position inside it, slotKey.)
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
-                                                     typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {})),
+                                                     typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {},
+                                                     typeof e[3] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
   };
 }
 

@@ -184,15 +184,19 @@ function showPlanCourse(code) {
 function showElectiveSlot(id) {
   planSelected = id;
   const slot = plan.electives.find(e => e.id === id);
-  const node = slot.key.startsWith("ge.") ? null : nodeForKey(slot.key);
+  const key = slotKey(slot);
+  const node = !key || key.startsWith("ge.") ? null : nodeForKey(key);
   let html = '<div class="panel-nav"><button type="button" class="nav-button" data-plan-close>close</button></div>';
   html += "<h2>" + escapeHtml(slotTitle(slot)) + "</h2>";
   html += '<p class="facts">' + escapeHtml(slotName(slot.slot)) + ", " + slotUnits(slot) +
           (slot.repeat ? " units</p>" : " units assumed</p>");
   if (typeof isGeSlot === "function" && isGeSlot(slot)) {
     html += geSlotHtml(slot);
+  } else if (!key) {
+    html += "<p>This slot is for a list of " + escapeHtml(slotProgramName(slot)) + ". That program isn't on screen, so the slot " +
+            "counts for nothing here. Add the program again, or remove the slot.</p>";
   } else if (slot.repeat) {
-    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(slot.key)) +
+    html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
     const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
@@ -355,14 +359,17 @@ function rebuildAfterTranscript(fromTranscript) {
     delete plan.placed[code];
   }
   plan.auto = {};
-  const slots = (plan.electives || []).map(e => e.key);
+  const slots = plan.electives || [];
   plan.electives = [];
   for (const code of prerequisiteOrder(chosen.filter(c => nodesById[c]))) placeCourse(code);
   for (const code of chosen.filter(c => !nodesById[c])) placeCourse(code);
   if (hadAuto) {
     autoFill(true);
   } else {
-    slots.forEach(key => key.startsWith("ge.") ? addGeSlot(key) : addElectiveSlot(key));
+    for (const e of slots) {
+      if (isGeSlot(e)) addGeSlot(e.key);
+      else addElectiveSlot(e.key, e.repeat, e.program ? { program: e.program, at: e.at } : {});
+    }
   }
 }
 

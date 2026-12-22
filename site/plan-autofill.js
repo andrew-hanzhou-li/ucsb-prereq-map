@@ -789,9 +789,10 @@ function pickOneSets() {
   units so far (the earliest one if several tie). Filling the first quarter
   with room each time used to load Fall and Winter of year 4 and leave
   Spring nearly empty; this spreads them out. A year is added only when
-  no quarter has room.
+  no quarter has room. `home` is the list's program and the position inside
+  it, if they aren't those of `key` now.
 */
-function addElectiveSlot(key, repeat) {
+function addElectiveSlot(key, repeat, home) {
   plan.electives = plan.electives || [];
   const slots = planSlots();
   const units = repeat ? unitsOf(repeat) : ELECTIVE_UNITS;
@@ -807,6 +808,7 @@ function addElectiveSlot(key, repeat) {
     }
     if (best) {
       const entry = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: key, slot: best.id };
+      Object.assign(entry, home || slotHome(key));
       if (repeat) entry.repeat = repeat;
       plan.electives.push(entry);
       return true;

@@ -417,7 +417,35 @@ function fillGroups(lists, first, kept) {
 
 // A list's elective slots: each fills a place until its course is chosen.
 function slotsOf(key) {
-  return (plan.electives || []).filter(e => e.key === key);
+  return (plan.electives || []).filter(e => slotKey(e) === key);
+}
+
+/*
+  Where an elective slot's list is among the programs on screen, "" if its
+  program isn't one of them. (A key is a position: "s2.3" is item 3 of
+  section 2. With Economics gone, the minor's section 5 is section 2, so a
+  slot saves its program, and its position inside that program.)
+*/
+function slotKey(e) {
+  if (!e.program) return e.key;
+  const program = graph.major.programs.find(p => p.stem === e.program);
+  return program ? moveSection(e.at, program.first) : "";
+}
+
+// The program and the position inside it, to save with a slot for the list at `key`.
+function slotHome(key) {
+  const program = graph.major.programs.filter(p => p.first <= Number(key.split(".")[0].slice(1))).pop();
+  return { program: program.stem, at: moveSection(key, -program.first) };
+}
+
+function moveSection(key, by) {
+  return key.replace(/^s(\d+)/, (all, section) => "s" + (Number(section) + by));
+}
+
+// The name of a slot's program, for one that isn't on screen.
+function slotProgramName(e) {
+  const program = majors.find(m => stem(m.file) === e.program);
+  return program ? displayName(program.name) : "Another program's";
 }
 
 function totalUnits(codes) {

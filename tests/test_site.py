@@ -3408,6 +3408,7 @@ def check_plans(p):
     check_plans_past_quarters(page)
     check_plans_order(page)
     check_plans_stay_put(page)
+    check_plans_slot_programs(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3532,6 +3533,43 @@ def check_plans_stay_put(page):
     check("plans: Auto-fill leaves a course the student placed where it is", got == ["1-W", True], got)
     page.click('#plan-grid [data-plan-show="ECON 10A"]')
     check("plans: and its panel says what it needs", "MATH" in page.inner_text("#panel-body"), page.inner_text("#panel-body")[:300])
+
+
+def check_plans_slot_programs(page):
+    """An elective slot stays with its program's list when the student adds,
+    removes or switches programs."""
+    done = "graph.major.sections.map((s, i) => { const p = progress(s.requirement, 's' + i); return p.have + '/' + p.need; })"
+    loaded = "wanted => currentPrograms.length === 1 && stem(currentPrograms[0].file) === wanted && currentView === 'plan'"
+    open_empty_plan(page, "ucsb", "economics-ba+statistical-science-minor")
+    before = page.evaluate("() => { autoFill(true); const minor = graph.major.programs[1].first; return %s.slice(minor); }" % done)
+    page.locator("#chosen [data-remove]").first.click()
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    after = page.evaluate(done)
+    check("plans: removing one of two programs leaves the other's progress as it was", after == before, [before, after])
+    names = page.evaluate("plan.electives.filter(e => !isGeSlot(e) && !slotKey(e)).map(slotTitle)")
+    check("plans: the slots of the removed program say whose they are",
+          len(names) > 0 and set(names) == {"Economics (B.A.) elective"}, names)
+    page.evaluate("showElectiveSlot(plan.electives.find(e => !isGeSlot(e) && !slotKey(e)).id)")
+    check("plans: and the slot's panel says it doesn't count here", "isn't on screen" in page.inner_text("#panel-body"), page.inner_text("#panel-body")[:300])
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    economics = page.evaluate("() => { autoFill(true); return %s; }" % done)
+    link = page.evaluate("packPlan()")
+    page.goto(SITE + "#ucsb/plan/sociology-ba")
+    page.wait_for_function(loaded, arg="sociology-ba", timeout=20000)
+    got = page.evaluate("[plan.electives.filter(e => !isGeSlot(e)).length, plan.electives.filter(e => !isGeSlot(e) && slotKey(e)).length]")
+    check("plans: Economics's slots don't count for Sociology", got[0] > 0 and got[1] == 0, got)
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function(loaded, arg="economics-ba", timeout=20000)
+    check("plans: and count again back in Economics", page.evaluate(done) == economics, [economics, page.evaluate(done)])
+
+    # Slots saved before they had a program, and links from before, still load and count.
+    got = page.evaluate("""link => {
+      const read = JSON.parse(atob(link.replace(/-/g, "+").replace(/_/g, "/")));
+      const have = electives => { plan = Object.assign(emptyPlan(), planFromData(Object.assign({}, read, { e: electives }))); doneChanged(); return %s; };
+      return [have(read.e), have(read.e.map(e => e.slice(0, 2)))];
+    }""" % done, link)
+    check("plans: a link's slots count, from this version and from an older one", got == [economics, economics], got)
 
 
 def check_claude_chat(p):
