@@ -782,10 +782,13 @@ transcriptEl.file.addEventListener("change", function () {
 // While it reads, the button is its own progress bar: a PDF fills it page
 // by page (motion.js, buttonProgress). The status line says the same in words.
 let transcriptRun = 0;     // the newest reading; an older one stops without touching the page
+let transcriptFile = null;  // the file chosen when it started
 
 transcriptEl.read.addEventListener("click", async function () {
-  // Already reading a file. Pasted text starts over instead, in case the file is stuck.
-  if (transcriptEl.read.getAttribute("aria-disabled") === "true" && !transcriptEl.text.value.trim()) return;
+  // Already reading this file. Pasted text or another file starts over instead, in case it's stuck.
+  const reading = transcriptEl.read.getAttribute("aria-disabled") === "true";
+  if (reading && !transcriptEl.text.value.trim() && transcriptEl.file.files[0] === transcriptFile) return;
+  transcriptFile = transcriptEl.file.files[0];
   const run = ++transcriptRun;
   transcriptEl.status.textContent = "Reading…";
   const bar = typeof buttonProgress === "function" ? buttonProgress(transcriptEl.read) : { step() {}, done() {} };
