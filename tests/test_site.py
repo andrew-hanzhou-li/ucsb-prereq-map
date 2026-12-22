@@ -48,11 +48,13 @@ Needs Playwright, a browser-automation library (one-time setup):
 
 import base64
 import datetime
+import http.server
 import json
 import os
 import pathlib
 import re
 import sys
+import threading
 
 from playwright.sync_api import sync_playwright
 
@@ -2316,6 +2318,98 @@ def open_filled_plan(page, campus, stem):
     page.wait_for_timeout(300)
 
 
+def serve_site(cache_control):
+    """site/ on a port of its own, sent with this Cache-Control. A file put in
+    `changed` is served instead of the one on the disk (an update of the site).
+    Returns the address, `changed` and the server."""
+    changed = {}
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args):
+            super().__init__(*args, directory="site")
+
+        def end_headers(self):
+            self.send_header("Cache-Control", cache_control)
+            super().end_headers()
+
+        def do_GET(self):
+            name = self.path.split("?")[0].lstrip("/") or "index.html"
+            if name not in changed:
+                return super().do_GET()
+            body = changed[name].encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(name))
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 256
+
+    server = Server(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return "http://127.0.0.1:%d/" % server.server_port, changed, server
+
+
+MAP_READY = "typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0"
+
+
+def check_offline(browser):
+    """The offline copy (sw.js): complete after one visit, and never a new page
+    with old scripts just after an update."""
+    # One visit, then no connection. ("max-age=0": the browser's own copies
+    # don't help, as on the live site ten minutes after the visit.)
+    address, changed, server = serve_site("max-age=0")
+    context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="allow")
+    page = context.new_page()
+    page.goto(address + "#ucd/psychology-bs")
+    page.wait_for_function(MAP_READY, timeout=20000)
+    page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=20000)
+    page.wait_for_timeout(1500)
+    page.close()
+    context.set_offline(True)
+    page = context.new_page()
+    page.goto(address + "#ucd/psychology-bs")
+    try:
+        page.wait_for_function(MAP_READY, timeout=8000)
+        opened = "Psychology" in page.inner_text("#chosen")
+    except Exception:       # (the page came up without its scripts)
+        opened = False
+    check("offline: a program opens with no connection after one visit", opened)
+    check("offline: with its styles", "Libre Franklin" in page.evaluate("getComputedStyle(document.body).fontFamily"))
+    context.close()
+    server.shutdown()
+
+    # An update of the site within the ten minutes GitHub Pages lets a browser
+    # keep a file: the page and its scripts have to be from the same version.
+    versions = """() => [document.querySelector('meta[name=test-version]') ? 'new' : 'old', window.testVersion || 'old']"""
+    for how in ("a reload", "opening the site again"):
+        address, changed, server = serve_site("max-age=600")
+        context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="allow")
+        page = context.new_page()
+        page.goto(address + "#ucsb/economics-ba")
+        page.wait_for_function(MAP_READY, timeout=20000)
+        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=20000)
+        page.wait_for_timeout(1500)
+        index = pathlib.Path("site", "index.html").read_text(encoding="utf-8")
+        changed["index.html"] = index.replace("<title>", '<meta name="test-version" content="new"><title>', 1)
+        changed["app.js"] = pathlib.Path("site", "app.js").read_text(encoding="utf-8") + "\nwindow.testVersion = 'new';\n"
+        if how == "a reload":
+            page.reload()
+        else:
+            page.close()
+            page = context.new_page()
+            page.goto(address + "#ucsb/economics-ba")
+        page.wait_for_function(MAP_READY, timeout=20000)
+        got = page.evaluate(versions)
+        check("offline copy: just after an update, %s gives the new page with the new scripts" % how, got == ["new", "new"], got)
+        context.close()
+        server.shutdown()
+
+
 def check_explore(p):
     """16. The summary panel's extra sections (explore.js): units to graduate,
     what to take next term, courses that would push the plan back, a second
@@ -2420,6 +2514,7 @@ def check_explore(p):
     check("offline: a visited program opens with no connection", "Psychology" in page.inner_text("#chosen"))
     context.set_offline(False)
     context.close()
+    check_offline(browser)
     browser.close()
 
 
