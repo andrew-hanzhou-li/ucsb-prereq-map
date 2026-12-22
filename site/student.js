@@ -73,6 +73,18 @@ function creditSources() {
   return sources;
 }
 
+// Exams that got their full name on the chart (`was` is the old one: UCLA's
+// "US" is United States History or Government): move a score saved under
+// the old name to the new one. Called when the chart has loaded (app.js).
+function moveRenamedExams() {
+  const renamed = creditTable.ap.filter(e => e.was && credit.ap[e.was]);
+  for (const exam of renamed) {
+    if (!credit.ap[exam.name]) credit.ap[exam.name] = credit.ap[exam.was];
+    delete credit.ap[exam.was];
+  }
+  if (renamed.length) creditChanged();
+}
+
 let creditCache = null;
 function creditChanged() {
   creditCache = null;

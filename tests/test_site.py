@@ -2810,6 +2810,7 @@ def check_student_records(p):
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_records_transcript(page)
     check_records_credit_box(page)
+    check_records_ucla_exams(page)
     check_records_college_years(page)
     check_records_two_tabs(browser)
     check("records: no JavaScript errors", not page.errors, page.errors)
@@ -2935,6 +2936,34 @@ def check_records_credit_box(page):
     got = page.evaluate("credit.transfer")
     check("records: credit saved as 'MAT 21A' becomes MAT 021A", got == ["MAT 021A"], got)
     page.keyboard.press("Escape")
+
+
+def check_records_ucla_exams(page):
+    """UCLA's AP list: every exam under its own full name, and scores saved under the old names kept."""
+    open_empty_plan(page, "ucla", "economics-ba")
+    page.evaluate("openCreditBox()")
+    for typed, exam, code, other in [("micro", "Microeconomics (taken May 2021 or after)", "ECON 1", "ECON 2"),
+                                     ("macro", "Macroeconomics (taken May 2021 or after)", "ECON 2", "ECON 1")]:
+        page.fill("#ap-filter", typed)
+        row = page.locator('[data-exam-row="%s"]' % exam)
+        check("records ucla: '%s' finds %s" % (typed, exam), row.count() == 1 and row.is_visible())
+        if row.count():
+            row.locator("select").select_option("5")
+            got = page.evaluate("([a, b]) => [hasCredit(a), hasCredit(b)]", [code, other])
+            check("records ucla: a 5 in it is credit for %s only" % code, got == [True, False], got)
+            row = page.locator('[data-exam-row="%s"]' % exam)
+            row.locator("select").select_option("")
+    page.keyboard.press("Escape")
+    names = page.evaluate("creditTable.ap.map(e => e.name)")
+    check("records ucla: Government and History are listed by name",
+          {"United States History", "United States Government and Politics", "European History"} <= set(names) and "US" not in names, names)
+
+    page.evaluate("localStorage.setItem(CREDIT_KEY, JSON.stringify({ ap: { 'US': 4, 'If taken May 2021 or after': 5 }, transfer: [] }))")
+    page.reload()
+    page.wait_for_function("typeof graph !== 'undefined' && graph && creditTable !== null", timeout=20000)
+    got = page.evaluate("[credit.ap, hasCredit('ECON 2'), JSON.parse(localStorage.getItem(CREDIT_KEY)).ap]")
+    want = {"United States Government and Politics": 4, "Macroeconomics (taken May 2021 or after)": 5}
+    check("records ucla: scores saved under the old names move to the exams they counted as", got == [want, True, want], got)
 
 
 def check_records_college_years(page):

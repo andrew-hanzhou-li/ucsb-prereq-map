@@ -157,6 +157,7 @@ async function start() {
   try {
     if (!campusDetails().apChart) throw new Error("no AP chart for this campus yet");
     creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
+    moveRenamedExams();      // student.js
   } catch (error) {
     creditTable = null;
   }

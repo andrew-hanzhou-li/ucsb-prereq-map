@@ -20,6 +20,10 @@ appear on a map.
 
 It also expands "PSTAT 5AA-ZZ" (every lettered version of PSTAT 5) into
 the courses that exist now (PSTAT 5LS).
+
+One exam can't have two rows for the same score: the site uses the first
+row with the score (apRow, site/student.js), so the other would never count.
+That happens when two exams end up under one name, so it stops the script.
 """
 
 import json
@@ -36,6 +40,15 @@ def expand(code, current):
     return [code]
 
 
+def repeated_scores(exams):
+    """'Exam name: score 5' for every score that two rows of one exam have."""
+    repeated = []
+    for exam in exams:
+        scores = [score for row in exam["rows"] for score in row["scores"]]
+        repeated += ["%s: score %s" % (exam["name"], s) for s in sorted(set(scores)) if scores.count(s) > 1]
+    return repeated
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     campus = sys.argv[sys.argv.index("--campus") + 1] if "--campus" in sys.argv[:-1] else "ucsb"
@@ -46,6 +59,10 @@ def main():
         table = json.load(f)
     with open(courses_path, encoding="utf-8") as f:
         current = {c["code"] for c in json.load(f)["courses"]}
+
+    repeated = repeated_scores(table["exams"])
+    if repeated:
+        sys.exit("ap_credit.json has two rows for the same score (two exams under one name?): " + "; ".join(repeated))
 
     missing = set()
     for exam in table["exams"]:
