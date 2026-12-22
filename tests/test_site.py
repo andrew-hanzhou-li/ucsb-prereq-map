@@ -3830,6 +3830,17 @@ def check_plans_transcript_order(page):
     check("plans: with a prerequisite failed on the transcript, the chosen elective stays in the plan",
           bool(got["at"]) and got["own"] and got["first"] == ["1-F", "1-F"], got)
 
+    # A chosen lecture that is placed with its lab: both go after what they need.
+    open_empty_plan(page, "ucr", "psychology-law-and-society-b-a")
+    got = page.evaluate("""() => { autoFill(true);
+      const slot = plan.electives.find(e => (nodeForKey(slotKey(e)).items || []).some(i => i.code === "CHEM 001B"));
+      plan.electives = plan.electives.filter(e => e !== slot); moveTo("CHEM 001B", slot.slot); autoFill(true);
+      transcriptRows = ["PSYC 001", "PSYC 002"].map(code => ({ use: true, code: code, title: "", grade: "B", units: null, note: "",
+        term: { quarter: "Fall", year: 2026 } })); applyTranscript();
+      return ["CHEM 001B", "CHEM 01LB"].map(code => [plan.placed[code] || null, missingPrereqs(code)]); }""")
+    check("plans: after a transcript, a chosen lecture and its lab both come after what they need (Riverside CHEM 001B)",
+          got[0][0] and got[0] == got[1] and got[0][1] == [], got)
+
 
 def check_claude_chat(p):
     """20. Andrew's chat with Claude (claude-chat.js): hidden from other

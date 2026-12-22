@@ -383,7 +383,8 @@ function rebuildAfterTranscript(fromTranscript) {
   for (const code of prerequisiteOrder(chosen.filter(c => nodesById[c]))) placeCourse(code);
   for (const code of chosen.filter(c => !nodesById[c])) placeCourse(code);
   if (hadAuto) {
-    placingAgain = new Set(chosen);
+    // (With the lab that placeCourse put beside a chosen lecture.)
+    placingAgain = new Set(Object.keys(plan.placed).filter(code => !fromTranscript.has(code) && !plan.grades[code]));
     try { autoFill(true); } finally { placingAgain = new Set(); }
   } else {
     for (const e of slots) {
