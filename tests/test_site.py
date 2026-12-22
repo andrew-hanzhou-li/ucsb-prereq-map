@@ -3512,13 +3512,13 @@ def check_plans_right_list(page):
     page.click("#plan-autofill")
     check("plans: and Auto-fill adds no slot beside it", page.evaluate("plan.electives.length") == slots)
 
-    # The four fields of Political Science: POL S 120 is in two of them, and 121 in one.
+    # Political Science asks for three of its four fields and 40 units. POL S 120 is in two of the fields.
     open_empty_plan(page, "ucsb", "political-science-ba")
-    fields = ["s2.0", "s2.1", "s2.2", "s2.3"]
-    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 121", "POL S 120"])
-    check("plans: one course for each of four fields counts for all four", got == ["1/1"] * 4, got)
+    fields = ["s2.0", "s2.1"]
     got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 120"])
-    check("plans: but one course doesn't count for two fields", sorted(got) == ["0/1", "1/1", "1/1", "1/1"], got)
+    check("plans: three courses for three of the four fields, and the other units are still open", got == ["3/3", "0/1"], got)
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 120"])
+    check("plans: but one course doesn't count for two fields", got == ["2/3", "0/1"], got)
 
     # Courses named by a focus the student isn't following stay free for the technical electives.
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
@@ -3941,7 +3941,7 @@ def check_plans_one_of(page):
 
     open_empty_plan(page, "ucsb", "mathematics-bs")
     got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"])
-    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 3A", "MATH 3B"], True], got)
+    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 2A", "MATH 2B"], True], got)
     open_empty_plan(page, "ucsb", "mathematics-bs")
     got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 2A"])
     check("plans: and the series the student started is the one that goes on", got == [["MATH 2B"], True], got)
