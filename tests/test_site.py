@@ -3428,6 +3428,7 @@ def check_plans(p):
     check_plans_link_units(page)
     check_plans_add_year(page)
     check_plans_davis_online(page)
+    check_plans_older_slots(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -4007,6 +4008,34 @@ def check_plans_davis_online(page):
         got = page.evaluate("""([passed, other]) => { plan.placed[passed] = "1-F"; plan.grades[passed] = "B"; planChanged(); autoFill(true);
           return [other in plan.placed, everyRequirementPlanned()]; }""", [passed, other])
         check("plans: with %s passed, Auto-fill doesn't plan %s (Davis)" % (passed, other), got == [False, True], got)
+
+
+def check_plans_older_slots(page):
+    """Slots saved before they had a program get theirs when the student changes programs."""
+    done = "graph.major.sections.map((s, i) => { const p = progress(s.requirement, 's' + i); return p.have + '/' + p.need; })"
+    loaded = "wanted => currentPrograms.length === 1 && stem(currentPrograms[0].file) === wanted && currentView === 'plan'"
+
+    def older_plan(programs):
+        open_empty_plan(page, "ucsb", programs)
+        return page.evaluate("""() => { autoFill(true); plan.electives.forEach(e => { delete e.program; delete e.at; }); planChanged();
+          return %s; }""" % done)
+
+    before = older_plan("economics-ba+statistical-science-minor")
+    minor = page.evaluate("graph.major.programs[1].first")
+    page.locator("#chosen [data-remove]").first.click()
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    got = page.evaluate(done)
+    check("plans: with an older plan too, removing one of two programs leaves the other's progress as it was", got == before[minor:], [before, got])
+
+    # Opened first with one of the programs, the plan's slots don't all fit: they wait for the other one.
+    before = older_plan("economics-ba+statistical-science-minor")
+    page.goto("about:blank")
+    page.goto(SITE + "#ucsb/plan/statistical-science-minor")
+    page.wait_for_function(loaded, arg="statistical-science-minor", timeout=20000)
+    page.goto(SITE + "#ucsb/plan/economics-ba+statistical-science-minor")
+    page.wait_for_function("currentPrograms.length === 2 && currentView === 'plan'", timeout=20000)
+    got = page.evaluate(done)
+    check("plans: and an older plan opened with one of its programs still fits both later", got == before, [before, got])
 
 
 def check_claude_chat(p):

@@ -541,6 +541,21 @@ function slotHome(key) {
   return { program: program.stem, at: moveSection(key, -program.first) };
 }
 
+/*
+  The programs on screen are about to change. A slot saved before slots had a
+  program (or by a tab still open from then) gets its program now, while its
+  position still says which. If one of them fits no list on screen, the plan was
+  made with other programs, so none is changed.
+*/
+function giveSlotsPrograms() {
+  const without = (plan.electives || []).filter(e => !e.program && !isGeSlot(e));
+  const isList = node => Boolean(node) && (node.type === "choose" || node.type === "units");
+  if (!graph || !without.length || !without.every(e => isList(nodeForKey(e.key)))) return;
+  without.forEach(e => Object.assign(e, slotHome(e.key)));
+  planSavedJson = JSON.stringify(plan);      // (nothing to undo: the plan looks the same)
+  savePlan();
+}
+
 function moveSection(key, by) {
   return key.replace(/^s(\d+)/, (all, section) => "s" + (Number(section) + by));
 }

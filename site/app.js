@@ -426,6 +426,7 @@ function showNotice(html) {
 // Back to the front page: no map, the welcome text and the lists.
 function showHome() {
   loading += 1;           // any load still in progress is no longer wanted
+  giveSlotsPrograms();    // plan-requirements.js
   currentPrograms = [];
   showChosen();
   graph = null;
@@ -590,6 +591,7 @@ async function loadPrograms(programs) {
   await Promise.all([typeof loadGe === "function" ? loadGe() : null,
                      typeof loadPastGrades === "function" ? loadPastGrades() : null]);
   if (ticket !== loading) return false;     // another program was picked meanwhile
+  giveSlotsPrograms();     // plan-requirements.js
   currentPrograms = programs;
   graph = combine(programs, loaded);
   doneChanged();
