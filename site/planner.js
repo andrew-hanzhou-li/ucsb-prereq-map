@@ -58,13 +58,14 @@ const QUARTERS = SEMESTERS ? [
 const TERM_WORD = SEMESTERS ? "semester" : "quarter";
 // The terms a course is assumed to run in when the catalog doesn't say.
 const REGULAR_TERMS = QUARTERS.filter(q => q.key !== "U").map(q => q.name);
-const MAX_YEARS = 8;
 const ELECTIVE_UNITS = 4;     // units assumed for an elective slot
 
 /*
-  An elective slot is { id, key, slot }: a course still to choose from the
-  list at `key`, in quarter `slot` (a key starting "ge." is a general
-  education slot, ge.js). A repeat slot also has `repeat`, a
+  An elective slot is { id, key, slot, program, at }: a course still to choose
+  from the list at `key`, in quarter `slot` (a key starting "ge." is a general
+  education slot, ge.js). `program` and `at` say whose list it is, so it stays
+  with that program when the programs change (slotKey, plan-requirements.js);
+  slots saved before Dec 2026 don't have them. A repeat slot also has `repeat`, a
   course the catalog asks for more than once (six quarters of the MUS A 42
   ensemble): it counts that course's units, and needs no choosing.
 */
@@ -75,7 +76,8 @@ function slotUnits(e) {
 function slotTitle(e) {
   // (A GE slot's key starts "ge.": ge.js.)
   if (typeof isGeSlot === "function" && isGeSlot(e)) return geSlotTitle(e.key);
-  return e.repeat ? e.repeat + " again" : electiveLabel(e.key);
+  if (e.repeat) return e.repeat + " again";
+  return slotKey(e) ? electiveLabel(slotKey(e)) : slotProgramName(e) + " elective";
 }
 
 const planEl = {
@@ -234,8 +236,15 @@ function offeredList(code) {
   return listed.length ? listed : REGULAR_TERMS;
 }
 
+// These catalogs almost never say that a course runs in summer, so there any
+// course may go in a summer quarter. Elsewhere the list decides.
+const SUMMER_NOT_LISTED = ["ucsb", "ucb", "ucsc"];
+
 function offeredIn(code, q) {
-  if (q === "U") return plan.summer;
+  if (q === "U") {
+    const listed = courseInfo(code).offered;
+    return plan.summer && (SUMMER_NOT_LISTED.includes(CAMPUS) || !listed.length || listed.includes("Summer"));
+  }
   const name = QUARTERS.find(x => x.key === q).name;
   return offeredList(code).includes(name);
 }
@@ -264,10 +273,12 @@ function quarterUnits(slotId, except) {
 // app.js); or planned for an earlier quarter (the same one, if concurrent).
 function readyBy(code, index, concurrent) {
   if (isDone(code)) return true;
-  const slot = plan.placed[code];
-  if (!slot || failedCourse(code)) return false;
-  const at = slotIndex(slot);
-  return at >= 0 && (concurrent ? at <= index : at < index);
+  // (Its online twin does as well, as in inPlanOrDone below.)
+  return [code, onlineTwin(code), onlineBase(code)].some(function (c) {
+    if (!c || !plan.placed[c] || failedCourse(c)) return false;
+    const at = slotIndex(plan.placed[c]);
+    return at >= 0 && (concurrent ? at <= index : at < index);
+  });
 }
 
 function inPlanOrDone(code) {
@@ -288,6 +299,10 @@ let autoFilling = false;
 function countsInPlan(code) {
   return autoFilling ? inPlanOrDone(code) : willBeDone(code);
 }
+
+// The student's own courses that a transcript is placing again
+// (rebuildAfterTranscript): only then may Auto-fill move them into order.
+let placingAgain = new Set();
 
 // How many courses a part of a prerequisite tree would add to the plan:
 // its courses not planned or done, with their own prerequisites, a few
@@ -351,7 +366,7 @@ function plannable(node) {
 
 function canBeMet(node, have) {
   if (!node || node.type === "condition") return true;
-  if (node.type === "course") return have(node.code) || retired(node.code);
+  if (node.type === "course") return have(node.code, node.concurrent) || retired(node.code);
   if (node.type === "and") return node.items.every(item => canBeMet(item, have));
   return node.items.filter(hasCourses).some(item => canBeMet(item, have));
 }
@@ -561,6 +576,7 @@ function placeCourse(code) {
   [code].concat(partners).forEach(c => {
     plan.placed[c] = slot;
     delete (plan.auto || {})[c];           // auto-fill marks its own afterwards
+    if (autoFilling && c !== code) (plan.auto = plan.auto || {})[c] = true;     // (but knows of no lab placed with it)
     const info = courseInfo(c);
     plan.info = plan.info || {};
     plan.info[c] = { title: info.title, units: info.units, offered: info.offered };

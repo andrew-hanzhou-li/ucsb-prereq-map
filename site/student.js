@@ -83,6 +83,9 @@ function creditSources() {
                     ([["MATH 11A", "MATH 11B"], ["MATH 19A", "MATH 19B"]])
     examSpent()     is this course only an exam's, with another option of
                     the exam already among the `counted` courses?
+    plannedAgain()  is this course planned though the student has it from an
+                    exam, because that exam counts as another of its courses?
+                    Then it's still to be taken, not done.
 */
 function examChoices() {
   const rows = Object.keys(credit.ap).map(exam => apRow(exam, credit.ap[exam])).filter(Boolean);
@@ -93,12 +96,22 @@ function examSpent(code, counted, choices) {
   // (Also done or planned as a course of its own: then it doesn't need the exam.)
   const ownCourse = taken.has(code) || credit.transfer.includes(code) ||
                     (plan.placed[code] && !["F", "NP"].includes(plan.grades[code]));
-  if (ownCourse) return false;
+  return !ownCourse && examUsed(code, counted, choices);
+}
+
+// Is another option of this course's exam among the `counted` courses?
+function examUsed(code, counted, choices) {
   return choices.some(function (options) {
     if (!options.some(option => option.includes(code))) return false;
     const together = counted.filter(c => options.some(option => option.includes(c))).concat(code);
     return !options.some(option => together.every(c => option.includes(c)));
   });
+}
+
+function plannedAgain(code, counted) {
+  if (!plan.placed[code] || !hasCredit(code) || taken.has(code) || credit.transfer.includes(code) || passedCourse(code)) return false;
+  const byExam = [...(counted.somewhere || [])].filter(c => c !== code && !plan.placed[c] && hasCredit(c));
+  return examUsed(code, byExam, examChoices());
 }
 
 // Exams that got their full name on the chart (`was` is the old one: UCLA's
@@ -153,8 +166,12 @@ function hasAnyCredit() {
     plan.auto     { "MATH 2A": true }    placed by auto-fill, not chosen by
                                          the student; only these are ever
                                          removed automatically
+    plan.added    { "ECON 5": true }     chosen by the student with "add", so
+                                         the site picked the term: Auto-fill
+                                         may move it, but not remove it
 */
 const PLAN_KEY = storageKey("plan");   // campus.js
+const MAX_YEARS = 8;
 
 function emptyPlan() {
   return {
@@ -168,6 +185,7 @@ function emptyPlan() {
     placed: {},
     units: {},
     grades: {},
+    added: {},
   };
 }
 
@@ -180,6 +198,76 @@ function defaultStartYear() {
 }
 
 let plan = loadPlan();
+
+/*
+  A plan the page can show, from a saved plan or a share link. A term this
+  campus doesn't have (Winter at Berkeley) or a year outside the plan breaks
+  every page with that course in it, and the plan is saved, so it would stay
+  broken. So:
+    - a course or elective slot in such a term goes to the nearest one the
+      plan can have, and one with no term at all is dropped;
+    - the plan gets the years and summers its courses are in, so nothing is
+      counted that can't be seen;
+    - the unit limit stays within what the settings allow.
+*/
+function cleanPlan(saved) {
+  const p = Object.assign(emptyPlan(), saved);
+  for (const name of ["placed", "units", "grades", "added"]) {
+    if (!p[name] || typeof p[name] !== "object") p[name] = {};
+  }
+  p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string");
+  p.firstYear = p.firstYear === 3 ? 3 : 1;
+  p.cap = Math.min(30, Math.max(4, Number(p.cap) || defaultTermCap()));
+
+  const seasons = (campusById(CAMPUS) || {}).terms === "Semesters" ? "FSU" : "FWSU";
+  const read = slot => typeof slot === "string" ? /^(-?\d+)-([FWSU])$/.exec(slot) : null;
+  const years = () => Object.values(p.placed).map(slot => read(slot) ? Number(read(slot)[1]) : p.firstYear);
+  // (Graded courses in years 1 and 2 of a transfer plan with no college:
+  // "not at a college" used to leave them there, out of sight.)
+  if (p.firstYear === 3 && !p.college && years().some(year => year === 1 || year === 2)) makeFourYears(p);
+
+  const first = p.college ? 1 : p.firstYear;
+  // (Graded courses before the first year, where turning "transfer student" off
+  // used to put them: the plan starts that much earlier, so they keep their terms.)
+  const early = first - Math.min(first, ...Object.keys(p.placed).filter(code => p.grades[code] && read(p.placed[code]))
+    .map(code => Number(read(p.placed[code])[1])));
+  if (early > 0 && early <= MAX_YEARS) {
+    const later = slot => read(slot) ? Number(read(slot)[1]) + early + "-" + read(slot)[2] : slot;
+    for (const code of Object.keys(p.placed)) p.placed[code] = later(p.placed[code]);
+    p.electives.forEach(e => { e.slot = later(e.slot); });
+    p.startYear -= early;
+    p.years += early;
+  }
+  const last = MAX_YEARS + 2;       // (a transfer plan starts in year 3)
+  const nearest = function (slot, graded) {
+    const term = read(slot);
+    if (!term) return null;
+    const year = Math.max(first, Number(term[1]));
+    // (A transcript can go on past the years shown: transcript.js says so.)
+    return (graded ? year : Math.min(last, year)) + "-" + (seasons.includes(term[2]) ? term[2] : "F");
+  };
+  for (const code of Object.keys(p.placed)) {
+    p.placed[code] = nearest(p.placed[code], p.grades[code]);
+    if (!p.placed[code]) delete p.placed[code];
+  }
+  p.electives.forEach(e => { e.slot = nearest(e.slot); });
+  p.electives = p.electives.filter(e => e.slot);
+
+  const slots = Object.values(p.placed).concat(p.electives.map(e => e.slot));
+  const lastYear = Math.max(p.firstYear + (Math.round(Number(p.years)) || 4) - 1, ...slots.map(slot => Number(read(slot)[1])));
+  p.years = Math.max(1, Math.min(last, lastYear) - p.firstYear + 1);
+  if (slots.some(slot => slot.endsWith("U"))) p.summer = true;
+  return p;
+}
+
+// A transfer plan becomes a four-year one that starts two years earlier, so
+// courses keep their year numbers and their terms.
+function makeFourYears(p) {
+  delete p.college;
+  p.firstYear = 1;
+  p.startYear -= 2;
+  p.years += 2;
+}
 
 // Undo (plan-share.js): the plan as it was saved before each change, newest
 // last, while the page is open (up to 50 changes back).
@@ -201,7 +289,7 @@ function rememberPlan() {
 function loadPlan() {
   try {
     const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
-    if (saved && typeof saved === "object") return Object.assign(emptyPlan(), saved);
+    if (saved && typeof saved === "object") return cleanPlan(saved);
   } catch (error) {
     // Storage unavailable or damaged: start empty.
   }

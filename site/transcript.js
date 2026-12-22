@@ -682,7 +682,7 @@ function replacedByTranscript(rows) {
 }
 
 function removeFromPlan(code) {
-  for (const kept of [plan.placed, plan.grades, plan.units, plan.auto || {}]) delete kept[code];
+  for (const kept of [plan.placed, plan.grades, plan.units, plan.auto || {}, plan.added]) delete kept[code];
 }
 
 // The box is done: nothing from this transcript is left to be read again.
@@ -752,7 +752,7 @@ function applyTranscript() {
       ? { title: node.title, units: node.units, offered: node.offered || [] }
       : { title: r.title, units: String(r.units === null ? 4 : r.units), offered: [] };
   }
-  for (const r of rows) delete (plan.auto || {})[r.code];
+  for (const r of rows) for (const mark of [plan.auto || {}, plan.added]) delete mark[r.code];
   const pastEnd = rows.filter(r => slotIndex(plan.placed[r.code]) < 0).map(r => r.code);
   if (pastEnd.length) more += " The plan shows " + MAX_YEARS + " years, so " + pastEnd.join(", ") + " can't be seen in it.";
   pruneCovered();

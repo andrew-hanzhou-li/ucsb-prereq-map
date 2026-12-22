@@ -66,14 +66,15 @@ function doneDirectly(code) {
   Online twins. Many courses have an online version with "W" in the
   subject: PSTATW 120A for PSTAT 120A, CMPSCW 8 for CMPSC 8, ENGR W 3 for
   ENGR 3. They're the same course, so the map shows one card ("or online
-  PSTATW 120A"), and taking either counts for both.
+  PSTATW 120A"), and taking either counts for both. Davis writes it as a "V"
+  after the number instead: SOC 100V for SOC 100.
     onlineBase("PSTATW 120A") -> "PSTAT 120A"   (null if not a twin)
     onlineTwin("PSTAT 120A")  -> "PSTATW 120A"  (null if it has none)
 */
 let twinOfBase = {};
 
 function onlineBase(code) {
-  const match = String(code).match(/^(.+?)\s?W (\S+)$/);
+  const match = String(code).match(CAMPUS === "ucd" ? /^(\S+) (\S+)V$/ : /^(.+?)\s?W (\S+)$/);
   if (!match) return null;
   const base = match[1] + " " + match[2];
   return nodesById[base] ? base : null;

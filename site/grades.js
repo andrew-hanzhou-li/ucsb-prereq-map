@@ -119,6 +119,7 @@ el.panelBody.addEventListener("change", function (event) {
   if (event.target.value) plan.grades[code] = event.target.value;
   else delete plan.grades[code];
   delete (plan.auto || {})[code];          // graded: definitely the student's
+  delete plan.added[code];
   pruneCovered();
   planChanged();
   if (graph) draw();      // the map's ✓ and "next" marks follow grades too
