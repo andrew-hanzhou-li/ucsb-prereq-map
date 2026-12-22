@@ -273,10 +273,12 @@ function quarterUnits(slotId, except) {
 // app.js); or planned for an earlier quarter (the same one, if concurrent).
 function readyBy(code, index, concurrent) {
   if (isDone(code)) return true;
-  const slot = plan.placed[code];
-  if (!slot || failedCourse(code)) return false;
-  const at = slotIndex(slot);
-  return at >= 0 && (concurrent ? at <= index : at < index);
+  // (Its online twin does as well, as in inPlanOrDone below.)
+  return [code, onlineTwin(code), onlineBase(code)].some(function (c) {
+    if (!c || !plan.placed[c] || failedCourse(c)) return false;
+    const at = slotIndex(plan.placed[c]);
+    return at >= 0 && (concurrent ? at <= index : at < index);
+  });
 }
 
 function inPlanOrDone(code) {

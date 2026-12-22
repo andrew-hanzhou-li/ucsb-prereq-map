@@ -4039,6 +4039,10 @@ def check_plans_davis_online(page):
         got = page.evaluate("""([passed, other]) => { plan.placed[passed] = "1-F"; plan.grades[passed] = "B"; planChanged(); autoFill(true);
           return [other in plan.placed, everyRequirementPlanned()]; }""", [passed, other])
         check("plans: with %s passed, Auto-fill doesn't plan %s (Davis)" % (passed, other), got == [False, True], got)
+    # ARE 100B needs "ECN 001A and 001B, or ECN 001BV": with 001B planned it has both, so it waits for neither.
+    open_empty_plan(page, "ucd", "managerial-economics-minor")
+    got = page.evaluate("() => { autoFill(true); return [plan.placed['ARE 100B'] || null, everyRequirementPlanned()]; }")
+    check("plans: a planned course does for its online version in a prerequisite (Davis ARE 100B)", got[0] is not None and got[1], got)
 
 
 def check_plans_older_slots(page):
