@@ -240,7 +240,7 @@ function raiseList(found, start, i, tried, depth) {
     const most = progressWith(part.node, part.key, found.everywhere);
     if (part.key !== top.key && most.have < most.need) continue;
     if (part.node.type === "all") {
-      const next = raiseTrack(found, start, part, tried, depth);
+      const next = raiseTrack(found, start, i, part, tried, depth);
       if (next && next.have[i] > start.have[i]) return next;
       continue;
     }
@@ -260,17 +260,22 @@ function raiseList(found, start, i, tried, depth) {
   return null;
 }
 
-// A track (or a pair) fills its place only when each of its lists is full. So
-// they are raised one by one, as lists that may not lose a course to another.
-function raiseTrack(found, start, track, tried, depth) {
-  const tops = found.tops.concat(listsInside([[track.key, track.node]]));
+// A track (or a pair) in list number `i` fills its place only when each of its
+// lists is full. So they are raised one by one, as lists that may not lose a
+// course to another. (List `i` itself is worked out only at the end if it has
+// nothing to lose: with a major's three tracks that is most of the work.)
+function raiseTrack(found, start, i, track, tried, depth) {
+  const later = { key: track.key + " its list", node: { type: "text" }, need: 0 };
+  const tops = found.tops.map((top, j) => j === i && start.have[i] === 0 ? later : top).concat(listsInside([[track.key, track.node]]));
   const inside = Object.assign({}, found, { tops: tops });
-  let now = Object.assign({}, start, { have: tops.map((top, i) => i < found.tops.length ? start.have[i] : progressWith(top.node, top.key, start.counted).have) });
-  for (let i = found.tops.length; i < tops.length; i++) {
-    while (now && now.have[i] < tops[i].need) now = canBeRaised(inside, now, i) && raiseList(inside, now, i, tried, depth);
+  let now = Object.assign({}, start, { have: tops.map((top, j) => j < found.tops.length ? start.have[j] : progressWith(top.node, top.key, start.counted).have) });
+  for (let j = found.tops.length; j < tops.length; j++) {
+    while (now && now.have[j] < tops[j].need) now = canBeRaised(inside, now, j) && raiseList(inside, now, j, tried, depth);
     if (!now) return null;
   }
-  return Object.assign({}, now, { have: now.have.slice(0, found.tops.length) });
+  const have = now.have.slice(0, found.tops.length);
+  have[i] = progressWith(found.tops[i].node, found.tops[i].key, now.counted).have;
+  return Object.assign({}, now, { have: have });
 }
 
 function isCountedAt(counted, option) {
