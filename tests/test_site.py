@@ -3242,9 +3242,15 @@ def check_records_failed_course(page):
     got = page.evaluate("[plan.placed['ECON 1'], everyRequirementPlanned(), missingPrereqs('ECON 2'), planEl.message.textContent.includes('Every requirement')]")
     check("records: planned again, it counts, and the course after it isn't flagged", got == ["1-S", True, [], True], got)
 
-    # Passed a course that needs it: it was made up some way (as for a course that was never on the transcript).
+    # Passing a course that needs it doesn't give credit for it (a pass on the transcript would replace the F).
+    # A tick does: it was made up some way the plan can't show.
     page.evaluate("plan.grades['ECON 1'] = 'F'; plan.grades['ECON 2'] = 'B'; planChanged();")
-    check("records: a failed course counts once a course that needs it is passed", page.evaluate("willBeDone('ECON 1') && !failedCourse('ECON 1')"))
+    check("records: a failed course stays failed when a course that needs it is passed",
+          page.evaluate("failedCourse('ECON 1') && !willBeDone('ECON 1') && !everyRequirementPlanned()"))
+    check("records: a course with no grade counts then", page.evaluate("delete plan.grades['ECON 1']; planChanged(); isDone('ECON 1')"))
+    page.evaluate("plan.grades['ECON 1'] = 'F'; taken.add('ECON 1'); saveTaken(); planChanged();")
+    check("records: a failed course that's ticked as taken counts", page.evaluate("willBeDone('ECON 1') && !failedCourse('ECON 1')"))
+    page.evaluate("taken.clear(); saveTaken(); planChanged();")
 
     # General education counts it the same way.
     page.evaluate("async () => { loadGe(); await geData.promise; plan = emptyPlan(); plan.placed['PHIL 1'] = '1-F'; planChanged(); }")
@@ -3347,6 +3353,33 @@ def check_records_one_exam_one_course(page):
           got[0] == 1 and listed > 0, (got, listed))
     page.evaluate(AUTO_FILL)
     check("records exams: Auto-fill plans the other one", page.evaluate("everyRequirementPlanned()"))
+
+    # A course done means its prerequisites are done too. But a score on one exam doesn't stand for the
+    # course that another exam gives: Macroeconomics isn't ECON 1, which Microeconomics gives.
+    done = "codes => codes.map(isDone)"
+    open_empty_plan(page, "ucla", "economics-ba")
+    page.evaluate(set_exams, {"Macroeconomics (taken May 2021 or after)": 5})
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: AP Macroeconomics gives ECON 2 and not ECON 1 (UCLA)", got == [True, False], got)
+    page.evaluate(AUTO_FILL)
+    check("records exams: so Auto-fill plans ECON 1", page.evaluate("Boolean(plan.placed['ECON 1'])"))
+    page.evaluate(set_exams, {"Macroeconomics (taken May 2021 or after)": 5, "Microeconomics (taken May 2021 or after)": 3})
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: a Microeconomics score too low for credit doesn't change that", got == [True, False], got)
+    page.evaluate("taken.add('ECON 2'); saveTaken(); doneChanged();")
+    got = page.evaluate(done, ["ECON 2", "ECON 1"])
+    check("records exams: ECON 2 passed at UCLA still means ECON 1 is done", got == [True, True], got)
+    page.evaluate("taken.clear(); saveTaken(); doneChanged();")
+    open_empty_plan(page, "ucla", "european-languages-and-transcultural-studies-with-french-and-francophone-ba")
+    page.evaluate(set_exams, {"French Language and Culture": 4})
+    got = page.evaluate("Object.keys(nodesById).filter(c => /^FRNCH [1-3]$/.test(c) && !isDone(c))")
+    check("records exams: a language score still covers the courses before it", got == [], got)
+    open_empty_plan(page, "ucsb", "biological-sciences-bs")
+    page.evaluate(set_exams, {"Physics C: Electricity and Magnetism": 5})
+    got = page.evaluate(done, ["PHYS 6B", "PHYS 6A"])
+    page.evaluate(set_exams, {"Physics C: Electricity and Magnetism": 5, "Physics C: Mechanics": 5})
+    got += page.evaluate(done, ["PHYS 6B", "PHYS 6A"])
+    check("records exams: Physics C: E&M gives PHYS 6B, and 6A needs Mechanics (UCSB)", got == [True, False, True, True], got)
 
     # Davis: Calculus BC is 017A, or 021A and 021B. The major needs one of 017A/021A, then one of 017B/021B.
     open_empty_plan(page, "ucd", "mathematical-scientific-computation-bs")

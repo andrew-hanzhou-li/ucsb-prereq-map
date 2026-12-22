@@ -125,6 +125,14 @@ function creditFor(code) {
   return creditCache[code] || null;
 }
 
+// Does the AP chart give `needed` for another exam than the student's own one(s) for `code`?
+function otherExamGives(needed, code) {
+  const giving = c => creditTable.ap.filter(e => e.rows.some(r => r.equivalents.includes(c))).map(e => e.name);
+  const forCode = giving(code).filter(name => credit.ap[name]);
+  const forNeeded = giving(needed);
+  return forNeeded.length > 0 && !forNeeded.some(name => forCode.includes(name));
+}
+
 function hasCredit(code) {
   return Boolean(creditFor(code));
 }
