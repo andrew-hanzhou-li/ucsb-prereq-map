@@ -421,6 +421,17 @@ CORRECTED_RULES = [
     ("mathematics-ba", "HnVLxtGz", "all"),
     ("mathematics-minor", "OVxYNXk2", "all"),
     ("mathematics-for-high-school-teaching-minor", "sCLCUTlu", "all"),
+    # Units, and limits inside a list.
+    ("political-science-ba", "D3Anbiq6", "all: choose 3, units 28 (most 4 units)"),
+    ("computer-science-bs", "uTi3hqSv", "choose 14 (least 7, most 1)"),
+    ("artificial-intelligence-bs", "fojqiY0Q", "choose 9 (most 1)"),
+    ("psychological-brain-sciences-bs", "kZfnMTAk", "units 16 (most 12 units, most 8 units)"),
+    ("actuarial-science-bs", "sq263rXN", "units 8"),
+    ("actuarial-science-bs", "hNCaHO5F", "units 4"),
+    ("communication-ba", "ChtyZ6ug", "units 40 (most 8 units, most 16 units, most 12 units, most 8 units)"),
+    ("electrical-engineering-bs", "GttsdMau", "units 36 (most 4 units, most 1)"),
+    ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
+    ("mechanical-engineering-bs", "uRpwLE1N", "units 9 (most 4 units, most 1)"),
 ]
 
 # Courses a program's notes say don't count.
@@ -431,6 +442,12 @@ RULED_OUT = {
     "applied-mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
     "mathematics-minor": ["MATH 193"],
 }
+
+# Courses that a list lacked though its words allow them: program, rule, one of them.
+ADDED = [
+    ("electrical-engineering-bs", "GttsdMau", "ECE 194C"),
+    ("actuarial-science-bs", "hNCaHO5F", "PSTAT 115"),
+]
 
 
 def in_short(node):
@@ -474,6 +491,8 @@ def test_ucsb_corrections():
     for program, courses in RULED_OUT.items():
         listed = set().union(*[codes(section["requirement"]) for section in read(program)])
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
+    for program, rule_id, course_code in ADDED:
+        check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
 
 
 if __name__ == "__main__":

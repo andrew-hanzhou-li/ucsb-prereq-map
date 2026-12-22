@@ -186,6 +186,179 @@
      "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
     }
    }
+  },
+  "BAPOLS": {
+   "change": {
+    "D3Anbiq6": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "One course from each of three subfields",
+        "items": [{"rule": "tSqD7t0a"}, {"rule": "haXrdnZP"}, {"rule": "n6cZM8G7"}, {"rule": "q5Eh7buk"}]
+       },
+       {
+        "label": "More upper-division Political Science, to 40 units",
+        "type": "units",
+        "units": 28,
+        "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+        "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
+       }
+      ]
+     },
+     "why": "\"40 UD Political Science units are required, with at least one course from at least three different subfields\". The catalog stores one course from each of the four subfields and no units. Three courses (12 units) and 28 more units make the 40. A course counts in one subfield only (\"can only be applied to one subfield\"). \"Up to 4 units of Pol S 192 ... may be applied to the major\"."
+    }
+   }
+  },
+  "BSCMPSC": {
+   "change": {
+    "uTi3hqSv": {
+     "node": {
+      "limits": [{"least": 7, "codes": [{"numbered": "CMPSC 100-199"}]}, {"most": 1, "codes": ["CMPSC 192", "CMPSC 196"]}]
+     },
+     "why": "\"14 courses selected from the following list (at least 7 courses must be CMPSC courses)\" and \"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 14 courses."
+    }
+   }
+  },
+  "mcAVHSCZnQkOVw0EAf1m": {
+   "change": {
+    "fojqiY0Q": {
+     "node": {"limits": [{"most": 1, "codes": ["CMPSC 192", "CMPSC 196"]}]},
+     "why": "\"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 9 courses."
+    }
+   }
+  },
+  "BSPBS": {
+   "change": {
+    "kZfnMTAk": {
+     "node": {
+      "type": "units",
+      "units": 16,
+      "items": [{"courses_of": ["aDP5Vwrm", "u8SJROtt", "i2aFxvTs"]}],
+      "limits": [
+       {"most": 12, "units": true, "codes": [{"courses_of": ["u8SJROtt"]}]},
+       {"most": 8, "units": true, "codes": [{"courses_of": ["i2aFxvTs"]}]}
+      ]
+     },
+     "why": "\"16 additional units chosen from a combination of the following\": \"Up to 16 units\" of PSY 110-195, \"Up to 12 units\" of research or honors and \"Up to 8 units\" of interdisciplinary courses. The catalog stores one course from any of the three."
+    }
+   }
+  },
+  "BSACTSC": {
+   "change": {
+    "sq263rXN": {
+     "node": {"type": "units", "units": 8, "items": [{"courses_of": ["sq263rXN"]}]},
+     "why": "\"8 Units from the any of the following\". The catalog stores one course."
+    },
+    "hNCaHO5F": {
+     "node": {
+      "type": "units",
+      "units": 4,
+      "items": [
+       "PSTAT 100",
+       "PSTAT 115",
+       "PSTAT 122",
+       "PSTAT 123",
+       "PSTAT 132",
+       "PSTAT 133",
+       "PSTAT 134",
+       "PSTAT 135",
+       "PSTAT 140",
+       "PSTAT 194",
+       "PSTAT 194CS",
+       "PSTAT 194FM",
+       "PSTAT 194TR",
+       "PSTAT 197A",
+       "PSTAT 197B",
+       "PSTAT 197C",
+       "PSTAT 199",
+       {"courses_of": ["hNCaHO5F"]}
+      ]
+     },
+     "why": "\"4 units from other PSTAT courses not listed in other Areas, or:\" the courses listed. The list leaves the PSTAT courses out. These are the current ones that no other area lists, without those the section's note rules out (\"PSTAT 109, 182T (or W 182T), 188, 190, 193 will NOT apply to the major\")."
+    }
+   }
+  },
+  "BACOMM": {
+   "change": {
+    "ChtyZ6ug": {
+     "node": {
+      "type": "units",
+      "units": 40,
+      "items": [{"courses_of": ["f8T4amgS", "fdVIE4wJ"]}],
+      "limits": [
+       {"most": 8, "units": true, "codes": [{"courses_of": ["fdVIE4wJ"]}]},
+       {
+        "most": 16,
+        "units": true,
+        "codes": ["COMM 180", "COMM 181A", "COMM 181B", "COMM 194", "COMM 199", "COMM 199RA"]
+       },
+       {"most": 12, "units": true, "codes": ["COMM 194", "COMM 199", "COMM 199RA"]},
+       {"most": 8, "units": true, "codes": [{"numbered": "COMM 175"}]}
+      ]
+     },
+     "why": "The major is 40 units. \"Students may apply up to 8 units from outside the Department of Communication\", \"A maximum of 16 units combined of Communication 180, 181A-B, 194, 199, 199RA\", \"no more than 12 units of 194, 199, 199RA combined\" and \"a maximum of 8 units of senior capstone courses (Comm 175AA-ZZ)\". The catalog stores the outside list as an alternative to the 40 units, so one outside course finished the major."
+    }
+   }
+  },
+  "BSEE": {
+   "add": {
+    "GttsdMau": {
+     "courses": [
+      "ECE 194BB",
+      "ECE 194C",
+      "ECE 194D",
+      "ECE 194E",
+      "ECE 194M",
+      "ECE 194N",
+      "ECE 194P",
+      "ECE 194Q",
+      "ECE 194T",
+      "ECE 194U"
+     ],
+     "why": "The electives note says \"ECE 194AA-ZZ (excluding ECE 194R)\". These are the lettered ECE 194 courses in the current catalog; none is 194R."
+    }
+   },
+   "change": {
+    "GttsdMau": {
+     "node": {
+      "limits": [{"most": 4, "units": true, "codes": ["ECE 192", "ECE 196"]}, {"most": 1, "codes": ["TMP 120", "TMP 122"]}]
+     },
+     "why": "\"ECE 192 or 196 (4 units combined max)\" and \"TMP 120, 122 (1 course max)\"."
+    }
+   }
+  },
+  "BSME": {
+   "change": {
+    "GKROlYLA": {
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One L1 course",
+        "items": ["BIOE 120A", "ME 163", "ME 127", "ME 141A", "ME 166", "ME 152B"]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "One L2 course",
+        "items": ["BIOE 120B", "ME 155A", "ME 129", "ME 141B", "ME 154", "ME 151C"]
+       }
+      ]
+     },
+     "why": "\"Two courses required: Either a group, or 1 course from L1 and 1 course from L2\". Each group is one L1 course and one L2 course, so both ways come to one of each. The catalog stores the groups only."
+    },
+    "uRpwLE1N": {
+     "node": {
+      "limits": [{"most": 4, "units": true, "codes": ["ME 197", "ME 199"]}, {"most": 1, "codes": ["TMP 120", "TMP 122"]}]
+     },
+     "why": "\"Four units maximum from ME 197 and ME 199 combined\" and \"Max of 1 TMP course may be applied\"."
+    }
+   }
   }
  }
 }
