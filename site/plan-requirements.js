@@ -120,12 +120,20 @@ function settled(code) {
   count for American Politics), or is a track the student isn't following.
   Every try is filled again from the start under the same rules (limits, one
   place per course, AP exams), so a mended count is as strict as the first.
+  A search ends after MOST_MOVES tries: two long lists of the same courses,
+  both short (Dance B.F.A.), have thousands of swaps that can't help.
 */
+const MOST_MOVES = 200;
+
 function countProgram(sections, first) {
   const lists = requirementGroups(sections);
+  // (Worked out once: the lists below are filled many times.)
+  const codes = lists.groups.flatMap(g => g.options).flatMap(o => [o].concat(o.with || [])).map(o => o.code);
+  lists.planned = new Set(codes.filter(countsInPlan));
+  lists.sameAs = new Map(codes.map(code => [code, onlineBase(code) || code]));
   // (Only what's done or planned matters from here on: a list can name 300 courses.)
   for (const group of lists.groups) {
-    if (group.kind !== "course") group.options = group.options.filter(option => countsInPlan(option.code));
+    if (group.kind !== "course") group.options = group.options.filter(option => lists.planned.has(option.code));
   }
   const tops = topLists(sections);
   let best = fillGroups(lists, first, []);
@@ -139,6 +147,7 @@ function countProgram(sections, first) {
   for (let raised = true; raised;) {
     raised = false;
     tops.forEach(function (top, i) {
+      found.moves = 0;
       const next = best.have[i] < top.need && raiseList(found, best, i, [], 2);
       if (next) { best = next; raised = true; }
     });
@@ -185,6 +194,7 @@ function raiseList(found, start, i, tried, depth) {
     // (A track that lacks two courses needs both before it fills its place.)
     for (const option of options) {
       if (tried.includes(option.code) || isCountedAt(now.counted, option)) continue;
+      if (found.moves >= MOST_MOVES) return null;
       const next = moveCourse(found, now, option, tried, depth);
       if (!next || has(next) <= has(now)) continue;
       now = next;
@@ -201,11 +211,13 @@ function isCountedAt(counted, option) {
 // Count a course at `option`, and find the list that loses it another one.
 // null if a list would be left with less than it had.
 function moveCourse(found, start, option, tried, depth) {
+  found.moves += 1;
   let next = fillGroups(found.lists, found.first, [option].concat(start.places));
   // (A list that counts the same courses has the same count, so only the others are worked out.)
-  const countedUnder = (counted, key) => Object.keys(counted).filter(k => k === key || k.startsWith(key + ".")).map(k => k + counted[k]).sort().join();
-  next.have = found.tops.map((top, i) => countedUnder(next.counted, top.key) === countedUnder(start.counted, top.key)
-    ? start.have[i] : progressWith(top.node, top.key, next.counted).have);
+  const changed = Object.keys(Object.assign({}, start.counted, next.counted))
+    .filter(key => String(start.counted[key]) !== String(next.counted[key]));
+  next.have = found.tops.map((top, i) => changed.some(key => key === top.key || key.startsWith(top.key + "."))
+    ? progressWith(top.node, top.key, next.counted).have : start.have[i]);
   const loser = () => next.have.findIndex((have, i) => have < start.have[i]);
   while (loser() >= 0) {
     next = depth > 0 && raiseList(found, next, loser(), tried.concat(option.code), depth - 1);
@@ -301,7 +313,7 @@ function fillGroups(lists, first, kept) {
   const choices = examChoices();
   const sameExam = new Set();
   const usedAt = {};      // course -> the places it already counts
-  const same = code => onlineBase(code) || code;     // a course and its online twin are one course
+  const same = code => lists.sameAs.get(code);     // a course and its online twin are one course
   // Two places in different options of one "one of" choice can share a
   // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
   // 20D", and a student takes only one of the two.
@@ -358,7 +370,7 @@ function fillGroups(lists, first, kept) {
     const st = state.get(group);
     if (full(group)) return false;
     const courses = coursesOf(option);
-    if (!courses.every(c => countsInPlan(c.code) && (group.share || free(c.code, c.key, group.outright)))) return false;
+    if (!courses.every(c => lists.planned.has(c.code) && (group.share || free(c.code, c.key, group.outright)))) return false;
     if (option.place && Object.keys(counted).some(key => key.startsWith(option.place + "."))) return false;     // its place is filled
     if (!allowed(group, option)) return false;
     const left = courses.filter(spent);
@@ -414,7 +426,8 @@ function fillGroups(lists, first, kept) {
   const waiting = [];
   const isFirst = option => first.includes(option.code) ? 1 : 0;
   for (const group of groups) {
-    for (const option of group.options.slice().sort((a, b) => isFirst(b) - isFirst(a))) {
+    const options = first.length ? group.options.slice().sort((a, b) => isFirst(b) - isFirst(a)) : group.options;
+    for (const option of options) {
       if (full(group)) break;
       if (waits(option)) waiting.push([group, option]);
       else take(group, option);
