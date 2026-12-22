@@ -3424,6 +3424,7 @@ def check_plans(p):
     check_plans_count_tries(page)
     check_plans_early_years(page)
     check_plans_lab_marks(page)
+    check_plans_added(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3949,6 +3950,31 @@ def check_plans_lab_marks(page):
     got = page.evaluate("""() => { moveTo("BIO 108", "2-S"); moveTo("BIOE 108", "2-S"); autoFill(true);
       return [Object.keys(plan.placed).filter(code => !plan.auto[code]).sort(), missingPrereqs("BIO 012L")]; }""")
     check("plans: Auto-fill marks the lab it places with a lecture as its own (Merced Bioengineering)", got == [["BIO 108", "BIOE 108"], []], got)
+
+
+def check_plans_added(page):
+    """A course chosen with "add" has a term the site picked, so Auto-fill may
+    move it after its prerequisites, until the student picks a term or gives a grade."""
+    chosen = ["PSTAT 183", "PSTAT 174", "PSTATW 160A"]
+    fill = """(codes) => { autoFill(true); return [codes.filter(c => plan.placed[c] && missingPrereqs(c).length), codes.filter(c => plan.placed[c] && !(plan.auto || {})[c])]; }"""
+    open_empty_plan(page, "ucsb", "actuarial-science-bs")
+    page.evaluate("codes => codes.forEach(addCourse)", chosen)
+    saved = page.evaluate("[localStorage.getItem(PLAN_KEY), packPlan()]")
+    got = page.evaluate(fill, chosen)
+    check("plans: Auto-fill puts added courses after their prerequisites, and they stay the student's", got == [[], chosen], got)
+
+    got = page.evaluate("async saved => { plan = cleanPlan(JSON.parse(saved)); planChanged(); return (%s)(%s); }" % (fill, chosen), saved[0])
+    check("plans: also after the plan was saved and opened again", got == [[], chosen], got)
+    got = page.evaluate("async link => { plan = emptyPlan(); planChanged(); await openPlan(link); return (%s)(%s); }" % (fill, chosen), saved[1])
+    check("plans: and in a plan opened from a link", got == [[], chosen], got)
+    got = page.evaluate("""codes => { clearPlan(); codes.forEach(addCourse); clearPlan(); undoPlan(); return (%s)(codes); }""" % fill, chosen)
+    check("plans: and after Undo", got == [[], chosen], got)
+
+    got = page.evaluate("""() => { clearPlan(); addCourse("PSTAT 174"); moveTo("PSTAT 174", "1-W"); addCourse("PSTAT 183");
+      plan.grades["PSTAT 183"] = "IP"; const own = Object.assign({}, plan.placed); autoFill(true); return [own, plan.placed["PSTAT 174"], plan.placed["PSTAT 183"]]; }""")
+    check("plans: but one moved to a term or in progress stays there", got[1:] == ["1-W", got[0]["PSTAT 183"]], got)
+    got = page.evaluate("""() => { plan = cleanPlan({ firstYear: 1, years: 4, placed: { "PSTAT 174": "1-F" } }); planChanged(); autoFill(true); return plan.placed["PSTAT 174"]; }""")
+    check("plans: and so does a course of a plan saved before there was such a mark", got == "1-F", got)
 
 
 def check_claude_chat(p):

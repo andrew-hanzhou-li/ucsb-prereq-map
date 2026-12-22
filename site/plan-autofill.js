@@ -18,6 +18,7 @@ function addCourse(code) {
     return;
   }
   const slot = placeCourse(code);
+  if (slot) plan.added[code] = true;
   if (slot) say(code + " goes in " + slotName(slot) + ".");
   else if (!plan.summer && offeredList(code).every(q => q === "Summer")) {
     say(code + " is only offered in summer. Turn on summer " + TERM_WORD + "s to plan it.");
@@ -772,11 +773,11 @@ function repairOrder() {
     let moved = false;
     for (const code of Object.keys(plan.placed)) {
       if (isDone(code) || !missingPrereqs(code).length) continue;
-      // (A course with a grade, one in progress and one the student placed stay
+      // (A course with a grade, one in progress and one the student put in a term stay
       // where they are, with their "needs" mark: the student may have AP credit
       // or a placement score the plan doesn't know.)
       const own = !(plan.auto || {})[code];
-      if (plan.grades[code] || (own && !placingAgain.has(code))) continue;
+      if (plan.grades[code] || (own && !placingAgain.has(code) && !plan.added[code])) continue;
       const before = plan.placed[code];
       delete plan.placed[code];
       if (!placeCourse(code)) plan.placed[code] = before;
@@ -928,6 +929,7 @@ function moveSelected(step) {
   else {
     plan.placed[planSelected] = target;
     delete (plan.auto || {})[planSelected];     // (the student's choice now, as in moveTo)
+    delete plan.added[planSelected];
   }
   planChanged();
 }
@@ -938,6 +940,7 @@ function moveTo(id, slotId) {
   else {
     plan.placed[id] = slotId;
     delete (plan.auto || {})[id];          // moved by hand: the student's choice now
+    delete plan.added[id];
     const info = courseInfo(id);
     plan.info = plan.info || {};
     plan.info[id] = { title: info.title, units: info.units, offered: info.offered };
@@ -950,6 +953,7 @@ function removeSelected() {
     plan.electives = plan.electives.filter(e => e.id !== planSelected);
   } else {
     delete plan.placed[planSelected];
+    delete plan.added[planSelected];
   }
   planSelected = null;
   planChanged();

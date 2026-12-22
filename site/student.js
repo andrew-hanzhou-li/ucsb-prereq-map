@@ -158,6 +158,9 @@ function hasAnyCredit() {
     plan.auto     { "MATH 2A": true }    placed by auto-fill, not chosen by
                                          the student; only these are ever
                                          removed automatically
+    plan.added    { "ECON 5": true }     chosen by the student with "add", so
+                                         the site picked the term: Auto-fill
+                                         may move it, but not remove it
 */
 const PLAN_KEY = storageKey("plan");   // campus.js
 const MAX_YEARS = 8;
@@ -174,6 +177,7 @@ function emptyPlan() {
     placed: {},
     units: {},
     grades: {},
+    added: {},
   };
 }
 
@@ -200,7 +204,7 @@ let plan = loadPlan();
 */
 function cleanPlan(saved) {
   const p = Object.assign(emptyPlan(), saved);
-  for (const name of ["placed", "units", "grades"]) {
+  for (const name of ["placed", "units", "grades", "added"]) {
     if (!p[name] || typeof p[name] !== "object") p[name] = {};
   }
   p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string");

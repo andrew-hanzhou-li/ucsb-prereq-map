@@ -40,6 +40,7 @@ function planData() {
     g: plan.ge && (plan.ge.system || plan.ge.off) ? [plan.ge.system || "", plan.ge.off ? 1 : 0] : undefined,
     p: plan.placed, v: plan.units, e: (plan.electives || []).map(slotData),
     i: Object.keys(info).length ? info : undefined,
+    a: Object.keys(plan.added).length ? Object.keys(plan.added) : undefined,
   };
 }
 
@@ -115,6 +116,7 @@ function planFromData(data) {
     placed: placed,
     units: units,
     info: info,
+    added: Object.fromEntries((Array.isArray(data.a) ? data.a : []).filter(code => placed[code]).map(code => [code, true])),
     // (A third entry is a repeated course: [key, slot, "MUS A 42"]. Then the
     // slot's program and the position inside it, slotKey.)
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
