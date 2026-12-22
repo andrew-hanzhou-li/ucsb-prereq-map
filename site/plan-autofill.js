@@ -13,7 +13,7 @@
 // ===========================================================================
 
 function addCourse(code) {
-  if (isDone(code)) {
+  if (isDone(code) && !stillToTake(code)) {
     say(code + " is already done (taken or credit).");
     return;
   }
@@ -147,6 +147,18 @@ function fillPlan(quiet) {
     }));
     if (set.required) chosen.forEach(code => needed.add(code));
   }
+  // An AP exam counts as one of its courses: Irvine's World History is HISTORY
+  // 21B or 21C, so a program that needs both needs the second one taken.
+  const byName = new Set(graph.nodes.filter(n => n.role === "required").map(n => n.id)
+    .concat(sets.filter(set => set.required).flatMap(set => choices.get(set))));
+  const counted = [];
+  const besideExam = new Set();
+  for (const code of new Set(graph.major.sections.flatMap(s => coursesInRequirement(s.requirement)))) {
+    if (!byName.has(code)) continue;
+    if (!examSpent(code, counted, examChoices())) counted.push(code);
+    else if (stillToTake(code)) besideExam.add(code);
+  }
+  besideExam.forEach(code => needed.add(code));
   // An outside course is kept only if a course still wanted needs it: MATH 32B
   // was added for the Physics 1 series, but with the Physics 5 series chosen
   // instead nothing needs it.
@@ -163,7 +175,7 @@ function fillPlan(quiet) {
     }
   }
   const list = prerequisiteOrder(Array.from(reached)
-    .filter(code => !inPlanOrDone(code) && nodesById[code] && nodesById[code].status === "active"));
+    .filter(code => (!inPlanOrDone(code) || besideExam.has(code)) && nodesById[code] && nodesById[code].status === "active"));
   let placed = 0;
   plan.auto = plan.auto || {};
   for (const code of list) {
@@ -176,6 +188,8 @@ function fillPlan(quiet) {
 
   // Elective slots, for lists of courses still short.
   let slots = 0;
+  let lastResort = false;      // (then also a course whose exam counts as another one: stillToTake)
+  const there = code => inPlanOrDone(code) && !(lastResort && stillToTake(code));
   const fillLists = () => graph.major.sections.forEach(function (section, i) {
     (function visit(node, key, insideChoice) {
       if (!node.items || node.optional) return;
@@ -256,7 +270,7 @@ function fillPlan(quiet) {
       // Where slots don't fit (a short "one of", or a list in "Preparation
       // for the major", which belongs in the first years), pick courses.
       if (leafList) {
-        placed += pickCourses(node, key);
+        placed += pickCourses(node, key, there);
         slots += repeatSlots(node, key);
         return;
       }
@@ -264,7 +278,7 @@ function fillPlan(quiet) {
       // five): the map calls them electives, so they're placed here.
       if (node.type === "all" && insideChoice) {
         for (const item of node.items) {
-          if (item.type !== "course" || !item.code || inPlanOrDone(item.code)) continue;
+          if (item.type !== "course" || !item.code || there(item.code)) continue;
           if (nodesById[item.code] && nodesById[item.code].status === "active" && placeCourse(item.code)) {
             plan.auto[item.code] = true;
             placed += 1;
@@ -284,6 +298,10 @@ function fillPlan(quiet) {
     const before = placed + slots;
     fillLists();
     if (placed + slots === before || everyRequirementPlanned()) break;
+  }
+  if (allocateCourses().toTake.size && !everyRequirementPlanned()) {
+    lastResort = true;
+    fillLists();
   }
   // Courses placed for a list (DESMA 28 from a "choose" list) bring the
   // prerequisites they need (DESMA 25), a few rounds deep.
@@ -469,14 +487,15 @@ function repeatSlots(node, key) {
       doesn't grow a chain of courses just for this);
     - then the catalog's order.
   An option that is a short sequence ("ECE 152A + 152B") is placed whole.
-  Returns how many courses were placed.
+  Returns how many courses were placed. `there(code)`: is this course done or
+  planned, so nothing to place?
 */
 // A "one of" over plain courses ("BCH 110A or BCH 110HA").
 function oneOfCourses(node) {
   return node.type === "choose" && node.count === 1 && node.items.every(c => c.type === "course");
 }
 
-function pickCourses(node, key) {
+function pickCourses(node, key, there) {
   // Each course is an option; so is each course of a "one of" inside the
   // list; a group ("all of") is one option, taken whole.
   const options = node.items.flatMap(function (item) {
@@ -501,7 +520,7 @@ function pickCourses(node, key) {
     return n + 1;
   }, 0);
   const ranked = usable.slice().sort((a, b) =>
-    (b.every(inPlanOrDone) - a.every(inPlanOrDone)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+    (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
   // How many courses count inside this list. ("Choose three, at least 12
   // units": the first course doesn't raise the count of places filled, but
   // it does count here.)
@@ -513,9 +532,9 @@ function pickCourses(node, key) {
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
-    if (option.every(inPlanOrDone)) continue;
+    if (option.every(there)) continue;
     const countedBefore = node.min_units ? countedHere() : 0;
-    const added = prerequisiteOrder(option.filter(code => !inPlanOrDone(code))).filter(code => placeCourse(code));
+    const added = prerequisiteOrder(option.filter(code => !there(code))).filter(code => placeCourse(code));
     added.forEach(code => { plan.auto[code] = true; });
     placed += added.length;
     // A variable-unit course in a list of units ("3 units of internship")

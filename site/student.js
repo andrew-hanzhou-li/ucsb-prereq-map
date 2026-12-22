@@ -83,6 +83,9 @@ function creditSources() {
                     ([["MATH 11A", "MATH 11B"], ["MATH 19A", "MATH 19B"]])
     examSpent()     is this course only an exam's, with another option of
                     the exam already among the `counted` courses?
+    plannedAgain()  is this course planned though the student has it from an
+                    exam, because that exam counts as another of its courses?
+                    Then it's still to be taken, not done.
 */
 function examChoices() {
   const rows = Object.keys(credit.ap).map(exam => apRow(exam, credit.ap[exam])).filter(Boolean);
@@ -93,12 +96,22 @@ function examSpent(code, counted, choices) {
   // (Also done or planned as a course of its own: then it doesn't need the exam.)
   const ownCourse = taken.has(code) || credit.transfer.includes(code) ||
                     (plan.placed[code] && !["F", "NP"].includes(plan.grades[code]));
-  if (ownCourse) return false;
+  return !ownCourse && examUsed(code, counted, choices);
+}
+
+// Is another option of this course's exam among the `counted` courses?
+function examUsed(code, counted, choices) {
   return choices.some(function (options) {
     if (!options.some(option => option.includes(code))) return false;
     const together = counted.filter(c => options.some(option => option.includes(c))).concat(code);
     return !options.some(option => together.every(c => option.includes(c)));
   });
+}
+
+function plannedAgain(code, counted) {
+  if (!plan.placed[code] || !hasCredit(code) || taken.has(code) || credit.transfer.includes(code) || passedCourse(code)) return false;
+  const byExam = [...(counted.somewhere || [])].filter(c => c !== code && !plan.placed[c] && hasCredit(c));
+  return examUsed(code, byExam, examChoices());
 }
 
 // Exams that got their full name on the chart (`was` is the old one: UCLA's

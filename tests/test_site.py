@@ -3416,6 +3416,7 @@ def check_plans(p):
     check_plans_links(page)
     check_plans_retired_taken(page)
     check_plans_unit_cap(page)
+    check_plans_exam_counts_once(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3735,6 +3736,67 @@ def check_plans_unit_cap(page):
               Object.keys(plan.placed).filter(c => missingPrereqs(c).length)]; }""")
     check("plans: Auto-fill keeps every quarter within the unit limit (UCLA Film and Television)", got[0] == [] and got[1], got)
 
+
+
+def check_plans_exam_counts_once(page):
+    """An AP exam that is "HISTORY 21B or 21C" counts as one of them, so a
+    program that needs both still needs the other one taken: it can be planned."""
+    open_empty_plan(page, "uci", "global-cultures-b-a")
+    page.evaluate("() => { credit.ap['World History'] = 5; saveCredit(); creditUpdated(); }")
+    show_requirements(page)
+    code = page.evaluate("['HISTORY 21B', 'HISTORY 21C'].find(c => allocateCourses().sameExam.has(c))")
+    row = page.evaluate("""code => { document.querySelectorAll('#plan-reqs details').forEach(d => { d.open = true; });
+      const li = document.querySelector('#plan-reqs [data-plan-show="' + code + '"]').closest('li');
+      return [li.innerText, Boolean(li.querySelector('[data-plan-add]'))]; }""", code)
+    check("plans: a course whose AP exam counts as another one can be added from its row",
+          "same AP exam: counted once" in row[0] and row[1], row)
+    page.evaluate("code => showPlanCourse(code)", code)
+    can_add = page.query_selector('#panel [data-plan-add="%s"]' % code) is not None
+    if can_add:
+        page.click('#panel [data-plan-add="%s"]' % code)
+    check("plans: and from its panel", can_add and page.evaluate("code => Boolean(plan.placed[code])", code),
+          page.inner_text("#panel")[:200])
+    got = page.evaluate("""code => { const need = graph.major.sections.map((s, i) => i).find(i => coursesInRequirement(graph.major.sections[i].requirement).includes(code));
+      const row = document.querySelector('#plan-reqs [data-plan-show="' + code + '"]').closest('li').innerText;
+      const last = planSlots().slice(-1)[0].id;
+      if (plan.placed[code]) moveTo(code, last);
+      return [allocateCourses().somewhere.has(code), /credit/.test(row), plan.placed[code] === last, isDone(code)]; }""", code)
+    check("plans: planned, it counts, its row shows the term, it can be moved, and prerequisites still call it done",
+          got == [True, False, True, True], got)
+
+    # Auto-fill plans it, once, and it stays when the credit is looked at again.
+    page.evaluate("() => { plan = emptyPlan(); planChanged(); autoFill(true); }")
+    got = page.evaluate("code => [everyRequirementPlanned(), Boolean(plan.placed[code]), Object.keys(plan.placed).filter(c => missingPrereqs(c).length)]", code)
+    check("plans: Auto-fill plans it, and every requirement is planned (Irvine Global Cultures)", got == [True, True, []], got)
+    words = page.evaluate("""() => withAllocation(() => graph.major.sections.map((s, i) => progress(s.requirement, "s" + i))
+      .filter(p => p.need && p.have >= p.need && p.done >= p.need).length)""")
+    check("plans: a requirement with a course still to take reads planned, not done", words == 0, words)
+    before = page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])")
+    page.evaluate("autoFill(true)")
+    check("plans: a second Auto-fill changes nothing", page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])") == before)
+    removed = page.evaluate("pruneCovered()")
+    check("plans: and it isn't taken out as covered by credit",
+          removed == 0 and page.evaluate("() => JSON.stringify([plan.placed, plan.electives.length])") == before, removed)
+
+    # Planned before the exam was entered: one of the two comes out, not both.
+    got = page.evaluate("""() => { credit.ap = {}; saveCredit(); creditUpdated(); plan = emptyPlan(); planChanged(); autoFill(true);
+      const had = ['HISTORY 21B', 'HISTORY 21C'].filter(c => plan.placed[c]).length;
+      credit.ap['World History'] = 5; saveCredit(); creditUpdated();
+      return [had, ['HISTORY 21B', 'HISTORY 21C'].filter(c => plan.placed[c]).length, everyRequirementPlanned()]; }""")
+    check("plans: an exam entered later takes out one of its two courses", got == [2, 1, True], got)
+
+    # "One of two series" of three courses, with an exam in each.
+    open_empty_plan(page, "uci", "history-b-a-specialization-in-history-for-future-teachers")
+    got = page.evaluate("""() => { credit.ap = { 'World History': 5, 'United States History': 5 }; saveCredit(); creditUpdated();
+      autoFill(true); return [everyRequirementPlanned(), Object.keys(plan.placed).filter(c => /^HISTORY (21|40)[ABC]$/.test(c)).sort()]; }""")
+    check("plans: with an exam in each of two series, Auto-fill completes one series (Irvine History)",
+          got[0] and len(got[1]) == 2 and len({c[:-1] for c in got[1]}) == 1, got)
+
+    # An exam that is a required course or an elective covers the required one: nothing to take again.
+    open_empty_plan(page, "ucsd", "electrical-engineering-bs-power-engineering")
+    got = page.evaluate("""() => { credit.ap = { 'Physics C: Mechanics': 5 }; saveCredit(); creditUpdated();
+      autoFill(true); return [everyRequirementPlanned(), Boolean(plan.placed['PHYS 2A']), pruneCovered()]; }""")
+    check("plans: Auto-fill doesn't plan a required course the exam covers (San Diego Electrical Engineering)", got == [True, False, 0], got)
 
 
 def check_claude_chat(p):

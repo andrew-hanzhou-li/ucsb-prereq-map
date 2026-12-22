@@ -42,6 +42,7 @@
   toward both majors.
   An AP exam that counts as one of several courses counts once too: when
   MATH 2A counts, the same exam's MATH 3A doesn't (examSpent, student.js).
+  A requirement that needs both still needs MATH 3A taken (stillToTake).
   The result maps a course's place in the tree ("s1.3.0") to true, and a
   units list's place to the courses it took.
 */
@@ -85,13 +86,30 @@ function allocateWith(first) {
   Object.defineProperty(counted, "somewhere", { value: somewhere });   // every course counted anywhere
   const sameExam = new Set();
   Object.defineProperty(counted, "sameExam", { value: sameExam });   // left out: another course of its AP exam counts
+  const toTake = new Set();
+  Object.defineProperty(counted, "toTake", { value: toTake });       // of those, the ones their program counts nowhere
   for (const sections of Object.values(sectionsByProgram)) {
     const result = countProgram(sections, first);
     Object.assign(counted, result.counted);
     result.somewhere.forEach(code => somewhere.add(code));
-    result.sameExam.forEach(code => sameExam.add(code));
+    result.sameExam.forEach(code => {
+      sameExam.add(code);
+      if (!result.somewhere.has(code) && !plan.placed[code]) toTake.add(code);
+    });
   }
   return counted;
+}
+
+// A course the student has only from an AP exam that already counts as another
+// course: prerequisites call it done, but a requirement that needs both still
+// needs this one taken, so it can be planned.
+function stillToTake(code) {
+  return allocateCourses().toTake.has(code);
+}
+
+// Nothing left to plan for this course?
+function settled(code) {
+  return inPlanOrDone(code) && !stillToTake(code);
 }
 
 /*
@@ -511,12 +529,14 @@ function progress(node, key) {
 function progressWith(node, key, counted) {
   // "have" counts done or planned; "done" counts only done (taken, credit,
   // passed), so the wording can say which.
+  // (Nor is a course done that is planned beside its exam.)
+  const finished = code => isDone(code) && !plannedAgain(code, counted);
   // (An optional group, such as an honors program, is shown but not counted.)
   if (node.optional) return { have: 0, done: 0, need: 0 };
   if (node.type === "course") {
     if (!node.code) return { have: 0, done: 0, need: 1 };
     const counts = counted[key] === true;
-    return { have: counts && countsInPlan(node.code) ? 1 : 0, done: counts && isDone(node.code) ? 1 : 0, need: 1 };
+    return { have: counts && countsInPlan(node.code) ? 1 : 0, done: counts && finished(node.code) ? 1 : 0, need: 1 };
   }
   if (node.type === "text") return { have: 0, done: 0, need: 0 };
   const kept = withoutTwins(node.items);
@@ -534,7 +554,7 @@ function progressWith(node, key, counted) {
     for (const code of counted[key] || []) {
       const amount = cappedUnits(node.limits, code, before);
       units += amount;
-      if (isDone(code)) done += amount;
+      if (finished(code)) done += amount;
       before.push(code);
     }
     // ("At least 8 units must be upper-division EC ENGR": what's missing of it
@@ -561,11 +581,11 @@ function progressWith(node, key, counted) {
   const unitsShort = function (which) {
     if (!node.min_units) return 0;
     const units = totalUnits(filledPlaces(node, key, counted).flatMap(place => place.codes).filter(which)) +
-                  (which === isDone ? 0 : keySlots.reduce((sum, e) => sum + slotUnits(e), 0));
+                  (which === finished ? 0 : keySlots.reduce((sum, e) => sum + slotUnits(e), 0));
     return Math.max(0, Math.ceil((node.min_units - units) / 4));
   };
   const cap = which => node.count - Math.max(short, unitsShort(which));
-  return { have: Math.min(cap(countsInPlan), complete), done: Math.min(cap(isDone), completeDone), need: node.count };
+  return { have: Math.min(cap(countsInPlan), complete), done: Math.min(cap(finished), completeDone), need: node.count };
 }
 
 // Every course named anywhere inside a requirement.
@@ -608,7 +628,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
     const inUnitsAbove = parts.some((_, i) => i > 0 && activeAllocation &&
       (activeAllocation[parts.slice(0, i).join(".")] || []).includes?.(node.code));
     const elsewhere = activeAllocation && !activeAllocation[key] && !inUnitsAbove &&
-                      activeAllocation.somewhere.has(node.code);
+                      activeAllocation.somewhere.has(node.code) && !stillToTake(node.code);
     const sameExam = activeAllocation && !activeAllocation[key] && !inUnitsAbove && activeAllocation.sameExam.has(node.code);
     return "<li>" + requirementCourse(node.code) +
            (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>'
@@ -703,15 +723,16 @@ function slotsAllowed(sectionName) {
 
 function requirementCourse(code) {
   const info = courseInfo(code);
-  let state = '<button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add</button>';
+  const add = '<button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add</button>';
+  let state = add;
   // (A retired course can't be planned; a student who took it marks it taken.)
   if (isRetired(code) && !isDone(code)) {
     state = '<span class="req-retired">retired</span> <button type="button" class="text-button" data-plan-taken="' +
             escapeHtml(code) + '">I took it</button>';
   }
-  if (isDone(code)) {
+  if (isDone(code) && !plannedAgain(code, activeAllocation || allocateCourses())) {
     state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>" +
-            (isRetired(code) ? ' <span class="req-retired">retired</span>' : "");
+            (isRetired(code) ? ' <span class="req-retired">retired</span>' : stillToTake(code) ? " " + add : "");
   } else if (plan.placed[code]) {
     state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>" +
             (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "") +

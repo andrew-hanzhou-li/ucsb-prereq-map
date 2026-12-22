@@ -147,6 +147,9 @@ function showPlanCourse(code) {
 
   if (isDone(code)) {
     html += '<p class="credit-note">✓ ' + (creditFor(code) ? "You have credit for this: " + escapeHtml(creditFor(code)) : "Marked as taken") + ".</p>";
+    if (stillToTake(code) || plannedAgain(code, allocateCourses())) {
+      html += "<p>That exam already counts as another course, so this one counts too only if you take it.</p>";
+    }
   }
   if (failedCourse(code)) html += failedNote(code);      // grades.js
   if (plan.placed[code]) {
@@ -169,7 +172,7 @@ function showPlanCourse(code) {
   } else if (isRetired(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
             (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
-  } else if (!isDone(code)) {
+  } else if (!settled(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-add="' + escapeHtml(code) + '">add to plan</button></p>';
   }
   html += "<p>" + catalogLinkFor(code, info.url, (nodesById[code] || {}).last_catalog) + "</p>";
@@ -199,7 +202,7 @@ function showElectiveSlot(id) {
     html += "<p>Another " + TERM_WORD + " of " + escapeHtml(slot.repeat) + ": " + escapeHtml(electiveLabel(key)) +
             " asks for it more than once.</p>";
   } else if (node && node.items) {
-    const options = node.items.filter(i => i.type === "course" && i.code && !inPlanOrDone(i.code) &&
+    const options = node.items.filter(i => i.type === "course" && i.code && !settled(i.code) &&
                                            (nodesById[i.code] || {}).status !== "inactive");
     html += "<p>Choose the course for this slot:</p><ul class=\"pick-list\">" + options.map(i =>
       '<li><button type="button" class="text-button" data-plan-fill="' + escapeHtml(i.code) + '">' + escapeHtml(i.code) +
@@ -329,19 +332,28 @@ function planChanged() {
   After credit, grades or a transcript change what's done: take out the
   courses auto-fill placed that are now done, or no longer needed (CMPSC 8
   once CMPSC 16 is passed). Courses the student chose, moved or graded
-  stay. Returns how many were removed.
+  stay, and so does one a requirement is short without: its exam counts as
+  another course (stillToTake). Returns how many were removed.
 */
 function pruneCovered() {
   if (!graph) return 0;
   doneChanged();
   const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  const met = () => graph.major.sections.reduce((sum, s, i) => sum + progress(s.requirement, "s" + i).have, 0);
   let removed = 0;
   for (const code of Object.keys(plan.placed)) {
     if (!(plan.auto || {})[code] || plan.grades[code]) continue;
     const node = nodesById[code];
     const unneeded = node && !node.in_major && !needed.has(code);
     if (isDone(code) || unneeded) {
+      const all = plan.placed;
+      const before = met();
+      plan.placed = Object.assign({}, all);
       delete plan.placed[code];
+      if (met() < before) {
+        plan.placed = all;
+        continue;
+      }
       delete plan.auto[code];
       removed += 1;
     }
