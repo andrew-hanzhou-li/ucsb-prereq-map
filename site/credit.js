@@ -22,6 +22,7 @@ const creditEl = {
   input: document.getElementById("transfer-input"),
   options: document.getElementById("transfer-options"),
   add: document.getElementById("transfer-add"),
+  status: document.getElementById("transfer-status"),
   chosen: document.getElementById("transfer-chosen"),
   source: document.getElementById("ap-source"),
 };
@@ -29,8 +30,17 @@ const creditEl = {
 function openCreditBox() {
   try { localStorage.setItem("stepwise.creditSeen", "yes"); } catch (e) { /* the box still opens */ }
   creditEl.filter.value = "";      // each time, the whole list
+  creditEl.status.textContent = "";
   fillCreditBox();
   creditEl.box.showModal();
+  // Codes saved before they were matched to the catalog's spelling
+  // ("MAT 21A", Davis's MAT 021A) counted for nothing.
+  loadTranscriptCodes().then(function () {
+    const matched = Array.from(new Set(credit.transfer.map(catalogCode)));
+    if (matched.join() === credit.transfer.join()) return;
+    credit.transfer = matched;
+    creditUpdated();
+  });
 }
 
 function fillCreditBox() {
@@ -146,10 +156,25 @@ creditEl.suggest.addEventListener("change", function (event) {
   creditUpdated();
 });
 
-// Add any UCSB course by its code ("cmpsc 40" works too).
-function addTransfer() {
-  const code = creditEl.input.value.trim().toUpperCase().replace(/\s+/g, " ");
-  if (!/^[A-Z][A-Z &]* \d+[A-Z]*$/.test(code)) return;
+/*
+  Add any course of this campus by its code ("cmpsc 40" works too), in the
+  catalog's spelling: "MAT 21A" is Davis's MAT 021A (transcript.js has the
+  list of codes). The list holds the courses some program here uses, not
+  the whole catalog, so a code it doesn't have is added, but said to be
+  unknown: it may be a typing mistake.
+*/
+async function addTransfer() {
+  const typed = creditEl.input.value.trim().toUpperCase().replace(/\s+/g, " ");
+  if (!typed) return;
+  await loadTranscriptCodes();
+  const code = catalogCode(typed);
+  const known = transcriptCodes.has(code) || Boolean(nodesById[code] || geCourseInfo(code));
+  if (!known && !/^[A-Z][A-Z &\/-]* [A-Z]{0,2}\d+[A-Z]*$/.test(code)) {
+    creditEl.status.textContent = "“" + typed + "” isn't a course code. Write it like this: " + campusDetails().exampleCourse + ".";
+    return;
+  }
+  creditEl.status.textContent = known || !transcriptCodes.size ? ""
+    : "Added, but no program here uses " + code + ", so it may count toward nothing. Check the spelling.";
   if (!credit.transfer.includes(code)) credit.transfer.push(code);
   creditEl.input.value = "";
   creditUpdated();

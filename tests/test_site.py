@@ -2809,6 +2809,9 @@ def check_student_records(p):
     browser = p.chromium.launch()
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_records_transcript(page)
+    check_records_credit_box(page)
+    check_records_college_years(page)
+    check_records_two_tabs(browser)
     check("records: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -2898,6 +2901,91 @@ TOPICS IN 20TH-CENTURY LITERATURE  ENGLISH  102D  4.0  A  16.0""", apply=False)
     got = page.evaluate("transcriptRows.map(r => r.code)")
     check("records: a file chosen after pasting text is the one read", got == ["MATH 3B"], got)
     page.keyboard.press("Escape")
+
+
+def check_records_credit_box(page):
+    """"Another ... course" in the Credit box: any code of the campus, in the catalog's spelling."""
+    def add(code):
+        page.fill("#transfer-input", code)
+        page.click("#transfer-add")
+        page.wait_for_timeout(100)
+        return page.evaluate("[credit.transfer, document.getElementById('transfer-status').textContent]")
+
+    for campus, stem, typed, code in [("ucd", "computer-science-bs", "mat 21a", "MAT 021A"), ("ucr", "computer-science-b-s", "MATH 9A", "MATH 009A"),
+                                      ("ucm", "computer-science-and-engineering-b-s", "MATH 21", "MATH 021"),
+                                      ("ucla", "computer-science-bs", "COM SCI M51A", "COM SCI M51A"),
+                                      ("ucb", "computer-science-ba", "DATA C8", "DATA C8"), ("uci", "computer-science-b-s", "I&C SCI H32", "I&C SCI H32")]:
+        open_empty_plan(page, campus, stem)
+        page.evaluate("async () => { openCreditBox(); await loadTranscriptCodes(); }")
+        got = add(typed)
+        check("records %s: '%s' in the Credit box is credit for %s" % (campus, typed, code),
+              got == [[code], ""] and page.evaluate("c => isDone(c)", code), got)
+    got = add("I&C SCI 9999")
+    check("records: a code no program uses is added, and the box says it's unknown",
+          "I&C SCI 9999" in got[0] and "I&C SCI 9999" in got[1], got)
+    got = add("calculus")
+    check("records: text that isn't a course code is refused, and the box says so",
+          "CALCULUS" not in got[0] and "isn't a course code" in got[1], got)
+    page.keyboard.press("Escape")
+
+    # Credit saved before codes were matched to the catalog is matched when the box opens.
+    open_empty_plan(page, "ucd", "computer-science-bs")
+    page.evaluate("async () => { credit.transfer = ['MAT 21A', 'MAT 021A']; creditChanged(); openCreditBox(); await loadTranscriptCodes(); }")
+    page.wait_for_timeout(100)
+    got = page.evaluate("credit.transfer")
+    check("records: credit saved as 'MAT 21A' becomes MAT 021A", got == ["MAT 021A"], got)
+    page.keyboard.press("Escape")
+
+
+def check_records_college_years(page):
+    """Community college years: the calendar, the GPA, and the units a graded course was taken for."""
+    open_empty_plan(page, "ucsb", "economics-ba")
+    page.evaluate("placeCourse('ECON 1'); planChanged(); setCollege('Santa Barbara City College');")
+    this_fall = page.evaluate("defaultStartYear()")
+    got = page.evaluate("[slotName(plan.placed['ECON 1']), plan.startYear, Math.max(...Array.from(planEl.start.options).map(o => Number(o.value)))]")
+    check("records: choosing a college keeps the plan's calendar, with the UC two years later",
+          got == ["Fall %d" % this_fall, this_fall + 2, this_fall + 3], got)
+    page.evaluate("setCollege('De Anza College')")
+    check("records: changing the college doesn't move the years again", page.evaluate("plan.startYear") == this_fall + 2)
+
+    page.evaluate("""() => { plan.placed = { 'ECON 1': '1-F', 'ECON 10A': '3-F', 'ECON 2': '1-W', 'ECON 100B': '3-W' };
+        plan.grades = { 'ECON 1': 'C', 'ECON 10A': 'A' }; plan.electives = []; planChanged(); showPlanSummary(); }""")
+    got = page.evaluate("[gpaOf().gpa, gpaOf().units, targetFor(3.5, 4).remaining, unitsOf('ECON 10A'), unitsOf('ECON 100B')]")
+    check("records: college grades aren't in the UC GPA, nor college courses in the goal",
+          got[0] == 4 and got[1] == got[3] and got[2] == got[4], got)
+    check("records: and the GPA's note says so", "Grades from De Anza College aren't part of a UC GPA" in page.inner_text("#panel"))
+    page.uncheck("#plan-transfer")
+    got = page.evaluate("[plan.startYear, slotName(plan.placed['ECON 1'])]")
+    check("records: unticking transfer keeps the calendar too", got == [this_fall, "Fall %d" % this_fall], got)
+
+    open_empty_plan(page, "ucsb", "economics-ba")
+    read_transcript(page, "Fall 2025\nECON 1 -PRIN ECON-MICRO B 30111 4.0 4.0 4.0 12.00\nMATH 3A -CALC A 30112 4.0 4.0 4.0 16.00")
+    got = page.evaluate("[courseInfo('ECON 1').units, unitsOf('ECON 1'), gpaOf().gpa]")
+    check("records: a graded course keeps its transcript's units when the catalog's differ (now 5)", got == ["5", 4, 3.5], got)
+
+
+def check_records_two_tabs(browser):
+    """The same campus open in two tabs: a change in one doesn't erase the other's."""
+    context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="block")
+    tabs = [context.new_page(), context.new_page()]
+    errors = []
+    for tab in tabs:
+        tab.on("pageerror", lambda e: errors.append(str(e)))
+        tab.route("**/fonts.googleapis.com/**", lambda route: route.abort())
+        tab.goto(SITE + "#ucsb/plan/economics-ba")
+        tab.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && creditTable !== null", timeout=20000)
+    first, second = tabs
+    first.evaluate("addCourse('ECON 1'); credit.transfer.push('MATH 3A'); creditUpdated(); taken.add('PSTAT 5A'); saveTaken();")
+    second.wait_for_function("plan.placed['ECON 1'] && hasCredit('MATH 3A') && taken.has('PSTAT 5A')", timeout=5000)
+    check("records: a second tab shows what the first one added", second.locator('#plan-grid [data-plan-show="ECON 1"]').count() == 1)
+    second.evaluate("addCourse('ECON 10A'); planChanged();")
+    first.wait_for_function("plan.placed['ECON 10A']", timeout=5000)
+    saved = first.evaluate("Object.keys(JSON.parse(localStorage.getItem(PLAN_KEY)).placed).sort()")
+    check("records: courses added in two tabs are both saved", saved == ["ECON 1", "ECON 10A"], saved)
+    second.evaluate("undoPlan()")
+    check("records: Undo takes back the last change only", second.evaluate("Object.keys(plan.placed)") == ["ECON 1"])
+    check("records: no JavaScript errors in two tabs", not errors, errors)
+    context.close()
 
 
 def check_claude_chat(p):
