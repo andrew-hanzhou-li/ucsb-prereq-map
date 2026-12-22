@@ -3411,6 +3411,7 @@ def check_plans(p):
     check_plans_slot_programs(page)
     check_plans_bad_quarters(page)
     check_plans_summer_off(page)
+    check_plans_summer_courses(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
 
@@ -3643,6 +3644,20 @@ def check_plans_summer_off(page):
     got = page.evaluate("[plan.placed['ECON 1'], plan.summer, planEl.summer.checked, planEl.message.textContent]")
     check("plans: a graded course in summer keeps summer on, and the message says so",
           got[:3] == ["1-U", True, True] and "Summer stays on: ECON 1" in got[3], got)
+
+
+def check_plans_summer_courses(page):
+    """With summer on, Auto-fill puts a course in summer only if its list of terms
+    has Summer, or it has no list. (Not at UCSB, Berkeley and Santa Cruz, whose lists rarely say Summer.)"""
+    in_summer = """() => { plan.summer = true; autoFill(true);
+      const summer = Object.keys(plan.placed).filter(c => plan.placed[c].endsWith("-U"));
+      return [summer.length, summer.filter(c => courseInfo(c).offered.length && !courseInfo(c).offered.includes("Summer"))]; }"""
+    open_empty_plan(page, "uci", "computer-science-b-s")
+    got = page.evaluate(in_summer)
+    check("plans: no Fall-only or Winter-only course in summer (Irvine)", got[0] > 0 and got[1] == [], got)
+    open_empty_plan(page, "ucsb", "computer-science-bs")
+    got = page.evaluate(in_summer)
+    check("plans: at UCSB, whose lists leave summer out, summer quarters are still used", got[0] > 0, got)
 
 
 def check_claude_chat(p):

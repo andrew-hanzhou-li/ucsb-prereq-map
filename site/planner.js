@@ -236,8 +236,15 @@ function offeredList(code) {
   return listed.length ? listed : REGULAR_TERMS;
 }
 
+// These catalogs almost never say that a course runs in summer, so there any
+// course may go in a summer quarter. Elsewhere the list decides.
+const SUMMER_NOT_LISTED = ["ucsb", "ucb", "ucsc"];
+
 function offeredIn(code, q) {
-  if (q === "U") return plan.summer;
+  if (q === "U") {
+    const listed = courseInfo(code).offered;
+    return plan.summer && (SUMMER_NOT_LISTED.includes(CAMPUS) || !listed.length || listed.includes("Summer"));
+  }
   const name = QUARTERS.find(x => x.key === q).name;
   return offeredList(code).includes(name);
 }
