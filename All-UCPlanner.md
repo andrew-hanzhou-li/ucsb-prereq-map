@@ -72,7 +72,7 @@ Node types:
 - `units {units, items}`;
 - `text {text}` (shown, not counted).
 
-Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`.
+Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
 
 ## 5. How a campus is built (the standard)
 
@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades chat single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild

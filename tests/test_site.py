@@ -13,7 +13,8 @@ To run only some parts, name them after the port (the full run takes about
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
 ap, substitutes, about, explore, transfer, ge, review (the UI review of
-8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), chat
+8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), plans
+(which requirement a course counts for, Auto-fill, sharing and settings), chat
 (Andrew's Claude chat box), single (9).
 
 What it checks:
@@ -3396,6 +3397,63 @@ def check_records_two_tabs(browser):
     context.close()
 
 
+def check_plans(p):
+    """22. The degree plan's logic: which requirement each course counts for,
+    where Auto-fill puts and moves courses, elective slots, shared plans, and
+    the summer and year settings."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+    check_plans_right_list(page)
+    check("plans: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
+def requirement_counts(page, keys, took=None):
+    """The progress of the requirements at `keys` ("4/5"), after marking the courses in `took` as taken."""
+    if took is not None:
+        page.evaluate("codes => { taken = new Set(codes); saveTaken(); planChanged(); }", took)
+    return page.evaluate("""keys => withAllocation(() => keys.map(k => { const p = progress(nodeForKey(k), k); return p.have + "/" + p.need; }))""", keys)
+
+
+def check_plans_right_list(page):
+    """A course goes to the list that needs it, not to the first list that names it."""
+    # An elective slot fills its place: a course picked for one list isn't taken by another that is full with slots.
+    open_empty_plan(page, "uci", "computer-science-b-s")
+    page.click("#plan-autofill")
+    before = requirement_counts(page, ["s1"])
+    slot = page.evaluate("plan.electives.find(e => e.key === 's1.2').id")
+    page.click('#plan-grid [data-plan-show="%s"]' % slot)
+    page.click('#panel [data-plan-fill="COMPSCI 112"]')
+    check("plans: a course picked for an elective slot counts where it was picked",
+          page.evaluate("everyRequirementPlanned()") and requirement_counts(page, ["s1"]) == before, requirement_counts(page, ["s1"]))
+    slots = page.evaluate("plan.electives.length")
+    page.click("#plan-autofill")
+    check("plans: and Auto-fill adds no slot beside it", page.evaluate("plan.electives.length") == slots)
+
+    # The four fields of Political Science: POL S 120 is in two of them, and 121 in one.
+    open_empty_plan(page, "ucsb", "political-science-ba")
+    fields = ["s2.0", "s2.1", "s2.2", "s2.3"]
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 121", "POL S 120"])
+    check("plans: one course for each of four fields counts for all four", got == ["1/1"] * 4, got)
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 120"])
+    check("plans: but one course doesn't count for two fields", sorted(got) == ["0/1", "1/1", "1/1", "1/1"], got)
+
+    # Courses named by a focus the student isn't following stay free for the technical electives.
+    open_empty_plan(page, "ucsd", "structural-engineering-bs")
+    focus = ["SE 163", "SE 164", "SE 165", "SE 167", "SE 168"]
+    got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A", "SE 192"])
+    check("plans: another focus's courses count as technical electives", got == ["1/1", "3/3"], got)
+    got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A"])
+    check("plans: and with two of the three, one is still needed", got == ["1/1", "2/3"], got)
+
+    # MATH 10A and 10B are both in "One mathematics course" and in the list after it.
+    open_empty_plan(page, "ucsd", "psychology-bs-clinical-psychology")
+    got = requirement_counts(page, ["s0.1.0", "s0.1.1"], ["MATH 10A", "MATH 10B"])
+    check("plans: MATH 10A and 10B are two Formal Skills courses (San Diego Psychology)", got == ["1/1", "1/1"], got)
+    got = requirement_counts(page, ["s0.1"], ["MATH 10A"])
+    check("plans: and MATH 10A alone is one", got == ["1/2"], got)
+
+
 def check_claude_chat(p):
     """20. Andrew's chat with Claude (claude-chat.js): hidden from other
     visitors; set up only with Andrew's own GitHub token, kept locked with a
@@ -3706,6 +3764,7 @@ PARTS = {
     "review": check_ui_review,
     "grades": check_past_grades,
     "records": check_student_records,
+    "plans": check_plans,
     "chat": check_claude_chat,
     "single": part_single_file,
 }

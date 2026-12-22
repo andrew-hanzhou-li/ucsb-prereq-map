@@ -32,6 +32,12 @@
     - the narrowest group goes first (a required course before a list of
       40), so a course lands where it's needed most;
     - a list takes only as many courses as it needs, leaving the rest free.
+      Its elective slots fill places too: a course goes to a list still
+      short before one that is full with slots.
+  Going one group at a time can still give a course to the wrong list, so
+  after that, a list left short takes a course from another list that has
+  something else to use, or from a track the student isn't following
+  (countProgram).
   Each program of a double major is counted on its own: a course may count
   toward both majors.
   An AP exam that counts as one of several courses counts once too: when
@@ -41,10 +47,21 @@
 */
 let activeAllocation = null;    // set while drawing, so it's worked out once
 
+// (The last answer is kept: Auto-fill asks many times between two changes.)
+let lastAllocation = { graph: null, state: "", counted: null };
+
+function allocateCourses() {
+  const state = JSON.stringify([plan, Array.from(taken), credit, creditTable !== null, autoFilling]);
+  if (lastAllocation.graph !== graph || lastAllocation.state !== state) {
+    lastAllocation = { graph: graph, state: state, counted: bestAllocation() };
+  }
+  return lastAllocation.counted;
+}
+
 // Davis's Calculus BC counts as MAT 017A, or as 021A and 021B. Where the
 // first course listed (017A) shuts out a pair that fills more places, count
 // the pair instead: it's what the student would choose.
-function allocateCourses() {
+function bestAllocation() {
   let best = allocateWith([]);
   if (!best.sameExam.size) return best;
   const filled = counted => Object.values(counted).flat().length;
@@ -64,159 +81,310 @@ function allocateWith(first) {
     (sectionsByProgram[program] = sectionsByProgram[program] || []).push(["s" + i, section.requirement]);
   });
   const counted = {};
-  const countedSomewhere = new Set();
-  Object.defineProperty(counted, "somewhere", { value: countedSomewhere });   // every course counted anywhere
-  const choices = examChoices();
+  const somewhere = new Set();
+  Object.defineProperty(counted, "somewhere", { value: somewhere });   // every course counted anywhere
   const sameExam = new Set();
   Object.defineProperty(counted, "sameExam", { value: sameExam });   // left out: another course of its AP exam counts
   for (const sections of Object.values(sectionsByProgram)) {
-    const groups = [];
-    const oneOf = new Set();      // places of "one of" choices: their options never meet
-    // A requirement marked may_share ("the practicum may be the same course
-    // as Field Research") counts its courses without using them up.
-    // `outright`: reached only through "all of" groups. A course required
-    // outright in two places (PSTAT 120A-B in Mathematics BA's core and its
-    // statistics concentration) is taken once and counts in both.
-    function visit(node, key, share, outright) {
-      if (!node || node.optional) return;
-      share = share || !!node.may_share;
-      outright = outright !== false && node.type !== "choose" && node.type !== "units";
-      if (node.type === "choose" && node.count === 1) oneOf.add(key);
-      if (node.type === "course") {
-        if (node.code) groups.push({ kind: "course", key: key, need: 1, share: share, outright: outright,
-                                     options: [{ code: node.code, key: key }] });
-        return;
-      }
-      if (!node.items) return;
-      const kept = withoutTwins(node.items);
-      if (node.type === "units") {
-        const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
-        groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
-        return;
-      }
-      if (node.type === "choose") {
-        const options = [];
-        node.items.forEach(function (item, i) {
-          if (!kept.includes(item)) return;
-          // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
-          if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
-          else visit(item, key + "." + i, share, false);
-        });
-        if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
-                                          limits: node.limits || [], minUnits: node.min_units || 0 });
-        return;
-      }
-      node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
-    }
-    sections.forEach(([key, requirement]) => visit(requirement, key, false));
-    groups.forEach((g, order) => { g.order = order; });
-    // (On a tie, a course required by name goes before a list that also
-    // names it: CIVENG 93 is required outright, and is also one option of a
-    // "two of" list whose other options are lists of their own.)
-    const rank = g => g.kind === "course" ? 0 : 1;
-    groups.sort((a, b) => (a.options.length - b.options.length) || (rank(a) - rank(b)) || (a.order - b.order));
-    const usedAt = {};      // course -> the places it already counts
-    const same = code => onlineBase(code) || code;     // a course and its online twin are one course
-    // Two places in different options of one "one of" choice can share a
-    // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
-    // 20D", and a student takes only one of the two.
-    function apart(a, b) {
-      const x = a.split("."), y = b.split(".");
-      let i = 0;
-      while (i < x.length && i < y.length && x[i] === y[i]) i += 1;
-      return i < x.length && i < y.length && oneOf.has(x.slice(0, i).join("."));
-    }
-    const outrightAt = new Set();
-    const places = [];      // [course, place] of everything counted, for the exams
-    const spent = option => choices.length > 0 &&
-      examSpent(option.code, places.filter(([, place]) => !apart(place, option.key)).map(([code]) => code), choices);
-    const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
-      apart(other, key) || (outright && outrightAt.has(other)));
-    // Each list's count so far, and how many of each limit's courses it has.
-    const state = new Map(groups.map(g => [g, { got: 0, units: 0, usedIn: (g.limits || []).map(() => 0) }]));
-    // How much a course adds to a limit: units for "up to 8 units of CS 188",
-    // else one course (or the series it stands for).
-    const measure = (limit, option) => limit.units ? unitsOf(option.code) : (option.weight || 1);
-    // A list is full at its count, or past it while a unit minimum ("six courses,
-    // 24 units") isn't met yet.
-    const full = group => state.get(group).got >= group.need && !(group.minUnits && state.get(group).units < group.minUnits);
-    const allowed = function (group, option) {
-      const { got, usedIn } = state.get(group);
-      const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
-      return (group.limits || []).every(function (limit, i) {
-        const inside = limit.codes.includes(option.code);
-        // (In a list counted in units, a unit cap counts what's left of it: an
-        // 8-unit EE BIOL 124A counts 4 under "only 4 units of 124A".)
-        if (limit.most !== undefined) return !inside || (group.kind === "units" && limit.units ? usedIn[i] < limit.most
-                                                                                       : usedIn[i] + measure(limit, option) <= limit.most);
-        // Keep room for what an "at least" still needs (in the list's own measure).
-        const still = Math.max(0, limit.least - usedIn[i]);
-        const room = group.kind === "units" ? (limit.units ? still : still * 4) : (limit.units ? Math.ceil(still / 4) : still);
-        return inside || group.need - got - step >= room;
-      });
-    };
-    const take = function (group, option) {
-      const st = state.get(group);
-      if (full(group)) return false;
-      if (!countsInPlan(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
-      if (!allowed(group, option)) return false;
-      if (spent(option)) { sameExam.add(option.code); return false; }
-      places.push([option.code, option.key]);
-      (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
-      st.units += unitsOf(option.code);
-      if (group.outright) outrightAt.add(option.key);
-      if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
-      countedSomewhere.add(option.code);
-      if (group.kind === "units") {
-        (counted[group.key] = counted[group.key] || []).push(option.code);
-        st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
-      } else {
-        counted[option.key] = true;
-        st.got += option.weight || 1;
-      }
-      return true;
-    };
-    // First, an "at least two upper-division" limit takes its courses, so a
-    // shorter list that also names them (and could use others) doesn't use them up.
-    // (But not a course the major requires by name: Nuclear Engineering's
-    // core NUCENG 100 is not one of its "at least 17 units of NUCENG" electives.)
-    const requiredByName = new Set(groups.filter(g => g.kind === "course" && !g.share).map(g => same(g.options[0].code)));
-    for (const group of groups) {
-      (group.limits || []).forEach(function (limit, i) {
-        if (limit.least === undefined) return;
-        for (const option of group.options) {
-          if (state.get(group).usedIn[i] >= limit.least) break;
-          if (requiredByName.has(same(option.code))) continue;
-          if (limit.codes.includes(option.code)) take(group, option);
-        }
-      });
-    }
-    // Is another option of a "one of" above this place complete already?
-    // Then a second course of an exam waits: San Diego's Calculus BC is 10A
-    // and 10B, and once 10A is "one mathematics course", 10B can be the "one
-    // additional course" of the next list.
-    const complete = function (branch) {
-      const inside = groups.filter(g => g.key === branch || g.key.startsWith(branch + "."));
-      return inside.length > 0 && inside.every(full);
-    };
-    const metByAnother = key => [...oneOf].some(function (place) {
-      const depth = place.split(".").length + 1;
-      const branches = new Set(groups.filter(g => g.key.startsWith(place + ".")).map(g => g.key.split(".").slice(0, depth).join(".")));
-      return key.startsWith(place + ".") && [...branches].some(b => apart(b, key) && complete(b));
-    });
-    const fromExam = new Set(choices.flat(2));
-    const waiting = [];
-    const isFirst = option => first.includes(option.code) ? 1 : 0;
-    for (const group of groups) {
-      for (const option of group.options.slice().sort((a, b) => isFirst(b) - isFirst(a))) {
-        if (full(group)) break;
-        if (fromExam.has(option.code) && metByAnother(option.key)) waiting.push([group, option]);
-        else take(group, option);
-      }
-    }
-    waiting.forEach(([group, option]) => take(group, option));
+    const result = countProgram(sections, first);
+    Object.assign(counted, result.counted);
+    result.somewhere.forEach(code => somewhere.add(code));
+    result.sameExam.forEach(code => sameExam.add(code));
   }
   return counted;
+}
+
+/*
+  Give a program's courses to its groups, then mend what going group by group
+  got wrong. A list left short takes a course another list holds, if that
+  leaves no list with less than before: the other list has a different course
+  to use (POL S 121 counts for International Relations, so POL S 120 can
+  count for American Politics), or is a track the student isn't following.
+  Every try is filled again from the start under the same rules (limits, one
+  place per course, AP exams), so a mended count is as strict as the first.
+*/
+function countProgram(sections, first) {
+  const lists = requirementGroups(sections);
+  // (Only what's done or planned matters from here on: a list can name 300 courses.)
+  for (const group of lists.groups) {
+    if (group.kind !== "course") group.options = group.options.filter(option => countsInPlan(option.code));
+  }
+  const tops = topLists(sections);
+  let best = fillGroups(lists, first, []);
+  best.have = tops.map(top => progressWith(top.node, top.key, best.counted).have);
+  if (tops.every((top, i) => best.have[i] >= top.need)) return best;
+  const options = lists.groups.flatMap(g => g.options);
+  // (As if every course counted everywhere: the most each part of a list could have.)
+  const everywhere = {};
+  lists.groups.forEach(g => g.options.forEach(o => { everywhere[o.key] = g.kind === "units" ? g.options.map(x => x.code) : true; }));
+  const found = { lists: lists, options: options, everywhere: everywhere, tops: tops, first: first };
+  for (let raised = true; raised;) {
+    raised = false;
+    tops.forEach(function (top, i) {
+      const next = best.have[i] < top.need && raiseList(found, best, i, [], 2);
+      if (next) { best = next; raised = true; }
+    });
+  }
+  return best;
+}
+
+// The lists (and required courses) every student must complete: those
+// reached through "all of" only.
+function topLists(sections) {
+  const tops = [];
+  (function visit(nodes) {
+    for (const [key, node] of nodes) {
+      if (node.optional || node.type === "text") continue;
+      if (node.type === "all") visit(node.items.map((item, i) => [key + "." + i, item]));
+      else tops.push({ key: key, node: node, need: progressWith(node, key, {}).need });
+    }
+  })(sections.filter(([key]) => !graph.major.sections[Number(key.slice(1))].optional));
+  return tops;
+}
+
+// The parts of a list that each fill a place in it: its courses, pairs and
+// lists, and for a "one of" inside it, that one's parts.
+function partsOf(node, key) {
+  if (node.type === "units") return [{ node: node, key: key }];
+  return (node.items || []).flatMap((item, i) => item.type === "choose" && item.count === 1
+    ? partsOf(item, key + "." + i) : [{ node: item, key: key + "." + i }]);
+}
+
+/*
+  Try to add to list number `i`, which is short, without taking from the
+  others. `tried` are the courses already on the move; `depth` is how many
+  more lists may pass a course on. Returns the new count, or null.
+*/
+function raiseList(found, start, i, tried, depth) {
+  const top = found.tops[i];
+  for (const part of partsOf(top.node, top.key)) {
+    // (A track the student has too few courses for can't fill a place.)
+    const most = progressWith(part.node, part.key, found.everywhere);
+    if (part.key !== top.key && most.have < most.need) continue;
+    const has = result => progressWith(part.node, part.key, result.counted).have;
+    const options = found.options.filter(o => o.key === part.key || o.key.startsWith(part.key + "."));
+    let now = start;
+    // (A track that lacks two courses needs both before it fills its place.)
+    for (const option of options) {
+      if (tried.includes(option.code) || isCountedAt(now.counted, option)) continue;
+      const next = moveCourse(found, now, option, tried, depth);
+      if (!next || has(next) <= has(now)) continue;
+      now = next;
+      if (now.have[i] > start.have[i]) return now;
+    }
+  }
+  return null;
+}
+
+function isCountedAt(counted, option) {
+  return counted[option.key] === true || (counted[option.key] || []).includes(option.code);
+}
+
+// Count a course at `option`, and find the list that loses it another one.
+// null if a list would be left with less than it had.
+function moveCourse(found, start, option, tried, depth) {
+  let next = fillGroups(found.lists, found.first, [option].concat(start.places));
+  // (A list that counts the same courses has the same count, so only the others are worked out.)
+  const coursesOf = (counted, key) => Object.keys(counted).filter(k => k === key || k.startsWith(key + ".")).map(k => k + counted[k]).sort().join();
+  next.have = found.tops.map((top, i) => coursesOf(next.counted, top.key) === coursesOf(start.counted, top.key)
+    ? start.have[i] : progressWith(top.node, top.key, next.counted).have);
+  const loser = () => next.have.findIndex((have, i) => have < start.have[i]);
+  while (loser() >= 0) {
+    next = depth > 0 && raiseList(found, next, loser(), tried.concat(option.code), depth - 1);
+    if (!next) return null;
+  }
+  return next;
+}
+
+// A program's groups (described above), the narrowest first, and the places
+// of its "one of" choices.
+function requirementGroups(sections) {
+  const groups = [];
+  const oneOf = new Set();      // places of "one of" choices: their options never meet
+  // A requirement marked may_share ("the practicum may be the same course
+  // as Field Research") counts its courses without using them up.
+  // `outright`: reached only through "all of" groups. A course required
+  // outright in two places (PSTAT 120A-B in Mathematics BA's core and its
+  // statistics concentration) is taken once and counts in both.
+  function visit(node, key, share, outright) {
+    if (!node || node.optional) return;
+    share = share || !!node.may_share;
+    outright = outright !== false && node.type !== "choose" && node.type !== "units";
+    if (node.type === "choose" && node.count === 1) oneOf.add(key);
+    if (node.type === "course") {
+      if (node.code) groups.push({ kind: "course", key: key, need: 1, share: share, outright: outright,
+                                   options: [{ code: node.code, key: key }] });
+      return;
+    }
+    if (!node.items) return;
+    const kept = withoutTwins(node.items);
+    if (node.type === "units") {
+      const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
+      groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
+      return;
+    }
+    if (node.type === "choose") {
+      const options = [];
+      node.items.forEach(function (item, i) {
+        if (!kept.includes(item)) return;
+        // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
+        if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
+        else visit(item, key + "." + i, share, false);
+      });
+      if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
+                                        limits: node.limits || [], minUnits: node.min_units || 0 });
+      return;
+    }
+    node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
+  }
+  sections.forEach(([key, requirement]) => visit(requirement, key, false));
+  groups.forEach((g, order) => { g.order = order; });
+  // (On a tie, a course required by name goes before a list that also
+  // names it: CIVENG 93 is required outright, and is also one option of a
+  // "two of" list whose other options are lists of their own.)
+  const rank = g => g.kind === "course" ? 0 : 1;
+  groups.sort((a, b) => (a.options.length - b.options.length) || (rank(a) - rank(b)) || (a.order - b.order));
+  return { groups: groups, oneOf: oneOf };
+}
+
+/*
+  Give each course to the groups in order. Returns { counted, somewhere,
+  sameExam, places }: `places` are the options taken, each { code, key }.
+  `kept` are options to take before all others, in order: the ones of an
+  earlier count, with the course to move in front (its old place is then
+  refused, because a course counts once).
+*/
+function fillGroups(lists, first, kept) {
+  const { groups, oneOf } = lists;
+  const counted = {};
+  const countedSomewhere = new Set();
+  const choices = examChoices();
+  const sameExam = new Set();
+  const usedAt = {};      // course -> the places it already counts
+  const same = code => onlineBase(code) || code;     // a course and its online twin are one course
+  // Two places in different options of one "one of" choice can share a
+  // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
+  // 20D", and a student takes only one of the two.
+  function apart(a, b) {
+    const x = a.split("."), y = b.split(".");
+    let i = 0;
+    while (i < x.length && i < y.length && x[i] === y[i]) i += 1;
+    return i < x.length && i < y.length && oneOf.has(x.slice(0, i).join("."));
+  }
+  const outrightAt = new Set();
+  const places = [];      // everything counted, in order
+  const spent = option => choices.length > 0 &&
+    examSpent(option.code, places.filter(place => !apart(place.key, option.key)).map(place => place.code), choices);
+  const free = (code, key, outright) => (usedAt[same(code)] || []).every(other =>
+    apart(other, key) || (outright && outrightAt.has(other)));
+  // Each list's count so far, and how many of each limit's courses it has.
+  // (Its elective slots fill places from the start.)
+  const slotsIn = new Map(groups.map(g => [g, slotsOf(g.key)]));
+  const unitsIn = slots => slots.reduce((sum, e) => sum + slotUnits(e), 0);
+  const state = new Map(groups.map(g => [g, { got: g.kind === "units" ? unitsIn(slotsIn.get(g)) : slotsIn.get(g).length,
+                                              units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0) }]));
+  // How much a course adds to a limit: units for "up to 8 units of CS 188",
+  // else one course (or the series it stands for).
+  const measure = (limit, option) => limit.units ? unitsOf(option.code) : (option.weight || 1);
+  // A list is full at its count, or past it while a unit minimum ("six courses,
+  // 24 units") isn't met yet, or an "at least" (which slots can't meet).
+  const full = function (group) {
+    const { got, units, usedIn } = state.get(group);
+    return got >= group.need && !(group.minUnits && units < group.minUnits) &&
+           (group.limits || []).every((limit, i) => limit.least === undefined || usedIn[i] >= limit.least);
+  };
+  const allowed = function (group, option) {
+    const { got, usedIn } = state.get(group);
+    const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
+    return (group.limits || []).every(function (limit, i) {
+      const inside = limit.codes.includes(option.code);
+      // (In a list counted in units, a unit cap counts what's left of it: an
+      // 8-unit EE BIOL 124A counts 4 under "only 4 units of 124A".)
+      if (limit.most !== undefined) return !inside || (group.kind === "units" && limit.units ? usedIn[i] < limit.most
+                                                                                     : usedIn[i] + measure(limit, option) <= limit.most);
+      // Keep room for what an "at least" still needs (in the list's own measure).
+      const still = Math.max(0, limit.least - usedIn[i]);
+      const room = group.kind === "units" ? (limit.units ? still : still * 4) : (limit.units ? Math.ceil(still / 4) : still);
+      return inside || group.need - got - step >= room;
+    });
+  };
+  const take = function (group, option) {
+    const st = state.get(group);
+    if (full(group)) return false;
+    if (!countsInPlan(option.code) || (!group.share && !free(option.code, option.key, group.outright))) return false;
+    if (!allowed(group, option)) return false;
+    if (spent(option)) { sameExam.add(option.code); return false; }
+    places.push(option);
+    (group.limits || []).forEach((limit, i) => { if (limit.codes.includes(option.code)) st.usedIn[i] += measure(limit, option); });
+    st.units += unitsOf(option.code);
+    if (group.outright) outrightAt.add(option.key);
+    if (!group.share) (usedAt[same(option.code)] = usedAt[same(option.code)] || []).push(option.key);
+    countedSomewhere.add(option.code);
+    if (group.kind === "units") {
+      (counted[group.key] = counted[group.key] || []).push(option.code);
+      st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
+    } else {
+      counted[option.key] = true;
+      st.got += option.weight || 1;
+    }
+    return true;
+  };
+  for (const option of kept) take(groups.find(g => g.options.includes(option)), option);
+  // First, an "at least two upper-division" limit takes its courses, so a
+  // shorter list that also names them (and could use others) doesn't use them up.
+  // (But not a course the major requires by name: Nuclear Engineering's
+  // core NUCENG 100 is not one of its "at least 17 units of NUCENG" electives.)
+  const requiredByName = new Set(groups.filter(g => g.kind === "course" && !g.share).map(g => same(g.options[0].code)));
+  for (const group of groups) {
+    (group.limits || []).forEach(function (limit, i) {
+      if (limit.least === undefined) return;
+      for (const option of group.options) {
+        if (state.get(group).usedIn[i] >= limit.least) break;
+        if (requiredByName.has(same(option.code))) continue;
+        if (limit.codes.includes(option.code)) take(group, option);
+      }
+    });
+  }
+  // Is another option of a "one of" above this place complete already?
+  // Then a second course of an exam waits: San Diego's Calculus BC is 10A
+  // and 10B, and once 10A is "one mathematics course", 10B can be the "one
+  // additional course" of the next list.
+  const complete = function (branch) {
+    const inside = groups.filter(g => g.key === branch || g.key.startsWith(branch + "."));
+    return inside.length > 0 && inside.every(full);
+  };
+  const metByAnother = key => [...oneOf].some(function (place) {
+    const depth = place.split(".").length + 1;
+    const branches = new Set(groups.filter(g => g.key.startsWith(place + ".")).map(g => g.key.split(".").slice(0, depth).join(".")));
+    return key.startsWith(place + ".") && [...branches].some(b => apart(b, key) && complete(b));
+  });
+  const fromExam = new Set(choices.flat(2));
+  const waits = option => fromExam.has(option.code) && metByAnother(option.key);
+  const waiting = [];
+  const isFirst = option => first.includes(option.code) ? 1 : 0;
+  for (const group of groups) {
+    for (const option of group.options.slice().sort((a, b) => isFirst(b) - isFirst(a))) {
+      if (full(group)) break;
+      if (waits(option)) waiting.push([group, option]);
+      else take(group, option);
+    }
+  }
+  waiting.forEach(([group, option]) => take(group, option));
+  // Courses no other list needs take the places of a list's slots, so a list
+  // whose courses are all taken reads "done", not "planned".
+  for (const group of groups) {
+    const slots = slotsIn.get(group);
+    if (!slots.length) continue;
+    state.get(group).got -= group.kind === "units" ? unitsIn(slots) : slots.length;
+    state.get(group).units -= unitsIn(slots);
+    group.options.filter(option => !waits(option)).forEach(option => take(group, option));
+  }
+  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, places: places };
+}
+
+// A list's elective slots: each fills a place until its course is chosen.
+function slotsOf(key) {
+  return (plan.electives || []).filter(e => e.key === key);
 }
 
 // A course's units in a list counted in units, under its unit caps ("only 4
@@ -266,7 +434,7 @@ function progressWith(node, key, counted) {
   if (node.type === "text") return { have: 0, done: 0, need: 0 };
   const kept = withoutTwins(node.items);
   const parts = node.items.map((item, i) => progressWith(item, key + "." + i, counted)).filter((p, i) => kept.includes(node.items[i]));
-  const keySlots = (plan.electives || []).filter(e => e.key === key);
+  const keySlots = slotsOf(key);
   const slots = keySlots.length;
   if (node.type === "all") {
     return parts.reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),

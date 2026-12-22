@@ -176,7 +176,7 @@ function fillPlan(quiet) {
 
   // Elective slots, for lists of courses still short.
   let slots = 0;
-  graph.major.sections.forEach(function (section, i) {
+  const fillLists = () => graph.major.sections.forEach(function (section, i) {
     (function visit(node, key, insideChoice) {
       if (!node.items || node.optional) return;
       // A list of courses, or of short sequences ("ECE 152A + 152B"), to choose from.
@@ -288,6 +288,12 @@ function fillPlan(quiet) {
       }
     })(section.requirement, "s" + i, false);
   });
+  // (Again when a list filled later took a course from one filled before it.)
+  for (let round = 0; round < 3; round++) {
+    const before = placed + slots;
+    fillLists();
+    if (placed + slots === before || everyRequirementPlanned()) break;
+  }
   // Courses placed for a list (DESMA 28 from a "choose" list) bring the
   // prerequisites they need (DESMA 25), a few rounds deep.
   for (let round = 0; round < 3; round++) {
