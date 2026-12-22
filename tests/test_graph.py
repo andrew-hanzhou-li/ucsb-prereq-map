@@ -14,6 +14,7 @@ Two kinds of tests:
    - every arrow starts and ends at a course in the graph
    - courses you know come in the right order (MATH 3A before 3B before 4A,
      PSTAT 120A before 120B before 120C, ...)
+   - Santa Barbara's hand corrections (program_overrides.json) are in them
 """
 
 import glob
@@ -405,6 +406,76 @@ def ge_row(campus, code):
         return json.load(f)["courses"].get(code)
 
 
+# ---------------------------------------------------------------------------
+# Santa Barbara's hand corrections (data/program_overrides.json)
+# ---------------------------------------------------------------------------
+# The catalog states some rules only in words, and a correction adds each of
+# them. If one is lost (the catalog changed a rule's id), the site would call
+# a requirement finished that isn't.
+
+# What the site must ask for: program, the rule's id in the catalog, and the
+# rule in a few words (see in_short).
+CORRECTED_RULES = [
+    # Mathematics: 2A and 2B, not one of them.
+    ("mathematics-bs", "CRzo6LTg", "all"),
+    ("mathematics-ba", "HnVLxtGz", "all"),
+    ("mathematics-minor", "OVxYNXk2", "all"),
+    ("mathematics-for-high-school-teaching-minor", "sCLCUTlu", "all"),
+]
+
+# Courses a program's notes say don't count.
+RULED_OUT = {
+    "statistical-science-minor": ["PSTAT 182T", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-ba": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "applied-mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-minor": ["MATH 193"],
+}
+
+
+def in_short(node):
+    """A requirement in a few words: "units 28 (most 4 units)"."""
+    words = node["type"]
+    if node["type"] in ("choose", "units"):
+        words += " %d" % node["count" if node["type"] == "choose" else "units"]
+    limits = ["%s %d%s" % (kind, limit[kind], " units" if limit.get("units") else "")
+              for limit in node.get("limits", []) for kind in ("most", "least") if kind in limit]
+    return words + (" (%s)" % ", ".join(limits) if limits else "")
+
+
+def test_ucsb_corrections():
+    def read(program):
+        with open(os.path.join("site", "data", "ucsb", program + ".json"), encoding="utf-8") as f:
+            return json.load(f)["major"]["sections"]
+
+    def nodes(node):
+        yield node
+        for item in node.get("items", []):
+            yield from nodes(item)
+
+    def codes(node):
+        return {part["code"] for part in nodes(node) if part.get("code")}
+
+    def rule(program, rule_id):
+        found = [node for section in read(program) for node in nodes(section["requirement"])
+                 if node.get("catalog_rule_id") == rule_id]
+        return found[0] if found else {"type": "missing"}
+
+    for program, rule_id, words in CORRECTED_RULES:
+        node = rule(program, rule_id)
+        got = in_short(node)
+        if ":" in words:
+            got += ": " + ", ".join(in_short(item) for item in node.get("items", []))
+        check("%s: %s is '%s'" % (program, rule_id, words), got == words, got)
+        for part in nodes(node):
+            for limit in part.get("limits", []):
+                check("%s: %s: a limit names courses of its list" % (program, rule_id),
+                      limit["codes"] and set(limit["codes"]) <= codes(part), limit)
+    for program, courses in RULED_OUT.items():
+        listed = set().union(*[codes(section["requirement"]) for section in read(program)])
+        check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_rules()
@@ -414,6 +485,7 @@ if __name__ == "__main__":
     test_real_graphs("ucsd")
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
+    test_ucsb_corrections()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()

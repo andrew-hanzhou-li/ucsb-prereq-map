@@ -87,6 +87,105 @@
      "why": "The catalog marks Areas C (20 courses) and E (15 courses) \"Complete all\", which no student does: Area B over a similar list is \"Complete at least 1\", and Area D (\"4 additional Units from either Area B or Area C\") only makes sense if B and C each ask for a set amount. Each is read as at least one course; confirm with the department."
     }
    }
+  },
+  "HktKyCJK0ZSb1IoIKtyk": {
+   "exclude": {
+    "courses": [
+     "PSTAT 109",
+     "PSTAT 182T",
+     "PSTATW 182T",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The electives' note: \"These courses will NOT be counted towards the minor: PSTAT 109, PSTAT 182T (or PSTAT W 182T), PSTAT 188, PSTAT 190, PSTAT 193\". The catalog's 'Upper Division Statistics Courses' list includes some of them anyway."
+   }
+  },
+  "BSMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   },
+   "change": {
+    "CRzo6LTg": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "BAMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will not apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   },
+   "change": {
+    "HnVLxtGz": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "BSAMATH": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B",
+     "PSTAT 109",
+     "PSTAT 188",
+     "PSTAT 190",
+     "PSTAT 193"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the major: Math 100A-B, 193, 195A-B; PSTAT 109, 188, 190, 193.\" The electives list includes some of them anyway."
+   }
+  },
+  "hRoE0M3erWvxWAcOTOFJ": {
+   "exclude": {
+    "courses": [
+     "MATH 100A",
+     "MATH 100B",
+     "MATH 193",
+     "MATH 195A",
+     "MATH 195B"
+    ],
+    "why": "The upper-division note: \"The following courses will NOT apply to the minor: Math 100A-B, 193, 195A-B\". The catalog's 'Upper Division Math Courses' list includes some of them anyway."
+   },
+   "change": {
+    "OVxYNXk2": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
+  },
+  "MuHphlTKZnEnZQXTRz3y": {
+   "change": {
+    "sCLCUTlu": {
+     "node": {"type": "all"},
+     "why": "A series is both courses: the area's other choice, \"Math 3 Series\", asks for MATH 3A and 3B. The catalog stores this one as \"any of\", so MATH 2A alone finished calculus."
+    }
+   }
   }
  }
 }
