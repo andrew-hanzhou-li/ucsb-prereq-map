@@ -477,7 +477,8 @@ CORRECTED_RULES = [
     ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
     ("jewish-studies-minor", "B21p26BK", "choose 1"),
     ("spanish-ba", "q5plI2h7", "choose 4"),
-    ("global-studies-ba", "vHBI6lCy", "choose 1"),
+    ("global-studies-ba", "P40t0YMP", "all: choose 2"),
+    ("global-studies-ba", "vHBI6lCy", "choose 1: all, all"),
     # Lists that lacked courses the catalog's words allow.
     ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3)"),
     # Mathematics BA, and minors with two options.

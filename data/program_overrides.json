@@ -1263,39 +1263,67 @@
   },
   "BAGLOBL": {
    "change": {
-    "P40t0YMP": {
-     "node": {
-      "type": "all",
-      "items": [
-       {"rule": "x5ELEopD"},
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "One more course",
-        "items": [
-         {"rule": "lOJsJAD6", "label": "From Area B"},
-         {"rule": "x5ELEopD", "count": 1, "label": "Or one more from Area A"}
-        ]
-       }
-      ]
-     },
-     "why": "\"Two or three courses selected from the following electives in Global Topics (at least TWO from Area A)\". The third may come from Area A too; the catalog stores it from Area B only."
-    },
     "vHBI6lCy": {
      "node": {
       "type": "choose",
       "count": 1,
       "items": [
-       {"rule": "y3LSTfoT", "count": 2},
-       {"rule": "qzABBo1U", "count": 2},
-       {"rule": "cauBSjb4", "count": 2},
-       {"rule": "pEHm4F8y", "count": 2},
-       {"rule": "l7Sy48WR", "count": 2},
-       {"rule": "kciAVKUT", "count": 2},
-       {"rule": "vBZwyGJT", "count": 2}
+       {
+        "type": "all",
+        "label": "Three Global Topics courses and two from one region",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more Global Topics course (three in all)",
+          "items": [
+           {"rule": "lOJsJAD6", "label": "From Global Topics, Area B"},
+           {"rule": "x5ELEopD", "count": 1, "label": "Or one more from Global Topics, Area A"}
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Two courses from one region",
+          "items": [
+           {"rule": "y3LSTfoT", "count": 2},
+           {"rule": "qzABBo1U", "count": 2},
+           {"rule": "cauBSjb4", "count": 2},
+           {"rule": "pEHm4F8y", "count": 2},
+           {"rule": "l7Sy48WR", "count": 2},
+           {"rule": "kciAVKUT", "count": 2},
+           {"rule": "vBZwyGJT", "count": 2}
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Or two Global Topics courses and three from one region",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Three courses from one region",
+          "items": [
+           {"rule": "y3LSTfoT", "count": 3},
+           {"rule": "qzABBo1U", "count": 3},
+           {"rule": "cauBSjb4", "count": 3},
+           {"rule": "pEHm4F8y", "count": 3},
+           {"rule": "l7Sy48WR", "count": 3},
+           {"rule": "kciAVKUT", "count": 3},
+           {"rule": "vBZwyGJT", "count": 3}
+          ]
+         }
+        ]
+       }
       ]
      },
-     "why": "\"Two or Three courses selected from one of the following geographic regions\". The catalog stores one course."
+     "why": "\"Two or three courses\" in Global Topics and \"Two or Three courses selected from one of the following geographic regions\", with \"36 UD units\" in all: the four core courses are 16 units, so five more courses are left, 3 and 2 or 2 and 3. The catalog stores one course from a region."
+    },
+    "P40t0YMP": {
+     "node": {"type": "all", "items": [{"rule": "x5ELEopD"}]},
+     "why": "\"Two or three courses selected from the following electives in Global Topics (at least TWO from Area A)\". The third course is in part III, because it goes with the number of courses from the region."
     }
    }
   },
