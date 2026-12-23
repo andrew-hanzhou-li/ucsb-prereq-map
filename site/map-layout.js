@@ -380,7 +380,8 @@ let howToReadOpen = false;
 
 function mapHeader() {
   return '<div class="map-head' + (howToReadOpen ? " open" : "") + '">' +
-    '<p><span class="wide-only">Each course sits below the ones it needs. Point at one, or use the arrow keys, to see its whole chain. ' +
+    '<p><span class="wide-only">' + (Object.keys(stepOf).length ? "Read down the steps. " : "") +
+    "Point at a course, or use the arrow keys, to see its chain. " +
     (hasAnyCredit() ? "Your AP and college credit counts as taken. " : "Have AP or college credit? ") +
     '<button type="button" class="text-button" data-open-credit>' + (hasAnyCredit() ? "Change it" : "Add it") + "</button>.</span>" +
     '<span class="narrow-only">Tap a course to see what it needs and unlocks. ' +

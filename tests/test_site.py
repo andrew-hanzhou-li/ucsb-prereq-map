@@ -4935,6 +4935,18 @@ def check_look(p):
     check("look: a big number marks each step", steps == ["1 28px", "2 28px", "3 28px"], steps)
     check("look: the instructions take one line", page.evaluate(
           "(() => { const e = document.querySelector('.map-head'); return e.getBoundingClientRect().height; })()") < 40)
+    page.set_viewport_size({"width": 1100, "height": 800})
+    page.wait_for_timeout(300)
+    check("look: they take one line in a smaller window too", page.evaluate("document.querySelector('.map-head').getBoundingClientRect().height") < 40)
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.wait_for_timeout(300)
+    page.evaluate("boxFor('MATH 2A').focus()")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")
+    check("look: the down arrow follows a column (MATH 2A, 2B, 4A)", page.evaluate("document.activeElement.dataset.code") == "MATH 4A",
+          page.evaluate("document.activeElement.dataset.code"))
+    page.keyboard.press("ArrowUp")
+    check("look: and the up arrow goes back", page.evaluate("document.activeElement.dataset.code") == "MATH 2B")
     page.evaluate("focusOn('MATH 4A')")
     check("look: choosing a course adds its red and blue lines", page.locator(".arrow").count() > 5)
 

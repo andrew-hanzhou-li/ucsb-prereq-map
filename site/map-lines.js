@@ -299,9 +299,9 @@ function scrollToBox(code) {
 /*
   The keyboard on the map. Tab stops at one course and then goes on past the
   map, instead of through every box (94 in Computer Engineering). The arrow
-  keys move between courses: left and right in reading order, up and down to
-  the nearest course in the row above or below; Home and End go to the first
-  and the last. Enter selects, as a click does.
+  keys move between courses: left and right in reading order, up and down
+  within a column, as the lines run; Home and End go to the first and the
+  last. Enter selects, as a click does.
 */
 function setKeyboardBox(box) {
   el.stage.querySelectorAll(".box").forEach(b => { b.tabIndex = b === box ? 0 : -1; });
@@ -336,13 +336,18 @@ el.stage.addEventListener("keydown", function (event) {
   next.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 });
 
-// The course in the row below (or above) nearest to `box` from side to side.
+// The next course down (or up) this column. With none left in the column, the
+// course in the next row nearest to `box` from side to side.
 function boxInNextRow(box, boxes, down) {
   const here = box.getBoundingClientRect();
   const middle = r => r.left + r.width / 2;
   const beyond = boxes.map(b => [b, b.getBoundingClientRect()])
     .filter(([, r]) => down ? r.top >= here.bottom - 2 : r.bottom <= here.top + 2);
   if (!beyond.length) return null;
+  const column = beyond.filter(([, r]) => Math.abs(r.left - here.left) < 4);
+  if (column.length) {
+    return column.reduce((near, b) => Math.abs(b[1].top - here.top) < Math.abs(near[1].top - here.top) ? b : near)[0];
+  }
   const tops = beyond.map(([, r]) => r.top);
   const rowTop = down ? Math.min(...tops) : Math.max(...tops);
   const row = beyond.filter(([, r]) => Math.abs(r.top - rowTop) < 4);

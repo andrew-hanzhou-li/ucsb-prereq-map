@@ -305,7 +305,7 @@ python3 pipeline/build_graph.py --campus ucm
 ## 8i. Transcript readers and campus themes (2026-12-05)
 
 - **Transcript readers:** all nine campuses have one now. Layouts, sources and confidence: `docs/PLAN-all-uc.md`, "Transcript readers". Code: `site/transcript.js` (`STOP_LINES`, `readLayoutCourse`, `catalogCode`, `htmlText`, `twoColumns`); config: `CAMPUS_DETAILS.<c>.transcript` (`format`, `columns: "auto"`). Samples: `tests/transcript_samples.py` (made up). Riverside, Irvine and Santa Cruz layouts are inferred, not seen: ask Andrew for a redacted real transcript before trusting them.
-- **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, its web heading font where the brand guide names a free one, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
+- **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
 
 - **Masthead links** (Andrew, 2026-12-05): "Stepwise" goes to the front page (`#campus`; in the one-file copy, UCSB's home). "change" opens a list of the campuses under it (`fillCampusMenu()`, `setCampusMenu()` in `campus.js`); a click goes straight to that campus.
 
@@ -371,7 +371,7 @@ Andrew approved ten micro-interactions from a video, a WCAG 2.2 AA pass and qual
 
 Andrew said the site still looked AI-made and asked for the cause first. He approved six changes ("Build them"), on the branch only. Not merged. The rules that came out of it are in `docs/design-brief.md`.
 - **Map:** `site/map-routes.js` places each course below the ones it needs (`placeSteps()`) and always draws gray lines (`drawQuietLines()`), without the ones a longer chain implies (`linesWithoutShortcuts()`).
-- **Words:** one line of instructions on each screen; the rest is in About.
+- **Words:** one line of instructions on the map, shorter text on the other screens; the rest is in About.
 - **Type:** four sizes and one typeface. The six campus heading fonts are removed.
 - **Boxes and controls:** no boxes around courses, one style for each kind of control, `--corner` for all of them.
 - **Names:** `slotShortTitle()` in `planner.js` ("Elective"); `slotTitle()` is still the full name.
