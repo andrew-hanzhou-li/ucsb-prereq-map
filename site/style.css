@@ -807,7 +807,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .panel-handle::after { content: "show"; float: right; margin-left: 12px; font-weight: 400; color: var(--muted); }
+  .panel-handle { padding-right: 68px; }     /* "show" keeps its place beside a long name */
+  .panel-handle::after { content: "show"; position: absolute; right: 16px; font-weight: 400; color: var(--muted); }
   .panel.open .panel-handle::after { content: "hide"; }
 
   /* No room for a footer; the same notice is in the program's summary. */
