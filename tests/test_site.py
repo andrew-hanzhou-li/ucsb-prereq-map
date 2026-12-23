@@ -1244,7 +1244,7 @@ def part_front_and_majors(p):
     page = new_page(browser, viewport={"width": 1400, "height": 900})
 
     # 1. Front page
-    page.goto(SITE + "#ucsb/")
+    open_page(page, "#ucsb/")
     page.wait_for_timeout(400)
     check("front page shows the 'pick a major' message", page.is_visible("#welcome"))
     check("front page hides the empty course panel", not page.is_visible("#panel"))
@@ -1570,7 +1570,7 @@ def part_map_and_plan(p):
     check("credit: an exam with no UCSB equivalent says so", "no specific UCSB course" in result, result)
     page.fill("#transfer-input", "econ 1")
     page.click("#transfer-add")
-    page.wait_for_timeout(150)
+    page.wait_for_function("document.getElementById('transfer-input').value === ''", timeout=10000)     # (it's read)
     check("credit: a college course can be added by code", "ECON 1" in page.evaluate("JSON.stringify(credit.transfer)"))
     page.keyboard.press("Escape")
     page.wait_for_timeout(150)
@@ -4531,7 +4531,8 @@ def check_polish(p):
       (function frame() { const move = pill.getAnimations()[0]; if (!move) return requestAnimationFrame(frame);
         move.pause();
         for (let t = 0; t <= move.effect.getTiming().duration; t += 20) { move.currentTime = t; look(); }
-        move.finish(); })(); }""")
+        move.currentTime = 0;
+        move.play(); })(); }""")
     a = page.locator("#view-map").bounding_box()
     page.click("#view-plan")
     page.wait_for_function("currentView === 'plan'", timeout=15000)
@@ -4730,9 +4731,11 @@ def check_polish(p):
     page.route("**/data/ucsb/zoology-bs.json", lambda route: held.append(route))
     page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
     page.wait_for_selector(".skeleton-clip")
+    page.evaluate("""() => { (function frame() {      // in the page, so a busy computer can't miss the moment
+      if (document.querySelector('.skeleton.handing-off')) location.hash = '#ucsb/zoology-bs';
+      else requestAnimationFrame(frame); })(); }""")
     held.pop().continue_()
-    page.wait_for_function("document.querySelector('.skeleton.handing-off')", timeout=15000)
-    page.evaluate("location.hash = '#ucsb/zoology-bs'")
+    page.wait_for_function("location.hash === '#ucsb/zoology-bs'", timeout=15000)
     page.wait_for_timeout(900)
     check("skeleton: a program opened right after another one shows rows too",
           page.locator(".skeleton-clip").count() == 1 and page.locator(".skeleton.handing-off").count() == 0)
@@ -5022,6 +5025,21 @@ def check_network(p):
     page.click("#explore-across summary")
     page.wait_for_selector("#explore-across table.across", timeout=10000)
     check("network: opened again, it loads", page.locator("#explore-across table.across").count() == 1, page.inner_text(".across-body")[:120])
+
+    # A server that answers with an error, and not with the file, is asked again too.
+    for file, forget, load in (("ucsb/ge.json", "geData = null", "loadGe().then(Boolean)"),
+                               ("ucsb/past-grades.json", "pastGradesData = null", "loadPastGrades().then(Boolean)"),
+                               ("community_colleges.json", "collegeNames = null", "loadColleges().then(names => names.length > 0)")):
+        page.route("**/data/" + file, lambda route: route.fulfill(status=503, body="Service unavailable"))
+        first = page.evaluate(forget + "; " + load)
+        back(file)
+        again = page.evaluate(load)
+        check("network: %s is asked for again after a server error" % file, first is False and again is True, (first, again))
+    # The Credit box opened while the chart is still loading: one download, not two.
+    asked = []
+    page.on("request", lambda request: asked.append(request.url) if "credit.json" in request.url else None)
+    page.evaluate("async () => { creditTable = null; chartOnItsWay = null; await Promise.all([loadCreditTable(), loadCreditTable()]); }")
+    check("network: the AP chart is downloaded once for two askers", len(asked) == 1 and page.evaluate("creditTable !== null"), asked)
 
     # The other two.
     for file, load, empty in (("ucsb/requirements.json", "requirementIndex = null; loadRequirementIndex().then(Boolean)", False),

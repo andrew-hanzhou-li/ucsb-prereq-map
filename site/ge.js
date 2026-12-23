@@ -39,7 +39,7 @@ function loadGe() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.ge || null)
-      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null)
+      : fetchIfThere(dataUrl("ge.json"))      // app.js
           .catch(() => { geData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;

@@ -29,7 +29,7 @@ function loadPastGrades() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.pastGrades || null)
-      : fetch(dataUrl("past-grades.json")).then(r => r.ok ? r.json() : null)
+      : fetchIfThere(dataUrl("past-grades.json"))      // app.js
           .catch(() => { pastGradesData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
