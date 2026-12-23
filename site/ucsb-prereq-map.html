@@ -355,7 +355,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   border-radius: 0;
 }
 #major-input { width: 300px; max-width: 100%; }   /* fits "Add another major or department…" */
-.picker input::placeholder { font-weight: 400; color: var(--muted); }
+.picker input::placeholder { font-weight: 400; }
+::placeholder { color: var(--muted); opacity: 1; }      /* the same gray in every browser (Safari's own is too pale to read) */
 .picker input:disabled { opacity: 0.6; }
 #course-input { width: 200px; }
 
@@ -402,7 +403,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   font-size: var(--text);
   color: var(--muted);
 }
-.toggles legend { float: left; margin-right: 2px; }
+.toggles > span { margin-right: 2px; }
 .toggles label { white-space: nowrap; cursor: pointer; }
 .toggles input { margin: 0 3px 0 0; vertical-align: -1px; }
 
@@ -596,7 +597,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 /* The index of every program, by department, like the back of a catalog. */
 .browse-count { margin: 26px 0 10px !important; padding-bottom: 6px; border-bottom: 1px solid var(--ink); color: var(--muted); max-width: none !important; }
 .browse { columns: 3 280px; column-gap: 40px; }
-.dept { break-inside: avoid; margin: 0 0 20px; }
+.dept { break-inside: avoid; padding: 0 0 20px; }      /* (padding: Safari carries a margin over to the top of the next column) */
 .dept.flat { break-inside: auto; }      /* one long list (departments) flows across the columns */
 .dept h3 {
   margin: 0 0 2px;
@@ -1357,7 +1358,8 @@ input.switch.moved:not(:checked)::before { animation: switch-off 260ms cubic-bez
   transition: transform 300ms ease-out;     /* letting go: it drains back */
 }
 .hold-button.holding .hold-fill { transform: scaleX(1); transition: transform 1200ms linear; }
-.hold-label { position: relative; }
+/* (The words change under a press. Safari drops the click if the press began on them, so it begins on the button.) */
+.hold-label { position: relative; pointer-events: none; }
 
 /* ------------------------------------------------- 4. View pill */
 .views { position: relative; }
@@ -1548,12 +1550,12 @@ input.switch.moved:not(:checked)::before { animation: switch-off 260ms cubic-bez
         <input id="course-input" placeholder="Find a course…" autocomplete="off">
       </label>
       <div class="options-row more-options" id="more-options">
-        <fieldset class="toggles" id="toggles" hidden>
-          <legend>Show:</legend>
+        <div class="toggles" id="toggles" role="group" aria-labelledby="toggles-label" hidden>
+          <span id="toggles-label">Show:</span>
           <label><input type="checkbox" class="switch" role="switch" id="show-electives" checked> electives</label>
           <label><input type="checkbox" class="switch" role="switch" id="show-outside"> every outside course</label>
           <label><input type="checkbox" class="switch" role="switch" id="show-inactive"> courses not offered now or retired</label>
-        </fieldset>
+        </div>
         <p class="taken-status" id="taken-status" aria-live="polite"></p>
       </div>
     </div>
@@ -2682,6 +2684,18 @@ function redrawStudent() {
     - no match: "No match for 'xyz'. Did you mean …?"
 */
 
+// The two boxes that still use a <datalist> (compare with a program, your
+// college): Safari keeps Enter for its own list, and the form is never sent.
+// So once the text is one of the suggestions, Enter presses the form's button.
+function enterSends(event) {
+  const input = event.target;
+  if (event.key !== "Enter" || !input.list) return;
+  const typed = input.value.trim().toLowerCase();
+  if (!Array.from(input.list.options).some(o => o.value.toLowerCase() === typed)) return;
+  event.preventDefault();
+  input.form.querySelector("button[type=submit]").click();
+}
+
 // Nicknames: a word someone might type -> what it stands for. Program
 // names use the words; course codes use the subject codes.
 const PROGRAM_NICKNAMES = {
@@ -2876,6 +2890,14 @@ function makeSearch(input, find, pick, suggest) {
   input.addEventListener("focus", function () {
     input.select();
     if (input.value.trim()) show();
+  });
+  // Safari puts the cursor where the click was once the button is let go,
+  // and the text isn't selected any more. The click that opens the box may not do that.
+  let clickedIn = false;
+  input.addEventListener("pointerdown", function () { clickedIn = document.activeElement !== input; });
+  input.addEventListener("mouseup", function (event) {
+    if (clickedIn && input.selectionEnd - input.selectionStart === input.value.length) event.preventDefault();
+    clickedIn = false;
   });
   input.addEventListener("blur", function () { setTimeout(close, 150); });
   input.addEventListener("keydown", function (event) {
@@ -3994,9 +4016,12 @@ function mapSettings() {
 // "Math Placement Exam qualifying score, or MATH 4C or MATH 10A": most
 // students place in, so a "one of" with a placement exam among its options
 // is treated as met (not "AP", which is credit and is entered as such).
+// ("Advanced Placement" is taken out first. A pattern with "not after
+// advanced" in it stops this whole file in Safari before 16.4.)
 function hasPlacementOption(node) {
   return !!node && node.type === "or" &&
-    node.items.some(item => item.type === "condition" && /(?<!advanced )placement|diagnostic (?:test|exam)/i.test(item.text || ""));
+    node.items.some(item => item.type === "condition" &&
+      /placement|diagnostic (?:test|exam)/i.test((item.text || "").replace(/advanced placement/gi, "")));
 }
 
 function chooseShown(settings) {
@@ -4899,6 +4924,24 @@ function updateOffscreen() {
   }
   // On phones, keep the bottom bar above the course sheet when it's open.
   el.offDown.style.bottom = (view.coveredBelow + 10) + "px";
+  el.offUp.style.top = "";
+  keepOffFocus(el.offUp, "top", el.offDown, view);
+  keepOffFocus(el.offDown, "bottom", el.offUp, view);
+}
+
+// A bar must not cover the course it's about. Pointing at a course near the
+// edge would put the bar under the pointer, and the click would miss the course.
+// So it moves past the course, if there's room before the other bar. (In the
+// strip above a small phone's sheet there may be none; there it stays.)
+function keepOffFocus(bar, edge, otherBar, view) {
+  const box = boxFor(focus.code);
+  if (!box || bar.hidden) return;
+  const b = bar.getBoundingClientRect(), r = box.getBoundingClientRect();
+  if (r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) return;
+  const past = (edge === "top" ? r.bottom - b.top : b.bottom - r.top) + 8;
+  const other = otherBar.hidden ? { top: view.bottom, bottom: view.top } : otherBar.getBoundingClientRect();
+  if (edge === "top" ? b.bottom + past > other.top : b.top - past < other.bottom) return;
+  bar.style[edge] = parseFloat(getComputedStyle(bar)[edge]) + past + "px";
 }
 
 // "ANTH 105BW, ANTH 106, ANTH 120MJ and 10 more", nearest first.
@@ -9096,10 +9139,21 @@ function planFromData(data) {
   });
 }
 
+// Safari lets a page copy only during the click itself, and the link takes a
+// moment to make. So copying starts at once, with a promise of the text.
+function copyWhenReady(text) {
+  if (typeof ClipboardItem === "undefined" || !navigator.clipboard.write) return text.then(t => navigator.clipboard.writeText(t));
+  const blob = text.then(t => new Blob([t], { type: "text/plain" }));
+  return navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
+    .catch(() => text.then(t => navigator.clipboard.writeText(t)));
+}
+
 async function shareLink() {
-  const url = location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + await packPlanShort();
-  if (navigator.clipboard && location.protocol !== "file:") {
-    navigator.clipboard.writeText(url).then(
+  const making = packPlanShort().then(packed => location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + packed);
+  const copying = navigator.clipboard && location.protocol !== "file:" ? copyWhenReady(making) : null;
+  const url = await making;
+  if (copying) {
+    copying.then(
       () => say("Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."),
       () => say("Copy this link: " + url));
   } else {
@@ -10572,6 +10626,7 @@ function clearCollege() {
 }
 
 if (transferEl.area) {
+  transferEl.area.addEventListener("keydown", enterSends);      // search.js
   transferEl.area.addEventListener("submit", function (event) {
     if (event.target.id !== "college-form") return;
     event.preventDefault();
@@ -11785,6 +11840,7 @@ function fillExplore() {
   if (focus) focus.addEventListener("click", function () { el.majorInput.focus(); });
   const form = document.getElementById("compare-form");
   if (form) {
+    form.addEventListener("keydown", enterSends);      // search.js
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const name = document.getElementById("compare-input").value;
