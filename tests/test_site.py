@@ -1908,7 +1908,7 @@ def part_map_and_plan(p):
     plan_action(page, "plan-import")
     page.fill("#transcript-text", transcript_text())
     page.click("#transcript-read")
-    page.wait_for_timeout(200)
+    page.wait_for_selector(".review-table", timeout=10000)
     page.click("#transcript-apply")
     page.wait_for_timeout(500)
     used = page.evaluate("""() => { const ys = new Set(); for (const c of Object.keys(plan.placed)) ys.add(Number(plan.placed[c].split('-')[0]));
@@ -2000,7 +2000,7 @@ def part_map_and_plan(p):
     plan_action(page, "plan-import")
     page.fill("#transcript-text", transcript_text())
     page.click("#transcript-read")
-    page.wait_for_timeout(200)
+    page.wait_for_selector(".review-table", timeout=10000)
     rows = read_rows()
     check("transcript (pasted): every course read, with units and grades", rows == expected_rows(),
           [r for r in rows if r not in expected_rows()] or rows)
@@ -4991,7 +4991,7 @@ def check_network(p):
     page.keyboard.press("Escape")
     back("ucsb/credit.json")
     page.click("#credit-button")
-    page.wait_for_timeout(500)
+    page.wait_for_selector("#ap-list select", timeout=10000)
     check("network: opened again, it shows the exams and counts the saved scores",
           page.locator("#ap-list select").count() > 20 and page.evaluate("isDone('MATH 3A')"), page.inner_text("#ap-list")[:120])
     check("network: ...and only opening it takes nothing out of the plan", page.evaluate("Boolean(plan.placed['MATH 3A'])"))
@@ -5020,7 +5020,7 @@ def check_network(p):
     back("campuses.json")
     page.click("#explore-across summary")
     page.click("#explore-across summary")
-    page.wait_for_timeout(700)
+    page.wait_for_selector("#explore-across table.across", timeout=10000)
     check("network: opened again, it loads", page.locator("#explore-across table.across").count() == 1, page.inner_text(".across-body")[:120])
 
     # The other two.
