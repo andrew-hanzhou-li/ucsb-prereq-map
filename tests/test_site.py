@@ -4896,6 +4896,94 @@ def check_polish(p):
     browser.close()
 
 
+def check_look(p):
+    """22. How the site looks (Andrew, 2026-12-23): the map always shows its
+    prerequisite lines and none runs through words; four text sizes and one
+    typeface; courses without boxes; one kind of button; short slot names."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1440, "height": 900})
+
+    def open_view(address, view):
+        page.goto("about:blank")
+        page.goto(SITE + address)
+        page.wait_for_function("view => typeof graph !== 'undefined' && graph && currentView === view", arg=view, timeout=15000)
+        page.wait_for_timeout(400)
+
+    # The map, before anything is chosen: two majors, one with a tangled chain.
+    for program in ("chemical-engineering-bs", "computer-engineering-bs"):
+        open_view("#ucsb/" + program, "map")
+        got = page.evaluate("""() => {
+          const o = el.stage.getBoundingClientRect(), quiet = [...document.querySelectorAll('.quiet')];
+          const boxes = [...document.querySelectorAll('.box[data-code]')].map(b => { const r = b.getBoundingClientRect();
+            return { code: b.dataset.code, left: r.left - o.left + 1, top: r.top - o.top + 1, right: r.right - o.left - 1, bottom: r.bottom - o.top - 1 }; });
+          const through = [];
+          for (const path of quiet) for (let at = 0, n = path.getTotalLength(); at < n; at += 5) {
+            const q = path.getPointAtLength(at), hit = boxes.find(b => q.x > b.left && q.x < b.right && q.y > b.top && q.y < b.bottom);
+            if (hit) { through.push(hit.code); break; } }
+          const needed = linesWithoutShortcuts(Object.keys(stepOf)).filter(l => l.type === 'required' && stepOf[l.from] !== undefined);
+          const uphill = needed.filter(l => boxFor(l.from).getBoundingClientRect().top > boxFor(l.to).getBoundingClientRect().top).map(l => l.from + ' to ' + l.to);
+          return { lines: quiet.length, solid: quiet.filter(q => !q.classList.contains('alternative')).length, needed: needed.length, through, uphill }; }""")
+        check("look %s: the lines show before a course is chosen, one for each prerequisite others don't imply" % program,
+              got["solid"] == got["needed"] > 20, got)
+        check("look %s: no line runs through a course's words" % program, not got["through"], got["through"])
+        check("look %s: each course is below the ones it needs" % program, not got["uphill"], got["uphill"])
+    check("look: MATH 2A, 2B and 4A are one column, straight down", page.evaluate(
+          "new Set(['MATH 2A', 'MATH 2B', 'MATH 4A'].map(c => boxFor(c).getBoundingClientRect().left)).size") == 1)
+    check("look: a line others imply is left out (MATH 2A to MATH 4A)", page.evaluate(
+          "!linesWithoutShortcuts(Object.keys(stepOf)).some(l => l.from === 'MATH 2A' && l.to === 'MATH 4A' && l.type === 'required')"))
+    steps = page.evaluate("[...document.querySelectorAll('.step-row .row-label [aria-hidden]')].slice(0, 3).map(e => e.textContent + ' ' + getComputedStyle(e).fontSize)")
+    check("look: a big number marks each step", steps == ["1 28px", "2 28px", "3 28px"], steps)
+    check("look: the instructions take one line", page.evaluate(
+          "(() => { const e = document.querySelector('.map-head'); return e.getBoundingClientRect().height; })()") < 40)
+    page.evaluate("focusOn('MATH 4A')")
+    check("look: choosing a course adds its red and blue lines", page.locator(".arrow").count() > 5)
+
+    # Four text sizes and one typeface, on every screen; one filled button.
+    sizes = """() => { const sizes = new Set(), faces = new Set();
+      for (const e of document.body.querySelectorAll('*')) { const r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || e.closest('.visually-hidden') || ![...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
+        const s = getComputedStyle(e); sizes.add(parseFloat(s.fontSize)); faces.add(s.fontFamily.split(',')[0].replace(/["']/g, '')); }
+      return [[...sizes].filter(z => ![13, 16, 20, 28].includes(z)), [...faces]]; }"""
+    for campus, program in (("ucsb", "economics-ba"), ("ucb", "economics-ba")):
+        for view, address in (("map", "#%s/%s"), ("plan", "#%s/plan/%s"), ("transfer", "#%s/transfer/%s")):
+            open_view(address % (campus, program), view)
+            if view == "plan":
+                page.evaluate("autoFill(); refreshPlan()")
+            odd, faces = page.evaluate(sizes)
+            check("look %s %s: only the four text sizes" % (campus, view), not odd, odd)
+            check("look %s %s: one typeface" % (campus, view), faces == ["Libre Franklin"], faces)
+            filled = page.evaluate("""() => { const ink = getComputedStyle(document.body).color;
+              return [...document.querySelectorAll('button')].filter(b => b.offsetWidth && getComputedStyle(b).backgroundColor === ink).map(b => b.textContent.trim()); }""")
+            expected = {"map": [], "plan": ["Auto-fill the rest"], "transfer": ["Plan my years there"]}[view]
+            check("look %s %s: one filled button for the main action, no others" % (campus, view), filled == expected, filled)
+
+    # The plan: words without boxes, and slots with short names.
+    open_view("#ucsb/plan/computer-engineering-bs", "plan")
+    page.evaluate("autoFill(); refreshPlan()")
+    check("look: courses in the plan have no box around them", page.evaluate(
+          "[...document.querySelectorAll('.chip:not(.substitute)')].every(c => getComputedStyle(c).borderTopWidth === '0px')"))
+    slots = page.evaluate("[...document.querySelectorAll('.chip.elective-slot')].map(c => [c.querySelector('.chip-code').textContent, c.title])")
+    check("look: an open slot says Elective, and its title names the list",
+          ["Elective", "Computer Engineering electives"] in slots, slots)
+    check("look: a general education slot still says GE", any(s[0].startswith("GE: ") for s in slots), slots)
+    check("look: no slot's name is cut off", page.evaluate(
+          "[...document.querySelectorAll('.chip.elective-slot .chip-code')].every(c => c.scrollWidth <= c.clientWidth + 1)"))
+    check("look: no JavaScript errors", not page.errors, page.errors)
+    page.close()
+
+    # A phone's two columns have no room for the lines: they show on a tap.
+    phone = new_page(browser, viewport={"width": 390, "height": 844}, has_touch=True)
+    phone.goto(SITE + "#ucsb/computer-engineering-bs")
+    phone.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=15000)
+    check("look phone: no lines until a course is tapped", phone.locator(".quiet").count() == 0)
+    phone.tap(".box[data-code='MATH 2A']")
+    phone.wait_for_timeout(300)
+    check("look phone: a tap shows that course's lines", phone.locator(".arrow").count() > 3)
+    check("look phone: no JavaScript errors", not phone.errors, phone.errors)
+    phone.close()
+    browser.close()
+
+
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
 # runs only those parts; tests/run_site_parts.py runs them all side by side.
 PARTS = {
@@ -4917,6 +5005,7 @@ PARTS = {
     "plans": check_plans,
     "chat": check_claude_chat,
     "polish": check_polish,
+    "look": check_look,
     "single": part_single_file,
 }
 

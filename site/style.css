@@ -955,9 +955,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 1px 0 2px;
+  width: calc(100% + 12px);
+  margin: 0 -6px;          /* room for the tint of a chosen course */
+  padding: 1px 6px 2px;
   font: inherit;
   font-size: var(--text);
   text-align: left;
@@ -975,7 +975,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .chip-needs { flex-basis: 100%; min-width: 0; font-size: var(--small); color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* One line above the grid in place of a "?" on most courses (plan-grid.js). */
 .plan-assumed { margin: 0 0 10px; max-width: 70ch; }
-.chip.selected { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 1px; }
+.chip.selected { background: #e4e7ec; border-radius: var(--corner); }
+.chip.selected .chip-code { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 /* A slot is still a choice to make: gray, not a course's bold ink. */
 .chip.elective-slot .chip-code { font-weight: 400; color: var(--muted); white-space: normal; }
 .plan-years { font-size: var(--text); }

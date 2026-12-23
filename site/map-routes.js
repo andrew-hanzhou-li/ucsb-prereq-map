@@ -36,7 +36,8 @@ function mapColumns() {
   place nearest to the column of the course it needs. Courses joined to
   nothing come last and, below a step's first line, start from the right, so
   the lines from the courses above have a clear way down (phones, with two
-  columns and no lines, just fill up).
+  columns and no lines, just fill up). A course that can be taken together
+  with the one it needs (PHYS 7L with PHYS 7C) shares its step, on a lower line.
 */
 function placeSteps(columns) {
   const steps = [];
@@ -51,16 +52,21 @@ function placeSteps(columns) {
     const full = new Set();
     const order = codes.slice().sort((a, b) =>
       (followers[b] || 0) - (followers[a] || 0) || roleRank(a) - roleRank(b) || bySortKey(a, b));
+    const together = {};           // what each course needs from its own step
+    for (const code of codes) together[code] = neededTogether(code).filter(from => codes.includes(from));
+    const goesFirst = new Set(Object.values(together).flat());
     for (const code of order) {
       const wanted = wantedColumn(code, places);
       const alone = wanted === null && !followers[code];
+      const top = Math.max(0, ...together[code].map(from => places[from] ? places[from].row + 1 : 0));
       let best = null;
-      for (let row = 0; row < rows; row++) {
+      for (let row = top; row < Math.max(rows, top + 1); row++) {
         for (let column = 0; column < columns; column++) {
           if (full.has(row + "," + column)) continue;
           // With no course to sit under, fill the step from its top left.
           const across = alone && row && columns >= 3 ? columns - 1 - column : column;
-          const cost = wanted === null ? row * columns + across : Math.abs(column - wanted) + row * 1.5;
+          let cost = wanted === null ? row * columns + across : Math.abs(column - wanted) + row * 1.5;
+          if (goesFirst.has(code) && row === rows - 1) cost += columns * rows;     // leave a line below it
           if (!best || cost < best.cost) best = { row: row, column: column, cost: cost };
         }
       }
@@ -69,6 +75,13 @@ function placeSteps(columns) {
     }
   }
   return places;
+}
+
+// Courses this one needs that may be in its own step. A lecture and lab that
+// each need the other have no order, so they aren't listed.
+function neededTogether(code) {
+  const required = c => prereqsOnMap(c).filter(p => p.type === "required").map(p => p.from);
+  return required(code).filter(from => stepOf[from] === stepOf[code] && !required(from).includes(code));
 }
 
 // The column of the course this one needs: the latest one, since that is the nearest above.
