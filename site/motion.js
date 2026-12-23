@@ -191,7 +191,10 @@ function startSkeleton() {
   layout.setAttribute("aria-busy", "true");
   clearTimeout(skeletonTimer);
   skeletonTimer = setTimeout(function () {
-    if (layout.querySelector(".skeleton-clip")) return;
+    // One from the load before may still be sliding off: it makes way for this one.
+    const before = layout.querySelector(".skeleton-clip");
+    if (before && !before.querySelector(".handing-off")) return;
+    if (before) before.remove();
     const rows = [5, 4, 5, 3].map(function (n) {
       return '<div class="skeleton-row"><span class="skeleton-label"></span>' + '<span class="skeleton-box"></span>'.repeat(n) + "</div>";
     }).join("");
@@ -209,6 +212,7 @@ function endSkeleton() {
   const clip = layout.querySelector(".skeleton-clip");
   if (!clip) return;
   const sheet = clip.querySelector(".skeleton");
+  if (sheet.classList.contains("handing-off")) return;     // already sliding off, from the load before
   if (lessMotion() || !sheet.animate) {
     clip.remove();
     return;

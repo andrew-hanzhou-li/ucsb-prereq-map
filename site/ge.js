@@ -39,7 +39,8 @@ function loadGe() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.ge || null)
-      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null).catch(() => null))
+      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null)
+          .catch(() => { geData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
         return data;
@@ -314,7 +315,10 @@ function geChoiceList(codes, attribute) {
 // The panel for a GE slot (showElectiveSlot calls this for "ge." keys).
 function geSlotHtml(slot) {
   const system = geReady() && geSystem();
-  if (!system) return '<p class="note">The GE course list is still loading.</p>';
+  if (!system) {
+    loadGe();
+    return '<p class="note">The GE course list hasn\'t loaded yet. Open this slot again in a moment.</p>';
+  }
   const keys = geSlotKeys(slot.key);
   return "<p>Choose a course that counts for " + escapeHtml(keys.map(k => geShortName(system, k)).join(" and ")) + ":</p>" +
          geChoiceList(geChoices(keys, system), "data-plan-fill");

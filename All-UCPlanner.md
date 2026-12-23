@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish look single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish look network single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -377,6 +377,14 @@ Andrew said the site still looked AI-made and asked for the cause first. He appr
 - **Names:** `slotShortTitle()` in `planner.js` ("Elective"); `slotTitle()` is still the full name.
 - **Motion:** the main button no longer leans toward the pointer.
 - **Tests:** site part `look`.
+
+## 8r. Slow and broken connections (2026-12-23)
+
+Andrew asked for one big sweep instead of fixing random test failures two at a time. Every part of the site suite ran with slow files, with data arriving at random times and on a slowed processor, and a script clicked around at random on all nine campuses.
+- **Address:** a course chosen on the old map while a program loads no longer puts the old program back in the address (`onItsWay` in `app.js`).
+- **Loading rows:** a program opened within half a second of another one shows its gray rows (`startSkeleton()` in `motion.js`).
+- **Files that didn't load** are asked for again the next time they're needed: the course list, the AP chart (`loadCreditTable()`), GE rules, past grades, the comparison with other UCs, the requirement lists and the college names. Before, each stayed missing until a reload.
+- **Tests:** `open_page(page, address)` waits until the page shows that campus, view and program. Use it to open a page in a test. Site part `network` covers dropped files; `polish` covers the first two.
 
 ## 9. Earlier campuses: short notes
 

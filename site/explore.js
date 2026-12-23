@@ -366,7 +366,8 @@ let requirementIndex = null;      // { campus, promise } for data/<campus>/requi
 function loadRequirementIndex() {
   if (window.EMBEDDED) return Promise.resolve(null);
   if (!requirementIndex || requirementIndex.campus !== CAMPUS) {
-    requirementIndex = { campus: CAMPUS, promise: fetch(dataUrl("requirements.json")).then(r => r.json()).catch(() => null) };
+    requirementIndex = { campus: CAMPUS, promise: fetch(dataUrl("requirements.json")).then(r => r.json())
+      .catch(() => { requirementIndex = null; return null; }) };     // it didn't load: the next look tries again
   }
   return requirementIndex.promise;
 }
@@ -580,7 +581,10 @@ let campusTable = null;           // a promise of data/campuses.json
 
 function loadCampusTable() {
   if (window.EMBEDDED) return Promise.resolve(null);
-  if (!campusTable) campusTable = fetch("data/campuses.json").then(r => r.json()).catch(() => null);
+  if (!campusTable) {
+    campusTable = fetch("data/campuses.json").then(r => r.json())
+      .catch(() => { campusTable = null; return null; });            // it didn't load: the next look tries again
+  }
   return campusTable;
 }
 
@@ -719,7 +723,11 @@ function fillAcross() {
     box.dataset.filled = "yes";
     loadCampusTable().then(function (table) {
       const body = box.querySelector(".across-body");
-      if (!table) { body.innerHTML = '<p class="note">The comparison didn\'t load.</p>'; return; }
+      if (!table) {
+        body.innerHTML = '<p class="note">The comparison didn\'t load. Close this and open it again to retry.</p>';
+        delete box.dataset.filled;
+        return;
+      }
       body.innerHTML = currentPrograms.map(function (program) {
         const parts = nameParts(program.name);
         const matches = matchAcross(table, parts.words, { kind: program.kind, degree: parts.degree });

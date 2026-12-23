@@ -194,13 +194,16 @@ def new_page(browser, **options):
 
 
 def open_page(page, address):
-    """Go to an address ("#ucd/" or "#ucd/plan/<program>") and wait until the
-    page shows it. Another campus reloads the page. Until the reload is done,
-    the old campus is still there and looks ready, or the site's names don't
-    exist yet. So ask the page which campus, view and program it has loaded."""
+    """Go to an address ("#ucd/", "#ucd/<program>" or "#ucd/plan/<program>")
+    and wait until the page shows it. Another campus reloads the page. Until
+    the reload is done, the old campus is still there and looks ready, or the
+    site's names don't exist yet. So ask the page which campus, view and
+    program it has loaded."""
     page.goto(SITE + address)
     campus, _, place = address.split("#")[1].partition("/")
     view, _, program = place.partition("/")
+    if view not in ("", "plan", "transfer"):       # "<program>/<course>": the map
+        view, program = "map", view
     page.wait_for_function("""([campus, view, program]) =>
         typeof CAMPUS !== 'undefined' && CAMPUS === campus && typeof currentPrograms !== 'undefined' &&
         !document.body.classList.contains('choosing-campus') && document.body.dataset.view === view &&
@@ -1028,7 +1031,7 @@ def check_transcript_readers(p):
     read = """async ([text, html]) => { await loadTranscriptCodes(); if (html) text = htmlText(text);
       return parseTranscript(text).map(r => [r.code, r.grade, r.units, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null]); }"""
     for campus, major, text, want, system in cases:
-        page.goto(SITE + "#%s/plan/%s" % (campus, major))
+        open_page(page, "#%s/plan/%s" % (campus, major))
         page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
         got = page.evaluate(read, [text, campus == "uci"])
         check("%s: the transcript reader is offered (%s), and a sample is read: codes, grades, units, terms" % (campus, system),
@@ -1037,7 +1040,7 @@ def check_transcript_readers(p):
         page.evaluate("localStorage.removeItem('prereq.' + CAMPUS + '.plan')")
 
     # Merced (semesters): the transcript goes into the plan.
-    page.goto(SITE + "#ucm/plan/computer-science-and-engineering-b-s")
+    open_page(page, "#ucm/plan/computer-science-and-engineering-b-s")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     plan_action(page, "plan-import")
     page.fill("#transcript-text", ts.MERCED)
@@ -1062,7 +1065,7 @@ def check_transcript_readers(p):
     pdf_path = os.path.join(folder, "test_transcript_ucd.pdf")
     pdf_maker.pdf(path=pdf_path)
     pdf_maker.close()
-    page.goto(SITE + "#ucd/plan/computer-science-bs")
+    open_page(page, "#ucd/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     plan_action(page, "plan-import")
     page.set_input_files("#transcript-file", pdf_path)
@@ -1078,7 +1081,7 @@ def check_transcript_readers(p):
     html_path = os.path.join(folder, "test_transcript_uci.html")
     with open(html_path, "w") as f:
         f.write(ts.IRVINE_HTML)
-    page.goto(SITE + "#uci/plan/computer-science-b-s")
+    open_page(page, "#uci/plan/computer-science-b-s")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     plan_action(page, "plan-import")
     page.set_input_files("#transcript-file", html_path)
@@ -1195,7 +1198,7 @@ def check_themes(p):
     want = {"ucsb": ("rgb(0, 54, 96)", "Gauchos"), "ucla": ("rgb(39, 116, 174)", "Bruins"),
             "uci": ("rgb(37, 87, 153)", "Anteaters"), "ucsc": ("rgb(0, 60, 108)", "Banana Slugs")}
     for campus, (band, team) in want.items():
-        page.goto(SITE + "#%s/" % campus)
+        open_page(page, "#%s/" % campus)
         page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
         got = page.evaluate("""[getComputedStyle(document.querySelector('.mast')).backgroundColor,
             document.querySelector('.campus-team') && document.querySelector('.campus-team').textContent,
@@ -1204,7 +1207,7 @@ def check_themes(p):
         check("themes: %s opens in its own blue, with its team name, tab icon and browser bar" % campus,
               got[0] == band and got[1] == team and got[3] and got[2] == page.evaluate("CAMPUS_THEMES[CAMPUS].band.toLowerCase()"), got)
     # The cheer, only when Auto-fill plans every requirement.
-    page.goto(SITE + "#ucsc/plan/computer-science-b-s")
+    open_page(page, "#ucsc/plan/computer-science-b-s")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     page.evaluate("plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill()")
     message = page.inner_text("#plan-message")
@@ -2491,7 +2494,7 @@ def check_explore(p):
     check("explore: at other UCs, Berkeley in semester units", "semester units" in across)
     check("explore: the panel's table leaves out lower / upper", "Lower / upper" not in across, across)
 
-    page.goto(SITE + "#ucsb/plan/economics-ba+statistics-and-data-science-bs")
+    open_page(page, "#ucsb/plan/economics-ba+statistics-and-data-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && graph.major.programs && graph.major.programs.length === 2",
                            timeout=20000)
     page.evaluate(AUTO_FILL)
@@ -4242,7 +4245,8 @@ def check_claude_chat(p):
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(SITE + "?claude#ucsb/computer-engineering-bs/CMPSC+16")
+    open_page(page, "?claude#ucsb/computer-engineering-bs/CMPSC+16")
+    page.wait_for_function("selected === 'CMPSC 16'", timeout=15000)     # the message carries it
     page.wait_for_selector("#claude-chat:not([hidden])", timeout=20000)
     check("chat: ?claude opens the box at setup", page.is_visible("#claude-chat-setup") and not page.is_visible("#claude-chat-talk"))
 
@@ -4520,11 +4524,17 @@ def check_polish(p):
     page.evaluate("document.activeElement.blur()")
 
     # 4. The view pill: halfway, it covers both links (the front edge went first); then it sits on the new one.
-    page.evaluate("""() => { window.pillFrames = []; const pill = document.querySelector('.views-pill'), end = performance.now() + 900;
-      (function frame() { const r = pill.getBoundingClientRect(); window.pillFrames.push([r.left, r.right]);
-        if (performance.now() < end) requestAnimationFrame(frame); })(); }""")
+    # Measured on the animation's own clock, so a slow computer can't skip part of it.
+    page.evaluate("""() => { window.pillFrames = []; const pill = document.querySelector('.views-pill');
+      const look = () => { const r = pill.getBoundingClientRect(); window.pillFrames.push([r.left, r.right]); };
+      look();
+      (function frame() { const move = pill.getAnimations()[0]; if (!move) return requestAnimationFrame(frame);
+        move.pause();
+        for (let t = 0; t <= move.effect.getTiming().duration; t += 20) { move.currentTime = t; look(); }
+        move.finish(); })(); }""")
     a = page.locator("#view-map").bounding_box()
     page.click("#view-plan")
+    page.wait_for_function("currentView === 'plan'", timeout=15000)
     page.wait_for_timeout(1000)
     b = page.locator("#view-plan").bounding_box()
     frames = page.evaluate("window.pillFrames")
@@ -4714,6 +4724,32 @@ def check_polish(p):
     page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
     page.wait_for_timeout(300)
     check("skeleton: a quick load shows none", page.evaluate("window.skeletons") == 0)
+    # Opened while the rows of the load before are still sliding off, a program gets rows of its own.
+    held = []
+    page.route("**/data/ucsb/computer-engineering-bs.json", lambda route: held.append(route))
+    page.route("**/data/ucsb/zoology-bs.json", lambda route: held.append(route))
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_selector(".skeleton-clip")
+    held.pop().continue_()
+    page.wait_for_function("document.querySelector('.skeleton.handing-off')", timeout=15000)
+    page.evaluate("location.hash = '#ucsb/zoology-bs'")
+    page.wait_for_timeout(900)
+    check("skeleton: a program opened right after another one shows rows too",
+          page.locator(".skeleton-clip").count() == 1 and page.locator(".skeleton.handing-off").count() == 0)
+    # The map before it is still there: a course chosen on it doesn't take over the address.
+    page.evaluate("selectCourse('MATH 4A')")
+    check("address: a course chosen on the old map while a program loads leaves the new address alone",
+          page.evaluate("[selected, location.hash]") == ["MATH 4A", "#ucsb/zoology-bs"], page.evaluate("location.hash"))
+    held.pop().continue_()
+    page.wait_for_function("graph && graph.major.programs.length === 1 && currentPrograms[0].file === 'zoology-bs.json'", timeout=15000)
+    page.wait_for_selector(".skeleton-clip", state="detached", timeout=15000)
+    check("address: ...and names the program on the page once it's there", page.evaluate("location.hash") == "#ucsb/zoology-bs" and
+          "Zoology" in page.inner_text("#chosen") and page.locator(".skeleton-clip").count() == 0, page.evaluate("location.hash"))
+    page.unroute("**/data/ucsb/computer-engineering-bs.json")
+    page.unroute("**/data/ucsb/zoology-bs.json")
+    page.evaluate("location.hash = '#ucsb/economics-ba'")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.wait_for_selector(".skeleton-clip", state="detached", timeout=15000)
 
     # Undo after "Clear all marks".
     box(page, "ECON 1").click()
@@ -4912,6 +4948,93 @@ def check_polish(p):
     browser.close()
 
 
+def check_network(p):
+    """A connection that drops for a moment: a file that didn't load is
+    asked for again the next time it's needed, without a reload."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1400, "height": 900})
+
+    def dropped(file):
+        page.route("**/data/" + file, lambda route: route.abort())
+
+    def back(file):
+        page.unroute("**/data/" + file)
+
+    # The course list, used by the course box, the transcript reader and the Credit box.
+    dropped("ucsb/course-index.json")
+    open_page(page, "#ucsb/")
+    page.click("#course-input")
+    page.evaluate("loadTranscriptCodes()")
+    check("network: with no course list, the course box finds nothing", page.evaluate("(findCourses('cs 16')[0] || {}).value") is None)
+    back("ucsb/course-index.json")
+    page.evaluate("document.activeElement.blur()")
+    page.click("#course-input")
+    page.wait_for_function("courseIndex !== null", timeout=5000)
+    page.fill("#course-input", "cs 16")
+    page.wait_for_timeout(150)
+    found = page.locator("#course-input ~ .search-list li").all_inner_texts()
+    check("network: the course box works once the connection is back", found and found[0].startswith("CMPSC 16"), found[:3])
+    check("network: so does matching course codes",
+          page.evaluate("loadTranscriptCodes().then(() => transcriptCodes.has('CMPSC 16'))"))
+    asked = []
+    page.on("request", lambda request: asked.append(request.url) if "course-index" in request.url else None)
+    page.evaluate("async () => { courseIndex = null; indexOnItsWay = null; await Promise.all([loadCourseIndex(), loadTranscriptCodes(), loadCourseIndex()]); }")
+    check("network: two askers at once share one download", len(asked) == 1, asked)
+
+    # The AP chart: the Credit box says to open it again, and that works.
+    dropped("ucsb/credit.json")
+    page.goto("about:blank")
+    open_page(page, "#ucsb/plan/economics-ba")
+    page.evaluate("credit.ap = {'Calculus BC': 5}; creditChanged(); addCourse('MATH 3A')")
+    page.click("#credit-button")
+    check("network: with no AP chart, the Credit box says so", "didn't load" in page.inner_text("#ap-list"), page.inner_text("#ap-list")[:120])
+    page.keyboard.press("Escape")
+    back("ucsb/credit.json")
+    page.click("#credit-button")
+    page.wait_for_timeout(500)
+    check("network: opened again, it shows the exams and counts the saved scores",
+          page.locator("#ap-list select").count() > 20 and page.evaluate("isDone('MATH 3A')"), page.inner_text("#ap-list")[:120])
+    check("network: ...and only opening it takes nothing out of the plan", page.evaluate("Boolean(plan.placed['MATH 3A'])"))
+    page.keyboard.press("Escape")
+    page.evaluate("credit.ap = {}; creditChanged()")
+
+    # General education and past grades: the next program opened asks again.
+    dropped("ucsb/ge.json")
+    dropped("ucsb/past-grades.json")
+    page.goto("about:blank")
+    open_page(page, "#ucsb/economics-ba")
+    check("network: a program opens without GE rules and past grades",
+          not page.evaluate("Boolean(geReady())") and not page.evaluate("Boolean(pastGradesData && pastGradesData.data)"))
+    back("ucsb/ge.json")
+    back("ucsb/past-grades.json")
+    open_page(page, "#ucsb/computer-engineering-bs")
+    check("network: the next program has both",
+          page.evaluate("Boolean(geReady())") and page.evaluate("Boolean(pastGradesData && pastGradesData.data)"))
+
+    # The comparison with other UCs: closed and opened again.
+    dropped("campuses.json")
+    page.click("#explore-across summary")
+    page.wait_for_function("document.querySelector('.across-body').textContent.includes('load')", timeout=5000)
+    page.wait_for_timeout(300)
+    check("network: a comparison that didn't load says so", "didn't load" in page.inner_text(".across-body"), page.inner_text(".across-body"))
+    back("campuses.json")
+    page.click("#explore-across summary")
+    page.click("#explore-across summary")
+    page.wait_for_timeout(700)
+    check("network: opened again, it loads", page.locator("#explore-across table.across").count() == 1, page.inner_text(".across-body")[:120])
+
+    # The other two.
+    for file, load, empty in (("ucsb/requirements.json", "requirementIndex = null; loadRequirementIndex().then(Boolean)", False),
+                              ("community_colleges.json", "collegeNames = null; loadColleges().then(names => names.length > 0)", False)):
+        dropped(file)
+        first = page.evaluate(load)
+        back(file)
+        again = page.evaluate(load.split("; ")[1])
+        check("network: %s is asked for again" % file, first is empty and again is True, (first, again))
+    check("network: no JavaScript errors", not page.errors, page.errors)
+    browser.close()
+
+
 def check_look(p):
     """22. How the site looks (Andrew, 2026-12-23): the map always shows its
     prerequisite lines and none runs through words; four text sizes and one
@@ -5013,7 +5136,7 @@ def check_look(p):
 
 
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
-# runs only those parts; tests/run_site_parts.py runs them all side by side.
+# runs only those parts.
 PARTS = {
     "majors": part_front_and_majors,
     "map": part_map_and_plan,
@@ -5034,6 +5157,7 @@ PARTS = {
     "chat": check_claude_chat,
     "polish": check_polish,
     "look": check_look,
+    "network": check_network,
     "single": part_single_file,
 }
 

@@ -327,6 +327,13 @@ window.addEventListener("storage", function (event) {
     if (creditTable) moveRenamedExams();     // (saved by a tab that still has the old names)
   }
   if (changed(SAVE_KEY)) taken = loadTaken();
+  redrawStudent();
+});
+
+// Draws again whatever shows the plan, the credit or the courses taken,
+// after they came from somewhere else than a click here. Saves nothing and
+// takes nothing out of the plan.
+function redrawStudent() {
   creditCache = null;
   doneChanged();
   if (creditEl.box.open) fillCreditBox();
@@ -337,4 +344,4 @@ window.addEventListener("storage", function (event) {
   if (currentView === "map") {
     if (selected) showDetails(selected); else showMajorSummary();
   }
-});
+}

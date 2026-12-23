@@ -43,7 +43,8 @@ function loadColleges() {
   if (!collegeNames) {
     collegeNames = window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.colleges || [])
-      : fetch("data/community_colleges.json").then(r => r.ok ? r.json() : []).catch(() => []);
+      : fetch("data/community_colleges.json").then(r => r.ok ? r.json() : [])
+          .catch(() => { collegeNames = null; return []; });         // it didn't load: the next look tries again
   }
   return collegeNames;
 }

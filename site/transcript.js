@@ -219,13 +219,9 @@ let transcriptCodes = null;       // Set of the catalog's course codes
 let transcriptSubjects = null;    // subject codes, longest first
 
 async function loadTranscriptCodes() {
-  if (transcriptCodes) return;
-  try {
-    const index = window.EMBEDDED ? window.EMBEDDED.courseIndex : await (await fetch(dataUrl("course-index.json"))).json();
-    transcriptCodes = new Set(Object.keys(index || {}));
-  } catch (error) {
-    transcriptCodes = new Set();
-  }
+  if (transcriptCodes && transcriptCodes.size) return;     // (empty: it didn't load, so try again)
+  await loadCourseIndex();                                 // search.js
+  transcriptCodes = new Set(Object.keys(courseIndex || {}));
   const subjects = new Set();
   transcriptCodes.forEach(code => subjects.add(code.slice(0, code.lastIndexOf(" "))));
   transcriptSubjects = Array.from(subjects).filter(Boolean).sort((a, b) => b.length - a.length);

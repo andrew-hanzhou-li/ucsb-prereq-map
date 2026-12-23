@@ -60,6 +60,7 @@ let dataDates = {};         // the catalog year and build date in majors.json (f
 let currentView = "map";    // "map", "plan" (planner.js) or "transfer" (transfer.js)
 let graph = null;           // the loaded major's graph
 let loading = 0;            // counts loads, so a slow one can't replace a newer one
+let onItsWay = 0;           // the load that is still running (its number in `loading`), or 0
 let nodesById = {};         // course code -> course from the graph
 let taken = loadTaken();    // course codes marked as taken (shared by all majors)
 
@@ -152,15 +153,7 @@ async function start() {
     return;
   }
 
-  // The AP chart, for the Credit box. Without it the site still works;
-  // only AP credit can't be entered.
-  try {
-    if (!campusDetails().apChart) throw new Error("no AP chart for this campus yet");
-    creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
-    moveRenamedExams();      // student.js
-  } catch (error) {
-    creditTable = null;
-  }
+  await loadCreditTable();
 
   fillBrowseLists();
   // The two search boxes (search.js). Picking a program adds it to the ones
@@ -195,6 +188,18 @@ async function start() {
   // The About box's link to the one-file copy: in the copy itself, it would point at itself.
   if (window.EMBEDDED) document.querySelectorAll(".download-link").forEach(a => a.removeAttribute("href"));
   updateTakenStatus();
+}
+
+// The AP chart, for the Credit box. Without it the site still works; only
+// AP credit can't be entered. Opening the box tries again (credit.js).
+async function loadCreditTable() {
+  if (creditTable || !campusDetails().apChart) return;
+  try {
+    creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
+    moveRenamedExams();      // student.js
+  } catch (error) {
+    creditTable = null;
+  }
 }
 
 // The words on the page that name the campus, its catalog and what a
@@ -332,6 +337,7 @@ function transferHashFor(programs) {
 function rememberInAddress() {
   if (!currentPrograms.length || currentView !== "map") return;
   if (document.body.classList.contains("choosing-campus")) return;   // the address is #campus
+  if (onItsWay === loading) return;       // the address already names the program that is loading
   const code = selected && nodesById[selected] ? selected : null;
   const target = hashFor(currentPrograms, code);
   if (location.hash !== target) history.replaceState(null, "", target);
@@ -583,6 +589,7 @@ function showChosen() {
 // Returns false if they didn't load.
 async function loadPrograms(programs) {
   const ticket = ++loading;
+  onItsWay = ticket;
   el.majorInput.blur();
   let loaded;
   try {
@@ -601,6 +608,7 @@ async function loadPrograms(programs) {
   await Promise.all([typeof loadGe === "function" ? loadGe() : null,
                      typeof loadPastGrades === "function" ? loadPastGrades() : null]);
   if (ticket !== loading) return false;     // another program was picked meanwhile
+  onItsWay = 0;
   giveSlotsPrograms();     // plan-requirements.js
   currentPrograms = programs;
   graph = combine(programs, loaded);

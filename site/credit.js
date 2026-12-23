@@ -33,6 +33,7 @@ function openCreditBox() {
   creditEl.status.textContent = "";
   fillCreditBox();
   creditEl.box.showModal();
+  if (!creditTable) loadCreditTable().then(function () { if (creditTable) redrawStudent(); });     // app.js, student.js
   // Codes saved before they were matched to the catalog's spelling
   // ("MAT 21A", Davis's MAT 021A) counted for nothing.
   loadTranscriptCodes().then(function () {

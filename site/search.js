@@ -301,12 +301,20 @@ function pickCourse(item) {
   else showIndexedCourse(item.value);
 }
 
+// Two askers at once share one download. A failed one isn't kept: the next
+// search tries again.
+let indexOnItsWay = null;
+
 async function loadCourseIndex() {
   if (courseIndex) return;
+  if (!indexOnItsWay) {
+    indexOnItsWay = window.EMBEDDED ? Promise.resolve(window.EMBEDDED.courseIndex)
+                                    : fetch(dataUrl("course-index.json")).then(r => r.json());
+  }
   try {
-    courseIndex = window.EMBEDDED ? window.EMBEDDED.courseIndex : await (await fetch(dataUrl("course-index.json"))).json();
+    courseIndex = await indexOnItsWay;
   } catch (error) {
-    courseIndex = {};
+    indexOnItsWay = null;
   }
 }
 
