@@ -14,6 +14,7 @@ Two kinds of tests:
    - every arrow starts and ends at a course in the graph
    - courses you know come in the right order (MATH 3A before 3B before 4A,
      PSTAT 120A before 120B before 120C, ...)
+   - Santa Barbara's hand corrections (program_overrides.json) are in them
 """
 
 import glob
@@ -405,6 +406,283 @@ def ge_row(campus, code):
         return json.load(f)["courses"].get(code)
 
 
+# ---------------------------------------------------------------------------
+# Santa Barbara's hand corrections (data/program_overrides.json)
+# ---------------------------------------------------------------------------
+# The catalog states some rules only in words, and a correction adds each of
+# them. If one is lost (the catalog changed a rule's id), the site would call
+# a requirement finished that isn't.
+
+# What the site must ask for: program, the rule's id in the catalog, and the
+# rule in a few words (see in_short).
+CORRECTED_RULES = [
+    # Mathematics: 2A and 2B, not one of them.
+    ("mathematics-bs", "CRzo6LTg", "all"),
+    ("mathematics-ba", "HnVLxtGz", "all"),
+    ("mathematics-minor", "OVxYNXk2", "all"),
+    ("mathematics-for-high-school-teaching-minor", "sCLCUTlu", "all"),
+    # Units, and limits inside a list.
+    ("political-science-ba", "D3Anbiq6", "all: choose 3, all"),
+    ("computer-science-bs", "uTi3hqSv", "choose 14 (least 7, most 1)"),
+    ("artificial-intelligence-bs", "fojqiY0Q", "choose 9 (most 1)"),
+    ("psychological-brain-sciences-bs", "kZfnMTAk", "units 16 (most 12 units, most 8 units)"),
+    ("actuarial-science-bs", "sq263rXN", "units 8"),
+    ("actuarial-science-bs", "hNCaHO5F", "units 4"),
+    ("communication-ba", "ChtyZ6ug", "units 40 (most 8 units, most 16 units, most 12 units, most 8 units)"),
+    ("electrical-engineering-bs", "GttsdMau", "units 36 (most 4 units, most 1)"),
+    ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
+    ("mechanical-engineering-bs", "uRpwLE1N", "units 9 (most 4 units, most 1)"),
+    # Biology: "electives to bring the total to 48 units".
+    ("biological-sciences-bs", "x7rWppbU", "all: choose 1"),
+    ("biological-sciences-ba", "INJxNOR0", "all: choose 1"),
+    ("aquatic-biology-bs", "jTRzrbBy", "all: choose 1"),
+    ("ecology-and-evolution-ba", "CodZY2Il", "all: choose 1, choose 1, choose 1"),
+    ("ecology-and-evolution-ba", "K8o8apC2", "all: choose 1"),
+    ("ecology-and-evolution-bs", "A9EiSAy5", "all: choose 1, choose 1, choose 1"),
+    ("ecology-and-evolution-bs", "SGaIYE23", "all: choose 1"),
+    ("zoology-bs", "imKmcNlk", "all: choose 1"),
+    # Other lists that asked for one course where the catalog asks for units.
+    ("chemistry-ba", "W5KRtTGl", "units 3"),
+    ("chemistry-bs", "Tzx6GiZQ", "units 12"),
+    ("linguistics-ba", "SipzaeZ1", "choose 5 (most 4 units)"),
+    ("linguistics-ba-language-and-speech-technologies-emphasis", "WJRFk911", "units 11 (most 4 units)"),
+    ("linguistics-ba-speech-language-sciences-and-disorders-emphasis", "Da0hyd5I", "choose 3 (most 4 units)"),
+    ("language-speech-technologies-minor", "W8LJoHa9", "units 3"),
+    ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "units 12"),
+    ("french-ba", "igbqTL1g", "units 14"),
+    ("environmental-studies-bs", "NHOvLtNg", "units 12 (most 8 units, most 4 units, most 4 units, most 4 units, most 4 units)"),
+    ("environmental-studies-ba", "xIuyj07O", "units 28 (most 8 units, most 4 units, most 4 units, most 4 units, most 4 units)"),
+    ("applied-psychology-minor", "QtPndTTR", "units 12 (most 4 units)"),
+    ("educational-studies-minor", "zDSh9L3y", "all: choose 1"),
+    ("black-studies-ba", "KnfLBDM0", "units 20 (most 4 units)"),
+    ("history-of-policy-law-and-governance-ba", "bwONV6Bt", "units 36"),
+    # Courses from several areas.
+    ("sociology-ba", "vzTcaQCk", "choose 1"),
+    ("medieval-studies-ba", "yY0KljwZ", "all: choose 3, choose 2"),
+    ("medieval-studies-ba", "LGkLsXCy", "all: choose 2, choose 2"),
+    ("medieval-studies-minor", "L6wTtB7R", "choose 3"),
+    ("medieval-studies-minor", "piuc24GP", "choose 2"),
+    ("religious-studies-ba", "U7GWBG0j", "choose 2"),
+    ("religious-studies-ba", "TkDgd5mw", "choose 1"),
+    ("religious-studies-minor", "jlgnSDAf", "choose 2"),
+    ("history-ba", "mUyl0qtP", "choose 4"),
+    ("history-ba", "IV5SI2SX", "all: units 36, all"),
+    ("childhood-and-youth-studies-minor", "AoULDXe2", "all: choose 2, choose 1"),
+    ("geography-ba-geographic-information-science-emphasis", "YV6kCVjs", "choose 1"),
+    ("geography-ba-geographic-information-science-emphasis", "dUTmtJRd", "units 4"),
+    ("geography-ba", "GXMXK5AH", "units 4"),
+    ("geography-ba", "dTi63k67", "units 12"),
+    ("latin-american-and-iberian-studies-ba", "ZFjcfpZk", "choose 1"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5",
+     "all: units 20 (least 1, least 1, least 1), choose 1, choose 1, choose 1"),
+    ("chicana-and-chicano-studies-minor", "wj0dXRLN", "choose 1"),
+    ("jewish-studies-minor", "B21p26BK", "choose 1"),
+    # A choice between two rules in words: nothing in it to plan.
+    ("linguistics-ba", "ZGkMlquL", "text"),
+    ("spanish-ba", "q5plI2h7", "choose 4"),
+    ("global-studies-ba", "P40t0YMP", "all: choose 2"),
+    ("global-studies-ba", "vHBI6lCy", "choose 1: all, all"),
+    # Lists that lacked courses the catalog's words allow.
+    ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3)"),
+    # Mathematics BA, and minors with two options.
+    ("mathematics-ba", "x46WIpe6", "units 12 (least 8 units)"),
+    ("philosophy-ba", "yQF5PNPt", "units 20 (most 12 units)"),
+    ("philosophy-ba", "erjyJZSt", "units 20 (most 12 units)"),
+    ("iranian-studies-minor", "hIhDmQ61", "units 20 (least 1)"),
+    ("english-minor", "MtP8TVH7", "all: units 20 (least 1, least 1), choose 1, choose 1"),
+    # Whole lists marked "complete all" where the words say to pick from them.
+    ("american-indian-and-indigenous-studies-minor", "j7V5WhTl",
+     "units 20 (most 16 units, most 16 units, most 16 units, most 16 units, most 16 units)"),
+    ("history-of-art-architecture-minor", "acAyXBvE", "choose 1"),
+    ("history-of-art-architecture-minor", "hiluDKo3", "choose 1"),
+    ("dance-ba", "n7Sh55fB", "all: choose 1"),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", "JCENVyKT", "all: all, all, choose 1"),
+    ("classics-ba-greek-and-roman-culture-emphasis", "CHEMwjGV", "choose 5 (least 3, most 3, most 4, most 4, most 4, most 4)"),
+    # "With at least ..." and "no more than ...".
+    ("linguistics-ba-german-emphasis", "BZQNlVdx", "units 12 (most 4 units)"),
+    ("linguistics-ba-slavic-emphasis", "sw8WgrH6", "units 12 (most 4 units)"),
+    ("linguistics-ba-spanish-emphasis", "nTgAGL9E", "units 12 (most 4 units)"),
+    ("film-and-media-studies-ba", "udZuRV1g", "all: units 4, units 8, choose 1"),
+    ("architecture-urban-history-minor", "G7UcEtcu", "units 20 (least 12 units)"),
+    ("museum-studies-minor", "AvVOoBIz", "units 16 (least 2)"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "GKj698a2", "units 4"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "hWXHFVPK", "choose 1"),
+    ("history-of-art-and-architecture-ba-museum-studies-emphasis", "Wx01s29H", "units 20 (least 3)"),
+    ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "SG7lcPUX", "choose 3 (least 1)"),
+    ("legal-humanities-minor", "O5UBwEI4", "units 20 (most 16 units, most 16 units, most 1)"),
+    ("labor-studies-minor", "kwonnbbu", "choose 4 (most 3, most 3, most 3, most 3)"),
+    ("chemical-engineering-bs", "IduScaJQ", "units 15 (least 9 units, most 3 units)"),
+    ("astronomy-and-planetary-science-minor", "TvcYZzyF", "units 10 (most 5 units)"),
+    ("biopsychology-bs", "lF1lsTE1", "choose 6 (most 3)"),
+    ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
+]
+
+# Courses a program's notes say don't count.
+RULED_OUT = {
+    "statistical-science-minor": ["PSTAT 182T", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-ba": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "applied-mathematics-bs": ["MATH 193", "PSTAT 188", "PSTAT 190", "PSTAT 193"],
+    "mathematics-minor": ["MATH 193"],
+    "biological-sciences-bs": ["EEMB 184", "MCDB 184", "MCDB 194MP"],
+    "biological-sciences-ba": ["EEMB 184", "MCDB 184", "MCDB 194MP"],
+    "aquatic-biology-bs": ["EEMB 184", "MCDB 184"],
+    "ecology-and-evolution-ba": ["EEMB 184"],
+    "ecology-and-evolution-bs": ["EEMB 184"],
+    "physiology-bs": ["EEMB 184", "MCDB 184"],
+    "zoology-bs": ["EEMB 184"],
+    "chemistry-ba": ["CHEM 192", "CHEM 199"],
+    "chemistry-bs": ["CHEM 192", "CHEM 199"],
+    "chemistry-minor": ["CHEM 192", "CHEM 199"],
+    "linguistics-minor": ["LING 191", "LING 192"],
+    "history-ba": ["HIST 174Q", "HIST 196SJ"],
+    "history-minor": ["HIST 174Q", "HIST 196SJ"],
+    "economics-ba": ["ECON 199RA"],
+    "economics-and-accounting-ba": ["ECON 199RA"],
+}
+
+# Courses that a list lacked though its words allow them: program, rule, one of them.
+ADDED = [
+    ("electrical-engineering-bs", "GttsdMau", "ECE 194C"),
+    ("actuarial-science-bs", "hNCaHO5F", "PSTAT 115"),
+    ("earth-science-ba", "TLABfPJN", "EARTH 100"),
+    ("economics-ba", "VGj1frfe", "ECON 100C"),
+    ("statistics-and-data-science-bs", "OvP4tizc", "PSTAT 100"),
+    ("statistics-and-data-science-ba", "su5zPStZ", "PSTAT 100"),
+    ("history-of-art-and-architecture-ba-architecture-and-environment-emphasis", "auLPSkiB", "ANTH 117"),
+    ("mathematics-ba", "p8YYntMc", "MATH 147B"),
+    ("mathematics-ba", "p8YYntMc", "MATH 117"),
+    ("english-minor", "iEZDHqdS", "ENGL 10"),
+    ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "GREEK 110"),
+    ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
+]
+
+# Two concentrations or plans, of which a student takes one.
+ONE_OF_SECTIONS = [
+    ("mathematics-ba", "UPPER-DIVISION MAJOR - one concentration"),
+    ("philosophy-ba", "Upper-Division Major - one concentration"),
+    ("iranian-studies-minor", "One option"),
+    ("english-minor", "UPPER-DIVISION - one plan"),
+]
+
+# Electives "to bring the total to N units". How many units that leaves depends
+# on the student's other courses, so there are two ways: units of electives,
+# or N units over all the lists of the section: (program, units of electives, N).
+ELECTIVES_TO_TOTAL = [
+    ("biological-sciences-bs", 17, 48),
+    ("biological-sciences-ba", 16, 36),
+    ("aquatic-biology-bs", 8, 48),
+    ("ecology-and-evolution-ba", 9, 48),
+    ("ecology-and-evolution-bs", 9, 48),
+    ("physiology-bs", 4, 48),
+    ("zoology-bs", 3, 48),
+    ("dance-ba", 6, 36),
+    ("earth-science-ba", 20, 45),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 14, 54),
+    ("earth-science-bs-geobiology-paleobiology-emphasis", 16, 54),
+    ("political-science-ba", 28, 40),
+    ("educational-studies-minor", 5, 23),
+]
+
+ELECTIVES_OUTSIDE_AREAS = ["ecology-and-evolution-ba", "ecology-and-evolution-bs"]
+
+# A minor of N units in all with a course from each of its lists: one list for
+# the units, which asks for a course of each: (program, N, how many lists).
+UNITS_IN_ALL = [
+    ("english-minor", 20, 2),
+    ("latin-american-iberian-studies-minor", 20, 3),
+]
+
+
+def in_short(node):
+    """A requirement in a few words: "units 28 (most 4 units)"."""
+    words = node["type"]
+    if node["type"] in ("choose", "units"):
+        words += " %d" % node["count" if node["type"] == "choose" else "units"]
+    limits = ["%s %d%s" % (kind, limit[kind], " units" if limit.get("units") else "")
+              for limit in node.get("limits", []) for kind in ("most", "least") if kind in limit]
+    return words + (" (%s)" % ", ".join(limits) if limits else "")
+
+
+def test_ucsb_corrections():
+    def read(program):
+        with open(os.path.join("site", "data", "ucsb", program + ".json"), encoding="utf-8") as f:
+            return json.load(f)["major"]["sections"]
+
+    def nodes(node):
+        yield node
+        for item in node.get("items", []):
+            yield from nodes(item)
+
+    def codes(node):
+        return {part["code"] for part in nodes(node) if part.get("code")}
+
+    def rule(program, rule_id):
+        found = [node for section in read(program) for node in nodes(section["requirement"])
+                 if node.get("catalog_rule_id") == rule_id]
+        return found[0] if found else {"type": "missing"}
+
+    for program, rule_id, words in CORRECTED_RULES:
+        node = rule(program, rule_id)
+        got = in_short(node)
+        if ":" in words:
+            got += ": " + ", ".join(in_short(item) for item in node.get("items", []))
+        check("%s: %s is '%s'" % (program, rule_id, words), got == words, got)
+        for part in nodes(node):
+            for limit in part.get("limits", []):
+                check("%s: %s: a limit names courses of its list" % (program, rule_id),
+                      limit["codes"] and set(limit["codes"]) <= codes(part), limit)
+    for program, courses in RULED_OUT.items():
+        listed = set().union(*[codes(section["requirement"]) for section in read(program)])
+        check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
+    for program, rule_id, course_code in ADDED:
+        check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    for program, name in ONE_OF_SECTIONS:
+        ways = [section["requirement"] for section in read(program) if section["name"] == name]
+        check("%s: one of two ways through" % program,
+              len(ways) == 1 and in_short(ways[0]) == "choose 1" and len(ways[0]["items"]) == 2, ways)
+    # Units in all count every course of the lists beside them, also one that
+    # one of them already counts.
+    def beside(node, target, others):
+        if node is target:
+            return others
+        for item in node.get("items", []):
+            rest = [codes(other) for other in node["items"] if other is not item] if node["type"] == "all" else []
+            found = beside(item, target, others.union(*rest))
+            if found is not None:
+                return found
+        return None
+
+    for program, electives, total in ELECTIVES_TO_TOTAL:
+        words = ["units %d" % electives, "units %d" % total]
+        tops = [section["requirement"] for section in read(program)]
+        found = [(top, node) for top in tops for node in nodes(top)
+                 if in_short(node) == "choose 1" and [in_short(way).split(" (")[0] for way in node["items"]] == words]
+        check("%s: %d units of electives, or %d in all" % (program, electives, total), len(found) == 1, len(found))
+        for top, node in found:
+            check("%s: the %d units count the courses of every list" % (program, total),
+                  node["items"][1].get("may_share") and beside(top, node, set()) <= codes(node["items"][1]),
+                  sorted(beside(top, node, set()) - codes(node["items"][1])))
+            # (Earth Science's 45 units also counted 117 ENV S courses, from a list the catalog attaches by mistake.)
+            more = codes(node["items"][1]) - beside(top, node, set()) - codes(node["items"][0])
+            check("%s: the %d units count no course of another list" % (program, total), not more, sorted(more)[:8])
+            # (With the areas' courses in it, the electives list kept some that an area of a finished student needed.)
+            if program in ELECTIVES_OUTSIDE_AREAS:
+                both = beside(top, node, set()) & codes(node["items"][0])
+                check("%s: its %d units of electives are outside the areas" % (program, electives), not both, sorted(both)[:8])
+    for program, total, lists in UNITS_IN_ALL:
+        tops = [section["requirement"] for section in read(program)]
+        words = "units %d (%s)" % (total, ", ".join(["least 1"] * lists))
+        found = [(top, node) for top in tops for node in nodes(top) if in_short(node) == words and node.get("may_share")]
+        check("%s: %d units in all, with a course of %d lists" % (program, total, lists), len(found) == 1, len(found))
+        for top, node in found:
+            check("%s: the %d units count the courses of every list" % (program, total),
+                  beside(top, node, set()) <= codes(node), sorted(beside(top, node, set()) - codes(node)))
+            # A course that fills another section would count in both.
+            elsewhere = set().union(*[codes(other) for other in tops if other is not top]) & codes(node)
+            check("%s: no course of the %d units also fills another section" % (program, total), not elsewhere, sorted(elsewhere)[:8])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_rules()
@@ -414,6 +692,7 @@ if __name__ == "__main__":
     test_real_graphs("ucsd")
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
+    test_ucsb_corrections()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()

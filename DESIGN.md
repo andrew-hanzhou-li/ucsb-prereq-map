@@ -90,7 +90,7 @@ Major requirements already arrive as structured rules ("complete at least 6 of t
 
 `completedAnyOf` and `completedAtLeastXOf` both become `choose` with an explicit `count`. `allOf` and `completedAllOf` both become `all`, because each item carries its own type. So `build_graph.py` and `planner.js` never need to know the catalog's format, and a format change touches one script.
 
-The same step checks each course against the current course list, applies corrections from `data/program_overrides.json` for rules stated only in notes, and leaves out 66 retired programs.
+The same step checks each course against the current course list, applies corrections from `data/program_overrides.json` for rules the catalog states only in words ("40 UD units are required", "no more than 4 units from 192 and 196", one of two concentrations), and leaves out 66 retired programs.
 
 Most other campuses write some or all of their requirements as sentences. Those were translated into the same five types with AI help, at most campuses following a written guide (`data/<campus>/TRANSLATE.md`), and then audited against the catalog pages. At the five campuses done last, the audits repeated until no misleading problem was left. Six campuses keep those fixes in `data/<campus>/section_choices.json`. Converter code that several campuses share lives in `pipeline/convert/`, and `pipeline/check_converters.py` shows which campuses a converter change touches.
 

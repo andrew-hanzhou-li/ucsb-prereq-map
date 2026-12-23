@@ -2451,10 +2451,16 @@ def check_explore(p):
     page.evaluate(AUTO_FILL)
     check("explore: UCLA (no minors here) offers a second major", page.inner_text("#explore-add h3") == "Add a second major")
 
-    open_filled_plan(page, "ucm", "electrical-engineering-b-s")
-    risks = page.evaluate("scheduleRisks().map(r => r.code)")
+    # On a set day in the fall: the warning is for the coming year, so once the
+    # fall semester is over it names the courses after MATH 005 instead.
+    fall = new_page(browser, viewport={"width": 1400, "height": 900})
+    fall.clock.set_fixed_time("2026-11-15T12:00:00")
+    open_filled_plan(fall, "ucm", "electrical-engineering-b-s")
+    risks = fall.evaluate("scheduleRisks().map(r => r.code)")
     check("explore: Merced EE warns that MATH 005 sets the pace", "MATH 005" in risks, risks)
-    check("explore: the warning is in the panel", "MATH 005" in page.inner_text("#explore-schedule"))
+    check("explore: the warning is in the panel", "MATH 005" in fall.inner_text("#explore-schedule"))
+    page.errors += fall.errors
+    fall.close()
 
     open_filled_plan(page, "ucd", "psychology-bs")
     page.wait_for_selector("#explore-close:not([hidden])", timeout=10000)
@@ -3513,13 +3519,43 @@ def check_plans_right_list(page):
     page.click("#plan-autofill")
     check("plans: and Auto-fill adds no slot beside it", page.evaluate("plan.electives.length") == slots)
 
-    # The four fields of Political Science: POL S 120 is in two of them, and 121 in one.
+    # Political Science asks for three of its four fields and 40 units. POL S 120 is in two of the fields.
     open_empty_plan(page, "ucsb", "political-science-ba")
-    fields = ["s2.0", "s2.1", "s2.2", "s2.3"]
-    got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 121", "POL S 120"])
-    check("plans: one course for each of four fields counts for all four", got == ["1/1"] * 4, got)
+    fields = ["s2.0", "s2.1"]
     got = requirement_counts(page, fields, ["POL S 110U", "POL S 116", "POL S 120"])
-    check("plans: but one course doesn't count for two fields", sorted(got) == ["0/1", "1/1", "1/1", "1/1"], got)
+    check("plans: three courses for three of the four fields, and the other units are still open", got == ["3/3", "0/1"], got)
+    got = requirement_counts(page, fields, ["POL S 110U", "POL S 120"])
+    check("plans: but one course doesn't count for two fields", got == ["2/3", "0/1"], got)
+
+    # LAIS 103 is on the minor's list A and on an area's list. It fills A, so it is not 4 of the areas' 16 units too.
+    open_empty_plan(page, "ucsb", "latin-american-iberian-studies-minor")
+    areas = ["LAIS 103", "ANTH 113", "ARTHI 109B", "BL ST 130B"]
+    got = requirement_counts(page, ["s1"], areas)
+    check("plans: 16 of the minor's 20 units are short (Latin American and Iberian Studies)", got == ["20/24"], got)
+    got = requirement_counts(page, ["s1"], areas + ["ANTH 117"])
+    check("plans: and 20 units with every area met are finished", got == ["24/24"], got)
+
+    # One-unit seminars fill the English minor's areas A and B, but not its 20 units.
+    open_empty_plan(page, "ucsb", "english-minor")
+    seminars = ["ENGL 101S", "ENGL 103AS", "ENGL 110A", "ENGL 152B", "ENGL 184"]
+    got = requirement_counts(page, ["s0", "s1"], ["ENGL 10", "ENGL 104AS"] + seminars)
+    check("plans: 15 of the English minor's 20 units are short", got == ["1/1", "0/1"], got)
+    got = requirement_counts(page, ["s0", "s1"], ["ENGL 105A", "ENGL 103A", "ENGL 110A", "ENGL 152B", "ENGL 184"])
+    check("plans: 20 units finish its plan, but not its lower-division course", got == ["0/1", "1/1"], got)
+
+    # 48 units with every area met: the electives list must not keep a course that an area needs.
+    ecology = ["EEMB 120", "EEMB 131", "EEMB 129", "EEMB 146", "EEMB 153", "EEMB 101", "EEMB 180", "EEMB 140",
+               "EEMB 140L", "EEMB 106", "EEMB 157A", "MCDB 170"]
+    for major in ("ecology-and-evolution-ba", "ecology-and-evolution-bs"):
+        open_empty_plan(page, "ucsb", major)
+        got = requirement_counts(page, ["s1"], ecology)
+        check("plans: 48 units with every area met are finished (%s)" % major, got == ["12/12"], got)
+
+    # Environmental Studies courses are not the Earth Science electives of its 45 units.
+    open_empty_plan(page, "ucsb", "earth-science-ba")
+    earth = ["EARTH 104A", "EARTH 105", "EARTH 114", "EARTH 134", "EARTH 103", "EARTH 122"]
+    got = requirement_counts(page, ["s1.1"], earth + ["ENV S 101", "ENV S 105", "ENV S 111", "ENV S 113", "ENV S 128"])
+    check("plans: ENV S courses are no Earth Science electives", got == ["0/1"], got)
 
     # Courses named by a focus the student isn't following stay free for the technical electives.
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
@@ -3942,7 +3978,7 @@ def check_plans_one_of(page):
 
     open_empty_plan(page, "ucsb", "mathematics-bs")
     got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"])
-    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 3A", "MATH 3B"], True], got)
+    check("plans: one calculus series is planned (UCSB Mathematics)", got == [["MATH 2A", "MATH 2B"], True], got)
     open_empty_plan(page, "ucsb", "mathematics-bs")
     got = planned_of(page, ["MATH 2A", "MATH 2B", "MATH 3A", "MATH 3B"], ["MATH 2A"])
     check("plans: and the series the student started is the one that goes on", got == [["MATH 2B"], True], got)

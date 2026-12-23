@@ -184,8 +184,7 @@
       "label": "D.\tTwo additional computational or technical courses"
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "units",
       "items": [
        {
         "type": "course",
@@ -514,13 +513,29 @@
       ],
       "catalog_rule_id": "WJRFk911",
       "label": "E.   Additional upper-division courses in Linguistics to bring the total to 40",
-      "description": "This may include regular 4-unit courses and/or up to 4 units from combinations of practica (Linguistics 191, 192), research (Linguistics 193), or independent studies (Linguistics 199)."
+      "description": "This may include regular 4-unit courses and/or up to 4 units from combinations of practica (Linguistics 191, 192), research (Linguistics 193), or independent studies (Linguistics 199).",
+      "units": 11,
+      "limits": [
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "LING 191",
+         "LING 193",
+         "LING 199"
+        ]
+       }
+      ],
+      "notes": "The catalog: electives to bring the total to 40 units. The rest of this section comes to 29 units, so this list needs 11."
      }
     ],
     "catalog_rule_id": "NzFoIbp5",
     "description": "Before beginning the upper-division major, students are advised to consult the department regarding the scheduling of required courses.\nNote: All Language and Speech Technology courses except Linguistics 102 have prerequisites and must be taken in order. Most courses have Linguistics 102 as a prerequisite, so it should be taken as early as possible. One advanced two-course sequence (Linguistics 104 & 105 OR Linguistics 110 & 111 OR Linguistics 110 & 119) must be completed. Because of the prerequisite structure, it must be completed in order.\n40 UD units are required"
    }
   }
+ ],
+ "overrides_applied": [
+  "\"Additional upper-division courses in Linguistics to bring the total to 40\", with \"up to 4 units from combinations of practica (Linguistics 191, 192), research (Linguistics 193), or independent studies (Linguistics 199)\". The catalog stores one course."
  ],
  "courses": [
   {

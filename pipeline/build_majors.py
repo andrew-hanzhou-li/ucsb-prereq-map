@@ -7,9 +7,10 @@ Reads   raw_programs.json       every program in the catalog, with its
                                 requirements (from fetch_programs.py)
         raw_courses.json        from Part 1, to check every course exists
         program_overrides.json  hand corrections for rules stated only in notes
-                                ("add" courses, "exclude" courses, or "choose"
-                                one of several groups the catalog lists as all
-                                required)
+                                ("add" courses, "exclude" courses, "count" a
+                                list, "choose" one of several groups the catalog
+                                lists as all required, "change" a rule, or
+                                "one_of_sections"; see apply_overrides)
 Writes  data/majors/<name>.json      one file per current bachelor's degree or minor,
                                 e.g. data/majors/economics-ba.json, data/majors/mathematics-minor.json
         data/majors/index.json       list of all of them, for the site's major picker
@@ -55,6 +56,7 @@ A course's "status" is:
     unresolved  the catalog referred to it by an internal ID we couldn't look up
 """
 
+import copy
 import html
 import json
 import os
@@ -348,6 +350,104 @@ class Converter:
                                   "label": choice.get("label", ""), "added_by_override": True})
             result["overrides_applied"].append(choice["why"])
 
+        # "change": a rule whose words ask for more than its structure says
+        # ("40 units, with at least one course from three subfields"). Its
+        # "node" gives the new type, count, units, limits or items (see
+        # written_node). What it leaves out (label, notes, items) stays as the
+        # catalog has it; a "note" goes after the catalog's own notes.
+        for rule_id, change in (fix.get("change") or {}).items():
+            try:
+                self.change_rule(result, rule_id, change["node"], change.get("note"))
+                result["overrides_applied"].append(change["why"])
+            except LookupError as missing:
+                print("WARNING: %s: override rule %s: %s not found; catalog changed?" % (result["id"], rule_id, missing.args[0]))
+
+        # "one_of_sections": sections the catalog lists one after the other,
+        # though a student takes only one of them ("Concentration I" and
+        # "Concentration II"). They become one section, "one of" the two.
+        choice = fix.get("one_of_sections")
+        if choice:
+            parts = [s for s in result["sections"] if s["name"] in choice["sections"]]
+            if len(parts) != len(choice["sections"]):
+                print("WARNING: %s: override sections %s not found; catalog changed?" % (result["id"], choice["sections"]))
+                return
+            place = result["sections"].index(parts[0])
+            result["sections"] = [s for s in result["sections"] if s not in parts]
+            result["sections"].insert(place, {"name": choice["name"], "requirement": {
+                "type": "choose", "count": 1, "added_by_override": True,
+                "items": [section_as_option(part) for part in parts]}})
+            result["overrides_applied"].append(choice["why"])
+
+    def change_rule(self, result, rule_id, written, note=None):
+        node = rule_or_error(result, rule_id)
+        new = self.written_node(result, written)
+        if "type" in new:
+            node.pop("count", None)
+            node.pop("units", None)
+            node.pop("text", None)
+        node.update(new)
+        if note:
+            node["notes"] = ((node.get("notes") or "") + " " + note).strip()
+        # A limit names courses of its own list only.
+        for part in walk(node):
+            own = {course.get("code") for course in walk(part) if course["type"] == "course"}
+            for limit in part.get("limits") or []:
+                limit["codes"] = [code for code in limit["codes"] if code in own]
+
+    def written_node(self, result, written):
+        """A node written by hand for a "change" -> one of our nodes. Its
+        "items" may hold nodes and:
+            "ECON 1"                      a course, by its code
+            {"rule": "D3Anbiq6"}          the catalog's rule with that id; with a "count"
+                                          or a "label" too, that is changed in it
+            {"items_of": "D3Anbiq6"}      that rule's own items
+            {"courses_of": ["D3Anbiq6"]}  every course of those rules, in one flat list
+            {"numbered": "EEMB 185-199"}  the EEMB courses with those numbers, current
+                                          or named somewhere in this program;
+                                          "COMM 175" is COMM 175 and COMM 175AA-ZZ
+        A limit's "codes" may hold courses, "courses_of" and "numbered"."""
+        node = dict(written)
+        if "items" in written:
+            node["items"] = []
+            for item in written["items"]:
+                if isinstance(item, str) or "courses_of" in item or "numbered" in item:
+                    listed = {course.get("code") for course in node["items"]}
+                    node["items"] += [self.course(code) for code in self.written_codes(result, [item]) if code not in listed]
+                elif "items_of" in item:
+                    node["items"] += copy.deepcopy(rule_or_error(result, item["items_of"])["items"])
+                elif "rule" in item:
+                    changes = {key: value for key, value in item.items() if key != "rule"}
+                    node["items"].append(dict(copy.deepcopy(rule_or_error(result, item["rule"])), **changes))
+                else:
+                    node["items"].append(self.written_node(result, item))
+        if "limits" in written:
+            node["limits"] = [dict(limit, codes=self.written_codes(result, limit["codes"])) for limit in written["limits"]]
+        return node
+
+    def written_codes(self, result, written):
+        """The course codes that a written list stands for, each once."""
+        codes = []
+        for item in written:
+            if isinstance(item, str):
+                codes.append(item)
+            elif "numbered" in item:
+                codes += self.numbered(result, item["numbered"])
+            else:
+                for rule_id in item["courses_of"]:
+                    codes += [node["code"] for node in walk(rule_or_error(result, rule_id)) if node.get("code")]
+        return list(dict.fromkeys(codes))
+
+    def numbered(self, result, words):
+        """"EEMB 185-199" or "COMM 175" -> the courses with those numbers,
+        whatever letters follow the number. A retired course that the
+        program still lists elsewhere is one of them (students have taken it);
+        a course the program leaves out ("exclude") isn't."""
+        subject, first, last = re.match(r"(.+) (\d+)(?:-(\d+))?$", words).groups()
+        named = {node["code"] for section in result["sections"] for node in walk(section["requirement"]) if node.get("code")}
+        left_out = (self.overrides[result["id"]].get("exclude") or {}).get("courses", [])
+        return [code for code in sorted((named | set(self.active)).difference(left_out), key=sort_key)
+                if sort_key(code)[0] == subject and int(first) <= sort_key(code)[1] <= int(last or first)]
+
 
 # =========================================================================
 # Small helpers
@@ -404,6 +504,23 @@ def find_rule(result, rule_id):
             if node.get("catalog_rule_id") == rule_id:
                 return node
     return None
+
+
+def rule_or_error(result, rule_id):
+    rule = find_rule(result, rule_id)
+    if rule is None:
+        raise LookupError(rule_id)
+    return rule
+
+
+def section_as_option(section):
+    """A whole section as one option of a "one of": its name becomes the
+    option's label, and its notes stay with it."""
+    option = dict(section["requirement"], label=section["name"])
+    notes = [words for words in (section.get("notes"), option.get("notes")) if words]
+    if notes:
+        option["notes"] = "\n".join(notes)
+    return option
 
 
 def remove_courses(result, codes):

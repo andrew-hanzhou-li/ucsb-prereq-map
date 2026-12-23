@@ -383,7 +383,16 @@
       ],
       "catalog_rule_id": "fojqiY0Q",
       "label": "Major Field Electives",
-      "notes": "- CMPSC190AA-ZZ\nFour units maximum from CMPSC 192 and 196 combined; only for students with GPA of 3.0 or higher."
+      "notes": "- CMPSC190AA-ZZ\nFour units maximum from CMPSC 192 and 196 combined; only for students with GPA of 3.0 or higher.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "CMPSC 192",
+         "CMPSC 196"
+        ]
+       }
+      ]
      },
      {
       "type": "all",
@@ -411,6 +420,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "\"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 9 courses."
  ],
  "courses": [
   {
