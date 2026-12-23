@@ -6,8 +6,8 @@
   - Only transform and opacity move, so the browser can run them smoothly.
   - None runs when the device asks for less motion (prefers-reduced-motion);
     the page then just changes, at once.
-  - The two that follow the pointer (the magnetic button and the drag tilt)
-    run only with a mouse or trackpad, never on a touch screen.
+  - The one that follows the pointer (the drag tilt) runs only with a mouse
+    or trackpad, never on a touch screen.
   - Each works the same from the keyboard and with a screen reader; the
     movement is extra, never the only way to see what happened.
 
@@ -26,7 +26,7 @@ function finePointer() {
 }
 
 // ===========================================================================
-// 1. Switches: the knob stretches as it slides, then lands round
+// 1. Switches: the knob stretches as it slides, then lands square
 // ===========================================================================
 // The "Show:" options and the plan's "transfer student" and "summer" are
 // on/off settings, so they look like switches (index.html: class="switch",
@@ -123,30 +123,6 @@ function holdToConfirm(button, action) {
     labelEl.textContent = "Press again to confirm";
     if (typeof announce === "function") announce("Press again to confirm.");
     setTimeout(function () { if (Date.now() >= armedUntil) labelEl.textContent = label; }, 4100);
-  });
-}
-
-// ===========================================================================
-// 3. Magnetic button: it leans toward the pointer; its label leans further
-// ===========================================================================
-function magnetic(button) {
-  if (!button || button.dataset.magnetic) return;
-  button.dataset.magnetic = "on";
-  const label = document.createElement("span");
-  label.className = "magnet-label";
-  while (button.firstChild) label.appendChild(button.firstChild);
-  button.appendChild(label);
-  button.addEventListener("pointermove", function (event) {
-    if (event.pointerType !== "mouse" || !finePointer() || lessMotion()) return;
-    const box = button.getBoundingClientRect();
-    const x = (event.clientX - box.left - box.width / 2) / (box.width / 2);    // -1 to 1
-    const y = (event.clientY - box.top - box.height / 2) / (box.height / 2);
-    button.style.transform = "translate(" + (x * 4).toFixed(1) + "px, " + (y * 3).toFixed(1) + "px)";
-    label.style.transform = "translate(" + (x * 3).toFixed(1) + "px, " + (y * 2).toFixed(1) + "px)";
-  });
-  button.addEventListener("pointerleave", function () {
-    button.style.transform = "";
-    label.style.transform = "";
   });
 }
 
@@ -376,8 +352,6 @@ function tiltGhost(now) {
 }
 
 // ===========================================================================
-// Start: the buttons that get these, once the page is ready
+// Start, once the page is ready
 // ===========================================================================
-magnetic(document.getElementById("plan-autofill"));
-magnetic(document.querySelector("#across-form button[type=submit]"));
 if (typeof placeViewPill === "function" && typeof currentPrograms !== "undefined" && currentPrograms.length) placeViewPill();

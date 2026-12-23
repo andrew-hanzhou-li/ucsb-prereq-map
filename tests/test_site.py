@@ -4522,19 +4522,17 @@ def check_polish(p):
     check("pill: then it sits behind the current view's link", sits)
     check("pill: the current link still says so to screen readers", page.get_attribute("#view-plan", "aria-current") == "page")
 
-    # 3. Magnetic: Auto-fill leans toward the pointer, its label further; back on leaving.
+    # 3. Auto-fill stays still under the pointer (it leaned until Dec 23, 2026).
     page.wait_for_selector("#plan-autofill", state="visible")
     b = page.locator("#plan-autofill").bounding_box()
     page.mouse.move(b["x"] + b["width"] - 2, b["y"] + b["height"] / 2)
     page.wait_for_timeout(250)
-    lean = page.evaluate("""() => { const b = document.getElementById('plan-autofill'), l = b.querySelector('.magnet-label');
-      const x = t => t === 'none' ? 0 : new DOMMatrix(t).m41; return [x(getComputedStyle(b).transform), x(getComputedStyle(l).transform)]; }""")
-    check("magnetic: the button leans right, toward the pointer, and its label leans further",
-          lean[0] > 2 and lean[1] > 1, lean)
+    after = page.locator("#plan-autofill").bounding_box()
+    check("main button: it doesn't move under the pointer", after == b, (b, after))
     page.mouse.move(5, 790)
     page.wait_for_timeout(250)
-    check("magnetic: it comes back when the pointer leaves", page.evaluate("getComputedStyle(document.getElementById('plan-autofill')).transform") == "none")
-    check("magnetic: the button still says Auto-fill", page.inner_text("#plan-autofill").strip() == "Auto-fill the rest")
+    check("main button: nor when the pointer leaves", page.locator("#plan-autofill").bounding_box() == b)
+    check("main button: it says Auto-fill", page.inner_text("#plan-autofill").strip() == "Auto-fill the rest")
 
     # 7. Menus grow from the button that opened them.
     page.click("#plan-more-button")

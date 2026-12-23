@@ -361,7 +361,7 @@ Andrew asked for a chat box on the site that reaches Claude directly, with voice
 ## 8p. Small movements and access (2026-12-17, branch `ui-polish`)
 
 Andrew approved ten micro-interactions from a video, a WCAG 2.2 AA pass and quality-of-life changes, on a branch only ("Stepwise on a branch (Recommended)"). Not merged. Summary, placements and how to review: `docs/ui-polish.md`.
-- `site/motion.js` and `site/motion.css` (inlined by `build_single.py`): switches, hold to confirm (Forget this device), magnetic Auto-fill and Compare, the view pill, the loading skeleton, the transcript Read button as a progress bar, menus growing from their button, search boxes, the drag tilt. Transform and opacity only; off with `prefers-reduced-motion`; pointer ones off on touch screens.
+- `site/motion.js` and `site/motion.css` (inlined by `build_single.py`): switches, hold to confirm (Forget this device), the view pill, the loading skeleton, the transcript Read button as a progress bar, menus growing from their button, search boxes, the drag tilt. Transform and opacity only; off with `prefers-reduced-motion`; pointer ones off on touch screens.
 - `site/saved.js`: the heart (saved programs, `stepwise-saved-<campus>`), "Saved:" on the front page. `site/access.js`: skip link, "/" to search. `map-marks.js`: Undo after "Clear all marks".
 - Touch areas: 44px on coarse pointers (`style.css`, end). In the phone header the areas are drawn by `::before`, so the header doesn't grow (the SE layout checks).
 - Audit: axe-core 4.14 found no WCAG 2.2 AA violations on the branch; reflow at 320px and 200% zoom is clean.

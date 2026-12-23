@@ -8,9 +8,9 @@ Code: `site/motion.js` (one numbered section per movement) and `site/motion.css`
 
 | # | Movement | Where it is | Keyboard and screen reader |
 |---|---|---|---|
-| 1 | Toggle squash: the knob stretches as it slides, then lands round | The five on/off settings: "Show: electives / every outside course / courses not offered now", and the plan's "transfer student" and "summer quarters" | They stay real checkboxes with `role="switch"`, so Space toggles them and a screen reader says "switch, on" |
+| 1 | Toggle squash: the knob stretches as it slides, then lands square | The five on/off settings: "Show: electives / every outside course / courses not offered now", and the plan's "transfer student" and "summer quarters" | They stay real checkboxes with `role="switch"`, so Space toggles them and a screen reader says "switch, on" |
 | 2 | Hold to confirm: the bar fills while you hold, and drains back if you let go early | "Forget this device" in the Claude chat box, the one delete with no Undo (it replaces a pop-up) | Hold Space, or press twice within 4 seconds (Enter, a click or a screen reader's tap), as the old "Are you sure?" box asked. A screen reader hears "Hold to confirm, or press twice" |
-| 3 | Magnetic button: it leans toward the pointer, and its label leans further | "Auto-fill the rest" (the plan's main button) and "Compare" on the campus screen | Nothing changes for the keyboard; mouse and trackpad only |
+| 3 | (Removed Dec 23, 2026.) The main button leaned toward the pointer. Andrew agreed to drop it: it moved without telling you anything | | |
 | 4 | Tab pill glide: the front edge moves first, then the back catches up | The Map / Plan / Transfer links | The current link keeps `aria-current="page"` |
 | 5 | Skeleton handoff: the shimmer band leads the skeleton off, and the map appears behind it | Opening a program that takes more than 150 ms to load. A quick load shows no skeleton | The page is marked `aria-busy` while it loads; the skeleton is hidden from screen readers |
 | 6 | Button to progress: the button becomes its own progress bar, then turns back | "Read it" in Read your transcript. A PDF fills it page by page ("Page 2 of 3") | The status line says the same in words |
@@ -23,7 +23,7 @@ Rules they all follow:
 
 - Only `transform` and `opacity` move.
 - With "reduce motion" on (`prefers-reduced-motion`), nothing moves and the page changes at once.
-- The two that follow the pointer (3 and 9) never run on a touch screen.
+- The one that follows the pointer (9) never runs on a touch screen.
 - A movement never carries meaning on its own. Every state is also in the text, the color or what a screen reader says.
 
 ## Choices made, and why
@@ -77,7 +77,7 @@ What changed:
 
 3. Turn on "reduce motion" (DevTools, Rendering, "Emulate CSS prefers-reduced-motion: reduce") and repeat. Nothing should move, and everything should still work.
 
-4. Try it on a phone, or at phone size with touch on in DevTools. The magnetic button and the tilt should be off, and every control easy to hit.
+4. Try it on a phone, or at phone size with touch on in DevTools. The tilt should be off, and every control easy to hit.
 
 5. Run the tests:
 
