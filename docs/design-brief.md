@@ -4,14 +4,14 @@ Chosen 2026-11-27. The mock-ups it came from: `docs/design/c-timetable-*.png`.
 
 ## Idea
 
-A plain, dense tool that reads like a printed timetable or a departures board: big type for the thing you choose, small type for the details, heavy black rules between sections. It should look like it was made for this job, not from a template.
+A plain, dense tool that reads like a printed timetable or a departures board: big type for the thing you choose, small type for the details, space between sections. It should look like it was made for this job, not from a template.
 
 ## Type
 
-- **Libre Franklin** only: 400 for body text, 600 for labels and course codes, 800 for big names (campus list, the chosen major).
+- **Libre Franklin** only, on every campus (since Dec 23, 2026; six campuses had their own heading face before): 400 for body text, 600 for labels and course codes, 800 for big names (campus list, the chosen major).
 - **Tabular figures** (`font-variant-numeric: tabular-nums`) wherever numbers line up: units, totals, GPA, counts.
-- **Served from the site** (`site/fonts/`, latin-only woff2, each with its OFL licence), not from Google Fonts: no request leaves the site, and the offline app has its type. Campus heading faces are in the same folder.
-- Sizes: body 16px; course codes 16px/600; section names 22px/800; campus names 34px/800 (26px on phones).
+- **Served from the site** (`site/fonts/`, latin-only woff2, each with its OFL licence), not from Google Fonts: no request leaves the site, and the offline app has its type.
+- **Four sizes, no others** (`--big`, `--head`, `--text`, `--small` in `style.css`): 28px for page titles, campus names and step numbers; 20px for section names; 16px for text and course codes; 13px for details. The test part `look` checks every screen.
 
 ## Color
 
@@ -28,16 +28,19 @@ The map keeps its working colors: red for "what it needs", blue for "what it unl
 
 ## Layout rules
 
-- **Rules, not cards:** sections are separated by a 3px ink rule on top; rows by a 1px hair rule. No shadows, no rounded cards.
+- **Space, not boxes:** courses and sections are set apart by space. A 1px hair rule separates the rows of a table; the 3px rule is only under the header. No box around a course, no dotted rules, no shadows, no cards.
+- **Map:** the courses sit in columns, each below the ones it needs, with a big number for each step. Thin gray lines always show the prerequisites (dashed for "one of"); a line that a longer chain already implies is left out, and no line runs through words (`site/map-routes.js`). Phones have two columns and no room for the lines, so a tap shows them.
+- **Controls:** one style for each kind. A filled ink button for the screen's one main action, underlined words for the rest, and a line under anything you type in or choose from. Switches, tabs, checkboxes and buttons share one 3px corner.
 - **Header:** the name as a plain wordmark, then the campus name and a "change" link, then Credit / Help / About on the right. A 3px ink rule under it. No tagline.
 - **Campus screen:** a numbered list, one campus per row, in UC's own order. Campuses that aren't ready are grey and can't be picked. Keys 1 to 9 pick a ready campus.
-- **Plan:** term columns in a dense grid; the current term's header has the yellow background. Requirements as rows with a fraction ("4 / 7") and a thin bar.
+- **Plan:** term columns in a dense grid; the current term has the yellow background. An open slot says "Elective" in gray; its title and panel name the list. Requirements as rows with a fraction ("4 / 7") and a thin bar.
 - **Phones:** one column; the same rules and type, smaller campus names.
 
 ## Copy
 
 - Sentence case everywhere. Buttons name the action.
-- "Unofficial" is said once, in About.
+- Say it once. A screen gets one line of instructions; the rest is in About.
+- "Unofficial" is said in the footer and in About (phones have no footer, so there it is in the panel).
 - No middots in labels, no arrows on buttons, no ALL-CAPS labels.
 
 ## Motion

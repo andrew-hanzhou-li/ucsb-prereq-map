@@ -42,7 +42,7 @@ All nine catalogs are the 2026-27 editions. For eight campuses, the score comes 
 - **Sharing and offline use:** a plan fits in a short share link. The site installs as an app and works offline, and UCSB also has a one-file copy.
 - **Saved programs:** the heart beside a program's name saves it, and the front page lists your saved programs.
 - **Access:** keyboard and screen reader support throughout, a skip link, <kbd>/</kbd> to jump to search, 44px touch areas on phones, and no motion when your device asks for less.
-- **Campus themes:** each campus gets its own colors and team name, and six of them also get a heading font. There are no logos, since the site is unofficial.
+- **Campus themes:** each campus gets its own colors and team name. There are no logos, since the site is unofficial.
 
 ## Privacy
 
