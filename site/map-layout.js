@@ -329,8 +329,8 @@ function draw() {
   columns.forEach(function (column, i) {
     const codes = coreCodes.filter(code => level[code] === column)
       .sort((a, b) => (roleRank(a) - roleRank(b)) || bySortKey(a, b));
-    const note = i === 0 ? '<span class="row-count">no prerequisites in ' + thisProgram() + "</span>" : "";
-    html += '<section class="row step-row"><h3 class="row-label">' + stepName(i + 1) + note + "</h3>" +
+    html += '<section class="row step-row"><h3 class="row-label"><span class="visually-hidden">' + stepName(i + 1) +
+            '</span><span aria-hidden="true">' + (i + 1) + "</span></h3>" +
             '<div class="grid">' + codes.map(boxHtml).join("") + "</div></section>";
   });
 
@@ -359,6 +359,9 @@ function draw() {
   }
 
   keepFocus(el.stage, function () { el.stage.innerHTML = html; });     // map-panel.js
+  mapSize = "";
+  arrangeMap();          // map-routes.js
+  drawQuietLines();
   resetKeyboardBox();
 
   if (selected && (shown.has(selected) || nodesById[selected])) {
@@ -377,8 +380,7 @@ let howToReadOpen = false;
 
 function mapHeader() {
   return '<div class="map-head' + (howToReadOpen ? " open" : "") + '">' +
-    '<p><span class="wide-only">Point at or click a course to see what it needs and what it unlocks; <kbd>esc</kbd> clears it. ' +
-    "The arrow keys move between courses.</span>" +
+    '<p><span class="wide-only">Each course sits below the ones it needs. Point at one, or use the arrow keys, to see its whole chain.</span>' +
     '<span class="narrow-only">Tap a course to see what it needs and unlocks. ' +
     '<button type="button" class="text-button" data-how-to-read aria-expanded="' + howToReadOpen + '">' +
     (howToReadOpen ? "Hide the key" : "How to read this") + "</button></span></p>" +
