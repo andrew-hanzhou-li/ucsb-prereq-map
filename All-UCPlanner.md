@@ -358,18 +358,18 @@ Andrew asked for a chat box on the site that reaches Claude directly, with voice
 - The GitHub token is checked to be Andrew's, then locked with his password (PBKDF2 and AES-GCM); voice is the browser's SpeechRecognition.
 - Tests: site part `chat` (GitHub faked with `page.route`).
 
-## 8p. Small movements and access (2026-12-17, branch `ui-polish`)
+## 8p. Small movements and access (2026-12-17, on main 2026-12-23)
 
-Andrew approved ten micro-interactions from a video, a WCAG 2.2 AA pass and quality-of-life changes, on a branch only ("Stepwise on a branch (Recommended)"). Not merged. Summary, placements and how to review: `docs/ui-polish.md`.
+Andrew approved ten micro-interactions from a video, a WCAG 2.2 AA pass and quality-of-life changes, first on a branch. On main since 2026-12-23. Summary, placements and how to review: `docs/ui-polish.md`.
 - `site/motion.js` and `site/motion.css` (inlined by `build_single.py`): switches, hold to confirm (Forget this device), the view pill, the loading skeleton, the transcript Read button as a progress bar, menus growing from their button, search boxes, the drag tilt. Transform and opacity only; off with `prefers-reduced-motion`; pointer ones off on touch screens.
 - `site/saved.js`: the heart (saved programs, `stepwise-saved-<campus>`), "Saved:" on the front page. `site/access.js`: skip link, "/" to search. `map-marks.js`: Undo after "Clear all marks".
 - Touch areas: 44px on coarse pointers (`style.css`, end). In the phone header the areas are drawn by `::before`, so the header doesn't grow (the SE layout checks).
 - Audit: axe-core 4.14 found no WCAG 2.2 AA violations on the branch; reflow at 320px and 200% zoom is clean.
 - Tests: site part `polish`.
 
-## 8q. The look (2026-12-23, branch `review/all-2026-12-22`)
+## 8q. The look (2026-12-23, on main)
 
-Andrew said the site still looked AI-made and asked for the cause first. He approved six changes ("Build them"), on the branch only. Not merged. The rules that came out of it are in `docs/design-brief.md`.
+Andrew said the site still looked AI-made and asked for the cause first. He approved six changes ("Build them"), saw them, and published them ("Put it online"). The rules that came out of it are in `docs/design-brief.md`.
 - **Map:** `site/map-routes.js` places each course below the ones it needs (`placeSteps()`) and always draws gray lines (`drawQuietLines()`), without the ones a longer chain implies (`linesWithoutShortcuts()`).
 - **Words:** one line of instructions on the map, shorter text on the other screens; the rest is in About.
 - **Type:** four sizes and one typeface. The six campus heading fonts are removed.

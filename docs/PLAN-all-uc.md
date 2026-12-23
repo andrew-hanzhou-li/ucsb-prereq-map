@@ -396,7 +396,7 @@ UCSB (GOLD), UC San Diego (TritonLink) and UCLA (MyUCLA) had readers. The six ot
 
 Andrew asked for each campus in its own colors, from what the campus itself endorses. He chose: the theme applies when a campus is opened; the campus list stays plain (color chips there were "redundant"); campus fonts for headings only; and "other things to capitalize on; mascots, etc." Code: `CAMPUS_THEMES` and `applyCampusTheme()` in `site/campus.js`, the `:root[data-campus]` rules in `site/style.css`. Preview without it: `?theme=off`.
 
-**Changed 2026-12-23 (branch `review/all-2026-12-22`, TEST until Andrew publishes it):** the campus heading fonts are gone and every campus uses Libre Franklin. Seven type styles on one site were one of the causes of the machine-made look he asked to fix, and three of the six were stand-ins. The "Heading font" column below is kept as the record.
+**Changed 2026-12-23 (DECIDED: Andrew published it, "Put it online"):** the campus heading fonts are gone and every campus uses Libre Franklin. Seven type styles on one site were one of the causes of the machine-made look he asked to fix, and three of the six were stand-ins. The "Heading font" column below is kept as the record.
 
 | Campus | Blue (masthead) | Gold (rule, highlight, team name) | Heading font | Team, cheer | Source |
 |---|---|---|---|---|---|

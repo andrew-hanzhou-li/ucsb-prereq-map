@@ -1,6 +1,6 @@
 # Small movements, access and quality of life (December 2026)
 
-Andrew asked for ten micro-interactions from a video, each used where it fits Stepwise, then a WCAG 2.2 AA accessibility pass and any quality-of-life changes worth making ("ease of access is one of the most important things"). The work is on the branch `ui-polish`. It isn't merged or published.
+Andrew asked for ten micro-interactions from a video, each used where it fits Stepwise, then a WCAG 2.2 AA accessibility pass and any quality-of-life changes worth making ("ease of access is one of the most important things"). Published 2026-12-23, together with the new look (`docs/design-brief.md`).
 
 ## The ten movements and where they are
 
