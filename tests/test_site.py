@@ -2450,10 +2450,16 @@ def check_explore(p):
     page.evaluate(AUTO_FILL)
     check("explore: UCLA (no minors here) offers a second major", page.inner_text("#explore-add h3") == "Add a second major")
 
-    open_filled_plan(page, "ucm", "electrical-engineering-b-s")
-    risks = page.evaluate("scheduleRisks().map(r => r.code)")
+    # On a set day in the fall: the warning is for the coming year, so once the
+    # fall semester is over it names the courses after MATH 005 instead.
+    fall = new_page(browser, viewport={"width": 1400, "height": 900})
+    fall.clock.set_fixed_time("2026-11-15T12:00:00")
+    open_filled_plan(fall, "ucm", "electrical-engineering-b-s")
+    risks = fall.evaluate("scheduleRisks().map(r => r.code)")
     check("explore: Merced EE warns that MATH 005 sets the pace", "MATH 005" in risks, risks)
-    check("explore: the warning is in the panel", "MATH 005" in page.inner_text("#explore-schedule"))
+    check("explore: the warning is in the panel", "MATH 005" in fall.inner_text("#explore-schedule"))
+    page.errors += fall.errors
+    fall.close()
 
     open_filled_plan(page, "ucd", "psychology-bs")
     page.wait_for_selector("#explore-close:not([hidden])", timeout=10000)
