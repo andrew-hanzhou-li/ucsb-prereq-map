@@ -32,6 +32,7 @@
   --col-min: 160px;        /* course columns are at least this wide */
   --step-width: 52px;      /* the column of step numbers beside the map */
   --quiet: #a3a9b4;        /* the map's lines while no course is chosen */
+  --corner: 3px;           /* every button, switch, tab and checkbox */
 }
 
 /* The typeface is served by the site itself (fonts/, latin letters only),
@@ -114,6 +115,66 @@ kbd {
   text-underline-offset: 2px;
 }
 
+/* ---------------------------------------------------------------- controls
+   One style for each kind, everywhere: a filled button for the one main
+   action on a screen, underlined words for the rest, and a line under
+   anything you type in or choose from. */
+.main-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 4px 12px;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--corner);
+  cursor: pointer;
+}
+.main-button:hover { opacity: 0.88; }
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  padding: 1px 20px 1px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b616b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center / 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  cursor: pointer;
+}
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button { display: none; }
+
+input[type="checkbox"]:not(.switch) {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0;
+  vertical-align: -3px;
+  background: var(--paper) center / 12px no-repeat;
+  border: 2px solid var(--ink);
+  border-radius: var(--corner);
+  cursor: pointer;
+}
+input[type="checkbox"]:not(.switch):checked {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.8 2.8L10 3.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+}
+/* Windows high contrast draws its own. */
+@media (forced-colors: active) {
+  select, input[type="checkbox"]:not(.switch) { -webkit-appearance: auto; appearance: auto; }
+}
+
+/* Anything that folds: the same small triangle. */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--muted); }
+details[open] > summary::before { content: "▾"; }
+
 /* --------------------------------------------------------------- masthead */
 
 .top { border-bottom: 3px solid var(--ink); }
@@ -174,8 +235,8 @@ body.choosing-campus .campus-only, body:not(.choosing-campus) .generic-only { di
 /* The line under the name: what the site is for, in one sentence. */
 .site-line { margin: 0 0 22px; font-size: var(--head); font-weight: 800; line-height: 1.25; max-width: 34ch; text-wrap: balance; }
 .campus-note { margin: 0 0 12px; font-weight: 600; }
-.campus-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
-.campus-row { display: grid; grid-template-columns: 2.2em 1fr 9em 8em; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--dots); }
+.campus-list { list-style: none; max-width: 760px; margin: 0; padding: 0; border-top: 1px solid var(--dots); }
+.campus-row { display: grid; grid-template-columns: 2.2em 1fr auto auto; column-gap: 0; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--dots); }
 .campus-number { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .campus-name { font-size: var(--big); font-weight: 800; line-height: 1.1; color: var(--ink); text-decoration: none; }
 a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
@@ -243,7 +304,6 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   cursor: pointer;
 }
 .chosen .remove:hover { color: var(--red); }
-.box .tag.both { color: var(--blue); }
 
 .picker input {
   font: inherit;
@@ -481,7 +541,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .empty-inner { max-width: 1180px; padding: 28px 28px 48px; }
 
 .empty h2 { margin: 0 0 10px; font-size: var(--big); font-weight: 800; line-height: 1.2; }
-.empty p { margin: 0 0 10px; max-width: 640px; }
+.empty p { margin: 0 0 10px; max-width: 720px; }
 .quick { color: var(--muted); }
 .quick a { color: var(--ink); }
 .empty[hidden], .notice[hidden], #welcome[hidden] { display: none; }
@@ -507,7 +567,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   font-weight: 600;
 }
 .dept ul { margin: 0; padding: 0; list-style: none; }
-.dept li { padding: 3px 0; border-bottom: 1px dotted var(--dots); }
+.dept li { padding: 3px 0; }
 .dept a { text-decoration: none; }
 .dept a:hover { text-decoration: underline; }
 .note { font-size: var(--small); color: var(--muted); }
@@ -519,7 +579,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   flex-shrink: 0;
   overflow-y: auto;
   background: var(--paper);
-  border-left: 1px solid var(--ink);
+  border-left: 1px solid var(--dots);
   padding: 16px 24px 28px;
 }
 
@@ -605,17 +665,16 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   font-size: var(--small);
   font-weight: 600;
 }
-.retired-note { padding: 8px 10px; border-left: 3px solid var(--ink); background: #f3f3f4; }
+.retired-note { padding: 8px 10px; background: #f3f3f4; }
 .box.retired .tag { color: var(--ink); font-style: italic; }
 .req-retired { color: var(--muted); font-style: italic; }
 /* A place held for the course that replaces a retired one (planner.js,
    planSubstitutes): dashed, so it reads as a placeholder, not a course. */
-.chip.substitute { border-style: dashed; background: transparent; }
+.chip.substitute { padding: 1px 5px; border: 1px dashed var(--ink); }
 .chip-sub { font-size: var(--small); font-weight: 600; font-style: italic; text-transform: none; color: var(--muted); }
 .substitute-note { padding: 8px 10px; border: 1px dashed var(--ink); }
 
 .panel details { margin-top: 12px; }
-.panel summary { cursor: pointer; color: var(--muted); }
 
 /* Phone-only: the handle at the top of the entry when it's a bottom sheet. */
 .panel-handle { display: none; }
@@ -629,7 +688,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   padding: 6px 28px 7px;
   font-size: var(--small);
   color: var(--muted);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--dots);
   background: var(--paper);
 }
 .bottom p { margin: 0; }
@@ -648,7 +707,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   border-radius: 0;
 }
 .about::backdrop { background: rgba(29, 33, 37, 0.45); }
-.about h2 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font-size: var(--big); font-weight: 800; }
+.about h2 { margin: 0 0 10px; font-size: var(--big); font-weight: 800; }
 .about h3 { margin: 22px 0 6px; font-size: var(--text); font-weight: 600; }
 .about ul { padding-left: 20px; }
 .about li { margin: 5px 0; }
@@ -773,7 +832,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .credit-invite { margin-top: 4px !important; }
 .credit-note { color: var(--green); }
 .ap-list { display: grid; gap: 2px 0; }
-.ap-row { display: grid; grid-template-columns: 260px 90px 1fr; gap: 12px; align-items: baseline; padding: 3px 0; border-bottom: 1px dotted var(--dots); }
+.ap-row { display: grid; grid-template-columns: 260px 90px 1fr; gap: 12px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--dots); }
 .ap-row label { display: flex; justify-content: space-between; gap: 10px; }
 .ap-row select { font: inherit; }
 .ap-result { font-size: var(--small); color: var(--green); }
@@ -787,10 +846,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .views a {
   padding: 1px 10px 2px;
   text-decoration: none;
-  border: 1px solid var(--dots);
-  color: var(--muted);
+  border-radius: var(--corner);
+  color: var(--ink);
 }
-.views a.current { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.views a:not(.current):hover { text-decoration: underline; }
+.views a.current { color: var(--paper); background: var(--ink); }
 .toggles[hidden], .picker[hidden] { display: none !important; }
 
 /* ------------------------------------------------------------ the planner */
@@ -800,18 +860,13 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
+  gap: 6px 16px;
   padding: 8px 28px;
   border-bottom: 1px solid var(--dots);
   font-size: var(--text);
 }
-.plan-tools select { font: inherit; }
-.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
-.plan-tools input[type="checkbox"] { accent-color: var(--ink); }
+.plan-tools input[type="number"] { font: inherit; width: 2em; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
 .plan-buttons { display: inline-flex; align-items: baseline; gap: 4px 18px; margin-left: auto; }
-/* Auto-fill is the one main action; the rest wait in "More". */
-.main-button { font: inherit; font-weight: 600; padding: 4px 12px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
-.main-button:hover { opacity: 0.88; }
 .plan-more { position: relative; }
 #plan-more-button { text-decoration: none; }
 .plan-more-menu {
@@ -829,7 +884,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .plan-more-menu .text-button { padding: 7px 16px; text-align: left; text-decoration: none; white-space: nowrap; }
 .plan-more-menu .text-button:hover, .plan-more-menu .text-button:focus-visible { text-decoration: underline; }
 .plan-tools.show-more .plan-more-menu { display: flex; }
-.plan-message { flex-basis: 100%; margin: 0; color: var(--green); }
+.plan-message { flex-basis: 100%; margin: 0; }
 .plan-message:empty { display: none; }
 
 .plan-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
@@ -852,25 +907,20 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-grid .plan-table thead th:first-child { width: 84px; }
 }
 
-.req-section { margin-top: 10px; }
-.req-section > summary { list-style: none; cursor: pointer; }
-.req-section > summary::-webkit-details-marker { display: none; }
-.req-section > summary h3::before { content: "▸ "; color: var(--muted); }
-.req-section[open] > summary h3::before { content: "▾ "; }
-.req-section h3 { margin: 6px 0 4px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); font-size: var(--text); font-weight: 800; }
-.req-credit { margin: 4px 0 8px; padding: 8px 10px 4px; border: 1px solid var(--dots); }
-.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; margin: 4px 0 6px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--dots); white-space: nowrap; }
+.req-section { margin-top: 14px; }
+.req-section > summary { display: flex; align-items: baseline; }
+.req-section h3 { flex: 1; margin: 0 0 4px; font-size: var(--text); font-weight: 800; }
+.req-credit { margin: 4px 0 8px; }
+.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .req-credit.one-line .credit-label { color: var(--muted); }
 .req-credit.one-line .credit-shown { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.req-credit h3 { margin: 0 0 4px; font-size: var(--text); font-weight: 600; }
-.credit-button { font: inherit; font-weight: 600; padding: 4px 10px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
 .req-list, .req-list ul { list-style: none; margin: 0; padding: 0; }
 .req-list li { padding: 2px 0; }
 /* A group: its heading, then its courses hanging off a vertical line.
    Click the line or the heading to collapse the group (planner.js). */
 .req-toggle { font: inherit; text-align: left; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.req-toggle::before { content: "▾ "; color: var(--muted); }
-.req-group.collapsed > .req-toggle::before { content: "▸ "; }
+.req-toggle::before { content: "▾"; display: inline-block; width: 1em; color: var(--muted); }
+.req-group.collapsed > .req-toggle::before { content: "▸"; }
 .req-hidden { font-size: var(--small); color: var(--muted); }
 .req-children { position: relative; padding-left: 14px; margin: 1px 0 4px 3px; }
 .req-group.collapsed > .req-children { display: none; }
@@ -881,24 +931,24 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-progress { font-size: var(--small); font-weight: 400; color: var(--green); }
 .req-progress { color: var(--muted); }
 .req-progress.is-done { color: var(--green); font-weight: 600; }
-.req-progress.is-planned { color: var(--blue); font-weight: 600; }
+.req-progress.is-planned { color: var(--ink); font-weight: 600; }
 .req-course { cursor: grab; }
 .req-code { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
 .req-done { color: var(--green); font-size: var(--small); }
-.req-planned { color: var(--blue); font-size: var(--small); }
+.req-planned { color: var(--muted); font-size: var(--small); }
 .req-text { color: var(--muted); font-style: italic; }
 
 .plan-table { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; }
-.plan-table th { font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 3px solid var(--ink); }
+.plan-table th { font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--ink); }
 /* (The table's columns are set by its first row: the year column is narrow, the terms share the rest.) */
 .plan-table thead th:first-child { width: 110px; }
 .plan-table th.plan-year { width: 110px; vertical-align: top; padding-top: 10px; font-size: var(--text); border-bottom: 1px solid var(--dots); }
-.plan-cell { vertical-align: top; padding: 6px 8px 8px; border-bottom: 1px solid var(--dots); border-left: 1px solid var(--dots); height: 92px; }
+.plan-cell { vertical-align: top; padding: 9px 20px 10px 8px; border-bottom: 1px solid var(--dots); height: 84px; }
 .plan-cell.drop { background: #eef2f8; }
 .plan-cell.over .cell-units { color: var(--red); font-weight: 600; }
 .cell-name { display: none; }
 /* This quarter (planner.js, currentQuarterName): the design's yellow mark. */
-.plan-cell.now { background: #fdf6dc; border-top: 4px solid var(--hi); }
+.plan-cell.now { background: #fdf6dc; }
 .cell-now { display: inline-block; margin: 2px 0 4px; padding: 0 5px; background: var(--hi); color: var(--ink); font-size: var(--small); font-weight: 600; }
 .cell-units { display: block; margin-top: 4px; font-size: var(--small); color: var(--muted); }
 .chip {
@@ -906,28 +956,28 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  margin: 0 0 3px;
-  padding: 3px 6px;
+  margin: 0;
+  padding: 1px 0 2px;
   font: inherit;
   font-size: var(--text);
   text-align: left;
   color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--dots);
+  background: none;
+  border: 0;
   cursor: grab;
 }
-.chip:hover { border-color: var(--ink); }
+.chip:hover .chip-code { text-decoration: underline; text-underline-offset: 3px; }
 .chip-code { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-units { color: var(--muted); }
-.chip.warn { border-color: var(--red); flex-wrap: wrap; row-gap: 0; }
+.chip.warn { flex-wrap: wrap; row-gap: 0; }
 .chip.warn .chip-code { color: var(--red); }
 /* "needs MATH 4A": what a course planned too early is missing, on its own line. */
 .chip-needs { flex-basis: 100%; min-width: 0; font-size: var(--small); color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* One line above the grid in place of a "?" on most courses (plan-grid.js). */
 .plan-assumed { margin: 0 0 10px; max-width: 70ch; }
-.chip.selected { outline: 2px solid var(--blue); outline-offset: -1px; }
-.chip.elective-slot { border-style: dashed; }
-.chip.elective-slot .chip-code { font-weight: 400; font-style: italic; }
+.chip.selected { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 1px; }
+/* A slot is still a choice to make: gray, not a course's bold ink. */
+.chip.elective-slot .chip-code { font-weight: 400; color: var(--muted); white-space: normal; }
 .plan-years { font-size: var(--text); }
 .plan-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 10px !important; }
 .move-to select { font: inherit; }
@@ -971,7 +1021,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .gpa strong { font-size: var(--head); }
 .transcript textarea { width: 100%; font: inherit; font-size: var(--text); border: 1px solid var(--dots); background: var(--paper); }
 .review-table { width: 100%; border-collapse: collapse; font-size: var(--text); }
-.review-table th, .review-table td { text-align: left; padding: 3px 6px; border-bottom: 1px dotted var(--dots); }
+.review-table th, .review-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--dots); }
 .review-table input[type="number"] { width: 60px; font: inherit; }
 .review-table select { font: inherit; }
 .goal-row input { width: 70px; font: inherit; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
@@ -1028,24 +1078,18 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.unit-bar { display: flex; height: 10px; margin: 6px 0 8px; background: var(--dots); }
+.unit-bar { display: flex; height: 6px; margin: 6px 0 8px; background: var(--dots); }
 .unit-bar .earned { background: var(--green); }
 .unit-bar .planned { background: var(--ink); }
 .compare-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .compare-form input { font: inherit; min-width: 0; flex: 1 1 160px; border: 0; border-bottom: 1px solid var(--muted); padding: 2px 0; }
-.panel details.how { margin-top: 16px; }
-.panel details.how summary { cursor: pointer; color: var(--muted); }
-details.explore > summary { cursor: pointer; }
 details.explore > summary h3 { display: inline; }
 /* Folded sections: one line each, with a count, until opened. */
-details.fold { margin: 0; padding: 6px 0; border-top: 1px solid var(--dots); }
-details.fold[open] { padding-bottom: 10px; }
-details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before { content: "▸"; width: 0.8em; color: var(--muted); }
-details.fold[open] > summary::before { content: "▾"; }
+.panel details.fold { margin: 0; padding: 5px 0; }
+.panel details.fold[open] { padding-bottom: 12px; }
+details.fold > summary { display: flex; align-items: baseline; }
 details.fold > summary h3 { margin: 0; font-size: var(--text); }
-.fold-count { min-width: 1.4em; padding: 0 6px; background: var(--dots); font-size: var(--small); text-align: center; }
+.fold-count { margin-left: 8px; font-size: var(--small); color: var(--muted); }
 .across-body { overflow-x: auto; }
 table.across { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: var(--text); }
 table.across th, table.across td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--dots); vertical-align: top; }
@@ -1054,7 +1098,6 @@ table.across tr.here th, table.across tr.here td { font-weight: 600; }
 table.across tr.none td { color: var(--muted); }
 table.across .others { color: var(--muted); font-weight: normal; }
 .across-search { margin-top: 32px; max-width: 760px; }
-.across-search .compare-form button { font: inherit; }
 @media print { .explore { display: none; } }
 
 /* ---------------------------------------------------------------------------
@@ -1066,28 +1109,27 @@ table.across .others { color: var(--muted); font-weight: normal; }
 .transfer-page h2 { margin: 0 0 6px; font-size: var(--big); line-height: 1.2; }
 .transfer-message { margin: 0; color: var(--green); }
 .transfer-message:empty { display: none; }
-.transfer-section { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--dots); }
+.transfer-section { margin-top: 32px; }
 .transfer-section h3 { margin: 0 0 8px; font-size: var(--head); }
 .transfer-college { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 4px 0 8px; }
 .transfer-college input { font: inherit; flex: 1 1 260px; max-width: 420px; border: 0; border-bottom: 1px solid var(--muted); padding: 3px 0; background: transparent; }
 .transfer-table { width: 100%; border-collapse: collapse; font-size: var(--text); }
-.transfer-table th, .transfer-table td { text-align: left; vertical-align: baseline; padding: 6px 10px 6px 0; border-bottom: 1px dotted var(--dots); }
+.transfer-table th, .transfer-table td { text-align: left; vertical-align: baseline; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--dots); }
 .transfer-table thead th { border-bottom: 1px solid var(--ink); font-weight: 600; }
 .transfer-table tbody th { font-weight: 400; }
 .transfer-code { font-weight: 600; white-space: nowrap; }
 .transfer-table .text-button + .text-button { margin-left: 14px; }
 .transfer-title { color: var(--muted); }
 .transfer-table tr.state-done td:nth-child(2) { color: var(--green); }
-.transfer-table tr.state-college td:nth-child(2) { color: var(--blue); }
 .transfer-table td:last-child { white-space: nowrap; }
 .transfer-facts { padding-left: 20px; }
 .transfer-facts li { margin: 0 0 4px; }
-.college-name { display: block; color: var(--blue); font-size: var(--small); font-weight: 600; }
+.college-name { display: block; color: var(--muted); font-size: var(--small); font-weight: 600; }
 .college-year td.plan-cell { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(40, 90, 180, 0.04) 10px 20px); }
 @media (max-width: 800px) {
   .transfer-area { padding: 12px 16px 60px; }
   .transfer-table thead { display: none; }
-  .transfer-table tr { display: block; padding: 6px 0; border-bottom: 1px dotted var(--dots); }
+  .transfer-table tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--dots); }
   .transfer-table th, .transfer-table td { display: block; padding: 1px 0; border: 0; }
 }
 @media print { .transfer-area { overflow: visible; } }
@@ -1101,7 +1143,6 @@ table.across .others { color: var(--muted); font-weight: normal; }
 .ge-list .req-code { margin-right: 4px; }
 .ge-note { display: block; }
 .ge-auto { margin: 10px 0 4px; }
-.chip.elective-slot.ge-slot { border-style: dotted; }
 
 /* Past grades (past-grades.js): a bar of the letter grades, the instructor
    table, and each course's average in pick lists. */
@@ -1162,11 +1203,11 @@ table.across .others { color: var(--muted); font-weight: normal; }
   #plan-reqs-button { z-index: 1; }
   #plan-reqs-button::before { top: auto; bottom: -3px; transform: translateX(-50%); }
   .req-code, .req-toggle, .chip, .link-button, .search-list li, .campus-menu a, .plan-more-menu .text-button,
-  .req-list .text-button, .transfer-area .text-button, .plan-years .text-button, .credit-button, .panel .text-button {
+  .req-list .text-button, .transfer-area .text-button, .plan-years .text-button, .panel .text-button {
     min-height: 44px;
   }
   .req-code, .chip, .link-button, .req-list .text-button, .transfer-area .text-button, .plan-years .text-button,
-  .credit-button, .panel .text-button {
+  .panel .text-button {
     display: inline-flex;
     align-items: center;
   }

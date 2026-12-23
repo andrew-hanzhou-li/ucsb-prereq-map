@@ -215,7 +215,7 @@ function showMajorSummary() {
   const steps = Math.max(0, ...Object.values(stepOf));
   const outside = Array.from(shown).filter(code => !nodesById[code].in_major).length;
   let html = "<h2>" + escapeHtml(graph.major.name) + "</h2>";
-  html += '<p class="facts">' + graph.stats.courses_in_major + " courses" + (steps > 1 ? " in " + steps + " steps" : "") +
+  html += '<p class="facts">' + graph.stats.courses_in_major + " courses" + (steps > 1 ? " in " + steps + " steps" : steps ? ", the required ones all in step 1" : "") +
           (outside ? ", plus " + outside + " from other departments" : "") + ", " + escapeHtml(graph.major.catalog_year) + " catalog</p>";
 
   const inMajor = graph.nodes.filter(n => n.in_major);

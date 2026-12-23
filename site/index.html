@@ -98,7 +98,7 @@
       <form id="across-form" class="compare-form">
         <label for="across-input">Major or minor</label>
         <input id="across-input" placeholder="e.g. psychology, computer science" autocomplete="off">
-        <button type="submit">Compare</button>
+        <button type="submit" class="main-button">Compare</button>
       </form>
       <div id="across-results" aria-live="polite"></div>
     </section>
@@ -155,7 +155,7 @@
           <label>First <span class="term-one">quarter</span> at <span class="campus-short"></span>: Fall <select id="plan-start"></select></label>
           <label title="A transfer student starts in year 3"><input type="checkbox" class="switch" role="switch" id="plan-transfer"> transfer student</label>
           <label><input type="checkbox" class="switch" role="switch" id="plan-summer"> summer <span class="term-word">quarters</span></label>
-          <label>up to <input type="number" id="plan-cap" min="4" max="30"> <span class="unit-word">units</span> a <span class="term-one">quarter</span></label>
+          <label title="The most Auto-fill puts in one term"><input type="number" id="plan-cap" min="4" max="30"> <span class="unit-word">units</span> a <span class="term-one">quarter</span></label>
         </div>
         <span class="plan-buttons" id="plan-buttons">
           <button type="button" class="main-button" id="plan-autofill">Auto-fill the rest</button>
