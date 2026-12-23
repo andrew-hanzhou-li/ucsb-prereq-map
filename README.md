@@ -40,7 +40,9 @@ All nine catalogs are the 2026-27 editions. For eight campuses, the score comes 
 - **Explore:** units left to graduate, what you can take next term, the courses that would push back graduation if you delayed them, programs you're close to finishing, and the same major at the other UCs.
 - **Grades and GPA:** a GPA calculator that also gives the grades you'd need to reach a goal GPA. Community college grades are left out, because they aren't part of a UC GPA. A course you failed stays in its term, and its requirement stays open.
 - **Sharing and offline use:** a plan fits in a short share link. The site installs as an app and works offline, and UCSB also has a one-file copy.
-- **Campus themes:** each campus gets its own colors and team name, and six of them also get a heading font. There are no logos, since the site is unofficial.
+- **Saved programs:** the heart beside a program's name saves it, and the front page lists your saved programs.
+- **Access:** keyboard and screen reader support throughout, a skip link, <kbd>/</kbd> to jump to search, 44px touch areas on phones, and no motion when your device asks for less.
+- **Campus themes:** each campus gets its own colors and team name. There are no logos, since the site is unofficial.
 
 ## Privacy
 
@@ -119,6 +121,7 @@ The other campuses' catalog downloads aren't in the repo, so a rebuild of one of
 - [docs/design-brief.md](docs/design-brief.md): how it looks, and why.
 - [docs/PLAN-all-uc.md](docs/PLAN-all-uc.md): how the site grew from UCSB to every UC, with each campus's sources, scores, audits and known limits.
 - [All-UCPlanner.md](All-UCPlanner.md): the project record, with campus status, the code layout and the commands.
+- [docs/ui-polish.md](docs/ui-polish.md): the small movements, the accessibility pass and the quality-of-life changes of December 2026, and how to review them.
 - [docs/claude-chat.md](docs/claude-chat.md): the chat box, for Andrew only, that sends his requests and the page he's on to Claude through a GitHub workflow.
 
 Stepwise is an unofficial student project. Requirements change, so confirm your plan with a department advisor.

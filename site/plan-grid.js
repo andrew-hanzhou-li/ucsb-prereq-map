@@ -31,8 +31,8 @@ function drawGrid() {
   const assumed = placed.filter(isAssumed).length;
   markAssumedEach = assumed <= placed.length / 2;
   let html = !markAssumedEach
-    ? '<p class="plan-assumed note">When most of these courses are offered isn\'t listed, so the plan assumes ' +
-      REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + ". Check the Schedule of Classes before you enroll.</p>"
+    ? '<p class="plan-assumed note">Most of these courses don\'t list when they\'re offered, so the plan assumes ' +
+      REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") + ". Check the Schedule of Classes.</p>"
     : "";
   html += '<table class="plan-table"><thead><tr><th><span class="visually-hidden">Year</span></th>' +
              quarters.map(q => "<th>" + q.name + "</th>").join("") + "</tr></thead><tbody>";
@@ -100,8 +100,9 @@ function moveToHtml(current) {
 
 function electiveChipHtml(slot) {
   return '<button type="button" class="chip elective-slot' + (slot.key.startsWith("ge.") ? " ge-slot" : "") + (slot.id === planSelected ? " selected" : "") +
-         '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) + '">' +
-         '<span class="chip-code">' + escapeHtml(slotTitle(slot)) + "</span>" +
+         '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) +
+         '" title="' + escapeHtml(slotTitle(slot)) + '">' +
+         '<span class="chip-code">' + escapeHtml(slotShortTitle(slot)) + "</span>" +
          '<span class="chip-units">' + slotUnits(slot) + "</span></button>";
 }
 
@@ -255,7 +256,7 @@ function showPlanSummary() {
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") +
           (markAssumedEach ? " and marked with a faint ? in the plan" : "") + ". Check the Schedule of Classes before you enroll.</p>";
-  html += '<p class="note">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p></details>';
+  html += '<p class="note narrow-only">Unofficial student project. Requirements change; confirm your plan with a department advisor.</p></details>';
   setPanel(html, "Your plan");
   if (typeof fillExplore === "function") fillExplore();
   drawGrid();

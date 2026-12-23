@@ -215,13 +215,8 @@ function showMajorSummary() {
   const steps = Math.max(0, ...Object.values(stepOf));
   const outside = Array.from(shown).filter(code => !nodesById[code].in_major).length;
   let html = "<h2>" + escapeHtml(graph.major.name) + "</h2>";
-  html += '<p class="facts">' + escapeHtml(graph.major.catalog_year) + " catalog</p>";
-  html += "<p>" + graph.stats.courses_in_major + " courses" +
-          (outside ? ", plus " + outside + " from other departments that they need" : "") + ". " +
-          (steps === 1 ? "The required ones are all in step 1. "
-                       : "The required ones are in " + steps + " steps: each course's prerequisites are in earlier steps. ") +
-          "Electives are listed below the steps.</p>";
-  html += "<p>Point at or click a course to see what it needs and what it unlocks. Tick off the courses you've taken, and the ones you can take next are marked “next”.</p>";
+  html += '<p class="facts">' + graph.stats.courses_in_major + " courses" + (steps > 1 ? " in " + steps + " steps" : steps ? ", the required ones all in step 1" : "") +
+          (outside ? ", plus " + outside + " from other departments" : "") + ", " + escapeHtml(graph.major.catalog_year) + " catalog</p>";
 
   const inMajor = graph.nodes.filter(n => n.in_major);
   const done = inMajor.filter(n => isDone(n.id)).length;
@@ -236,7 +231,8 @@ function showMajorSummary() {
     html += "<details><summary>Notes from the catalog</summary>" +
             graph.major.narrative.map(t => '<p class="note">' + escapeHtml(t) + "</p>").join("") + "</details>";
   }
-  html += '<p class="note">Unofficial student project, built from the ' + escapeHtml(graph.major.catalog_year) + " " +
+  // (Wide screens say this in the footer, which phones don't have room for.)
+  html += '<p class="note narrow-only">Unofficial student project, built from the ' + escapeHtml(graph.major.catalog_year) + " " +
           escapeHtml(campusDetails().catalog) + '. Requirements change; confirm your plan with a department advisor. <a href="' +
           escapeHtml(graph.major.source) + '" target="_blank" rel="noopener">' +
           (graph.major.kind === "department" ? "The department's courses" : "Official requirements") + "</a></p>";
@@ -419,6 +415,9 @@ function foldPlanTools(part) {
     const open = name === part && !planTools.classList.contains("show-" + name);
     planTools.classList.toggle("show-" + name, open);
     document.getElementById("plan-" + name + "-button").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && name === "more" && typeof growFrom === "function") {
+      growFrom(document.getElementById("plan-more-menu"), document.getElementById("plan-more-button"));     // motion.js
+    }
   }
 }
 document.getElementById("plan-settings-button").addEventListener("click", function () { foldPlanTools("settings"); });

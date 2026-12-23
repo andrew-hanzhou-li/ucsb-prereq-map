@@ -430,10 +430,13 @@ function fillPlan(quiet) {
     const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
       " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
       " (dashed). Ask your department which course to take instead." : "";
-    const geWords = ge.added ? " It added " + ge.added + " general education slots" +
-      (ge.left ? "; " + ge.left + " more didn't fit" : "") + "." : (ge.left ? " " + ge.left + " general education slots didn't fit." : "");
-    say("Auto-fill placed " + (placed + held.length) + " courses and " + slots + " elective slots. Electives start in year 3; click a slot to choose its course." +
-        geWords + holds + again + cheer);
+    const parts = [howMany(placed + held.length, "course")];
+    if (slots) parts.push(howMany(slots, "elective slot"));
+    if (ge.added) parts.push(howMany(ge.added, "general education slot"));
+    const last = parts.pop();
+    say("Auto-fill placed " + (parts.length ? parts.join(", ") + " and " : "") + last + "." +
+        (slots || ge.added ? " Click a slot to choose its course." : "") +
+        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again + cheer);
   }
 }
 

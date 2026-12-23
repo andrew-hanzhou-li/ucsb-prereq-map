@@ -57,38 +57,15 @@ function focusOn(code) {
   updateOffscreen();
   if (!onMap) return;
 
-  // The svg covers the whole map, so arrows can join boxes in any rows.
-  svg.setAttribute("width", el.stage.scrollWidth);
-  svg.setAttribute("height", el.stage.scrollHeight);
-  // Where each course ends up once it has grown or shrunk (from its left
-  // edge, so the column stays lined up; see transform-origin in style.css).
-  // Worked out from the layout rather than measured on screen, because the
-  // courses are still animating to their new size at this moment.
-  const rects = {};
-  function rect(c) {
-    if (!rects[c]) {
-      const box = boxFor(c);
-      if (!box) return null;
-      const s = scaleOf(c);
-      const w = box.offsetWidth;
-      const h = box.offsetHeight;
-      rects[c] = { x: box.offsetLeft, y: box.offsetTop + h * (1 - s) / 2, w: w * s, h: h * s };
-    }
-    return rects[c];
-  }
-  let paths = "";
-  function arrow(from, to, cls) {
-    const a = rect(from);
-    const b = rect(to);
-    if (a && b) paths += '<path class="arrow ' + cls + '" d="' + curve(a, b) + '"/>';
-  }
   // Farther back first, so the selected course's own arrows end up on top.
-  for (const ancestor of needs) {
-    for (const p of prereqsOnMap(ancestor)) arrow(p.from, ancestor, "chain" + (p.type === "alternative" ? " alternative" : ""));
-  }
-  for (const p of prereqsOnMap(code)) arrow(p.from, code, "needs" + (p.type === "alternative" ? " alternative" : ""));
-  for (const u of unlocks) arrow(code, u, "unlocks");
-  svg.insertAdjacentHTML("beforeend", paths);
+  // They run in the gaps between courses, as the gray lines do (map-routes.js).
+  const kind = (cls, type) => cls + (type === "alternative" ? " alternative" : "");
+  const lines = linesWithoutShortcuts(needs).map(line => ({ from: line.from, to: line.to, cls: kind("chain", line.type) }));
+  for (const p of prereqsOnMap(code)) lines.push({ from: p.from, to: code, cls: kind("needs", p.type) });
+  for (const u of unlocks) lines.push({ from: code, to: u, cls: "unlocks" });
+  sizeDrawing(svg);
+  svg.insertAdjacentHTML("beforeend", routeLines(lines, scaleOf).map((d, i) =>
+    d ? '<path class="arrow ' + lines[i].cls + '" d="' + d + '"/>' : "").join(""));
 }
 
 /*
@@ -192,39 +169,24 @@ el.map.addEventListener("scroll", function () {
   scrollFrame = requestAnimationFrame(function () { scrollFrame = null; updateOffscreen(); });
 });
 
-/*
-  A curved arrow from box a to box b. Going down the page (the usual case:
-  an earlier step to a later one), it leaves a's bottom and enters b's top.
-  Going up, the reverse. Within one row, it goes side to side.
-*/
-function curve(a, b) {
-  let x1, y1, x2, y2;
-  if (b.y >= a.y + a.h - 2) {
-    x1 = a.x + a.w / 2; y1 = a.y + a.h; x2 = b.x + b.w / 2; y2 = b.y;
-  } else if (b.y + b.h <= a.y + 2) {
-    x1 = a.x + a.w / 2; y1 = a.y; x2 = b.x + b.w / 2; y2 = b.y + b.h;
-  } else {
-    const right = a.x < b.x;
-    x1 = right ? a.x + a.w : a.x; y1 = a.y + a.h / 2;
-    x2 = right ? b.x : b.x + b.w; y2 = b.y + b.h / 2;
-    const bend = Math.max(24, Math.abs(x2 - x1) * 0.35) * (right ? 1 : -1);
-    return "M" + x1 + "," + y1 + " C" + (x1 + bend) + "," + y1 + " " + (x2 - bend) + "," + y2 + " " + x2 + "," + y2;
-  }
-  const bend = Math.max(Math.abs(y2 - y1) * 0.4, 20) * (y2 > y1 ? 1 : -1);
-  return "M" + x1 + "," + y1 + " C" + x1 + "," + (y1 + bend) + " " + x2 + "," + (y2 - bend) + " " + x2 + "," + y2;
-}
-
 function arrowHead(id) {
   return '<marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
          '<path d="M0,0 L10,5 L0,10 z"/></marker>';
 }
 
-// Boxes move when the window is resized, so redraw the arrows.
-let resizeTimer = null;
-window.addEventListener("resize", function () {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function () { if (graph) focusOn(selected); }, 120);
-});
+// Courses move when the map changes size (a resized window, the map shown
+// again after the plan, the typeface arriving), so place them and draw the
+// lines again. Only a change of size counts: drawing doesn't change it.
+let mapSize = "";
+function fitMap() {
+  const size = el.stage.offsetWidth + "x" + el.stage.offsetHeight;
+  if (!graph || !el.stage.offsetWidth || size === mapSize) return;
+  arrangeMap();
+  drawQuietLines();
+  focusOn(focus ? focus.code : selected);
+  mapSize = el.stage.offsetWidth + "x" + el.stage.offsetHeight;
+}
+new ResizeObserver(fitMap).observe(el.stage);
 
 // ===========================================================================
 // 6. Selecting, hovering and getting back
@@ -337,9 +299,9 @@ function scrollToBox(code) {
 /*
   The keyboard on the map. Tab stops at one course and then goes on past the
   map, instead of through every box (94 in Computer Engineering). The arrow
-  keys move between courses: left and right in reading order, up and down to
-  the nearest course in the row above or below; Home and End go to the first
-  and the last. Enter selects, as a click does.
+  keys move between courses: left and right in reading order, up and down
+  within a column, as the lines run; Home and End go to the first and the
+  last. Enter selects, as a click does.
 */
 function setKeyboardBox(box) {
   el.stage.querySelectorAll(".box").forEach(b => { b.tabIndex = b === box ? 0 : -1; });
@@ -374,13 +336,18 @@ el.stage.addEventListener("keydown", function (event) {
   next.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 });
 
-// The course in the row below (or above) nearest to `box` from side to side.
+// The next course down (or up) this column. With none left in the column, the
+// course in the next row nearest to `box` from side to side.
 function boxInNextRow(box, boxes, down) {
   const here = box.getBoundingClientRect();
   const middle = r => r.left + r.width / 2;
   const beyond = boxes.map(b => [b, b.getBoundingClientRect()])
     .filter(([, r]) => down ? r.top >= here.bottom - 2 : r.bottom <= here.top + 2);
   if (!beyond.length) return null;
+  const column = beyond.filter(([, r]) => Math.abs(r.left - here.left) < 4);
+  if (column.length) {
+    return column.reduce((near, b) => Math.abs(b[1].top - here.top) < Math.abs(near[1].top - here.top) ? b : near)[0];
+  }
   const tops = beyond.map(([, r]) => r.top);
   const rowTop = down ? Math.min(...tops) : Math.max(...tops);
   const row = beyond.filter(([, r]) => Math.abs(r.top - rowTop) < 4);

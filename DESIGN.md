@@ -48,7 +48,7 @@ The site is one page with one plain script per job:
 | `student.js` | The student's credit, plan and grades, saved in the browser |
 | `search.js` | Program and course search, with nicknames |
 | `app.js` | The map, the program picker, the address bar, switching views |
-| `map-marks.js`, `map-layout.js`, `map-lines.js`, `map-panel.js` | The map, cut into files by section: taken marks, layout, arrows and highlighting, and the side panel |
+| `map-marks.js`, `map-layout.js`, `map-routes.js`, `map-lines.js`, `map-panel.js` | The map, cut into files by section: taken marks, layout, where each course sits and where the lines run, highlighting, and the side panel |
 | `credit.js` | The AP and college-credit box |
 | `planner.js`, `plan-requirements.js`, `plan-grid.js`, `plan-autofill.js`, `plan-share.js` | The Plan view, cut into files by section: terms and course facts, requirement progress, the grid, placement and Auto-fill, and sharing |
 | `grades.js` | Grades, GPA, goal-GPA targets |
@@ -57,6 +57,9 @@ The site is one page with one plain script per job:
 | `transfer.js` | The Transfer view: community college years before the UC years |
 | `ge.js` | General education rules and progress (four campuses) |
 | `past-grades.js` | Past grades per course and instructor (UCSB and Irvine) |
+| `saved.js` | Saved programs: the heart beside a program's name, and "Saved:" on the front page |
+| `motion.js` (styles: `motion.css`) | Small movements that answer a click, a key or a drag, all off with less motion (`docs/ui-polish.md`) |
+| `access.js` | The skip link and "/" to jump to the search box |
 | `sw.js` | The offline copy for the installed app |
 
 ## Key decisions

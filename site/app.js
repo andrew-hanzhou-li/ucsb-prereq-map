@@ -225,7 +225,6 @@ function fillCampusWords() {
   document.querySelectorAll(".campus-program").forEach(e => { e.textContent = details.program; });
   document.querySelectorAll(".campus-catalog").forEach(e => { e.textContent = details.catalog; e.href = details.catalogHome; });
   document.getElementById("welcome-title").textContent = "Choose a " + details.program + ".";
-  document.getElementById("welcome-line").textContent = siteLine(campus);
   document.querySelectorAll(".term-word").forEach(e => { e.textContent = (campus.terms || "Quarters").toLowerCase(); });
   document.querySelectorAll(".term-one").forEach(e => { e.textContent = campus.terms === "Semesters" ? "semester" : "quarter"; });
   const examples = details.examples.map(([address, name]) =>
@@ -342,6 +341,7 @@ async function loadFromHash() {
   const campus = campusForAddress(CAMPUS);
   if (campus === CAMPUS_SCREEN) {
     loading += 1;           // a map still loading mustn't appear over the campus screen
+    if (typeof endSkeleton === "function") endSkeleton();
     showCampusScreen();
     return;
   }
@@ -364,12 +364,19 @@ async function loadFromHash() {
                "retired from the catalog. Pick one from the lists below.</p>");
     return;
   }
+  // A slow load shows a skeleton until the view is drawn (motion.js).
   if (programs.map(p => p.id).join("+") !== currentPrograms.map(p => p.id).join("+")) {
+    if (typeof startSkeleton === "function") startSkeleton();
+    // Not loaded: a newer choice is on its way and ends the skeleton, or showHome() did.
     if (!(await loadPrograms(programs))) return;
   } else {
     loading += 1;           // Back to the open program: one still loading mustn't replace it
   }
-  showView(wanted.view, wanted.shared);
+  try {
+    showView(wanted.view, wanted.shared);
+  } finally {
+    if (typeof endSkeleton === "function") endSkeleton();     // even if drawing the view failed
+  }
   if (wanted.view !== "map") return;
   if (wanted.course && nodesById[wanted.course]) {
     // Already selected (Back from the plan): the panel and the arrows still need drawing.
@@ -411,6 +418,7 @@ function showView(view, shared) {
   } else if (!selected) {
     showMajorSummary();
   }
+  if (typeof placeViewPill === "function") placeViewPill();     // motion.js
 }
 
 // A message at the top of the front page, in place of the welcome text.
@@ -426,6 +434,7 @@ function showNotice(html) {
 // Back to the front page: no map, the welcome text and the lists.
 function showHome() {
   loading += 1;           // any load still in progress is no longer wanted
+  if (typeof endSkeleton === "function") endSkeleton();     // motion.js
   giveSlotsPrograms();    // plan-requirements.js
   currentPrograms = [];
   showChosen();
@@ -458,6 +467,7 @@ function showHome() {
   el.panel.hidden = true;           // nothing to show until a map is open
   el.top.classList.remove("compact");
   closeSheet();
+  if (typeof fillSaved === "function") fillSaved();     // saved.js
 }
 
 // One major's graph: from the page itself (single file) or from data/.
@@ -562,7 +572,7 @@ function combine(entries, graphs) {
 // The programs on the map, as names with an × to take each one off.
 function showChosen() {
   el.chosen.innerHTML = currentPrograms.map(p =>
-    '<span class="chosen-item">' + escapeHtml(displayName(p.name)) +
+    '<span class="chosen-item">' + (typeof heartHtml === "function" ? heartHtml(p) : "") + escapeHtml(displayName(p.name)) +
     ' <button type="button" class="remove" data-remove="' + escapeHtml(p.id) + '" aria-label="Remove ' +
     escapeHtml(displayName(p.name)) + '">×</button></span>').join('<span class="plus">+</span>');
   const program = campusDetails().program;
@@ -636,6 +646,12 @@ async function loadPrograms(programs) {
 function focusNewView() {
   const active = document.activeElement;
   if (active && active !== document.body && document.contains(active) && active.offsetParent !== null) return;
+  focusViewHeading();
+}
+
+// The heading at the top of what's on screen now (also the skip link's
+// target, access.js).
+function focusViewHeading() {
   const heading = document.body.classList.contains("choosing-campus") ? document.querySelector("#campus-screen .campus-heading")
                 : !currentPrograms.length ? document.getElementById(el.notice.hidden ? "welcome-title" : "notice")
                 : currentView === "plan" ? document.getElementById("plan-heading")

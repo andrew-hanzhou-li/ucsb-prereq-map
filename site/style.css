@@ -20,12 +20,19 @@
   --green: #1f7a3a;        /* taken, "next", "Ready" */
   --faded: 0.3;            /* opacity of unrelated courses while one is chosen */
 
-  /* One family (docs/design-brief.md): 400 text, 600 labels, 800 names.
-     --display is for headings, so they can change apart from body text. */
+  /* One family (docs/design-brief.md): 400 text, 600 labels, 800 names. */
   --sans: "Libre Franklin", "Segoe UI", -apple-system, Arial, sans-serif;
-  --display: var(--sans);
+  /* Four sizes and no others: page titles and step numbers; headings; text
+     and controls; and what stands beside or under the text. */
+  --big: 1.75rem;
+  --head: 1.25rem;
+  --text: 1rem;
+  --small: 0.8125rem;
   --panel-width: 350px;
-  --col-min: 168px;        /* course columns are at least this wide */
+  --col-min: 160px;        /* course columns are at least this wide */
+  --step-width: 52px;      /* the column of step numbers beside the map */
+  --quiet: #a3a9b4;        /* the map's lines while no course is chosen */
+  --corner: 3px;           /* every button, switch, tab and checkbox */
 }
 
 /* The typeface is served by the site itself (fonts/, latin letters only),
@@ -55,12 +62,17 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;      /* the brief's body size; also stops phones zooming into text boxes */
+  font-size: 16px;      /* --text; also stops phones zooming into text boxes */
   line-height: 1.45;
   font-variant-numeric: tabular-nums;   /* units and totals line up */
   display: flex;
   flex-direction: column;
 }
+
+/* (Browsers have sizes and weights of their own for these.) */
+h1, h2 { font-size: var(--head); font-weight: 800; }
+h3, h4 { font-size: var(--text); font-weight: 600; }
+strong, b, th { font-weight: 600; }
 
 a { color: inherit; text-underline-offset: 2px; }
 
@@ -71,7 +83,7 @@ a { color: inherit; text-underline-offset: 2px; }
 
 kbd {
   font: inherit;
-  font-size: 0.85em;
+  font-size: var(--small);
   padding: 0 4px;
   border: 1px solid var(--dots);
   border-bottom-width: 2px;
@@ -103,6 +115,80 @@ kbd {
   text-underline-offset: 2px;
 }
 
+/* ---------------------------------------------------------------- controls
+   One style for each kind, everywhere: a filled button for the one main
+   action on a screen, underlined words for the rest, and a line under
+   anything you type in or choose from. */
+.main-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 4px 12px;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--corner);
+  cursor: pointer;
+}
+.main-button:hover { opacity: 0.88; }
+
+/* "Choose File": underlined words, not the browser's gray button. */
+input[type="file"] { font: inherit; }
+input[type="file"]::file-selector-button {
+  font: inherit;
+  margin: 0 8px 0 0;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  padding: 1px 20px 1px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b616b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center / 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  cursor: pointer;
+}
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button { display: none; }
+
+input[type="checkbox"]:not(.switch) {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0;
+  vertical-align: -3px;
+  background: var(--paper) center / 12px no-repeat;
+  border: 2px solid var(--ink);
+  border-radius: var(--corner);
+  cursor: pointer;
+}
+input[type="checkbox"]:not(.switch):checked {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.8 2.8L10 3.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+}
+/* Windows high contrast draws its own. */
+@media (forced-colors: active) {
+  select, input[type="checkbox"]:not(.switch) { -webkit-appearance: auto; appearance: auto; }
+}
+
+/* Anything that folds: the same small triangle. */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--muted); }
+details[open] > summary::before { content: "▾"; }
+
 /* --------------------------------------------------------------- masthead */
 
 .top { border-bottom: 3px solid var(--ink); }
@@ -118,8 +204,7 @@ kbd {
 
 .site-name {
   margin: 0;
-  font-family: var(--display);
-  font-size: 1.6rem;
+  font-size: var(--head);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -160,14 +245,14 @@ body.choosing-campus .mast-nav > :not(#about-button), body.choosing-campus #foot
 /* The About box names a campus only once one is chosen (index.html). */
 body.choosing-campus .campus-only, body:not(.choosing-campus) .generic-only { display: none; }
 .campus-screen { flex: 1 0 auto; width: 100%; max-width: 1180px; padding: 24px 28px 40px; }
-.campus-heading { margin: 0 0 10px; font-size: 1rem; font-weight: 600; color: var(--muted); }
+.campus-heading { margin: 0 0 10px; font-size: var(--text); font-weight: 600; color: var(--muted); }
 /* The line under the name: what the site is for, in one sentence. */
-.site-line { margin: 0 0 22px; font-family: var(--display); font-size: 1.35rem; font-weight: 800; line-height: 1.25; max-width: 34ch; text-wrap: balance; }
+.site-line { margin: 0 0 22px; font-size: var(--head); font-weight: 800; line-height: 1.25; max-width: 34ch; text-wrap: balance; }
 .campus-note { margin: 0 0 12px; font-weight: 600; }
-.campus-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
-.campus-row { display: grid; grid-template-columns: 2.2em 1fr 9em 8em; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--dots); }
+.campus-list { list-style: none; max-width: 760px; margin: 0; padding: 0; border-top: 1px solid var(--dots); }
+.campus-row { display: grid; grid-template-columns: 2.2em 1fr auto auto; column-gap: 0; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--dots); }
 .campus-number { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.campus-name { font-size: 2.1rem; font-weight: 800; line-height: 1.1; color: var(--ink); text-decoration: none; }
+.campus-name { font-size: var(--big); font-weight: 800; line-height: 1.1; color: var(--ink); text-decoration: none; }
 a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .campus-row.later .campus-name { color: #8b9099; }
 .campus-row.current .campus-number { background: var(--hi); color: var(--ink); text-align: center; margin-right: 8px; }
@@ -189,23 +274,23 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .campus-team { display: none; }
 :root[data-campus] body:not(.choosing-campus) .mast .campus-team { display: inline; color: var(--team); font-weight: 600; }
 :root[data-campus] body:not(.choosing-campus) .mast :focus-visible { outline-color: var(--hi); }
-:root[data-campus] body.choosing-campus { --display: var(--sans); --hi: #f2c230; }
+:root[data-campus] body.choosing-campus { --hi: #f2c230; }
 .campus-status { text-align: right; font-weight: 600; }
 .campus-row.ready .campus-status { color: var(--green); }
 .campus-row.preview .campus-status { color: var(--muted); }
-.campus-hint { margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
+.campus-hint { margin-top: 16px; color: var(--muted); font-size: var(--small); }
 @media (max-width: 700px) {
   .campus-screen { padding: 18px 16px 32px; }
   .campus-row { grid-template-columns: 1.6em 1fr auto; }
   .campus-terms { display: none; }
-  .campus-name { font-size: 1.6rem; }
+  .campus-name { font-size: var(--head); }
 }
 
 .mast-nav {
   margin-left: auto;
   display: flex;
   gap: 20px;
-  font-size: 0.95rem;
+  font-size: var(--text);
 }
 .mast-nav a[hidden] { display: none; }
 .options-button { display: none; }
@@ -233,11 +318,10 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   cursor: pointer;
 }
 .chosen .remove:hover { color: var(--red); }
-.box .tag.both { color: var(--blue); }
 
 .picker input {
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text);
   color: var(--ink);
   width: 300px;
   max-width: 100%;
@@ -274,7 +358,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .search-list li { padding: 4px 10px; cursor: pointer; }
 .search-list li.active { background: var(--ink); color: var(--paper); }
 .search-list li.active .search-hint { color: inherit; }
-.search-hint { color: var(--muted); font-size: 13px; }
+.search-hint { color: var(--muted); font-size: var(--small); }
 .search-list li.search-none { cursor: default; color: var(--muted); white-space: normal; }
 .toggles[hidden] { display: none; }
 
@@ -292,14 +376,14 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 0.92rem;
+  font-size: var(--text);
   color: var(--muted);
 }
 .toggles legend { float: left; margin-right: 2px; }
 .toggles label { white-space: nowrap; cursor: pointer; }
-.toggles input { accent-color: var(--ink); margin: 0 3px 0 0; vertical-align: -1px; }
+.toggles input { margin: 0 3px 0 0; vertical-align: -1px; }
 
-.taken-status { margin: 0; font-size: 0.92rem; color: var(--green); }
+.taken-status { margin: 0; font-size: var(--text); color: var(--green); }
 
 /* ------------------------------------------------------------ main area */
 
@@ -341,6 +425,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   z-index: 0;              /* under the course names */
 }
 
+/* The lines (map-routes.js). Quiet gray ones show what each course needs;
+   a chosen course's own lines are drawn over them in red and blue. */
+.quiet { fill: none; stroke: var(--quiet); stroke-width: 1.25; }
+.quiet.alternative { stroke-dasharray: 3 4; }
+.stage.focused .quiet { opacity: 0.35; }
 .arrow { fill: none; stroke-width: 1.5; }
 .arrow.needs { stroke: var(--red); marker-end: url(#head-needs); }
 .arrow.chain { stroke: var(--red); stroke-width: 1; opacity: 0.4; marker-end: url(#head-chain); }
@@ -350,49 +439,49 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 #head-unlocks path { fill: var(--blue); }
 
 /* The two lines at the top of a map: how to use it, and what the marks mean. */
-.map-head { margin: 6px 0 2px; font-size: 0.92rem; color: var(--muted); }
-.map-head p { margin: 0 0 2px; }
+.map-head { margin: 4px 0 30px; font-size: var(--small); color: var(--muted); }
+.map-head p { margin: 0; }
 .map-head .red { color: var(--red); font-weight: 600; }
 .map-head .blue { color: var(--blue); font-weight: 600; }
 .map-head .ok { color: var(--green); font-weight: 600; }
 .narrow-only { display: none; }
 
-/* A step or a list of electives: a heavy heading over a heavy rule. */
-.row { margin-top: 24px; }
-.row-label {
-  margin: 0 0 4px;
-  padding-bottom: 4px;
-  border-bottom: 2px solid var(--ink);
-  font-family: var(--display);
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-.row-count { margin-left: 10px; font-family: var(--sans); font-size: 0.9rem; font-weight: 400; color: var(--muted); }
-.elective-row { margin-top: 36px; }
+/* A step: its number in the left column, its courses beside it. A list of
+   electives: its name over the same columns of courses. The gaps are where
+   the lines run (map-routes.js), so they are wider under the steps. */
+.row { display: grid; grid-template-columns: var(--step-width) 1fr; }
+.row-label { margin: 0; font-size: var(--big); font-weight: 800; line-height: 1; }
+.step-row { padding-bottom: 40px; }
+.step-row .row-label { margin-top: -1px; }
+.elective-row { margin-top: 16px; padding-bottom: 24px; }
+.elective-row .row-label { grid-column: 1 / -1; position: relative; z-index: 1; margin-bottom: 26px; background: var(--paper); font-size: var(--head); line-height: 1.3; }
+.elective-row .grid { grid-column: 2; }
+.row-count { margin-left: 10px; font-size: var(--small); font-weight: 400; color: var(--muted); }
 .map-note { color: var(--muted); }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--col-min), 1fr));
-  column-gap: 26px;
-  row-gap: 6px;            /* room for a course to grow 5% without touching the next */
+  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  align-items: start;      /* the codes in one line of courses line up */
+  column-gap: 32px;
+  row-gap: 40px;
 }
+.elective-row .grid { row-gap: 24px; }
 
-/* A course: its code and title, over a dotted rule. Not a box. */
+/* A course: its code and title. Not a box. */
 .box {
   position: relative;
   z-index: 1;
   display: block;
   width: 100%;
-  padding: 7px 0 8px;
+  padding: 0;
   font: inherit;
-  font-size: 0.92rem;
-  line-height: 1.3;
+  font-size: var(--small);
+  line-height: 1.35;
   text-align: left;
   color: var(--ink);
-  background: var(--paper);  /* so lines pass under the words, not through them */
+  background: var(--paper);
   border: 0;
-  border-bottom: 1px dotted var(--dots);
   border-radius: 0;
   cursor: pointer;
   transform-origin: left center;
@@ -400,15 +489,15 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   transition: opacity 120ms, transform 150ms ease-out;
 }
 .box .line { display: block; max-width: 100%; }
-.box .strong { font-size: 1rem; font-weight: 600; }
+.box .strong { font-size: var(--text); font-weight: 600; }
 .box .title {
   color: #3a4048;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.box .tag { font-size: 0.85rem; color: var(--muted); }
+.box .tag { color: var(--muted); }
 .box:hover .strong { text-decoration: underline; text-underline-offset: 3px; }
 
 .box.role-prerequisite .strong::after { content: " †"; font-weight: 400; }
@@ -417,7 +506,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 /* Progress from "I've taken this course". */
 .box.taken .strong { color: var(--green); }
-.box.ready .strong::after { content: " next"; font-size: 0.82rem; font-weight: 400; color: var(--green); }
+.box.ready .strong::after { content: " next"; font-size: var(--small); font-weight: 400; color: var(--green); }
 .box.role-prerequisite.ready .strong::after { content: " † next"; }
 
 /* A course is chosen: it and its relatives are inked, the rest fade. */
@@ -440,7 +529,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   max-width: calc(100% - 56px);
   padding: 3px 0 2px;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: var(--text);
   font-weight: 600;
   text-align: left;
   background: var(--paper);
@@ -465,8 +554,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 }
 .empty-inner { max-width: 1180px; padding: 28px 28px 48px; }
 
-.empty h2 { margin: 0 0 10px; font-family: var(--display); font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
-.empty p { margin: 0 0 10px; max-width: 640px; }
+.empty h2 { margin: 0 0 10px; font-size: var(--big); font-weight: 800; line-height: 1.2; }
+.empty p { margin: 0 0 10px; max-width: 720px; }
 .quick { color: var(--muted); }
 .quick a { color: var(--ink); }
 .empty[hidden], .notice[hidden], #welcome[hidden] { display: none; }
@@ -488,15 +577,14 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .dept.flat { break-inside: auto; }      /* one long list (departments) flows across the columns */
 .dept h3 {
   margin: 0 0 2px;
-  font-family: var(--display);
-  font-size: 1rem;
+  font-size: var(--text);
   font-weight: 600;
 }
 .dept ul { margin: 0; padding: 0; list-style: none; }
-.dept li { padding: 3px 0; border-bottom: 1px dotted var(--dots); }
+.dept li { padding: 3px 0; }
 .dept a { text-decoration: none; }
 .dept a:hover { text-decoration: underline; }
-.note { font-size: 0.9rem; color: var(--muted); }
+.note { font-size: var(--small); color: var(--muted); }
 
 /* ------------------------------------------- beside the map: the entry */
 
@@ -505,7 +593,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   flex-shrink: 0;
   overflow-y: auto;
   background: var(--paper);
-  border-left: 1px solid var(--ink);
+  border-left: 1px solid var(--dots);
   padding: 16px 24px 28px;
 }
 
@@ -517,7 +605,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   justify-content: space-between;
   gap: 12px;
   margin: 0 0 14px;
-  font-size: 0.92rem;
+  font-size: var(--text);
 }
 .nav-button {
   font: inherit;
@@ -533,25 +621,23 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 .panel h2 {
   margin: 0;
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: var(--head);
+  font-weight: 800;
   line-height: 1.15;
 }
-.panel .course-title { margin: 2px 0 8px; font-family: var(--display); font-size: 1.1rem; font-weight: 400; line-height: 1.3; }
-.panel .facts { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
+.panel .course-title { margin: 2px 0 8px; font-size: var(--text); font-weight: 400; line-height: 1.3; }
+.panel .facts { margin: 0 0 12px; font-size: var(--small); color: var(--muted); }
 
 .panel h3 {
   margin: 20px 0 4px;
-  font-family: var(--display);
-  font-size: 1rem;
+  font-size: var(--text);
   font-weight: 600;
 }
 .needs-key { color: var(--red); }
 .unlocks-key { color: var(--blue); }
 
 .panel p { margin: 0 0 8px; }
-.panel .catalog-text { font-size: 0.92rem; font-style: italic; color: var(--muted); }
+.panel .catalog-text { font-size: var(--small); font-style: italic; color: var(--muted); }
 
 .panel ul { margin: 0 0 8px; padding-left: 18px; }
 .panel li { margin: 2px 0; }
@@ -559,7 +645,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 /* A prerequisite tree: "All of" / "One of" groups nest under a hairline. */
 .tree { list-style: none; padding-left: 0; }
 .tree .tree { padding-left: 12px; border-left: 1px solid var(--dots); margin-left: 2px; }
-.tree-label { font-size: 0.92rem; color: var(--muted); }
+.tree-label { font-size: var(--small); color: var(--muted); }
 
 .course-link {
   font: inherit;
@@ -590,20 +676,19 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   margin-right: 4px;
   padding: 0 6px;
   border: 1px solid var(--ink);
-  font-size: 0.8rem;
+  font-size: var(--small);
   font-weight: 600;
 }
-.retired-note { padding: 8px 10px; border-left: 3px solid var(--ink); background: #f3f3f4; }
+.retired-note { padding: 8px 10px; background: #f3f3f4; }
 .box.retired .tag { color: var(--ink); font-style: italic; }
 .req-retired { color: var(--muted); font-style: italic; }
 /* A place held for the course that replaces a retired one (planner.js,
    planSubstitutes): dashed, so it reads as a placeholder, not a course. */
-.chip.substitute { border-style: dashed; background: transparent; }
-.chip-sub { font-size: 0.7rem; font-weight: 600; font-style: italic; text-transform: none; color: var(--muted); }
+.chip.substitute { padding: 1px 5px; border: 1px dashed var(--ink); }
+.chip-sub { font-size: var(--small); font-weight: 600; font-style: italic; text-transform: none; color: var(--muted); }
 .substitute-note { padding: 8px 10px; border: 1px dashed var(--ink); }
 
 .panel details { margin-top: 12px; }
-.panel summary { cursor: pointer; color: var(--muted); }
 
 /* Phone-only: the handle at the top of the entry when it's a bottom sheet. */
 .panel-handle { display: none; }
@@ -615,9 +700,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   flex-wrap: wrap;
   gap: 4px 24px;
   padding: 6px 28px 7px;
-  font-size: 0.84rem;
+  font-size: var(--small);
   color: var(--muted);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--dots);
   background: var(--paper);
 }
 .bottom p { margin: 0; }
@@ -636,11 +721,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   border-radius: 0;
 }
 .about::backdrop { background: rgba(29, 33, 37, 0.45); }
-.about h2 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font-family: var(--display); font-size: 1.6rem; font-weight: 800; }
-.about h3 { margin: 22px 0 6px; font-family: var(--display); font-size: 1.05rem; font-weight: 600; }
+.about h2 { margin: 0 0 10px; font-size: var(--big); font-weight: 800; }
+.about h3 { margin: 22px 0 6px; font-size: var(--text); font-weight: 600; }
 .about ul { padding-left: 20px; }
 .about li { margin: 5px 0; }
-.about .lede { font-size: 1.05rem; color: var(--muted); }
+.about .lede { font-size: var(--text); color: var(--muted); }
 .about .key { display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; margin: 0; }
 .about .key dt { font-weight: 600; }
 .about .key dd { margin: 0; color: var(--muted); }
@@ -655,17 +740,17 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
 .page { display: block; height: auto; }
 .article { max-width: 680px; margin: 0 auto; padding: 28px 20px 56px; }
-.article h2 { margin: 0 0 12px; font-family: var(--display); font-size: 1.6rem; font-weight: 800; }
-.article .lede { font-size: 1.1rem; color: var(--muted); }
+.article h2 { margin: 0 0 12px; font-size: var(--big); font-weight: 800; }
+.article .lede { font-size: var(--text); color: var(--muted); }
 
 /* ------------------------------------------------------------ small screens
    On phones the entry becomes a sheet along the bottom of the screen: a
    handle shows what's chosen, and tapping it (or a course) slides the sheet
    up over the lower part of the map. */
 @media (max-width: 800px) {
-  :root { --col-min: 140px; }
+  :root { --col-min: 130px; --step-width: 40px; }
   .mast { padding: 12px 16px 8px; }
-  .site-name { font-size: 1.35rem; }
+  .site-name { font-size: var(--head); }
   .mast-nav { margin-left: 0; gap: 16px; }
   #footer-download { display: none; }
   .sub { padding: 6px 16px 7px; column-gap: 12px; }
@@ -673,15 +758,17 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .picker, .picker input, #course-input { width: 100%; }
 
   .stage { padding: 6px 16px 24px; }
-  .grid { column-gap: 18px; }
+  .grid { column-gap: 20px; row-gap: 20px; }
+  .step-row { padding-bottom: 28px; }
   /* Room to scroll the bottom courses up above the open sheet. */
   .stage::after { content: ""; display: block; height: 62vh; }
   .wide-only { display: none; }
   .narrow-only { display: inline; }
+  p.narrow-only { display: block; }
   .offscreen { left: 16px; max-width: calc(100% - 32px); }
 
   .empty-inner { padding: 20px 16px 40px; }
-  .empty h2 { font-size: 1.35rem; }
+  .empty h2 { font-size: var(--head); }
   .browse { columns: 1; }
   .dept li { padding: 7px 0; }      /* bigger tap targets */
 
@@ -734,7 +821,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .panel-handle::after { content: "show"; float: right; margin-left: 12px; font-weight: 400; color: var(--muted); }
+  .panel-handle { padding-right: 68px; }     /* "show" keeps its place beside a long name */
+  .panel-handle::after { content: "show"; position: absolute; right: 16px; font-weight: 400; color: var(--muted); }
   .panel.open .panel-handle::after { content: "hide"; }
 
   /* No room for a footer; the same notice is in the program's summary. */
@@ -746,7 +834,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 
   /* Scrolled down: a smaller header (app.js, section 8). */
   .top.compact .mast { padding: 6px 16px 4px; }
-  .top.compact .site-name { font-size: 1.1rem; }
+  .top.compact .site-name { font-size: var(--text); }
   .top.compact .sub > .picker:not(.more-options) { display: none; }
   .top.compact .sub { padding: 4px 16px; }
 }
@@ -759,10 +847,10 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .credit-invite { margin-top: 4px !important; }
 .credit-note { color: var(--green); }
 .ap-list { display: grid; gap: 2px 0; }
-.ap-row { display: grid; grid-template-columns: 260px 90px 1fr; gap: 12px; align-items: baseline; padding: 3px 0; border-bottom: 1px dotted var(--dots); }
+.ap-row { display: grid; grid-template-columns: 260px 90px 1fr; gap: 12px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--dots); }
 .ap-row label { display: flex; justify-content: space-between; gap: 10px; }
 .ap-row select { font: inherit; }
-.ap-result { font-size: 0.88rem; color: var(--green); }
+.ap-result { font-size: var(--small); color: var(--green); }
 .transfer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 18px; }
 .transfer-add-row input { font: inherit; border: 0; border-bottom: 1px solid var(--muted); background: transparent; width: 160px; }
 @media (max-width: 800px) { .ap-row { grid-template-columns: 1fr; gap: 0; } }
@@ -773,10 +861,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .views a {
   padding: 1px 10px 2px;
   text-decoration: none;
-  border: 1px solid var(--dots);
-  color: var(--muted);
+  border-radius: var(--corner);
+  color: var(--ink);
 }
-.views a.current { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.views a:not(.current):hover { text-decoration: underline; }
+.views a.current { color: var(--paper); background: var(--ink); }
 .toggles[hidden], .picker[hidden] { display: none !important; }
 
 /* ------------------------------------------------------------ the planner */
@@ -786,18 +875,13 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
+  gap: 6px 16px;
   padding: 8px 28px;
   border-bottom: 1px solid var(--dots);
-  font-size: 0.92rem;
+  font-size: var(--text);
 }
-.plan-tools select { font: inherit; }
-.plan-tools input[type="number"] { font: inherit; width: 3.2em; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
-.plan-tools input[type="checkbox"] { accent-color: var(--ink); }
+.plan-tools input[type="number"] { font: inherit; width: 2em; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
 .plan-buttons { display: inline-flex; align-items: baseline; gap: 4px 18px; margin-left: auto; }
-/* Auto-fill is the one main action; the rest wait in "More". */
-.main-button { font: inherit; font-weight: 600; padding: 4px 12px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
-.main-button:hover { opacity: 0.88; }
 .plan-more { position: relative; }
 #plan-more-button { text-decoration: none; }
 .plan-more-menu {
@@ -815,11 +899,11 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .plan-more-menu .text-button { padding: 7px 16px; text-align: left; text-decoration: none; white-space: nowrap; }
 .plan-more-menu .text-button:hover, .plan-more-menu .text-button:focus-visible { text-decoration: underline; }
 .plan-tools.show-more .plan-more-menu { display: flex; }
-.plan-message { flex-basis: 100%; margin: 0; color: var(--green); }
+.plan-message { flex-basis: 100%; margin: 0; }
 .plan-message:empty { display: none; }
 
 .plan-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
-.plan-reqs { overflow-y: auto; padding: 10px 20px 40px 28px; border-right: 1px solid var(--dots); font-size: 0.9rem; }
+.plan-reqs { overflow-y: auto; padding: 10px 20px 40px 28px; border-right: 1px solid var(--dots); font-size: var(--text); }
 .plan-reqs:focus { outline: none; }
 .plan-grid { overflow: auto; padding: 14px 24px 40px; }
 
@@ -838,83 +922,79 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-grid .plan-table thead th:first-child { width: 84px; }
 }
 
-.req-section { margin-top: 10px; }
-.req-section > summary { list-style: none; cursor: pointer; }
-.req-section > summary::-webkit-details-marker { display: none; }
-.req-section > summary h3::before { content: "▸ "; font-family: var(--sans); color: var(--muted); }
-.req-section[open] > summary h3::before { content: "▾ "; }
-.req-section h3 { margin: 6px 0 4px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); font-family: var(--display); font-size: 1rem; font-weight: 800; }
-.req-credit { margin: 4px 0 8px; padding: 8px 10px 4px; border: 1px solid var(--dots); }
-.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; margin: 4px 0 6px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--dots); white-space: nowrap; }
+.req-section { margin-top: 14px; }
+.req-section > summary { display: flex; align-items: baseline; }
+.req-section h3 { flex: 1; margin: 0 0 4px; font-size: var(--text); font-weight: 800; }
+.req-credit { margin: 4px 0 8px; }
+.req-credit.one-line { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .req-credit.one-line .credit-label { color: var(--muted); }
 .req-credit.one-line .credit-shown { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.req-credit h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; font-weight: 600; }
-.credit-button { font: inherit; font-weight: 600; padding: 4px 10px; color: var(--paper); background: var(--ink); border: 0; cursor: pointer; }
 .req-list, .req-list ul { list-style: none; margin: 0; padding: 0; }
 .req-list li { padding: 2px 0; }
 /* A group: its heading, then its courses hanging off a vertical line.
    Click the line or the heading to collapse the group (planner.js). */
 .req-toggle { font: inherit; text-align: left; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.req-toggle::before { content: "▾ "; color: var(--muted); }
-.req-group.collapsed > .req-toggle::before { content: "▸ "; }
-.req-hidden { font-size: 0.85rem; color: var(--muted); }
+.req-toggle::before { content: "▾"; display: inline-block; width: 1em; color: var(--muted); }
+.req-group.collapsed > .req-toggle::before { content: "▸"; }
+.req-hidden { font-size: var(--small); color: var(--muted); }
 .req-children { position: relative; padding-left: 14px; margin: 1px 0 4px 3px; }
 .req-group.collapsed > .req-children { display: none; }
 .req-thread { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; padding: 0; background: none; border: 0; cursor: pointer; }
 .req-thread::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; border-left: 1px solid var(--dots); }
 .req-thread:hover::before { border-left: 2px solid var(--ink); }
 .req-head { color: var(--muted); }
-.req-progress { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--green); }
+.req-progress { font-size: var(--small); font-weight: 400; color: var(--green); }
 .req-progress { color: var(--muted); }
 .req-progress.is-done { color: var(--green); font-weight: 600; }
-.req-progress.is-planned { color: var(--blue); font-weight: 600; }
+.req-progress.is-planned { color: var(--ink); font-weight: 600; }
 .req-course { cursor: grab; }
 .req-code { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
-.req-done { color: var(--green); font-size: 0.85rem; }
-.req-planned { color: var(--blue); font-size: 0.85rem; }
+.req-done { color: var(--green); font-size: var(--small); }
+.req-planned { color: var(--muted); font-size: var(--small); }
 .req-text { color: var(--muted); font-style: italic; }
 
 .plan-table { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; }
-.plan-table th { font-family: var(--display); font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 3px solid var(--ink); }
+.plan-table th { font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--ink); }
 /* (The table's columns are set by its first row: the year column is narrow, the terms share the rest.) */
 .plan-table thead th:first-child { width: 110px; }
-.plan-table th.plan-year { width: 110px; vertical-align: top; padding-top: 10px; font-size: 0.92rem; border-bottom: 1px solid var(--dots); }
-.plan-cell { vertical-align: top; padding: 6px 8px 8px; border-bottom: 1px solid var(--dots); border-left: 1px solid var(--dots); height: 92px; }
+.plan-table th.plan-year { width: 110px; vertical-align: top; padding-top: 10px; font-size: var(--text); border-bottom: 1px solid var(--dots); }
+.plan-cell { vertical-align: top; padding: 9px 20px 10px 8px; border-bottom: 1px solid var(--dots); height: 84px; }
 .plan-cell.drop { background: #eef2f8; }
 .plan-cell.over .cell-units { color: var(--red); font-weight: 600; }
 .cell-name { display: none; }
 /* This quarter (planner.js, currentQuarterName): the design's yellow mark. */
-.plan-cell.now { background: #fdf6dc; border-top: 4px solid var(--hi); }
-.cell-now { display: inline-block; margin: 2px 0 4px; padding: 0 5px; background: var(--hi); color: var(--ink); font-size: 0.8rem; font-weight: 600; }
-.cell-units { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+.plan-cell.now { background: #fdf6dc; }
+.cell-now { display: inline-block; margin: 2px 0 4px; padding: 0 5px; background: var(--hi); color: var(--ink); font-size: var(--small); font-weight: 600; }
+.cell-units { display: block; margin-top: 4px; font-size: var(--small); color: var(--muted); }
 .chip {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  width: 100%;
-  margin: 0 0 3px;
-  padding: 3px 6px;
+  width: calc(100% + 12px);
+  margin: 0 -6px;          /* room for the tint of a chosen course */
+  padding: 1px 6px 2px;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: var(--text);
   text-align: left;
   color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--dots);
+  background: none;
+  border: 0;
   cursor: grab;
 }
-.chip:hover { border-color: var(--ink); }
+.chip:hover .chip-code { text-decoration: underline; text-underline-offset: 3px; }
 .chip-code { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-units { color: var(--muted); }
-.chip.warn { border-color: var(--red); flex-wrap: wrap; row-gap: 0; }
+.chip.warn { flex-wrap: wrap; row-gap: 0; }
 .chip.warn .chip-code { color: var(--red); }
 /* "needs MATH 4A": what a course planned too early is missing, on its own line. */
-.chip-needs { flex-basis: 100%; min-width: 0; font-size: 0.8rem; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip-needs { flex-basis: 100%; min-width: 0; font-size: var(--small); color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* One line above the grid in place of a "?" on most courses (plan-grid.js). */
 .plan-assumed { margin: 0 0 10px; max-width: 70ch; }
-.chip.selected { outline: 2px solid var(--blue); outline-offset: -1px; }
-.chip.elective-slot { border-style: dashed; }
-.chip.elective-slot .chip-code { font-weight: 400; font-style: italic; }
-.plan-years { font-size: 0.9rem; }
+.chip.selected { background: #e4e7ec; border-radius: var(--corner); }
+.chip.selected .chip-code { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* A slot is still a choice to make: gray, not a course's bold ink. */
+.chip.elective-slot .chip-code { font-weight: 400; color: var(--muted); white-space: normal; }
+.plan-years { font-size: var(--text); }
 .plan-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 10px !important; }
 .move-to select { font: inherit; }
 .panel .flag ul { margin-top: 4px; }
@@ -940,7 +1020,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-area { min-height: 0; overflow-y: auto; margin-bottom: 46px; }
   .plan-body { display: flex; flex-direction: column; overflow: visible; padding-bottom: 62vh; }
   .plan-grid { order: 1; padding: 8px 16px; overflow: visible; }
-  .plan-reqs { order: 2; overflow: visible; border-right: 0; border-top: 3px solid var(--ink); margin: 12px 16px 0; padding: 4px 0; }
+  .plan-reqs { order: 2; overflow: visible; border-right: 0; border-top: 1px solid var(--dots); margin: 12px 16px 0; padding: 4px 0; }
   /* The plan's header is short: "add a program" waits behind Options, as
      "Find a course" does on the map. */
   body[data-view="plan"] .top:not(.show-options) .sub > .picker:not(.more-options),
@@ -950,30 +1030,30 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-table thead { display: none; }
   .plan-table th.plan-year { width: auto; }     /* the year's name on one line */
   .plan-cell { border-left: 0; height: auto; }
-  .cell-name { display: block; font-size: 0.85rem; color: var(--muted); }
+  .cell-name { display: block; font-size: var(--small); color: var(--muted); }
 }
 .chip-grade { color: var(--green); font-weight: 600; }
 .grade-row select { font: inherit; }
-.gpa strong { font-family: var(--display); font-size: 1.4rem; }
-.transcript textarea { width: 100%; font: inherit; font-size: 0.9rem; border: 1px solid var(--dots); background: var(--paper); }
-.review-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.review-table th, .review-table td { text-align: left; padding: 3px 6px; border-bottom: 1px dotted var(--dots); }
+.gpa strong { font-size: var(--head); }
+.transcript textarea { width: 100%; font: inherit; font-size: var(--text); border: 1px solid var(--dots); background: var(--paper); }
+.review-table { width: 100%; border-collapse: collapse; font-size: var(--text); }
+.review-table th, .review-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--dots); }
 .review-table input[type="number"] { width: 60px; font: inherit; }
 .review-table select { font: inherit; }
 .goal-row input { width: 70px; font: inherit; border: 0; border-bottom: 1px solid var(--muted); background: transparent; }
 .goal-row select { font: inherit; }
-.target strong { font-family: var(--display); font-size: 1.15rem; }
+.target strong { font-size: var(--head); }
 .ap-row .ap-name { justify-content: flex-start; align-items: baseline; gap: 6px; }
 .ap-row.taken .ap-name { font-weight: 600; }
 .ap-row[hidden] { display: none; }
 .ap-filter input { width: 100%; max-width: 360px; margin: 4px 0 8px; padding: 3px 0; font: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--ink); }
 @media (max-width: 800px) { .ap-row { grid-template-columns: 1fr auto; } .ap-result { grid-column: 1 / -1; } }
-.chip-assumed { margin-left: 3px; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.chip-assumed { margin-left: 3px; font-weight: 400; font-size: var(--small); color: var(--muted); }
 
-.req-elsewhere { color: var(--muted); font-size: 0.85em; }
+.req-elsewhere { color: var(--muted); font-size: var(--small); }
 
 /* "Report a problem" (app.js, reportLinkHtml): small, at the end of a section. */
-.report-link { margin: 10px 0 4px; font-size: 0.85rem; }
+.report-link { margin: 10px 0 4px; font-size: var(--small); }
 .report-link .note { color: var(--muted); }
 
 /* Print (planner.js, printPlan): the plan grid, then the requirements, in
@@ -1014,33 +1094,26 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.unit-bar { display: flex; height: 10px; margin: 6px 0 8px; background: var(--dots); }
+.unit-bar { display: flex; height: 6px; margin: 6px 0 8px; background: var(--dots); }
 .unit-bar .earned { background: var(--green); }
 .unit-bar .planned { background: var(--ink); }
 .compare-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .compare-form input { font: inherit; min-width: 0; flex: 1 1 160px; border: 0; border-bottom: 1px solid var(--muted); padding: 2px 0; }
-.panel details.how { margin-top: 16px; }
-.panel details.how summary { cursor: pointer; color: var(--muted); }
-details.explore > summary { cursor: pointer; }
 details.explore > summary h3 { display: inline; }
 /* Folded sections: one line each, with a count, until opened. */
-details.fold { margin: 0; padding: 6px 0; border-top: 1px solid var(--dots); }
-details.fold[open] { padding-bottom: 10px; }
-details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before { content: "▸"; width: 0.8em; color: var(--muted); }
-details.fold[open] > summary::before { content: "▾"; }
-details.fold > summary h3 { margin: 0; font-size: 1rem; }
-.fold-count { min-width: 1.4em; padding: 0 6px; background: var(--dots); font-size: 0.8rem; text-align: center; }
+.panel details.fold { margin: 0; padding: 5px 0; }
+.panel details.fold[open] { padding-bottom: 12px; }
+details.fold > summary { display: flex; align-items: baseline; }
+details.fold > summary h3 { margin: 0; font-size: var(--text); }
+.fold-count { margin-left: 8px; font-size: var(--small); color: var(--muted); }
 .across-body { overflow-x: auto; }
-table.across { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 0.92em; }
+table.across { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: var(--text); }
 table.across th, table.across td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--dots); vertical-align: top; }
 table.across thead th { font-weight: 600; color: var(--muted); }
 table.across tr.here th, table.across tr.here td { font-weight: 600; }
 table.across tr.none td { color: var(--muted); }
 table.across .others { color: var(--muted); font-weight: normal; }
 .across-search { margin-top: 32px; max-width: 760px; }
-.across-search .compare-form button { font: inherit; }
 @media print { .explore { display: none; } }
 
 /* ---------------------------------------------------------------------------
@@ -1049,31 +1122,30 @@ table.across .others { color: var(--muted); font-weight: normal; }
 .transfer-area { flex: 1; min-width: 0; overflow-y: auto; padding: 18px 28px 60px; }
 .transfer-area[hidden] { display: none; }
 .transfer-page { max-width: 860px; }
-.transfer-page h2 { margin: 0 0 6px; font-family: var(--display); }
+.transfer-page h2 { margin: 0 0 6px; font-size: var(--big); line-height: 1.2; }
 .transfer-message { margin: 0; color: var(--green); }
 .transfer-message:empty { display: none; }
-.transfer-section { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--dots); }
-.transfer-section h3 { margin: 0 0 8px; font-family: var(--display); font-size: 1.1rem; }
+.transfer-section { margin-top: 32px; }
+.transfer-section h3 { margin: 0 0 8px; font-size: var(--head); }
 .transfer-college { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 4px 0 8px; }
 .transfer-college input { font: inherit; flex: 1 1 260px; max-width: 420px; border: 0; border-bottom: 1px solid var(--muted); padding: 3px 0; background: transparent; }
-.transfer-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.transfer-table th, .transfer-table td { text-align: left; vertical-align: baseline; padding: 6px 10px 6px 0; border-bottom: 1px dotted var(--dots); }
+.transfer-table { width: 100%; border-collapse: collapse; font-size: var(--text); }
+.transfer-table th, .transfer-table td { text-align: left; vertical-align: baseline; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--dots); }
 .transfer-table thead th { border-bottom: 1px solid var(--ink); font-weight: 600; }
 .transfer-table tbody th { font-weight: 400; }
 .transfer-code { font-weight: 600; white-space: nowrap; }
 .transfer-table .text-button + .text-button { margin-left: 14px; }
 .transfer-title { color: var(--muted); }
 .transfer-table tr.state-done td:nth-child(2) { color: var(--green); }
-.transfer-table tr.state-college td:nth-child(2) { color: var(--blue); }
 .transfer-table td:last-child { white-space: nowrap; }
 .transfer-facts { padding-left: 20px; }
 .transfer-facts li { margin: 0 0 4px; }
-.college-name { display: block; color: var(--blue); font-size: 0.82rem; font-weight: 600; }
+.college-name { display: block; color: var(--muted); font-size: var(--small); font-weight: 600; }
 .college-year td.plan-cell { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(40, 90, 180, 0.04) 10px 20px); }
 @media (max-width: 800px) {
   .transfer-area { padding: 12px 16px 60px; }
   .transfer-table thead { display: none; }
-  .transfer-table tr { display: block; padding: 6px 0; border-bottom: 1px dotted var(--dots); }
+  .transfer-table tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--dots); }
   .transfer-table th, .transfer-table td { display: block; padding: 1px 0; border: 0; }
 }
 @media print { .transfer-area { overflow: visible; } }
@@ -1081,13 +1153,12 @@ table.across .others { color: var(--muted); font-weight: normal; }
 /* General education fold (ge.js) */
 .ge-system { margin: 4px 0 8px; }
 .ge-system select { max-width: 100%; }
-.ge-group { margin: 10px 0 4px; font-size: 0.95em; }
+.ge-group { margin: 10px 0 4px; font-size: var(--text); }
 .ge-list .ge-area { padding: 3px 0; }
 .ge-list .ge-name { margin-right: 2px; }
 .ge-list .req-code { margin-right: 4px; }
 .ge-note { display: block; }
 .ge-auto { margin: 10px 0 4px; }
-.chip.elective-slot.ge-slot { border-style: dotted; }
 
 /* Past grades (past-grades.js): a bar of the letter grades, the instructor
    table, and each course's average in pick lists. */
@@ -1099,11 +1170,86 @@ table.across .others { color: var(--muted); font-weight: normal; }
 .grade-bar .grade-d { background: #c27a12; }
 .grade-bar .grade-f { background: var(--red); }
 .grade-legend { margin-top: 2px !important; font-variant-numeric: tabular-nums; }
-.grade-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.grade-table { width: 100%; border-collapse: collapse; font-size: var(--text); font-variant-numeric: tabular-nums; }
 .grade-table th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 2px 6px 2px 0; }
 .grade-table td { border-bottom: 1px solid var(--dots); padding: 3px 6px 3px 0; }
 .grade-table td:nth-child(n+3), .grade-table th:nth-child(n+3) { text-align: right; }
-.avg-gpa { color: var(--muted); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pick-sort { font-size: 0.9rem; color: var(--muted); }
+.avg-gpa { color: var(--muted); font-size: var(--small); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pick-sort { font-size: var(--small); color: var(--muted); }
 .pick-sort button[aria-pressed="true"] { font-weight: 600; text-decoration: none; color: var(--ink); }
 .grade-table th, .grade-table td:nth-child(n+2) { white-space: nowrap; }
+
+/* ------------------------------------------------------- touch targets */
+/* On touch screens (phones, tablets) every control can be hit across at
+   least 44 by 44px, so a finger gets the one it means (Andrew, 2026-12-17;
+   WCAG 2.5.5). Links inside a sentence keep the text's size, as WCAG
+   allows. A mouse gets the compact layout above.
+   - In the header and the plan's tools the touch area is an invisible
+     ::before around the control, so the header doesn't grow and the map
+     and plan still start near the top of a small phone.
+   - Rows of settings (the switches, the plan's settings) and lists
+     (requirements, menus, the plan grid) are 44px tall themselves. An
+     invisible area there would cover the row above or below it, and a
+     touch would change the wrong setting.
+   - The search boxes keep their own size: an area over a text box would
+     stop a touch from placing the cursor. */
+@media (pointer: coarse) {
+  .top .text-button, .top .views a, .top .mast-nav > a, .top .site-name a, .top .chosen .remove, .top .heart,
+  .plan-tools .text-button, .plan-tools .main-button {
+    position: relative;
+  }
+  .top .text-button::before, .top .views a::before, .top .mast-nav > a::before, .top .site-name a::before,
+  .top .chosen .remove::before, .top .heart::before,
+  .plan-tools .text-button::before, .plan-tools .main-button::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  /* These sit 3 to 6px under another row, and a later control's area lies
+     over an earlier one. So theirs reach up only 3px and the rest down. */
+  .top .mast-nav > a::before, .top .mast-nav > button::before, .top .chosen .heart::before, .top .chosen .remove::before {
+    top: -3px;
+    transform: translateX(-50%);
+  }
+  /* On a small phone "Requirements" sits 4px above "Auto-fill the rest", so its area goes up. */
+  #plan-reqs-button { z-index: 1; }
+  #plan-reqs-button::before { top: auto; bottom: -3px; transform: translateX(-50%); }
+  .req-code, .req-toggle, .chip, .link-button, .search-list li, .campus-menu a, .plan-more-menu .text-button,
+  .req-list .text-button, .transfer-area .text-button, .plan-years .text-button, .panel .text-button {
+    min-height: 44px;
+  }
+  .req-code, .chip, .link-button, .req-list .text-button, .transfer-area .text-button, .plan-years .text-button,
+  .panel .text-button {
+    display: inline-flex;
+    align-items: center;
+  }
+  .req-code, .req-list .text-button, .transfer-area .text-button { min-width: 44px; justify-content: center; }
+  .top .toggles label, .plan-settings label { display: inline-block; box-sizing: border-box; min-height: 44px; padding: 11px 0; }
+  .search-list li, .campus-menu a { display: flex; align-items: center; gap: 6px; }
+  .search-list li.search-none { display: block; }
+  .req-toggle { display: block; width: 100%; text-align: left; }
+  summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+  .req-section > summary h3 { flex: 1; }      /* its line still runs the full width */
+  dialog select, dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .main-area select, .plan-reqs select, .transfer-area input, .transfer-area select, .credit input, .compare-form input,
+  .compare-form button, dialog .text-button { min-height: 44px; }
+}
+
+/* The skip link (access.js): off screen until it has keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }

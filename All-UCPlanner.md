@@ -55,7 +55,7 @@ Open work:
   - `section_choices.json` (hand fixes from audits).
 - `site/`:
   - `campus.js`: campus list and status (`ready` / `next` / `later`), and `CAMPUS_DETAILS` (catalog name, links, terms);
-  - the map: `app.js` (loading), `map-marks.js`, `map-layout.js`, `map-lines.js`, `map-panel.js`;
+  - the map: `app.js` (loading), `map-marks.js`, `map-layout.js`, `map-routes.js`, `map-lines.js`, `map-panel.js`;
   - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
   - code that runs while the page loads may only use names from its own file or files loaded before it (`index.html` order).
 - `pipeline/convert/`: converter code that two or more campuses share (`edits.py`, `rows.py`, `prose.py`, `shorthand.py`). No campus converter loads another's. After a change to any converter, run `python3 pipeline/check_converters.py --only <campus>`: it fails if another campus's files change.
@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish look single
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -305,7 +305,7 @@ python3 pipeline/build_graph.py --campus ucm
 ## 8i. Transcript readers and campus themes (2026-12-05)
 
 - **Transcript readers:** all nine campuses have one now. Layouts, sources and confidence: `docs/PLAN-all-uc.md`, "Transcript readers". Code: `site/transcript.js` (`STOP_LINES`, `readLayoutCourse`, `catalogCode`, `htmlText`, `twoColumns`); config: `CAMPUS_DETAILS.<c>.transcript` (`format`, `columns: "auto"`). Samples: `tests/transcript_samples.py` (made up). Riverside, Irvine and Santa Cruz layouts are inferred, not seen: ask Andrew for a redacted real transcript before trusting them.
-- **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, its web heading font where the brand guide names a free one, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
+- **Campus themes** (on main 2026-12-05, Andrew approved; details in `docs/PLAN-all-uc.md`, "Campus themes"): each campus's blue masthead, gold rule and highlight, the team name in the masthead, the campus cheer when Auto-fill plans everything, a campus-colored tab icon and browser bar. No logos or mascot art (unofficial site). Andrew 2026-12-05: themes apply when a campus is opened; no color chips on the campus list ("redundant"); headings only for fonts; "find other things to capitalize on; mascots, etc."
 
 - **Masthead links** (Andrew, 2026-12-05): "Stepwise" goes to the front page (`#campus`; in the one-file copy, UCSB's home). "change" opens a list of the campuses under it (`fillCampusMenu()`, `setCampusMenu()` in `campus.js`); a click goes straight to that campus.
 
@@ -340,7 +340,7 @@ Andrew approved the community college tab and "implement all features" (GE, item
 Andrew approved all of A1-A17 and B1-B9 from the UI review. Details, measurements and test notes: `docs/PLAN-all-uc.md`, "UI review changes".
 - **Focus and announcements:** `announce()`, `keepFocus()`, `closeOnBackdrop()`, `syncSheet()` in `map-panel.js`; `focusNewView()` in `app.js`. One live line (`#announce`); do not add `aria-live` elsewhere.
 - **Plan:** requirements fold behind "Requirements" from 801 to 1439px (`syncReqs()`, `foldReqsAfterFill()` in `plan-grid.js`); Undo (`undoPlan()`, `sayWithUndo()` in `plan-share.js`, history in `student.js`); Move to (`moveToHtml()`); "needs" chips; one "assumed" note; short share links (`packPlanShort()`, `unpackSharedPlan()`).
-- **Type:** fonts are served from `site/fonts/`; `campus.js` points campus faces there; `build_single.py` embeds them. No Google request.
+- **Type:** fonts are served from `site/fonts/`; `build_single.py` embeds them. No Google request.
 - **Tests:** site part `review`; `show_requirements(page)` opens the folded requirements before a test clicks inside them.
 
 ## 8n. Past grades (2026-12-12)
@@ -357,6 +357,26 @@ Andrew asked for a chat box on the site that reaches Claude directly, with voice
 - Messages are issues and comments starting `@claude`, with a folded "Page state" block. `.github/workflows/claude.yml` (claude-code-action v1, `CLAUDE_CODE_OAUTH_TOKEN` secret, `GITHUB_TOKEN`, commits as andrew-hanzhou-li) answers only Andrew's account, and only on issues and pull requests he opened.
 - The GitHub token is checked to be Andrew's, then locked with his password (PBKDF2 and AES-GCM); voice is the browser's SpeechRecognition.
 - Tests: site part `chat` (GitHub faked with `page.route`).
+
+## 8p. Small movements and access (2026-12-17, branch `ui-polish`)
+
+Andrew approved ten micro-interactions from a video, a WCAG 2.2 AA pass and quality-of-life changes, on a branch only ("Stepwise on a branch (Recommended)"). Not merged. Summary, placements and how to review: `docs/ui-polish.md`.
+- `site/motion.js` and `site/motion.css` (inlined by `build_single.py`): switches, hold to confirm (Forget this device), the view pill, the loading skeleton, the transcript Read button as a progress bar, menus growing from their button, search boxes, the drag tilt. Transform and opacity only; off with `prefers-reduced-motion`; pointer ones off on touch screens.
+- `site/saved.js`: the heart (saved programs, `stepwise-saved-<campus>`), "Saved:" on the front page. `site/access.js`: skip link, "/" to search. `map-marks.js`: Undo after "Clear all marks".
+- Touch areas: 44px on coarse pointers (`style.css`, end). In the phone header the areas are drawn by `::before`, so the header doesn't grow (the SE layout checks).
+- Audit: axe-core 4.14 found no WCAG 2.2 AA violations on the branch; reflow at 320px and 200% zoom is clean.
+- Tests: site part `polish`.
+
+## 8q. The look (2026-12-23, branch `review/all-2026-12-22`)
+
+Andrew said the site still looked AI-made and asked for the cause first. He approved six changes ("Build them"), on the branch only. Not merged. The rules that came out of it are in `docs/design-brief.md`.
+- **Map:** `site/map-routes.js` places each course below the ones it needs (`placeSteps()`) and always draws gray lines (`drawQuietLines()`), without the ones a longer chain implies (`linesWithoutShortcuts()`).
+- **Words:** one line of instructions on the map, shorter text on the other screens; the rest is in About.
+- **Type:** four sizes and one typeface. The six campus heading fonts are removed.
+- **Boxes and controls:** no boxes around courses, one style for each kind of control, `--corner` for all of them.
+- **Names:** `slotShortTitle()` in `planner.js` ("Elective"); `slotTitle()` is still the full name.
+- **Motion:** the main button no longer leans toward the pointer.
+- **Tests:** site part `look`.
 
 ## 9. Earlier campuses: short notes
 

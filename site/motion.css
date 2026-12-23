@@ -1,0 +1,221 @@
+/*
+  motion.css: the styles for motion.js (small movements that answer what
+  you do). Only transform and opacity move. The "less motion" block at the
+  end turns every movement off; the page then changes at once.
+*/
+
+/* ------------------------------------------------- 1. Switches (squash) */
+/* Real checkboxes (role="switch" in index.html), drawn as a switch. */
+input.switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0 6px 0 0;
+  vertical-align: -5px;
+  border: 2px solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--paper);
+  cursor: pointer;
+}
+input.switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+input.switch:checked { background: var(--ink); }
+input.switch:checked::before { background: var(--paper); transform: translateX(14px); }
+/* After a change (not on page load): it stretches mid-slide, then lands. */
+input.switch.moved:checked::before { animation: switch-on 260ms cubic-bezier(.3,.7,.4,1); }
+input.switch.moved:not(:checked)::before { animation: switch-off 260ms cubic-bezier(.3,.7,.4,1); }
+@keyframes switch-on {
+  0% { transform: translateX(0) scaleX(1); }
+  45% { transform: translateX(7px) scaleX(1.7); }
+  100% { transform: translateX(14px) scaleX(1); }
+}
+@keyframes switch-off {
+  0% { transform: translateX(14px) scaleX(1); }
+  45% { transform: translateX(7px) scaleX(1.7); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+/* Windows high contrast: system colors, so the state still shows. */
+@media (forced-colors: active) {
+  input.switch { border-color: CanvasText; background: Canvas; }
+  input.switch::before { background: CanvasText; }
+  input.switch:checked { background: Highlight; border-color: Highlight; }
+  input.switch:checked::before { background: HighlightText; }
+}
+
+/* ------------------------------------------------- 2. Hold to confirm */
+.hold-button {
+  position: relative;
+  overflow: hidden;
+  padding: 2px 6px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  opacity: 0.16;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease-out;     /* letting go: it drains back */
+}
+.hold-button.holding .hold-fill { transform: scaleX(1); transition: transform 1200ms linear; }
+.hold-label { position: relative; }
+
+/* ------------------------------------------------- 4. View pill */
+.views { position: relative; }
+.views-pill {
+  position: absolute;
+  left: 0;
+  width: 100px;            /* PILL_BASE in motion.js; scaleX sizes it */
+  border-radius: var(--corner);
+  background: var(--ink);
+  transform-origin: left;
+  pointer-events: none;
+}
+.views.pill-on a { position: relative; transition: color 120ms; }
+.views.pill-on a.current { background: transparent; transition-delay: 110ms; }
+
+/* ------------------------------------------------- 5. Loading skeleton */
+.layout { position: relative; }
+.skeleton-clip { position: absolute; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
+.skeleton { position: absolute; inset: 0; padding: 24px 28px; background: var(--paper); }
+.skeleton-title { display: block; width: 260px; max-width: 70%; height: 22px; margin-bottom: 26px; background: var(--dots); }
+.skeleton-row { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-bottom: 30px; }
+.skeleton-label { flex-basis: 100%; width: 90px; max-width: 90px; height: 12px; background: var(--dots); }
+.skeleton-box { width: var(--col-min); max-width: 40%; height: 34px; background: #eef0f2; }
+/* The shimmer: a light band that keeps crossing the skeleton... */
+.skeleton-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  background: var(--paper);
+  opacity: 0.75;
+  animation: skeleton-shimmer 1.3s linear infinite;
+}
+@keyframes skeleton-shimmer {
+  from { transform: translateX(-90px); }
+  to { transform: translateX(100vw); }
+}
+/* ...and when the map is ready, it stops at the front edge and leads the
+   skeleton off to the right, so the map appears behind it. */
+.skeleton.handing-off .skeleton-band { animation: none; width: 6px; opacity: 1; background: var(--ink); transform: none; }
+
+/* ------------------------------------------------- 6. Button to progress */
+.progress-button { position: relative; overflow: hidden; text-decoration: none; padding: 2px 8px; border: 1px solid var(--ink); text-align: left; }
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0.14;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease-out, opacity 200ms;
+}
+.progress-button:not(.in-progress) .progress-fill { opacity: 0; }
+.progress-label { position: relative; }
+.progress-button[aria-disabled="true"] { cursor: progress; }
+
+/* ------------------------------------------------- 8. Search boxes */
+.picker { position: relative; }
+.picker .search-icon {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(.3,.7,.3,1), opacity 220ms;
+}
+.picker input { padding-left: 20px; }
+/* The field's own line stays (3:1, style.css); an ink line unrolls over it
+   from the icon while the box has focus. */
+.picker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(.3,.7,.3,1);
+  pointer-events: none;
+}
+.picker:focus-within::after { transform: scaleX(1); }
+.picker:focus-within .search-icon { transform: translateX(-4px) scale(0.85); opacity: 0.6; }
+
+/* ------------------------------------------------- 9. Drag tilt */
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  margin: 0;
+  pointer-events: none;
+  background: var(--paper);
+  outline: 2px solid var(--ink);
+  transform-origin: 50% 0;
+}
+
+/* ------------------------------------------------- 10. Saved programs (heart) */
+.heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  vertical-align: -5px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.heart svg { width: 18px; height: 18px; overflow: visible; }
+.heart .heart-outline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.heart .heart-liquid { fill: currentColor; transform: translateY(24px); }
+.heart[aria-pressed="true"] .heart-liquid { transform: translateY(0); }
+.heart:hover { color: var(--red); }
+.saved-list { margin-top: 6px; }
+
+/* ------------------------------------------------- Less motion: none of it moves */
+@media (prefers-reduced-motion: reduce) {
+  /* (style.css stops animations on every element; "*" doesn't reach
+     ::before and ::after, so these are named here.) */
+  input.switch::before, .picker::after { animation: none !important; transition: none !important; }
+  .skeleton-band { display: none; }
+  /* The hold bar still shows how long is left, in four steps, not a slide. */
+  .hold-button.holding .hold-fill { transition: transform 1200ms steps(4, end) !important; }
+}
+
+/* Windows high contrast: the pill and its link in system colors. */
+@media (forced-colors: active) {
+  .views-pill { forced-color-adjust: none; background: Highlight; }
+  .views.pill-on a.current { color: HighlightText; forced-color-adjust: none; }
+}
+
+@media print {
+  .skeleton-clip, .drag-ghost, .views-pill { display: none !important; }
+}

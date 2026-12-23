@@ -20,13 +20,6 @@
 // in index.html and 404.html.
 const SITE_NAME = "Stepwise";
 
-// The line under the name. Planning comes first: the map shows the order,
-// the plan puts it into quarters (or semesters) you can actually take.
-function siteLine(campus) {
-  const term = campus && campus.terms === "Semesters" ? "semester" : campus ? "quarter" : "term";
-  return "Plan your degree " + term + " by " + term + ", in the order your courses unlock.";
-}
-
 // UC's own order. "ready": its data is on the site. "next": being built
 // (hasData: its data is on the site, for the preview). "later": not started.
 const CAMPUSES = [
@@ -294,33 +287,32 @@ const CAMPUS = (function () {
   return wanted === CAMPUS_SCREEN ? null : wanted;
 })();
 
-// Each campus's own colors and heading typeface, from its brand guide
+// Each campus's own colors, from its brand guide
 // (docs/PLAN-all-uc.md, "Campus themes"). Only the masthead, the rule under
 // it and the "you are here" highlight take them; the map keeps its working
 // red and blue. `band` is the campus's dark blue, with white text on it;
-// `gold` is its gold, only ever a background behind ink. `font`: the web
-// typeface the guide names (Google Fonts), for headings only; none when the
-// guide names no free web font. `team`: the athletics name, shown after the
+// `gold` is its gold, only ever a background behind ink. (The type is the
+// same on every campus.) `team`: the athletics name, shown after the
 // campus name in the masthead; `cheer`: the campus's own cheer, said when
 // Auto-fill plans every requirement; `teamInk`: the team name's color when
 // gold text on the band would be too faint to read (under 4.5:1). (Names only: no mascot art or logos,
 // because the site is unofficial.)
-//   preview: ?theme=colors (no typeface), ?theme=off (the plain site)
+//   preview: ?theme=off (the plain site)
 const CAMPUS_THEMES = {
-  ucb:  { band: "#002676", gold: "#FDB515", font: "Inter",         team: "Golden Bears",  cheer: "Go Bears!" },        // Berkeley Blue, California Gold
-  ucd:  { band: "#022851", gold: "#FFBF00",                        team: "Aggies",        cheer: "Go Ags!" },          // Aggie Blue, Aggie Gold
-  uci:  { band: "#255799", gold: "#FECC07", font: "Montserrat",    team: "Anteaters",     cheer: "Zot! Zot! Zot!" },   // UCI Blue, UCI Gold
-  ucla: { band: "#2774AE", gold: "#FFD100",                        team: "Bruins",        cheer: "Go Bruins!", teamInk: "#fff" },  // UCLA Blue, UCLA Gold (gold text on this blue is too faint)
-  ucm:  { band: "#002856", gold: "#DAA900",                        team: "Golden Bobcats", cheer: "Go Bobcats!" },     // Boomer Blue, Bobcat Gold
-  ucr:  { band: "#003DA5", gold: "#FFB81C", font: "Oswald",        team: "Highlanders",   cheer: "Go Highlanders!" },  // UCR Blue, UCR Gold; Oswald for Rift
-  ucsb: { band: "#003660", gold: "#FEBC11", font: "Nunito Sans",   team: "Gauchos",       cheer: "Ol\u00e9!" },          // Navy, Gold; Nunito Sans for Avenir
-  ucsc: { band: "#003C6C", gold: "#FDC700", font: "Roboto",        team: "Banana Slugs",  cheer: "Go Slugs!" },        // Primary Blue, Primary Yellow
-  ucsd: { band: "#182B49", gold: "#FFCD00", font: "Source Sans 3", team: "Tritons",       cheer: "Go Tritons!" },      // Navy, Yellow; Source Sans for Brix
+  ucb:  { band: "#002676", gold: "#FDB515", team: "Golden Bears",  cheer: "Go Bears!" },        // Berkeley Blue, California Gold
+  ucd:  { band: "#022851", gold: "#FFBF00", team: "Aggies",        cheer: "Go Ags!" },          // Aggie Blue, Aggie Gold
+  uci:  { band: "#255799", gold: "#FECC07", team: "Anteaters",     cheer: "Zot! Zot! Zot!" },   // UCI Blue, UCI Gold
+  ucla: { band: "#2774AE", gold: "#FFD100", team: "Bruins",        cheer: "Go Bruins!", teamInk: "#fff" },  // UCLA Blue, UCLA Gold (gold text on this blue is too faint)
+  ucm:  { band: "#002856", gold: "#DAA900", team: "Golden Bobcats", cheer: "Go Bobcats!" },     // Boomer Blue, Bobcat Gold
+  ucr:  { band: "#003DA5", gold: "#FFB81C", team: "Highlanders",   cheer: "Go Highlanders!" },  // UCR Blue, UCR Gold
+  ucsb: { band: "#003660", gold: "#FEBC11", team: "Gauchos",       cheer: "Ol\u00e9!" },          // Navy, Gold
+  ucsc: { band: "#003C6C", gold: "#FDC700", team: "Banana Slugs",  cheer: "Go Slugs!" },        // Primary Blue, Primary Yellow
+  ucsd: { band: "#182B49", gold: "#FFCD00", team: "Tritons",       cheer: "Go Tritons!" },      // Navy, Yellow
 };
 
 const THEME_MODE = (function () {
   const asked = new URLSearchParams(location.search).get("theme");
-  return asked === "off" || asked === "colors" ? asked : "full";
+  return asked === "off" ? "off" : "full";
 })();
 
 function applyCampusTheme() {
@@ -341,15 +333,6 @@ function applyCampusTheme() {
       '<rect width="32" height="32" fill="' + theme.band + '"/>' +
       '<path d="M6 9H26M6 15H20M6 21H24" stroke="#fff" stroke-width="2"/>' +
       '<path d="M8 11C10 18 18 14 22 23" stroke="' + theme.gold + '" stroke-width="2" fill="none"/></svg>');
-  }
-  // The heading typeface, from the site itself (fonts/nunito-sans.woff2 for
-  // "Nunito Sans"; one file holds every weight), not from Google.
-  if (theme.font && THEME_MODE === "full" && !window.EMBEDDED) {
-    const face = document.createElement("style");
-    face.textContent = '@font-face { font-family: "' + theme.font + '"; font-weight: 600 800; font-display: swap; ' +
-      "src: url(fonts/" + theme.font.toLowerCase().replace(/ /g, "-") + '.woff2) format("woff2"); }';
-    document.head.appendChild(face);
-    root.style.setProperty("--display", '"' + theme.font + '", var(--sans)');
   }
 }
 
@@ -476,6 +459,7 @@ function setCampusMenu(open) {
     if (over > 0) menu.style.left = -over + "px";
     const here = menu.querySelector("li.current a") || menu.querySelector("a");
     if (here) here.focus();
+    if (typeof growFrom === "function") growFrom(menu, button);     // motion.js
   }
 }
 

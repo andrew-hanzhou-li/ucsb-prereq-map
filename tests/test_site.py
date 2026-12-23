@@ -15,7 +15,8 @@ The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
 ap, substitutes, about, explore, transfer, ge, review (the UI review of
 8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), plans
 (which requirement a course counts for, Auto-fill, sharing and settings), chat
-(Andrew's Claude chat box), single (9).
+(Andrew's Claude chat box), polish (small movements, saved programs, keyboard
+helps, touch areas), single (9).
 
 What it checks:
   1. The front page lists every major and minor, and hides the empty panel.
@@ -4466,6 +4467,535 @@ def check_chat_reading(browser):
     context.close()
 
 
+def check_polish(p):
+    """21. Small movements and access (motion.js, saved.js, access.js; Andrew
+    2026-12-17). Each movement shows, uses only transform and opacity, and is
+    off with less motion; the pointer ones are off on touch screens; every
+    one works from the keyboard. Then the quality-of-life helps: saved
+    programs, Undo after "Clear all marks", the skip link, "/" to search,
+    and 44px touch areas on phones."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1280, "height": 800})
+    page.goto(SITE + "#ucsb/economics-ba")
+    page.wait_for_function("graph && graph.major.id === 'BAECON' && document.querySelectorAll('.box').length > 0", timeout=15000)
+    page.wait_for_timeout(700)
+
+    # 1. Switches: real checkboxes with role="switch"; the stretch runs only after a change.
+    switches = page.evaluate("[...document.querySelectorAll('input.switch')].map(e => e.type + '/' + e.getAttribute('role'))")
+    check("switches: the five on/off settings are checkboxes shown as switches",
+          len(switches) == 5 and all(s == "checkbox/switch" for s in switches), switches)
+    knob = "id => getComputedStyle(document.getElementById(id), '::before').animationName"
+    check("switches: nothing moves when the page opens", page.evaluate(knob, "show-outside") == "none")
+    page.focus("#show-outside")
+    page.keyboard.press("Space")
+    check("switches: Space turns one on, and the knob stretches and lands",
+          page.is_checked("#show-outside") and page.evaluate(knob, "show-outside") == "switch-on")
+    page.keyboard.press("Space")
+    check("switches: and off again", not page.is_checked("#show-outside") and page.evaluate(knob, "show-outside") == "switch-off")
+
+    # 8. Search boxes: the line unrolls from the icon while the box has focus.
+    unrolled = "() => getComputedStyle(document.querySelector('#course-input').closest('.picker'), '::after').transform"
+    check("search: the line is rolled up at rest", page.evaluate(unrolled) in ("matrix(0, 0, 0, 1, 0, 0)",), page.evaluate(unrolled))
+    page.focus("#course-input")
+    page.wait_for_timeout(400)
+    check("search: focus unrolls it and moves the icon aside",
+          page.evaluate(unrolled) in ("none", "matrix(1, 0, 0, 1, 0, 0)") and
+          page.evaluate("getComputedStyle(document.querySelector('#course-input').closest('.picker').querySelector('.search-icon')).transform") != "none")
+    page.evaluate("document.activeElement.blur()")
+
+    # 4. The view pill: halfway, it covers both links (the front edge went first); then it sits on the new one.
+    page.evaluate("""() => { window.pillFrames = []; const pill = document.querySelector('.views-pill'), end = performance.now() + 900;
+      (function frame() { const r = pill.getBoundingClientRect(); window.pillFrames.push([r.left, r.right]);
+        if (performance.now() < end) requestAnimationFrame(frame); })(); }""")
+    a = page.locator("#view-map").bounding_box()
+    page.click("#view-plan")
+    page.wait_for_timeout(1000)
+    b = page.locator("#view-plan").bounding_box()
+    frames = page.evaluate("window.pillFrames")
+    first_move = next((f for f in frames if abs(f[0] - frames[0][0]) > 0.5 or abs(f[1] - frames[0][1]) > 0.5), None)
+    check("pill: its front (right) edge moves first", first_move is not None and abs(first_move[0] - frames[0][0]) < 0.5 and first_move[1] > frames[0][1],
+          (frames[0], first_move))
+    check("pill: on the way, it stretches over both links",
+          any(f[0] <= a["x"] + 4 and f[1] >= b["x"] + b["width"] - 4 for f in frames), frames[::4])
+    sits = page.evaluate("""() => { const pill = document.querySelector('.views-pill').getBoundingClientRect(), b = document.getElementById('view-plan').getBoundingClientRect();
+      return Math.abs(pill.left - b.left) < 1.5 && Math.abs(pill.width - b.width) < 1.5; }""")
+    check("pill: then it sits behind the current view's link", sits)
+    check("pill: the current link still says so to screen readers", page.get_attribute("#view-plan", "aria-current") == "page")
+
+    # 3. Auto-fill stays still under the pointer (it leaned until Dec 23, 2026).
+    page.wait_for_selector("#plan-autofill", state="visible")
+    b = page.locator("#plan-autofill").bounding_box()
+    page.mouse.move(b["x"] + b["width"] - 2, b["y"] + b["height"] / 2)
+    page.wait_for_timeout(250)
+    after = page.locator("#plan-autofill").bounding_box()
+    check("main button: it doesn't move under the pointer", after == b, (b, after))
+    page.mouse.move(5, 790)
+    page.wait_for_timeout(250)
+    check("main button: nor when the pointer leaves", page.locator("#plan-autofill").bounding_box() == b)
+    check("main button: it says Auto-fill", page.inner_text("#plan-autofill").strip() == "Auto-fill the rest")
+
+    # 7. Menus grow from the button that opened them.
+    page.click("#plan-more-button")
+    running = page.evaluate("document.getElementById('plan-more-menu').getAnimations().length")
+    page.wait_for_timeout(300)
+    grow = page.evaluate("""() => { const m = document.getElementById('plan-more-menu'), r = m.getBoundingClientRect(), b = document.getElementById('plan-more-button').getBoundingClientRect();
+      const [x, y] = getComputedStyle(m).transformOrigin.split(' ').map(parseFloat);
+      return {running: running, x: Math.abs(r.left + x - (b.left + b.width / 2)), y: Math.abs(r.top + y - (b.top + b.height / 2))}; }""".replace("running: running", "running: %d" % running))
+    check("menu: More grows out of the middle of its button", grow["running"] == 1 and grow["x"] < 2 and grow["y"] < 2, grow)
+    page.keyboard.press("Escape")
+
+    # 9. Dragging a course: the drop works as before; a copy follows the
+    # pointer and leans the way it moves, and goes when the drag ends.
+    page.click("#plan-autofill")
+    page.wait_for_timeout(300)
+    code = page.locator(".chip[data-plan-drag]").first.get_attribute("data-plan-drag")
+    target = "2-W" if page.evaluate("c => plan.placed[c]", code) != "2-W" else "2-S"
+    page.drag_and_drop('.chip[data-plan-drag="%s"]' % code, '[data-plan-slot="%s"]' % target)
+    page.wait_for_timeout(200)
+    check("drag: the drop still moves the course", page.evaluate("c => plan.placed[c]", code) == target,
+          page.evaluate("c => plan.placed[c]", code))
+    check("drag: no copy is left after a drop", page.locator(".drag-ghost").count() == 0)
+    c = page.locator('.chip[data-plan-drag="%s"]' % code).bounding_box()
+    page.mouse.move(c["x"] + 10, c["y"] + c["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(c["x"] + 20, c["y"] + c["height"] / 2, steps=2)
+    for i in range(6):
+        page.mouse.move(c["x"] - 60 - i * 60, c["y"] + c["height"] / 2, steps=1)
+        page.wait_for_timeout(16)
+    ghost = page.evaluate("""() => { const g = document.querySelector('.drag-ghost'); if (!g) return null;
+      const m = new DOMMatrix(getComputedStyle(g).transform); return {angle: Math.atan2(m.b, m.a) * 180 / Math.PI, ids: g.querySelectorAll('[data-plan-drag], [id]').length + (g.dataset.planDrag ? 1 : 0)}; }""")
+    check("drag: a copy of the course follows the pointer and leans the way it moves (left)",
+          ghost is not None and ghost["angle"] < -1 and ghost["ids"] == 0, ghost)
+    page.mouse.up()
+    page.wait_for_timeout(200)
+    check("drag: the copy goes when the drag ends", page.locator(".drag-ghost").count() == 0)
+
+    # 6. The transcript's Read button becomes a progress bar, then a button again.
+    page.click("#plan-more-button")
+    page.click("#plan-import")
+    page.fill("#transcript-text", "Fall 2024\nECON 1  PRINCIPLES OF ECONOMICS  4.0  A\n")
+    page.evaluate("""() => { window.progressSeen = []; new MutationObserver(() => {
+      const b = document.getElementById('transcript-read'); window.progressSeen.push(b.classList.contains('in-progress')); })
+      .observe(document.getElementById('transcript-read'), {attributes: true, childList: true, subtree: true}); }""")
+    page.click("#transcript-read")
+    page.wait_for_timeout(900)
+    check("progress: while reading, the button is a progress bar", True in page.evaluate("window.progressSeen"))
+    check("progress: afterwards it's the Read button again, ready to use",
+          page.inner_text("#transcript-read").strip() == "Read it" and page.get_attribute("#transcript-read", "aria-disabled") is None and
+          "progress-button" not in (page.get_attribute("#transcript-read", "class") or ""))
+    check("progress: the courses were read", "ECON 1" in page.inner_text("#transcript-review"))
+    bar = page.evaluate("""() => { const b = document.createElement('button'); b.textContent = 'Go'; document.body.append(b);
+      const run = buttonProgress(b); run.step(0.5, 'Half'); const half = [b.querySelector('.progress-fill').style.transform, b.innerText];
+      run.done(false); half.push(b.querySelector('.progress-fill').style.transform); b.remove(); return half; }""")
+    check("progress: the fill shows how far it is, and the button names the step", bar[:2] == ["scaleX(0.5)", "Half"], bar)
+    check("progress: when the work fails, the bar doesn't jump to full", bar[2] == "scaleX(0.5)", bar)
+    page.keyboard.press("Escape")
+
+    # 2. Hold to confirm.
+    page.evaluate("""() => { const b = document.createElement('button'); b.id = 'hold-test'; b.textContent = 'Delete';
+      document.body.prepend(b); window.held = 0; holdToConfirm(b, () => { window.held += 1; }); }""")
+    page.click("#hold-test")
+    check("hold: a quick click does nothing yet, and asks to press again",
+          page.evaluate("window.held") == 0 and "Press again" in page.inner_text("#hold-test"))
+    hb = page.locator("#hold-test").bounding_box()
+    page.mouse.move(hb["x"] + 5, hb["y"] + 5)
+    page.mouse.down()
+    page.wait_for_timeout(400)
+    page.mouse.up()
+    page.wait_for_timeout(100)
+    check("hold: letting go early does nothing, and the bar drains back",
+          page.evaluate("window.held") == 0 and "holding" not in page.get_attribute("#hold-test", "class"))
+    page.mouse.down()
+    page.wait_for_timeout(1400)
+    page.mouse.up()
+    check("hold: holding until the bar fills does it, once", page.evaluate("window.held") == 1)
+    page.focus("#hold-test")
+    page.keyboard.down(" ")
+    page.wait_for_timeout(1400)
+    page.keyboard.up(" ")
+    check("hold: holding Space does it too", page.evaluate("window.held") == 2)
+    page.keyboard.press("Enter")
+    check("hold: Enter once asks to press again", page.evaluate("window.held") == 2 and "Press again" in page.inner_text("#hold-test"))
+    page.keyboard.press("Enter")
+    check("hold: Enter twice does it", page.evaluate("window.held") == 3)
+    page.click("#hold-test")
+    page.wait_for_timeout(300)
+    page.click("#hold-test")
+    check("hold: two separate clicks do it too (a phone screen reader's taps)", page.evaluate("window.held") == 4)
+    page.dblclick("#hold-test")
+    check("hold: one double-click is a single press", page.evaluate("window.held") == 4)
+    page.wait_for_timeout(4200)
+    check("hold: it says how it works to screen readers", "Hold to confirm" in (page.get_attribute("#hold-test", "aria-description") or ""))
+    page.evaluate("document.getElementById('hold-test').remove()")
+    check("polish: no JavaScript errors (desktop)", not page.errors, page.errors)
+    page.close()
+
+    # 10. The heart: save a program, find it on the front page; it fills like a liquid.
+    page = new_page(browser, viewport={"width": 1280, "height": 800})
+    page.goto(SITE + "#ucsb/economics-ba")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.evaluate("localStorage.removeItem('stepwise-saved-ucsb')")
+    page.focus("button.heart")
+    page.keyboard.press("Enter")
+    check("heart: Enter saves the program, and the button says it's pressed",
+          page.get_attribute("button.heart", "aria-pressed") == "true" and
+          page.evaluate("localStorage.getItem('stepwise-saved-ucsb')") == '["economics-ba"]')
+    check("heart: the liquid pours", page.evaluate("document.querySelector('.heart-liquid').getAnimations().length") == 1)
+    page.wait_for_timeout(200)
+    check("heart: it's read out", "saved" in page.inner_text("#announce"))
+    page.goto(SITE + "#ucsb/")
+    page.wait_for_timeout(500)
+    check("heart: the front page lists it under Saved", page.is_visible("#welcome-saved") and
+          page.inner_text("#welcome-saved") == "Saved: Economics (B.A.)")
+    page.click("#welcome-saved a")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    check("heart: the link opens it, still saved", page.get_attribute("button.heart", "aria-pressed") == "true")
+    page.click("button.heart")
+    check("heart: a second press unsaves it", page.get_attribute("button.heart", "aria-pressed") == "false" and
+          page.evaluate("localStorage.getItem('stepwise-saved-ucsb')") == "[]")
+
+    # 5. A slow load shows a skeleton, and the shimmer hands off to the map.
+    def slow(route):
+        page.wait_for_timeout(900)
+        route.continue_()
+    page.route("**/data/ucsb/statistics-and-data-science-bs.json", slow)
+    page.evaluate("location.hash = '#ucsb/statistics-and-data-science-bs'")
+    page.wait_for_timeout(500)
+    check("skeleton: a slow load shows grey rows, and the page says it's busy",
+          page.locator(".skeleton-clip").count() == 1 and page.get_attribute("main.layout", "aria-busy") == "true")
+    check("skeleton: screen readers skip it", page.get_attribute(".skeleton-clip", "aria-hidden") == "true")
+    page.wait_for_function("graph && graph.major.id === 'BSSTSDS'", timeout=15000)
+    page.wait_for_timeout(100)
+    check("skeleton: when the map is ready, the band leads it off", page.locator(".skeleton.handing-off").count() == 1)
+    page.wait_for_timeout(800)
+    check("skeleton: then it's gone and the map is there",
+          page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None and box(page, "PSTAT 120A").is_visible())
+    page.unroute("**/data/ucsb/statistics-and-data-science-bs.json")
+    # A load given up with Back, or for another program, leaves no skeleton behind.
+    page.goto(SITE + "#ucsb/")
+    page.wait_for_selector("#browse a")
+    held = []
+    page.route("**/data/ucsb/computer-engineering-bs.json", lambda route: held.append(route))
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_selector(".skeleton-clip")
+    page.go_back()
+    page.wait_for_timeout(800)
+    check("skeleton: Back during a slow load leaves the front page clear",
+          page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
+    page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
+    page.wait_for_selector(".skeleton-clip")
+    page.evaluate("location.hash = '#ucsb/economics-ba'")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.wait_for_timeout(800)
+    check("skeleton: another program picked meanwhile isn't covered",
+          page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
+    for route in held:
+        route.abort()
+    page.unroute("**/data/ucsb/computer-engineering-bs.json")
+    page.evaluate("""() => { window.skeletons = 0; new MutationObserver(r => r.forEach(m => m.addedNodes.forEach(n => {
+      if (n.classList && n.classList.contains('skeleton-clip')) window.skeletons += 1; }))).observe(document.querySelector('main.layout'), {childList: true}); }""")
+    page.evaluate("location.hash = '#ucsb/economics-ba'")
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.wait_for_timeout(300)
+    check("skeleton: a quick load shows none", page.evaluate("window.skeletons") == 0)
+
+    # Undo after "Clear all marks".
+    box(page, "ECON 1").click()
+    page.click("[data-taken]")
+    page.wait_for_timeout(100)
+    page.click("#clear-taken")
+    page.wait_for_timeout(100)
+    check("clear marks: Undo takes the place of the button, with focus",
+          "taken" not in classes(page, "ECON 1") and page.evaluate("document.activeElement.id") == "undo-clear-taken")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(100)
+    check("clear marks: Undo brings the marks back", "taken" in classes(page, "ECON 1") and
+          page.evaluate("taken.has('ECON 1')") and "1 course" in page.inner_text("#taken-status"))
+    page.click("#clear-taken")
+
+    # The skip link and "/" (a fresh page: Tab starts from the top).
+    page.goto(SITE + "#ucsb/economics-ba")
+    page.reload()
+    page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    page.keyboard.press("Tab")
+    check("skip link: the first Tab shows it", page.evaluate("document.activeElement.id") == "skip-link" and
+          page.locator("#skip-link").bounding_box()["y"] >= 0)
+    url = page.url
+    page.keyboard.press("Enter")
+    check("skip link: Enter goes to the map's heading, and the address stays",
+          page.evaluate("document.activeElement.id") == "map-heading" and page.url == url)
+    page.keyboard.press("/")
+    check("/: jumps to the course search on the map", page.evaluate("document.activeElement.id") == "course-input" and
+          page.input_value("#course-input") == "")
+    page.keyboard.type("ec/")
+    check("/: typed in a box, it's just a slash", page.input_value("#course-input") == "ec/")
+    page.keyboard.press("Escape")
+    page.evaluate("document.activeElement.blur()")
+    page.click("#view-plan")
+    page.wait_for_timeout(300)
+    page.keyboard.press("/")
+    check("/: in the plan, it jumps to the program search", page.evaluate("document.activeElement.id") == "major-input")
+    page.evaluate("document.activeElement.blur(); location.hash = '#ucsb/'")
+    page.wait_for_function("!currentPrograms.length")
+    page.keyboard.press("/")
+    check("/: on the front page, it jumps to the program search", page.evaluate("document.activeElement.id") == "major-input")
+
+    # Pasted text is read at once, even while the PDF reader is stuck loading.
+    stuck = []
+    page.route(lambda url: "pdf" in url.lower() and "localhost" not in url, lambda route: stuck.append(route))
+    page.goto(SITE + "#ucsb/plan/economics-ba")
+    page.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    page.evaluate("transcriptEl.box.showModal()")
+    page.set_input_files("#transcript-file", {"name": "x.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 fake"})
+    page.click("#transcript-read")
+    page.wait_for_timeout(300)
+    page.fill("#transcript-text", "Fall 2024\nECON 1  PRINCIPLES OF ECONOMICS  4.0  A\n")
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(600)
+    for route in stuck:
+        route.abort()
+    page.wait_for_timeout(300)
+    check("read it: pasted text is read while a PDF is stuck, and stays when the PDF fails",
+          "ECON 1" in page.inner_text("#transcript-review") and "Couldn't" not in page.inner_text("#transcript-status"),
+          page.inner_text("#transcript-status"))
+
+    # So is another file. (The same file again isn't: it's still being read.)
+    stuck.clear()
+    before = page.evaluate("transcriptRun")
+    page.evaluate("transcriptRows = null; if (!transcriptEl.box.open) transcriptEl.box.showModal()")
+    page.fill("#transcript-text", "")
+    page.set_input_files("#transcript-file", {"name": "x.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 fake"})
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(300)
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(200)
+    check("read it: pressed again with the same file, it doesn't start over", page.evaluate("transcriptRun") == before + 1)
+    page.set_input_files("#transcript-file", {"name": "fall.txt", "mimeType": "text/plain",
+                                              "buffer": b"Fall 2024\nECON 2  PRINCIPLES OF ECONOMICS  4.0  B\n"})
+    page.evaluate("document.getElementById('transcript-read').click()")
+    page.wait_for_timeout(600)
+    check("read it: another file is read while a PDF is stuck",
+          page.evaluate("(transcriptRows || []).map(r => r.code)") == ["ECON 2"], page.evaluate("transcriptRows"))
+    for route in stuck:
+        route.abort()
+    check("polish: no JavaScript errors (heart, skeleton, keys)", not page.errors, page.errors)
+    page.close()
+
+    # Storage blocked: a saved program lasts until the page closes.
+    blocked = new_page(browser, viewport={"width": 1280, "height": 800})
+    blocked.add_init_script("Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('blocked', 'SecurityError'); }})")
+    blocked.goto(SITE + "#ucsb/economics-ba")
+    blocked.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    blocked.click("button.heart")
+    blocked.evaluate("location.hash = '#ucsb/'")
+    blocked.wait_for_function("!currentPrograms.length")
+    check("heart: with storage blocked, the front page still lists it", blocked.is_visible("#welcome-saved") and
+          blocked.inner_text("#welcome-saved") == "Saved: Economics (B.A.)")
+    blocked.close()
+
+    # Less motion: nothing moves, and everything still works.
+    still = new_page(browser, viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+    still.goto(SITE + "#ucsb/economics-ba")
+    still.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
+    still.check("#show-outside")
+    check("less motion: the switch changes without the stretch",
+          still.is_checked("#show-outside") and still.evaluate(knob, "show-outside") == "none")
+    still.click("#view-plan")
+    still.wait_for_timeout(50)
+    check("less motion: the pill jumps, no glide", still.evaluate("document.querySelector('.views-pill').getAnimations().length") == 0)
+    pb = still.locator("#plan-autofill").bounding_box()
+    still.mouse.move(pb["x"] + pb["width"] - 2, pb["y"] + 4)
+    still.wait_for_timeout(200)
+    check("less motion: the button doesn't lean", still.evaluate("getComputedStyle(document.getElementById('plan-autofill')).transform") == "none")
+    still.click("#plan-more-button")
+    check("less motion: the menu just opens", still.evaluate("document.getElementById('plan-more-menu').getAnimations().length") == 0 and
+          still.is_visible("#plan-import"))
+    still.keyboard.press("Escape")
+    still.click("button.heart")
+    check("less motion: the heart fills at once", still.evaluate("document.querySelector('.heart-liquid').getAnimations().length") == 0 and
+          still.get_attribute("button.heart", "aria-pressed") == "true")
+    still.click("button.heart")
+    check("less motion: no JavaScript errors", not still.errors, still.errors)
+    still.close()
+
+    # Phones: 44px touch areas; the pointer movements are off.
+    phone = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
+    phone.goto(SITE + "#ucsb/plan/economics-ba")
+    phone.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    phone.wait_for_timeout(400)
+    # Each touch area is 44 by 44px. Rows in the header sit closer than
+    # that, so where two areas meet, a touch goes to one of the two
+    # controls, never to nothing.
+    reach = phone.evaluate("""() => ['options-button', 'view-plan', 'plan-more-button', 'plan-settings-button', 'plan-autofill'].map(id => {
+      const e = document.getElementById(id), r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const area = getComputedStyle(e, '::before');
+      const sideways = [[-21, 0], [21, 0]].every(([dx, dy]) => { const h = document.elementFromPoint(x + dx, y + dy); return !!h && (h === e || e.contains(h)); });
+      const upDown = [[0, -21], [0, 21]].every(([dx, dy]) => { const h = document.elementFromPoint(x + dx, y + dy); return !!h && !!h.closest('a, button, label, input, select, summary'); });
+      return [id, parseFloat(area.width) >= 44 && parseFloat(area.height) >= 44 && sideways && upDown]; })""")
+    check("phone: header and plan controls have 44px touch areas with no dead gaps", all(ok for _, ok in reach), reach)
+    rows = phone.evaluate("""() => [...document.querySelectorAll('.plan-reqs .req-code, .plan-reqs .req-list .text-button')].filter(e => e.offsetParent)
+      .map(e => Math.round(e.getBoundingClientRect().height)).filter(h => h < 44)""")
+    check("phone: requirement codes and their buttons are 44px tall", not rows, rows[:5])
+    # A touch on the part you can see of a control goes to that control, not to a neighbor's touch area.
+    wrong_targets = """() => {
+      const owner = h => { const c = h && h.closest('a[href], button, input, select, label'); return c && c.tagName === 'LABEL' && c.control ? c.control : c; };
+      const wrong = [];
+      for (const e of document.querySelectorAll('.top a[href], .top button, .top input, .plan-tools button, .plan-tools input, .plan-tools select')) {
+        const r = e.getBoundingClientRect();
+        if (!e.offsetParent || e.closest('.visually-hidden') || r.width < 4) continue;
+        for (const x of [0.15, 0.5, 0.85]) for (const y of [0.2, 0.5, 0.8]) {
+          const hit = owner(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y));
+          if (hit !== e) wrong.push((e.id || e.textContent.trim()) + ' -> ' + (hit ? hit.id || hit.textContent.trim() : 'nothing'));
+        }
+      }
+      return [...new Set(wrong)]; }"""
+    phone.click("#plan-settings-button")
+    phone.wait_for_timeout(200)
+    wrong = phone.evaluate(wrong_targets)
+    check("phone: in the plan, a touch on a control never lands on its neighbor", not wrong, wrong)
+    phone.click("#plan-settings-button")
+    phone.goto(SITE + "#ucsb/economics-ba+statistical-science-minor")
+    phone.wait_for_function("graph && currentView === 'map'", timeout=15000)
+    phone.click("#options-button")
+    phone.wait_for_timeout(200)
+    wrong = phone.evaluate(wrong_targets)
+    check("phone: on the map, a touch on a control never lands on its neighbor", not wrong, wrong)
+    phone.goto(SITE + "#ucsb/plan/economics-ba")
+    phone.wait_for_function("graph && currentView === 'plan'", timeout=15000)
+    phone.evaluate("document.querySelector('.chip') || autoFill(true)")
+    phone.evaluate("refreshPlan()")
+    check("phone: the magnetic button never leans on a touch screen",
+          phone.evaluate("(() => { const b = document.getElementById('plan-autofill'); b.dispatchEvent(new PointerEvent('pointermove', {pointerType: 'touch', clientX: 1, clientY: 1, bubbles: true})); return getComputedStyle(b).transform; })()") == "none")
+    check("phone: no sideways scrolling", phone.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+    check("phone: no JavaScript errors", not phone.errors, phone.errors)
+    phone.close()
+
+    # Forget this device (the chat box) is held to confirm, not a pop-up.
+    chat = new_page(browser, viewport={"width": 1280, "height": 800})
+    chat.goto(SITE + "?claude#ucsb/")
+    chat.wait_for_function("typeof forgetDevice === 'function' && document.getElementById('claude-chat-forget')", timeout=15000)
+    chat.on("dialog", lambda d: d.dismiss())
+    chat.evaluate("showChatBox(true); showChatPart('unlock')")
+    check("chat: Forget this device is a hold-to-confirm button",
+          "hold-button" in (chat.get_attribute("#claude-chat-forget", "class") or ""))
+    chat.evaluate("localStorage.setItem(CHAT.saveKey, '{}')")
+    chat.focus("#claude-chat-forget")
+    chat.keyboard.down(" ")
+    chat.wait_for_timeout(300)
+    chat.keyboard.press("Tab")
+    chat.keyboard.up(" ")
+    chat.wait_for_timeout(1300)
+    check("chat: a Space hold ends when the focus moves away", chat.evaluate("localStorage.getItem(CHAT.saveKey)") == "{}")
+    chat.focus("#claude-chat-forget")
+    chat.keyboard.press("Enter")
+    chat.keyboard.press("Enter")
+    chat.wait_for_timeout(200)
+    check("chat: pressed twice from the keyboard, it forgets the device", "Forgotten" in chat.inner_text("#claude-chat-message"))
+    check("chat: no JavaScript errors", not chat.errors, chat.errors)
+    chat.close()
+    browser.close()
+
+
+def check_look(p):
+    """22. How the site looks (Andrew, 2026-12-23): the map always shows its
+    prerequisite lines and none runs through words; four text sizes and one
+    typeface; courses without boxes; one kind of button; short slot names."""
+    browser = p.chromium.launch()
+    page = new_page(browser, viewport={"width": 1440, "height": 900})
+
+    def open_view(address, view):
+        page.goto("about:blank")
+        page.goto(SITE + address)
+        page.wait_for_function("view => typeof graph !== 'undefined' && graph && currentView === view", arg=view, timeout=15000)
+        page.wait_for_timeout(400)
+
+    # The map, before anything is chosen: two majors, one with a tangled chain.
+    for program in ("chemical-engineering-bs", "computer-engineering-bs"):
+        open_view("#ucsb/" + program, "map")
+        got = page.evaluate("""() => {
+          const o = el.stage.getBoundingClientRect(), quiet = [...document.querySelectorAll('.quiet')];
+          const boxes = [...document.querySelectorAll('.box[data-code]')].map(b => { const r = b.getBoundingClientRect();
+            return { code: b.dataset.code, left: r.left - o.left + 1, top: r.top - o.top + 1, right: r.right - o.left - 1, bottom: r.bottom - o.top - 1 }; });
+          const through = [];
+          for (const path of quiet) for (let at = 0, n = path.getTotalLength(); at < n; at += 5) {
+            const q = path.getPointAtLength(at), hit = boxes.find(b => q.x > b.left && q.x < b.right && q.y > b.top && q.y < b.bottom);
+            if (hit) { through.push(hit.code); break; } }
+          const needed = linesWithoutShortcuts(Object.keys(stepOf)).filter(l => l.type === 'required' && stepOf[l.from] !== undefined);
+          const uphill = needed.filter(l => boxFor(l.from).getBoundingClientRect().top > boxFor(l.to).getBoundingClientRect().top).map(l => l.from + ' to ' + l.to);
+          return { lines: quiet.length, solid: quiet.filter(q => !q.classList.contains('alternative')).length, needed: needed.length, through, uphill }; }""")
+        check("look %s: the lines show before a course is chosen, one for each prerequisite others don't imply" % program,
+              got["solid"] == got["needed"] > 20, got)
+        check("look %s: no line runs through a course's words" % program, not got["through"], got["through"])
+        check("look %s: each course is below the ones it needs" % program, not got["uphill"], got["uphill"])
+    check("look: MATH 2A, 2B and 4A are one column, straight down", page.evaluate(
+          "new Set(['MATH 2A', 'MATH 2B', 'MATH 4A'].map(c => boxFor(c).getBoundingClientRect().left)).size") == 1)
+    check("look: a line others imply is left out (MATH 2A to MATH 4A)", page.evaluate(
+          "!linesWithoutShortcuts(Object.keys(stepOf)).some(l => l.from === 'MATH 2A' && l.to === 'MATH 4A' && l.type === 'required')"))
+    steps = page.evaluate("[...document.querySelectorAll('.step-row .row-label [aria-hidden]')].slice(0, 3).map(e => e.textContent + ' ' + getComputedStyle(e).fontSize)")
+    check("look: a big number marks each step", steps == ["1 28px", "2 28px", "3 28px"], steps)
+    check("look: the instructions take one line", page.evaluate(
+          "(() => { const e = document.querySelector('.map-head'); return e.getBoundingClientRect().height; })()") < 40)
+    page.set_viewport_size({"width": 1100, "height": 800})
+    page.wait_for_timeout(300)
+    check("look: they take one line in a smaller window too", page.evaluate("document.querySelector('.map-head').getBoundingClientRect().height") < 40)
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.wait_for_timeout(300)
+    page.evaluate("boxFor('MATH 2A').focus()")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")
+    check("look: the down arrow follows a column (MATH 2A, 2B, 4A)", page.evaluate("document.activeElement.dataset.code") == "MATH 4A",
+          page.evaluate("document.activeElement.dataset.code"))
+    page.keyboard.press("ArrowUp")
+    check("look: and the up arrow goes back", page.evaluate("document.activeElement.dataset.code") == "MATH 2B")
+    page.evaluate("focusOn('MATH 4A')")
+    check("look: choosing a course adds its red and blue lines", page.locator(".arrow").count() > 5)
+
+    # Four text sizes and one typeface, on every screen; one filled button.
+    sizes = """() => { const sizes = new Set(), faces = new Set();
+      for (const e of document.body.querySelectorAll('*')) { const r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || e.closest('.visually-hidden') || ![...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
+        const s = getComputedStyle(e); sizes.add(parseFloat(s.fontSize)); faces.add(s.fontFamily.split(',')[0].replace(/["']/g, '')); }
+      return [[...sizes].filter(z => ![13, 16, 20, 28].includes(z)), [...faces]]; }"""
+    for campus, program in (("ucsb", "economics-ba"), ("ucb", "economics-ba")):
+        for view, address in (("map", "#%s/%s"), ("plan", "#%s/plan/%s"), ("transfer", "#%s/transfer/%s")):
+            open_view(address % (campus, program), view)
+            if view == "plan":
+                page.evaluate("autoFill(); refreshPlan()")
+            odd, faces = page.evaluate(sizes)
+            check("look %s %s: only the four text sizes" % (campus, view), not odd, odd)
+            check("look %s %s: one typeface" % (campus, view), faces == ["Libre Franklin"], faces)
+            filled = page.evaluate("""() => { const ink = getComputedStyle(document.body).color;
+              return [...document.querySelectorAll('button')].filter(b => b.offsetWidth && getComputedStyle(b).backgroundColor === ink).map(b => b.textContent.trim()); }""")
+            expected = {"map": [], "plan": ["Auto-fill the rest"], "transfer": ["Plan my years there"]}[view]
+            check("look %s %s: one filled button for the main action, no others" % (campus, view), filled == expected, filled)
+
+    # The plan: words without boxes, and slots with short names.
+    open_view("#ucsb/plan/computer-engineering-bs", "plan")
+    page.evaluate("autoFill(); refreshPlan()")
+    check("look: courses in the plan have no box around them", page.evaluate(
+          "[...document.querySelectorAll('.chip:not(.substitute)')].every(c => getComputedStyle(c).borderTopWidth === '0px')"))
+    slots = page.evaluate("[...document.querySelectorAll('.chip.elective-slot')].map(c => [c.querySelector('.chip-code').textContent, c.title])")
+    check("look: an open slot says Elective, and its title names the list",
+          ["Elective", "Computer Engineering electives"] in slots, slots)
+    check("look: a general education slot still says GE", any(s[0].startswith("GE: ") for s in slots), slots)
+    check("look: no slot's name is cut off", page.evaluate(
+          "[...document.querySelectorAll('.chip.elective-slot .chip-code')].every(c => c.scrollWidth <= c.clientWidth + 1)"))
+    check("look: no JavaScript errors", not page.errors, page.errors)
+    page.close()
+
+    # A phone's two columns have no room for the lines: they show on a tap.
+    phone = new_page(browser, viewport={"width": 390, "height": 844}, has_touch=True)
+    phone.goto(SITE + "#ucsb/computer-engineering-bs")
+    phone.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=15000)
+    check("look phone: no lines until a course is tapped", phone.locator(".quiet").count() == 0)
+    phone.tap(".box[data-code='MATH 2A']")
+    phone.wait_for_timeout(300)
+    check("look phone: a tap shows that course's lines", phone.locator(".arrow").count() > 3)
+    check("look phone: no JavaScript errors", not phone.errors, phone.errors)
+    phone.close()
+    browser.close()
+
+
 # The parts, in the order they run. "python tests/test_site.py 8765 phone themes"
 # runs only those parts; tests/run_site_parts.py runs them all side by side.
 PARTS = {
@@ -4486,6 +5016,8 @@ PARTS = {
     "records": check_student_records,
     "plans": check_plans,
     "chat": check_claude_chat,
+    "polish": check_polish,
+    "look": check_look,
     "single": part_single_file,
 }
 

@@ -394,7 +394,9 @@ UCSB (GOLD), UC San Diego (TritonLink) and UCLA (MyUCLA) had readers. The six ot
 
 ## Campus themes (2026-12-05)
 
-Andrew asked for each campus in its own colors, from what the campus itself endorses. He chose: the theme applies when a campus is opened; the campus list stays plain (color chips there were "redundant"); campus fonts for headings only; and "other things to capitalize on; mascots, etc." Code: `CAMPUS_THEMES` and `applyCampusTheme()` in `site/campus.js`, the `:root[data-campus]` rules in `site/style.css`. Preview without it: `?theme=colors` (no fonts), `?theme=off`.
+Andrew asked for each campus in its own colors, from what the campus itself endorses. He chose: the theme applies when a campus is opened; the campus list stays plain (color chips there were "redundant"); campus fonts for headings only; and "other things to capitalize on; mascots, etc." Code: `CAMPUS_THEMES` and `applyCampusTheme()` in `site/campus.js`, the `:root[data-campus]` rules in `site/style.css`. Preview without it: `?theme=off`.
+
+**Changed 2026-12-23 (branch `review/all-2026-12-22`, TEST until Andrew publishes it):** the campus heading fonts are gone and every campus uses Libre Franklin. Seven type styles on one site were one of the causes of the machine-made look he asked to fix, and three of the six were stand-ins. The "Heading font" column below is kept as the record.
 
 | Campus | Blue (masthead) | Gold (rule, highlight, team name) | Heading font | Team, cheer | Source |
 |---|---|---|---|---|---|
@@ -487,7 +489,7 @@ Larger changes (B1-B9):
 - **B5 "needs":** a chip whose prerequisites are not met before its term says "needs X and N more"; the summary lists each such course as a button.
 - **B6 "?" once:** when more than half of the placed courses are assumed, one note says so, instead of a "?" on each chip.
 - **B7 short share links:** new links are "z" plus deflate-compressed data (a full plan went from 1,151 to 407 characters). Old links still open.
-- **B8 self-hosted type:** Libre Franklin and the campus heading faces are in `site/fonts/` (latin only, OFL); `build_single.py` embeds Libre Franklin in the one-file copy (the campus heading faces were already left out there, as on main). The site makes no request to Google. `sw.js` cache is `stepwise-v2`.
+- **B8 self-hosted type:** Libre Franklin (and, until 2026-12-23, the campus heading faces) is in `site/fonts/` (latin only, OFL); `build_single.py` embeds Libre Franklin in the one-file copy (the campus heading faces were already left out there, as on main). The site makes no request to Google. `sw.js` cache is `stepwise-v2`.
 - **B9 brief cleanup:** no shadows or rounded corners left; weights only 400, 600, 800; no middots or arrows in buttons and labels; the panel handle says "show"/"hide". Kept: the small fold triangles on folded sections (a common sign for a fold), and "·" in tab titles.
 
 Tests:

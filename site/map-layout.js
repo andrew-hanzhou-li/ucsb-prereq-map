@@ -329,8 +329,8 @@ function draw() {
   columns.forEach(function (column, i) {
     const codes = coreCodes.filter(code => level[code] === column)
       .sort((a, b) => (roleRank(a) - roleRank(b)) || bySortKey(a, b));
-    const note = i === 0 ? '<span class="row-count">no prerequisites in ' + thisProgram() + "</span>" : "";
-    html += '<section class="row step-row"><h3 class="row-label">' + stepName(i + 1) + note + "</h3>" +
+    html += '<section class="row step-row"><h3 class="row-label"><span class="visually-hidden">' + stepName(i + 1) +
+            '</span><span aria-hidden="true">' + (i + 1) + "</span></h3>" +
             '<div class="grid">' + codes.map(boxHtml).join("") + "</div></section>";
   });
 
@@ -359,6 +359,9 @@ function draw() {
   }
 
   keepFocus(el.stage, function () { el.stage.innerHTML = html; });     // map-panel.js
+  mapSize = "";
+  arrangeMap();          // map-routes.js
+  drawQuietLines();
   resetKeyboardBox();
 
   if (selected && (shown.has(selected) || nodesById[selected])) {
@@ -371,21 +374,23 @@ function draw() {
   }
 }
 
-// The lines at the top of a map: how to use it, and the marks, in words.
-// On phones only the first line shows; "How to read this" opens the rest.
+// The line at the top of a map: how to use it. What the marks mean is in the
+// About box, and on phones also behind "How to read this".
 let howToReadOpen = false;
 
 function mapHeader() {
   return '<div class="map-head' + (howToReadOpen ? " open" : "") + '">' +
-    '<p><span class="wide-only">Point at or click a course to see what it needs and what it unlocks; <kbd>esc</kbd> clears it. ' +
-    "The arrow keys move between courses.</span>" +
+    '<p><span class="wide-only">' + (Object.keys(stepOf).length ? "Read down the steps. " : "") +
+    "Point at a course, or use the arrow keys, to see its chain. " +
+    (hasAnyCredit() ? "Your AP and college credit counts as taken. " : "Have AP or college credit? ") +
+    '<button type="button" class="text-button" data-open-credit>' + (hasAnyCredit() ? "Change it" : "Add it") + "</button>.</span>" +
     '<span class="narrow-only">Tap a course to see what it needs and unlocks. ' +
     '<button type="button" class="text-button" data-how-to-read aria-expanded="' + howToReadOpen + '">' +
     (howToReadOpen ? "Hide the key" : "How to read this") + "</button></span></p>" +
-    '<p class="map-key">In <span class="red">red</span>, what it needs; in <span class="blue">blue</span>, what it unlocks. ' +
+    '<p class="map-key narrow-only">In <span class="red">red</span>, what it needs; in <span class="blue">blue</span>, what it unlocks. ' +
     "† from another department. <span class=\"ok\">✓</span> taken; <span class=\"ok\">next</span>, ready to take." +
     (el.showInactive.checked ? " Grayed: not offered now." : "") + "</p>" +
-    '<p class="credit-invite map-key">' + (hasAnyCredit()
+    '<p class="credit-invite map-key narrow-only">' + (hasAnyCredit()
       ? "Your AP and college credit counts as taken. "
       : "Have AP or college credit? ") +
     '<button type="button" class="text-button" data-open-credit>' + (hasAnyCredit() ? "Change it" : "Add it") +

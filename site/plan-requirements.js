@@ -935,9 +935,7 @@ function creditSummaryHtml() {
   }
   if (credit.transfer.length) items.push({ text: "College credit", counts: credit.transfer.join(", ") });
   if (!items.length && !creditSeen()) {
-    return '<section class="req-credit"><h3>Your AP and college credit</h3>' +
-           '<p class="note">None yet. AP exams and courses from other colleges count as done, so their prerequisites aren\'t flagged.</p>' +
-           '<p><button type="button" class="credit-button" data-open-credit>Check off AP exams and college credit</button></p></section>';
+    return '<p class="req-credit">Have AP or college credit? <button type="button" class="text-button" data-open-credit>Add it</button> and it counts as done.</p>';
   }
   const full = items.map(i => i.text + (i.counts ? ": " + i.counts : "")).join("\n");
   const shown = items.length ? items.map(i => escapeHtml(i.text)).join(", ") : "none";

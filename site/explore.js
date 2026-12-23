@@ -78,10 +78,9 @@ function unitsHtml() {
   html += '<div class="unit-bar" role="img" aria-label="' + total + " of " + degree.units + " " + word + '">' +
           '<span class="earned" style="width:' + share(t.earned) + '"></span>' +
           '<span class="planned" style="width:' + share(t.planned) + '"></span></div>';
-  html += "<p>" + (t.earned ? t.earned + " done + " : "") + t.planned + " planned = <strong>" + total + "</strong> of the " +
-          degree.units + " " + word + " a bachelor's degree needs. " +
-          (total < degree.units ? "The other " + (degree.units - total) + " are general education and free electives not in this plan yet." : "") +
-          "</p>";
+  html += "<p><strong>" + total + "</strong> of the " + degree.units + " " + word + " a bachelor's degree needs" +
+          (t.earned ? ": " + t.earned + " done and " + t.planned + " planned" : "") + "." +
+          (total < degree.units ? " General education and free electives make up the rest." : "") + "</p>";
   if (degree.upper) {
     html += "<p>Upper division: " + t.upper + " of " + degree.upper + " " + word +
             (degree.upperNote ? " (" + escapeHtml(degree.upperNote) + ")" : "") + ".</p>";

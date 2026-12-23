@@ -90,9 +90,8 @@ function drawTransfer() {
   let html = '<div class="transfer-page">';
   html += "<h2>Transferring to " + escapeHtml(short) + "</h2>";
   html += '<p class="transfer-message">' + escapeHtml(transferMessage) + "</p>";
-  html += '<p class="lede">Plan your years at a California community college and at ' + escapeHtml(short) +
-          " together. The courses below are the lower-division part of " + escapeHtml(thisProgram()) +
-          ": most can be taken at a community college before you transfer.</p>";
+  html += '<p class="lede">You can take most of the lower-division courses for ' + escapeHtml(thisProgram()) +
+          " at a California community college first.</p>";
 
   // 1. The college
   html += '<section class="transfer-section"><h3>1. Your community college</h3>' +
@@ -106,8 +105,7 @@ function drawTransfer() {
     ? "<p>Your plan has two years at " + escapeHtml(college) + " (years 1 and 2), then " + escapeHtml(short) +
       ' from year 3. <a href="' + escapeHtml(planHashFor(currentPrograms)) + '">Open the plan</a> to move courses; Auto-fill puts ' +
       "lower-division courses in your college years first.</p>"
-    : '<p class="note">Choose your college to add your years there to the plan. Already transferred, or not planning ' +
-      'your college years? Mark the courses you took below, or tick "transfer student" in the Plan.</p>';
+    : '<p class="note">Already transferred? Mark the courses you took below, or turn on "transfer student" in the Plan.</p>';
   html += "</section>";
 
   // 2. The courses
@@ -117,9 +115,9 @@ function drawTransfer() {
   } else {
     html += "<p>" + courses.length + " courses" + (done ? "; " + done + " done" : "") +
             (atCollegeCount ? "; " + atCollegeCount + " planned at " + escapeHtml(college) : "") + ". " +
-            'For each one, find the course at your college that counts as it in your college\'s agreement with ' +
-            escapeHtml(short) + ' on <a href="https://assist.org/" target="_blank" rel="noopener">ASSIST.org</a>. ' +
-            "Some have no match at your college; take those at " + escapeHtml(short) + ".</p>";
+            'Look up each one\'s match in your college\'s agreement on ' +
+            '<a href="https://assist.org/" target="_blank" rel="noopener">ASSIST.org</a>. Take any without a match at ' +
+            escapeHtml(short) + ".</p>";
     html += '<table class="transfer-table"><thead><tr><th scope="col">' + escapeHtml(short) + ' course</th>' +
             '<th scope="col">Where it stands</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>';
     for (const code of courses) {
@@ -141,8 +139,8 @@ function drawTransfer() {
               "<td>" + escapeHtml(state.text) + "</td><td>" + actions + "</td></tr>";
     }
     html += "</tbody></table>";
-    html += '<p class="note">"I took it" counts the course as college credit (the same as in Credit), so the courses after it ' +
-            "are open to you. Check each match on ASSIST: this site does not have the agreements.</p>";
+    html += '<p class="note">"I took it" counts the course as college credit, so the courses after it open up. ' +
+            "This site doesn't have the agreements, so check each match on ASSIST.</p>";
   }
   html += "</section>";
 
