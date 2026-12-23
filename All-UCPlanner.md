@@ -386,6 +386,19 @@ Andrew asked for one big sweep instead of fixing random test failures two at a t
 - **Files that didn't load** are asked for again the next time they're needed: the course list, the AP chart (`loadCreditTable()`), GE rules, past grades, the comparison with other UCs, the requirement lists and the college names. Before, each stayed missing until a reload.
 - **Tests:** `open_page(page, address)` waits until the page shows that campus, view and program. Use it to open a page in a test. Site part `network` covers dropped files; `polish` covers the first two.
 
+## 8s. Firefox and Safari (2026-12-23)
+
+The site suite and the random-click script ran in Firefox and in WebKit, the engine Safari uses. The suite itself still runs in Chromium only, here and on GitHub. Found and fixed:
+- **Map, in every browser:** the line "Further up: ..." covered a course near the map's edge while it was pointed at, and took its click. It now moves past the course (`keepOffFocus()` in `map-lines.js`).
+- **Enter** in "Compare with" and in the college box did nothing in Safari, which keeps Enter for its suggestion list (`enterSends()` in `search.js`).
+- **Search box:** a click selects its text in Safari too, so typing replaces it.
+- **Hold button** (Forget, in the Claude chat): Safari dropped quick clicks, because the words change under the press. The words can't be pressed now.
+- **Share link:** copying starts during the click (`copyWhenReady()` in `plan-share.js`). Safari allows it only then. Not confirmed on a real Safari.
+- **Older Safari (before 16.4)** stops a whole file at a "not after" pattern, `(?<!`. Don't use one in `site/`; part `review` checks.
+- **Looks, in Safari:** hint text was too pale, "Show:" had a line of its own, and a department could start lower than its neighbors.
+
+Known and left alone: Tab skips links in Safari by default (a Safari setting), so two skip-link checks in `polish` fail there. Playwright's offline switch can't test the kept copy in Firefox; with the server stopped, it opens.
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.

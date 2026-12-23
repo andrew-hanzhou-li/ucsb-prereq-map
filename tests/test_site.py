@@ -2228,6 +2228,15 @@ def part_phone(p):
     # controls leave room for the map and the plan.
     se = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
     open_major(se, SITE, "computer-engineering-bs", "BSCMPEN")
+    apart = se.evaluate("""async () => { const bad = [];
+      for (const code of ['ECE 10A', 'MATH 4A', 'CMPSC 130A']) {
+        selectCourse(code, true); await new Promise(done => setTimeout(done, 900));
+        const up = el.offUp.getBoundingClientRect(), down = el.offDown.getBoundingClientRect(), view = visibleArea();
+        if (el.offUp.hidden || el.offDown.hidden || up.bottom > down.top || up.top < view.top || down.bottom > view.bottom) bad.push(code); }
+      clearSelection(); return bad; }""")
+    check("phone (375x667): the lines naming courses further up and down stay in the strip, apart", apart == [], apart)
+    se.wait_for_timeout(500)
+    se.evaluate("el.map.scrollTop = 0")
     first_step = se.evaluate("[...document.querySelectorAll('#stage *')].find(e => e.textContent.trim().startsWith('Step one') && e.children.length < 3).getBoundingClientRect().top")
     check("SE: 'Step one' starts in the top half of the screen", first_step < 667 / 2, first_step)
     check("SE: the map intro is one line, with the key folded away",
@@ -2592,6 +2601,8 @@ def check_transfer(p):
           and not page.is_visible("#panel") and not page.is_visible("#plan-area"))
     rows = page.locator(".transfer-table tbody tr").count()
     codes = page.locator(".transfer-code").all_inner_texts()
+    hint = page.evaluate("[getComputedStyle(document.getElementById('college-input'), '::placeholder').color, getComputedStyle(document.querySelector('.note')).color]")
+    check("transfer: the hint in the college box is the site's gray, so every browser shows it dark enough", hint[0] == hint[1], hint)
     check("transfer: the lower-division courses are listed, none upper division",
           rows > 3 and "ECON 1" in codes and all(not c.endswith("100B") and "140A" not in c for c in codes), codes)
     page.wait_for_function("document.querySelectorAll('#college-options option').length > 100", timeout=10000)
@@ -2923,6 +2934,20 @@ def check_ui_review(p):
     check("review: Clear plan asks nothing and empties the plan", not dialogs and page.evaluate("Object.keys(plan.placed).length") == 0, dialogs)
     page.click("#plan-message [data-plan-undo]")
     check("review: Undo brings the whole plan back", page.evaluate("Object.keys(plan.placed).length") == count)
+
+    # Safari copies only during the click, and the link takes a moment longer to make.
+    page.evaluate("""() => { window.copied = [];
+      navigator.clipboard.write = items => { window.copied.push(items[0]); return Promise.resolve(); }; }""")
+    started = page.evaluate("() => { planEl.share.click(); return window.copied.length; }")
+    text = page.evaluate("window.copied[0].getType('text/plain').then(blob => blob.text())") if started else ""
+    check("review: copying the share link starts during the click", started == 1, started)
+    check("review: ...and what's copied is the whole link",
+          text == page.evaluate("packPlanShort().then(p => location.href.split('#')[0] + planHashFor(currentPrograms) + '/' + p)"), text[:80])
+    check("review: no pattern that older Safari can't read (it would stop the whole file)",
+          page.evaluate(r"""async () => { const bad = [];
+            for (const script of document.querySelectorAll('script[src]'))
+              if (/\(\?<[=!]/.test(await (await fetch(script.src)).text())) bad.push(script.src);
+            return bad; }""") == [])
 
     # Shorter share links, and the old kind still opens.
     short = page.evaluate("packPlanShort()")

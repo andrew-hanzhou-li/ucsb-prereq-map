@@ -113,18 +113,22 @@ function updateOffscreen() {
   // On phones, keep the bottom bar above the course sheet when it's open.
   el.offDown.style.bottom = (view.coveredBelow + 10) + "px";
   el.offUp.style.top = "";
-  keepOffFocus(el.offUp, "top");
-  keepOffFocus(el.offDown, "bottom");
+  keepOffFocus(el.offUp, "top", el.offDown, view);
+  keepOffFocus(el.offDown, "bottom", el.offUp, view);
 }
 
 // A bar must not cover the course it's about. Pointing at a course near the
 // edge would put the bar under the pointer, and the click would miss the course.
-function keepOffFocus(bar, edge) {
+// So it moves past the course, if there's room before the other bar. (In the
+// strip above a small phone's sheet there may be none; there it stays.)
+function keepOffFocus(bar, edge, otherBar, view) {
   const box = boxFor(focus.code);
   if (!box || bar.hidden) return;
   const b = bar.getBoundingClientRect(), r = box.getBoundingClientRect();
   if (r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) return;
   const past = (edge === "top" ? r.bottom - b.top : b.bottom - r.top) + 8;
+  const other = otherBar.hidden ? { top: view.bottom, bottom: view.top } : otherBar.getBoundingClientRect();
+  if (edge === "top" ? b.bottom + past > other.top : b.top - past < other.bottom) return;
   bar.style[edge] = parseFloat(getComputedStyle(bar)[edge]) + past + "px";
 }
 

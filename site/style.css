@@ -332,7 +332,8 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   border-radius: 0;
 }
 #major-input { width: 300px; max-width: 100%; }   /* fits "Add another major or department…" */
-.picker input::placeholder { font-weight: 400; color: var(--muted); }
+.picker input::placeholder { font-weight: 400; }
+::placeholder { color: var(--muted); opacity: 1; }      /* the same gray in every browser (Safari's own is too pale to read) */
 .picker input:disabled { opacity: 0.6; }
 #course-input { width: 200px; }
 
@@ -379,7 +380,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   font-size: var(--text);
   color: var(--muted);
 }
-.toggles legend { float: left; margin-right: 2px; }
+.toggles > span { margin-right: 2px; }
 .toggles label { white-space: nowrap; cursor: pointer; }
 .toggles input { margin: 0 3px 0 0; vertical-align: -1px; }
 
@@ -573,7 +574,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 /* The index of every program, by department, like the back of a catalog. */
 .browse-count { margin: 26px 0 10px !important; padding-bottom: 6px; border-bottom: 1px solid var(--ink); color: var(--muted); max-width: none !important; }
 .browse { columns: 3 280px; column-gap: 40px; }
-.dept { break-inside: avoid; margin: 0 0 20px; }
+.dept { break-inside: avoid; padding: 0 0 20px; }      /* (padding: Safari carries a margin over to the top of the next column) */
 .dept.flat { break-inside: auto; }      /* one long list (departments) flows across the columns */
 .dept h3 {
   margin: 0 0 2px;

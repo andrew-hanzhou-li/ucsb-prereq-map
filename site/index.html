@@ -75,12 +75,12 @@
         <input id="course-input" placeholder="Find a course…" autocomplete="off">
       </label>
       <div class="options-row more-options" id="more-options">
-        <fieldset class="toggles" id="toggles" hidden>
-          <legend>Show:</legend>
+        <div class="toggles" id="toggles" role="group" aria-labelledby="toggles-label" hidden>
+          <span id="toggles-label">Show:</span>
           <label><input type="checkbox" class="switch" role="switch" id="show-electives" checked> electives</label>
           <label><input type="checkbox" class="switch" role="switch" id="show-outside"> every outside course</label>
           <label><input type="checkbox" class="switch" role="switch" id="show-inactive"> courses not offered now or retired</label>
-        </fieldset>
+        </div>
         <p class="taken-status" id="taken-status" aria-live="polite"></p>
       </div>
     </div>

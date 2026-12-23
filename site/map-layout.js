@@ -32,9 +32,12 @@ function mapSettings() {
 // "Math Placement Exam qualifying score, or MATH 4C or MATH 10A": most
 // students place in, so a "one of" with a placement exam among its options
 // is treated as met (not "AP", which is credit and is entered as such).
+// ("Advanced Placement" is taken out first. A pattern with "not after
+// advanced" in it stops this whole file in Safari before 16.4.)
 function hasPlacementOption(node) {
   return !!node && node.type === "or" &&
-    node.items.some(item => item.type === "condition" && /(?<!advanced )placement|diagnostic (?:test|exam)/i.test(item.text || ""));
+    node.items.some(item => item.type === "condition" &&
+      /placement|diagnostic (?:test|exam)/i.test((item.text || "").replace(/advanced placement/gi, "")));
 }
 
 function chooseShown(settings) {

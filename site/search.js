@@ -222,6 +222,14 @@ function makeSearch(input, find, pick, suggest) {
     input.select();
     if (input.value.trim()) show();
   });
+  // Safari puts the cursor where the click was once the button is let go,
+  // and the text isn't selected any more. The click that opens the box may not do that.
+  let clickedIn = false;
+  input.addEventListener("pointerdown", function () { clickedIn = document.activeElement !== input; });
+  input.addEventListener("mouseup", function (event) {
+    if (clickedIn && input.selectionEnd - input.selectionStart === input.value.length) event.preventDefault();
+    clickedIn = false;
+  });
   input.addEventListener("blur", function () { setTimeout(close, 150); });
   input.addEventListener("keydown", function (event) {
     if (event.key === "ArrowDown" && items.length) {
