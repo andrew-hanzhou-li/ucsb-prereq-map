@@ -73,6 +73,11 @@ function slotUnits(e) {
   return e.repeat ? unitsOf(e.repeat) : ELECTIVE_UNITS;
 }
 
+// "1 course", "8 elective slots".
+function howMany(n, what) {
+  return n + " " + what + (n === 1 ? "" : "s");
+}
+
 function slotTitle(e) {
   // (A GE slot's key starts "ge.": ge.js.)
   if (typeof isGeSlot === "function" && isGeSlot(e)) return geSlotTitle(e.key);

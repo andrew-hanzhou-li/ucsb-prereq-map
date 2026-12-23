@@ -374,20 +374,22 @@ function draw() {
   }
 }
 
-// The lines at the top of a map: how to use it, and the marks, in words.
-// On phones only the first line shows; "How to read this" opens the rest.
+// The line at the top of a map: how to use it. What the marks mean is in the
+// About box, and on phones also behind "How to read this".
 let howToReadOpen = false;
 
 function mapHeader() {
   return '<div class="map-head' + (howToReadOpen ? " open" : "") + '">' +
-    '<p><span class="wide-only">Each course sits below the ones it needs. Point at one, or use the arrow keys, to see its whole chain.</span>' +
+    '<p><span class="wide-only">Each course sits below the ones it needs. Point at one, or use the arrow keys, to see its whole chain. ' +
+    (hasAnyCredit() ? "Your AP and college credit counts as taken. " : "Have AP or college credit? ") +
+    '<button type="button" class="text-button" data-open-credit>' + (hasAnyCredit() ? "Change it" : "Add it") + "</button>.</span>" +
     '<span class="narrow-only">Tap a course to see what it needs and unlocks. ' +
     '<button type="button" class="text-button" data-how-to-read aria-expanded="' + howToReadOpen + '">' +
     (howToReadOpen ? "Hide the key" : "How to read this") + "</button></span></p>" +
-    '<p class="map-key">In <span class="red">red</span>, what it needs; in <span class="blue">blue</span>, what it unlocks. ' +
+    '<p class="map-key narrow-only">In <span class="red">red</span>, what it needs; in <span class="blue">blue</span>, what it unlocks. ' +
     "† from another department. <span class=\"ok\">✓</span> taken; <span class=\"ok\">next</span>, ready to take." +
     (el.showInactive.checked ? " Grayed: not offered now." : "") + "</p>" +
-    '<p class="credit-invite map-key">' + (hasAnyCredit()
+    '<p class="credit-invite map-key narrow-only">' + (hasAnyCredit()
       ? "Your AP and college credit counts as taken. "
       : "Have AP or college credit? ") +
     '<button type="button" class="text-button" data-open-credit>' + (hasAnyCredit() ? "Change it" : "Add it") +

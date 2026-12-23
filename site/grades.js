@@ -103,7 +103,7 @@ function gradeHtml(code) {
 function gpaSummaryHtml() {
   const result = gpaOf();
   const graded = Object.keys(plan.grades).length;
-  if (!graded) return '<p class="note">Add grades to courses you\'ve finished (click a course in the plan) to see your GPA.</p>';
+  if (!graded) return "";      // (a course's own panel is where its grade goes)
   const inProgress = Object.values(plan.grades).filter(g => g === "IP").length;
   return '<h3>GPA of graded courses in this plan</h3><p class="gpa"><strong>' + formatGpa(result.gpa) + "</strong> over " + result.units +
          " graded units" + (inProgress ? ", " + inProgress + " in progress" : "") + ".</p>" +
@@ -188,8 +188,8 @@ function goalHtml() {
   return '<h3>Goal GPA</h3><p class="goal-row"><label>Goal <input type="number" step="0.01" min="0" max="4" data-goal="gpa" value="' +
          (goal.gpa || "") + '" placeholder="3.50"></label> <label>by the end of <select data-goal="year">' +
          years.map(y => '<option value="' + y + '"' + (Number(goal.year) === y ? " selected" : "") + ">year " + y + "</option>").join("") +
-         "</select></label></p>" + (goal.gpa ? '<p class="target">' + targetText() + "</p>" : "") +
-         '<p class="note">One average across the courses still to come. Grades depend a lot on the instructor, so treat this as rough guidance.</p>';
+         "</select></label></p>" + (goal.gpa ? '<p class="target">' + targetText() + "</p>" +
+         '<p class="note">One average across the courses still to come. Grades depend a lot on the instructor, so treat this as rough guidance.</p>' : "");
 }
 
 el.panelBody.addEventListener("change", function (event) {
