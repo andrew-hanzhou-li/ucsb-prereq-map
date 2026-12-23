@@ -2645,6 +2645,13 @@ window.addEventListener("storage", function (event) {
     if (creditTable) moveRenamedExams();     // (saved by a tab that still has the old names)
   }
   if (changed(SAVE_KEY)) taken = loadTaken();
+  redrawStudent();
+});
+
+// Draws again whatever shows the plan, the credit or the courses taken,
+// after they came from somewhere else than a click here. Saves nothing and
+// takes nothing out of the plan.
+function redrawStudent() {
   creditCache = null;
   doneChanged();
   if (creditEl.box.open) fillCreditBox();
@@ -2655,7 +2662,7 @@ window.addEventListener("storage", function (event) {
   if (currentView === "map") {
     if (selected) showDetails(selected); else showMajorSummary();
   }
-});
+}
 </script>
   <script>
 /*
@@ -2961,12 +2968,20 @@ function pickCourse(item) {
   else showIndexedCourse(item.value);
 }
 
+// Two askers at once share one download. A failed one isn't kept: the next
+// search tries again.
+let indexOnItsWay = null;
+
 async function loadCourseIndex() {
   if (courseIndex) return;
+  if (!indexOnItsWay) {
+    indexOnItsWay = window.EMBEDDED ? Promise.resolve(window.EMBEDDED.courseIndex)
+                                    : fetch(dataUrl("course-index.json")).then(r => r.json());
+  }
   try {
-    courseIndex = window.EMBEDDED ? window.EMBEDDED.courseIndex : await (await fetch(dataUrl("course-index.json"))).json();
+    courseIndex = await indexOnItsWay;
   } catch (error) {
-    courseIndex = {};
+    indexOnItsWay = null;
   }
 }
 
@@ -3066,6 +3081,7 @@ let dataDates = {};         // the catalog year and build date in majors.json (f
 let currentView = "map";    // "map", "plan" (planner.js) or "transfer" (transfer.js)
 let graph = null;           // the loaded major's graph
 let loading = 0;            // counts loads, so a slow one can't replace a newer one
+let onItsWay = 0;           // the load that is still running (its number in `loading`), or 0
 let nodesById = {};         // course code -> course from the graph
 let taken = loadTaken();    // course codes marked as taken (shared by all majors)
 
@@ -3158,15 +3174,7 @@ async function start() {
     return;
   }
 
-  // The AP chart, for the Credit box. Without it the site still works;
-  // only AP credit can't be entered.
-  try {
-    if (!campusDetails().apChart) throw new Error("no AP chart for this campus yet");
-    creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
-    moveRenamedExams();      // student.js
-  } catch (error) {
-    creditTable = null;
-  }
+  await loadCreditTable();
 
   fillBrowseLists();
   // The two search boxes (search.js). Picking a program adds it to the ones
@@ -3201,6 +3209,18 @@ async function start() {
   // The About box's link to the one-file copy: in the copy itself, it would point at itself.
   if (window.EMBEDDED) document.querySelectorAll(".download-link").forEach(a => a.removeAttribute("href"));
   updateTakenStatus();
+}
+
+// The AP chart, for the Credit box. Without it the site still works; only
+// AP credit can't be entered. Opening the box tries again (credit.js).
+async function loadCreditTable() {
+  if (creditTable || !campusDetails().apChart) return;
+  try {
+    creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
+    moveRenamedExams();      // student.js
+  } catch (error) {
+    creditTable = null;
+  }
 }
 
 // The words on the page that name the campus, its catalog and what a
@@ -3338,6 +3358,7 @@ function transferHashFor(programs) {
 function rememberInAddress() {
   if (!currentPrograms.length || currentView !== "map") return;
   if (document.body.classList.contains("choosing-campus")) return;   // the address is #campus
+  if (onItsWay === loading) return;       // the address already names the program that is loading
   const code = selected && nodesById[selected] ? selected : null;
   const target = hashFor(currentPrograms, code);
   if (location.hash !== target) history.replaceState(null, "", target);
@@ -3589,6 +3610,7 @@ function showChosen() {
 // Returns false if they didn't load.
 async function loadPrograms(programs) {
   const ticket = ++loading;
+  onItsWay = ticket;
   el.majorInput.blur();
   let loaded;
   try {
@@ -3607,6 +3629,7 @@ async function loadPrograms(programs) {
   await Promise.all([typeof loadGe === "function" ? loadGe() : null,
                      typeof loadPastGrades === "function" ? loadPastGrades() : null]);
   if (ticket !== loading) return false;     // another program was picked meanwhile
+  onItsWay = 0;
   giveSlotsPrograms();     // plan-requirements.js
   currentPrograms = programs;
   graph = combine(programs, loaded);
@@ -5646,6 +5669,7 @@ function openCreditBox() {
   creditEl.status.textContent = "";
   fillCreditBox();
   creditEl.box.showModal();
+  if (!creditTable) loadCreditTable().then(function () { if (creditTable) redrawStudent(); });     // app.js, student.js
   // Codes saved before they were matched to the catalog's spelling
   // ("MAT 21A", Davis's MAT 021A) counted for nothing.
   loadTranscriptCodes().then(function () {
@@ -9713,13 +9737,9 @@ let transcriptCodes = null;       // Set of the catalog's course codes
 let transcriptSubjects = null;    // subject codes, longest first
 
 async function loadTranscriptCodes() {
-  if (transcriptCodes) return;
-  try {
-    const index = window.EMBEDDED ? window.EMBEDDED.courseIndex : await (await fetch(dataUrl("course-index.json"))).json();
-    transcriptCodes = new Set(Object.keys(index || {}));
-  } catch (error) {
-    transcriptCodes = new Set();
-  }
+  if (transcriptCodes && transcriptCodes.size) return;     // (empty: it didn't load, so try again)
+  await loadCourseIndex();                                 // search.js
+  transcriptCodes = new Set(Object.keys(courseIndex || {}));
   const subjects = new Set();
   transcriptCodes.forEach(code => subjects.add(code.slice(0, code.lastIndexOf(" "))));
   transcriptSubjects = Array.from(subjects).filter(Boolean).sort((a, b) => b.length - a.length);
@@ -10371,7 +10391,8 @@ function loadColleges() {
   if (!collegeNames) {
     collegeNames = window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.colleges || [])
-      : fetch("data/community_colleges.json").then(r => r.ok ? r.json() : []).catch(() => []);
+      : fetch("data/community_colleges.json").then(r => r.ok ? r.json() : [])
+          .catch(() => { collegeNames = null; return []; });         // it didn't load: the next look tries again
   }
   return collegeNames;
 }
@@ -10611,7 +10632,8 @@ function loadGe() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.ge || null)
-      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null).catch(() => null))
+      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null)
+          .catch(() => { geData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
         return data;
@@ -10886,7 +10908,10 @@ function geChoiceList(codes, attribute) {
 // The panel for a GE slot (showElectiveSlot calls this for "ge." keys).
 function geSlotHtml(slot) {
   const system = geReady() && geSystem();
-  if (!system) return '<p class="note">The GE course list is still loading.</p>';
+  if (!system) {
+    loadGe();
+    return '<p class="note">The GE course list hasn\'t loaded yet. Open this slot again in a moment.</p>';
+  }
   const keys = geSlotKeys(slot.key);
   return "<p>Choose a course that counts for " + escapeHtml(keys.map(k => geShortName(system, k)).join(" and ")) + ":</p>" +
          geChoiceList(geChoices(keys, system), "data-plan-fill");
@@ -11063,7 +11088,8 @@ function loadPastGrades() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.pastGrades || null)
-      : fetch(dataUrl("past-grades.json")).then(r => r.ok ? r.json() : null).catch(() => null))
+      : fetch(dataUrl("past-grades.json")).then(r => r.ok ? r.json() : null)
+          .catch(() => { pastGradesData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
         fillAboutPastGrades(data);
@@ -11554,7 +11580,8 @@ let requirementIndex = null;      // { campus, promise } for data/<campus>/requi
 function loadRequirementIndex() {
   if (window.EMBEDDED) return Promise.resolve(null);
   if (!requirementIndex || requirementIndex.campus !== CAMPUS) {
-    requirementIndex = { campus: CAMPUS, promise: fetch(dataUrl("requirements.json")).then(r => r.json()).catch(() => null) };
+    requirementIndex = { campus: CAMPUS, promise: fetch(dataUrl("requirements.json")).then(r => r.json())
+      .catch(() => { requirementIndex = null; return null; }) };     // it didn't load: the next look tries again
   }
   return requirementIndex.promise;
 }
@@ -11768,7 +11795,10 @@ let campusTable = null;           // a promise of data/campuses.json
 
 function loadCampusTable() {
   if (window.EMBEDDED) return Promise.resolve(null);
-  if (!campusTable) campusTable = fetch("data/campuses.json").then(r => r.json()).catch(() => null);
+  if (!campusTable) {
+    campusTable = fetch("data/campuses.json").then(r => r.json())
+      .catch(() => { campusTable = null; return null; });            // it didn't load: the next look tries again
+  }
   return campusTable;
 }
 
@@ -11907,7 +11937,11 @@ function fillAcross() {
     box.dataset.filled = "yes";
     loadCampusTable().then(function (table) {
       const body = box.querySelector(".across-body");
-      if (!table) { body.innerHTML = '<p class="note">The comparison didn\'t load.</p>'; return; }
+      if (!table) {
+        body.innerHTML = '<p class="note">The comparison didn\'t load. Close this and open it again to retry.</p>';
+        delete box.dataset.filled;
+        return;
+      }
       body.innerHTML = currentPrograms.map(function (program) {
         const parts = nameParts(program.name);
         const matches = matchAcross(table, parts.words, { kind: program.kind, degree: parts.degree });
@@ -12228,7 +12262,10 @@ function startSkeleton() {
   layout.setAttribute("aria-busy", "true");
   clearTimeout(skeletonTimer);
   skeletonTimer = setTimeout(function () {
-    if (layout.querySelector(".skeleton-clip")) return;
+    // One from the load before may still be sliding off: it makes way for this one.
+    const before = layout.querySelector(".skeleton-clip");
+    if (before && !before.querySelector(".handing-off")) return;
+    if (before) before.remove();
     const rows = [5, 4, 5, 3].map(function (n) {
       return '<div class="skeleton-row"><span class="skeleton-label"></span>' + '<span class="skeleton-box"></span>'.repeat(n) + "</div>";
     }).join("");
@@ -12246,6 +12283,7 @@ function endSkeleton() {
   const clip = layout.querySelector(".skeleton-clip");
   if (!clip) return;
   const sheet = clip.querySelector(".skeleton");
+  if (sheet.classList.contains("handing-off")) return;     // already sliding off, from the load before
   if (lessMotion() || !sheet.animate) {
     clip.remove();
     return;
