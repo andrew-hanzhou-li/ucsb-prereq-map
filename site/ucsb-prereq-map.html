@@ -3213,14 +3213,30 @@ async function start() {
 
 // The AP chart, for the Credit box. Without it the site still works; only
 // AP credit can't be entered. Opening the box tries again (credit.js).
+// Two askers at once share one download, so a late failure can't undo it.
+let chartOnItsWay = null;
+
 async function loadCreditTable() {
   if (creditTable || !campusDetails().apChart) return;
+  if (!chartOnItsWay) {
+    chartOnItsWay = window.EMBEDDED ? Promise.resolve(window.EMBEDDED.credit)
+                                    : fetch(dataUrl("credit.json")).then(r => r.json());
+  }
   try {
-    creditTable = window.EMBEDDED ? window.EMBEDDED.credit : await (await fetch(dataUrl("credit.json"))).json();
+    creditTable = await chartOnItsWay;
     moveRenamedExams();      // student.js
   } catch (error) {
-    creditTable = null;
+    chartOnItsWay = null;
   }
+}
+
+// A file only some campuses have: null where there is none. Any other
+// trouble is an error, so whoever asked can ask again later.
+async function fetchIfThere(url) {
+  const response = await fetch(url);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(url + ": " + response.status);
+  return response.json();
 }
 
 // The words on the page that name the campus, its catalog and what a
@@ -10391,7 +10407,7 @@ function loadColleges() {
   if (!collegeNames) {
     collegeNames = window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.colleges || [])
-      : fetch("data/community_colleges.json").then(r => r.ok ? r.json() : [])
+      : fetchIfThere("data/community_colleges.json").then(names => names || [])      // app.js
           .catch(() => { collegeNames = null; return []; });         // it didn't load: the next look tries again
   }
   return collegeNames;
@@ -10632,7 +10648,7 @@ function loadGe() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.ge || null)
-      : fetch(dataUrl("ge.json")).then(r => r.ok ? r.json() : null)
+      : fetchIfThere(dataUrl("ge.json"))      // app.js
           .catch(() => { geData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
@@ -11088,7 +11104,7 @@ function loadPastGrades() {
     const entry = { campus: CAMPUS, data: null };
     entry.promise = (window.EMBEDDED
       ? Promise.resolve(window.EMBEDDED.pastGrades || null)
-      : fetch(dataUrl("past-grades.json")).then(r => r.ok ? r.json() : null)
+      : fetchIfThere(dataUrl("past-grades.json"))      // app.js
           .catch(() => { pastGradesData = null; return null; }))     // it didn't load: the next program tries again
       .then(data => {
         entry.data = data;
