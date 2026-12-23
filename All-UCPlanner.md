@@ -27,7 +27,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
 Open work:
-- **UI review 2026-12-08:** A1-A17 and B1-B9 done; section 8m. The `campuses` test flake is fixed.
+- **UI review 2026-12-08:** A1-A17 and B1-B9 done; section 8m. The `campuses` and `about` tests failed at random until 2026-12-23: they read the page before another campus had finished reloading. `open_page()` in `tests/test_site.py` now waits for it.
 - **Review list 2026-12-05:** done and not done, with reasons: `docs/PLAN-all-uc.md`, "Changes from the review list".
 
 ## 3. Standing rules (from Andrew; binding)

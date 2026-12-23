@@ -193,6 +193,21 @@ def new_page(browser, **options):
     return page
 
 
+def open_page(page, address):
+    """Go to an address ("#ucd/" or "#ucd/plan/<program>") and wait until the
+    page shows it. Another campus reloads the page. Until the reload is done,
+    the old campus is still there and looks ready, or the site's names don't
+    exist yet. So ask the page which campus, view and program it has loaded."""
+    page.goto(SITE + address)
+    campus, _, place = address.split("#")[1].partition("/")
+    view, _, program = place.partition("/")
+    page.wait_for_function("""([campus, view, program]) =>
+        typeof CAMPUS !== 'undefined' && CAMPUS === campus && typeof currentPrograms !== 'undefined' &&
+        !document.body.classList.contains('choosing-campus') && document.body.dataset.view === view &&
+        currentPrograms.map(p => stem(p.file)).join('+') === program""",
+                           arg=[campus, view or "home", program], timeout=20000)
+
+
 # Run in the page: courses whose required prerequisite is in a later step.
 STEP_ORDER = """() => {
     const wrong = [];
@@ -348,7 +363,7 @@ def check_campuses(p):
     check("campus: picking another campus in the list opens it directly",
           page.evaluate("location.hash") == "#ucd/" and not page.is_visible("#campus-screen") and
           "UC Davis" in page.inner_text("#campus-name"))
-    page.goto(SITE + "#ucsb/")
+    open_page(page, "#ucsb/")
     page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
 
     # The campus screen over an open course: Esc and a slow load leave its address alone.
@@ -364,7 +379,7 @@ def check_campuses(p):
     page.wait_for_function("typeof selected !== 'undefined' && selected === 'ECON 10A'", timeout=15000)
     check("campus: Back from the campus screen returns to the course",
           not page.is_visible("#campus-screen") and page.evaluate("location.hash") == "#ucsb/economics-ba/ECON+10A")
-    page.goto(SITE + "#ucsb/")
+    open_page(page, "#ucsb/")
     page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
     # Make one map's download take 1.5 seconds, then leave for #campus before it arrives.
     page.evaluate("""() => { const realFetch = window.fetch;
@@ -407,6 +422,7 @@ def check_campuses(p):
         route.fulfill(body=text, content_type="application/javascript")
     page.route("**/campus.js", merced_not_ready)
     page.evaluate("location.hash = '#ucm/'")
+    page.wait_for_function("typeof CAMPUS !== 'undefined' && CAMPUS === 'ucm'", timeout=15000)     # reloaded
     page.wait_for_timeout(1500)
     check("campus: a campus that isn't ready shows the campus screen with a note",
           page.is_visible("#campus-screen") and "Merced" in page.inner_text("#campus-note"))
@@ -461,7 +477,7 @@ def check_campuses(p):
     ucsd.goto(SITE + "?preview#campus")
     ucsd.wait_for_timeout(400)
     check("campus: with ?preview, a coming-next campus with data can be picked", ucsd.evaluate(probe) is True)
-    ucsd.goto(SITE + "#ucsd/")
+    open_page(ucsd, "#ucsd/")
     ucsd.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=15000)
     check("ucsd: the front page lists majors and department maps",
           "department course maps" in ucsd.inner_text("#browse-count") and
@@ -475,7 +491,7 @@ def check_campuses(p):
           ucsd.locator('#panel-body a[href="https://catalog.ucsd.edu/courses/CSE.html#cse100"]').count() == 1)
     check("ucsd: CSE 100 needs CSE 12 (an arrow on the map)",
           ucsd.evaluate("graph.edges.some(e => e.from === 'CSE 12' && e.to === 'CSE 100')"))
-    ucsd.goto(SITE + "#ucsd/plan/mathematics")
+    open_page(ucsd, "#ucsd/plan/mathematics")
     ucsd.wait_for_function("currentView === 'plan'", timeout=15000)
     ucsd.click('[data-plan-add="MATH 20A"]')
     check("ucsd: a course can be added to a plan", ucsd.evaluate("plan.placed['MATH 20A']") is not None)
@@ -546,7 +562,7 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
                            timeout=15000)
     check("ucsd: the Computer Science major map needs CSE 12, CSE 100 and MATH 20A",
           ucsd.evaluate("['CSE 12', 'CSE 100', 'MATH 20A'].every(c => nodesById[c] && nodesById[c].in_major)"))
-    ucsd.goto(SITE + "#ucsd/plan/computer-science-bs")
+    open_page(ucsd, "#ucsd/plan/computer-science-bs")
     ucsd.wait_for_function("currentView === 'plan'", timeout=15000)
     ucsd.wait_for_timeout(300)
     ucsd.evaluate("autoFill(true)")
@@ -559,7 +575,7 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
     # restricted electives, two of them labs. Two labs fill the lab group but
     # not three of the five.
     ucsd.evaluate("localStorage.removeItem('prereq.ucsd.plan')")
-    ucsd.goto(SITE + "#ucsd/plan/marine-biology-bs")
+    open_page(ucsd, "#ucsd/plan/marine-biology-bs")
     ucsd.wait_for_function("currentView === 'plan' && graph.major.id === 'UCSD-MAJOR-marine-biology-bs'", timeout=15000)
     ucsd.wait_for_timeout(300)
     ucsd.evaluate("placeCourse('SIO 101'); placeCourse('SIO 131'); planChanged()")
@@ -577,7 +593,7 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
     # ...unless the catalog lets a course count twice: Healthy Aging's
     # practicum "may overlap with HDS Field Research" (HDS 191).
     ucsd.evaluate("localStorage.removeItem('prereq.ucsd.plan')")
-    ucsd.goto(SITE + "#ucsd/plan/human-developmental-sciences-bs-healthy-aging")
+    open_page(ucsd, "#ucsd/plan/human-developmental-sciences-bs-healthy-aging")
     ucsd.wait_for_function("currentView === 'plan' && graph.major.id === 'UCSD-MAJOR-human-developmental-sciences-bs-healthy-aging'",
                            timeout=15000)
     ucsd.wait_for_timeout(300)
@@ -587,13 +603,13 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
     check("ucsd: a course the catalog lets count twice counts in both places", shared == [1], shared)
     # UCSB plans that Auto-fill used to leave short or flood.
     ucsd.evaluate("localStorage.removeItem('prereq.ucsb.plan')")
-    ucsd.goto(SITE + "#ucsb/plan/anthropology-ba-archaeology-emphasis")
+    open_page(ucsd, "#ucsb/plan/anthropology-ba-archaeology-emphasis")
     ucsd.wait_for_function("currentView === 'plan' && graph.major.id.startsWith('BAANTH')", timeout=15000)
     ucsd.wait_for_timeout(300)
     ucsd.evaluate("plan.placed = {}; plan.electives = []; autoFill(true)")
     anth = ucsd.evaluate("[Object.keys(plan.placed).length, graph.major.sections.every((s, i) => { const p = progress(s.requirement, 's' + i); return p.have >= p.need; })]")
     check("ucsb: Auto-fill takes five courses from Anthropology's list, not all 84", anth[0] < 40 and anth[1], anth)
-    ucsd.goto(SITE + "#ucsb/plan/music-bm-cello-emphasis")
+    open_page(ucsd, "#ucsb/plan/music-bm-cello-emphasis")
     ucsd.wait_for_function("currentView === 'plan' && graph.major.name.includes('Cello')", timeout=15000)
     ucsd.wait_for_timeout(300)
     ucsd.evaluate("plan.placed = {}; plan.electives = []; autoFill(true)")
@@ -614,7 +630,7 @@ fall quarter 2018
 ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
 07/19/2018 Removal of 18S I Grade
 """
-    ucsd.goto(SITE + "?preview#ucla/plan/computer-science-bs")
+    open_page(ucsd, "?preview#ucla/plan/computer-science-bs")
     ucsd.wait_for_function("typeof creditTable !== 'undefined' && creditTable && currentView === 'plan'", timeout=20000)
     got = ucsd.evaluate("t => parseTranscript(t).map(r => [r.code, r.grade, r.use, r.term ? r.term.quarter + ' ' + r.term.year : null])", ucla_text)
     check("ucla: the transcript is read, both columns, with the Incomplete replaced by its later grade",
@@ -625,7 +641,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
 
     # A list's limit: Psychology's core is five courses, only one of 127A-C.
-    ucsd.goto(SITE + "?preview#ucla/plan/psychology-ba")
+    open_page(ucsd, "?preview#ucla/plan/psychology-ba")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     ucsd.wait_for_timeout(300)
     got = ucsd.evaluate("""() => {
@@ -645,7 +661,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     # Progress of the requirement called `label` in a UCLA major, with these
     # courses planned (and these units chosen for variable-unit courses).
     def ucla_progress(major, label, courses, units=None):
-        ucsd.goto(SITE + "?preview#ucla/plan/" + major)
+        open_page(ucsd, "?preview#ucla/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
         return ucsd.evaluate("""([label, courses, units]) => {
@@ -685,14 +701,14 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     ucsd.evaluate("localStorage.removeItem('prereq.ucla.plan')")
 
     # UC Berkeley: semesters, its majors' choices, and its renumbered courses.
-    ucsd.goto(SITE + "#ucb/plan/computer-science-ba")
+    open_page(ucsd, "#ucb/plan/computer-science-ba")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id", timeout=20000)
     ucsd.wait_for_timeout(300)
     check("ucb: Berkeley opens without ?preview and plans in semesters (Fall, Spring, Summer)",
           ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Spring,Summer" and ucsd.evaluate("TERM_WORD") == "semester")
 
     def ucb_progress(major, label, courses):
-        ucsd.goto(SITE + "#ucb/plan/" + major)
+        open_page(ucsd, "#ucb/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
         return ucsd.evaluate("""([label, courses]) => {
@@ -719,7 +735,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucb_progress("nuclear-engineering-bs", "Core", core + ["NUCENG 120", "NUCENG 124", "NUCENG 130", "NUCENG 155", "NUCENG 161"])
     check("ucb: Nuclear Engineering's core counts as core, beside its NUCENG electives", got == [5, 5], got)
     # Renumbered courses: a requisite that names MATH 1A is met by MATH 51.
-    ucsd.goto(SITE + "#ucb/plan/astrophysics-ba")
+    open_page(ucsd, "#ucb/plan/astrophysics-ba")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('astrophysics-ba')", timeout=20000)
     ucsd.wait_for_timeout(300)
     got = ucsd.evaluate("""() => { plan.placed = {'MATH 51': '1-F', 'MATH 52': '1-S', 'PHYSICS 7A': '1-F', 'PHYSICS 7B': '1-S', 'ASTRON 7A': '2-F'}; plan.electives = [];
@@ -728,7 +744,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     ucsd.evaluate("localStorage.removeItem('prereq.ucb.plan')")
 
     # UC Davis: quarters, choices over groups, unit minimums, variable units.
-    ucsd.goto(SITE + "#ucd/plan/computer-science-bs")
+    open_page(ucsd, "#ucd/plan/computer-science-bs")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id", timeout=20000)
     ucsd.wait_for_timeout(300)
     check("ucd: Davis opens without ?preview and plans in quarters",
@@ -736,7 +752,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
           "UC Davis General Catalog" in ucsd.inner_text("#footer-catalog"))
 
     def ucd_progress(major, label, courses, units=None):
-        ucsd.goto(SITE + "#ucd/plan/" + major)
+        open_page(ucsd, "#ucd/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
         return ucsd.evaluate("""([label, courses, units]) => {
@@ -768,7 +784,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = [ucd_progress("environmental-science-management-bs", "Internship", ["ESM 092"]),
            ucd_progress("environmental-science-management-bs", "Internship", ["ESM 092"], {"ESM 092": 3})]
     check("ucd: a 3-unit internship counts the units the student plans", got == [[1, 3], [3, 3]], got)
-    ucsd.goto(SITE + "#ucd/plan/environmental-science-management-bs")
+    open_page(ucsd, "#ucd/plan/environmental-science-management-bs")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('environmental-science')", timeout=20000)
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.units = {}; plan.auto = {}; autoFill(true);
         const s = graph.major.sections.findIndex(s => s.name === 'Core Subject Matter');
@@ -776,7 +792,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         return [p.have, p.need]; }""")
     check("ucd: Auto-fill plans the internship's units, and completes the core", got[0] == got[1], got)
     # "( ECS 034 or 036C )": a bare number in a requisite.
-    ucsd.goto(SITE + "#ucd/plan/computer-science-bs")
+    open_page(ucsd, "#ucd/plan/computer-science-bs")
     ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && location.hash.includes('computer-science-bs')", timeout=20000)
     ucsd.wait_for_timeout(300)
     got = ucsd.evaluate("""() => { plan.placed = {'ECS 020': '1-F', 'ECS 050': '1-W', 'ECS 036C': '1-S', 'ECS 140A': '2-F'}; plan.electives = [];
@@ -788,7 +804,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     # share courses with the major, "one course in each" subfield, and a
     # requisite of four parts.
     def ucsc_open(major):
-        ucsd.goto(SITE + "#ucsc/plan/" + major)
+        open_page(ucsd, "#ucsc/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
 
@@ -838,7 +854,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     # UC Riverside: a catalog that is one PDF (each course links to its
     # page), zero-padded codes, honors lecture-and-lab pairs, and twins.
     def ucr_open(major):
-        ucsd.goto(SITE + "#ucr/plan/" + major)
+        open_page(ucsd, "#ucr/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
 
@@ -903,7 +919,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     # taken together, honors courses numbered H32, and lists that hold a
     # choice of series.
     def uci_open(major):
-        ucsd.goto(SITE + "#uci/plan/" + major)
+        open_page(ucsd, "#uci/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
 
@@ -945,7 +961,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     # zero-padded codes, and "Prerequisite Courses with Concurrent Option"
     # (before or in the same semester).
     def ucm_open(major):
-        ucsd.goto(SITE + "#ucm/plan/" + major)
+        open_page(ucsd, "#ucm/plan/" + major)
         ucsd.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && graph.major.id && location.hash.includes(%r)" % major, timeout=20000)
         ucsd.wait_for_timeout(300)
 
@@ -1131,7 +1147,7 @@ def check_about(p):
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     details = None
     for campus in ["ucsb", "ucsd", "ucla", "ucb", "ucd", "ucsc", "ucr", "uci", "ucm"]:
-        page.goto(SITE + "#" + campus + "/")
+        open_page(page, "#" + campus + "/")
         page.wait_for_function("typeof CAMPUS_DETAILS !== 'undefined' && !document.body.classList.contains('choosing-campus')",
                                timeout=15000)
         page.click("#about-button")
@@ -1152,12 +1168,12 @@ def check_about(p):
         if campus != "ucsb":
             check("about %s: no UCSB words" % campus, "GOLD" not in text and "UCSB" not in text, text)
         page.keyboard.press("Escape")
-    page.goto(SITE + "#ucb/")
+    open_page(page, "#ucb/")
     page.wait_for_function("!document.body.classList.contains('choosing-campus')", timeout=15000)
     page.click("#about-button")
     check("about ucb: calls the campus Berkeley, not UCB", "Choose a Berkeley major" in page.inner_text("#about"))
     page.keyboard.press("Escape")
-    page.goto(SITE + "#ucsc/")
+    open_page(page, "#ucsc/")
     page.wait_for_function("!document.body.classList.contains('choosing-campus')", timeout=15000)
     page.click("#about-button")
     check("about ucsc: says credits", "credit limit" in page.inner_text("#about"))
