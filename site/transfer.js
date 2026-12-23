@@ -208,6 +208,7 @@ function clearCollege() {
 }
 
 if (transferEl.area) {
+  transferEl.area.addEventListener("keydown", enterSends);      // search.js
   transferEl.area.addEventListener("submit", function (event) {
     if (event.target.id !== "college-form") return;
     event.preventDefault();

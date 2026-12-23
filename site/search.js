@@ -15,6 +15,18 @@
     - no match: "No match for 'xyz'. Did you mean …?"
 */
 
+// The two boxes that still use a <datalist> (compare with a program, your
+// college): Safari keeps Enter for its own list, and the form is never sent.
+// So once the text is one of the suggestions, Enter presses the form's button.
+function enterSends(event) {
+  const input = event.target;
+  if (event.key !== "Enter" || !input.list) return;
+  const typed = input.value.trim().toLowerCase();
+  if (!Array.from(input.list.options).some(o => o.value.toLowerCase() === typed)) return;
+  event.preventDefault();
+  input.form.querySelector("button[type=submit]").click();
+}
+
 // Nicknames: a word someone might type -> what it stands for. Program
 // names use the words; course codes use the subject codes.
 const PROGRAM_NICKNAMES = {

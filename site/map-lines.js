@@ -112,6 +112,20 @@ function updateOffscreen() {
   }
   // On phones, keep the bottom bar above the course sheet when it's open.
   el.offDown.style.bottom = (view.coveredBelow + 10) + "px";
+  el.offUp.style.top = "";
+  keepOffFocus(el.offUp, "top");
+  keepOffFocus(el.offDown, "bottom");
+}
+
+// A bar must not cover the course it's about. Pointing at a course near the
+// edge would put the bar under the pointer, and the click would miss the course.
+function keepOffFocus(bar, edge) {
+  const box = boxFor(focus.code);
+  if (!box || bar.hidden) return;
+  const b = bar.getBoundingClientRect(), r = box.getBoundingClientRect();
+  if (r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) return;
+  const past = (edge === "top" ? r.bottom - b.top : b.bottom - r.top) + 8;
+  bar.style[edge] = parseFloat(getComputedStyle(bar)[edge]) + past + "px";
 }
 
 // "ANTH 105BW, ANTH 106, ANTH 120MJ and 10 more", nearest first.

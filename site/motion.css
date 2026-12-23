@@ -76,7 +76,8 @@ input.switch.moved:not(:checked)::before { animation: switch-off 260ms cubic-bez
   transition: transform 300ms ease-out;     /* letting go: it drains back */
 }
 .hold-button.holding .hold-fill { transform: scaleX(1); transition: transform 1200ms linear; }
-.hold-label { position: relative; }
+/* (The words change under a press. Safari drops the click if the press began on them, so it begins on the button.) */
+.hold-label { position: relative; pointer-events: none; }
 
 /* ------------------------------------------------- 4. View pill */
 .views { position: relative; }

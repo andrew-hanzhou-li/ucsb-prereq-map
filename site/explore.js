@@ -555,6 +555,7 @@ function fillExplore() {
   if (focus) focus.addEventListener("click", function () { el.majorInput.focus(); });
   const form = document.getElementById("compare-form");
   if (form) {
+    form.addEventListener("keydown", enterSends);      // search.js
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const name = document.getElementById("compare-input").value;

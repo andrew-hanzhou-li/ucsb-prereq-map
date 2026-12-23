@@ -1104,7 +1104,7 @@ def check_ap_charts(p):
              ("ucsc", "computer-science-b-s", "MATH 19A"), ("ucr", "computer-science-b-s", "MATH 009C"),
              ("uci", "computer-science-b-s", "MATH 2A"), ("ucm", "computer-science-and-engineering-b-s", "MATH 021")]
     for campus, stem, code in cases:
-        page.goto(SITE + "#" + campus + "/" + stem)
+        open_page(page, "#" + campus + "/" + stem)
         page.wait_for_function("document.querySelectorAll('.box').length > 0", timeout=20000)
         page.wait_for_function("creditTable !== null", timeout=10000)
         exam = page.evaluate("creditTable.ap.map(e => e.name).find(n => /Calculus BC$/.test(n))")
@@ -1124,7 +1124,7 @@ def check_substitutes(p):
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     for campus, stem, code in [("ucd", "geology-bs", "GEL 060"), ("ucr", "sociology-b-a", "SOC 003"),
                                ("ucm", "aerospace-engineering-b-s", "AE 001")]:
-        page.goto(SITE + "#" + campus + "/plan/" + stem)
+        open_page(page, "#" + campus + "/plan/" + stem)
         page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
         page.evaluate("plan.placed = {}; plan.electives = []; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true);")
         check("substitutes %s: Auto-fill holds a place for %s" % (campus, code),
@@ -1471,6 +1471,28 @@ def part_map_and_plan(p):
     page.wait_for_timeout(400)
     check("...nor does scrolling with the mouse over other courses", page.evaluate("focus.code") == "ECE 10A")
     page.keyboard.press("Escape")
+
+    # Near the map's edge, the line naming the linked courses further up or
+    # down stays off the course it's about, so a click still reaches the course.
+    open_major(page, SITE, "computer-engineering-bs", "BSCMPEN")
+    page.evaluate("el.map.scrollTop = 580")
+    page.wait_for_timeout(300)
+    on_screen = page.evaluate("""() => { const m = el.map.getBoundingClientRect(), bottom = Math.min(innerHeight, m.bottom);
+        return [...document.querySelectorAll('.box[data-code]')].map(b => [b.dataset.code, b.getBoundingClientRect()])
+          .map(([c, r]) => [c, r.left + r.width / 2, r.top + r.height / 2]).filter(([c, x, y]) => y > m.top + 4 && y < bottom - 4); }""")
+    covered, lines = [], 0
+    for code, x, y in on_screen:
+        page.mouse.move(700, 20)
+        page.wait_for_function("!focus", timeout=10000)
+        page.mouse.move(x, y)
+        page.wait_for_function("code => focus && focus.code === code", arg=code, timeout=10000)
+        page.wait_for_timeout(60)
+        lines += page.locator(".offscreen:visible").count()
+        if page.evaluate("([x, y]) => { const b = document.elementFromPoint(x, y).closest('.box'); return b && b.dataset.code; }", [x, y]) != code:
+            covered.append(code)
+    check("no line covers the course that's pointed at", len(on_screen) > 10 and lines > 5 and covered == [], (len(on_screen), lines, covered))
+    page.mouse.move(700, 20)
+    page.wait_for_timeout(300)
 
     # Linked courses off screen (Anthropology: ANTH 2 unlocks courses far down the elective list)
     open_major(page, SITE, "anthropology-ba", "BAANTH")
@@ -2334,7 +2356,7 @@ AUTO_FILL = "plan.placed = {}; plan.electives = []; plan.auto = {}; taken.clear(
 
 
 def open_filled_plan(page, campus, stem):
-    page.goto(SITE + "#" + campus + "/plan/" + stem)
+    open_page(page, "#" + campus + "/plan/" + stem)
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     page.evaluate(AUTO_FILL)
     page.wait_for_timeout(300)
@@ -2460,12 +2482,23 @@ def check_explore(p):
     page.wait_for_selector("#compare-result p", timeout=10000)
     result = page.inner_text("#compare-result")
     check("explore: a switch counts what carries over", "of your courses count toward it" in result, result)
+    # Safari's suggestion list keeps Enter, so all the page gets is the key going down.
+    enter = "id => document.getElementById(id).dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}))"
+    page.evaluate("document.getElementById('compare-result').innerHTML = ''")
+    page.evaluate(enter, "compare-input")
+    page.wait_for_timeout(300)
+    check("explore: Enter compares in Safari too", "of your courses count toward it" in page.inner_text("#compare-result"))
+    page.evaluate("document.getElementById('compare-result').innerHTML = ''")
+    page.fill("#compare-input", name[:5])
+    left_alone = page.evaluate(enter, "compare-input")
+    check("explore: with half a name typed, Enter is left to the browser's list",
+          left_alone and page.inner_text("#compare-result") == "")
     page.evaluate("showPlanSummary()")
     check("explore: an opened section stays open when the panel is drawn again",
           page.evaluate("document.getElementById('explore-compare').open && !document.getElementById('explore-next').open"),
           page.evaluate("[document.getElementById('explore-compare').open, document.getElementById('explore-next').open, [...openFolds]]"))
 
-    page.goto(SITE + "#ucla/plan/computer-science-bs")
+    open_page(page, "#ucla/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     page.evaluate(AUTO_FILL)
     check("explore: UCLA (no minors here) offers a second major", page.inner_text("#explore-add h3") == "Add a second major")
@@ -2619,7 +2652,7 @@ def check_transfer(p):
     page.close()
 
     page = new_page(browser, viewport={"width": 1400, "height": 900})
-    page.goto(SITE + "#ucb/transfer/computer-science-ba")
+    open_page(page, "#ucb/transfer/computer-science-ba")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'transfer'", timeout=20000)
     check("transfer: Berkeley (semesters) opens, and isn't a TAG campus",
           "does not take part in the Transfer Admission Guarantee" in page.inner_text("#transfer-area"))
@@ -2717,7 +2750,7 @@ def check_ge(p):
     check("ge: the Auto-fill button reports what it did", "Auto-fill placed" in page.inner_text("#plan-message") and
           "general education slots" in page.inner_text("#plan-message"), page.inner_text("#plan-message"))
 
-    page.goto(SITE + "#ucla/plan/economics-ba")
+    open_page(page, "#ucla/plan/economics-ba")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geData && geData.campus === 'ucla'", timeout=20000)
     page.evaluate("geData.promise")
     check("ge: a campus without GE data shows no GE fold", not page.locator("details.req-section[data-area=ge]").count()
@@ -2728,7 +2761,7 @@ def check_ge(p):
                                         ("ucd", "computer-science-bs", "ucd-ge", "ge.SS+DD")]:
         other = new_page(browser, viewport={"width": 1400, "height": 900})
         other.on("pageerror", lambda e: errors.append(str(e)))
-        other.goto(SITE + "#%s/plan/%s" % (campus, stem))
+        open_page(other, "#%s/plan/%s" % (campus, stem))
         other.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geReady()", timeout=20000)
         got = other.evaluate("""() => { plan = emptyPlan(); autoFill(true); const p = geProgress(geSystem());
           return { system: geSystem().id, short: Object.keys(p).filter(k => p[k].have < p[k].need),
@@ -3087,7 +3120,7 @@ window.SpeechRecognition = class {
 
 def open_empty_plan(page, campus, stem):
     page.goto("about:blank")
-    page.goto(SITE + "#" + campus + "/plan/" + stem)
+    open_page(page, "#" + campus + "/plan/" + stem)
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && creditTable !== null", timeout=20000)
     page.evaluate("""() => { plan = emptyPlan(); taken.clear(); saveTaken(); credit = { ap: {}, transfer: [] }; saveCredit();
                              creditChanged(); planChanged(); }""")
@@ -3722,7 +3755,7 @@ def check_plans_bad_quarters(page):
     plan, doesn't break the program's page, and a plan broken by one recovers."""
     def open_link(campus, plan):
         page.goto("about:blank")
-        page.goto(SITE + "#" + campus)
+        open_page(page, "#" + campus)
         page.wait_for_function("typeof majors !== 'undefined' && majors.length > 0", timeout=20000)
         page.evaluate("localStorage.clear()")
         packed = base64.b64encode(plan.encode()).decode().replace("+", "-").replace("/", "_").rstrip("=")
@@ -3733,7 +3766,7 @@ def check_plans_bad_quarters(page):
     def reopen(campus, view):
         """The program's page as a later visit gets it: [courses, chips in the grid, or boxes on the map]."""
         page.goto("about:blank")
-        page.goto(SITE + "#" + campus + "/" + view + "economics-ba")
+        open_page(page, "#" + campus + "/" + view + "economics-ba")
         page.wait_for_function("graph && !el.views.hidden", timeout=20000)
         return page.evaluate("[plan.placed, document.querySelectorAll(currentView === 'plan' ? '#plan-grid .chip' : '#stage .box').length > 0]")
 
@@ -3823,7 +3856,7 @@ def check_plans_links(page):
     isn't on screen, and one that can't be read says so."""
     open_empty_plan(page, "ucla", "economics-ba")
     page.evaluate("autoFill(true)")
-    page.goto(SITE + "#ucla/plan/sociology-ba")
+    open_page(page, "#ucla/plan/sociology-ba")
     page.wait_for_function("currentPrograms.length === 1 && currentPrograms[0].file === 'sociology-ba.json' && currentView === 'plan'", timeout=20000)
     facts = "Object.keys(plan.placed).sort().map(c => [c, unitsOf(c), courseInfo(c).title])"
     sent, link = page.evaluate(facts), page.evaluate("packPlanShort()")
@@ -4624,6 +4657,9 @@ def check_polish(p):
     page.click("#hold-test")
     check("hold: a quick click does nothing yet, and asks to press again",
           page.evaluate("window.held") == 0 and "Press again" in page.inner_text("#hold-test"))
+    check("hold: a press lands on the button, and not on its words, which change (Safari would drop the click)",
+          page.evaluate("""() => { const r = document.querySelector('#hold-test .hold-label').getBoundingClientRect();
+            return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).id; }""") == "hold-test")
     hb = page.locator("#hold-test").bounding_box()
     page.mouse.move(hb["x"] + 5, hb["y"] + 5)
     page.mouse.down()
