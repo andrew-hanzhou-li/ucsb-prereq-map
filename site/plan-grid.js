@@ -100,8 +100,9 @@ function moveToHtml(current) {
 
 function electiveChipHtml(slot) {
   return '<button type="button" class="chip elective-slot' + (slot.key.startsWith("ge.") ? " ge-slot" : "") + (slot.id === planSelected ? " selected" : "") +
-         '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) + '">' +
-         '<span class="chip-code">' + escapeHtml(slotTitle(slot)) + "</span>" +
+         '" draggable="true" data-plan-show="' + escapeHtml(slot.id) + '" data-plan-drag="' + escapeHtml(slot.id) +
+         '" title="' + escapeHtml(slotTitle(slot)) + '">' +
+         '<span class="chip-code">' + escapeHtml(slotShortTitle(slot)) + "</span>" +
          '<span class="chip-units">' + slotUnits(slot) + "</span></button>";
 }
 

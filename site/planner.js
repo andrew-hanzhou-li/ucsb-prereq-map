@@ -85,6 +85,21 @@ function slotTitle(e) {
   return slotKey(e) ? electiveLabel(slotKey(e)) : slotProgramName(e) + " elective";
 }
 
+/*
+  The same in the plan's narrow cells: "Elective", or a short name that says
+  more ("Area F elective", "Modern Literature"). The full name is one click
+  away in the panel, and in the box that shows while you point at it.
+*/
+function slotShortTitle(e) {
+  if (e.repeat || e.key.startsWith("ge.")) return slotTitle(e);
+  const full = slotTitle(e).replace(/^\(?\w{1,2}[).:]\s+/, "");      // without "(2) " or "b: "
+  const part = /^(Area|Group) \S+/.exec(full);
+  if (part) return part[0] + " elective";
+  // "Three additional courses" and the like name no subject.
+  const isRule = /elective|^(one|two|three|four|five|six|seven|eight|nine|ten|select|plus|additional|other)\b/i.test(full);
+  return isRule || full.length > 28 ? "Elective" : full;
+}
+
 const planEl = {
   area: document.getElementById("plan-area"),
   reqs: document.getElementById("plan-reqs"),

@@ -33,7 +33,10 @@ function mapColumns() {
 /*
   Give every course in the steps a place: { row, column } inside its step.
   Courses that lead to the most others choose first. Each one takes the free
-  place nearest to the column of the course it needs.
+  place nearest to the column of the course it needs. Courses joined to
+  nothing come last and, below a step's first line, start from the right, so
+  the lines from the courses above have a clear way down (phones, with two
+  columns and no lines, just fill up).
 */
 function placeSteps(columns) {
   const steps = [];
@@ -50,12 +53,14 @@ function placeSteps(columns) {
       (followers[b] || 0) - (followers[a] || 0) || roleRank(a) - roleRank(b) || bySortKey(a, b));
     for (const code of order) {
       const wanted = wantedColumn(code, places);
+      const alone = wanted === null && !followers[code];
       let best = null;
       for (let row = 0; row < rows; row++) {
         for (let column = 0; column < columns; column++) {
           if (full.has(row + "," + column)) continue;
           // With no course to sit under, fill the step from its top left.
-          const cost = wanted === null ? row * columns + column : Math.abs(column - wanted) + row * 1.5;
+          const across = alone && row && columns >= 3 ? columns - 1 - column : column;
+          const cost = wanted === null ? row * columns + across : Math.abs(column - wanted) + row * 1.5;
           if (!best || cost < best.cost) best = { row: row, column: column, cost: cost };
         }
       }
