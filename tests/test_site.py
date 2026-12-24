@@ -2961,7 +2961,10 @@ def check_yourself(p):
     page.emulate_media(media="screen")
     page.evaluate("() => { delete plan.placed['ECON 101']; planChanged(); }")
     check("check yourself: gone when a course is taken out, and \"Read them\" with it",
-          area.count() == 0 and page.locator("[data-plan-check]").count() == 0 and "Auto-fill placed" in page.inner_text("#plan-message"))
+          area.count() == 0 and page.locator("[data-plan-check]").count() == 0)
+    message = page.inner_text("#plan-message")
+    check("check yourself: nor does the message still say that every requirement is planned",
+          "Auto-fill placed" in message and "Every requirement" not in message, message)
     page.click("#plan-autofill")
     check("check yourself: back when Auto-fill plans it again", area.count() == 1 and page.locator("[data-plan-check]").count() == 1)
     open_page(page, "#ucsb/plan/theater-minor")
@@ -3001,6 +3004,20 @@ def check_yourself(p):
       return [whole.title, graph.major.programs.map(p => whole.notes.filter(n => n.text.startsWith(p.label + ": ")).map(n => n.page === p.source))]; })""")
     check("check yourself: with two programs, a note goes with its own program's page",
           got[0] == "For each whole program" and all(pages and all(pages) for pages in got[1]), got)
+
+    # A slot gets its course: fewer notes, and the message keeps count.
+    open_empty_plan(page, "uci", "aerospace-engineering-b-s")
+    page.click("#plan-autofill")
+    before = area.locator(".req-note").count()
+    check("check yourself: a name that ends with a period gets no second one", "B.S. It can't check" in area.inner_text() and ".." not in area.locator(".note").first.inner_text(),
+          area.locator(".note").first.inner_text())
+    page.evaluate("""() => { for (const e of plan.electives.filter(e => !isGeSlot(e))) {
+        const node = nodeForKey(slotKey(e)), course = (node.items || []).flatMap(coursesInRequirement).find(c => !inPlanOrDone(c) && nodesById[c]);
+        plan.electives = plan.electives.filter(other => other !== e); plan.placed[course] = e.slot; }
+      planChanged(); }""")
+    after = area.locator(".req-note").count()
+    check("check yourself: the message has the number of notes there are now", 0 < after < before and
+          "There are also %d notes" % after in page.inner_text("#plan-message"), [before, after, page.inner_text("#plan-message")])
 
     # All the requirements are in words: nothing is "planned".
     open_empty_plan(page, "ucd", "history-minor")

@@ -436,12 +436,10 @@ function fillPlan(quiet) {
     const last = parts.pop();
     const text = "Auto-fill placed " + (parts.length ? parts.join(", ") + " and " : "") + last + "." +
         (slots || ge.added ? " Click a slot to choose its course." : "") +
-        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again + finished.words;
-    say(text + finished.toRead);
-    if (finished.notes) {
-      planEl.message.textContent = text;     // (the last sentence again, with its button)
-      offerCheck(finished);
-    }
+        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again;
+    say(text + finished.words + finished.toRead);
+    planEl.message.textContent = text;       // (the end again, with its button)
+    sayFinished(finished);
   }
 }
 

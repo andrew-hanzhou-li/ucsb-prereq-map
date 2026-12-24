@@ -95,7 +95,7 @@ function checkHtml() {
   if (!groups.length) return "";
   return '<details class="req-check"' + (checkOpen ? " open" : "") + "><summary><h3>Check these yourself " +
          '<span class="req-progress">' + howMany(countNotes(groups), "note") + "</span></h3></summary>" +
-         '<p class="note">The plan has a course or an elective slot for everything it can count in ' + escapeHtml(graph.major.name) + "." +
+         '<p class="note">The plan has a course or an elective slot for everything it can count in ' + escapeHtml(graph.major.name.replace(/\.$/, "")) + "." +
          (words.length ? " In " + escapeHtml(words.map(p => p.name).join(" and ")) + " it can't count anything." : "") +
          " It can't check these notes: rules that the catalog gives only in words, and remarks on how Stepwise read the catalog. Read them yourself.</p>" +
          groups.map(group => "<h4>" + escapeHtml(group.title) + "</h4>" +
@@ -125,19 +125,32 @@ function finishedPlan() {
   });
 }
 
-// That last sentence with a button that goes to the notes: on a phone
-// they're far down, and in a small window the requirements are folded away.
-function offerCheck(finished) {
-  checkOpen = true;
-  planEl.message.insertAdjacentHTML("beforeend", '<span class="check-offer" data-program="' + escapeHtml(graph.major.id) + '">' + finished.toRead +
-    ' <button type="button" class="text-button" data-plan-check>' + (finished.notes === 1 ? "Read it" : "Read them") + "</button></span>");
+// The same with a button that goes to the notes: on a phone they're far
+// down, and in a small window the requirements are folded away.
+function finishedHtml(finished) {
+  return escapeHtml(finished.words + finished.toRead) + (!finished.notes ? "" :
+    ' <button type="button" class="text-button" data-plan-check>' + (finished.notes === 1 ? "Read it" : "Read them") + "</button>");
 }
 
-// The message stays when the plan or the program changes. Its offer goes
-// when the list it was about is gone.
-function dropOldOffer(listShown) {
-  const offer = planEl.message.querySelector(".check-offer");
-  if (offer && (!listShown || offer.dataset.program !== graph.major.id)) offer.remove();
+function sayFinished(finished) {
+  checkOpen = true;
+  planEl.message.insertAdjacentHTML("beforeend", '<span class="plan-finished" data-program="' + escapeHtml(graph.major.id) + '" data-notes="' +
+                                    finished.notes + '">' + finishedHtml(finished) + "</span>");
+}
+
+// Auto-fill's message stays when the plan changes. This end of it has to
+// stay true: gone when a course is missing again or another program is
+// open, and with the number of notes there are now.
+function refreshFinished() {
+  const said = planEl.message.querySelector(".plan-finished");
+  if (!said) return;
+  const finished = finishedPlan();
+  if (said.dataset.program !== graph.major.id || !(finished.words || finished.toRead)) {
+    said.remove();
+  } else if (said.dataset.notes !== String(finished.notes)) {
+    said.dataset.notes = finished.notes;
+    said.innerHTML = finishedHtml(finished);
+  }
 }
 
 function showCheck() {

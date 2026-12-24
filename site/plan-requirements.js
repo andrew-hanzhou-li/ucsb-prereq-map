@@ -915,13 +915,12 @@ function drawRequirementAreas() {
     openArea = first ? first.key : areas[0] && areas[0].key;
   }
   // (With nothing left to plan, what's left to read comes first: plan-check.js.)
-  const check = checkHtml();
-  dropOldOffer(check !== "");
-  const html = creditSummaryHtml() + check + areas.map(a =>
+  const html = creditSummaryHtml() + checkHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
     escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
     a.body + (a.key === "ge" ? "" : reportLinkHtml(graph.major.name, a.title)) + "</details>").join("");
   keepFocus(planEl.reqs, function () { planEl.reqs.innerHTML = html; });     // map-panel.js
+  refreshFinished();      // plan-check.js
 }
 
 // Courses from other departments that the requirements need (the same ones
