@@ -2919,7 +2919,7 @@ def check_yourself(p):
     browser = launch(p)
     page = new_page(browser, viewport={"width": 1500, "height": 900})
     open_empty_plan(page, "ucsb", "economics-ba")
-    area = page.locator('[data-area="check"]')
+    area = page.locator('.req-check')
     check("check yourself: not there while a course is missing", area.count() == 0)
     page.click("#plan-autofill")
     notes = area.locator(".req-note").count()
@@ -2928,7 +2928,7 @@ def check_yourself(p):
           "Every requirement is planned." in message and "The catalog also has %d notes that the plan can't check. Read them" % notes in message, message)
     titles = area.locator("h4").all_inner_texts()
     check("check yourself: first of the requirements, open, with its number of notes",
-          page.evaluate("document.querySelector('.req-section').dataset.area") == "check" and area.get_attribute("open") is not None and
+          page.evaluate("document.querySelector('.plan-reqs details').className") == "req-check" and area.get_attribute("open") is not None and
           "%d notes" % notes in area.locator("summary").inner_text() and notes >= 5, area.locator("summary").inner_text())
     check("check yourself: the notes are by section, then the whole program's",
           len(titles) == 4 and titles[0] == "Pre-major" and titles[-1] == "For the whole program" and
@@ -2941,12 +2941,17 @@ def check_yourself(p):
 
     # "Read them" brings the list into view and moves nothing else.
     page.click('details[data-area="s2"] > summary')
+    check("check yourself: opening a requirement leaves the list open, to compare", area.get_attribute("open") is not None and
+          page.locator('details[data-area="s2"][open]').count() == 1)
+    area.locator("summary").click()
+    page.evaluate("planChanged()")
+    check("check yourself: closed, it stays closed when the plan changes", area.count() == 1 and area.get_attribute("open") is None)
     page.evaluate("planEl.reqs.scrollTop = 9999")
     page.click("[data-plan-check]")
-    page.wait_for_function("() => { const a = document.querySelector('[data-area=check] > summary').getBoundingClientRect(), b = planEl.reqs.getBoundingClientRect(); "
+    page.wait_for_function("() => { const a = document.querySelector('.req-check > summary').getBoundingClientRect(), b = planEl.reqs.getBoundingClientRect(); "
                            "return a.top >= b.top && a.top < b.top + 40; }", timeout=5000)
     check("check yourself: \"Read them\" opens the list and has the focus", page.evaluate(
-        "[document.querySelector('[data-area=check]').open, document.activeElement === document.querySelector('[data-area=check] > summary')]") == [True, True])
+        "[document.querySelector('.req-check').open, document.activeElement === document.querySelector('.req-check > summary')]") == [True, True])
     check("check yourself: the page's frame stays where it is",
           page.evaluate("[document.documentElement.scrollTop, document.body.scrollTop, document.querySelector('.mast').getBoundingClientRect().top]") == [0, 0, 0])
     page.emulate_media(media="print")
@@ -2965,16 +2970,16 @@ def check_yourself(p):
       const was = graph;
       const sections = [
         { name: "Tracks", requirement: { type: "choose", count: 1, items: [all("Track A", "A's rule.", "ECON 1"), all("Track B", "B's rule.", "ECON 101"),
-          text("Or pass the exam."), text("Tracks cannot be combined.")] } },
+          text("Or pass the exam."), text("General Guidelines"), text("Tracks cannot be combined.")] } },
         { name: "Honors", optional: true, requirement: all("Honors", "Honors rule.", "ECON 1") },
-        { name: "Rest", requirement: { type: "all", items: [text("Give a recital."), all("Extra", "Extra rule.", "ECON 101", { optional: true }),
+        { name: "Rest", notes: "A section's rule.", requirement: { type: "all", items: [text("Give a recital."), all("Extra", "Extra rule.", "ECON 101", { optional: true }),
           { type: "all", items: [course("ECON 2")], notes: "- ECON 2\\n- ECON 9AA-ZZ" }] } },
       ];
       graph = Object.assign({}, was, { major: Object.assign({}, was.major, { sections: sections, narrative: ["Letter grades **only**."] }) });
       try { return withAllocation(() => [sectionsPlanned(), notesToCheck().map(g => [g.title, g.notes.map(n => n.text)])]); }
       finally { graph = was; } }""")
     check("check yourself: no notes of options not used, optional parts, or more courses to choose", got == [True, [
-        ["Tracks", ["Track A: A's rule.", "Tracks cannot be combined."]], ["Rest", ["Give a recital."]],
+        ["Tracks", ["Track A: A's rule.", "Tracks cannot be combined."]], ["Rest", ["A section's rule.", "Give a recital."]],
         ["For the whole program", ["Letter grades only."]]]], got)
 
     # Two programs: each program's notes, with its own page in the catalog.
@@ -3000,10 +3005,10 @@ def check_yourself(p):
     phone = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
     open_empty_plan(phone, "ucsb", "economics-ba")
     phone.tap("#plan-autofill")
-    sizes = phone.evaluate("[...document.querySelectorAll('#plan-message .text-button, [data-area=check] [data-req-note]')].map(e => e.getBoundingClientRect()).map(r => Math.min(r.width, r.height))")
+    sizes = phone.evaluate("[...document.querySelectorAll('#plan-message .text-button, .req-check [data-req-note]')].map(e => e.getBoundingClientRect()).map(r => Math.min(r.width, r.height))")
     check("check yourself: on a phone, its buttons are 44px", len(sizes) >= 3 and min(sizes) >= 44, sizes)
     phone.tap("[data-plan-check]")
-    phone.wait_for_function("() => { const a = document.querySelector('[data-area=check] > summary').getBoundingClientRect(), b = planEl.area.getBoundingClientRect(); "
+    phone.wait_for_function("() => { const a = document.querySelector('.req-check > summary').getBoundingClientRect(), b = planEl.area.getBoundingClientRect(); "
                             "return a.top >= b.top && a.top < b.top + 60; }", timeout=5000)
     check("check yourself: on a phone, \"Read them\" scrolls to it, and nothing is too wide", phone.evaluate(
         "[document.documentElement.scrollTop, document.body.scrollTop, document.documentElement.scrollWidth <= innerWidth]") == [0, 0, True])

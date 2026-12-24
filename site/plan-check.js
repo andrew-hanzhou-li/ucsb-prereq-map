@@ -37,11 +37,12 @@ function usedInPlan(node, key, list) {
   return p.need > 0 && p.have >= p.need;
 }
 
-// A note without the lines this site adds about more courses and exams:
-// those are choices, nothing to check.
-function withoutChoices(text) {
-  return text.replace(/^The catalog also lists .*$/m, "").replace(/^Exam scores the catalog lists here:(\n- .*)*/m, "")
-             .replace(/\n{2,}/g, "\n").trim();
+// A note without what isn't a rule: the lines this site adds about more
+// courses and exams (choices), and a bare heading.
+function onlyRules(text) {
+  const rules = text.replace(/^The catalog also lists .*$/m, "").replace(/^Exam scores the catalog lists here:(\n- .*)*/m, "")
+                    .replace(/\n{2,}/g, "\n").trim();
+  return /^(General Guidelines|\W*)$/.test(rules) ? "" : rules;
 }
 
 // Everything to check, by section: [{ title, notes: [{ text, key, page }] }].
@@ -52,7 +53,7 @@ function notesToCheck() {
     if (section.optional || section.requirement.optional) return;
     const notes = [];
     for (const [text, note] of sectionNotes(section, "s" + i, usedInPlan)) {
-      const rule = withoutChoices(text);
+      const rule = onlyRules(text);
       if (rule) notes.push({ text: noteName(Array.from(note.names), rule) + rule, key: "check " + note.key, page: catalogPage(note.key) });
     }
     if (notes.length) groups.push({ title: readable(section.name), notes: notes });
@@ -70,21 +71,24 @@ function countNotes(groups) {
   return groups.reduce((sum, group) => sum + group.notes.length, 0);
 }
 
-// The section for drawRequirementAreas(), or null while a course is missing.
-function checkArea() {
-  if (!sectionsPlanned() || !countsAnything()) return null;
+// The list as a fold of its own: opening a requirement leaves it open, to
+// compare the two. "" while a course is missing.
+let checkOpen = true;      // until the reader closes it
+
+function checkHtml() {
+  if (!sectionsPlanned() || !countsAnything()) return "";
   const groups = notesToCheck();
-  if (!groups.length) return null;
-  return {
-    key: "check",
-    title: "Check these yourself",
-    count: howMany(countNotes(groups), "note"),
-    progress: { have: 0, need: 0 },
-    body: '<p class="note">Every course requirement is planned or done. The plan can\'t check what the catalog gives only in words, so read these notes yourself.</p>' +
-          groups.map(group => "<h4>" + escapeHtml(group.title) + "</h4>" +
-                              group.notes.map(note => foldedNoteHtml(note.text, note.key, note.page)).join("")).join(""),
-  };
+  if (!groups.length) return "";
+  return '<details class="req-check"' + (checkOpen ? " open" : "") + "><summary><h3>Check these yourself " +
+         '<span class="req-progress">' + howMany(countNotes(groups), "note") + "</span></h3></summary>" +
+         '<p class="note">Every course requirement is planned or done. The plan can\'t check what the catalog gives only in words, so read these notes yourself.</p>' +
+         groups.map(group => "<h4>" + escapeHtml(group.title) + "</h4>" +
+                             group.notes.map(note => foldedNoteHtml(note.text, note.key, note.page)).join("")).join("") + "</details>";
 }
+
+planEl.reqs.addEventListener("toggle", function (event) {
+  if (event.target.classList.contains("req-check")) checkOpen = event.target.open;
+}, true);
 
 // The end of Auto-fill's message when nothing is left to plan: that it's
 // done, the campus's own cheer (campus.js), and how many notes to read.
@@ -103,13 +107,13 @@ function finishedPlan() {
 // After that message: a button that goes to the notes. On a phone they're
 // far down, and on a small window the requirements are folded away.
 function offerCheck(notes) {
-  openArea = "check";
+  checkOpen = true;
   planEl.message.insertAdjacentHTML("beforeend", ' <button type="button" class="text-button" data-plan-check>' +
                                     (notes === 1 ? "Read it" : "Read them") + "</button>");
 }
 
 function showCheck() {
-  openArea = "check";
+  checkOpen = true;
   if (!isPhone() && !reqsOpen) {
     reqsOpen = true;
     reqsChosen = true;
@@ -117,7 +121,7 @@ function showCheck() {
   }
   drawRequirements();
   // (Gone if the plan changed since the message: then the requirements.)
-  const target = planEl.reqs.querySelector('[data-area="check"] > summary') || planEl.reqs;
+  const target = planEl.reqs.querySelector(".req-check > summary") || planEl.reqs;
   target.focus({ preventScroll: true });
   scrollReqsTo(target);
 }

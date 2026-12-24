@@ -141,7 +141,7 @@ function sectionNotes(section, key, applies) {
     if (text) found.get(text).names.add(name);
     (node.items || []).forEach((item, i) => look(item, key + "." + i, name, node));
   }
-  look({ type: "section", notes: section.notes }, key, "");
+  look({ type: "section", notes: section.notes }, key + " section", "");
   look(section.requirement, key, "");
   return found;
 }

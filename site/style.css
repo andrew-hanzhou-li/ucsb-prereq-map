@@ -923,9 +923,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-grid .plan-table thead th:first-child { width: 84px; }
 }
 
-.req-section { margin-top: 14px; }
-.req-section > summary { display: flex; align-items: baseline; }
-.req-section h3 { flex: 1; margin: 0 0 4px; font-size: var(--text); font-weight: 800; }
+.req-section, .req-check { margin-top: 14px; }
+.req-section > summary, .req-check > summary { display: flex; align-items: baseline; }
+.req-section h3, .req-check h3 { flex: 1; margin: 0 0 4px; font-size: var(--text); font-weight: 800; }
 .req-credit { margin: 4px 0 8px; }
 .req-credit.one-line { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .req-credit.one-line .credit-label { color: var(--muted); }
@@ -958,8 +958,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .note-gap { display: block; height: 4px; }
 .req-group > .req-note { padding-left: 14px; }
 .req-list > .req-group > .req-note { padding-left: 0; }
-.req-section > h4 { margin: 10px 0 2px; font-size: var(--small); }
-.req-section > .req-note { margin-bottom: 8px; }
+.req-check > h4 { margin: 10px 0 2px; font-size: var(--small); }
+.req-check > .note { margin-top: 0; }
+.req-check > .req-note { margin-bottom: 8px; }
 .panel .section-notes { margin: 0 0 4px; }
 .section-notes > summary { font-size: var(--small); color: var(--muted); }
 .section-notes > .note { margin: 4px 0 8px; overflow-wrap: anywhere; }
@@ -1252,7 +1253,7 @@ table.across .others { color: var(--muted); font-weight: normal; }
   /* (These end a line of text: the margins take their height back, so the lines stay together.) */
   .plan-reqs .req-note .text-button, .plan-message .text-button { min-width: 44px; margin: -13px 0; justify-content: flex-start; }
   summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
-  .req-section > summary h3 { flex: 1; }      /* its line still runs the full width */
+  .req-section > summary h3, .req-check > summary h3 { flex: 1; }      /* its line still runs the full width */
   dialog select, dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   .main-area select, .plan-reqs select, .transfer-area input, .transfer-area select, .credit input, .compare-form input,
   .compare-form button, dialog .text-button { min-height: 44px; }
