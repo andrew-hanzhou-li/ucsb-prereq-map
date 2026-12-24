@@ -47,6 +47,12 @@ What it checks:
 Needs Playwright, a browser-automation library (one-time setup):
     py -m pip install playwright
     py -m playwright install chromium
+
+It tests in Chromium. To test in Firefox or in WebKit (the engine Safari
+uses), install that one too and name it in TEST_BROWSER, as GitHub does
+(PowerShell):
+    py -m playwright install firefox webkit
+    $env:TEST_BROWSER = "webkit"; py tests/test_site.py 8765 map
 """
 
 import base64
@@ -119,6 +125,7 @@ def transcript_html():
 
 
 SITE = "http://localhost:%s/" % (sys.argv[1] if len(sys.argv) > 1 else "8000")
+BROWSER = os.environ.get("TEST_BROWSER") or "chromium"      # or "firefox" or "webkit"
 SINGLE_FILE = pathlib.Path("site", "ucsb-prereq-map.html").resolve()
 passed = 0
 failed = 0
@@ -180,13 +187,39 @@ def open_major(page, base, stem, major_id):
                            arg=major_id, timeout=15000)
 
 
+def launch(p):
+    """The browser to test in."""
+    return getattr(p, BROWSER).launch()
+
+
+def print_pdf(p, html, path):
+    """Print a page to a PDF, as a student's browser would. Only Chromium can,
+    so it does it for the other two."""
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.set_content(html)
+    page.pdf(path=path)
+    browser.close()
+
+
+def note_errors(errors):
+    """For page.on("pageerror"): adds each JavaScript error to `errors`.
+    WebKit also reports a notice here that isn't one: the map was resized
+    while it was being drawn, so it's told once more in the next frame."""
+    def note(error):
+        if BROWSER == "webkit" and str(error) == "ResizeObserver loop completed with undelivered notifications.":
+            return
+        errors.append(str(error))
+    return note
+
+
 def new_page(browser, **options):
     # The service worker (sw.js) would hide later requests from page.route();
     # only the offline check turns it on.
     options.setdefault("service_workers", "block")
     page = browser.new_page(**options)
     page.errors = []
-    page.on("pageerror", lambda e: page.errors.append(str(e)))
+    page.on("pageerror", note_errors(page.errors))
     # Skip downloading the web font: not needed for the test, and slow.
     page.route("**/fonts.googleapis.com/**", lambda route: route.abort())
     page.route("**/fonts.gstatic.com/**", lambda route: route.abort())
@@ -304,7 +337,7 @@ def check_campuses(p):
     """10. Choosing a campus (campus.js): the campus screen, remembering the
     choice, old links, saved data moving to the new names, and a campus
     that isn't ready."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     page.goto(SITE)
     page.wait_for_timeout(500)
@@ -1020,7 +1053,7 @@ def check_transcript_readers(p):
     campus's transcript applied to the plan, a Davis printout in two
     columns (PDF) and an Irvine page saved as HTML."""
     import transcript_samples as ts
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     cases = [("ucb", "computer-science-ba", ts.BERKELEY, ts.BERKELEY_WANT, "Academic Summary from CalCentral"),
              ("ucd", "computer-science-bs", ts.DAVIS, ts.DAVIS_WANT, "MyUCDavis"),
@@ -1057,14 +1090,12 @@ def check_transcript_readers(p):
     lines = ts.DAVIS.strip().split("\n")
     half = len(lines) // 2
     column = lambda part: "".join("<div>%s</div>" % l.replace("&", "&amp;") for l in part)
-    pdf_maker = browser.new_page()
-    pdf_maker.set_content("<style>body{font:9px monospace;margin:0} .c{position:absolute;top:20px;width:42%} "
-                          ".l{left:20px} .r{left:54%}</style><div class='c l'>" + column(lines[:half]) +
-                          "</div><div class='c r'>" + column(lines[half:]) + "</div>")
+    html = ("<style>body{font:9px monospace;margin:0} .c{position:absolute;top:20px;width:42%} "
+            ".l{left:20px} .r{left:54%}</style><div class='c l'>" + column(lines[:half]) +
+            "</div><div class='c r'>" + column(lines[half:]) + "</div>")
     folder = os.path.dirname(os.path.abspath(__file__))
     pdf_path = os.path.join(folder, "test_transcript_ucd.pdf")
-    pdf_maker.pdf(path=pdf_path)
-    pdf_maker.close()
+    print_pdf(p, html, pdf_path)
     open_page(page, "#ucd/plan/computer-science-bs")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan'", timeout=20000)
     plan_action(page, "plan-import")
@@ -1098,7 +1129,7 @@ def check_transcript_readers(p):
 def check_ap_charts(p):
     """13. AP charts on every campus: a 5 on Calculus BC gives credit for the
     campus's first calculus course (build_credit.py, data/<c>/ap_credit.json)."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     cases = [("ucb", "computer-science-ba", "MATH 51"), ("ucd", "computer-science-bs", "MAT 021A"),
              ("ucsc", "computer-science-b-s", "MATH 19A"), ("ucr", "computer-science-b-s", "MATH 009C"),
@@ -1120,7 +1151,7 @@ def check_substitutes(p):
     """14. A required course the current catalog doesn't list: Auto-fill holds
     its place, marked (planner.js, planSubstitutes); "I took this course"
     counts it and frees the place."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     for campus, stem, code in [("ucd", "geology-bs", "GEL 060"), ("ucr", "sociology-b-a", "SOC 003"),
                                ("ucm", "aerospace-engineering-b-s", "AE 001")]:
@@ -1146,7 +1177,7 @@ def check_about(p):
     """15. The About box speaks each campus's words (campus.js, CAMPUS_DETAILS):
     its catalog and link, real courses of that campus in the key, quarters or
     semesters, and units or credits."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     details = None
     for campus in ["ucsb", "ucsd", "ucla", "ucb", "ucd", "ucsc", "ucr", "uci", "ucm"]:
@@ -1187,7 +1218,7 @@ def check_about(p):
 def check_themes(p):
     """12. Campus themes (campus.js, CAMPUS_THEMES): each campus's own blue
     and gold once it's opened, its team name and cheer; a plain campus list."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     page.goto(SITE + "#campus")
     page.wait_for_timeout(500)
@@ -1240,7 +1271,7 @@ def ucsb_listing():
 def part_front_and_majors(p):
     """1-2. The UCSB front page, the combined map, and every UCSB major."""
     listed, majors = ucsb_listing()
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
 
     # 1. Front page
@@ -1405,7 +1436,7 @@ def part_map_and_plan(p):
     """3-7. Computer Engineering, getting around, the Show boxes, Find a course,
     Mark as taken, the plan (Economics), links and notices, About and 404."""
     listed, majors = ucsb_listing()
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
 
     # 3. Computer Engineering
@@ -2052,11 +2083,8 @@ def part_map_and_plan(p):
           "TEST STUDENT" not in saved and "0000000" not in saved and "30111" not in saved)
 
     # The PDF, laid out like GOLD's printout, read in the browser by pdf.js
-    pdf_maker = browser.new_page()
-    pdf_maker.set_content(transcript_html())
     pdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_transcript.pdf")
-    pdf_maker.pdf(path=pdf_path)
-    pdf_maker.close()
+    print_pdf(p, transcript_html(), pdf_path)
     plan_action(page, "plan-import")
     page.fill("#transcript-text", "")
     page.set_input_files("#transcript-file", pdf_path)
@@ -2214,7 +2242,7 @@ def check_getting_around(browser):
 def part_phone(p):
     """8. Phone-sized screens."""
     # 8. Phone-sized screen
-    browser = p.chromium.launch()
+    browser = launch(p)
     phone = new_page(browser, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     open_major(phone, SITE, "statistics-and-data-science-bs", "BSSTSDS")
     check("phone: the sheet starts closed", not phone.evaluate("el.panel.classList.contains('open')"))
@@ -2303,7 +2331,7 @@ def part_single_file(p):
     if not SINGLE_FILE.exists():
         check("single file exists (run py pipeline/build_single.py)", False)
     else:
-        browser = p.chromium.launch()
+        browser = launch(p)
         page = new_page(browser, viewport={"width": 1400, "height": 900})
         url = SINGLE_FILE.as_uri()
         page.goto(url)
@@ -2379,12 +2407,17 @@ def open_filled_plan(page, campus, stem):
 def serve_site(cache_control):
     """site/ on a port of its own, sent with this Cache-Control. A file put in
     `changed` is served instead of the one on the disk (an update of the site).
-    Returns the address, `changed` and the server."""
+    Returns the address, `changed` and the server (server.down = True: it
+    answers nothing more)."""
     changed = {}
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args):
             super().__init__(*args, directory="site")
+
+        def handle(self):
+            if not self.server.down:
+                super().handle()
 
         def end_headers(self):
             self.send_header("Cache-Control", cache_control)
@@ -2406,10 +2439,20 @@ def serve_site(cache_control):
 
     class Server(http.server.ThreadingHTTPServer):
         request_queue_size = 256
+        down = False
 
     server = Server(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return "http://127.0.0.1:%d/" % server.server_port, changed, server
+
+
+def lose_connection(context, server):
+    """No connection from now on. In Firefox, Playwright's switch also stops
+    the pages the browser has kept, so there the server stops answering."""
+    if BROWSER == "firefox":
+        server.down = True
+    else:
+        context.set_offline(True)
 
 
 MAP_READY = "typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0"
@@ -2427,8 +2470,13 @@ def check_offline(browser):
     page.wait_for_function(MAP_READY, timeout=20000)
     page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=20000)
     page.wait_for_timeout(1500)
+    if BROWSER == "webkit":
+        # A test's window is a private one. WebKit's forgets the pages it kept
+        # when its last page closes, so another stays open. (With the pages
+        # saved to disk, as in a normal Safari window, they stay.)
+        context.new_page().goto(address + "manifest.webmanifest")
     page.close()
-    context.set_offline(True)
+    lose_connection(context, server)
     page = context.new_page()
     page.goto(address + "#ucd/psychology-bs")
     try:
@@ -2473,7 +2521,7 @@ def check_explore(p):
     what to take next term, courses that would push the plan back, a second
     program, programs close to done, a switch, the same major at other UCs,
     and the site opening offline (sw.js)."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
 
     open_filled_plan(page, "ucsb", "economics-ba")
@@ -2577,18 +2625,19 @@ def check_explore(p):
     check("offline: the manifest names the app", manifest.get("short_name") == "Stepwise")
     for icon in manifest["icons"]:
         check("offline: icon %s is there" % icon["src"], page.request.get(SITE + icon["src"]).ok)
-    page.goto(SITE + "#ucd/psychology-bs")
+    address, _, server = serve_site("max-age=0")
+    page.goto(address + "#ucd/psychology-bs")
     page.wait_for_function("navigator.serviceWorker.ready.then(() => true)", timeout=20000)
     page.reload()     # the first visit isn't kept: the worker starts during it
     page.wait_for_function("navigator.serviceWorker.controller !== null && typeof graph !== 'undefined' && graph && "
                            "document.querySelectorAll('.box').length > 0", timeout=20000)
     page.wait_for_timeout(500)
-    context.set_offline(True)
+    lose_connection(context, server)
     page.reload()
     page.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=20000)
     check("offline: a visited program opens with no connection", "Psychology" in page.inner_text("#chosen"))
-    context.set_offline(False)
     context.close()
+    server.shutdown()
     check_offline(browser)
     browser.close()
 
@@ -2596,7 +2645,7 @@ def check_explore(p):
 def check_transfer(p):
     """17. The Transfer view (transfer.js): a community college's two years
     before the UC's, the program's lower-division courses, and the plan."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     page.goto(SITE + "#ucsb/transfer/economics-ba")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'transfer'", timeout=20000)
@@ -2698,10 +2747,10 @@ def check_ge(p):
     """18. General education in the Plan (ge.js, data/<campus>/ge.json):
     the rules for the major's college and degree, progress from courses done
     and planned, GE slots from Auto-fill, and choosing a slot's course."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("pageerror", note_errors(errors))
     page.goto(SITE + "#ucsb/plan/economics-ba")
     page.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geReady()", timeout=20000)
     page.evaluate("plan = emptyPlan(); credit.transfer = []; creditChanged(); savePlan();" + AUTO_FILL)
@@ -2783,7 +2832,7 @@ def check_ge(p):
                                         ("uci", "computer-science-b-s", "uci-ge", "ge.III+VII"),
                                         ("ucd", "computer-science-bs", "ucd-ge", "ge.SS+DD")]:
         other = new_page(browser, viewport={"width": 1400, "height": 900})
-        other.on("pageerror", lambda e: errors.append(str(e)))
+        other.on("pageerror", note_errors(errors))
         open_page(other, "#%s/plan/%s" % (campus, stem))
         other.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && geReady()", timeout=20000)
         got = other.evaluate("""() => { plan = emptyPlan(); autoFill(true); const p = geProgress(geSystem());
@@ -2805,7 +2854,7 @@ def check_ui_review(p):
     after redraws, names for dialogs and views, the plan's layout on laptops
     and phones, Undo, Move to, warnings in the grid, the "?" said once,
     shorter share links, the site's own typefaces."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     outside = []
     page = new_page(browser, viewport={"width": 1280, "height": 800})
     page.on("request", lambda r: outside.append(r.url) if not r.url.startswith(SITE) and not r.url.startswith("data:") else None)
@@ -3065,10 +3114,10 @@ def check_past_grades(p):
     course panel on the map and in the plan, per course and per instructor;
     each course's average in pick lists, and the sort by it; none at a
     campus without data."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     errors = []
     page = new_page(browser, viewport={"width": 1400, "height": 900})
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("pageerror", note_errors(errors))
     page.goto(SITE + "#ucsb/computer-science-bs/CMPSC+16")
     page.wait_for_function("typeof graph !== 'undefined' && graph && pastGradesReady() && document.querySelector('#panel-body .past-grades')",
                            timeout=20000)
@@ -3129,7 +3178,7 @@ def check_past_grades(p):
 
     # Irvine has them; UCLA doesn't, and doesn't ask for the file.
     uci = new_page(browser, viewport={"width": 1400, "height": 900})
-    uci.on("pageerror", lambda e: errors.append(str(e)))
+    uci.on("pageerror", note_errors(errors))
     uci.goto(SITE + "#uci/computer-science-b-s/I%26C+SCI+46")
     uci.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelector('#panel-body .past-grades')", timeout=20000)
     check("grades: Irvine I&C SCI 46 shows its average and instructors",
@@ -3139,7 +3188,7 @@ def check_past_grades(p):
     ucla = new_page(browser, viewport={"width": 1400, "height": 900})
     asked = []
     ucla.on("request", lambda r: asked.append(r.url) if "past-grades.json" in r.url else None)
-    ucla.on("pageerror", lambda e: errors.append(str(e)))
+    ucla.on("pageerror", note_errors(errors))
     ucla.goto(SITE + "#ucla/computer-science-bs")
     ucla.wait_for_function("typeof graph !== 'undefined' && graph && document.querySelectorAll('.box').length > 0", timeout=20000)
     ucla.locator(".box").first.click()
@@ -3195,7 +3244,7 @@ def check_student_records(p):
     """21. The student's own record, end to end through the page: transcripts
     of repeated, dropped and in-progress courses, failed courses in the plan,
     credit, the GPA, college years, and the site open in two tabs."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_records_transcript(page)
     check_records_failed_course(page)
@@ -3535,7 +3584,7 @@ def check_records_two_tabs(browser):
     tabs = [context.new_page(), context.new_page()]
     errors = []
     for tab in tabs:
-        tab.on("pageerror", lambda e: errors.append(str(e)))
+        tab.on("pageerror", note_errors(errors))
         tab.route("**/fonts.googleapis.com/**", lambda route: route.abort())
         tab.goto(SITE + "#ucsb/plan/economics-ba")
         tab.wait_for_function("typeof graph !== 'undefined' && graph && currentView === 'plan' && creditTable !== null", timeout=20000)
@@ -3565,7 +3614,7 @@ def check_plans(p):
     """22. The degree plan's logic: which requirement each course counts for,
     where Auto-fill puts and moves courses, elective slots, shared plans, and
     the summer and year settings."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
     check_plans_right_list(page)
     check_plans_limits(page)
@@ -4282,7 +4331,7 @@ def check_claude_chat(p):
     state; replies show as text (no HTML runs), other people's comments are
     left out; voice fills the message box. GitHub is faked with page.route,
     so nothing reaches the real repository."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     github = {"user": "andrew-hanzhou-li", "sent": [], "comments": []}
 
     def fake_github(route):
@@ -4325,7 +4374,7 @@ def check_claude_chat(p):
     context.route("https://api.github.com/**", fake_github)
     page = context.new_page()
     errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("pageerror", note_errors(errors))
     open_page(page, "?claude#ucsb/computer-engineering-bs/CMPSC+16")
     page.wait_for_function("selected === 'CMPSC 16'", timeout=15000)     # the message carries it
     page.wait_for_selector("#claude-chat:not([hidden])", timeout=20000)
@@ -4422,7 +4471,7 @@ def check_claude_chat(p):
     page.click("#claude-chat-lock")
     check("chat: Lock asks for the password", page.is_visible("#claude-chat-unlock") and not page.is_visible("#claude-chat-talk"))
     later_page = context.new_page()
-    later_page.on("pageerror", lambda e: errors.append(str(e)))
+    later_page.on("pageerror", note_errors(errors))
     later_page.goto(SITE + "#ucsb/computer-engineering-bs")
     later_page.wait_for_selector("#claude-chat-open", timeout=20000)
     check("chat: on this device the button shows without ?claude, box closed",
@@ -4568,6 +4617,17 @@ def check_chat_reading(browser):
     context.close()
 
 
+def tab_stops_at_links(browser):
+    """Safari's Tab passes over links, unless a setting is on. (So does WebKit
+    on Windows.) There the skip link takes focus another way."""
+    page = browser.new_page()
+    page.set_content('<a href="#here">A link</a> <button>A button</button>')
+    page.keyboard.press("Tab")
+    found = page.evaluate("document.activeElement.tagName")
+    page.close()
+    return found == "A"
+
+
 def check_polish(p):
     """21. Small movements and access (motion.js, saved.js, access.js; Andrew
     2026-12-17). Each movement shows, uses only transform and opacity, and is
@@ -4575,7 +4635,7 @@ def check_polish(p):
     one works from the keyboard. Then the quality-of-life helps: saved
     programs, Undo after "Clear all marks", the skip link, "/" to search,
     and 44px touch areas on phones."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1280, "height": 800})
     page.goto(SITE + "#ucsb/economics-ba")
     page.wait_for_function("graph && graph.major.id === 'BAECON' && document.querySelectorAll('.box').length > 0", timeout=15000)
@@ -4643,8 +4703,10 @@ def check_polish(p):
     check("main button: it says Auto-fill", page.inner_text("#plan-autofill").strip() == "Auto-fill the rest")
 
     # 7. Menus grow from the button that opened them.
+    page.evaluate("""() => window.addEventListener('click', () => {      // (during the click: it lasts under a quarter second)
+      window.menuRunning = document.getElementById('plan-more-menu').getAnimations().length; }, {once: true})""")
     page.click("#plan-more-button")
-    running = page.evaluate("document.getElementById('plan-more-menu').getAnimations().length")
+    running = page.evaluate("window.menuRunning")
     page.wait_for_timeout(300)
     grow = page.evaluate("""() => { const m = document.getElementById('plan-more-menu'), r = m.getBoundingClientRect(), b = document.getElementById('plan-more-button').getBoundingClientRect();
       const [x, y] = getComputedStyle(m).transformOrigin.split(' ').map(parseFloat);
@@ -4856,7 +4918,10 @@ def check_polish(p):
     page.goto(SITE + "#ucsb/economics-ba")
     page.reload()
     page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
-    page.keyboard.press("Tab")
+    if BROWSER == "webkit" and not tab_stops_at_links(browser):
+        page.focus("#skip-link")
+    else:
+        page.keyboard.press("Tab")
     check("skip link: the first Tab shows it", page.evaluate("document.activeElement.id") == "skip-link" and
           page.locator("#skip-link").bounding_box()["y"] >= 0)
     url = page.url
@@ -5038,7 +5103,7 @@ def check_polish(p):
 def check_network(p):
     """A connection that drops for a moment: a file that didn't load is
     asked for again the next time it's needed, without a reload."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1400, "height": 900})
 
     def dropped(file):
@@ -5141,7 +5206,7 @@ def check_look(p):
     """22. How the site looks (Andrew, 2026-12-23): the map always shows its
     prerequisite lines and none runs through words; four text sizes and one
     typeface; courses without boxes; one kind of button; short slot names."""
-    browser = p.chromium.launch()
+    browser = launch(p)
     page = new_page(browser, viewport={"width": 1440, "height": 900})
 
     def open_view(address, view):
@@ -5267,6 +5332,9 @@ PARTS = {
 def main():
     sys.stdout.reconfigure(errors="replace")
     wanted = sys.argv[2:] or list(PARTS)
+    if BROWSER not in ("chromium", "firefox", "webkit"):
+        print("Unknown TEST_BROWSER: %s. It can be chromium, firefox or webkit." % BROWSER)
+        sys.exit(2)
     unknown = [name for name in wanted if name not in PARTS]
     if unknown:
         print("Unknown parts: %s. The parts are: %s" % (", ".join(unknown), ", ".join(PARTS)))

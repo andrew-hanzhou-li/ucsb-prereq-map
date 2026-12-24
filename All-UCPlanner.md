@@ -109,6 +109,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
 python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish look network single
+TEST_BROWSER=webkit python3 tests/test_site.py 8765 map    # the same in WebKit (Safari's engine) or firefox; first: python3 -m playwright install firefox webkit
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
 # Davis rebuild
@@ -388,7 +389,7 @@ Andrew asked for one big sweep instead of fixing random test failures two at a t
 
 ## 8s. Firefox and Safari (2026-12-23)
 
-The site suite and the random-click script ran in Firefox and in WebKit, the engine Safari uses. The suite itself still runs in Chromium only, here and on GitHub. Found and fixed:
+The site suite and the random-click script ran in Firefox and in WebKit, the engine Safari uses. GitHub now runs the site suite in all three browsers on every push to `main` and every pull request; `TEST_BROWSER` picks one (section 6). Found and fixed:
 - **Map, in every browser:** the line "Further up: ..." covered a course near the map's edge while it was pointed at, and took its click. It now moves past the course if there's room (`keepOffFocus()` in `map-lines.js`). In the strip above a small phone's sheet there may be none, and it can still cover the course there.
 - **Enter** in "Compare with" and in the college box did nothing in Safari, which keeps Enter for its suggestion list (`enterSends()` in `search.js`).
 - **Search box:** a click selects its text in Safari too, so typing replaces it.
@@ -397,7 +398,10 @@ The site suite and the random-click script ran in Firefox and in WebKit, the eng
 - **Older Safari (before 16.4)** stops a whole file at a "not after" pattern, `(?<!`. Don't use one in `site/`; part `review` checks.
 - **Looks, in Safari:** hint text was too pale, "Show:" had a line of its own, and a department could start lower than its neighbors.
 
-Known and left alone: Tab skips links in Safari by default (a Safari setting), so two skip-link checks in `polish` fail there. Playwright's offline switch can't test the kept copy in Firefox; with the server stopped, it opens.
+What the tests do differently in a browser, and nothing else:
+- **WebKit:** where Tab passes over links (Safari's default setting), the skip link gets focus another way. A notice about the map being resized isn't counted as an error. A second page stays open in the offline check, because a private window forgets its kept pages when the last one closes.
+- **Firefox:** "no connection" is a server that stops answering, because Playwright's offline switch also stops the kept pages.
+- **Both:** Chromium prints the sample PDFs. So it has to be installed too.
 
 ## 9. Earlier campuses: short notes
 

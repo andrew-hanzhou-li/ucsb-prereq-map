@@ -54,8 +54,14 @@ jobs:
           { grep -E 'FAIL|ERROR|Error|assert|Traceback|failed' test-output.txt || true; tail -n 5 test-output.txt; } \
             | awk '!seen[$0]++' | head -n 20 | while IFS= read -r line; do echo "::error::${line:0:400}"; done
 
+  # The site in each browser. WebKit is the engine Safari uses.
   site:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false      # one browser's failure doesn't hide the others'
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7
 
@@ -66,10 +72,13 @@ jobs:
       - name: Install Playwright
         run: |
           pip install playwright
-          python -m playwright install --with-deps chromium
+          # (Chromium every time: it prints the sample PDFs for the others.)
+          python -m playwright install --with-deps chromium ${{ matrix.browser }}
 
       - name: Run browser checks
         shell: bash
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
         run: |
           set -o pipefail
           python -m http.server 8765 --directory site > /dev/null 2>&1 &

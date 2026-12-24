@@ -86,7 +86,7 @@ py tests/test_uci.py
 py tests/test_ucm.py
 ```
 
-The browser tests need Playwright (`py -m pip install playwright`, then `py -m playwright install chromium`). Serve the site on port 8765, then run `py tests/test_site.py 8765` in a second terminal. To run only some parts, name them, as in `py tests/test_site.py 8765 map ap`. `All-UCPlanner.md` lists the parts.
+The browser tests need Playwright (`py -m pip install playwright`, then `py -m playwright install chromium`). Serve the site on port 8765, then run `py tests/test_site.py 8765` in a second terminal. To run only some parts, name them, as in `py tests/test_site.py 8765 map ap`. GitHub runs them in Firefox and in WebKit (Safari's engine) too; the top of `tests/test_site.py` says how to do that yourself. `All-UCPlanner.md` lists the parts.
 
 To rebuild UCSB's data (its catalog downloads are already in `data/`):
 
