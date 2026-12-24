@@ -2867,7 +2867,17 @@ def check_requirement_notes(p):
     same = [{"type": "all", "label": "Area %s." % name, "items": listed, "notes": "Only one may count."} for name in "AB"]
     got = beside({"name": "Electives", "requirement": {"type": "all", "items": same + [{"type": "text", "label": "Exam", "text": "Pass the exam."}]}})
     check("notes: beside the map, lists with the same note are all named, and text requirements show",
-          got == ["Area A, Area B: Only one may count.", "Exam: Pass the exam."], got)
+          got == ["Area A; Area B: Only one may count.", "Exam: Pass the exam."], got)
+    got = beside({"name": "Core", "notes": "Letter grades only.", "requirement": {"type": "all", "items": [
+        {"type": "all", "label": "Labs", "items": listed, "notes": "Letter grades only."},
+        {"type": "text", "label": "One course from each bin."},
+        {"type": "text", "label": "A recital", "text": "A recital of 30 minutes."}]}})
+    check("notes: beside the map, a section's own note names no list, and a rule kept as a name shows once",
+          got == ["Letter grades only.", "One course from each bin.", "A recital of 30 minutes."], got)
+    many = [{"type": "all", "label": "Area %s" % name, "items": listed, "notes": "Only one may count."} for name in "ABCDEF"]
+    got = beside({"name": "Electives", "requirement": {"type": "all", "items": many}})
+    check("notes: beside the map, a note of many lists names the first three",
+          got == ["Area A; Area B; Area C; and 3 more lists: Only one may count."], got)
 
     # Two programs: a cut note links to its own program's page.
     open_page(page, "#ucb/economics-ba+geography-minor")

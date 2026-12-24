@@ -406,12 +406,12 @@ What the tests do differently in a browser, and nothing else:
 ## 8t. The catalog's words under a requirement (2026-12-23)
 
 The data keeps rules that no node type can hold ("Econ 10A must be taken at UCSB") as `description` and `notes`. Until now the site never showed them. `site/req-notes.js` does. (Some notes are remarks written for Stepwise, on how the plan reads an unclear rule.)
-- **Plan view:** under the requirement, list or course (`noteHtml()`, called in `requirementHtml()`). A note over 300 characters shows its start and "more"; what's open is kept in `openNotes` while the page is open. A folded list keeps its own note in view; a note on a course in it shows when the list is opened. A printed plan has the whole note.
-- **Beside the map:** a fold under each section in "Requirements" (`sectionNotesHtml()`, called in `showMajorSummary()`), with the text requirements too. Lists with the same note share it, with all their names.
+- **Plan view:** under the requirement, list or course (`noteHtml()`, called in `requirementHtml()`). A note over 300 characters shows its start and "more"; what's open is kept in `openNotes` while the page is open. A folded list keeps its own note in view; a note on a course in it shows when the list is opened. A printed plan has it all, up to the cut below.
+- **Beside the map:** a fold under each section in "Requirements" (`sectionNotesHtml()`, called in `showMajorSummary()`), with the text requirements too. Lists with the same note share it, with their names (the first three of more than four). A note for the whole section has no name.
 - **Left out:** a first line that only repeats the heading ("Select two courses from:" over "Choose 2 of these"), courses the list has already, and words a text requirement shows already. Of 6,198 requirements with notes, 5,586 show one.
 - **Over 2,000 characters** (33 notes, most of them whole pages of Berkeley's catalog): cut, with a link to that program's page in the catalog (print adds the address).
 - **Not checked:** the plan doesn't read the rules in them. The About box and "How the plan works" say so. A program can still say "Every requirement is planned" with such a rule open.
-- **Print, fixed with this:** a printed plan had no list names or course codes in its requirements, because the print style hid every button there.
+- **Print, fixed with this:** a printed plan had no list names or course codes in its requirements, because the print style hid every button there. A list that's folded on the screen still prints folded, as its name, its number of courses and its note.
 
 ## 9. Earlier campuses: short notes
 

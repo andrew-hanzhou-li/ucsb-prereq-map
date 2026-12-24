@@ -107,17 +107,25 @@ function toggleNote(key) {
   if (!openNotes.delete(noteId(key))) openNotes.add(noteId(key));
 }
 
-// Beside the map: a section's rules in words, in a fold. Each comes after
-// the name of its list or course (unless that's the section's own name, just
-// above). A text requirement is there too: the map shows it nowhere else.
-// Several lists with the same note share it: "Area A, Area B: ...".
+// The name before a note: its list or course. Lists with the same note share
+// it ("Area A; Area B"). None when the note is for the whole section (one of
+// the names is empty), or begins with that name itself.
+function noteName(names, text) {
+  if (names.includes("")) return "";
+  const some = names.length > 4 ? names.slice(0, 3).concat("and " + (names.length - 3) + " more lists") : names;
+  const name = some.join("; ");
+  return text.toLowerCase().startsWith(name.toLowerCase()) ? "" : name + ": ";
+}
+
+// Beside the map: a section's rules in words, in a fold. A text requirement
+// is there too: the map shows it nowhere else.
 function sectionNotesHtml(section, key) {
   const sectionName = section.name.split(" — ").pop().toLowerCase();
   const found = new Map();      // a note's text -> the names it goes with
   function look(node, nameAbove) {
     const label = (node.label || "").toLowerCase() === sectionName ? "" : readable(node.label || "");
     const name = node.type === "course" ? node.code || "" : label.replace(/[.:]+$/, "") || nameAbove;
-    const words = node.type === "text" ? node.text || node.description || "" : "";
+    const words = node.type === "text" ? node.text || node.description || node.label || "" : "";
     const text = [words, noteText(node)].filter(Boolean).join("\n");
     if (text) found.set(text, (found.get(text) || new Set()).add(name));
     for (const item of node.items || []) look(item, name);
@@ -126,8 +134,7 @@ function sectionNotesHtml(section, key) {
   if (!found.size) return "";
   let html = '<details class="section-notes"><summary>' + howMany(found.size, "note") + "</summary>";
   for (const [text, names] of found) {
-    const name = Array.from(names).filter(Boolean).join(", ");
-    html += '<p class="note">' + (name ? escapeHtml(name) + ": " : "") + noteFromHtml(text, 0, key) + "</p>";
+    html += '<p class="note">' + escapeHtml(noteName(Array.from(names), text)) + noteFromHtml(text, 0, key) + "</p>";
   }
   return html + "</details>";
 }
