@@ -90,4 +90,4 @@ What changed:
 ## What isn't verified
 
 - Real screen readers (NVDA, VoiceOver, TalkBack) and real phones. The checks are automated: axe-core, Playwright in Chromium, and touch emulation.
-- Firefox and Safari. The drag tilt follows Firefox's `dragover` events, which report the pointer, but no test runs there.
+- Safari itself. Since 2026-12-23 the tests also run in Firefox and in WebKit, the engine Safari uses (`All-UCPlanner.md`, section 8s).

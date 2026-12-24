@@ -399,7 +399,7 @@ The site suite and the random-click script ran in Firefox and in WebKit, the eng
 - **Looks, in Safari:** hint text was too pale, "Show:" had a line of its own, and a department could start lower than its neighbors.
 
 What the tests do differently in a browser, and nothing else:
-- **WebKit:** where Tab passes over links (Safari's default setting), the skip link gets focus another way. A notice about the map being resized isn't counted as an error. A second page stays open in the offline check, because a private window forgets its kept pages when the last one closes.
+- **WebKit:** where Tab passes over links (Safari's default setting), a script gives focus to the first thing on the page that can take it, which has to be the skip link. The "ResizeObserver loop" notice isn't counted as an error. A second page stays open in the offline check, because a private window forgets its kept pages when the last one closes.
 - **Firefox:** "no connection" is a server that stops answering, because Playwright's offline switch also stops the kept pages.
 - **Both:** Chromium prints the sample PDFs. So it has to be installed too.
 

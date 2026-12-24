@@ -64,6 +64,7 @@ import pathlib
 import re
 import sys
 import threading
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -204,13 +205,26 @@ def print_pdf(p, html, path):
 
 def note_errors(errors):
     """For page.on("pageerror"): adds each JavaScript error to `errors`.
-    WebKit also reports a notice here that isn't one: the map was resized
-    while it was being drawn, so it's told once more in the next frame."""
+    WebKit also reports a notice here that isn't one: something that watches
+    its own size (the map, the pill behind the view links) changed size while
+    the page was being drawn, so it's told in the next frame instead."""
     def note(error):
         if BROWSER == "webkit" and str(error) == "ResizeObserver loop completed with undelivered notifications.":
             return
         errors.append(str(error))
     return note
+
+
+def stay_under_address_limit(page, opened):
+    """Safari lets a page change its address 100 times in 10 seconds, then
+    stops it with an error. Opening a program and clicking a course is 2
+    changes. No reader is that fast, but this test is: at most 35 programs in
+    10 seconds. `opened`: when it opened each program so far."""
+    if len(opened) >= 35:
+        wait = opened[-35] + 10.5 - time.time()
+        if wait > 0:
+            page.wait_for_timeout(wait * 1000)
+    opened.append(time.time())
 
 
 def new_page(browser, **options):
@@ -1398,9 +1412,12 @@ def part_front_and_majors(p):
     check("combined map: no JavaScript errors", not page.errors, page.errors)
 
     # 2. Every major
+    opened = []
     for major in majors:
         stem = major["file"][:-5]
         page.errors.clear()
+        if BROWSER == "webkit":
+            stay_under_address_limit(page, opened)
         open_major(page, SITE, stem, major["id"])
         with open("site/data/ucsb/" + major["file"], encoding="utf-8") as f:
             graph = json.load(f)
@@ -2415,15 +2432,13 @@ def serve_site(cache_control):
         def __init__(self, *args):
             super().__init__(*args, directory="site")
 
-        def handle(self):
-            if not self.server.down:
-                super().handle()
-
         def end_headers(self):
             self.send_header("Cache-Control", cache_control)
             super().end_headers()
 
         def do_GET(self):
+            if self.server.down:
+                return      # (the connection closes with no answer)
             name = self.path.split("?")[0].lstrip("/") or "index.html"
             if name not in changed:
                 return super().do_GET()
@@ -4628,6 +4643,15 @@ def tab_stops_at_links(browser):
     return found == "A"
 
 
+def wait_for_skeleton_to_go(page):
+    """The grey rows of a slow load slide off in half a second, or longer on a
+    busy computer. Still there after 5 seconds: the check that follows fails."""
+    try:
+        page.wait_for_function("!document.querySelector('.skeleton-clip')", timeout=5000)
+    except Exception:
+        pass
+
+
 def check_polish(p):
     """21. Small movements and access (motion.js, saved.js, access.js; Andrew
     2026-12-17). Each movement shows, uses only transform and opacity, and is
@@ -4729,11 +4753,21 @@ def check_polish(p):
     page.mouse.move(c["x"] + 10, c["y"] + c["height"] / 2)
     page.mouse.down()
     page.mouse.move(c["x"] + 20, c["y"] + c["height"] / 2, steps=2)
+    page.evaluate("""() => {      // (the furthest left it leans: it straightens as soon as the pointer rests)
+      window.furthestLeft = 0;
+      const look = () => {
+        const g = document.querySelector('.drag-ghost');
+        if (!g) return;
+        const m = new DOMMatrix(getComputedStyle(g).transform);
+        window.furthestLeft = Math.min(window.furthestLeft, Math.atan2(m.b, m.a) * 180 / Math.PI);
+        requestAnimationFrame(look);
+      };
+      look(); }""")
     for i in range(6):
         page.mouse.move(c["x"] - 60 - i * 60, c["y"] + c["height"] / 2, steps=1)
         page.wait_for_timeout(16)
     ghost = page.evaluate("""() => { const g = document.querySelector('.drag-ghost'); if (!g) return null;
-      const m = new DOMMatrix(getComputedStyle(g).transform); return {angle: Math.atan2(m.b, m.a) * 180 / Math.PI, ids: g.querySelectorAll('[data-plan-drag], [id]').length + (g.dataset.planDrag ? 1 : 0)}; }""")
+      return {angle: window.furthestLeft, ids: g.querySelectorAll('[data-plan-drag], [id]').length + (g.dataset.planDrag ? 1 : 0)}; }""")
     check("drag: a copy of the course follows the pointer and leans the way it moves (left)",
           ghost is not None and ghost["angle"] < -1 and ghost["ids"] == 0, ghost)
     page.mouse.up()
@@ -4840,7 +4874,7 @@ def check_polish(p):
     page.wait_for_function("graph && graph.major.id === 'BSSTSDS'", timeout=15000)
     page.wait_for_timeout(100)
     check("skeleton: when the map is ready, the band leads it off", page.locator(".skeleton.handing-off").count() == 1)
-    page.wait_for_timeout(800)
+    wait_for_skeleton_to_go(page)
     check("skeleton: then it's gone and the map is there",
           page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None and box(page, "PSTAT 120A").is_visible())
     page.unroute("**/data/ucsb/statistics-and-data-science-bs.json")
@@ -4852,14 +4886,14 @@ def check_polish(p):
     page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
     page.wait_for_selector(".skeleton-clip")
     page.go_back()
-    page.wait_for_timeout(800)
+    wait_for_skeleton_to_go(page)
     check("skeleton: Back during a slow load leaves the front page clear",
           page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
     page.evaluate("location.hash = '#ucsb/computer-engineering-bs'")
     page.wait_for_selector(".skeleton-clip")
     page.evaluate("location.hash = '#ucsb/economics-ba'")
     page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
-    page.wait_for_timeout(800)
+    wait_for_skeleton_to_go(page)
     check("skeleton: another program picked meanwhile isn't covered",
           page.locator(".skeleton-clip").count() == 0 and page.get_attribute("main.layout", "aria-busy") is None)
     for route in held:
@@ -4919,7 +4953,8 @@ def check_polish(p):
     page.reload()
     page.wait_for_function("graph && graph.major.id === 'BAECON'", timeout=15000)
     if BROWSER == "webkit" and not tab_stops_at_links(browser):
-        page.focus("#skip-link")
+        # (the first thing on the page that can take focus)
+        page.evaluate("document.querySelector('a[href], button, input, select, textarea, [tabindex]').focus()")
     else:
         page.keyboard.press("Tab")
     check("skip link: the first Tab shows it", page.evaluate("document.activeElement.id") == "skip-link" and
