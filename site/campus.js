@@ -527,6 +527,8 @@ if ("serviceWorker" in navigator && !window.EMBEDDED &&
 // notes script errors, so a message can say what went wrong on the page.
 function wantsClaudeChat() {
   if (window.EMBEDDED || location.protocol === "file:") return false;
+  // (Not inside another site's page: it could cover the box and steer his clicks.)
+  if (window.top !== window.self) return false;
   if (/[?&]claude\b/.test(location.search)) return true;
   try {
     return localStorage.getItem("stepwise-claude-chat") !== null;

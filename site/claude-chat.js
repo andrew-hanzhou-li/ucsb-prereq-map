@@ -33,6 +33,7 @@
 
 const CHAT = {
   owner: "andrew-hanzhou-li",                       // the only account the box accepts
+  claude: "github-actions[bot]",                    // who posts Claude's replies (the workflow)
   repo: "andrew-hanzhou-li/ucsb-prereq-map",
   api: "https://api.github.com",
   saveKey: "stepwise-claude-chat",                  // localStorage: the locked token and the open chat
@@ -194,7 +195,9 @@ async function loadChat(issue) {
   for (const item of [opened].concat(comments)) {
     const login = item.user ? item.user.login : "";
     if (login === CHAT.owner) messages.push({ from: "you", text: ownWords(item.body || "") });
-    else if (item.user && item.user.type === "Bot") messages.push({ from: "claude", text: item.body || "" });
+    // (Claude answers through the repository's own workflow. Another app's
+    // comment isn't Claude's, and any app can call itself a bot.)
+    else if (login === CHAT.claude && item.user.type === "Bot") messages.push({ from: "claude", text: item.body || "" });
   }
   return { messages: messages, url: opened.html_url, page: lastPage };
 }
@@ -233,7 +236,8 @@ async function pageState(withPlan) {
     "Campus: " + (typeof CAMPUS !== "undefined" && CAMPUS ? CAMPUS : "none (the campus screen)"),
     "View: " + view,
     "Programs: " + (programs.length ? programs.map(p => p.name + " (" + p.file + ")").join(", ") : "none"),
-    "Selected course: " + (course || "none"),
+    // (Only a course the site knows: a plan from a link can name anything.)
+    "Selected course: " + (!course ? "none" : (nodesById[course] || {}).id || "one that isn't in this program"),
     "Window: " + window.innerWidth + " x " + window.innerHeight,
     "Browser: " + navigator.userAgent,
     "Script errors: " + (errors.length ? "\n  " + errors.join("\n  ") : "none"),
@@ -422,6 +426,11 @@ async function setUpChat(event) {
   event.preventDefault();
   const token = chatEl("claude-chat-token").value.trim();
   const password = chatEl("claude-chat-new-password").value;
+  // A classic token ("ghp_") opens every repository he has. This kind can be
+  // limited to the issues of this one.
+  if (!token.startsWith("github_pat_")) {
+    return chatSay("That isn't a fine-grained token (they start with github_pat_), so it wasn't saved. See docs/claude-chat.md.");
+  }
   if (password.length < 12) return chatSay("Choose a password of at least 12 characters (a few words is easiest).");
   chatSay("Checking the token with GitHub...");
   let login = null;

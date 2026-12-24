@@ -275,7 +275,7 @@ async function openPlan(shared) {
     const incoming = shared.startsWith("z") ? await unpackSharedPlan(shared) : unpackPlan(shared);
     if (currentView !== "plan") return;     // another view was opened meanwhile
     if (incoming) {
-      const hasOwn = Object.keys(plan.placed).length > 0;
+      const hasOwn = Object.keys(plan.placed).length > 0 || (plan.electives || []).length > 0;
       if (!hasOwn || window.confirm("Replace your saved plan with the one in this link?")) {
         // (The reader's own grades stay, with the units they were earned for.)
         const units = Object.assign({}, incoming.units);

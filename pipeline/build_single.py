@@ -110,6 +110,10 @@ def main():
     page = replace_once(page, '<link rel="stylesheet" href="style.css">', "<style>\n" + style + "</style>")
     page = replace_once(page, '<link rel="stylesheet" href="motion.css">', "<style>\n" + read("motion.css") + "</style>")
     page = replace_once(page, 'href="favicon.svg"', 'href="' + icon + '"')
+    # Its scripts are inside the page, which the site's policy doesn't allow.
+    page, found = re.subn(r'  <!-- What this page may load.*?-->\n  <meta http-equiv="Content-Security-Policy"[^>]*>\n', "", page, flags=re.S)
+    if found != 1:
+        sys.exit("build_single.py: the Content-Security-Policy wasn't found in index.html")
     # A file on the device can't be installed as an app (sw.js): no manifest.
     page = re.sub(r'  <!-- Installable as an app.*?-->\n  <link rel="manifest"[^>]*>\n  <link rel="apple-touch-icon"[^>]*>\n', "", page, flags=re.S)
 

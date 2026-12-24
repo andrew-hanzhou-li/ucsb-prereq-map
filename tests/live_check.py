@@ -68,6 +68,16 @@ def wait_for_new_version(base):
         time.sleep(30)
 
 
+def wait_until(page, js, seconds=30):
+    """Wait until `js` is true. (Not wait_for_function: the site's Content-Security-Policy
+    stops it, and this check should see the site as a visitor's browser does.)"""
+    end = time.time() + seconds
+    while not page.evaluate(js):
+        if time.time() > end:
+            raise TimeoutError("%d s passed: %s" % (seconds, js))
+        page.wait_for_timeout(100)
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else LIVE
     if not base.endswith("/"):
@@ -85,7 +95,7 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base + "?check=" + str(int(time.time())) + "#campus")
-        page.wait_for_function("typeof CAMPUSES !== 'undefined' && typeof CAMPUS_DETAILS !== 'undefined'", timeout=30000)
+        wait_until(page, "typeof CAMPUSES !== 'undefined' && typeof CAMPUS_DETAILS !== 'undefined'")
         campuses = page.evaluate("""() => CAMPUSES.filter(c => isReady(c.id))
             .map(c => [c.id, (CAMPUS_DETAILS[c.id].examples || [])[0]])""")
         for campus, example in campuses:
@@ -95,7 +105,7 @@ def main():
             errors.clear()
             try:
                 page.goto(base + "#" + campus + "/" + stem)
-                page.wait_for_function("document.querySelectorAll('.box').length > 0", timeout=30000)
+                wait_until(page, "document.querySelectorAll('.box').length > 0")
                 boxes = page.evaluate("document.querySelectorAll('.box').length")
                 if errors:
                     failures.append("%s %s: script error: %s" % (campus, stem, errors[0]))

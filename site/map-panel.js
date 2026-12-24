@@ -255,7 +255,7 @@ function copyLink(button) {
                                        : "Couldn't copy here; copy the address bar instead");
     return;
   }
-  navigator.clipboard.writeText(location.href).then(
+  navigator.clipboard.writeText(location.origin + location.pathname + location.hash).then(
     function () { done("Link copied"); },
     function () { done("Couldn't copy here; copy the address bar instead"); });
 }
@@ -485,7 +485,9 @@ function reportLinkHtml(program, section) {
   const title = "[" + campusById(CAMPUS).name + "] " + where;
   // The one-file copy's address is a folder on the user's computer, often with
   // their name in it, and issues are public: only the part after the # goes.
-  const page = location.protocol === "file:" ? "one-file copy, " + location.hash : location.href;
+  // Nor what somebody added to the address behind a "?". And no "@": in an issue
+  // it calls people, or Claude (.github/workflows/claude.yml).
+  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + location.hash.replace(/@/g, "%40");
   const body = "Page: " + page + "\n" +
                "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
                "What is wrong:\n\n\n" +

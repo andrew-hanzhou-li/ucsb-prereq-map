@@ -80,6 +80,14 @@ function unpackPlan(text) {
   }
 }
 
+// A course code: plain letters, digits and signs, and short. Text that somebody
+// hid in a link as a "code" must not be shown, saved or sent on as one (the
+// owner's chat box sends the selected course). Nor a name every object has
+// ("constructor"): looked up, it would be found.
+function isCourseCode(code) {
+  return typeof code === "string" && /^[\x20-\x7E]{1,30}$/.test(code) && !(code in {});
+}
+
 function planFromData(data) {
   // A link can hold anything, and what it holds is saved, so keep only
   // what a real plan has: a start year near now, quarters like "1-F",
@@ -89,17 +97,18 @@ function planFromData(data) {
   const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
   const placed = {};
   for (const [code, slot] of Object.entries(data.p && typeof data.p === "object" ? data.p : {})) {
-    if (isSlot(slot)) placed[code] = slot;
+    if (isSlot(slot) && isCourseCode(code)) placed[code] = slot;
   }
   const units = {};
   for (const [code, n] of Object.entries(data.v && typeof data.v === "object" ? data.v : {})) {
-    if (Number.isFinite(n) && n >= 0) units[code] = n;
+    if (Number.isFinite(n) && n >= 0 && isCourseCode(code)) units[code] = n;
   }
   const info = {};
   for (const [code, facts] of Object.entries(data.i && typeof data.i === "object" ? data.i : {})) {
     if (!Array.isArray(facts) || !placed[code]) continue;
     const [title, range] = facts.map(String);
-    if (/^\d+(\.\d+)?(-\d+(\.\d+)?)?$/.test(range)) info[code] = { title: title.slice(0, 200), units: range, offered: [] };
+    // (At most three digits: the panel lists every number in the range.)
+    if (/^\d{1,3}(\.\d+)?(-\d{1,3}(\.\d+)?)?$/.test(range)) info[code] = { title: title.slice(0, 200), units: range, offered: [] };
   }
   const electives = (Array.isArray(data.e) ? data.e : [])
     .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
@@ -120,7 +129,7 @@ function planFromData(data) {
     // (A third entry is a repeated course: [key, slot, "MUS A 42"]. Then the
     // slot's program and the position inside it, slotKey.)
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
-                                                     typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {},
+                                                     isCourseCode(e[2]) ? { repeat: e[2] } : {},
                                                      typeof e[3] === "string" && typeof e[4] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
   });
 }
@@ -138,7 +147,7 @@ async function copyWhenReady(text) {
 }
 
 async function shareLink() {
-  const making = packPlanShort().then(packed => location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + packed);
+  const making = packPlanShort().then(packed => location.href.split("#")[0].split("?")[0] + planHashFor(currentPrograms) + "/" + packed);
   const copying = navigator.clipboard && location.protocol !== "file:" ? copyWhenReady(making) : null;
   const copied = copying ? await copying.then(() => true, () => false) : false;
   say(copied ? "Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."

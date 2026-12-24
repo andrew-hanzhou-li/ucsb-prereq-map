@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge notes yourself review grades records plans chat polish look network single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge notes yourself safety review grades records plans chat polish look network single
 TEST_BROWSER=webkit python3 tests/test_site.py 8765 map    # the same in WebKit (Safari's engine) or firefox; first: python3 -m playwright install firefox webkit
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
@@ -422,6 +422,23 @@ A plan with every course could still miss a rule that's only in words. So once e
 - **Auto-fill** says how many there are, after "Every requirement is planned", with a button that goes to them (`sayFinished()`, `showCheck()`). When the plan changes, that end of the message changes or goes with it (`refreshFinished()`). Scroll with `scrollReqsTo()`: `scrollIntoView()` moves the page's frame too.
 - **Programs with nothing to count** (13: all their requirements are in words, or the catalog gives none): Auto-fill said "Every requirement is planned" over an empty plan. Now it says that the plan can't count them, also when such a program is planned beside another (`onlyInWords()`). Alone, it has no section, because its requirements are the same text.
 - **A list without a number of units** (one: Berkeley Public Health, "Electives") says so under its name. It said "null units from these".
+
+## 8v. "Needed first" counts what the plan needs (2026-12-24)
+
+- "Needed first, from other departments" listed what every option needs, also after the plan had picked another one. Economics at UCSB takes ECON 5 or PSTAT 120A: with ECON 5 planned, MATH 4A (for PSTAT 120A) stayed at 0/1. That was so in 277 of 1,767 finished plans.
+- `outsideCourses()` now leaves out what an unused option needs (`optionsNotUsed()`: a choice or list that has all it needs doesn't need its other courses). Where a prerequisite is itself a "one of", an option that's planned already counts. A course that's in the plan stays listed.
+- Four finished plans keep an open course, and that's right: UCSD's Environmental Systems majors require POLI 160AA, which needs POLI 10, and UCSD teaches that only in summer.
+- The map, Auto-fill and the Transfer view still use every option (`chooseShown()` without `notUsed`).
+
+## 8w. What a stranger can't do (2026-12-24)
+
+Only a push to `main` changes the site. The owner's chat box (`docs/claude-chat.md`) is a way there, because it holds a GitHub token and Claude acts on what it sends. So:
+- **Plan links** (`planFromData()`): a course code from a link has at most 30 plain characters (`isCourseCode()`). Before, a "code" could hold hidden words, and the chat box sent them as the selected course.
+- **The page's policy** (Content-Security-Policy, in `index.html`): the page runs only the site's own scripts and pdf.js, so text that got in as code wouldn't run or read the token. A new script, font or outside address must be added there, or the browser blocks it. `build_single.py` takes it out of the one-file copy, whose scripts are inside the page.
+- **Playwright's `wait_for_function` doesn't work under the policy.** `launch()` in the tests turns the policy off, and `check_policy()` opens the site with it on. `tests/live_check.py` uses its own `wait_until()`.
+- **Problem reports, share links and "Copy a link to this course"** leave out what's behind a "?" in the address. In a report "@" becomes "%40", because "@claude" in an issue calls Claude.
+- **The workflow** (`claude.yml`) uses one exact commit of the Claude action and one version of Playwright.
+- **Not in the code:** a rule on `main` (step 4 in `docs/claude-chat.md`), and the server in front of GitHub Pages (Caddy) with its DuckDNS name. Whoever has either of those can replace the whole site.
 
 ## 9. Earlier campuses: short notes
 
