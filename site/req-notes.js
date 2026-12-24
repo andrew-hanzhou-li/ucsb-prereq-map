@@ -62,11 +62,9 @@ function noteCut(text, size) {
   return sentence > size / 2 ? sentence : start.lastIndexOf(" ");
 }
 
-// Each line after the first in a block of its own, a little apart: each is
-// often a rule of its own.
+// The lines a little apart: each is often a rule of its own.
 function noteLinesHtml(text) {
-  const lines = text.split("\n");
-  return escapeHtml(lines[0]) + lines.slice(1).map(l => '<span class="note-line">' + escapeHtml(l) + "</span>").join("");
+  return text.split("\n").map(escapeHtml).join('<span class="note-gap"></span>');
 }
 
 // The text from this place on, or most of it and a link when it's too long.

@@ -2870,7 +2870,7 @@ def check_requirement_notes(p):
     phone.click('details[data-area="s2"] > summary')
     button = phone.locator('[data-req-note="s2.4"]')
     button.scroll_into_view_if_needed()
-    size = button.evaluate("e => { const a = getComputedStyle(e, '::before'); return [parseFloat(a.width), parseFloat(a.height)]; }")
+    size = button.evaluate("e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }")
     check("notes: on a phone, \"more\" has a 44px touch area", min(size) >= 44, size)
     button.tap()
     check("notes: a tap opens it", last in phone.inner_text('details[data-area="s2"]'))
