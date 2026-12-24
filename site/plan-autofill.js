@@ -422,11 +422,11 @@ function fillPlan(quiet) {
   // General education slots in the room left (ge.js).
   const ge = typeof planGeSlots === "function" ? planGeSlots() : { added: 0, left: 0 };
   if (!quiet) {
-    // When nothing is left to plan, the campus's own cheer (campus.js).
+    // When nothing is left to plan, so and what's left to read (plan-check.js).
     const failed = Object.keys(plan.placed).filter(failedCourse);
     const again = failed.length ? " " + failed.join(", ") + (failed.length === 1 ? " was failed, so it doesn't" : " were failed, so they don't") +
       " count: click " + (failed.length === 1 ? "it" : "each one") + " to plan it again." : "";
-    const cheer = campusCheer() && everyRequirementPlanned() && !ge.left && !failed.length ? " Every requirement is planned. " + campusCheer() : "";
+    const finished = ge.left || failed.length ? { words: "", notes: 0 } : finishedPlan();
     const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
       " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
       " (dashed). Ask your department which course to take instead." : "";
@@ -436,7 +436,8 @@ function fillPlan(quiet) {
     const last = parts.pop();
     say("Auto-fill placed " + (parts.length ? parts.join(", ") + " and " : "") + last + "." +
         (slots || ge.added ? " Click a slot to choose its course." : "") +
-        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again + cheer);
+        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again + finished.words);
+    if (finished.notes) offerCheck(finished.notes);
   }
 }
 

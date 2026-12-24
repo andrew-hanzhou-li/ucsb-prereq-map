@@ -252,7 +252,7 @@ function showPlanSummary() {
   html += "<p>Press “add” beside a course in the requirements list. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. To move a course, select it and choose another " + TERM_WORD +
           ", or drag it on a computer.</p>";
-  html += '<p class="note">The gray text under a requirement comes from the catalog, sometimes with a remark on how the plan reads it. The plan doesn\'t check those rules, so read them yourself.</p>';
+  html += '<p class="note">The gray text under a requirement comes from the catalog, sometimes with a remark on how the plan reads it. The plan doesn\'t check those rules, so read them yourself. Once every course is planned, they\'re together under “Check these yourself”.</p>';
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") +
@@ -423,12 +423,19 @@ function syncReqs() {
   }
 }
 
+// Scroll to something in the requirements. On a phone the whole plan scrolls,
+// elsewhere the list by itself. (scrollIntoView() would move the page too.)
+function scrollReqsTo(target) {
+  const box = isPhone() ? planEl.area : planEl.reqs;
+  const top = box.scrollTop + target.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+  box.scrollTo({ top: top, behavior: scrollBehavior() });
+}
+
 reqsButton.addEventListener("click", function () {
   if (isPhone()) {
     // (Focus first: moving focus stops a smooth scroll that's under way.)
     planEl.reqs.focus({ preventScroll: true });
-    const top = planEl.area.scrollTop + planEl.reqs.getBoundingClientRect().top - planEl.area.getBoundingClientRect().top - 8;
-    planEl.area.scrollTo({ top: top, behavior: scrollBehavior() });
+    scrollReqsTo(planEl.reqs);
     return;
   }
   reqsOpen = !reqsOpen;

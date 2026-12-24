@@ -52,6 +52,7 @@ The site is one page with one plain script per job:
 | `credit.js` | The AP and college-credit box |
 | `planner.js`, `plan-requirements.js`, `plan-grid.js`, `plan-autofill.js`, `plan-share.js` | The Plan view, cut into files by section: terms and course facts, requirement progress, the grid, placement and Auto-fill, and sharing |
 | `req-notes.js` | The catalog's rules in words: under each requirement in the Plan view, and in folds beside the map |
+| `plan-check.js` | "Check these yourself": those rules together, once every course is planned |
 | `grades.js` | Grades, GPA, goal-GPA targets |
 | `transcript.js` | Reading a transcript from each campus's student portal in the browser |
 | `explore.js` | Units to graduate, next term, schedule risks, close programs, the same major at other UCs |

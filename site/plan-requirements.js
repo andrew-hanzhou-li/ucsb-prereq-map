@@ -612,12 +612,15 @@ function cappedUnits(limits, code, before) {
 // Work out who counts where once, for everything drawn inside fn.
 // True when every section that isn't optional has all it needs, done or planned.
 function everyRequirementPlanned() {
-  return withAllocation(function () {
-    return graph.major.sections.every(function (section, i) {
-      if (section.optional || section.requirement.optional) return true;
-      const p = progress(section.requirement, "s" + i);
-      return p.have >= p.need;
-    });
+  return withAllocation(sectionsPlanned);
+}
+
+// The same, inside withAllocation().
+function sectionsPlanned() {
+  return graph.major.sections.every(function (section, i) {
+    if (section.optional || section.requirement.optional) return true;
+    const p = progress(section.requirement, "s" + i);
+    return p.have >= p.need;
   });
 }
 
@@ -743,7 +746,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   const p = progress(node, key);
   let rule = "";
   if (node.type === "choose") rule = node.count === 1 && node.items.length <= 4 ? "One of these" : "Choose " + node.count + " of these";
-  if (node.type === "units") rule = node.units + " units from these";
+  if (node.type === "units") rule = (node.units ? node.units + " units" : "Units") + " from these";
   if (node.type === "all") rule = depth > 0 ? "All of these" : "";
   // The catalog often repeats the section's name as a rule's label; skip that.
   const label = node.label && node.label.toLowerCase() !== (sectionName || "").split(" — ").pop().toLowerCase() ? node.label : "";
@@ -852,7 +855,8 @@ function requirementCourse(code) {
 }
 
 /*
-  The column beside the grid, top to bottom:
+  The column beside the grid, top to bottom ("Check these yourself" comes
+  above the areas once all are planned: plan-check.js):
     1. Your credit: AP exams and college courses, with a button to add them.
        It's at the top because it changes everything below it (AP Calculus
        AB means MATH 3A is done, so MATH 3B isn't flagged).
@@ -906,14 +910,18 @@ function drawRequirementAreas() {
   const ge = typeof geArea === "function" ? geArea() : null;
   if (ge) areas.push(ge);
 
+  // Nothing left to plan: what's left to read (plan-check.js).
+  const check = checkArea();
+  if (check) areas.unshift(check);
+
   if (!openArea || !areas.some(a => a.key === openArea)) {
     const first = areas.find(a => a.progress.need && a.progress.have < a.progress.need);
     openArea = first ? first.key : areas[0] && areas[0].key;
   }
   const html = creditSummaryHtml() + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
-    escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
-    a.body + (a.key === "ge" ? "" : reportLinkHtml(graph.major.name, a.title)) + "</details>").join("");
+    escapeHtml(a.title) + " " + (a.count ? '<span class="req-progress">' + a.count + "</span>" : progressHtml(a.progress)) + "</h3></summary>" +
+    a.body + (a.key === "ge" || a.key === "check" ? "" : reportLinkHtml(graph.major.name, a.title)) + "</details>").join("");
   keepFocus(planEl.reqs, function () { planEl.reqs.innerHTML = html; });     // map-panel.js
 }
 

@@ -4,8 +4,9 @@
 
   The data keeps this as `description` and `notes` on a requirement, a list
   in it, or one course. (Some notes were written for this site: how the plan
-  reads an unclear rule.) They show in two places:
+  reads an unclear rule.) They show in three places:
     - the Plan view: under the requirement (plan-requirements.js)
+    - and together, once every course is planned (plan-check.js)
     - beside the map: in a fold under each section (map-panel.js)
   Nothing here is checked against the plan: the reader has to read them.
 */
@@ -61,6 +62,9 @@ function noteLines(words, node) {
 function noteText(node) {
   const shown = node.type === "text" ? node.text || node.description || "" : "";
   const lines = [];
+  if (node.type === "units" && !node.units) {
+    lines.push("Stepwise has no number of units for this list, so the plan can't count it. Look it up in the catalog.");
+  }
   for (const words of [node.description, node.notes]) {
     if (words && shown.includes(words)) continue;
     for (const line of noteLines(words, node)) if (!lines.includes(line)) lines.push(line);
@@ -81,24 +85,28 @@ function noteLinesHtml(text) {
   return text.split("\n").map(escapeHtml).join('<span class="note-gap"></span>');
 }
 
-// The text from this place on, or most of it and a link when it's too long.
-function noteFromHtml(text, from, key) {
+// The text from this place on, or most of it and a link to `page` (the
+// program in the catalog) when it's too long.
+function noteFromHtml(text, from, page) {
   if (text.length <= NOTE_MOST) return noteLinesHtml(text.slice(from));
-  return noteLinesHtml(text.slice(from, noteCut(text, NOTE_MOST))) + '… <a href="' + escapeHtml(catalogPage(key)) +
+  return noteLinesHtml(text.slice(from, noteCut(text, NOTE_MOST))) + '… <a href="' + escapeHtml(page) +
          '" target="_blank" rel="noopener">The rest is in the catalog</a>';
 }
 
 // In the Plan view: the note, or its start and a "more" button. (Both parts
 // are always on the page, so a printed plan has both: style.css.)
 function noteHtml(node, key) {
-  const text = noteText(node);
+  return foldedNoteHtml(noteText(node), key, catalogPage(key));
+}
+
+function foldedNoteHtml(text, key, page) {
   if (!text) return "";
   if (text.length <= NOTE_START * 1.25) return '<p class="req-note">' + noteLinesHtml(text) + "</p>";
   const cut = noteCut(text, NOTE_START);
   const open = openNotes.has(noteId(key));
   return '<p class="req-note">' + noteLinesHtml(text.slice(0, cut)) +
          '<span class="req-note-dots"' + (open ? " hidden" : "") + "> …</span>" +
-         '<span class="req-note-rest"' + (open ? "" : " hidden") + ">" + noteFromHtml(text, cut, key) + "</span> " +
+         '<span class="req-note-rest"' + (open ? "" : " hidden") + ">" + noteFromHtml(text, cut, page) + "</span> " +
          '<button type="button" class="text-button" data-req-note="' + escapeHtml(key) + '" aria-expanded="' + open + '" aria-label="' +
          (open ? "less" : "more") + ' of this note">' + (open ? "less" : "more") + "</button></p>";
 }
@@ -117,24 +125,35 @@ function noteName(names, text) {
   return text.toLowerCase().startsWith(name.toLowerCase()) ? "" : name + ": ";
 }
 
-// Beside the map: a section's rules in words, in a fold. A text requirement
-// is there too: the map shows it nowhere else.
-function sectionNotesHtml(section, key) {
+// A section's rules in words, its text requirements too: each text, with
+// the names it goes with and the place of the first. `applies(node, key,
+// list)` can leave out a requirement and all that's in it.
+function sectionNotes(section, key, applies) {
   const sectionName = section.name.split(" — ").pop().toLowerCase();
-  const found = new Map();      // a note's text -> the names it goes with
-  function look(node, nameAbove) {
+  const found = new Map();
+  function look(node, key, nameAbove, list) {
+    if (applies && !applies(node, key, list)) return;
     const label = (node.label || "").toLowerCase() === sectionName ? "" : readable(node.label || "");
     const name = node.type === "course" ? node.code || "" : label.replace(/[.:]+$/, "") || nameAbove;
     const words = node.type === "text" ? node.text || node.description || node.label || "" : "";
     const text = [words, noteText(node)].filter(Boolean).join("\n");
-    if (text) found.set(text, (found.get(text) || new Set()).add(name));
-    for (const item of node.items || []) look(item, name);
+    if (text && !found.has(text)) found.set(text, { names: new Set(), key: key });
+    if (text) found.get(text).names.add(name);
+    (node.items || []).forEach((item, i) => look(item, key + "." + i, name, node));
   }
-  look({ type: "section", notes: section.notes, items: [section.requirement] }, "");
+  look({ type: "section", notes: section.notes }, key, "");
+  look(section.requirement, key, "");
+  return found;
+}
+
+// Beside the map: the section's rules in a fold (the map shows its text
+// requirements nowhere else).
+function sectionNotesHtml(section, key) {
+  const found = sectionNotes(section, key);
   if (!found.size) return "";
   let html = '<details class="section-notes"><summary>' + howMany(found.size, "note") + "</summary>";
-  for (const [text, names] of found) {
-    html += '<p class="note">' + escapeHtml(noteName(Array.from(names), text)) + noteFromHtml(text, 0, key) + "</p>";
+  for (const [text, note] of found) {
+    html += '<p class="note">' + escapeHtml(noteName(Array.from(note.names), text)) + noteFromHtml(text, 0, catalogPage(key)) + "</p>";
   }
   return html + "</details>";
 }

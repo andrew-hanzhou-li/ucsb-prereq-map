@@ -2913,6 +2913,104 @@ def check_requirement_notes(p):
     browser.close()
 
 
+def check_yourself(p):
+    """"Check these yourself" (plan-check.js): once every course is planned,
+    the rules the plan can't check are together above the requirements."""
+    browser = launch(p)
+    page = new_page(browser, viewport={"width": 1500, "height": 900})
+    open_empty_plan(page, "ucsb", "economics-ba")
+    area = page.locator('[data-area="check"]')
+    check("check yourself: not there while a course is missing", area.count() == 0)
+    page.click("#plan-autofill")
+    notes = area.locator(".req-note").count()
+    message = page.inner_text("#plan-message")
+    check("check yourself: Auto-fill says how many notes the plan can't check",
+          "Every requirement is planned." in message and "The catalog also has %d notes that the plan can't check. Read them" % notes in message, message)
+    titles = area.locator("h4").all_inner_texts()
+    check("check yourself: first of the requirements, open, with its number of notes",
+          page.evaluate("document.querySelector('.req-section').dataset.area") == "check" and area.get_attribute("open") is not None and
+          "%d notes" % notes in area.locator("summary").inner_text() and notes >= 5, area.locator("summary").inner_text())
+    check("check yourself: the notes are by section, then the whole program's",
+          len(titles) == 4 and titles[0] == "Pre-major" and titles[-1] == "For the whole program" and
+          "Econ 10A must be taken at UCSB." in area.inner_text() and "In order to qualify for admission" in area.inner_text(), titles)
+    more = area.locator("[data-req-note]").last
+    key = more.get_attribute("data-req-note")
+    more.click()
+    check("check yourself: \"more\" opens a long note there, and not the same note under its requirement", page.evaluate(
+        "key => [document.querySelector(`[data-req-note='${key}']`).textContent, document.querySelectorAll('[data-req-note][aria-expanded=true]').length]", key) == ["less", 1])
+
+    # "Read them" brings the list into view and moves nothing else.
+    page.click('details[data-area="s2"] > summary')
+    page.evaluate("planEl.reqs.scrollTop = 9999")
+    page.click("[data-plan-check]")
+    page.wait_for_function("() => { const a = document.querySelector('[data-area=check] > summary').getBoundingClientRect(), b = planEl.reqs.getBoundingClientRect(); "
+                           "return a.top >= b.top && a.top < b.top + 40; }", timeout=5000)
+    check("check yourself: \"Read them\" opens the list and has the focus", page.evaluate(
+        "[document.querySelector('[data-area=check]').open, document.activeElement === document.querySelector('[data-area=check] > summary')]") == [True, True])
+    check("check yourself: the page's frame stays where it is",
+          page.evaluate("[document.documentElement.scrollTop, document.body.scrollTop, document.querySelector('.mast').getBoundingClientRect().top]") == [0, 0, 0])
+    page.emulate_media(media="print")
+    check("check yourself: it prints, without buttons", area.is_visible() and "Econ 10A must be taken at UCSB." in area.inner_text() and
+          area.locator(".text-button:visible").count() == 0)
+    page.emulate_media(media="screen")
+    page.evaluate("() => { delete plan.placed['ECON 101']; planChanged(); }")
+    check("check yourself: gone when a course is taken out", area.count() == 0)
+    page.click("[data-plan-check]")
+    check("check yourself: \"Read them\" then goes to the requirements", page.evaluate("document.activeElement === planEl.reqs"))
+
+    # Only the notes about this plan.
+    got = page.evaluate("""() => {
+      const course = code => ({ type: "course", code: code }), text = (words, more) => Object.assign({ type: "text", text: words }, more);
+      const all = (label, notes, code, more) => Object.assign({ type: "all", label: label, notes: notes, items: [course(code)] }, more);
+      const was = graph;
+      const sections = [
+        { name: "Tracks", requirement: { type: "choose", count: 1, items: [all("Track A", "A's rule.", "ECON 1"), all("Track B", "B's rule.", "ECON 101"),
+          text("Or pass the exam."), text("Tracks cannot be combined.")] } },
+        { name: "Honors", optional: true, requirement: all("Honors", "Honors rule.", "ECON 1") },
+        { name: "Rest", requirement: { type: "all", items: [text("Give a recital."), all("Extra", "Extra rule.", "ECON 101", { optional: true }),
+          { type: "all", items: [course("ECON 2")], notes: "- ECON 2\\n- ECON 9AA-ZZ" }] } },
+      ];
+      graph = Object.assign({}, was, { major: Object.assign({}, was.major, { sections: sections, narrative: ["Letter grades **only**."] }) });
+      try { return withAllocation(() => [sectionsPlanned(), notesToCheck().map(g => [g.title, g.notes.map(n => n.text)])]); }
+      finally { graph = was; } }""")
+    check("check yourself: no notes of options not used, optional parts, or more courses to choose", got == [True, [
+        ["Tracks", ["Track A: A's rule.", "Tracks cannot be combined."]], ["Rest", ["Give a recital."]],
+        ["For the whole program", ["Letter grades only."]]]], got)
+
+    # Two programs: each program's notes, with its own page in the catalog.
+    open_page(page, "#ucsb/plan/economics-ba+theater-minor")
+    page.wait_for_function("graph && graph.major.programs.length === 2 && currentView === 'plan'")
+    got = page.evaluate("""() => withAllocation(() => { const whole = notesToCheck().pop();
+      return [whole.title, graph.major.programs.map(p => whole.notes.filter(n => n.text.startsWith(p.label + ": ")).map(n => n.page === p.source))]; })""")
+    check("check yourself: with two programs, a note goes with its own program's page",
+          got[0] == "For each whole program" and all(pages and all(pages) for pages in got[1]), got)
+
+    # All the requirements are in words: nothing is "planned".
+    open_empty_plan(page, "ucd", "history-minor")
+    page.click("#plan-autofill")
+    message = page.inner_text("#plan-message")
+    check("check yourself: a program all in words isn't called planned",
+          "Every requirement" not in message and "the catalog gives them only in words" in message and area.count() == 0, message)
+    open_page(page, "#ucb/plan/public-health-ba")
+    check("check yourself: a list without a number of units says so", page.evaluate(
+        "document.querySelector('.plan-reqs').textContent.includes('Stepwise has no number of units for this list') && !document.querySelector('.plan-reqs').textContent.includes('null')"))
+    check("check yourself: no JavaScript errors", not page.errors, page.errors)
+
+    # A phone: the list is far under the message.
+    phone = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
+    open_empty_plan(phone, "ucsb", "economics-ba")
+    phone.tap("#plan-autofill")
+    sizes = phone.evaluate("[...document.querySelectorAll('#plan-message .text-button, [data-area=check] [data-req-note]')].map(e => e.getBoundingClientRect()).map(r => Math.min(r.width, r.height))")
+    check("check yourself: on a phone, its buttons are 44px", len(sizes) >= 3 and min(sizes) >= 44, sizes)
+    phone.tap("[data-plan-check]")
+    phone.wait_for_function("() => { const a = document.querySelector('[data-area=check] > summary').getBoundingClientRect(), b = planEl.area.getBoundingClientRect(); "
+                            "return a.top >= b.top && a.top < b.top + 60; }", timeout=5000)
+    check("check yourself: on a phone, \"Read them\" scrolls to it, and nothing is too wide", phone.evaluate(
+        "[document.documentElement.scrollTop, document.body.scrollTop, document.documentElement.scrollWidth <= innerWidth]") == [0, 0, True])
+    check("check yourself: no JavaScript errors on a phone", not phone.errors, phone.errors)
+    browser.close()
+
+
 def check_ge(p):
     """18. General education in the Plan (ge.js, data/<campus>/ge.json):
     the rules for the major's college and degree, progress from courses done
@@ -5508,6 +5606,7 @@ PARTS = {
     "transfer": check_transfer,
     "ge": check_ge,
     "notes": check_requirement_notes,
+    "yourself": check_yourself,
     "review": check_ui_review,
     "grades": check_past_grades,
     "records": check_student_records,

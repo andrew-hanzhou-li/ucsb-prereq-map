@@ -56,7 +56,7 @@ Open work:
 - `site/`:
   - `campus.js`: campus list and status (`ready` / `next` / `later`), and `CAMPUS_DETAILS` (catalog name, links, terms);
   - the map: `app.js` (loading), `map-marks.js`, `map-layout.js`, `map-routes.js`, `map-lines.js`, `map-panel.js`;
-  - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `req-notes.js` (the catalog's words under a requirement, section 8t), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
+  - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `req-notes.js` (the catalog's words under a requirement, section 8t), `plan-check.js` (those words together once a plan is full, section 8u), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
   - code that runs while the page loads may only use names from its own file or files loaded before it (`index.html` order).
 - `pipeline/convert/`: converter code that two or more campuses share (`edits.py`, `rows.py`, `prose.py`, `shorthand.py`). No campus converter loads another's. After a change to any converter, run `python3 pipeline/check_converters.py --only <campus>`: it fails if another campus's files change.
 - `docs/PLAN-all-uc.md`: the plan, decisions and a section per campus, with scores and known limits.
@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge notes review grades records plans chat polish look network single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge notes yourself review grades records plans chat polish look network single
 TEST_BROWSER=webkit python3 tests/test_site.py 8765 map    # the same in WebKit (Safari's engine) or firefox; first: python3 -m playwright install firefox webkit
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
@@ -410,8 +410,17 @@ The data keeps rules that no node type can hold ("Econ 10A must be taken at UCSB
 - **Beside the map:** a fold under each section in "Requirements" (`sectionNotesHtml()`, called in `showMajorSummary()`), with the text requirements too. Lists with the same note share it, with their names (the first three of more than four). A note for the whole section has no name.
 - **Left out:** a first line that only repeats the heading ("Select two courses from:" over "Choose 2 of these"), courses the list has already, and words a text requirement shows already. Of 6,198 requirements with notes, 5,586 show one.
 - **Over 2,000 characters** (33 notes, most of them whole pages of Berkeley's catalog): cut, with a link to that program's page in the catalog (print adds the address).
-- **Not checked:** the plan doesn't read the rules in them. The About box and "How the plan works" say so. A program can still say "Every requirement is planned" with such a rule open.
+- **Not checked:** the plan doesn't read the rules in them. The About box and "How the plan works" say so. A full plan lists them (section 8u).
 - **Print, fixed with this:** a printed plan had no list names or course codes in its requirements, because the print style hid every button there. A list that's folded on the screen still prints folded, as its name, its number of courses and its note.
+
+## 8u. "Check these yourself" (2026-12-24)
+
+A plan with every course could still miss a rule that's only in words. So once every requirement that counts is planned or done, `site/plan-check.js` puts a section at the top of the requirements with everything the plan can't check.
+- **What's in it** (`notesToCheck()`): the notes and text requirements of each section (section 8t), then the program's own notes (`narrative`), which the Plan view showed nowhere before. A program has 4 on average (the middle one), and some have about 20.
+- **What's not** (`usedInPlan()`): optional parts, options of a "one of these" that the plan doesn't use, courses of a unit list that aren't counted, and the lines "The catalog also lists ..." and exam scores. An option in words ("or pass the exam") is left out too, unless it limits something (must, only, cannot, maximum, no more). When in doubt a note stays in: one too many costs a line, one too few could cost a term.
+- **Auto-fill** says how many there are, after "Every requirement is planned", with a button that goes to them (`offerCheck()`, `showCheck()`). Scroll with `scrollReqsTo()`: `scrollIntoView()` moves the page's frame too.
+- **Programs with nothing to count** (12, all their requirements in words): Auto-fill said "Every requirement is planned" over an empty plan. Now it says that the plan can't count them, and there's no section, because the requirements are the same text.
+- **A list without a number of units** (one: Berkeley Public Health, "Electives") says so under its name. It said "null units from these".
 
 ## 9. Earlier campuses: short notes
 
