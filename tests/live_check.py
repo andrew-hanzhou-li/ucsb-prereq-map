@@ -104,6 +104,9 @@ def main():
             stem = example[0]
             errors.clear()
             try:
+                # (By way of an empty page: from one campus to the next the site
+                # reloads itself, and until then the last campus's map is still there.)
+                page.goto("about:blank")
                 page.goto(base + "#" + campus + "/" + stem)
                 wait_until(page, "document.querySelectorAll('.box').length > 0")
                 boxes = page.evaluate("document.querySelectorAll('.box').length")
