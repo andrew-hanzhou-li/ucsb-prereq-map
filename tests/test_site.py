@@ -1294,9 +1294,14 @@ def part_front_and_majors(p):
     page.wait_for_timeout(300)
     page.fill("#major-input", "physics")
     page.locator("#major-input").blur()
+    # (Safari loses the selection as the button is let go, unless the page stops that.)
+    page.evaluate("() => { window.letGo = []; document.addEventListener('mouseup', e => window.letGo.push(e.defaultPrevented)); }")
     page.click("#major-input")
     check("major search: clicking into the box selects its text",
           page.evaluate("[el.majorInput.selectionStart, el.majorInput.selectionEnd]") == [0, len("physics")])
+    kept = page.evaluate("window.letGo.splice(0)")
+    page.click("#major-input")
+    check("major search: ...in Safari too, and a second click places the cursor", [kept, page.evaluate("window.letGo")] == [[True], [False]], kept)
     page.fill("#major-input", "")
     check("front page: course search is on", page.is_enabled("#course-input"))
     page.click("#course-input")
@@ -2658,6 +2663,13 @@ def check_transfer(p):
     page.click("#college-clear")
     check("transfer: \"not at a college\" takes the college years out",
           page.evaluate("!plan.college && planSlots().every(s => !s.college) && Object.values(plan.placed).every(s => !atCollege(s))"))
+    # Safari's suggestion list keeps Enter, so all the page gets is the key going down.
+    page.wait_for_function("document.getElementById('college-options').options.length > 0", timeout=10000)
+    page.fill("#college-input", "De Anza College")
+    page.evaluate("""document.getElementById('college-input').dispatchEvent(
+        new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}))""")
+    check("transfer: Enter in the college box works in Safari too", page.evaluate("plan.college") == "De Anza College")
+    page.click("#college-clear")
     check("transfer: UCSB is a TAG campus", "takes part in the Transfer Admission Guarantee" in page.inner_text("#transfer-area"))
     check("transfer: no JavaScript errors", not page.errors, page.errors)
     page.close()
@@ -2943,6 +2955,17 @@ def check_ui_review(p):
     check("review: copying the share link starts during the click", started == 1, started)
     check("review: ...and what's copied is the whole link",
           text == page.evaluate("packPlanShort().then(p => location.href.split('#')[0] + planHashFor(currentPrograms) + '/' + p)"), text[:80])
+    # A browser that refuses the new way copies the text; one that refuses both shows the link.
+    page.evaluate("""() => { window.said = []; const real = say; say = t => { window.said.push(t); real(t); };
+      window.RealItem = ClipboardItem; ClipboardItem = function () { throw new TypeError('no promises here'); };
+      navigator.clipboard.writeText = t => { window.plain = t; return Promise.resolve(); }; }""")
+    page.evaluate("shareLink()")
+    fallback = page.evaluate("[window.plain, window.said.at(-1)]")
+    check("review: a browser that refuses that copies the plain text", fallback[0] == text and fallback[1].startswith("Link copied"), fallback[1][:60])
+    page.evaluate("navigator.clipboard.writeText = () => Promise.reject(new Error('refused')); shareLink()")
+    shown = page.evaluate("window.said.at(-1)")
+    check("review: ...and one that can't copy at all shows the link", shown == "Copy this link: " + text, shown[:60])
+    page.evaluate("() => { ClipboardItem = window.RealItem; }")
     check("review: no pattern that older Safari can't read (it would stop the whole file)",
           page.evaluate(r"""async () => { const bad = [];
             for (const script of document.querySelectorAll('script[src]'))
@@ -3528,7 +3551,7 @@ def check_records_two_tabs(browser):
     check("records: Undo takes back the last change only", second.evaluate("Object.keys(plan.placed)") == ["ECON 1"])
     # UCLA renamed some AP exams: a tab opened before that still saves the old name.
     for tab in tabs:
-        tab.goto(SITE + "#ucla/plan/economics-ba")
+        open_page(tab, "#ucla/plan/economics-ba")
         tab.wait_for_function("typeof graph !== 'undefined' && graph && CAMPUS === 'ucla' && currentView === 'plan' && creditTable && creditTable.ap.some(e => e.was === 'US')", timeout=20000)
     first.evaluate("localStorage.setItem(CREDIT_KEY, JSON.stringify(Object.assign({}, credit, { ap: { US: 4 } })))")
     second.wait_for_function("Object.keys(credit.ap).length > 0", timeout=5000)

@@ -15,7 +15,7 @@
     - no match: "No match for 'xyz'. Did you mean …?"
 */
 
-// The two boxes that still use a <datalist> (compare with a program, your
+// Two boxes in forms still use a <datalist> (compare with a program, your
 // college): Safari keeps Enter for its own list, and the form is never sent.
 // So once the text is one of the suggestions, Enter presses the form's button.
 function enterSends(event) {

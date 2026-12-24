@@ -127,24 +127,22 @@ function planFromData(data) {
 
 // Safari lets a page copy only during the click itself, and the link takes a
 // moment to make. So copying starts at once, with a promise of the text.
-function copyWhenReady(text) {
-  if (typeof ClipboardItem === "undefined" || !navigator.clipboard.write) return text.then(t => navigator.clipboard.writeText(t));
-  const blob = text.then(t => new Blob([t], { type: "text/plain" }));
-  return navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
-    .catch(() => text.then(t => navigator.clipboard.writeText(t)));
+// A browser that can't do that copies the plain text once it's ready.
+async function copyWhenReady(text) {
+  try {
+    const blob = text.then(t => new Blob([t], { type: "text/plain" }));
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+  } catch (error) {
+    await navigator.clipboard.writeText(await text);
+  }
 }
 
 async function shareLink() {
   const making = packPlanShort().then(packed => location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + packed);
   const copying = navigator.clipboard && location.protocol !== "file:" ? copyWhenReady(making) : null;
-  const url = await making;
-  if (copying) {
-    copying.then(
-      () => say("Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."),
-      () => say("Copy this link: " + url));
-  } else {
-    say("Copy this link: " + url);
-  }
+  const copied = copying ? await copying.then(() => true, () => false) : false;
+  say(copied ? "Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."
+             : "Copy this link: " + await making);
 }
 
 // The plan's file name: the campus and the programs ("ucsb-economics-ba-plan.csv").

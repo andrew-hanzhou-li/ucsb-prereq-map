@@ -389,7 +389,7 @@ Andrew asked for one big sweep instead of fixing random test failures two at a t
 ## 8s. Firefox and Safari (2026-12-23)
 
 The site suite and the random-click script ran in Firefox and in WebKit, the engine Safari uses. The suite itself still runs in Chromium only, here and on GitHub. Found and fixed:
-- **Map, in every browser:** the line "Further up: ..." covered a course near the map's edge while it was pointed at, and took its click. It now moves past the course (`keepOffFocus()` in `map-lines.js`).
+- **Map, in every browser:** the line "Further up: ..." covered a course near the map's edge while it was pointed at, and took its click. It now moves past the course if there's room (`keepOffFocus()` in `map-lines.js`). In the strip above a small phone's sheet there may be none, and it can still cover the course there.
 - **Enter** in "Compare with" and in the college box did nothing in Safari, which keeps Enter for its suggestion list (`enterSends()` in `search.js`).
 - **Search box:** a click selects its text in Safari too, so typing replaces it.
 - **Hold button** (Forget, in the Claude chat): Safari dropped quick clicks, because the words change under the press. The words can't be pressed now.
