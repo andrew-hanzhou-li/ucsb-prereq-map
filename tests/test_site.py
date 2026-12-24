@@ -214,7 +214,7 @@ def wait_for_function(page, js, *, arg=None, timeout=30000):
     while True:
         try:
             if page.evaluate(look, arg):
-                return
+                return True
         except PlaywrightError as error:
             # (The page went to another address meanwhile: look again there.)
             if "context was destroyed" not in str(error):
@@ -3047,6 +3047,11 @@ def check_safety(p):
     check("safety: the preview of a shared link comes from the site's own address", len(addresses) >= 3 and all(a.startswith("https://stepwise.duckdns.org/") for a in addresses), addresses)
 
     # The owner's chat box: what it sends, and whose words it shows as Claude's.
+    open_page(page, "?claude#ucsb/aquatic-biology-bs")
+    page.wait_for_function("typeof pageState === 'function' && graph && graph.pools.length", timeout=20000)
+    got = page.evaluate("async () => { selected = graph.pools[0].id; const state = await pageState(false); selected = null; return [graph.pools[0].id, state]; }")
+    check("safety: the chat box names a list card that's selected", "Selected course: " + got[0] + "\n" in got[1], got[1][:300])
+    page.goto("about:blank")
     open_page(page, "?claude#ucsb/plan/economics-ba")
     page.wait_for_function("typeof pageState === 'function'", timeout=20000)
     got = page.evaluate("""async hidden => { const lines = []; for (const code of [hidden, "e7", "constructor", "ECON 1", null]) { planSelected = code;
@@ -3119,8 +3124,8 @@ def check_policy(p, browser):
     stopped["Auto-fill and a PDF transcript"] = page.evaluate("blocked")
     check("safety: the site's policy stops nothing of the site's own", not any(stopped.values()) and not late and not errors and
           page.evaluate("Object.keys(plan.placed).length") > 5, [stopped, late, errors])
-    fonts = page.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').length)")
-    check("safety: its typeface loads under the policy", fonts > 0, fonts)
+    until("typeface", "[...document.fonts].some(f => f.status === 'loaded')")
+    check("safety: its typeface loads under the policy", "typeface" not in late, page.evaluate("[...document.fonts].map(f => f.family + ' ' + f.status)"))
     page.evaluate("""() => { window.ran = []; document.body.insertAdjacentHTML("beforeend", `<img src="favicon.svg" onload="ran.push('image')"><a id="bad" href="javascript:ran.push('link')">x</a>`);
         const script = document.createElement("script"); script.textContent = "ran.push('script')"; document.body.append(script);
         const far = document.createElement("script"); far.src = "https://example.com/x.js"; document.body.append(far); document.getElementById("bad").click();

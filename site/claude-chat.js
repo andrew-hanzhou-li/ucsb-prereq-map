@@ -226,14 +226,15 @@ async function pageState(withPlan) {
   const programs = typeof currentPrograms !== "undefined" ? currentPrograms : [];
   const course = view === "plan" ? (typeof planSelected !== "undefined" ? planSelected : null)
                                  : (typeof selected !== "undefined" ? selected : null);
+  // (Only a course or list card the site knows: a plan from a link can name anything.)
+  const known = nodesById[course] || (graph && graph.pools.find(p => p.id === course)) || {};
   const errors = window.stepwiseErrors || [];
   const lines = [
     "Page: " + location.origin + location.pathname + knownHash() + (withPlan ? sharedPlanInAddress() : ""),
     "Campus: " + (typeof CAMPUS !== "undefined" && CAMPUS ? CAMPUS : "none (the campus screen)"),
     "View: " + view,
     "Programs: " + (programs.length ? programs.map(p => p.name + " (" + p.file + ")").join(", ") : "none"),
-    // (Only a course the site knows: a plan from a link can name anything.)
-    "Selected course: " + (!course ? "none" : (nodesById[course] || {}).id || "one that isn't in this program"),
+    "Selected course: " + (!course ? "none" : known.id || "one that isn't in this program"),
     "Window: " + window.innerWidth + " x " + window.innerHeight,
     "Browser: " + navigator.userAgent,
     "Script errors: " + (errors.length ? "\n  " + errors.join("\n  ") : "none"),
