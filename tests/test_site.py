@@ -2925,7 +2925,8 @@ def check_yourself(p):
     notes = area.locator(".req-note").count()
     message = page.inner_text("#plan-message")
     check("check yourself: Auto-fill says how many notes the plan can't check",
-          "Every requirement is planned." in message and "The catalog also has %d notes that the plan can't check. Read them" % notes in message, message)
+          "Every requirement is planned." in message and "There are also %d notes that the plan can't check. Read them" % notes in message, message)
+    page.wait_for_function("document.getElementById('announce').textContent.endsWith(\"notes that the plan can't check.\")", timeout=5000)      # (a screen reader hears it too)
     titles = area.locator("h4").all_inner_texts()
     check("check yourself: first of the requirements, open, with its number of notes",
           page.evaluate("document.querySelector('.plan-reqs details').className") == "req-check" and area.get_attribute("open") is not None and
@@ -2959,9 +2960,15 @@ def check_yourself(p):
           area.locator(".text-button:visible").count() == 0)
     page.emulate_media(media="screen")
     page.evaluate("() => { delete plan.placed['ECON 101']; planChanged(); }")
-    check("check yourself: gone when a course is taken out", area.count() == 0)
-    page.click("[data-plan-check]")
-    check("check yourself: \"Read them\" then goes to the requirements", page.evaluate("document.activeElement === planEl.reqs"))
+    check("check yourself: gone when a course is taken out, and \"Read them\" with it",
+          area.count() == 0 and page.locator("[data-plan-check]").count() == 0 and "Auto-fill placed" in page.inner_text("#plan-message"))
+    page.click("#plan-autofill")
+    check("check yourself: back when Auto-fill plans it again", area.count() == 1 and page.locator("[data-plan-check]").count() == 1)
+    open_page(page, "#ucsb/plan/theater-minor")
+    page.wait_for_function("graph.major.name.startsWith('Theater') && currentView === 'plan'")
+    check("check yourself: another program's message has no \"Read them\"", page.locator("[data-plan-check]").count() == 0)
+    open_page(page, "#ucsb/plan/economics-ba")
+    page.wait_for_function("graph.major.name.startsWith('Economics') && currentView === 'plan'")
 
     # Only the notes about this plan.
     got = page.evaluate("""() => {
@@ -2972,14 +2979,19 @@ def check_yourself(p):
         { name: "Tracks", requirement: { type: "choose", count: 1, items: [all("Track A", "A's rule.", "ECON 1"), all("Track B", "B's rule.", "ECON 101"),
           text("Or pass the exam."), text("General Guidelines"), text("Tracks cannot be combined.")] } },
         { name: "Honors", optional: true, requirement: all("Honors", "Honors rule.", "ECON 1") },
+        { name: "Electives", requirement: { type: "choose", count: 1, items: [all("Field work", "Both halves must be taken to count as one.", "ECON 101"), text("Anthropology"),
+          text("Approved courses have numbers from 100 to 199.")] } },
         { name: "Rest", notes: "A section's rule.", requirement: { type: "all", items: [text("Give a recital."), all("Extra", "Extra rule.", "ECON 101", { optional: true }),
           { type: "all", items: [course("ECON 2")], notes: "- ECON 2\\n- ECON 9AA-ZZ" }] } },
       ];
       graph = Object.assign({}, was, { major: Object.assign({}, was.major, { sections: sections, narrative: ["Letter grades **only**."] }) });
+      const mine = plan;
+      plan = Object.assign({}, plan, { placed: { "ECON 1": "1-F", "ECON 2": "1-W" }, electives: [{ id: "e1", slot: "4-F", key: "s2" }] });
       try { return withAllocation(() => [sectionsPlanned(), notesToCheck().map(g => [g.title, g.notes.map(n => n.text)])]); }
-      finally { graph = was; } }""")
-    check("check yourself: no notes of options not used, optional parts, or more courses to choose", got == [True, [
-        ["Tracks", ["Track A: A's rule.", "Tracks cannot be combined."]], ["Rest", ["A section's rule.", "Give a recital."]],
+      finally { graph = was; plan = mine; } }""")
+    check("check yourself: no notes of options not used, optional parts, or more courses to choose; all of a list with an open slot", got == [True, [
+        ["Tracks", ["Track A: A's rule.", "Tracks cannot be combined."]],
+        ["Electives", ["Field work: Both halves must be taken to count as one.", "Approved courses have numbers from 100 to 199."]], ["Rest", ["A section's rule.", "Give a recital."]],
         ["For the whole program", ["Letter grades only."]]]], got)
 
     # Two programs: each program's notes, with its own page in the catalog.
@@ -2996,6 +3008,12 @@ def check_yourself(p):
     message = page.inner_text("#plan-message")
     check("check yourself: a program all in words isn't called planned",
           "Every requirement" not in message and "the catalog gives them only in words" in message and area.count() == 0, message)
+    open_empty_plan(page, "ucd", "economics-ab+history-minor")
+    page.click("#plan-autofill")
+    message = page.inner_text("#plan-message")
+    check("check yourself: nor is a plan of two programs, one of them all in words",
+          "Every requirement" not in message and "can't count the requirements of History" in message and "Read them" in message and
+          "In History (minor) it can't count anything." in area.inner_text(), [message, area.inner_text()[:300]])
     open_page(page, "#ucb/plan/public-health-ba")
     check("check yourself: a list without a number of units says so", page.evaluate(
         "document.querySelector('.plan-reqs').textContent.includes('Stepwise has no number of units for this list') && !document.querySelector('.plan-reqs').textContent.includes('null')"))

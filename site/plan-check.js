@@ -12,10 +12,22 @@
   Track B, when Track A is planned).
 */
 
-// Whether the plan counts anything in this program. (A few have all their
-// requirements in words, so nothing is ever missing.) Call inside withAllocation().
-function countsAnything() {
-  return graph.major.sections.some((section, i) => !section.optional && progress(section.requirement, "s" + i).need > 0);
+// The programs in which the plan can't count anything: all their
+// requirements are in words, so nothing ever looks missing. Call inside
+// withAllocation().
+function onlyInWords() {
+  const sections = graph.major.sections;
+  return graph.major.programs.filter(function (program, i, programs) {
+    const end = i + 1 < programs.length ? programs[i + 1].first : sections.length;
+    return !sections.slice(program.first, end).some((section, j) =>
+      !section.optional && progress(section.requirement, "s" + (program.first + j)).need > 0);
+  });
+}
+
+// Whether an option says more than its name. ("Anthropology", one of the
+// subjects to choose from, is no rule.)
+function saysMore(node) {
+  return (ownWords(node) + " " + noteText(node)).trim().split(/\s+/).length > 6 || (node.items || []).some(saysMore);
 }
 
 // Whether a note on this requirement is about this plan. `list` is the
@@ -23,6 +35,8 @@ function countsAnything() {
 function usedInPlan(node, key, list) {
   if (node.optional) return false;
   if (!list || list.type === "all") return true;
+  // An elective slot can still become any course of its list.
+  if (slotsOf(key.slice(0, key.lastIndexOf("."))).length && saysMore(node)) return true;
   if (list.type === "units") {
     const counted = activeAllocation[key.slice(0, key.lastIndexOf("."))] || [];
     return node.type === "text" || coursesInRequirement(node).some(code => counted.includes(code));
@@ -30,8 +44,7 @@ function usedInPlan(node, key, list) {
   if (node.type === "text") {
     // In a "one of these", words are one more option ("or pass the exam"):
     // another one is taken. Unless they limit the choice.
-    const words = node.text || node.description || node.label || "";
-    return list.count > 1 || list.items.length === 1 || /\b(must|only|cannot|maximum|no more)\b|^and\b/i.test(words);
+    return list.count > 1 || list.items.length === 1 || /\b(must|only|cannot|maximum|no more)\b|^and\b/i.test(ownWords(node));
   }
   const p = progress(node, key);
   return p.need > 0 && p.have >= p.need;
@@ -76,40 +89,55 @@ function countNotes(groups) {
 let checkOpen = true;      // until the reader closes it
 
 function checkHtml() {
-  if (!sectionsPlanned() || !countsAnything()) return "";
+  const words = onlyInWords();
+  if (!sectionsPlanned() || words.length === graph.major.programs.length) return "";
   const groups = notesToCheck();
   if (!groups.length) return "";
   return '<details class="req-check"' + (checkOpen ? " open" : "") + "><summary><h3>Check these yourself " +
          '<span class="req-progress">' + howMany(countNotes(groups), "note") + "</span></h3></summary>" +
-         '<p class="note">Every course requirement is planned or done. The plan can\'t check what the catalog gives only in words, so read these notes yourself.</p>' +
+         '<p class="note">The plan has a course or an elective slot for everything it can count in ' + escapeHtml(graph.major.name) + "." +
+         (words.length ? " In " + escapeHtml(words.map(p => p.name).join(" and ")) + " it can't count anything." : "") +
+         " It can't check these notes: rules that the catalog gives only in words, and remarks on how Stepwise read the catalog. Read them yourself.</p>" +
          groups.map(group => "<h4>" + escapeHtml(group.title) + "</h4>" +
                              group.notes.map(note => foldedNoteHtml(note.text, note.key, note.page)).join("")).join("") + "</details>";
 }
 
-planEl.reqs.addEventListener("toggle", function (event) {
-  if (event.target.classList.contains("req-check")) checkOpen = event.target.open;
-}, true);
+// (The click, by mouse or key: "toggle" comes later, after a redraw maybe.)
+planEl.reqs.addEventListener("click", function (event) {
+  const summary = event.target.closest(".req-check > summary");
+  if (summary) checkOpen = !summary.parentElement.open;
+});
 
 // The end of Auto-fill's message when nothing is left to plan: that it's
-// done, the campus's own cheer (campus.js), and how many notes to read.
+// done, with the campus's own cheer (campus.js), and what's left to read.
 function finishedPlan() {
   return withAllocation(function () {
-    if (!sectionsPlanned()) return { words: "", notes: 0 };
-    if (!countsAnything()) {
-      return { words: " The plan can't count this program's requirements: the catalog gives them only in words, so read them yourself.", notes: 0 };
-    }
-    const notes = countNotes(notesToCheck());
-    return { words: (campusCheer() ? " Every requirement is planned. " + campusCheer() : "") +
-                    (notes ? " The catalog also has " + howMany(notes, "note") + " that the plan can't check." : ""), notes: notes };
+    if (!sectionsPlanned()) return { words: "", toRead: "", notes: 0 };
+    const words = onlyInWords();
+    const names = words.length === graph.major.programs.length ? thisProgram() : words.map(p => p.name).join(" and ");
+    const notes = words.length === graph.major.programs.length ? 0 : countNotes(notesToCheck());
+    return {
+      words: words.length ? " The plan can't count the requirements of " + names + ": the catalog gives them only in words, so read them yourself."
+           : campusCheer() ? " Every requirement is planned. " + campusCheer() : "",
+      toRead: !notes ? "" : notes === 1 ? " There is also 1 note that the plan can't check." : " There are also " + notes + " notes that the plan can't check.",
+      notes: notes,
+    };
   });
 }
 
-// After that message: a button that goes to the notes. On a phone they're
-// far down, and on a small window the requirements are folded away.
-function offerCheck(notes) {
+// That last sentence with a button that goes to the notes: on a phone
+// they're far down, and in a small window the requirements are folded away.
+function offerCheck(finished) {
   checkOpen = true;
-  planEl.message.insertAdjacentHTML("beforeend", ' <button type="button" class="text-button" data-plan-check>' +
-                                    (notes === 1 ? "Read it" : "Read them") + "</button>");
+  planEl.message.insertAdjacentHTML("beforeend", '<span class="check-offer" data-program="' + escapeHtml(graph.major.id) + '">' + finished.toRead +
+    ' <button type="button" class="text-button" data-plan-check>' + (finished.notes === 1 ? "Read it" : "Read them") + "</button></span>");
+}
+
+// The message stays when the plan or the program changes. Its offer goes
+// when the list it was about is gone.
+function dropOldOffer(listShown) {
+  const offer = planEl.message.querySelector(".check-offer");
+  if (offer && (!listShown || offer.dataset.program !== graph.major.id)) offer.remove();
 }
 
 function showCheck() {
@@ -120,8 +148,7 @@ function showCheck() {
     syncReqs();      // plan-grid.js
   }
   drawRequirements();
-  // (Gone if the plan changed since the message: then the requirements.)
-  const target = planEl.reqs.querySelector(".req-check > summary") || planEl.reqs;
-  target.focus({ preventScroll: true });
-  scrollReqsTo(target);
+  const summary = planEl.reqs.querySelector(".req-check > summary");
+  summary.focus({ preventScroll: true });
+  scrollReqsTo(summary);
 }
