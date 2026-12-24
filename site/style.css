@@ -1071,7 +1071,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   html, body { height: auto; overflow: visible; background: #fff; }
   .mast-nav, .campus-switch, .sub > :not(.chosen), .plan-tools, .panel, .map-area,
   #footer-repo, .report-link, dialog, .offscreen, .plan-years,
-  .plan-reqs button, .chosen button { display: none !important; }
+  .plan-reqs .text-button, .plan-reqs .req-thread, .chosen button { display: none !important; }
+  /* (The names of lists and courses are buttons too: they stay, as text.) */
+  .req-toggle::before { content: none; }
   :root[data-campus] body:not(.choosing-campus) .mast { background: none; color: var(--ink); }
   :root[data-campus] body:not(.choosing-campus) .mast .campus-label,
   :root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: var(--ink); }
@@ -1085,6 +1087,7 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-reqs summary { list-style: none; }
   .req-note-rest { display: inline !important; }
   .req-note-dots { display: none !important; }
+  .req-note a::after { content: " (" attr(href) ")"; }
 }
 
 /* ---------------------------------------------------------------------------

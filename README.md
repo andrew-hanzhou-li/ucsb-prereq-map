@@ -31,7 +31,7 @@ All nine catalogs are the 2026-27 editions. For eight campuses, the score comes 
 ## Features
 
 - **Map:** courses sit in numbered steps, so a course's prerequisites are always in an earlier step. Point at a course to see what it needs in red and what it unlocks in blue. Every course links to its entry in the official catalog.
-- **Plan:** a term grid with Auto-fill, Undo and Move to. A course whose prerequisites aren't done before its term gets a "needs" note. The catalog's own rules and notes show under each requirement, for you to read: the plan doesn't check them. A plan can combine a major with a minor or a second major.
+- **Plan:** a term grid with Auto-fill, Undo and Move to. A course whose prerequisites aren't done before its term gets a "needs" note. Rules that the catalog gives only in words show under their requirement, for you to read: the plan doesn't check them. A plan can combine a major with a minor or a second major.
 - **Credit:** each campus's AP chart, plus college credit and courses you've already taken. An exam that can stand for one of several courses counts as one.
 - **Transcripts:** a reader for each campus's student portal (GOLD, TritonLink, MyUCLA, CalCentral and the others). It reads the transcript in your browser and shows every row for you to check before anything is applied.
 - **Transfer view:** two community college years before the UC years, the program's lower-division courses, and links to ASSIST.

@@ -225,7 +225,9 @@ function showMajorSummary() {
   if (typeof exploreHtml === "function") html += exploreHtml("map");
 
   html += "<h3>Requirements</h3><ul>";
-  for (const section of graph.major.sections) html += "<li>" + escapeHtml(readable(section.name)) + sectionNotesHtml(section) + "</li>";     // req-notes.js
+  graph.major.sections.forEach(function (section, i) {
+    html += "<li>" + escapeHtml(readable(section.name)) + sectionNotesHtml(section, "s" + i) + "</li>";      // req-notes.js
+  });
   html += "</ul>";
   if (graph.major.narrative.length) {
     html += "<details><summary>Notes from the catalog</summary>" +

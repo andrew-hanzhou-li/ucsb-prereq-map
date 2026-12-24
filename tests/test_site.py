@@ -2760,10 +2760,12 @@ def check_transfer(p):
 
 
 # Every note in a program that the site doesn't show, and isn't just "Select
-# two courses from:" over a list headed "Choose 2 of these" or a text that is
-# on the page already. `files`: the programs. Returns [how many notes, those].
+# two courses from:" over a list of that number, a course the list has, or a
+# text that is on the page already. (A whole catalog page is cut: only what
+# comes before the cut is looked for.) `files`: the programs. Returns [how many notes, those].
 MISSING_NOTES = """async files => {
   const squeeze = t => t.replace(/[*]{2}/g, '').replace(/\\s+/g, ' ').trim();
+  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   const missing = []; let count = 0;
   for (const file of files) {
     graph = await (await fetch(file)).json();
@@ -2773,11 +2775,16 @@ MISSING_NOTES = """async files => {
       shown.querySelectorAll('.req-note-dots, button').forEach(e => e.remove());
       const cut = shown.querySelector('a') !== null;       // a whole catalog page: its end is a link
       const page = squeeze(shown.textContent) + ' ' + (node.type === 'text' ? squeeze(node.text || node.description || '') : '');
+      let place = 0;
       for (const line of [node.description, node.notes].filter(Boolean).join('\\n').split('\\n').map(l => squeeze(l).replace(/^- /, ''))) {
+        place += line.length + 3;
+        if (cut && place > 1500) break;
         count++;
-        const repeats = /^(please )?(select|choose|complete|take)\\b/i.test(line) && line.length < 60;
+        const number = node.type === 'units' ? node.units : node.count;
+        const repeats = /^(please )?(select|choose|complete|take)\\b/i.test(line) && line.length < 60 &&
+          line.toLowerCase().split(/[^a-z0-9]+/).some(w => w === String(number) || w === words[number]);
         const listed = (node.items || []).some(i => i.code === line || (i.items || []).some(j => j.code === line));
-        if (line && !page.includes(line) && !repeats && !listed && !cut) missing.push(file + ' ' + key + ': ' + line.slice(0, 80));
+        if (line && !page.includes(line) && !repeats && !listed) missing.push(file + ' ' + key + ': ' + line.slice(0, 80));
       }
       (node.items || []).forEach((item, i) => look(item, key + '.' + i));
     };
@@ -2816,6 +2823,9 @@ def check_requirement_notes(p):
     check("notes: a printed plan has all of it", page.evaluate(
         "[...document.querySelectorAll('.req-note-rest')].every(e => getComputedStyle(e).display === 'inline') && "
         "[...document.querySelectorAll('.req-note-dots')].every(e => getComputedStyle(e).display === 'none')"))
+    printed = area.inner_text()
+    check("print: the requirements have their lists' names and course codes, without the buttons",
+          "Choose 6 of these" in printed and "ECON 100B" in printed and "add" not in printed.split(), printed[:300])
     page.emulate_media(media="screen")
 
     # What's shown, from the data
@@ -2849,7 +2859,21 @@ def check_requirement_notes(p):
     check("notes: and opens them", fold.locator(".note").inner_text() == "Econ 10A must be taken at UCSB.", fold.inner_text())
     lists = page.locator(".panel .section-notes").last
     lists.locator("summary").click()
-    check("notes: a list's notes come after its name", "E. One additional UD Economics elective course" in lists.inner_text(), lists.inner_text()[:200])
+    check("notes: a list's notes come after its name", "E: One additional UD Economics elective course" in lists.inner_text(), lists.inner_text()[:200])
+
+    # Lists with the same note share it, and a text requirement is there too.
+    beside = lambda section: page.evaluate("s => { const d = document.createElement('div'); d.innerHTML = sectionNotesHtml(s, 's0'); "
+                                           "return [...d.querySelectorAll('.note')].map(n => n.textContent); }", section)
+    same = [{"type": "all", "label": "Area %s." % name, "items": listed, "notes": "Only one may count."} for name in "AB"]
+    got = beside({"name": "Electives", "requirement": {"type": "all", "items": same + [{"type": "text", "label": "Exam", "text": "Pass the exam."}]}})
+    check("notes: beside the map, lists with the same note are all named, and text requirements show",
+          got == ["Area A, Area B: Only one may count.", "Exam: Pass the exam."], got)
+
+    # Two programs: a cut note links to its own program's page.
+    open_page(page, "#ucb/economics-ba+geography-minor")
+    links = page.evaluate("""() => [...document.querySelectorAll('.panel .section-notes a')].map(a => a.href)""")
+    sources = page.evaluate("graph.major.programs.map(p => p.source)")
+    check("notes: with two programs, a cut note links to its own program's page", links and set(links) == {sources[1]} and sources[0] != sources[1], [links, sources])
 
     # A course's own note, at another campus
     open_page(page, "#uci/plan/chemistry-b-s")

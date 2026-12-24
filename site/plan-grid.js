@@ -252,7 +252,7 @@ function showPlanSummary() {
   html += "<p>Press “add” beside a course in the requirements list. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. To move a course, select it and choose another " + TERM_WORD +
           ", or drag it on a computer.</p>";
-  html += '<p class="note">The gray text under a requirement is the catalog\'s own. The plan doesn\'t check those rules, so read them yourself.</p>';
+  html += '<p class="note">The gray text under a requirement comes from the catalog, sometimes with a remark on how the plan reads it. The plan doesn\'t check those rules, so read them yourself.</p>';
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") +
