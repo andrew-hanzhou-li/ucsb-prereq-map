@@ -12,13 +12,13 @@
   <meta property="og:description" content="Stepwise plans your degree quarter by quarter: pick your major and get every course in the order you can take it, a plan that fills in the rest, and your progress toward each requirement.">
   <!-- The picture shown under a shared link (made by build_preview.py).
        Absolute addresses, because Reddit and Discord fetch it from the site. -->
-  <meta property="og:url" content="https://ucsbplanner.duckdns.org/">
-  <meta property="og:image" content="https://ucsbplanner.duckdns.org/preview.png">
+  <meta property="og:url" content="https://stepwise.duckdns.org/">
+  <meta property="og:image" content="https://stepwise.duckdns.org/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Computer Engineering map with ECE 152A selected: what it needs in red, what it unlocks in blue.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://ucsbplanner.duckdns.org/preview.png">
+  <meta name="twitter:image" content="https://stepwise.duckdns.org/preview.png">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPCEtLSBBIHJ1bGVkIGNhdGFsb2cgcGFnZSB3aXRoIGEgcmVkIHBlbmNpbCBsaW5lLCBpbiB0aGUgc2l0ZSdzIGNvbG9ycy4gLS0+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZmNmY2ZiIi8+CiAgPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIzMSIgaGVpZ2h0PSIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQyMTI1Ii8+CiAgPHBhdGggZD0iTTYgOUgyNk02IDE1SDIwTTYgMjFIMjQiIHN0cm9rZT0iIzFkMjEyNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTggMTFDMTAgMTggMTggMTQgMjIgMjMiIHN0cm9rZT0iI2IzMjYxZSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   <style>
 /*
@@ -2309,6 +2309,8 @@ if ("serviceWorker" in navigator && !window.EMBEDDED &&
 // notes script errors, so a message can say what went wrong on the page.
 function wantsClaudeChat() {
   if (window.EMBEDDED || location.protocol === "file:") return false;
+  // (Not inside another site's page: it could cover the box and steer his clicks.)
+  if (window.top !== window.self) return false;
   if (/[?&]claude\b/.test(location.search)) return true;
   try {
     return localStorage.getItem("stepwise-claude-chat") !== null;
@@ -2538,8 +2540,17 @@ function defaultStartYear() {
 
 let plan = loadPlan();
 
+// A course code: plain letters, digits and signs, and short. Text that somebody
+// hid in a link as a "code" must not be shown, saved or sent on as one (the
+// owner's chat box sends the selected course). Nor a name every object has
+// ("constructor"): looked up, it would be found.
+function isCourseCode(code) {
+  return typeof code === "string" && /^[\x20-\x7E]{1,30}$/.test(code) && !(code in {});
+}
+
 /*
-  A plan the page can show, from a saved plan or a share link. A term this
+  A plan the page can show, from a saved plan or a share link. Names that
+  can't be a course's or a slot's are dropped (isCourseCode). A term this
   campus doesn't have (Winter at Berkeley) or a year outside the plan breaks
   every page with that course in it, and the plan is saved, so it would stay
   broken. So:
@@ -2553,8 +2564,19 @@ function cleanPlan(saved) {
   const p = Object.assign(emptyPlan(), saved);
   for (const name of ["placed", "units", "grades", "added"]) {
     if (!p[name] || typeof p[name] !== "object") p[name] = {};
+    for (const code of Object.keys(p[name])) if (!isCourseCode(code)) delete p[name][code];
   }
-  p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string");
+  // (Facts of courses outside the program. The panel lists every number in a
+  // range of units, so one with four digits would freeze the page.)
+  for (const code of Object.keys(p.info || {})) {
+    if (!isCourseCode(code) || /\d{4}/.test((p.info[code] || {}).units)) delete p.info[code];
+  }
+  // (An elective slot's key: "s2.0.3", or "ge.E+WRT" in ge.js.)
+  p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string" && /^[\w.+|-]{1,60}$/.test(e.key));
+  for (const e of p.electives) {
+    if (e.repeat && !isCourseCode(e.repeat)) delete e.repeat;
+    if (e.program && !(/^[\w.-]{1,120}$/.test(e.program) && /^[\w.]{1,60}$/.test(e.at))) { delete e.program; delete e.at; }
+  }
   p.firstYear = p.firstYear === 3 ? 3 : 1;
   p.cap = Math.min(30, Math.max(4, Number(p.cap) || defaultTermCap()));
 
@@ -3409,6 +3431,19 @@ function transferHashFor(programs) {
   return campusHash() + "transfer/" + programs.map(p => stem(p.file)).join("+");
 }
 
+// The part of the address after "#", put together from what the site knows.
+// The address itself can have a stranger's words in it (from a link), and
+// they must not go into the owner's message to Claude (claude-chat.js) or a
+// problem report.
+function knownHash() {
+  if (!CAMPUS || document.body.classList.contains("choosing-campus")) return "#campus";
+  const asked = readHash();
+  const programs = asked.stems.map(s => majors.find(m => stem(m.file) === s)).filter(Boolean);
+  if (asked.view === "plan") return planHashFor(programs);
+  if (asked.view === "transfer") return transferHashFor(programs);
+  return hashFor(programs, nodesById[asked.course] ? asked.course : null);
+}
+
 // Keep the address bar in step with the selection, so copying it shares this
 // exact view. replaceState changes the address without adding a Back step
 // for every click, and without firing "hashchange".
@@ -4026,7 +4061,8 @@ function updateTakenStatus() {
       options is in the major, the first one the catalog lists is added.
       "Every outside course" adds all the rest.
   The settings come from the map's Show checkboxes, or from the planner,
-  which always wants { electives: false, everyOutside: false, inactive: false }.
+  which always wants { electives: false, everyOutside: false, inactive: false }
+  (and skipDone or notUsed: see the end of chooseShown).
 */
 function mapSettings() {
   return { electives: el.showElectives.checked, everyOutside: el.showOutside.checked, inactive: el.showInactive.checked };
@@ -4080,14 +4116,18 @@ function chooseShown(settings) {
       // Otherwise the first option whose courses are all still offered
       // (CMPSC 48 is retired, so CMPSC 189A's "48 or 56 or …" picks 56).
       const offered = options.find(option => coursesIn(option).every(code => nodesById[code] && nodesById[code].status === "active"));
-      if (!covered) walk(offered || options[0]);
+      // (In "Needed first", first of all an option that's planned already, and not failed.)
+      const planned = settings.notUsed && options.find(option => coursesIn(option).every(willBeDone));
+      if (!covered) walk(planned || offered || options[0]);
     }
   }
   // (The planner passes skipDone: a course already done doesn't need its
-  // prerequisites added. Passing CMPSC 16 means no CMPSC 8.)
+  // prerequisites added. Passing CMPSC 16 means no CMPSC 8. notUsed: options
+  // the plan does without, so it doesn't need what they need either.)
   for (const course of graph.nodes) {
     if (course.in_major && result.has(course.id) && (course.role === "required" || course.role === "choice")) {
       if (settings.skipDone && isDone(course.id)) continue;
+      if (settings.notUsed && settings.notUsed.has(course.id)) continue;
       walk(course.requires);
     }
   }
@@ -5473,7 +5513,7 @@ function copyLink(button) {
                                        : "Couldn't copy here; copy the address bar instead");
     return;
   }
-  navigator.clipboard.writeText(location.href).then(
+  navigator.clipboard.writeText(location.origin + location.pathname + location.hash).then(
     function () { done("Link copied"); },
     function () { done("Couldn't copy here; copy the address bar instead"); });
 }
@@ -5703,7 +5743,11 @@ function reportLinkHtml(program, section) {
   const title = "[" + campusById(CAMPUS).name + "] " + where;
   // The one-file copy's address is a folder on the user's computer, often with
   // their name in it, and issues are public: only the part after the # goes.
-  const page = location.protocol === "file:" ? "one-file copy, " + location.hash : location.href;
+  // And only what the site knows of that, not a stranger's words: "@claude" in an
+  // issue calls Claude (.github/workflows/claude.yml).
+  // (When the list of programs didn't load, that is the program's file name.)
+  const asked = readHash().stems.filter(s => /^[a-z0-9-]{1,120}$/.test(s)).map(s => ({ file: s }));
+  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + (majors.length ? knownHash() : hashFor(asked));
   const body = "Page: " + page + "\n" +
                "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
                "What is wrong:\n\n\n" +
@@ -7424,11 +7468,10 @@ function drawRequirementAreas() {
   }
   const outside = outsideCourses();
   if (outside.length) {
-    const done = outside.filter(inPlanOrDone).length;
     areas.push({
       key: "outside",
       title: "Needed first, from other departments",
-      progress: { have: done, need: outside.length },
+      progress: { have: outside.filter(willBeDone).length, done: outside.filter(isDone).length, need: outside.length },
       body: '<p class="note">Not part of ' + escapeHtml(thisProgram()) + ", but courses in it need them.</p>" +
             '<ul class="req-list">' + outside.map(code => "<li>" + requirementCourse(code) + "</li>").join("") + "</ul>",
     });
@@ -7451,11 +7494,53 @@ function drawRequirementAreas() {
   refreshFinished();      // plan-check.js
 }
 
-// Courses from other departments that the requirements need (the same ones
-// the map adds), sorted by prerequisite order.
+// Options the plan does without: a "one of these" or a list that has all it
+// needs doesn't need its other courses. (Economics at UCSB takes ECON 5 or
+// PSTAT 120A. With ECON 5 planned, the MATH 4A before PSTAT 120A isn't needed.)
+// So does an optional section or group, until a course in it is planned.
+// Call inside withAllocation().
+function optionsNotUsed() {
+  const named = new Set(), used = new Set();
+  function visit(node, key, needed) {
+    if (node.type === "course") {
+      if (!node.code) return;
+      named.add(node.code);
+      if (needed || inPlanOrDone(node.code)) used.add(node.code);
+      return;
+    }
+    if (!node.items) return;
+    let open = needed && !node.optional;
+    if (open && node.type !== "all") {
+      const p = progress(node, key);
+      open = p.have < p.need;
+    }
+    node.items.forEach((item, i) => visit(item, key + "." + i, open));
+  }
+  graph.major.sections.forEach((section, i) => visit(section.requirement, "s" + i, !section.optional));
+  return new Set(Array.from(named).filter(code => !used.has(code)));
+}
+
+// What's still missing from a course's prerequisites: every option, where
+// it's one of several.
+function stillLacked(node) {
+  if (canBeMet(node, willBeDone) || hasPlacementOption(node)) return [];
+  return node.type === "and" ? node.items.flatMap(stillLacked) : coursesIn(node);
+}
+
+// Courses from other departments that the plan needs, in prerequisite order:
+// what the map adds, but not for an option the plan does without. Two kinds
+// of those stay listed all the same: one that's in the plan, and one that a
+// planned course's "needs" note names. (The Physics minor's PHYS 129L, an
+// elective, needs PHYS 29.)
 function outsideCourses() {
-  const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
-  return Array.from(needed).filter(code => !nodesById[code].in_major)
+  const settings = { electives: false, everyOutside: false, inactive: false, skipDone: true };
+  const needed = chooseShown(Object.assign({ notUsed: optionsNotUsed() }, settings));
+  const lacked = new Set(Object.keys(plan.placed).filter(code => missingPrereqs(code).length)
+    .flatMap(code => stillLacked(courseInfo(code).requires)));
+  chooseShown(settings).forEach(code => { if (inPlanOrDone(code) || lacked.has(code)) needed.add(code); });
+  // (The online version, when that's the one in the plan: ENGR W 3 for ENGR 3.)
+  const asPlanned = code => [code, onlineTwin(code), onlineBase(code)].find(c => c && plan.placed[c] && nodesById[c]) || code;
+  return Array.from(new Set(Array.from(needed, asPlanned))).filter(code => !nodesById[code].in_major)
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }
 
@@ -8135,7 +8220,7 @@ async function openPlan(shared) {
     const incoming = shared.startsWith("z") ? await unpackSharedPlan(shared) : unpackPlan(shared);
     if (currentView !== "plan") return;     // another view was opened meanwhile
     if (incoming) {
-      const hasOwn = Object.keys(plan.placed).length > 0;
+      const hasOwn = Object.keys(plan.placed).length > 0 || (plan.electives || []).length > 0;
       if (!hasOwn || window.confirm("Replace your saved plan with the one in this link?")) {
         // (The reader's own grades stay, with the units they were earned for.)
         const units = Object.assign({}, incoming.units);
@@ -9473,7 +9558,8 @@ function planFromData(data) {
   // A link can hold anything, and what it holds is saved, so keep only
   // what a real plan has: a start year near now, quarters like "1-F",
   // numbers of units, and elective slots with a key and a quarter.
-  // (cleanPlan, student.js, then puts the quarters inside the plan.)
+  // (cleanPlan, student.js, then drops what isn't a course code or a slot's
+  // key, and puts the quarters inside the plan.)
   const start = Number(data.s);
   const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
   const placed = {};
@@ -9488,7 +9574,8 @@ function planFromData(data) {
   for (const [code, facts] of Object.entries(data.i && typeof data.i === "object" ? data.i : {})) {
     if (!Array.isArray(facts) || !placed[code]) continue;
     const [title, range] = facts.map(String);
-    if (/^\d+(\.\d+)?(-\d+(\.\d+)?)?$/.test(range)) info[code] = { title: title.slice(0, 200), units: range, offered: [] };
+    // (At most three digits: the panel lists every number in the range.)
+    if (/^\d{1,3}(\.\d+)?(-\d{1,3}(\.\d+)?)?$/.test(range)) info[code] = { title: title.slice(0, 200), units: range, offered: [] };
   }
   const electives = (Array.isArray(data.e) ? data.e : [])
     .filter(e => Array.isArray(e) && typeof e[0] === "string" && isSlot(e[1]));
@@ -9501,7 +9588,7 @@ function planFromData(data) {
     summer: Boolean(data.u),
     cap: Number(data.c) || defaultTermCap(),
     // (General education, ge.js: the rules chosen, and whether Auto-fill adds slots.)
-    ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
+    ge: Array.isArray(data.g) && /^[\w-]{1,40}$/.test(data.g[0]) ? { system: data.g[0], off: Boolean(data.g[1]) } : undefined,
     placed: placed,
     units: units,
     info: info,
@@ -9527,7 +9614,7 @@ async function copyWhenReady(text) {
 }
 
 async function shareLink() {
-  const making = packPlanShort().then(packed => location.href.split("#")[0] + planHashFor(currentPrograms) + "/" + packed);
+  const making = packPlanShort().then(packed => location.href.split("#")[0].split("?")[0] + planHashFor(currentPrograms) + "/" + packed);
   const copying = navigator.clipboard && location.protocol !== "file:" ? copyWhenReady(making) : null;
   const copied = copying ? await copying.then(() => true, () => false) : false;
   say(copied ? "Link copied. It holds your plan (not your grades); anyone who opens it gets a copy."
