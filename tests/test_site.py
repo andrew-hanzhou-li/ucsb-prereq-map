@@ -2916,6 +2916,15 @@ def check_requirement_notes(p):
 def check_yourself(p):
     """"Check these yourself" (plan-check.js): once every course is planned,
     the rules the plan can't check are together above the requirements."""
+    # (The scripts share one page. Two functions with one name: the last loaded
+    # wins, and the other file breaks. The chat box loads only for Andrew.)
+    where = {}
+    for file in sorted(pathlib.Path("site").glob("*.js")):
+        for name in re.findall(r"^(?:async )?(?:function|const|let|var|class) +([A-Za-z_$][\w$]*)", file.read_text(encoding="utf-8"), re.M):
+            where.setdefault(name, set()).add(file.name)
+    twice = {name: files for name, files in where.items() if len(files) > 1}
+    check("scripts: no name is defined in two of them", len(where) > 500 and not twice, twice)
+
     browser = launch(p)
     page = new_page(browser, viewport={"width": 1500, "height": 900})
     open_empty_plan(page, "ucsb", "economics-ba")

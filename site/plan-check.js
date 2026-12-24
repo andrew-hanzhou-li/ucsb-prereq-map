@@ -27,7 +27,7 @@ function onlyInWords() {
 // Whether an option says more than its name. ("Anthropology", one of the
 // subjects to choose from, is no rule.)
 function saysMore(node) {
-  return (ownWords(node) + " " + noteText(node)).trim().split(/\s+/).length > 6 || (node.items || []).some(saysMore);
+  return (textWords(node) + " " + noteText(node)).trim().split(/\s+/).length > 6 || (node.items || []).some(saysMore);
 }
 
 // Whether a note on this requirement is about this plan. `list` is the
@@ -44,7 +44,7 @@ function usedInPlan(node, key, list) {
   if (node.type === "text") {
     // In a "one of these", words are one more option ("or pass the exam"):
     // another one is taken. Unless they limit the choice.
-    return list.count > 1 || list.items.length === 1 || /\b(must|only|cannot|maximum|no more)\b|^and\b/i.test(ownWords(node));
+    return list.count > 1 || list.items.length === 1 || /\b(must|only|cannot|maximum|no more)\b|^and\b/i.test(textWords(node));
   }
   const p = progress(node, key);
   return p.need > 0 && p.have >= p.need;

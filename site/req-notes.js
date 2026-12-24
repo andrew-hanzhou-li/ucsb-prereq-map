@@ -73,7 +73,7 @@ function noteText(node) {
 }
 
 // The words of a text requirement ("" for the others).
-function ownWords(node) {
+function textWords(node) {
   return node.type === "text" ? node.text || node.description || node.label || "" : "";
 }
 
@@ -140,7 +140,7 @@ function sectionNotes(section, key, applies) {
     if (applies && !applies(node, key, list)) return;
     const label = (node.label || "").toLowerCase() === sectionName ? "" : readable(node.label || "");
     const name = node.type === "course" ? node.code || "" : label.replace(/[.:]+$/, "") || nameAbove;
-    const text = [ownWords(node), noteText(node)].filter(Boolean).join("\n");
+    const text = [textWords(node), noteText(node)].filter(Boolean).join("\n");
     if (text && !found.has(text)) found.set(text, { names: new Set(), key: key });
     if (text) found.get(text).names.add(name);
     (node.items || []).forEach((item, i) => look(item, key + "." + i, name, node));
