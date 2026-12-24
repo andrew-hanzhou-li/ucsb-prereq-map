@@ -208,18 +208,14 @@ function ownWords(body) {
   return (cut < 0 ? body : body.slice(0, cut)).replace(/^\s*@claude\s*/i, "").trim();
 }
 
-// The page's address, put together from the parts the site knows. Text that
-// somebody added to a link must not reach Claude inside Andrew's message.
-function pageAddress(withPlan) {
-  const page = location.origin + location.pathname;
-  if (typeof readHash !== "function") return page;
-  if (!CAMPUS || document.body.classList.contains("choosing-campus")) return page + "#campus";
+// The shared plan that's still in the address, for "Attach my plan". When the
+// site knows the programs, it opens the plan and takes it out of the address
+// itself (openPlan). With a program it doesn't know, whatever a stranger wrote
+// in the link stays there, so then it's left out.
+function sharedPlanInAddress() {
   const asked = readHash();
-  const programs = asked.stems.map(s => majors.find(m => stem(m.file) === s)).filter(Boolean);
-  if (asked.view === "transfer") return page + transferHashFor(programs);
-  if (asked.view === "map") return page + hashFor(programs, nodesById[asked.course] ? asked.course : null);
-  // A shared plan's address holds the plan: it goes only when "Attach my plan" is ticked.
-  return page + planHashFor(programs) + (withPlan && asked.shared ? "/" + asked.shared : "");
+  const known = asked.stems.length > 0 && asked.stems.every(s => majors.some(m => stem(m.file) === s));
+  return known && /^[\w-]+$/.test(asked.shared || "") ? "/" + asked.shared : "";
 }
 
 // What the page looked like when he sent the message.
@@ -232,7 +228,7 @@ async function pageState(withPlan) {
                                  : (typeof selected !== "undefined" ? selected : null);
   const errors = window.stepwiseErrors || [];
   const lines = [
-    "Page: " + pageAddress(withPlan),
+    "Page: " + location.origin + location.pathname + knownHash() + (withPlan ? sharedPlanInAddress() : ""),
     "Campus: " + (typeof CAMPUS !== "undefined" && CAMPUS ? CAMPUS : "none (the campus screen)"),
     "View: " + view,
     "Programs: " + (programs.length ? programs.map(p => p.name + " (" + p.file + ")").join(", ") : "none"),
@@ -422,13 +418,17 @@ function chatSay(text) {
 // 6. Setting up, unlocking, locking
 // ---------------------------------------------------------------------------
 
+// A classic token ("ghp_") opens every repository he has. The fine-grained
+// kind can be limited to the issues of this one.
+function isNarrowToken(token) {
+  return token.startsWith("github_pat_");
+}
+
 async function setUpChat(event) {
   event.preventDefault();
   const token = chatEl("claude-chat-token").value.trim();
   const password = chatEl("claude-chat-new-password").value;
-  // A classic token ("ghp_") opens every repository he has. This kind can be
-  // limited to the issues of this one.
-  if (!token.startsWith("github_pat_")) {
+  if (!isNarrowToken(token)) {
     return chatSay("That isn't a fine-grained token (they start with github_pat_), so it wasn't saved. See docs/claude-chat.md.");
   }
   if (password.length < 12) return chatSay("Choose a password of at least 12 characters (a few words is easiest).");
@@ -456,6 +456,7 @@ async function unlockChat(event) {
   const token = saved ? await unlockToken(saved, chatEl("claude-chat-password").value) : null;
   chatEl("claude-chat-password").value = "";
   if (!token) return chatSay("Wrong password.");
+  if (!isNarrowToken(token)) return chatSay("This device has a token that opens every repository. Press \"Forget this device\" and set it up with a fine-grained one.");
   rememberUnlocked(token);
   chatSay("");
   openChat();

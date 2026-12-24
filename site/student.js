@@ -199,8 +199,17 @@ function defaultStartYear() {
 
 let plan = loadPlan();
 
+// A course code: plain letters, digits and signs, and short. Text that somebody
+// hid in a link as a "code" must not be shown, saved or sent on as one (the
+// owner's chat box sends the selected course). Nor a name every object has
+// ("constructor"): looked up, it would be found.
+function isCourseCode(code) {
+  return typeof code === "string" && /^[\x20-\x7E]{1,30}$/.test(code) && !(code in {});
+}
+
 /*
-  A plan the page can show, from a saved plan or a share link. A term this
+  A plan the page can show, from a saved plan or a share link. Names that
+  can't be a course's or a slot's are dropped (isCourseCode). A term this
   campus doesn't have (Winter at Berkeley) or a year outside the plan breaks
   every page with that course in it, and the plan is saved, so it would stay
   broken. So:
@@ -214,8 +223,19 @@ function cleanPlan(saved) {
   const p = Object.assign(emptyPlan(), saved);
   for (const name of ["placed", "units", "grades", "added"]) {
     if (!p[name] || typeof p[name] !== "object") p[name] = {};
+    for (const code of Object.keys(p[name])) if (!isCourseCode(code)) delete p[name][code];
   }
-  p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string");
+  // (Facts of courses outside the program. The panel lists every number in a
+  // range of units, so one with four digits would freeze the page.)
+  for (const code of Object.keys(p.info || {})) {
+    if (!isCourseCode(code) || /\d{4}/.test((p.info[code] || {}).units)) delete p.info[code];
+  }
+  // (An elective slot's key: "s2.0.3", or "ge.E+WRT" in ge.js.)
+  p.electives = (Array.isArray(p.electives) ? p.electives : []).filter(e => e && typeof e.key === "string" && /^[\w.+|-]{1,60}$/.test(e.key));
+  for (const e of p.electives) {
+    if (e.repeat && !isCourseCode(e.repeat)) delete e.repeat;
+    if (e.program && !(/^[\w.-]{1,120}$/.test(e.program) && /^[\w.]{1,60}$/.test(e.at))) { delete e.program; delete e.at; }
+  }
   p.firstYear = p.firstYear === 3 ? 3 : 1;
   p.cap = Math.min(30, Math.max(4, Number(p.cap) || defaultTermCap()));
 

@@ -80,28 +80,21 @@ function unpackPlan(text) {
   }
 }
 
-// A course code: plain letters, digits and signs, and short. Text that somebody
-// hid in a link as a "code" must not be shown, saved or sent on as one (the
-// owner's chat box sends the selected course). Nor a name every object has
-// ("constructor"): looked up, it would be found.
-function isCourseCode(code) {
-  return typeof code === "string" && /^[\x20-\x7E]{1,30}$/.test(code) && !(code in {});
-}
-
 function planFromData(data) {
   // A link can hold anything, and what it holds is saved, so keep only
   // what a real plan has: a start year near now, quarters like "1-F",
   // numbers of units, and elective slots with a key and a quarter.
-  // (cleanPlan, student.js, then puts the quarters inside the plan.)
+  // (cleanPlan, student.js, then drops what isn't a course code or a slot's
+  // key, and puts the quarters inside the plan.)
   const start = Number(data.s);
   const isSlot = slot => typeof slot === "string" && /^-?\d+-[FWSU]$/.test(slot);
   const placed = {};
   for (const [code, slot] of Object.entries(data.p && typeof data.p === "object" ? data.p : {})) {
-    if (isSlot(slot) && isCourseCode(code)) placed[code] = slot;
+    if (isSlot(slot)) placed[code] = slot;
   }
   const units = {};
   for (const [code, n] of Object.entries(data.v && typeof data.v === "object" ? data.v : {})) {
-    if (Number.isFinite(n) && n >= 0 && isCourseCode(code)) units[code] = n;
+    if (Number.isFinite(n) && n >= 0) units[code] = n;
   }
   const info = {};
   for (const [code, facts] of Object.entries(data.i && typeof data.i === "object" ? data.i : {})) {
@@ -121,7 +114,7 @@ function planFromData(data) {
     summer: Boolean(data.u),
     cap: Number(data.c) || defaultTermCap(),
     // (General education, ge.js: the rules chosen, and whether Auto-fill adds slots.)
-    ge: Array.isArray(data.g) && typeof data.g[0] === "string" ? { system: data.g[0].slice(0, 40), off: Boolean(data.g[1]) } : undefined,
+    ge: Array.isArray(data.g) && /^[\w-]{1,40}$/.test(data.g[0]) ? { system: data.g[0], off: Boolean(data.g[1]) } : undefined,
     placed: placed,
     units: units,
     info: info,
@@ -129,7 +122,7 @@ function planFromData(data) {
     // (A third entry is a repeated course: [key, slot, "MUS A 42"]. Then the
     // slot's program and the position inside it, slotKey.)
     electives: electives.map((e, i) => Object.assign({ id: "e" + i, key: e[0], slot: e[1] },
-                                                     isCourseCode(e[2]) ? { repeat: e[2] } : {},
+                                                     typeof e[2] === "string" && e[2] ? { repeat: e[2] } : {},
                                                      typeof e[3] === "string" && typeof e[4] === "string" && /^s\d+(\.\d+)*$/.test(e[4]) ? { program: e[3], at: e[4] } : {})),
   });
 }

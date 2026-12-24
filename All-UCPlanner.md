@@ -427,16 +427,18 @@ A plan with every course could still miss a rule that's only in words. So once e
 
 - "Needed first, from other departments" listed what every option needs, also after the plan had picked another one. Economics at UCSB takes ECON 5 or PSTAT 120A: with ECON 5 planned, MATH 4A (for PSTAT 120A) stayed at 0/1. That was so in 277 of 1,767 finished plans.
 - `outsideCourses()` now leaves out what an unused option needs (`optionsNotUsed()`: a choice or list that has all it needs doesn't need its other courses). Where a prerequisite is itself a "one of", an option that's planned already counts. A course that's in the plan stays listed.
-- Four finished plans keep an open course, and that's right: UCSD's Environmental Systems majors require POLI 160AA, which needs POLI 10, and UCSD teaches that only in summer.
+- Five finished plans keep an open course, and that's right. Four are UCSD's Environmental Systems majors: they require POLI 160AA, which needs POLI 10, and UCSD teaches that only in summer. The fifth is Davis Civil Engineering: Auto-fill picks ECI 140CN, whose prerequisites need ECI 040.
 - The map, Auto-fill and the Transfer view still use every option (`chooseShown()` without `notUsed`).
 
 ## 8w. What a stranger can't do (2026-12-24)
 
 Only a push to `main` changes the site. The owner's chat box (`docs/claude-chat.md`) is a way there, because it holds a GitHub token and Claude acts on what it sends. So:
-- **Plan links** (`planFromData()`): a course code from a link has at most 30 plain characters (`isCourseCode()`). Before, a "code" could hold hidden words, and the chat box sent them as the selected course.
+- **Plan links and saved plans** (`cleanPlan()`): a course code has at most 30 plain characters (`isCourseCode()`), and an elective slot's key and program are short names. Before, a "code" could hold hidden words, and the chat box sent them as the selected course.
+- **The address** can hold a stranger's words when a link names a program that doesn't exist. The chat box and problem reports use `knownHash()`, which has only the campus, programs and course that the site knows. "@claude" in an issue calls Claude, so words there matter.
 - **The page's policy** (Content-Security-Policy, in `index.html`): the page runs only the site's own scripts and pdf.js, so text that got in as code wouldn't run or read the token. A new script, font or outside address must be added there, or the browser blocks it. `build_single.py` takes it out of the one-file copy, whose scripts are inside the page.
 - **Playwright's `wait_for_function` doesn't work under the policy.** `launch()` in the tests turns the policy off, and `check_policy()` opens the site with it on. `tests/live_check.py` uses its own `wait_until()`.
-- **Problem reports, share links and "Copy a link to this course"** leave out what's behind a "?" in the address. In a report "@" becomes "%40", because "@claude" in an issue calls Claude.
+- **Share links and "Copy a link to this course"** leave out what's behind a "?" in the address.
+- **What's left:** a plan that somebody shared can still have words in its course titles and college name. They reach Claude only packed, in the "Plan link" line, and only when "Attach my plan" is ticked. `claude.yml` tells Claude to use them as data.
 - **The workflow** (`claude.yml`) uses one exact commit of the Claude action and one version of Playwright.
 - **Not in the code:** a rule on `main` (step 4 in `docs/claude-chat.md`), and the server in front of GitHub Pages (Caddy) with its DuckDNS name. Whoever has either of those can replace the whole site.
 

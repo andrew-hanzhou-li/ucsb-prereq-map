@@ -485,9 +485,9 @@ function reportLinkHtml(program, section) {
   const title = "[" + campusById(CAMPUS).name + "] " + where;
   // The one-file copy's address is a folder on the user's computer, often with
   // their name in it, and issues are public: only the part after the # goes.
-  // Nor what somebody added to the address behind a "?". And no "@": in an issue
-  // it calls people, or Claude (.github/workflows/claude.yml).
-  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + location.hash.replace(/@/g, "%40");
+  // And only what the site knows of that, not a stranger's words: "@claude" in an
+  // issue calls Claude (.github/workflows/claude.yml).
+  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + knownHash();
   const body = "Page: " + page + "\n" +
                "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
                "What is wrong:\n\n\n" +

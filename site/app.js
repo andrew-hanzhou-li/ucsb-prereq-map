@@ -347,6 +347,19 @@ function transferHashFor(programs) {
   return campusHash() + "transfer/" + programs.map(p => stem(p.file)).join("+");
 }
 
+// The part of the address after "#", put together from what the site knows.
+// The address itself can have a stranger's words in it (from a link), and
+// they must not go into the owner's message to Claude (claude-chat.js) or a
+// problem report.
+function knownHash() {
+  if (!CAMPUS || document.body.classList.contains("choosing-campus")) return "#campus";
+  const asked = readHash();
+  const programs = asked.stems.map(s => majors.find(m => stem(m.file) === s)).filter(Boolean);
+  if (asked.view === "plan") return planHashFor(programs);
+  if (asked.view === "transfer") return transferHashFor(programs);
+  return hashFor(programs, nodesById[asked.course] ? asked.course : null);
+}
+
 // Keep the address bar in step with the selection, so copying it shares this
 // exact view. replaceState changes the address without adding a Back step
 // for every click, and without firing "hashchange".
