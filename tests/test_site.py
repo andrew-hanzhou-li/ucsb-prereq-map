@@ -58,7 +58,6 @@ uses), install that one too and name it in TEST_BROWSER, as GitHub does
 
 import base64
 import datetime
-import functools
 import http.server
 import json
 import os
@@ -68,7 +67,7 @@ import sys
 import threading
 import time
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, Page, TimeoutError as PlaywrightTimeout, sync_playwright
 
 # A made-up transcript in the layout of GOLD's "Unofficial Transcript -
 # Printable Version" (no real student's data). Each row: course, grade,
@@ -191,14 +190,40 @@ def open_major(page, base, stem, major_id):
 
 
 def launch(p):
-    """The browser to test in. Its pages ignore the site's Content-Security-Policy
-    (index.html), which also stops Playwright's wait_for_function. The part
-    "safety" opens pages with bypass_csp=False and checks that the policy lets
-    the whole site work."""
-    browser = getattr(p, BROWSER).launch()
-    browser.new_page = functools.partial(browser.new_page, bypass_csp=True)
-    browser.new_context = functools.partial(browser.new_context, bypass_csp=True)
-    return browser
+    """The browser to test in."""
+    return getattr(p, BROWSER).launch()
+
+
+def wait_for_function(page, js, *, arg=None, timeout=30000):
+    """Wait until `js`, an expression or a function that gets `arg`, is true in
+    the page. This takes the place of Playwright's own (below), which hands the
+    page a text to run as code: the site's Content-Security-Policy (index.html)
+    stops that. So every part runs with the policy on, as visitors have it."""
+    look = """arg => new Promise((done, failed) => {
+        const end = performance.now() + 1000;
+        async function look() {
+            try {
+                const value = (JS);
+                if (await (typeof value === "function" ? value(arg) : value)) return done(true);
+            } catch (error) { return failed(error); }
+            if (performance.now() > end) done(false); else requestAnimationFrame(look);
+        }
+        look();
+    })""".replace("JS", js)
+    end = time.time() + timeout / 1000
+    while True:
+        try:
+            if page.evaluate(look, arg):
+                return
+        except PlaywrightError as error:
+            # (The page went to another address meanwhile: look again there.)
+            if "context was destroyed" not in str(error):
+                raise
+        if time.time() > end:
+            raise PlaywrightTimeout("%d ms passed: %s" % (timeout, js))
+
+
+Page.wait_for_function = wait_for_function
 
 
 def print_pdf(p, html, path):
@@ -2941,10 +2966,26 @@ def check_needed_first(page):
     page.evaluate("addCourse('ENGR 3')")
     check("needed first: the prerequisite the student chose, in place of the first one listed", "CMPSC 8 open" in before and "ENGR 3" not in before and
           "ENGR 3" in needed() and "CMPSC 8 open" not in needed(), [before, needed()])
+    count = "document.querySelector('.plan-reqs [data-area=\"outside\"] .req-progress').textContent"
+    before = page.evaluate(count)
+    page.evaluate("() => { addCourse('CMPSC 9'); plan.grades['ENGR 3'] = 'F'; doneChanged(); planChanged(); }")
+    check("needed first: a failed course doesn't count, and doesn't take the place of the one listed first",
+          before.startswith("1/") and page.evaluate(count).startswith("0/") and "CMPSC 8 open" in needed(), [before, page.evaluate(count), needed()])
+    # A course that a planned one lacks: its "needs" note names it, so it's here too.
+    open_empty_plan(page, "ucsb", "physics-minor")
+    page.click("#plan-autofill")
+    before = needed()
+    page.evaluate("addCourse('PHYS 129L')")
+    note = page.evaluate("missingPrereqs('PHYS 129L')")
+    check("needed first: what a planned elective still lacks", not [c for c in before if "open" in c] and
+          "PHYS 29 (not in your plan)" in note and "PHYS 29 open" in needed(), [before, note, needed()])
+    check("needed first: courses that are only planned aren't called done",
+          page.evaluate(count).endswith("done or planned"), page.evaluate(count))
     # (UCSD teaches POLI 10 only in summer, so Auto-fill can't place it, but POLI 160AA needs it.)
     open_empty_plan(page, "ucsd", "environmental-systems-ba-environmental-policy")
     page.click("#plan-autofill")
     check("needed first: a course that the plan really lacks stays open", "POLI 10 open" in needed(), needed())
+    check("needed first: a course from there that's in the plan stays listed", "MATH 20C" in needed() and page.evaluate("!!plan.placed['MATH 20C']"), needed())
 
 
 def check_safety(p):
@@ -3039,9 +3080,8 @@ def check_safety(p):
 
 def check_policy(p, browser):
     """The Content-Security-Policy (index.html) stops code that isn't the
-    site's own, and nothing else. (Playwright's wait_for_function doesn't work
-    under it, so `until` asks again and again.)"""
-    context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="block", bypass_csp=False)
+    site's own, and nothing else."""
+    context = browser.new_context(viewport={"width": 1400, "height": 900}, service_workers="block")
     context.add_init_script("window.blocked = []; document.addEventListener('securitypolicyviolation', e => blocked.push(e.violatedDirective + ' ' + e.blockedURI));")
     page = context.new_page()
     errors = []
@@ -3049,13 +3089,11 @@ def check_policy(p, browser):
 
     late = []
 
-    def until(name, js, seconds=20):
-        end = time.time() + seconds
-        while not page.evaluate(js):
-            if time.time() > end:
-                late.append(name)
-                return
-            page.wait_for_timeout(100)
+    def until(name, js):
+        try:
+            page.wait_for_function(js, timeout=20000)
+        except PlaywrightTimeout:
+            late.append(name)
 
     stopped = {}
     for name, address, ready in [

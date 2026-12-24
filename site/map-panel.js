@@ -487,7 +487,9 @@ function reportLinkHtml(program, section) {
   // their name in it, and issues are public: only the part after the # goes.
   // And only what the site knows of that, not a stranger's words: "@claude" in an
   // issue calls Claude (.github/workflows/claude.yml).
-  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + knownHash();
+  // (When the list of programs didn't load, that is the program's file name.)
+  const asked = readHash().stems.filter(s => /^[a-z0-9-]{1,120}$/.test(s)).map(s => ({ file: s }));
+  const page = (location.protocol === "file:" ? "one-file copy, " : location.origin + location.pathname) + (majors.length ? knownHash() : hashFor(asked));
   const body = "Page: " + page + "\n" +
                "Program: " + program + "\n" + (section ? "Section: " + section + "\n" : "") + "\n" +
                "What is wrong:\n\n\n" +

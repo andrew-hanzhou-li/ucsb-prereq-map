@@ -23,7 +23,8 @@
       options is in the major, the first one the catalog lists is added.
       "Every outside course" adds all the rest.
   The settings come from the map's Show checkboxes, or from the planner,
-  which always wants { electives: false, everyOutside: false, inactive: false }.
+  which always wants { electives: false, everyOutside: false, inactive: false }
+  (and skipDone or notUsed: see the end of chooseShown).
 */
 function mapSettings() {
   return { electives: el.showElectives.checked, everyOutside: el.showOutside.checked, inactive: el.showInactive.checked };
@@ -77,8 +78,8 @@ function chooseShown(settings) {
       // Otherwise the first option whose courses are all still offered
       // (CMPSC 48 is retired, so CMPSC 189A's "48 or 56 or …" picks 56).
       const offered = options.find(option => coursesIn(option).every(code => nodesById[code] && nodesById[code].status === "active"));
-      // (In a plan, first of all an option that's planned already.)
-      const planned = settings.notUsed && options.find(option => coursesIn(option).every(inPlanOrDone));
+      // (In "Needed first", first of all an option that's planned already, and not failed.)
+      const planned = settings.notUsed && options.find(option => coursesIn(option).every(willBeDone));
       if (!covered) walk(planned || offered || options[0]);
     }
   }

@@ -896,11 +896,10 @@ function drawRequirementAreas() {
   }
   const outside = outsideCourses();
   if (outside.length) {
-    const done = outside.filter(inPlanOrDone).length;
     areas.push({
       key: "outside",
       title: "Needed first, from other departments",
-      progress: { have: done, need: outside.length },
+      progress: { have: outside.filter(willBeDone).length, done: outside.filter(isDone).length, need: outside.length },
       body: '<p class="note">Not part of ' + escapeHtml(thisProgram()) + ", but courses in it need them.</p>" +
             '<ul class="req-list">' + outside.map(code => "<li>" + requirementCourse(code) + "</li>").join("") + "</ul>",
     });
@@ -926,6 +925,7 @@ function drawRequirementAreas() {
 // Options the plan does without: a "one of these" or a list that has all it
 // needs doesn't need its other courses. (Economics at UCSB takes ECON 5 or
 // PSTAT 120A. With ECON 5 planned, the MATH 4A before PSTAT 120A isn't needed.)
+// So does an optional section or group, until a course in it is planned.
 // Call inside withAllocation().
 function optionsNotUsed() {
   const named = new Set(), used = new Set();
@@ -948,14 +948,27 @@ function optionsNotUsed() {
   return new Set(Array.from(named).filter(code => !used.has(code)));
 }
 
+// What's still missing from a course's prerequisites: every option, where
+// it's one of several.
+function stillLacked(node) {
+  if (canBeMet(node, willBeDone) || hasPlacementOption(node)) return [];
+  return node.type === "and" ? node.items.flatMap(stillLacked) : coursesIn(node);
+}
+
 // Courses from other departments that the plan needs, in prerequisite order:
-// the ones the map adds, but not for an option the plan does without. (One
-// that's in the plan stays listed all the same.)
+// what the map adds, but not for an option the plan does without. Two kinds
+// of those stay listed all the same: one that's in the plan, and one that a
+// planned course's "needs" note names. (The Physics minor's PHYS 129L, an
+// elective, needs PHYS 29.)
 function outsideCourses() {
   const settings = { electives: false, everyOutside: false, inactive: false, skipDone: true };
   const needed = chooseShown(Object.assign({ notUsed: optionsNotUsed() }, settings));
-  chooseShown(settings).forEach(code => { if (inPlanOrDone(code)) needed.add(code); });
-  return Array.from(needed).filter(code => !nodesById[code].in_major)
+  const lacked = new Set(Object.keys(plan.placed).filter(code => missingPrereqs(code).length)
+    .flatMap(code => stillLacked(courseInfo(code).requires)));
+  chooseShown(settings).forEach(code => { if (inPlanOrDone(code) || lacked.has(code)) needed.add(code); });
+  // (The online version, when that's the one in the plan: ENGR W 3 for ENGR 3.)
+  const asPlanned = code => [code, onlineTwin(code), onlineBase(code)].find(c => c && plan.placed[c] && nodesById[c]) || code;
+  return Array.from(new Set(Array.from(needed, asPlanned))).filter(code => !nodesById[code].in_major)
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }
 
