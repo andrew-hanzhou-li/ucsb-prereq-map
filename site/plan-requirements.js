@@ -1000,13 +1000,23 @@ function creditSeen() {
 }
 
 // One area open at a time: opening a fold closes the others.
-planEl.reqs.addEventListener("toggle", function (event) {
-  const area = event.target.closest && event.target.closest("details.req-section");
-  if (!area || event.target !== area || !area.open) return;
+function openOnly(area) {
   openArea = area.dataset.area;
   for (const other of planEl.reqs.querySelectorAll("details.req-section[open]")) {
     if (other !== area) other.open = false;
   }
+}
+
+// At the click, by mouse or key: "toggle" comes a moment later, and if the
+// list was drawn again just then, the fold would shut.
+planEl.reqs.addEventListener("click", function (event) {
+  const summary = event.target.closest("details.req-section > summary");
+  if (summary && !summary.parentElement.open) openOnly(summary.parentElement);
+});
+
+// (Opened without a click: the browser's "find in page" does that.)
+planEl.reqs.addEventListener("toggle", function (event) {
+  if (event.target.matches("details.req-section") && event.target.open) openOnly(event.target);
 }, true);
 
 // The requirement node behind an elective slot's key ("s2.0.3").

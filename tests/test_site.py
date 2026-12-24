@@ -2851,6 +2851,19 @@ def check_requirement_notes(p):
           page.locator('[data-req-toggle="s2.4"]').first.get_attribute("aria-expanded") == "false" and
           "One additional UD Economics elective course" in area.inner_text())
 
+    # The list is drawn again when more data arrives, maybe right at a click.
+    opened = """order => { openArea = 's0'; drawRequirements(); return new Promise(done => setTimeout(() => {
+        const click = () => document.querySelector('details[data-area="s2"] > summary').click();
+        if (order === 'before') { drawRequirements(); click(); } else { click(); drawRequirements(); }
+        setTimeout(() => done([...document.querySelectorAll('details.req-section[open]')].map(d => d.dataset.area)), 200); }, 200)); }"""
+    got = [page.evaluate(opened, "before"), page.evaluate(opened, "after")]
+    check("notes: a fold that's clicked just as the list is drawn again stays open", got == [["s2"], ["s2"]], got)
+    page.evaluate("document.querySelector('details[data-area=\"s1\"]').open = true")
+    page.wait_for_timeout(200)
+    got = page.evaluate("[openArea, ...[...document.querySelectorAll('details.req-section[open]')].map(d => d.dataset.area)]")
+    check("notes: a fold that opens without a click closes the others too", got == ["s1", "s1"], got)
+    page.click('details[data-area="s2"] > summary')
+
     # A long note: its start and "more".
     more = page.locator('[data-req-note="s2.4"]')
     last = "Economics 199RA does not count towards the UD major."
