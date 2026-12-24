@@ -255,6 +255,9 @@ planEl.area.addEventListener("click", function (event) {
     const group = target.closest(".req-group");
     openGroups[target.dataset.reqToggle] = group.classList.contains("collapsed");
     drawRequirements();
+  } else if (target.dataset.reqNote) {
+    toggleNote(target.dataset.reqNote);     // req-notes.js
+    drawRequirements();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
   } else if (target.dataset.planTaken) {

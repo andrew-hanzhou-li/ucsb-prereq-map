@@ -56,7 +56,7 @@ Open work:
 - `site/`:
   - `campus.js`: campus list and status (`ready` / `next` / `later`), and `CAMPUS_DETAILS` (catalog name, links, terms);
   - the map: `app.js` (loading), `map-marks.js`, `map-layout.js`, `map-routes.js`, `map-lines.js`, `map-panel.js`;
-  - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
+  - the plan: `planner.js` (terms, course facts, prerequisites in time), `plan-requirements.js` (`progress()`, `allocateCourses()`), `req-notes.js` (the catalog's words under a requirement, section 8t), `plan-grid.js`, `plan-autofill.js` (`autoFill()`, `pickCourses()`), `plan-share.js`;
   - code that runs while the page loads may only use names from its own file or files loaded before it (`index.html` order).
 - `pipeline/convert/`: converter code that two or more campuses share (`edits.py`, `rows.py`, `prose.py`, `shorthand.py`). No campus converter loads another's. After a change to any converter, run `python3 pipeline/check_converters.py --only <campus>`: it fails if another campus's files change.
 - `docs/PLAN-all-uc.md`: the plan, decisions and a section per campus, with scores and known limits.
@@ -72,7 +72,7 @@ Node types:
 - `units {units, items}`;
 - `text {text}` (shown, not counted).
 
-Any node may have `label`, `notes`, `optional`, `may_share`. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
+Any node may have `label`, `description`, `notes`, `optional`, `may_share`; a section may have `notes`. The site shows `description` and `notes` as they are written (section 8t), so write them for students. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
 
 ## 5. How a campus is built (the standard)
 
@@ -108,7 +108,7 @@ python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pi
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes
-python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge review grades records plans chat polish look network single
+python3 tests/test_site.py 8765 map ap    # only some parts: majors map phone campuses readers themes ap substitutes about explore transfer ge notes review grades records plans chat polish look network single
 TEST_BROWSER=webkit python3 tests/test_site.py 8765 map    # the same in WebKit (Safari's engine) or firefox; first: python3 -m playwright install firefox webkit
 # Converters: which campuses does a change touch? (needs data/<c>/raw)
 python3 pipeline/check_converters.py --only ucd
@@ -402,6 +402,15 @@ What the tests do differently in a browser, and nothing else:
 - **WebKit:** where Tab passes over links (Safari's default setting), a script gives focus to the first thing on the page that can take it, which has to be the skip link. The "ResizeObserver loop" notice isn't counted as an error. A second page stays open in the offline check, because a private window forgets its kept pages when the last one closes. The loop over every major opens at most 35 programs in 10 seconds: Safari stops a page that changes its address more than 100 times in 10 seconds (a reader can't get near it: arrow keys don't change the address, only choosing a course does).
 - **Firefox:** "no connection" is a server that stops answering, because Playwright's offline switch also stops the kept pages.
 - **Both:** Chromium prints the sample PDFs. So it has to be installed too.
+
+## 8t. The catalog's words under a requirement (2026-12-23)
+
+The data keeps rules that no node type can hold ("Econ 10A must be taken at UCSB") as `description` and `notes`. Until now the site never showed them. `site/req-notes.js` does:
+- **Plan view:** under the requirement, list or course (`noteHtml()`, called in `requirementHtml()`). A note over 300 characters shows its start and "more"; what's open is kept in `openNotes` while the page is open. A folded list keeps its note in view. Print shows the whole note.
+- **Beside the map:** a fold under each section in "Requirements" (`sectionNotesHtml()`, called in `showMajorSummary()`).
+- **Left out:** a first line that only repeats the heading ("Select two courses from:" over "Choose 2 of these"), courses the list has already, and words a text requirement shows already. Of 6,198 requirements with notes, 5,586 show one.
+- **Over 2,000 characters** (33 notes, most of them whole pages of Berkeley's catalog): cut, with a link to the catalog.
+- **Not checked:** the plan doesn't read the rules in them. The About box and "How the plan works" say so. A program can still say "Every requirement is planned" with such a rule open.
 
 ## 9. Earlier campuses: short notes
 

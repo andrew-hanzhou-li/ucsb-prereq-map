@@ -12,7 +12,8 @@ To run only some parts, name them after the port (the full run takes about
 2 minutes; "majors" takes about 1):
     py tests/test_site.py 8765 map themes
 The parts: majors (1-2), map (3-7), phone (8), campuses, readers, themes,
-ap, substitutes, about, explore, transfer, ge, review (the UI review of
+ap, substitutes, about, explore, transfer, ge, notes (the catalog's words
+about a requirement), review (the UI review of
 8 Dec 2026), grades, records (transcripts, failed courses, credit, GPA), plans
 (which requirement a course counts for, Auto-fill, sharing and settings), chat
 (Andrew's Claude chat box), polish (small movements, saved programs, keyboard
@@ -2758,6 +2759,126 @@ def check_transfer(p):
     browser.close()
 
 
+# Every note in a program that the site doesn't show, and isn't just "Select
+# two courses from:" over a list headed "Choose 2 of these" or a text that is
+# on the page already. `files`: the programs. Returns [how many notes, those].
+MISSING_NOTES = """async files => {
+  const squeeze = t => t.replace(/[*]{2}/g, '').replace(/\\s+/g, ' ').trim();
+  const missing = []; let count = 0;
+  for (const file of files) {
+    graph = await (await fetch(file)).json();
+    const look = (node, key) => {
+      const shown = document.createElement('div');
+      shown.innerHTML = noteHtml(node, key);
+      shown.querySelectorAll('.req-note-dots, button').forEach(e => e.remove());
+      const cut = shown.querySelector('a') !== null;       // a whole catalog page: its end is a link
+      const page = squeeze(shown.textContent) + ' ' + (node.type === 'text' ? squeeze(node.text || node.description || '') : '');
+      for (const line of [node.description, node.notes].filter(Boolean).join('\\n').split('\\n').map(l => squeeze(l).replace(/^- /, ''))) {
+        count++;
+        const repeats = /^(please )?(select|choose|complete|take)\\b/i.test(line) && line.length < 60;
+        const listed = (node.items || []).some(i => i.code === line || (i.items || []).some(j => j.code === line));
+        if (line && !page.includes(line) && !repeats && !listed && !cut) missing.push(file + ' ' + key + ': ' + line.slice(0, 80));
+      }
+      (node.items || []).forEach((item, i) => look(item, key + '.' + i));
+    };
+    graph.major.sections.forEach((s, i) => { look({type: 'section', notes: s.notes}, 's' + i); look(s.requirement, 's' + i); });
+  }
+  return [count, missing]; }"""
+
+
+def check_requirement_notes(p):
+    """The catalog's words about a requirement (req-notes.js): under the
+    requirement in the Plan view and in a fold beside the map."""
+    browser = launch(p)
+    page = new_page(browser, viewport={"width": 1500, "height": 900})
+    open_page(page, "#ucsb/plan/economics-ba")
+    check("notes: a requirement's note is under it", "Econ 10A must be taken at UCSB." in page.inner_text('details[data-area="s0"]'))
+    page.click('details[data-area="s2"] > summary')
+    area = page.locator('details[data-area="s2"]')
+    check("notes: a section's own note is at its top", "40 UD Economics units required" in area.inner_text())
+    check("notes: a list that starts folded still shows its note",
+          page.locator('[data-req-toggle="s2.4"]').first.get_attribute("aria-expanded") == "false" and
+          "One additional UD Economics elective course" in area.inner_text())
+
+    # A long note: its start and "more".
+    more = page.locator('[data-req-note="s2.4"]')
+    last = "Economics 199RA does not count towards the UD major."
+    check("notes: a long one shows its start", last not in area.inner_text() and more.inner_text() == "more")
+    more.focus()
+    page.keyboard.press("Enter")
+    check("notes: \"more\" shows all of it, and keeps the focus", last in area.inner_text() and
+          page.evaluate("[document.activeElement.dataset.reqNote, document.activeElement.textContent, document.activeElement.getAttribute('aria-expanded')]") == ["s2.4", "less", "true"])
+    page.click('details[data-area="s2"] [data-plan-add="ECON 101"]')
+    check("notes: it stays open when the plan changes", last in area.inner_text())
+    page.locator('[data-req-note="s2.4"]').click()
+    check("notes: \"less\" folds it again", last not in area.inner_text())
+    page.emulate_media(media="print")
+    check("notes: a printed plan has all of it", page.evaluate(
+        "[...document.querySelectorAll('.req-note-rest')].every(e => getComputedStyle(e).display === 'inline') && "
+        "[...document.querySelectorAll('.req-note-dots')].every(e => getComputedStyle(e).display === 'none')"))
+    page.emulate_media(media="screen")
+
+    # What's shown, from the data
+    text = lambda node: page.evaluate("noteText(%s)" % json.dumps(node))
+    listed = [{"type": "course", "code": "MATH 1"}, {"type": "course", "code": "MATH 2"}]
+    check("notes: \"Select one course from:\" isn't repeated under \"One of these\"",
+          text({"type": "choose", "count": 1, "items": listed, "notes": "Select one course from:"}) == "")
+    check("notes: it's shown when the number isn't the list's",
+          text({"type": "choose", "count": 1, "items": listed, "notes": "Select two courses from:"}) == "Select two courses from:")
+    check("notes: and when it says more than the number",
+          text({"type": "choose", "count": 1, "items": listed, "notes": "Select one course from: MATH 1 must be taken here."}) != "" and
+          text({"type": "choose", "count": 2, "items": listed, "notes": "Select two courses from different departments."}) != "")
+    check("notes: a list of courses names only those the requirement doesn't have",
+          text({"type": "choose", "count": 1, "items": listed, "notes": "- MATH 1\n- MATH 9AA-ZZ"}) == "The catalog also lists MATH 9AA-ZZ.")
+    check("notes: a description that repeats the notes shows once",
+          text({"type": "all", "items": listed, "description": "At most one.", "notes": "At most one."}) == "At most one.")
+    check("notes: a text requirement doesn't say itself twice",
+          text({"type": "text", "text": "A recital.", "notes": "A recital."}) == "")
+    page.evaluate("window.hacked = false")
+    page.evaluate("document.querySelector('.plan-message').innerHTML = noteHtml({type: 'all', items: [], notes: '<img src=x onerror=\"window.hacked = true\">'}, 's0')")
+    page.wait_for_timeout(200)
+    check("notes: they're shown as text, never run as a page", not page.evaluate("window.hacked"))
+    check("notes: a whole catalog page is cut, with a link to the rest", page.evaluate(
+        "(() => { const html = noteHtml({type: 'all', items: [], notes: 'word '.repeat(3000)}, 's0'); return html.length < 3000 && html.includes(escapeHtml(graph.major.source)); })()"))
+
+    # Beside the map
+    open_page(page, "#ucsb/economics-ba")
+    fold = page.locator(".panel .section-notes").first
+    check("notes: beside the map, each section says how many it has", fold.locator("summary").inner_text().strip() == "1 note")
+    fold.locator("summary").click()
+    check("notes: and opens them", fold.locator(".note").inner_text() == "Econ 10A must be taken at UCSB.", fold.inner_text())
+    lists = page.locator(".panel .section-notes").last
+    lists.locator("summary").click()
+    check("notes: a list's notes come after its name", "E. One additional UD Economics elective course" in lists.inner_text(), lists.inner_text()[:200])
+
+    # A course's own note, at another campus
+    open_page(page, "#uci/plan/chemistry-b-s")
+    note = "CHEM 180 and CHEM H180 count no more than once"
+    check("notes: a course's own note is under the course", page.evaluate(
+        "note => [...document.querySelectorAll('.req-list li')].some(li => li.querySelector(':scope > .req-course') && [...li.querySelectorAll(':scope > .req-note')].some(n => n.textContent.includes(note)))", note))
+
+    # Every eighth program, at every campus: no note is lost.
+    files = sorted(str(f).replace("\\", "/")[len("site/"):] for f in pathlib.Path("site", "data").glob("*/*.json")
+                   if f.name not in ("majors.json", "ge.json") and '"sections"' in f.read_text(encoding="utf-8"))[::8]
+    count, missing = page.evaluate(MISSING_NOTES, files)
+    check("notes: every note of %d programs is shown, or repeats what's there" % len(files), count > 500 and not missing, missing[:5])
+    check("notes: no JavaScript errors", not page.errors, page.errors)
+
+    # Phones: "more" takes a 44px touch, and nothing is wider than the screen.
+    phone = new_page(browser, viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True)
+    open_page(phone, "#ucsb/plan/economics-ba")
+    phone.click('details[data-area="s2"] > summary')
+    button = phone.locator('[data-req-note="s2.4"]')
+    button.scroll_into_view_if_needed()
+    size = button.evaluate("e => { const a = getComputedStyle(e, '::before'); return [parseFloat(a.width), parseFloat(a.height)]; }")
+    check("notes: on a phone, \"more\" has a 44px touch area", min(size) >= 44, size)
+    button.tap()
+    check("notes: a tap opens it", last in phone.inner_text('details[data-area="s2"]'))
+    check("notes: nothing is wider than the phone", phone.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    check("notes: no JavaScript errors on a phone", not phone.errors, phone.errors)
+    browser.close()
+
+
 def check_ge(p):
     """18. General education in the Plan (ge.js, data/<campus>/ge.json):
     the rules for the major's college and degree, progress from courses done
@@ -5352,6 +5473,7 @@ PARTS = {
     "explore": check_explore,
     "transfer": check_transfer,
     "ge": check_ge,
+    "notes": check_requirement_notes,
     "review": check_ui_review,
     "grades": check_past_grades,
     "records": check_student_records,

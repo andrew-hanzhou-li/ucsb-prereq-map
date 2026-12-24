@@ -725,10 +725,10 @@ function progressHtml(p) {
 // A requirement tree as nested lists, each course clickable to add it.
 function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "text") {
-    return '<li class="req-text">' + escapeHtml(node.text || node.description || "") + "</li>";
+    return '<li class="req-text">' + escapeHtml(node.text || node.description || node.label || "") + noteHtml(node, key) + "</li>";
   }
   if (node.type === "course") {
-    if (!node.code) return '<li class="req-course muted">A course the catalog doesn\'t name</li>';
+    if (!node.code) return '<li class="req-course muted">A course the catalog doesn\'t name' + noteHtml(node, key) + "</li>";
     // A course done or planned that counts toward a different requirement.
     const parts = key.split(".");
     const inUnitsAbove = parts.some((_, i) => i > 0 && activeAllocation &&
@@ -738,7 +738,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
     const sameExam = activeAllocation && !activeAllocation[key] && !inUnitsAbove && activeAllocation.sameExam.has(node.code);
     return "<li>" + requirementCourse(node.code) +
            (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>'
-            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + "</li>";
+            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + noteHtml(node, key) + "</li>";
   }
   const p = progress(node, key);
   let rule = "";
@@ -766,13 +766,15 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   // The top of an area has no line of its own: the area itself folds.
   if (depth === 0) {
     return '<li class="req-group">' + (head ? '<span class="req-head">' + escapeHtml(head) + "</span> " : "") + slotButton +
-           "<ul>" + items + "</ul></li>";
+           noteHtml(node, key) + "<ul>" + items + "</ul></li>";
   }
   /*
     Inside an area, a group's courses hang off a thin vertical line, as in a
     Reddit thread: clicking the line (or the group's heading) collapses the
     whole group to one line, and clicking again opens it. Long lists start
     collapsed. What's open is remembered while the page is open (openGroups).
+    The catalog's note stays in view either way: a long list is where most
+    of the rules are ("at most two from outside the department").
   */
   const collapsed = groupCollapsed(key, node);
   const count = coursesInRequirement(node).length;
@@ -781,7 +783,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
          (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
          (collapsed ? ' <span class="req-hidden">(' + count + (count === 1 ? " course" : " courses") + ")</span>" : "") +
-         "</button>" + slotButton +
+         "</button>" + slotButton + noteHtml(node, key) +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
 }
@@ -875,7 +877,8 @@ function drawRequirementAreas() {
       key: key,
       title: readable(section.name) + (section.optional || section.requirement.optional ? " (optional)" : ""),
       progress: progress(section.requirement, key),
-      body: '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
+      body: noteHtml({ type: "section", notes: section.notes }, key + " section") +
+            '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
     });
   });
   for (const pool of graph.pools) {
