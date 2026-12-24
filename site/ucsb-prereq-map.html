@@ -976,6 +976,14 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
 .req-done { color: var(--green); font-size: var(--small); }
 .req-planned { color: var(--muted); font-size: var(--small); }
 .req-text { color: var(--muted); font-style: italic; }
+/* The catalog's words about a requirement (req-notes.js). */
+.req-note { margin: 0 0 4px; font-size: var(--small); font-style: normal; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.note-gap { display: block; height: 4px; }
+.req-group > .req-note { padding-left: 14px; }
+.req-list > .req-group > .req-note { padding-left: 0; }
+.panel .section-notes { margin: 0 0 4px; }
+.section-notes > summary { font-size: var(--small); color: var(--muted); }
+.section-notes > .note { margin: 4px 0 8px; overflow-wrap: anywhere; }
 
 .plan-table { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; }
 .plan-table th { font-weight: 800; text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--ink); }
@@ -1086,7 +1094,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   html, body { height: auto; overflow: visible; background: #fff; }
   .mast-nav, .campus-switch, .sub > :not(.chosen), .plan-tools, .panel, .map-area,
   #footer-repo, .report-link, dialog, .offscreen, .plan-years,
-  .plan-reqs button, .chosen button { display: none !important; }
+  .plan-reqs .text-button, .plan-reqs .req-thread, .chosen button { display: none !important; }
+  /* (The names of lists and courses are buttons too: they stay, as text.) */
+  .req-toggle::before { content: none; }
   :root[data-campus] body:not(.choosing-campus) .mast { background: none; color: var(--ink); }
   :root[data-campus] body:not(.choosing-campus) .mast .campus-label,
   :root[data-campus] body:not(.choosing-campus) .mast .campus-label #campus-name { color: var(--ink); }
@@ -1098,6 +1108,9 @@ a.campus-name:hover, a.campus-name:focus-visible { text-decoration: underline; }
   .plan-table tr { break-inside: avoid; }
   .plan-cell { height: auto; }
   .plan-reqs summary { list-style: none; }
+  .req-note-rest { display: inline !important; }
+  .req-note-dots { display: none !important; }
+  .req-note a::after { content: " (" attr(href) ")"; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1256,6 +1269,8 @@ table.across .others { color: var(--muted); font-weight: normal; }
   .search-list li, .campus-menu a { display: flex; align-items: center; gap: 6px; }
   .search-list li.search-none { display: block; }
   .req-toggle { display: block; width: 100%; text-align: left; }
+  /* ("more" ends a line of text: the margins take its height back, so the lines stay together.) */
+  .req-list .req-note .text-button { margin: -13px 0; justify-content: flex-start; }
   summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
   .req-section > summary h3 { flex: 1; }      /* its line still runs the full width */
   dialog select, dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -1715,7 +1730,7 @@ input.switch.moved:not(:checked)::before { animation: switch-off 260ms cubic-bez
     <ul>
       <li><strong>Grades.</strong> "C or better" is shown, but marking a course taken assumes you met the grade.</li>
       <li><strong>Conditions</strong> like class standing, major restrictions or instructor approval are listed, not checked. A course whose only prerequisite is a condition, such as "open to majors only", sits with the other courses at its level.</li>
-      <li><strong>Rules written as notes</strong> (for example a limit on the <span class="unit-word">units</span> of independent study that count) appear as text beside the map.</li>
+      <li><strong>Rules written as notes</strong> (for example a limit on the <span class="unit-word">units</span> of independent study that count) are shown, not checked: in the Plan view under their requirement, and beside the map under "Requirements". Read them yourself, also when the plan says a requirement is complete.</li>
       <li><strong>Some programs aren't here.</strong> Where the catalog lists no course requirements (an individual major, or undeclared), there's nothing to map.</li>
       <li><strong>Unclear wording.</strong> When the catalog mixes "and" and "or" without punctuation, the entry says the reading is a best guess and shows the original wording.</li>
     </ul>
@@ -5424,7 +5439,9 @@ function showMajorSummary() {
   if (typeof exploreHtml === "function") html += exploreHtml("map");
 
   html += "<h3>Requirements</h3><ul>";
-  for (const section of graph.major.sections) html += "<li>" + escapeHtml(readable(section.name)) + "</li>";
+  graph.major.sections.forEach(function (section, i) {
+    html += "<li>" + escapeHtml(readable(section.name)) + sectionNotesHtml(section, "s" + i) + "</li>";      // req-notes.js
+  });
   html += "</ul>";
   if (graph.major.narrative.length) {
     html += "<details><summary>Notes from the catalog</summary>" +
@@ -7232,10 +7249,10 @@ function progressHtml(p) {
 // A requirement tree as nested lists, each course clickable to add it.
 function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "text") {
-    return '<li class="req-text">' + escapeHtml(node.text || node.description || "") + "</li>";
+    return '<li class="req-text">' + escapeHtml(node.text || node.description || node.label || "") + noteHtml(node, key) + "</li>";
   }
   if (node.type === "course") {
-    if (!node.code) return '<li class="req-course muted">A course the catalog doesn\'t name</li>';
+    if (!node.code) return '<li class="req-course muted">A course the catalog doesn\'t name' + noteHtml(node, key) + "</li>";
     // A course done or planned that counts toward a different requirement.
     const parts = key.split(".");
     const inUnitsAbove = parts.some((_, i) => i > 0 && activeAllocation &&
@@ -7245,7 +7262,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
     const sameExam = activeAllocation && !activeAllocation[key] && !inUnitsAbove && activeAllocation.sameExam.has(node.code);
     return "<li>" + requirementCourse(node.code) +
            (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>'
-            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + "</li>";
+            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + noteHtml(node, key) + "</li>";
   }
   const p = progress(node, key);
   let rule = "";
@@ -7273,13 +7290,15 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   // The top of an area has no line of its own: the area itself folds.
   if (depth === 0) {
     return '<li class="req-group">' + (head ? '<span class="req-head">' + escapeHtml(head) + "</span> " : "") + slotButton +
-           "<ul>" + items + "</ul></li>";
+           noteHtml(node, key) + "<ul>" + items + "</ul></li>";
   }
   /*
     Inside an area, a group's courses hang off a thin vertical line, as in a
     Reddit thread: clicking the line (or the group's heading) collapses the
     whole group to one line, and clicking again opens it. Long lists start
     collapsed. What's open is remembered while the page is open (openGroups).
+    The catalog's note stays in view either way: a long list is where most
+    of the rules are ("at most two from outside the department").
   */
   const collapsed = groupCollapsed(key, node);
   const count = coursesInRequirement(node).length;
@@ -7288,7 +7307,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
          (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
          (collapsed ? ' <span class="req-hidden">(' + count + (count === 1 ? " course" : " courses") + ")</span>" : "") +
-         "</button>" + slotButton +
+         "</button>" + slotButton + noteHtml(node, key) +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
 }
@@ -7382,7 +7401,8 @@ function drawRequirementAreas() {
       key: key,
       title: readable(section.name) + (section.optional || section.requirement.optional ? " (optional)" : ""),
       progress: progress(section.requirement, key),
-      body: '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
+      body: noteHtml({ type: "section", notes: section.notes }, key + " section") +
+            '<ul class="req-list">' + requirementHtml(section.requirement, key, 0, section.name, false) + "</ul>",
     });
   });
   for (const pool of graph.pools) {
@@ -7492,6 +7512,148 @@ function electiveLabel(key) {
   return node && node.label ? groupTitle(section + ": " + node.label) : readable(section.split(" — ").pop()) + " elective";
 }
 
+</script>
+  <script>
+/*
+  req-notes.js: what the catalog says about a requirement in words ("Econ 10A
+  must be taken at UCSB", "at most two courses from outside the department").
+
+  The data keeps this as `description` and `notes` on a requirement, a list
+  in it, or one course. (Some notes were written for this site: how the plan
+  reads an unclear rule.) They show in two places:
+    - the Plan view: under the requirement (plan-requirements.js)
+    - beside the map: in a fold under each section (map-panel.js)
+  Nothing here is checked against the plan: the reader has to read them.
+*/
+
+const NOTE_START = 240;     // a longer note shows about this much, then "more"
+const NOTE_MOST = 2000;     // longer still is a whole catalog page: the rest is a link away
+
+const openNotes = new Set();     // the notes the reader has opened, as noteId() names them
+
+// (A requirement's key is its place in the list, so another program has the same ones.)
+function noteId(key) {
+  return graph.major.id + " " + key;
+}
+
+// The program's page in the catalog. With two programs open, a section
+// belongs to the last program that starts at or before it.
+function catalogPage(key) {
+  const section = parseInt(key.slice(1), 10);
+  const program = (graph.major.programs || []).filter(p => p.first <= section).pop();
+  return program ? program.source : graph.major.source;
+}
+
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+
+// "Select two courses from:" over a list the site heads "Choose 2 of these":
+// nothing new. (With another number in it, it's shown.)
+function repeatsHeading(line, node) {
+  const found = line.match(/^(?:please )?(?:select|choose|complete|take) (?:any |at least |a minimum of )?(\w+)( [a-z ]+)?[:.]?$/i);
+  if (!found) return false;
+  const plain = /^(?: (?:of|from|the|this|following|area|list|options?|courses?|series|sequences?|sets?|units|credits|minimum))*$/i;
+  if (!plain.test(found[2] || "")) return false;
+  const number = /^\d+$/.test(found[1]) ? Number(found[1]) : NUMBER_WORDS.indexOf(found[1].toLowerCase());
+  return number === (node.type === "units" ? node.units : node.type === "choose" ? node.count : null);
+}
+
+// One field of the data as lines to show; none when it says nothing new.
+function noteLines(words, node) {
+  let lines = (words || "").replace(/\*\*/g, "").split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (lines.length && repeatsHeading(lines[0], node)) lines = lines.slice(1);
+  const bullets = lines.length > 0 && lines.every(l => l.startsWith("- "));
+  if (!bullets) return lines;
+  const items = lines.map(l => l.slice(2));
+  if (items.every(i => /^[A-Z][A-Z& ]* [A-Z]*\d+[A-Z]*(-[A-Z]+)?$/.test(i))) {
+    // Only courses: the ones the list doesn't have already.
+    const listed = coursesInRequirement(node);
+    const others = items.filter(i => !listed.includes(i));
+    return others.length ? ["The catalog also lists " + others.join(", ") + "."] : [];
+  }
+  if (items.every(i => /^(AP|IB|ALEVEL|HKDSE)\b/.test(i))) return ["Exam scores the catalog lists here:"].concat(lines);
+  return items.length === 1 ? items : lines;
+}
+
+function noteText(node) {
+  const shown = node.type === "text" ? node.text || node.description || "" : "";
+  const lines = [];
+  for (const words of [node.description, node.notes]) {
+    if (words && shown.includes(words)) continue;
+    for (const line of noteLines(words, node)) if (!lines.includes(line)) lines.push(line);
+  }
+  return lines.join("\n");
+}
+
+// Where to cut a long text: after a sentence or a line if one ends near
+// `size`, or else between two words.
+function noteCut(text, size) {
+  const start = text.slice(0, size);
+  const sentence = Math.max(start.lastIndexOf(". ") + 1, start.lastIndexOf("\n"));
+  return sentence > size / 2 ? sentence : start.lastIndexOf(" ");
+}
+
+// The lines a little apart: each is often a rule of its own.
+function noteLinesHtml(text) {
+  return text.split("\n").map(escapeHtml).join('<span class="note-gap"></span>');
+}
+
+// The text from this place on, or most of it and a link when it's too long.
+function noteFromHtml(text, from, key) {
+  if (text.length <= NOTE_MOST) return noteLinesHtml(text.slice(from));
+  return noteLinesHtml(text.slice(from, noteCut(text, NOTE_MOST))) + '… <a href="' + escapeHtml(catalogPage(key)) +
+         '" target="_blank" rel="noopener">The rest is in the catalog</a>';
+}
+
+// In the Plan view: the note, or its start and a "more" button. (Both parts
+// are always on the page, so a printed plan has both: style.css.)
+function noteHtml(node, key) {
+  const text = noteText(node);
+  if (!text) return "";
+  if (text.length <= NOTE_START * 1.25) return '<p class="req-note">' + noteLinesHtml(text) + "</p>";
+  const cut = noteCut(text, NOTE_START);
+  const open = openNotes.has(noteId(key));
+  return '<p class="req-note">' + noteLinesHtml(text.slice(0, cut)) +
+         '<span class="req-note-dots"' + (open ? " hidden" : "") + "> …</span>" +
+         '<span class="req-note-rest"' + (open ? "" : " hidden") + ">" + noteFromHtml(text, cut, key) + "</span> " +
+         '<button type="button" class="text-button" data-req-note="' + escapeHtml(key) + '" aria-expanded="' + open + '" aria-label="' +
+         (open ? "less" : "more") + ' of this note">' + (open ? "less" : "more") + "</button></p>";
+}
+
+function toggleNote(key) {
+  if (!openNotes.delete(noteId(key))) openNotes.add(noteId(key));
+}
+
+// The name before a note: its list or course. Lists with the same note share
+// it ("Area A; Area B"). None when the note is for the whole section (one of
+// the names is empty), or begins with that name itself.
+function noteName(names, text) {
+  if (names.includes("")) return "";
+  const some = names.length > 4 ? names.slice(0, 3).concat("and " + (names.length - 3) + " more lists") : names;
+  const name = some.join("; ");
+  return text.toLowerCase().startsWith(name.toLowerCase()) ? "" : name + ": ";
+}
+
+// Beside the map: a section's rules in words, in a fold. A text requirement
+// is there too: the map shows it nowhere else.
+function sectionNotesHtml(section, key) {
+  const sectionName = section.name.split(" — ").pop().toLowerCase();
+  const found = new Map();      // a note's text -> the names it goes with
+  function look(node, nameAbove) {
+    const label = (node.label || "").toLowerCase() === sectionName ? "" : readable(node.label || "");
+    const name = node.type === "course" ? node.code || "" : label.replace(/[.:]+$/, "") || nameAbove;
+    const words = node.type === "text" ? node.text || node.description || node.label || "" : "";
+    const text = [words, noteText(node)].filter(Boolean).join("\n");
+    if (text) found.set(text, (found.get(text) || new Set()).add(name));
+    for (const item of node.items || []) look(item, name);
+  }
+  look({ type: "section", notes: section.notes, items: [section.requirement] }, "");
+  if (!found.size) return "";
+  let html = '<details class="section-notes"><summary>' + howMany(found.size, "note") + "</summary>";
+  for (const [text, names] of found) {
+    html += '<p class="note">' + escapeHtml(noteName(Array.from(names), text)) + noteFromHtml(text, 0, key) + "</p>";
+  }
+  return html + "</details>";
+}
 </script>
   <script>
 /*
@@ -7748,6 +7910,7 @@ function showPlanSummary() {
   html += "<p>Press “add” beside a course in the requirements list. It goes in the first " + TERM_WORD + " after its prerequisites, " +
           "when it's usually offered, under " + plan.cap + " units. To move a course, select it and choose another " + TERM_WORD +
           ", or drag it on a computer.</p>";
+  html += '<p class="note">The gray text under a requirement comes from the catalog, sometimes with a remark on how the plan reads it. The plan doesn\'t check those rules, so read them yourself.</p>';
   html += '<p class="note">When a course is offered is known for only some courses (from the catalog' +
           (CAMPUS === "ucsb" ? ", plus hand corrections" : "") + "). " +
           "The rest are assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ") +
@@ -9268,6 +9431,9 @@ planEl.area.addEventListener("click", function (event) {
   } else if (target.dataset.reqToggle) {
     const group = target.closest(".req-group");
     openGroups[target.dataset.reqToggle] = group.classList.contains("collapsed");
+    drawRequirements();
+  } else if (target.dataset.reqNote) {
+    toggleNote(target.dataset.reqNote);     // req-notes.js
     drawRequirements();
   } else if (target.dataset.planAdd) {
     addCourse(target.dataset.planAdd);
