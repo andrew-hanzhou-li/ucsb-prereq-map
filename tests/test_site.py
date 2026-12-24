@@ -2913,6 +2913,33 @@ def check_requirement_notes(p):
     browser.close()
 
 
+def check_needed_first(page):
+    """"Needed first, from other departments" counts what this plan needs:
+    not what an option needs that the plan does without."""
+    def needed():
+        return page.evaluate("""() => { const a = document.querySelector('.plan-reqs [data-area="outside"]');
+            return a ? [...a.querySelectorAll('.req-list > li')].map(li => (li.textContent.match(/[A-Z][A-Z &]* \\d+[A-Z]*/) || [''])[0] +
+                                                                         (li.querySelector('[data-plan-add]') ? ' open' : '')) : []; }""")
+    open_empty_plan(page, "ucsb", "economics-ba")         # (ECON 5 or PSTAT 120A; PSTAT 120A needs MATH 4A)
+    check("needed first: while a choice is open, what each option needs", needed() == ["MATH 4A open"], needed())
+    page.click("#plan-autofill")
+    check("needed first: nothing for the option the plan does without", needed() == [] and page.evaluate("!!plan.placed['ECON 5']") and
+          "Every requirement is planned." in page.inner_text("#plan-message"), needed())
+    page.evaluate("() => { delete plan.placed['ECON 5']; planChanged(); addCourse('PSTAT 120A'); }")
+    check("needed first: with the other option planned, what that one needs", needed() == ["MATH 4A open"], needed())
+    page.evaluate("() => { taken.add('PSTAT 120A'); saveTaken(); creditChanged(); planChanged(); }")
+    check("needed first: nothing for a course that's done", needed() == [], needed())
+    open_empty_plan(page, "ucsb", "artificial-intelligence-bs")         # (CMPSC 9 needs CMPSC 8 or ENGR 3.)
+    before = needed()
+    page.evaluate("addCourse('ENGR 3')")
+    check("needed first: the prerequisite the student chose, in place of the first one listed", "CMPSC 8 open" in before and "ENGR 3" not in before and
+          "ENGR 3" in needed() and "CMPSC 8 open" not in needed(), [before, needed()])
+    # (UCSD teaches POLI 10 only in summer, so Auto-fill can't place it, but POLI 160AA needs it.)
+    open_empty_plan(page, "ucsd", "environmental-systems-ba-environmental-policy")
+    page.click("#plan-autofill")
+    check("needed first: a course that the plan really lacks stays open", "POLI 10 open" in needed(), needed())
+
+
 def check_yourself(p):
     """"Check these yourself" (plan-check.js): once every course is planned,
     the rules the plan can't check are together above the requirements."""
@@ -2927,6 +2954,7 @@ def check_yourself(p):
 
     browser = launch(p)
     page = new_page(browser, viewport={"width": 1500, "height": 900})
+    check_needed_first(page)
     open_empty_plan(page, "ucsb", "economics-ba")
     area = page.locator('.req-check')
     check("check yourself: not there while a course is missing", area.count() == 0)

@@ -923,10 +923,38 @@ function drawRequirementAreas() {
   refreshFinished();      // plan-check.js
 }
 
-// Courses from other departments that the requirements need (the same ones
-// the map adds), sorted by prerequisite order.
+// Options the plan does without: a "one of these" or a list that has all it
+// needs doesn't need its other courses. (Economics at UCSB takes ECON 5 or
+// PSTAT 120A. With ECON 5 planned, the MATH 4A before PSTAT 120A isn't needed.)
+// Call inside withAllocation().
+function optionsNotUsed() {
+  const named = new Set(), used = new Set();
+  function visit(node, key, needed) {
+    if (node.type === "course") {
+      if (!node.code) return;
+      named.add(node.code);
+      if (needed || inPlanOrDone(node.code)) used.add(node.code);
+      return;
+    }
+    if (!node.items) return;
+    let open = needed && !node.optional;
+    if (open && node.type !== "all") {
+      const p = progress(node, key);
+      open = p.have < p.need;
+    }
+    node.items.forEach((item, i) => visit(item, key + "." + i, open));
+  }
+  graph.major.sections.forEach((section, i) => visit(section.requirement, "s" + i, !section.optional));
+  return new Set(Array.from(named).filter(code => !used.has(code)));
+}
+
+// Courses from other departments that the plan needs, in prerequisite order:
+// the ones the map adds, but not for an option the plan does without. (One
+// that's in the plan stays listed all the same.)
 function outsideCourses() {
-  const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
+  const settings = { electives: false, everyOutside: false, inactive: false, skipDone: true };
+  const needed = chooseShown(Object.assign({ notUsed: optionsNotUsed() }, settings));
+  chooseShown(settings).forEach(code => { if (inPlanOrDone(code)) needed.add(code); });
   return Array.from(needed).filter(code => !nodesById[code].in_major)
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }

@@ -77,14 +77,18 @@ function chooseShown(settings) {
       // Otherwise the first option whose courses are all still offered
       // (CMPSC 48 is retired, so CMPSC 189A's "48 or 56 or …" picks 56).
       const offered = options.find(option => coursesIn(option).every(code => nodesById[code] && nodesById[code].status === "active"));
-      if (!covered) walk(offered || options[0]);
+      // (In a plan, first of all an option that's planned already.)
+      const planned = settings.notUsed && options.find(option => coursesIn(option).every(inPlanOrDone));
+      if (!covered) walk(planned || offered || options[0]);
     }
   }
   // (The planner passes skipDone: a course already done doesn't need its
-  // prerequisites added. Passing CMPSC 16 means no CMPSC 8.)
+  // prerequisites added. Passing CMPSC 16 means no CMPSC 8. notUsed: options
+  // the plan does without, so it doesn't need what they need either.)
   for (const course of graph.nodes) {
     if (course.in_major && result.has(course.id) && (course.role === "required" || course.role === "choice")) {
       if (settings.skipDone && isDone(course.id)) continue;
+      if (settings.notUsed && settings.notUsed.has(course.id)) continue;
       walk(course.requires);
     }
   }
