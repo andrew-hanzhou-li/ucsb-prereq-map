@@ -72,7 +72,7 @@ Node types:
 - `units {units, items}`;
 - `text {text}` (shown, not counted).
 
-Any node may have `label`, `description`, `notes`, `optional`, `may_share`; a section may have `notes`. The site shows `description` and `notes` to students (section 8t), so write them for students. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]` and `min_units`. The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
+Any node may have `label`, `description`, `notes`, `optional`, `may_share`; a section may have `notes`. The site shows `description` and `notes` to students (section 8t), so write them for students. `choose` and `units` nodes may also have `limits: [{most|least, codes, units?}]`, `min_units`, and `open` (the department keeps the list: elective slots fill it). A `choose` with a count larger than its list means courses taken again ("six quarters of lessons"). The planner counts each course toward one group only, unless a group has `may_share`. A list still short takes a course from a list that has another one to use, or from a track the student isn't following (`countProgram()`, `plan-requirements.js`).
 
 ## 5. How a campus is built (the standard)
 
@@ -160,10 +160,10 @@ python3 pipeline/build_graph.py --campus ucm
   - "One in each of the following" applies only to later groups. "Or more / any combination ... total of N units" becomes a `units` node.
   - Groups and sections left empty pass their notes up. Choices over only words become `text`.
   - Retired codes map to their successor by the same number and title, or by a catalog note that names the old code.
-- **Hand fixes** (`data/ucd/section_choices.json`, 173 programs):
+- **Hand fixes** (`data/ucd/section_choices.json`, 175 programs):
   - `replace`: `{section, label?, node, why, new?, position?}`. A label matches by prefix, or by the part before ";"/":". A label that is not found in an "all" section adds the node.
   - `remove`: drops every section of that name. `replace` runs before `remove`.
-  - Berkeley-style `edits` also work.
+  - Berkeley-style `edits` also work (their keys: section 8x).
   - Hand-written course nodes keep `label`/`notes`/`optional`.
 - **Audits:**
 
@@ -202,7 +202,7 @@ python3 pipeline/build_graph.py --campus ucm
   - Translated choices drop following sibling lists whose codes they name (`without_lists_named_twice`).
   - DC and comprehensive sections and groups get `may_share` (after the hand fixes), unless the fix entry has `not_shared`.
   - Rows of words: `data/ucsc/majors_translated.json` (1216 entries, checked by `check_translations.py`, guide `data/ucsc/TRANSLATE.md`).
-- **Hand fixes:** `data/ucsc/section_choices.json` (98 programs), the Davis `replace`/`remove` format plus Berkeley `edits` and `not_shared`. Write fixes against `data/ucsc/raw/unfixed/<stem>.json` (`build_majors.py --unfixed`).
+- **Hand fixes:** `data/ucsc/section_choices.json` (100 programs), the Davis `replace`/`remove` format plus Berkeley `edits` and `not_shared`. Write fixes against `data/ucsc/raw/unfixed/<stem>.json` (`build_majors.py --unfixed`).
 - **Audits:**
 
   | Round | Programs | Requirements correct | Misleading problems |
@@ -231,7 +231,7 @@ python3 pipeline/build_graph.py --campus ucm
 - **PDF text:** `pdf_text.py` cuts columns; from page 111 on, the standard gutters x=206 and x=392 when few words cross them. `extract.py`: 3828 courses. `program_text.py`: one text per department (`data/ucr/program_text/`); programs without a "Subject abbreviation" line are listed in its `WITHOUT_SUBJECT`.
 - **Requisites:** `build_prereqs.py` (Davis-style reader plus Riverside rules: lecture-and-lab pairs, two-quarter sequence pairs, "one of the following: ..., or consent", "2 of the following"). Frozen final 89/100 exact.
 - **Programs:** prose, so all were translated by Sonnet agents (`data/ucr/majors_translated/bNN.json`; re-translations `rN.json` win by name), guide `data/ucr/TRANSLATE.md`, check `check_translations.py`. `build_majors.py` maps codes to the catalog's (topics segments, extra zeros, "TFDP 198" to TFDP 198I, cross-list aliases), writes unit caps as `{"most": N, "units": true}`, joins cross-listed twins in a choice list (only true twin groups), flattens a "one of" in a "one of".
-- **Hand fixes:** `data/ucr/section_choices.json` (55 programs): Davis `replace`/`remove`, Berkeley `edits`, and `shared` (section names whose requirement gets `may_share`). Write fixes against `data/ucr/raw/unfixed/`.
+- **Hand fixes:** `data/ucr/section_choices.json` (68 programs): Davis `replace`/`remove`, Berkeley `edits`, `shared` (section names whose requirement gets `may_share`), and `lettered` (course numbers that stand for all their lettered courses, section 8x). Write fixes against `data/ucr/raw/unfixed/`.
 - **Audits:**
 
   | Round | Programs | Requirements correct | Misleading problems |
@@ -257,7 +257,7 @@ python3 pipeline/build_graph.py --campus ucm
 - **Source:** the 2026-27 General Catalogue (CourseLeaf, catalogue.uci.edu). It refuses cloud requests, so Andrew ran `pipeline/campuses/uci/fetch.py` on his computer (branch `local-fetch`), and the raw pages were unpacked into `data/uci/raw/` (gitignored). Quarters offered: the Schedule of Classes via Anteater API (`fetch_terms.py`, Fall 2024 on; 2,882 of 3,379 courses). Codes are the catalogue's ("I&C SCI 46", "CHEM M2A"), not zero-padded. Course links go to the catalogue's search page.
 - **Requisites:** `build_prereqs.py`. Frozen final 95/100 exact (the honest number). Later fixes: a corequisite that repeats an option of a prerequisite's "one of" (all courses) marks that option concurrent (CHEM 51A "Corequisite: CHEM 1LD"); a "one of" named as both prerequisite and corequisite is one concurrent "one of" (CHEM M2LB).
 - **Programs:** page outlines (`program_text.py`) translated by Sonnet agents (`data/uci/majors_translated/bNN.json`, guide `data/uci/TRANSLATE.md`, check `check_translations.py`). `build_majors.py` loads the Davis, Santa Cruz and Riverside converters by path; adds two-subject row codes ("HUMAN/EDUC 52") as a choice and lettered ranges (`"prefix": "D"`), spliced into their list.
-- **Hand fixes:** `data/uci/section_choices.json` (54 programs), Davis `replace`/`remove`, Berkeley `edits`, Riverside `shared`; written against `data/uci/raw/unfixed/`.
+- **Hand fixes:** `data/uci/section_choices.json` (64 programs), Davis `replace`/`remove`, Berkeley `edits`, Riverside `shared`; written against `data/uci/raw/unfixed/`.
 - **Audits:**
 
   | Round | Programs | Requirements correct | Misleading problems |
@@ -285,7 +285,7 @@ python3 pipeline/build_graph.py --campus ucm
 - **Source:** the 2026-27 General Catalog (Acalog, behind an AWS firewall; not worked around). Andrew saved it on his computer: `data/ucm/raw/catalog_clean.json` (gitignored; courses keyed by coid with `full_text`, programs as Markdown). Semesters: Banner schedule Spring 2024 to Fall 2027 (`fetch_terms.py`, term codes end 10 Spring, 20 Summer, 30 Fall); 968 of 1800 undergraduate courses. Codes are zero-padded ("CSE 030", "MATH 023H").
 - **Requisites:** `extract.py` joins the "Requisites and Restrictions" lines into `prereq_text`, each with its label. `build_prereqs.py` reads per line: concurrent-option and corequisite lines mark every course concurrent; class levels `@standing`; majors `@restriction`; permission Yes `@consent`; later sentences read alone. Labels `tests/ucm_labels.json`; frozen final 100/100 exact (tuning 93 then 100, heldout 100).
 - **Programs:** page outlines (`program_text.py`) translated by Sonnet agents (`data/ucm/majors_translated/b01-b17.json`, guide `data/ucm/TRANSLATE.md`, check `check_translations.py`). `build_majors.py` and `check_fixes.py` are Irvine's with Merced paths. 146 majors (one file per emphasis) and 35 minors.
-- **Hand fixes:** `data/ucm/section_choices.json` (20 programs), written against `data/ucm/raw/unfixed/`. Berkeley courses in the NSED minor with credential are in notes (NSED 180, NSED 150 planned).
+- **Hand fixes:** `data/ucm/section_choices.json` (21 programs), written against `data/ucm/raw/unfixed/`. Berkeley courses in the NSED minor with credential are in notes (NSED 180, NSED 150 planned).
 - **Audits:**
 
   | Round | Programs | Requirements correct | Misleading problems |
@@ -423,7 +423,7 @@ A plan with every course could still miss a rule that's only in words. So once e
 - **A fold of its own** (`checkHtml()`), not one of the areas: only one area is open at a time, and a student may want to compare the list with a requirement.
 - **Auto-fill** says how many there are, after "Every requirement is planned", with a button that goes to them (`sayFinished()`, `showCheck()`). When the plan changes, that end of the message changes or goes with it (`refreshFinished()`). Scroll with `scrollReqsTo()`: `scrollIntoView()` moves the page's frame too.
 - **Programs with nothing to count** (13: all their requirements are in words, or the catalog gives none): Auto-fill said "Every requirement is planned" over an empty plan. Now it says that the plan can't count them, also when such a program is planned beside another (`onlyInWords()`). Alone, it has no section, because its requirements are the same text.
-- **A list without a number of units** (one: Berkeley Public Health, "Electives") says so under its name. It said "null units from these".
+- **A list without a number of units** says so under its name. It said "null units from these". (There was one, Berkeley Public Health's "Electives". Since section 8x it has its 6 units, so no program shows this now.)
 
 ## 8v. "Needed first" counts what the plan needs (2026-12-24)
 
@@ -445,6 +445,25 @@ Only a push to `main` changes the site. The owner's chat box (`docs/claude-chat.
 - **What's left:** a plan that somebody shared can still have words in its course titles and college name. They reach Claude only packed, in the "Plan link" line, and only when "Attach my plan" is ticked. `claude.yml` tells Claude to use them as data.
 - **The workflow** (`claude.yml`) uses one exact commit of the Claude action and one version of Playwright.
 - **Not in the code:** a rule on `main` (step 4 in `docs/claude-chat.md`), and the server in front of GitHub Pages (Caddy) with its DuckDNS name. Whoever has either of those can replace the whole site.
+
+## 8x. The heaviest audit findings (2026-12-24)
+
+An outside audit compared 1,781 programs with their catalog pages. Its 93 heaviest findings are corrected here, with some 30 programs that had the same mistake or one found beside it. Most were rules the catalog keeps only in words ("six quarters", "to bring the total to 71 units", "from the department's list"), so a list was empty, asked for one course, or let a student finish too early.
+- **UCSB, in the converter** (`pipeline/build_majors.py`): a course "for 6 quarters" is six of it (`quarters_asked()`); "electives to bring the total to 71" asks for what the rest of the section leaves (`total_asked()`, `fill_totals`); a list whose tests no course can pass together ("FEMST 120 and FEMST 121") is read as "any of" (`impossible_set()`); "8 units from a list of approved courses" becomes an `open` list.
+- **New keys of `edits`** (`pipeline/convert/edits.py`), for every campus with a `section_choices.json`:
+  - `new`: a group the record leaves out, by its name, with `position` if it isn't the last;
+  - `times`: `{"course": "CT 1", "times": 3}`, a required course to take three times, in every track that requires it;
+  - `add_from`: the courses of other groups of the section ("one more from the list above");
+  - `open`: the department keeps the list.
+- **A count larger than the list** stays as it was written (`without_repeats()` and `with_twins_joined()` in `convert/prose.py` made it as small as the list). `check_fixes.py` still reports such a list, as "choose 6 of only 4 items": check that it's meant.
+- **Riverside's `lettered`:** the catalog writes "ANTH 115E-Z" and "LWSO 175 (E-Z)" for all lettered courses of a number, and each is a course of its own in the course list.
+- **UCLA** has a `section_choices.json` now, read at the end of `build_majors.py`, in the same format.
+- **A second reading** by checkers who hadn't written the fixes compared 107 changed programs with the catalog. What they found is corrected too: the M.E.T. programs at Berkeley need two sections of UGBA 196, Irvine's six quarters of lessons are in one area, and a course that Davis lists under several codes counts under each in Plant Biology A.B.
+- **Numbers that differ for transfer students** (Irvine's and Santa Cruz's music majors): the plan counts the number for students who start as frosh, and the note gives the other.
+- **Shown in words, not counted:**
+  - UCLA Biology's two laboratory courses: the catalog doesn't say which courses are laboratory courses.
+  - Riverside's applied mathematics options in biology, chemistry and environmental sciences: the catalog doesn't say if the core's MATH 135A-B or 149A-B also count in the option's list. The plan counts them as before, and a note tells the student.
+- **Auto-fill leaves four UCSB music majors short** (double bass, percussion, trombone, tuba): their lessons (MUS 126A, 129, 128B, 128D) aren't in the course list, so it plans the first quarter only.
 
 ## 9. Earlier campuses: short notes
 
