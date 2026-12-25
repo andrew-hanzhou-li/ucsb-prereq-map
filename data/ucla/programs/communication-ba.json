@@ -589,68 +589,121 @@
         "type": "course",
         "code": "POL SCI 141E",
         "status": "active"
-       },
-       {
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "COMM 101",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 102",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 109",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 111",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM M117",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 155",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 160",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM M176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 188E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "COMM 191E",
-          "status": "active"
-         }
-        ],
-        "count": 1,
-        "label": "Required Practicum",
-        "notes": "Select one course from the following. If eligible, the selected course may also count toward a core or elective area requirement."
        }
       ],
       "count": 8,
-      "label": "Areas"
+      "label": "Areas",
+      "limits": [
+       {
+        "least": 1,
+        "codes": [
+         "COMM 129",
+         "COMM 131",
+         "COMM 151",
+         "COMM 155",
+         "COMM 156",
+         "COMM 159"
+        ]
+       },
+       {
+        "least": 1,
+        "codes": [
+         "COMM 110",
+         "COMM 111",
+         "COMM 112",
+         "COMM M113",
+         "COMM 114",
+         "COMM 115",
+         "COMM 118",
+         "COMM 120",
+         "COMM 121",
+         "COMM 122",
+         "COMM M123",
+         "COMM 126",
+         "COMM 130"
+        ]
+       },
+       {
+        "least": 1,
+        "codes": [
+         "COMM 146",
+         "COMM M147",
+         "COMM 152",
+         "COMM 186",
+         "COMM 187"
+        ]
+       },
+       {
+        "least": 1,
+        "codes": [
+         "COMM 101",
+         "COMM 160",
+         "COMM 170",
+         "COMM 172",
+         "COMM 174"
+        ]
+       }
+      ],
+      "notes": "Eight courses from the four areas, with at least one core course in each: Communication Technology and Digital Systems (129, 131, 151, 155, 156, 159); Interpersonal Communication (110, 111, 112, M113, 114, 115, 118, 120, 121, 122, M123, 126, 130); Mass Communication and Media Institutions (146, M147, 152, 186, 187); Political and Legal Communication (101, 160, 170, 172, 174)."
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "COMM 101",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 102",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 109",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 111",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM M117",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 155",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 160",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM M176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 188E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COMM 191E",
+        "status": "active"
+       }
+      ],
+      "label": "Required Practicum",
+      "may_share": true,
+      "notes": "Select one course from the following. If eligible, the selected course may also count toward a core or elective area requirement."
      }
     ],
     "label": "The Major"
@@ -804,5 +857,10 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "The practicum is a requirement of its own (next fix), not one of the eight area courses.",
+  "'Complete a total of eight courses from the following four areas, including at least one core course in each area'.",
+  "'The practicum requirement may be satisfied by a course that also satisfies a core or elective area requirement.'"
+ ]
 }

@@ -37,15 +37,101 @@
       "type": "choose",
       "items": [
        {
-        "type": "text",
-        "text": "Option 1: Two courses from the MATH 10 or MATH 20 sequence"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 10A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 10B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 10C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20D",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 20E",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Option 1: two courses from the MATH 10 or MATH 20 sequence"
        },
        {
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "One course from the MATH 10 or MATH 20 sequence"
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 10A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 10B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 10C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 20A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 20B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 20C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 20D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 20E",
+            "status": "active"
+           }
+          ],
+          "count": 1,
+          "label": "One course from the MATH 10 or MATH 20 sequence"
          },
          {
           "type": "choose",
@@ -67,10 +153,10 @@
            }
           ],
           "count": 1,
-          "label": "one computer programming course from the approved list"
+          "label": "One computer programming course from the approved list"
          }
         ],
-        "label": "Option 2"
+        "label": "Option 2: one MATH course and one programming course"
        }
       ],
       "count": 1,

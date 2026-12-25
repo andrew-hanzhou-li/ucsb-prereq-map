@@ -43,21 +43,91 @@
             "label": "Two formal skills courses",
             "items": [
               {
-                "type": "text",
-                "text": "Option 1: Two courses from the MATH 10 or MATH 20 sequence"
+                "type": "choose",
+                "count": 2,
+                "label": "Option 1: two courses from the MATH 10 or MATH 20 sequence",
+                "items": [
+                  {
+                    "type": "course",
+                    "code": "MATH 10A"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 10B"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 10C"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 20A"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 20B"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 20C"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 20D"
+                  },
+                  {
+                    "type": "course",
+                    "code": "MATH 20E"
+                  }
+                ]
               },
               {
                 "type": "all",
-                "label": "Option 2",
+                "label": "Option 2: one MATH course and one programming course",
                 "items": [
                   {
-                    "type": "text",
-                    "text": "One course from the MATH 10 or MATH 20 sequence"
+                    "type": "choose",
+                    "count": 1,
+                    "label": "One course from the MATH 10 or MATH 20 sequence",
+                    "items": [
+                      {
+                        "type": "course",
+                        "code": "MATH 10A"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 10B"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 10C"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 20A"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 20B"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 20C"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 20D"
+                      },
+                      {
+                        "type": "course",
+                        "code": "MATH 20E"
+                      }
+                    ]
                   },
                   {
                     "type": "choose",
                     "count": 1,
-                    "label": "one computer programming course from the approved list",
+                    "label": "One computer programming course from the approved list",
                     "items": [
                       {
                         "type": "course",

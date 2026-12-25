@@ -141,7 +141,7 @@
       "type": "choose",
       "items": [
        {
-        "type": "choose",
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -154,7 +154,6 @@
           "status": "active"
          }
         ],
-        "count": 1,
         "label": "Numerical Analysis"
        },
        {
@@ -197,7 +196,7 @@
         "label": "Probability and Statistics"
        },
        {
-        "type": "choose",
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -210,7 +209,6 @@
           "status": "active"
          }
         ],
-        "count": 1,
         "label": "Differential Equations"
        }
       ],
@@ -712,5 +710,9 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Select two two-term sequences from two of the following categories': the sequence is MATH 151A and 151B, not one of them.",
+  "'Select two two-term sequences from two of the following categories': the sequence is MATH 134 and 135, not one of them."
+ ]
 }
