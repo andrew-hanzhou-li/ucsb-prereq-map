@@ -127,7 +127,7 @@
       "type": "choose",
       "count": 2,
       "label": "Breadth Requirement",
-      "notes": "Two courses outside your emphasis track, from American Politics (POLI 100-127), Comparative Politics (POLI 130-142) or Law and Policy.",
+      "notes": "Two courses outside your emphasis track, from American Politics (POLI 100-127), Comparative Politics (POLI 130-142) or Law and Policy. POLI 165 is a Law and Policy course but also in the range of your own track: ask your advisor before you use one for breadth.",
       "items": [
        {
         "type": "course",
@@ -240,15 +240,21 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "POLI 192",
-        "status": "active",
-        "notes": "Or POLI 092"
-       },
-       {
-        "type": "course",
-        "code": "POLI 092",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "POLI 192",
+          "status": "active",
+          "notes": "Or POLI 092"
+         },
+         {
+          "type": "course",
+          "code": "POLI 092",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -468,6 +474,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "'POLI 192/POLI 092' is one course of the Law and Policy list; the two counted as two breadth courses."
  ],
  "courses": [
   {

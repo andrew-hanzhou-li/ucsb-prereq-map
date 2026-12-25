@@ -284,7 +284,6 @@
          "MSE 128",
          "MSE 162",
          "MSE 176",
-         "BIOE 045",
          "CHEM 100",
          "CHEM 113",
          "ENGR 120",
@@ -327,7 +326,7 @@
        }
       ]
      },
-     "why": "The page: at least six additional units of upper division courses required for the MSE major (core MSE 1XX or technical electives), each course at least 3 units, at least one an MSE 1XX course."
+     "why": "The page: at least six additional units of upper division courses required for the MSE major (core MSE 1XX or technical electives), each course at least 3 units, at least one an MSE 1XX course. BIOE 045 is lower division."
     }
    ]
   },
@@ -460,6 +459,25 @@
       ]
      },
      "why": "The page lists POLI 100, 102, 106, 107, 110, 111, 112, 123, 138, 165 and 'POLI 192 or POLI 092' for the emphasis; POLI 108 is not listed."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Breadth Requirement",
+     "drop": [
+      "POLI 100",
+      "POLI 102",
+      "POLI 106",
+      "POLI 107",
+      "POLI 110",
+      "POLI 111",
+      "POLI 112",
+      "POLI 123",
+      "POLI 138",
+      "POLI 165"
+     ],
+     "why": "'Complete two courses outside of your emphasis track': the Law and Policy courses themselves counted as breadth."
     }
    ]
   },
@@ -1366,6 +1384,74 @@
       ]
      },
      "why": "'Upper Division Requirements [30 Units]' and 'Complete six to 14 upper division units' of electives: how many depends on the specialization, so the total of 30 is counted."
+    }
+   ]
+  },
+  "political-science-b-a-american-politics-emphasis": {
+   "edits": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Breadth Requirement",
+     "pair": [
+      "POLI 192",
+      "POLI 092"
+     ],
+     "note": "POLI 100, 102, 106, 107, 108, 110, 111, 112 and 123 are Law and Policy courses but also in the range of your own track: ask your advisor before you use one for breadth.",
+     "why": "'POLI 192/POLI 092' is one course of the Law and Policy list; the two counted as two breadth courses."
+    }
+   ]
+  },
+  "political-science-b-a-comparative-politics-emphasis": {
+   "edits": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Breadth Requirement",
+     "pair": [
+      "POLI 192",
+      "POLI 092"
+     ],
+     "note": "POLI 138 is a Law and Policy course but also in the range of your own track: ask your advisor before you use one for breadth.",
+     "why": "'POLI 192/POLI 092' is one course of the Law and Policy list; the two counted as two breadth courses."
+    }
+   ]
+  },
+  "political-science-b-a-international-relations-emphasis": {
+   "edits": [
+    {
+     "section": "Upper Division Major Requirements",
+     "label": "Breadth Requirement",
+     "pair": [
+      "POLI 192",
+      "POLI 092"
+     ],
+     "note": "POLI 165 is a Law and Policy course but also in the range of your own track: ask your advisor before you use one for breadth.",
+     "why": "'POLI 192/POLI 092' is one course of the Law and Policy list; the two counted as two breadth courses."
+    }
+   ]
+  },
+  "physics-minor": {
+   "edits": [
+    {
+     "section": "Additional Upper Division Physics Courses",
+     "add": [
+      {
+       "type": "course",
+       "code": "PHYS 105"
+      },
+      {
+       "type": "course",
+       "code": "PHYS 108"
+      },
+      {
+       "type": "course",
+       "code": "PHYS 110"
+      },
+      {
+       "type": "course",
+       "code": "PHYS 137"
+      }
+     ],
+     "why": "'At least two additional upper division physics courses of his/her choice': a third or fourth core course is one too."
     }
    ]
   }
