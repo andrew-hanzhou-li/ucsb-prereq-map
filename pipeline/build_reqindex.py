@@ -94,7 +94,7 @@ def build_index(campus):
         path = os.path.join(folder, entry["file"])
         if not os.path.exists(path):
             continue
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             graph = json.load(f)
         counts = {"text": 0}
         req = [c for c in (compact(s.get("requirement"), counts) for s in graph["major"].get("sections", [])) if c is not None]
