@@ -573,32 +573,32 @@
       "type": "choose",
       "count": 2,
       "label": "Two courses (8 units) from the list below",
-      "notes": "One of each group (1)-(5): ECON; PSYC 140 or 142; SOC 150 or 151; POSC 181, 182E, 182G, 183 or 186; ANTH 127, 127S or 131. These two courses must be outside the discipline of the relevant major and cannot be courses included in the Business Administration track or their cross-listed equivalents.",
+      "notes": "Each numbered line (1)-(5) is an \"or\" list, so the two courses come from two lines. These two courses must be outside the discipline of Religious Studies and cannot be courses included as part of the three-course Business Administration track or their cross-listed equivalents. Of POSC 182, only the topics 182E and 182G count.",
       "items": [
-       {
-        "type": "course",
-        "code": "ECON 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECON 130",
-        "status": "active"
-       },
        {
         "type": "choose",
         "count": 1,
         "items": [
+         {
+          "type": "course",
+          "code": "ECON 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECON 103",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECON 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECON 130",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "ECON 162",
@@ -612,59 +612,83 @@
         ]
        },
        {
-        "type": "course",
-        "code": "PSYC 140",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PSYC 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PSYC 142",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PSYC 142",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "SOC 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOC 151",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "SOC 150",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "POSC 181",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POSC 182",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POSC 183",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "POSC 186",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "SOC 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POSC 181",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POSC 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POSC 183",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POSC 186",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 127S",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ANTH 131",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ANTH 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 127S",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANTH 131",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -1198,6 +1222,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "The page numbers five 'or' lines, '(1) ECON 102 or ECON 103 or ... (2) PSYC 140 or PSYC 142 ...': two courses of one line (ECON 102 and 103) finished it. The Sociology page's list was already read this way."
  ],
  "courses": [
   {

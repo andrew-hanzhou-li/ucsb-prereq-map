@@ -322,10 +322,9 @@
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
       "label": "b) Laboratory",
-      "notes": "PHYS 139L (5 units), PHYS 142L (4 units) or PHYS 142W (5 units). PHYS 142W satisfies the ENGL 001C requirement.",
+      "notes": "PHYS 142W satisfies the ENGL 001C requirement.",
       "items": [
        {
         "type": "course",
@@ -333,14 +332,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PHYS 142L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHYS 142W",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYS 142L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYS 142W",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -830,6 +835,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "'b) PHYS 139L (5 units), PHYS 142L (4 units) or PHYS 142W (5 units)' in a section of 41 to 42 units: 28 of core and 4 of electives leave 9 or 10, so PHYS 139L and one of the other two."
  ],
  "courses": [
   {
