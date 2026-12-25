@@ -221,6 +221,25 @@
       "notes": "Select one course from:"
      },
      {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "COM SCI 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "COM SCI 132",
+        "status": "active"
+       }
+      ],
+      "label": "At least one of Computer Science 130 or 132",
+      "may_share": true,
+      "notes": "It also counts as the capstone or as an elective."
+     },
+     {
       "type": "units",
       "items": [
        {
@@ -496,5 +515,8 @@
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Students must take at least one course from Computer Science 130 or 132.'"
+ ]
 }

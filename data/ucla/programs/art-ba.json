@@ -698,106 +698,6 @@
       "items": [
        {
         "type": "course",
-        "code": "ART 1A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 1B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 11A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 11B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 11C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 11D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 11E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 19",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 20",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 21A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 21B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 31A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 31B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 31C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 70",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 71",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 72",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 73",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 89",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ART 99",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ART 100",
         "status": "active"
        },
@@ -1004,7 +904,18 @@
       ],
       "units": 8,
       "label": "Art Electives",
-      "notes": "level not stated in rule ('8 units of art electives')"
+      "notes": "level not stated in rule ('8 units of art electives')",
+      "limits": [
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "ART 190",
+         "ART 193",
+         "ART 195"
+        ]
+       }
+      ]
      }
     ],
     "label": "The Major"
@@ -1133,5 +1044,8 @@
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'the upper-division art elective requirement': lower-division art courses counted. 'Of those [Art 190, 193, and 195], no more than 4 units total may be applied.'"
+ ]
 }

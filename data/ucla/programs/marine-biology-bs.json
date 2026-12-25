@@ -175,16 +175,6 @@
         "items": [
          {
           "type": "course",
-          "code": "MATH 31A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 31AL",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "MATH 31B",
           "status": "active"
          },
@@ -192,6 +182,22 @@
           "type": "course",
           "code": "MATH 32A",
           "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 31A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 31AL",
+            "status": "active"
+           }
+          ]
          }
         ],
         "label": "Mathematics 31series"
@@ -2124,5 +2130,8 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "MATH 31AL is 31A with a laboratory; twenty other UCLA programs say 'Mathematics 31A or 31AL'."
+ ]
 }

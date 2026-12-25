@@ -261,6 +261,15 @@ def with_edit(result, section, edit, catalog):
             node[key] = True
     if edit.get("note"):
         node["notes"] = ((node.get("notes") or "") + " " + edit["note"]).strip()
+    if edit.get("apart"):
+        # ("A minimum of 20 units applied toward the minor requirements must be
+        # in addition to units applied toward major requirements": the rule's
+        # courses may count for the major too, except for that many units.)
+        rule = dict(node, may_share=True)
+        label = rule.pop("label")
+        own = dict(edit["apart"], type="units", items=[resolved({"type": "course", "code": c}, catalog) for c in course_codes(rule)])
+        node.clear()
+        node.update(type="all", label=label, items=[dict(rule, label=label + ": courses"), own])
     if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times"):
         print("WARNING: %s: %r asks for %d of %d" % (result["name"], node.get("label"), node["count"], len(node["items"])))
 

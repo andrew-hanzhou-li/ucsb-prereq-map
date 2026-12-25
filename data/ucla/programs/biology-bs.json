@@ -157,16 +157,6 @@
         "items": [
          {
           "type": "course",
-          "code": "MATH 31A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 31AL",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "MATH 31B",
           "status": "active"
          },
@@ -174,6 +164,22 @@
           "type": "course",
           "code": "MATH 32A",
           "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MATH 31A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATH 31AL",
+            "status": "active"
+           }
+          ]
          }
         ],
         "label": "Mathematics 31 series"
@@ -515,7 +521,8 @@
        }
       ],
       "count": 2,
-      "label": "Evolution and Genetics"
+      "label": "Evolution and Genetics",
+      "min_units": 8
      },
      {
       "type": "choose",
@@ -1007,7 +1014,8 @@
        }
       ],
       "count": 2,
-      "label": "Information Flow"
+      "label": "Information Flow",
+      "min_units": 8
      },
      {
       "type": "choose",
@@ -1609,7 +1617,8 @@
        }
       ],
       "count": 2,
-      "label": "Structure Function"
+      "label": "Structure Function",
+      "min_units": 8
      },
      {
       "type": "choose",
@@ -1851,7 +1860,8 @@
        }
       ],
       "count": 2,
-      "label": "Transformations of Energy and Matter"
+      "label": "Transformations of Energy and Matter",
+      "min_units": 8
      },
      {
       "type": "choose",
@@ -2673,7 +2683,8 @@
        }
       ],
       "count": 2,
-      "label": "Systems"
+      "label": "Systems",
+      "min_units": 8
      },
      {
       "type": "choose",
@@ -3095,7 +3106,8 @@
       "text": "At least two laboratory courses, one of them an upper-division Ecology and Evolutionary Biology laboratory course. The catalog doesn't list which courses count, so this isn't checked here; ask the department."
      }
     ],
-    "label": "The Major"
+    "label": "The Major",
+    "notes": "A course with fewer than 4 units counts only together with other small courses, and only one of the ten courses may be made up that way."
    }
   },
   {
@@ -3267,6 +3279,13 @@
  "narrative": [],
  "overrides_applied": [
   "'A minimum of five upper-division courses for the major must be taken within the Ecology and Evolutionary Biology Department.' ('Courses applied to upper-division major requirements must have a minimum of 4 units': without EE BIOL M127L and 180A.)",
-  "'A minimum of two laboratory courses must be taken, including a minimum of one upper-division ecology and evolutionary biology laboratory course.' The catalog has no list, so the rule is shown in words."
+  "'A minimum of two laboratory courses must be taken, including a minimum of one upper-division ecology and evolutionary biology laboratory course.' The catalog has no list, so the rule is shown in words.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units. Courses with fewer than four units may be taken together to satisfy one course requirement.' So two courses are at least 8 units.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units. Courses with fewer than four units may be taken together to satisfy one course requirement.' So two courses are at least 8 units.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units. Courses with fewer than four units may be taken together to satisfy one course requirement.' So two courses are at least 8 units.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units. Courses with fewer than four units may be taken together to satisfy one course requirement.' So two courses are at least 8 units.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units. Courses with fewer than four units may be taken together to satisfy one course requirement.' So two courses are at least 8 units.",
+  "'A maximum of one course requirement may be satisfied' by courses with fewer than four units.",
+  "MATH 31AL is 31A with a laboratory; twenty other UCLA programs say 'Mathematics 31A or 31AL'."
  ]
 }

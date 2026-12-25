@@ -467,6 +467,33 @@
             ]
            }
           ]
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "COM SCI 32",
+            "status": "active"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "COMPTNG 10B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMPTNG 10C",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "count": 1,
+          "label": "Preparation for this track"
          }
         ],
         "label": "Bioinformatics (at least 20 units)",
@@ -1123,6 +1150,17 @@
             ]
            }
           ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "COM SCI 32",
+            "status": "active"
+           }
+          ],
+          "label": "Preparation for this track"
          }
         ],
         "label": "Biological Data Sciences (at least 20 units)",
@@ -1430,59 +1468,17 @@
       "count": 1,
       "label": "Physics",
       "notes": "Select one series from:"
-     },
-     {
-      "type": "choose",
-      "items": [
-       {
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "COM SCI 32",
-          "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "COMPTNG 10B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "COMPTNG 10C",
-            "status": "active"
-           }
-          ]
-         }
-        ],
-        "count": 1,
-        "label": "Bioinformatics",
-        "notes": "Select Computer Science 32, or Programs in Computing 10B and 10C:"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "COM SCI 32",
-          "status": "active"
-         }
-        ],
-        "label": "Biological Data Science"
-       }
-      ],
-      "count": 1,
-      "label": "Additional Courses by Track",
-      "notes": "Additional preparation for the major courses are required for the following tracks:"
      }
     ],
     "label": "Preparation for the Major",
-    "notes": "Complete a minimum of 66 to 82 units (depending on the calculus series, computer programming courses, and additional requisites for specific concentrations). Additional lower-division courses may be requisite to desired track courses."
+    "notes": "Complete a minimum of 66 to 82 units (depending on the calculus series, computer programming courses, and additional requisites for specific concentrations). Additional lower-division courses may be requisite to desired track courses. The Bioinformatics and Biological Data Sciences tracks ask for one more preparation step; it is shown inside the track."
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Additional preparation for the major courses are required for the following tracks' names two of the three tracks, but every student was asked for it.",
+  "'Bioinformatics: Select Computer Science 32, or Programs in Computing 10B and 10C.'",
+  "Additional preparation for the Biological Data Science track: Computer Science 32."
+ ]
 }

@@ -316,7 +316,7 @@
           "notes": "Select one course (4 units) from:"
          },
          {
-          "type": "choose",
+          "type": "units",
           "items": [
            {
             "type": "course",
@@ -334,9 +334,18 @@
             "status": "active"
            }
           ],
-          "count": 1,
           "label": "Laboratory",
-          "notes": "Select one course (4 units) from the following list. Up to 2 units of Material Science and Engineering 199 may be applied"
+          "notes": "Select one course (4 units) from the following list. Up to 2 units of Material Science and Engineering 199 may be applied",
+          "units": 4,
+          "limits": [
+           {
+            "most": 2,
+            "units": true,
+            "codes": [
+             "MAT SCI 199"
+            ]
+           }
+          ]
          },
          {
           "type": "choose",
@@ -869,5 +878,8 @@
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'4 laboratory units from Materials Science and Engineering 141L, 161L, or up to 2 units of 199': one 2-unit laboratory finished it."
+ ]
 }

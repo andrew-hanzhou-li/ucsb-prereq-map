@@ -860,17 +860,7 @@
      },
      {
       "type": "course",
-      "code": "COM SCI M51A",
-      "status": "active"
-     },
-     {
-      "type": "course",
       "code": "EC ENGR 3",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "EC ENGR M16",
       "status": "active"
      },
      {
@@ -963,11 +953,30 @@
       "count": 1,
       "label": "Physics 4AL or 4BL",
       "notes": "Select one course from:"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "COM SCI M51A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EC ENGR M16",
+        "status": "active"
+       }
+      ]
      }
     ],
     "label": "Preparation for the Major"
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "COM SCI M51A and EC ENGR M16 are one course, Logic Design of Digital Systems, listed in two departments; the plan asked for both."
+ ]
 }

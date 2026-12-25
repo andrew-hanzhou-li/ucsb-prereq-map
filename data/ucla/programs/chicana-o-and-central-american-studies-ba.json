@@ -9,37 +9,65 @@
   {
    "name": "Preparation for the Major",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "Preparation for the Major",
     "items": [
      {
-      "type": "course",
-      "code": "CCAS 10A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "CCAS 10B",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "SPAN 5",
-      "status": "active"
+      "type": "all",
+      "label": "All other concentrations",
+      "items": [
+       {
+        "type": "course",
+        "code": "CCAS 10A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CCAS 10B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 5",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "all",
+      "label": "Central American Studies concentration",
       "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "CCAS 10A or 10B",
+        "items": [
+         {
+          "type": "course",
+          "code": "CCAS 10A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CCAS 10B",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "SPAN 5",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "CCAS 20",
         "status": "active"
        }
-      ],
-      "label": "Central American Studies Concentration",
-      "notes": "Students completing the Central American Studies concentration must instead select one course from 10A or 10B, complete Spanish 5 or equivalent, and complete the following course:"
+      ]
      }
-    ],
-    "label": "Preparation for the Major"
+    ]
    }
   },
   {
@@ -711,5 +739,8 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Students completing the Central American Studies concentration must instead select one course from 10A or 10B, complete Spanish 5 or equivalent, and complete' CCAS 20: every student was asked for both sets."
+ ]
 }

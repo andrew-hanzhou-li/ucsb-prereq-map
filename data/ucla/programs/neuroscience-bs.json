@@ -952,32 +952,440 @@
       "type": "choose",
       "items": [
        {
-        "type": "choose",
+        "type": "all",
+        "label": "Neuroscience 101L, M116A, Psychology M116A, or 116B",
+        "notes": "With one of these laboratories as the capstone you take four electives, not three.",
         "items": [
          {
-          "type": "course",
-          "code": "NEUROSC 101L",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "Laboratory course",
+          "items": [
+           {
+            "type": "course",
+            "code": "NEUROSC 101L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M116A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M116A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 116B",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "NEUROSC M116A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSYCH M116A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSYCH 116B",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "label": "Fourth elective, from any of the three options",
+          "items": [
+           {
+            "type": "course",
+            "code": "DIS STD M139",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MSC IND M103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M119L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC CM123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 140",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 142",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC C172",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC C177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 178",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 179",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M187",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 191A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI M106",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI CM123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI C130",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI C144",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI M176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCTRY 174",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCTRY 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCTRY M182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 110",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 112A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 112B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 112C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 112E",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 118",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119F",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119I",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119J",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M119L",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119M",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M119O",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119U",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M119X",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 120A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 120B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 124A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 124B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 124C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 124D",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 124K",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 127B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 137A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M139",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 161",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 164",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M166",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 180",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 181",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 182",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 191C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSICS C186",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI C126",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI C127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI M145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 146",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 174",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 162",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC M119N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC C151",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "NEUROSC 191B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI M135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 138",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 173",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PHYSCI 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M119N",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119Q",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH 119Y",
+            "status": "active"
+           }
+          ]
          }
-        ],
-        "count": 1,
-        "label": "Neuroscience 101L, M116A, Psychology M116A, or 116B",
-        "notes": "Select one course from:"
+        ]
        },
        {
         "type": "choose",
@@ -1075,5 +1483,8 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Students who select the Neuroscience 101L, M116A, Psychology M116A, or 116B capstone research option must take four upper-division electives, with at least one from each of the three elective options.'"
+ ]
 }
