@@ -4193,6 +4193,14 @@
       "Physics B Option 2"
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Technical Electives",
+     "label": "Fluid Mechanics",
+     "note": "This area lists one course only, so it cannot give the two courses of an area by itself.",
+     "why": "'Four courses are required from two different areas: Two courses from one area, and two courses from another area': the one course of Fluid Mechanics counted as a whole area."
+    }
    ]
   },
   "aerospace-engineering-and-business-administration-bs": {
@@ -4240,6 +4248,27 @@
      "course": "UGBA 196",
      "times": 2,
      "why": "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
+    },
+    {
+     "section": "Technical Electives",
+     "label": "Fluid Mechanics",
+     "note": "This area lists one course only, so it cannot give the two courses of an area by itself.",
+     "count": 2,
+     "drop": [
+      "AEROENG C166",
+      "MECENG C166"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "AEROENG C166"
+      },
+      {
+       "type": "course",
+       "code": "MECENG C166"
+      }
+     ],
+     "why": "'Four courses are required from two different areas: Two courses from one area, and two courses from another area': the one course of Fluid Mechanics counted as a whole area."
     }
    ]
   },
@@ -4562,6 +4591,12 @@
      "label": "CEE Applications",
      "units": 9,
      "why": "The catalog says 'at least 9' over only six items, so it means 9 units, as the Civil Engineering BS page states (minimum 9 units)."
+    },
+    {
+     "section": "Lower Division Requirements",
+     "label": "Data, Stats, and Computation",
+     "may_share": true,
+     "why": "CIVENG 93 is one of the three courses here ('at least 2') and is also required under CEE Fundamentals; the page has no words against counting it for both, and without it both C8 and ENGIN 7 were asked for."
     }
    ]
   },
@@ -4617,6 +4652,12 @@
      "count": 2,
      "note": "DUTCH 110 is repeatable (up to 8 units); take it twice to meet the catalog's 'at least 2'.",
      "why": "Catalog: 'Core: complete at least 2 of DUTCH 110'; the course is repeatable, and a choose 2 over one repeatable course makes the planner add the second take."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Additional Electives",
+     "note": "A maximum of two related upper-division courses outside of the Department may be used towards this requirement. Please see an advisor for course approval.",
+     "why": "A note of the page that was not shown."
     }
    ]
   },
@@ -5509,6 +5550,17 @@
      "course": "UGBA 196",
      "times": 2,
      "why": "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
+    },
+    {
+     "section": "Upper Division EECS",
+     "label": "Requirements",
+     "add": [
+      {
+       "type": "course",
+       "code": "COMPSCI 160"
+      }
+     ],
+     "why": "The rule's notes name COMPSCI 160 as a course for the 'major design experience' of these 20 units; the list below them leaves it out."
     }
    ]
   },
@@ -10073,6 +10125,923 @@
      "course": "UGBA 196",
      "times": 2,
      "why": "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
+    }
+   ]
+  },
+  "anthropology-ba": {
+   "edits": [
+    {
+     "section": "Electives",
+     "new": "Three more Anthropology electives",
+     "count": 3,
+     "add": [
+      {
+       "type": "range",
+       "subject": "ANTHRO",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "why": "'Nine upper division Anthropology courses are required': four in the core and 'five elective courses', of which only the area course and the method course were counted."
+    }
+   ]
+  },
+  "chicanx-latinx-studies-ba": {
+   "replace": [
+    {
+     "section": "Upper Division",
+     "label": "Field Study",
+     "node": {
+      "type": "all",
+      "label": "Field Study",
+      "items": [
+       {
+        "type": "course",
+        "code": "ETHSTD 197A"
+       },
+       {
+        "type": "units",
+        "units": 3,
+        "label": "3 more field study units",
+        "items": [
+         {
+          "type": "course",
+          "code": "ETHSTD 197"
+         },
+         {
+          "type": "course",
+          "code": "CHICANO 197"
+         },
+         {
+          "type": "course",
+          "code": "AFRICAM 197"
+         },
+         {
+          "type": "course",
+          "code": "ASAMST 197"
+         },
+         {
+          "type": "course",
+          "code": "NATAMST 197"
+         },
+         {
+          "type": "course",
+          "code": "EDUC 197"
+         },
+         {
+          "type": "course",
+          "code": "GWS 197"
+         },
+         {
+          "type": "course",
+          "code": "SOCWEL 197"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'Students must complete ETHSTD 197A (1 unit) and 3 additional field study units': the list of 4 units could be filled without ETHSTD 197A."
+    }
+   ]
+  },
+  "mechanical-engineering-minor": {
+   "edits": [
+    {
+     "section": "Minor Requirements",
+     "label": "Electives",
+     "drop": [
+      "MECENG 100",
+      "MECENG 102B",
+      "MECENG 103",
+      "MECENG 108",
+      "MECENG 120",
+      "MECENG 125",
+      "MECENG 126",
+      "MECENG 131",
+      "MECENG 135",
+      "MECENG 137",
+      "MECENG 139",
+      "MECENG 179",
+      "MECENG C106A",
+      "MECENG C106B",
+      "MECENG C115",
+      "MECENG C117",
+      "MECENG C134",
+      "MECENG C176",
+      "MECENG C178"
+     ],
+     "note": "MECENG 193, 196 and H194 vary in units: they count only when taken for 3 units.",
+     "why": "'Any 3-unit MECENG 100-299 course': the 4-unit courses counted too."
+    }
+   ]
+  },
+  "society-and-environment-bs": {
+   "replace": [
+    {
+     "section": "Thematic Area Courses",
+     "node": {
+      "type": "choose",
+      "count": 7,
+      "label": "Thematic Area courses (7 in all, at least 12 units of them ESPM)",
+      "notes": "- GWS 111: Special Topics: Environmental Ethics (4)*\n- HISTART 105: Eco Art: Art, Architecture, and the Natural Environment (4)*\n- SOCIOL 139: Special Topics in Social Inequality: Environmental Sociology (4)*\n- UGBA 192T: Topics in Responsible Business: Improving Our Food System Through Values-Based Supply Chains - A Berkeley Changemaker Course\n*Only this specific topic meets the requirement",
+      "limits": [
+       {
+        "least": 12,
+        "units": true,
+        "codes": [
+         "ESPM 101A",
+         "ESPM 102D",
+         "ESPM 106",
+         "ESPM C124",
+         "ENERES C124",
+         "ESPM 130",
+         "ESPM 136",
+         "ESPM 149",
+         "ESPM 152",
+         "ESPM 153A",
+         "ESPM 155AC",
+         "ESPM 161",
+         "ESPM C162A",
+         "ESPM 163AC",
+         "ESPM C167",
+         "PBHLTH C160",
+         "ESPM 168",
+         "ESPM 169",
+         "ESPM C176",
+         "ENERES C160",
+         "ESPM 185",
+         "ESPM 186"
+        ]
+       }
+      ],
+      "items": [
+       {
+        "type": "course",
+        "code": "ESPM 101A"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 102D"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 106"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ESPM C124"
+         },
+         {
+          "type": "course",
+          "code": "ENERES C124"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ESPM 130"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 136"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 149"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 152"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 153A"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 155AC"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 161"
+       },
+       {
+        "type": "course",
+        "code": "ESPM C162A"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 163AC"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ESPM C167"
+         },
+         {
+          "type": "course",
+          "code": "PBHLTH C160"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ESPM 168"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 169"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ESPM C176"
+         },
+         {
+          "type": "course",
+          "code": "ENERES C160"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ESPM 185"
+       },
+       {
+        "type": "course",
+        "code": "ESPM 186"
+       },
+       {
+        "type": "course",
+        "code": "ANTHRO 129D"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 110"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 113A"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 118AC"
+       },
+       {
+        "type": "course",
+        "code": "CYPLAN 119"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ENERES C100"
+         },
+         {
+          "type": "course",
+          "code": "ENERES W100"
+         },
+         {
+          "type": "course",
+          "code": "PUBPOL C184"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ENERES 140"
+       },
+       {
+        "type": "course",
+        "code": "ENERES 174W"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEOG C112"
+         },
+         {
+          "type": "course",
+          "code": "GLOBAL C100D"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "GEOG 110"
+       },
+       {
+        "type": "course",
+        "code": "GEOG 130"
+       },
+       {
+        "type": "course",
+        "code": "GLOBAL 102"
+       },
+       {
+        "type": "course",
+        "code": "GLOBAL 123L"
+       },
+       {
+        "type": "course",
+        "code": "GLOBAL 126"
+       },
+       {
+        "type": "course",
+        "code": "GPP 150"
+       },
+       {
+        "type": "course",
+        "code": "GWS 111"
+       },
+       {
+        "type": "course",
+        "code": "GWS 130AC"
+       },
+       {
+        "type": "course",
+        "code": "LDARCH 130"
+       },
+       {
+        "type": "course",
+        "code": "LEGALST 100"
+       },
+       {
+        "type": "course",
+        "code": "LEGALST 103"
+       },
+       {
+        "type": "course",
+        "code": "LEGALST 107"
+       },
+       {
+        "type": "course",
+        "code": "LEGALST 182"
+       },
+       {
+        "type": "course",
+        "code": "MBN 104AC"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 100"
+       },
+       {
+        "type": "course",
+        "code": "NATAMST 179"
+       },
+       {
+        "type": "course",
+        "code": "PBHLTH 118"
+       },
+       {
+        "type": "course",
+        "code": "POLSCI 124C"
+       },
+       {
+        "type": "course",
+        "code": "PUBPOL 117AC"
+       },
+       {
+        "type": "course",
+        "code": "PBHLTH 150B"
+       },
+       {
+        "type": "course",
+        "code": "PUBPOL 192AC"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 110"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 115G"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 122"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 127"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 131AC"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 137AC"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 182"
+       },
+       {
+        "type": "course",
+        "code": "UGBA 107"
+       },
+       {
+        "type": "course",
+        "code": "UGBA 192T"
+       },
+       {
+        "type": "course",
+        "code": "UGBA 192PF"
+       }
+      ]
+     },
+     "why": "'Students must complete a total of 7 courses from Thematic Areas' with 'at least 12 units of ESPM courses from this list': 12 units and one more course finished it, four or five courses."
+    }
+   ]
+  },
+  "south-and-southeast-asian-studies-ba": {
+   "edits": [
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Language",
+     "count": 1,
+     "add": [
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Bangla",
+       "items": [
+        {
+         "type": "course",
+         "code": "BANGLA 1A"
+        },
+        {
+         "type": "course",
+         "code": "BANGLA 1B"
+        },
+        {
+         "type": "course",
+         "code": "BANGLA 101A"
+        },
+        {
+         "type": "course",
+         "code": "BANGLA 101B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Burmese",
+       "items": [
+        {
+         "type": "course",
+         "code": "BURMESE 1A"
+        },
+        {
+         "type": "course",
+         "code": "BURMESE 1B"
+        },
+        {
+         "type": "course",
+         "code": "BURMESE 100A"
+        },
+        {
+         "type": "course",
+         "code": "BURMESE 100B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Filipino",
+       "items": [
+        {
+         "type": "course",
+         "code": "FILIPN 1A"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 1B"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 1X"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 1Y"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN W1A"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN W1B"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 100A"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 100B"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN N100A"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN N100B"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 101A"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 101B"
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 15",
+         "weight": 2
+        },
+        {
+         "type": "course",
+         "code": "FILIPN W15",
+         "weight": 2
+        },
+        {
+         "type": "course",
+         "code": "FILIPN 100AB",
+         "weight": 2
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Hindi",
+       "items": [
+        {
+         "type": "course",
+         "code": "HINDI 1A"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 1B"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 100A"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 100B"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 101A"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 101B"
+        },
+        {
+         "type": "course",
+         "code": "HINDI 15",
+         "weight": 2
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Indonesian",
+       "items": [
+        {
+         "type": "course",
+         "code": "INDONES 1A"
+        },
+        {
+         "type": "course",
+         "code": "INDONES 1B"
+        },
+        {
+         "type": "course",
+         "code": "INDONES 100A"
+        },
+        {
+         "type": "course",
+         "code": "INDONES 100B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Khmer",
+       "items": [
+        {
+         "type": "course",
+         "code": "KHMER 1A"
+        },
+        {
+         "type": "course",
+         "code": "KHMER 1B"
+        },
+        {
+         "type": "course",
+         "code": "KHMER 100A"
+        },
+        {
+         "type": "course",
+         "code": "KHMER 100B"
+        },
+        {
+         "type": "course",
+         "code": "KHMER 101A"
+        },
+        {
+         "type": "course",
+         "code": "KHMER 101B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Malay",
+       "items": [
+        {
+         "type": "course",
+         "code": "MALAYI 1A"
+        },
+        {
+         "type": "course",
+         "code": "MALAYI 1B"
+        },
+        {
+         "type": "course",
+         "code": "MALAYI 100A"
+        },
+        {
+         "type": "course",
+         "code": "MALAYI 100B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Punjabi",
+       "items": [
+        {
+         "type": "course",
+         "code": "PUNJABI 1A"
+        },
+        {
+         "type": "course",
+         "code": "PUNJABI 1B"
+        },
+        {
+         "type": "course",
+         "code": "PUNJABI 100A"
+        },
+        {
+         "type": "course",
+         "code": "PUNJABI 100B"
+        },
+        {
+         "type": "course",
+         "code": "PUNJABI 15",
+         "weight": 2
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Sanskrit",
+       "items": [
+        {
+         "type": "course",
+         "code": "SANSKR 100A"
+        },
+        {
+         "type": "course",
+         "code": "SANSKR 100B"
+        },
+        {
+         "type": "course",
+         "code": "SANSKR 101A"
+        },
+        {
+         "type": "course",
+         "code": "SANSKR 101B"
+        },
+        {
+         "type": "course",
+         "code": "SANSKR 101C"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Tamil",
+       "items": [
+        {
+         "type": "course",
+         "code": "TAMIL 1A"
+        },
+        {
+         "type": "course",
+         "code": "TAMIL 1B"
+        },
+        {
+         "type": "course",
+         "code": "TAMIL 101A"
+        },
+        {
+         "type": "course",
+         "code": "TAMIL 101B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Thai",
+       "items": [
+        {
+         "type": "course",
+         "code": "THAI 1A"
+        },
+        {
+         "type": "course",
+         "code": "THAI 1B"
+        },
+        {
+         "type": "course",
+         "code": "THAI 100A"
+        },
+        {
+         "type": "course",
+         "code": "THAI 100B"
+        },
+        {
+         "type": "course",
+         "code": "THAI 101A"
+        },
+        {
+         "type": "course",
+         "code": "THAI 101B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Urdu",
+       "items": [
+        {
+         "type": "course",
+         "code": "URDU 1A"
+        },
+        {
+         "type": "course",
+         "code": "URDU 1B"
+        },
+        {
+         "type": "course",
+         "code": "URDU 100A"
+        },
+        {
+         "type": "course",
+         "code": "URDU 100B"
+        },
+        {
+         "type": "course",
+         "code": "URDU 101A"
+        },
+        {
+         "type": "course",
+         "code": "URDU 101B"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 2,
+       "label": "Vietnamese",
+       "items": [
+        {
+         "type": "course",
+         "code": "VIETNMS 1A"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 1B"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 100A"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 100B"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 101A"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 101B"
+        },
+        {
+         "type": "course",
+         "code": "VIETNMS 15",
+         "weight": 2
+        }
+       ]
+      }
+     ],
+     "why": "'Two semesters of language instruction of the same language', and 'Courses used in Gateway and Language requirements cannot be used toward the Electives requirement': the language was only in words, so its courses counted as electives again."
+    },
+    {
+     "section": "Advanced Subject Matter",
+     "label": "Electives",
+     "note": "A maximum of 2 courses is allowed outside of SSEASN, SASIAN, SEASIAN or the language courses of the department.",
+     "why": "A note of the page that was not shown."
+    }
+   ]
+  },
+  "greek-minor": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Core",
+     "add": [
+      {
+       "type": "range",
+       "subject": "GREEK",
+       "from": 100,
+       "to": 194
+      }
+     ],
+     "why": "The list's last line is 'Any GREEK 100-194 course'."
+    }
+   ]
+  },
+  "latin-minor": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Roman Civilization and Culture",
+     "add": [
+      {
+       "type": "range",
+       "subject": "LATIN",
+       "from": 100,
+       "to": 194
+      }
+     ],
+     "why": "The list's last line is 'Any LATIN 100-194 course'."
+    }
+   ]
+  },
+  "physics-ba": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Electives",
+     "add": [
+      {
+       "type": "range",
+       "subject": "PHYSICS",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "why": "The list's last line is 'Any PHYSICS level 100-196 course'."
     }
    ]
   }

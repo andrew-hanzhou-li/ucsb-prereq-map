@@ -462,158 +462,55 @@
   {
    "name": "Thematic Area Courses",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 7,
+    "label": "Thematic Area courses (7 in all, at least 12 units of them ESPM)",
+    "notes": "- GWS 111: Special Topics: Environmental Ethics (4)*\n- HISTART 105: Eco Art: Art, Architecture, and the Natural Environment (4)*\n- SOCIOL 139: Special Topics in Social Inequality: Environmental Sociology (4)*\n- UGBA 192T: Topics in Responsible Business: Improving Our Food System Through Values-Based Supply Chains - A Berkeley Changemaker Course\n*Only this specific topic meets the requirement",
+    "limits": [
+     {
+      "least": 12,
+      "units": true,
+      "codes": [
+       "ESPM 101A",
+       "ESPM 102D",
+       "ESPM 106",
+       "ESPM C124",
+       "ENERES C124",
+       "ESPM 130",
+       "ESPM 136",
+       "ESPM 149",
+       "ESPM 152",
+       "ESPM 153A",
+       "ESPM 155AC",
+       "ESPM 161",
+       "ESPM C162A",
+       "ESPM 163AC",
+       "ESPM C167",
+       "PBHLTH C160",
+       "ESPM 168",
+       "ESPM 169",
+       "ESPM C176",
+       "ENERES C160",
+       "ESPM 185",
+       "ESPM 186"
+      ]
+     }
+    ],
     "items": [
      {
-      "type": "text",
-      "text": "You must take at least 12 units of ESPM courses from this list.",
-      "label": "ESPM Courses",
-      "notes": "You must take at least 12 units of ESPM courses from this list.",
-      "catalog_rule_id": "O6ZPXezn"
+      "type": "course",
+      "code": "ESPM 101A",
+      "status": "active"
      },
      {
-      "type": "units",
-      "units": 12,
-      "items": [
-       {
-        "type": "course",
-        "code": "ESPM 101A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 102D",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 106",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ESPM C124",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENERES C124",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ESPM 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 136",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 149",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 153A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 155AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM C162A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 163AC",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ESPM C167",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PBHLTH C160",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ESPM 168",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 169",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ESPM C176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENERES C160",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ESPM 185",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESPM 186",
-        "status": "active"
-       }
-      ],
-      "catalog_rule_id": "uFgCofe0",
-      "label": "U.S. Environmental Policy & Management/Global Environmental Politics/Justice & Sustainability",
-      "notes": "These courses cannot overlap with breadth requirements."
+      "type": "course",
+      "code": "ESPM 102D",
+      "status": "active"
      },
      {
-      "type": "text",
-      "text": "Courses from these lists can be used to reach the 7 total Thematic Area courses needed for the major. You need to take 12 ESPM units from the list above. You may also continue to take ESPM courses to reach the 7 courses needed.",
-      "label": "Additional Thematic Area Courses",
-      "notes": "Courses from these lists can be used to reach the 7 total Thematic Area courses needed for the major.\nRemember: You need to take 12 ESPM units from the list above.\nYou may also continue to take ESPM courses to reach the 7 courses needed.",
-      "catalog_rule_id": "sYTvkQEI"
+      "type": "course",
+      "code": "ESPM 106",
+      "status": "active"
      },
      {
       "type": "choose",
@@ -621,235 +518,339 @@
       "items": [
        {
         "type": "course",
-        "code": "ANTHRO 129D",
+        "code": "ESPM C124",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CYPLAN 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CYPLAN 113A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CYPLAN 118AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CYPLAN 119",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "ENERES C100",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ENERES W100",
-          "status": "inactive"
-         },
-         {
-          "type": "course",
-          "code": "PUBPOL C184",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "ENERES 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENERES 174W",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GEOG C112",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GLOBAL C100D",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "GEOG 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GEOG 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GLOBAL 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GLOBAL 123L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GLOBAL 126",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GPP 150",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GWS 111",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "GWS 130AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LDARCH 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LEGALST 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LEGALST 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LEGALST 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "LEGALST 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MBN 104AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NATAMST 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "NATAMST 179",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PBHLTH 118",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "POLSCI 124C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PUBPOL 117AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PBHLTH 150B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PUBPOL 192AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 115G",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 122",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 131AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 137AC",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UGBA 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UGBA 192T",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "UGBA 192PF",
+        "code": "ENERES C124",
         "status": "active"
        }
-      ],
-      "catalog_rule_id": "k9RRFIYv",
-      "label": "U.S. Environmental Policy & Management/Global Environmental Politics/Justice & Sustainability",
-      "notes": "- GWS 111: Special Topics: Environmental Ethics (4)*\n- HISTART 105: Eco Art: Art, Architecture, and the Natural Environment (4)*\n- SOCIOL 139: Special Topics in Social Inequality: Environmental Sociology (4)*\n- UGBA 192T: Topics in Responsible Business: Improving Our Food System Through Values-Based Supply Chains - A Berkeley Changemaker Course\n*Only this specific topic meets the requirement"
+      ]
+     },
+     {
+      "type": "course",
+      "code": "ESPM 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 136",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 149",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 152",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 153A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 155AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 161",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM C162A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 163AC",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ESPM C167",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PBHLTH C160",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "ESPM 168",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 169",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ESPM C176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENERES C160",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "ESPM 185",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ESPM 186",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ANTHRO 129D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CYPLAN 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CYPLAN 113A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CYPLAN 118AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "CYPLAN 119",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ENERES C100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENERES W100",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "PUBPOL C184",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "ENERES 140",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ENERES 174W",
+      "status": "active"
+     },
+     {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "GEOG C112",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GLOBAL C100D",
+        "status": "active"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "GEOG 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GEOG 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GLOBAL 102",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GLOBAL 123L",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GLOBAL 126",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GPP 150",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GWS 111",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "GWS 130AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LDARCH 130",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LEGALST 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LEGALST 103",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LEGALST 107",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "LEGALST 182",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MBN 104AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NATAMST 100",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "NATAMST 179",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PBHLTH 118",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "POLSCI 124C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PUBPOL 117AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PBHLTH 150B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PUBPOL 192AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 110",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 115G",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 122",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 127",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 131AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 137AC",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SOCIOL 182",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "UGBA 107",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "UGBA 192T",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "UGBA 192PF",
+      "status": "active"
      }
     ]
    },
@@ -1507,5 +1508,8 @@
    "status": "active",
    "section": "Lower Division"
   }
+ ],
+ "overrides_applied": [
+  "'Students must complete a total of 7 courses from Thematic Areas' with 'at least 12 units of ESPM courses from this list': 12 units and one more course finished it, four or five courses."
  ]
 }

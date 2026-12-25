@@ -45,11 +45,495 @@
       "description": "Any combination of two of these courses is required to complete the major.\nTaking one of these courses is a prerequisite for declaring the major."
      },
      {
-      "type": "text",
-      "text": "Two semesters of language instruction of the same language within the same department (BANGLA, BURMESE, FILIPN, HINDI, INDONES, KHMER, MALAYI, PUNJABI, SANSKR, TAMIL, THAI, URDU, VIETNMS); lower or upper division.",
+      "type": "choose",
       "label": "Language",
-      "notes": "Students must complete two semesters of language instruction of the same language within the same department:\n- BANGLA\n- BURMESE\n- FILIPN\n- HINDI\n- INDONES\n- KHMER\n- MALAYI\n- PUNJABI\n- SANSKR\n- TAMIL\n- THAI\n- URDU\n- VIETNMS\nThese can be either lower or upper-division courses.",
-      "catalog_rule_id": "FvduC3ah"
+      "notes": "Two semesters of language instruction of the same language within the same department (BANGLA, BURMESE, FILIPN, HINDI, INDONES, KHMER, MALAYI, PUNJABI, SANSKR, TAMIL, THAI, URDU, VIETNMS); lower or upper division.",
+      "catalog_rule_id": "FvduC3ah",
+      "items": [
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "BANGLA 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BANGLA 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BANGLA 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BANGLA 101B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Bangla"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "BURMESE 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BURMESE 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BURMESE 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BURMESE 100B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Burmese"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "FILIPN 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 1X",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 1Y",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN W1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN W1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN N100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN N100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 15",
+          "status": "active",
+          "weight": 2
+         },
+         {
+          "type": "course",
+          "code": "FILIPN W15",
+          "status": "active",
+          "weight": 2
+         },
+         {
+          "type": "course",
+          "code": "FILIPN 100AB",
+          "status": "active",
+          "weight": 2
+         }
+        ],
+        "count": 2,
+        "label": "Filipino"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "HINDI 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HINDI 15",
+          "status": "active",
+          "weight": 2
+         }
+        ],
+        "count": 2,
+        "label": "Hindi"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "INDONES 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "INDONES 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "INDONES 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "INDONES 100B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Indonesian"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "KHMER 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "KHMER 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "KHMER 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "KHMER 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "KHMER 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "KHMER 101B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Khmer"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "MALAYI 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MALAYI 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MALAYI 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MALAYI 100B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Malay"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PUNJABI 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PUNJABI 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PUNJABI 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PUNJABI 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PUNJABI 15",
+          "status": "active",
+          "weight": 2
+         }
+        ],
+        "count": 2,
+        "label": "Punjabi"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "SANSKR 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SANSKR 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SANSKR 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SANSKR 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SANSKR 101C",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Sanskrit"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "TAMIL 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "TAMIL 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "TAMIL 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "TAMIL 101B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Tamil"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "THAI 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THAI 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THAI 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THAI 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THAI 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "THAI 101B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Thai"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "URDU 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "URDU 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "URDU 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "URDU 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "URDU 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "URDU 101B",
+          "status": "active"
+         }
+        ],
+        "count": 2,
+        "label": "Urdu"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "VIETNMS 1A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 101A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 101B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "VIETNMS 15",
+          "status": "active",
+          "weight": 2
+         }
+        ],
+        "count": 2,
+        "label": "Vietnamese"
+       }
+      ],
+      "count": 1
      }
     ]
    }
@@ -602,7 +1086,7 @@
      }
     ],
     "label": "Electives",
-    "notes": "Complete at least 3 of:\n- Any BANGLA 100-196 course\n- Any BURMESE 100-196 course\n- Any FILIPN 100-196 level course\n- Any HINDI 100-196 course\n- Any INDONES 100-196 level course\n- Any KHMER 100-196 level course\n- Any MALAYI 100-196 level course\n- Any PUNJABI 100-196 level course\n- Any SANSKR 100-196 level course\n- Any SASIAN 100-196 level course\n- Any SEASIAN 100-194 level course\n- Any SSEASN 100-196 level course\n- Any TAMIL 100-196 level course\n- Any THAI 100-196 level course\n- Any URDU 100-196 level course\n- Any VIETNMS 100-196 level course",
+    "notes": "Complete at least 3 of:\n- Any BANGLA 100-196 course\n- Any BURMESE 100-196 course\n- Any FILIPN 100-196 level course\n- Any HINDI 100-196 course\n- Any INDONES 100-196 level course\n- Any KHMER 100-196 level course\n- Any MALAYI 100-196 level course\n- Any PUNJABI 100-196 level course\n- Any SANSKR 100-196 level course\n- Any SASIAN 100-196 level course\n- Any SEASIAN 100-194 level course\n- Any SSEASN 100-196 level course\n- Any TAMIL 100-196 level course\n- Any THAI 100-196 level course\n- Any URDU 100-196 level course\n- Any VIETNMS 100-196 level course A maximum of 2 courses is allowed outside of SSEASN, SASIAN, SEASIAN or the language courses of the department.",
     "catalog_rule_id": "rXMwSjwE"
    },
    "notes": "Additional courses may be needed to meet the 24-unit upper division minimum. See advisor for details."
@@ -610,154 +1094,274 @@
  ],
  "courses": [
   {
+   "code": "BANGLA 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "BANGLA 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
    "code": "BANGLA 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "BANGLA 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "BURMESE 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "BURMESE 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "BURMESE 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "BURMESE 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN 1X",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN 1Y",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN 15",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN 100AB",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN N100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "FILIPN N100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN W1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN W1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "FILIPN W15",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "HINDI 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "HINDI 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "HINDI 15",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "HINDI 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "HINDI 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "HINDI 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "HINDI 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "INDONES 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "INDONES 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "INDONES 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "INDONES 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "KHMER 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "KHMER 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "KHMER 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "KHMER 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "KHMER 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "KHMER 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "MALAYI 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "MALAYI 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "MALAYI 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "MALAYI 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "PUNJABI 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "PUNJABI 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "PUNJABI 15",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "PUNJABI 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "PUNJABI 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SANSKR 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SANSKR 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SANSKR 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SANSKR 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SANSKR 101C",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "SASIAN 100A",
@@ -1080,74 +1684,123 @@
    "section": "Advanced Subject Matter"
   },
   {
+   "code": "TAMIL 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "TAMIL 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
    "code": "TAMIL 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "TAMIL 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "THAI 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "THAI 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "THAI 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "THAI 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "THAI 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "THAI 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "URDU 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "URDU 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "URDU 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "URDU 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "URDU 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "URDU 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "VIETNMS 1A",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "VIETNMS 1B",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "VIETNMS 15",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "VIETNMS 100A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "VIETNMS 100B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "VIETNMS 101A",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "VIETNMS 101B",
    "status": "active",
-   "section": "Advanced Subject Matter"
+   "section": "Preparatory Subject Matter"
   }
+ ],
+ "overrides_applied": [
+  "'Two semesters of language instruction of the same language', and 'Courses used in Gateway and Language requirements cannot be used toward the Electives requirement': the language was only in words, so its courses counted as electives again.",
+  "A note of the page that was not shown."
  ]
 }

@@ -806,8 +806,8 @@
       "description": "Complete 5 elective courses from Chicanx Latinx Studies. One course may be an approved EAP or a course from another department."
      },
      {
-      "type": "units",
-      "units": 4,
+      "type": "all",
+      "label": "Field Study",
       "items": [
        {
         "type": "course",
@@ -815,9 +815,20 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
+        "type": "units",
+        "units": 3,
+        "label": "3 more field study units",
         "items": [
+         {
+          "type": "course",
+          "code": "ETHSTD 197",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHICANO 197",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "AFRICAM 197",
@@ -830,7 +841,7 @@
          },
          {
           "type": "course",
-          "code": "CHICANO 197",
+          "code": "NATAMST 197",
           "status": "active"
          },
          {
@@ -845,26 +856,12 @@
          },
          {
           "type": "course",
-          "code": "NATAMST 197",
-          "status": "active"
-         },
-         {
-          "type": "course",
           "code": "SOCWEL 197",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ETHSTD 197",
           "status": "active"
          }
         ]
        }
-      ],
-      "count": 1,
-      "catalog_rule_id": "XzSPBGQ7",
-      "label": "Field Study",
-      "description": "Students must complete ETHSTD 197A (1 unit) and 3 additional field study units."
+      ]
      }
     ]
    }
@@ -1611,5 +1608,8 @@
    "status": "active",
    "section": "Upper Division"
   }
+ ],
+ "overrides_applied": [
+  "'Students must complete ETHSTD 197A (1 unit) and 3 additional field study units': the list of 4 units could be filled without ETHSTD 197A."
  ]
 }

@@ -1361,27 +1361,23 @@
         "label": "Dynamical Systems"
        },
        {
-        "type": "all",
+        "type": "choose",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "AEROENG C166",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MECENG C166",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "AEROENG C166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MECENG C166",
+          "status": "active"
          }
         ],
         "catalog_rule_id": "G4StVu1W",
-        "label": "Fluid Mechanics"
+        "label": "Fluid Mechanics",
+        "count": 2,
+        "notes": "This area lists one course only, so it cannot give the two courses of an area by itself."
        },
        {
         "type": "choose",
@@ -3001,6 +2997,7 @@
  ],
  "overrides_applied": [
   "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words.",
-  "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
+  "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice.",
+  "'Four courses are required from two different areas: Two courses from one area, and two courses from another area': the one course of Fluid Mechanics counted as a whole area."
  ]
 }
