@@ -7,6 +7,8 @@ Reads   data/ucsc/raw/programs/*.html          (from fetch.py)
         data/ucsc/raw_courses.json             (from extract.py)
         data/ucsc/majors_translated.json       hand translations of text rows (optional)
         data/ucsc/section_choices.json         hand corrections, by program (optional)
+        data/ucsc/whole_courses.json           lists where small courses and labs don't count alone
+        data/ucsc/prereqs.json                 which lectures ask for their lab (from build_prereqs.py)
 Writes  data/ucsc/programs/<name>.json         e.g. computer-science-b-s.json
         data/ucsc/programs/index.json
         data/ucsc/majors_prose.json            text rows still to translate
@@ -51,11 +53,16 @@ import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file na
 from convert import edits, rows   # noqa: E402  (pipeline/convert/: code shared by several campuses)
 from convert.prose import without_single_option_choices   # noqa: E402  (pipeline/convert/)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from whole_courses import with_whole_courses   # noqa: E402  (beside this file)
+
 RAW_DIR = os.path.join("data", "ucsc", "raw", "programs")
 PAGES = os.path.join("data", "ucsc", "raw", "pages.json")
 COURSES = os.path.join("data", "ucsc", "raw_courses.json")
 TRANSLATED = os.path.join("data", "ucsc", "majors_translated.json")
 SECTION_CHOICES = os.path.join("data", "ucsc", "section_choices.json")
+WHOLE_COURSES = os.path.join("data", "ucsc", "whole_courses.json")
+PREREQS = os.path.join("data", "ucsc", "prereqs.json")
 PROSE_OUT = os.path.join("data", "ucsc", "majors_prose.json")
 OUTPUT_DIR = os.path.join("data", "ucsc", "programs")
 # (--unfixed: the files without the hand fixes, for check_fixes.py, which
@@ -634,6 +641,11 @@ def main():
         with open(SECTION_CHOICES, encoding="utf-8") as f:
             choices = json.load(f)["programs"]
     with_section_choices = edits.with_section_choices
+    with open(WHOLE_COURSES, encoding="utf-8") as f:
+        whole = {} if unfixed else json.load(f)["programs"]
+    with open(PREREQS, encoding="utf-8") as f:
+        prereqs = json.load(f)
+    requires = {c["code"]: c.get("requires") for c in prereqs["courses"]}
     TWINS.update(twins_of(catalog))
 
     os.makedirs(output_dir, exist_ok=True)
@@ -704,6 +716,8 @@ def main():
             if not result["sections"]:
                 skipped.append("%s (no sections)" % display)
                 continue
+            page_words = " ".join(row["text"] for row in rows_of(part) if "text" in row)
+            with_whole_courses(result, whole.pop(file_stem, None), page_words, catalog, requires)
             result["courses"] = shared.course_summary(result)
             statuses = [c["status"] for c in result["courses"]]
             entry = {
@@ -715,6 +729,8 @@ def main():
             with open(os.path.join(output_dir, entry["file"]), "w", encoding="utf-8") as f:
                 json.dump(result, f, indent=1, ensure_ascii=False)
 
+    if whole:
+        raise ValueError("%s names programs that aren't on the pages: %s" % (WHOLE_COURSES, sorted(whole)))
     if not unfixed:
         with open(PROSE_OUT, "w", encoding="utf-8") as f:
             json.dump(misses, f, indent=1, ensure_ascii=False)

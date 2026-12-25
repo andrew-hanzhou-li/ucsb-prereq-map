@@ -260,17 +260,22 @@
       "type": "choose",
       "count": 2,
       "label": "Plus two additional upper-division courses",
-      "notes": "Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count.",
+      "notes": "Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count. Courses must be 5 credits or more.",
       "items": [
        {
-        "type": "course",
-        "code": "CSE 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 100L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 100L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -439,11 +444,6 @@
        },
        {
         "type": "course",
-        "code": "CSE 129A",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "CSE 129B",
         "status": "active"
        },
@@ -513,14 +513,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "CSE 151",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 151L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 151",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 151L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -533,14 +538,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "CSE 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 156L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 156",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 156L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -553,24 +563,34 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "CSE 161",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 161L",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "CSE 161L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 162L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CSE 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CSE 162L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -883,11 +903,6 @@
   },
   {
    "code": "CSE 127B",
-   "status": "active",
-   "section": "Upper-Division Courses"
-  },
-  {
-   "code": "CSE 129A",
    "status": "active",
    "section": "Upper-Division Courses"
   },

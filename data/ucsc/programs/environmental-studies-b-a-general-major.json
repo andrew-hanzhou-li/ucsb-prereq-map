@@ -244,17 +244,22 @@
       "type": "choose",
       "count": 1,
       "label": "Natural sciences elective",
-      "notes": "At least one course must be from the list of courses based in the natural sciences.",
+      "notes": "At least one course must be from the list of courses based in the natural sciences. Courses must be 5 credits or more. Lecture/lab combinations count as one course; the lab is needed only when the lecture requires it.",
       "items": [
        {
-        "type": "course",
-        "code": "ENVS 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 104L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 104L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -279,11 +284,6 @@
        {
         "type": "course",
         "code": "ENVS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 108L",
         "status": "active"
        },
        {
@@ -322,14 +322,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ENVS 130A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 130A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -373,17 +378,7 @@
        },
        {
         "type": "course",
-        "code": "ENVS 162L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ENVS 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163L",
         "status": "active"
        },
        {
@@ -399,11 +394,6 @@
        {
         "type": "course",
         "code": "ENVS 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167L",
         "status": "active"
        },
        {
@@ -547,23 +537,23 @@
       "notes": "5-credit or more upper-division electives from ENVS 101-179, ENVS 183A and ENVS 195A (not both 183A and 195A). Lecture/lab combinations count as one course; labs are required only when required by the lecture.",
       "items": [
        {
-        "type": "course",
-        "code": "ENVS 104A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 104L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 104L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
         "code": "ENVS 106A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 106M",
         "status": "active"
        },
        {
@@ -593,18 +583,23 @@
        },
        {
         "type": "course",
-        "code": "ENVS 108L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ENVS 110",
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ENVS 115A",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 115A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -614,11 +609,6 @@
        {
         "type": "course",
         "code": "ENVS 115C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 115L",
         "status": "active"
        },
        {
@@ -642,9 +632,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ENVS 130A",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 130A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 130L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -654,11 +654,6 @@
        {
         "type": "course",
         "code": "ENVS 130C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 130L",
         "status": "active"
        },
        {
@@ -788,17 +783,7 @@
        },
        {
         "type": "course",
-        "code": "ENVS 162L",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ENVS 163",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 163L",
         "status": "active"
        },
        {
@@ -819,11 +804,6 @@
        {
         "type": "course",
         "code": "ENVS 167",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENVS 167L",
         "status": "active"
        },
        {
@@ -1178,11 +1158,6 @@
    "section": "Electives"
   },
   {
-   "code": "ENVS 106M",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
    "code": "ENVS 107A",
    "status": "active",
    "section": "Electives"
@@ -1204,11 +1179,6 @@
   },
   {
    "code": "ENVS 108",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "ENVS 108L",
    "status": "active",
    "section": "Electives"
   },
@@ -1403,17 +1373,7 @@
    "section": "Electives"
   },
   {
-   "code": "ENVS 162L",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
    "code": "ENVS 163",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "ENVS 163L",
    "status": "active",
    "section": "Electives"
   },
@@ -1434,11 +1394,6 @@
   },
   {
    "code": "ENVS 167",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "ENVS 167L",
    "status": "active",
    "section": "Electives"
   },

@@ -18,15 +18,59 @@
     "type": "all",
     "items": [
      {
-      "type": "all",
+      "type": "choose",
+      "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "CRSN 55",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "CRSN 55",
+          "status": "active"
+         }
+        ],
+        "label": "Take this course twice:"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "choose",
+          "count": 2,
+          "items": [
+           {
+            "type": "course",
+            "code": "CRSN 20G",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CRSN 23",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CRSN 32",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CRSN 61",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CRSN 82",
+            "status": "active"
+           }
+          ],
+          "notes": "If CRSN 55 is not offered, students may instead meet the requirement by taking two of the following:"
+         }
+        ],
+        "label": "Or two courses from the following:"
        }
-      ],
-      "label": "Take this course twice:"
+      ]
      }
     ]
    }
@@ -50,6 +94,10 @@
       "type": "course",
       "code": "CRSN 151C",
       "status": "active"
+     },
+     {
+      "type": "text",
+      "text": "Perspectives on Sustainability and Justice (5 credits), or a second CRSN 151C course."
      }
     ],
     "notes": "Topics taught in CRSN 151C vary by quarter. It may be repeated for additional upper-division credit or as a capstone option if the repeated course is on a different topic."
@@ -194,34 +242,49 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "ECE 175",
-      "status": "active"
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "ECE 175",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 175L",
+        "status": "active"
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "ECE 175L",
-      "status": "active"
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "ECE 176",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 176L",
+        "status": "active"
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "ECE 176",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ECE 176L",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ECE 177",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "ECE 177L",
-      "status": "active"
+      "type": "all",
+      "items": [
+       {
+        "type": "course",
+        "code": "ECE 177",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ECE 177L",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "course",
@@ -636,34 +699,49 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "ECE 175",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 175L",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ECE 175L",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176L",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ECE 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177L",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 177L",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -1068,34 +1146,49 @@
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "ECE 175",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 175L",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ECE 175L",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 176",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 176L",
+            "status": "active"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "ECE 176",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 176L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ECE 177L",
-          "status": "active"
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ECE 177",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ECE 177L",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "course",
@@ -1476,7 +1569,32 @@
    "section": "Upper-Division Elective"
   },
   {
+   "code": "CRSN 20G",
+   "status": "active",
+   "section": "Introductory Courses"
+  },
+  {
+   "code": "CRSN 23",
+   "status": "active",
+   "section": "Introductory Courses"
+  },
+  {
+   "code": "CRSN 32",
+   "status": "active",
+   "section": "Introductory Courses"
+  },
+  {
    "code": "CRSN 55",
+   "status": "active",
+   "section": "Introductory Courses"
+  },
+  {
+   "code": "CRSN 61",
+   "status": "active",
+   "section": "Introductory Courses"
+  },
+  {
+   "code": "CRSN 82",
    "status": "active",
    "section": "Introductory Courses"
   },

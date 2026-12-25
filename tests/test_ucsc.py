@@ -5,7 +5,8 @@ test_ucsc.py: checks on UC Santa Cruz's prerequisite reader.
 
 Each case is a real catalog line (or a short made-up one) whose reading went
 wrong once. Needs data/ucsc/raw_courses.json (from extract.py) for Santa
-Cruz's subject codes. The last check scores the reader on tests/ucsc_labels.json.
+Cruz's subject codes. One check scores the reader on tests/ucsc_labels.json. The
+last checks are on small courses and labs in lists of electives (whole_courses.py).
 """
 
 import importlib.util
@@ -14,9 +15,11 @@ import os
 import sys
 
 sys.path.insert(0, "pipeline")
+sys.path.insert(0, os.path.join("pipeline", "campuses", "ucsc"))
 
 from measure import without_repeats              # noqa: E402
 from notation import to_notation                  # noqa: E402
+from whole_courses import codes_in, credits_of, with_whole_courses   # noqa: E402
 
 # (Loaded by its path: the other campuses have a build_prereqs module too.)
 _spec = importlib.util.spec_from_file_location(
@@ -138,6 +141,82 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def small_program(codes, count=1, limits=None):
+    items = [{"type": "course", "code": code} for code in codes]
+    group = {"type": "choose", "count": count, "label": "Electives", "items": items}
+    if limits:
+        group["limits"] = limits
+    return {"name": "Test B.S.", "sections": [{"name": "Upper", "requirement": group}]}
+
+
+def test_whole_courses():
+    """A list of electives counts whole courses: no 2-credit lab alone."""
+    catalog = {code: {"units": units} for code, units in {
+        "AB 1": "5", "AB 1L": "2", "AB 2": "5", "AB 2L": "2", "AB 3": "5", "AB 3L": "5", "AB 4": "2", "AB 5": "1-5", "AB 6": "3", "AB 7": "2"}.items()}
+    # AB 1 asks for its lab; AB 2 has one that is optional; AB 3's lab is a whole course.
+    requires = {"AB 1": {"type": "course", "code": "AB 1L", "concurrent": True}}
+    page = "Two electives of 5 credits or more. Lecture/lab combinations count as one course."
+
+    def options(rule, codes, **more):
+        program = small_program(codes, **more)
+        with_whole_courses(program, [dict({"section": "Upper", "list": "Electives", "words": ["Lecture/lab combinations count as one course."]}, **rule)],
+                           page, catalog, requires)
+        group = program["sections"][0]["requirement"]
+        return ["+".join(codes_in(item)) for item in group["items"]], group
+
+    labs = ["AB 1", "AB 1L", "AB 2", "AB 2L", "AB 3", "AB 3L"]
+    check("a lab goes with its lecture", options({"labs": "always"}, labs)[0] == ["AB 1+AB 1L", "AB 2+AB 2L", "AB 3", "AB 3L"], options({"labs": "always"}, labs)[0])
+    check("... or only where the lecture asks for it", options({"labs": "required"}, labs)[0] == ["AB 1+AB 1L", "AB 2", "AB 3", "AB 3L"], options({"labs": "required"}, labs)[0])
+    check("... or never", options({"labs": "never"}, labs)[0] == ["AB 1", "AB 2", "AB 3", "AB 3L"], options({"labs": "never"}, labs)[0])
+    got, group = options({"credits": 5}, ["AB 1", "AB 4", "AB 5"], limits=[{"most": 1, "codes": ["AB 4", "AB 5"]}])
+    check("courses under 5 credits are left out", got == ["AB 1", "AB 5"], got)
+    check("... also out of the list's limits", group["limits"] == [{"most": 1, "codes": ["AB 5"]}], group["limits"])
+    check("... and the list says so", group["notes"] == "Courses must be 5 credits or more.", group.get("notes"))
+    got = options({"credits": 5, "pairs": [["AB 6", "AB 7"]]}, ["AB 1", "AB 6", "AB 7"])[0]
+    check("two halves count as one course", got == ["AB 1", "AB 6+AB 7"], got)
+    check("a course with no credits in the catalog is a whole one", credits_of("XY 9", catalog) == 5)
+
+    def refused(rule, codes, **more):
+        try:
+            options(rule, codes, **more)
+        except ValueError:
+            return True
+        return False
+    check("a sentence that left the page stops the build", refused({"credits": 5, "words": ["Six electives"]}, ["AB 1", "AB 4"]))
+    check("an entry without its list stops the build", refused({"credits": 5, "list": "Other"}, ["AB 1", "AB 4"]))
+    check("too few options stop the build", refused({"credits": 5}, ["AB 1", "AB 4"], count=2))
+
+
+def test_built_lists():
+    """No list with a credit rule keeps a small course as an option of its own."""
+    with open(os.path.join("data", "ucsc", "raw_courses.json"), encoding="utf-8") as f:
+        catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    with open(os.path.join("data", "ucsc", "whole_courses.json"), encoding="utf-8") as f:
+        rules = json.load(f)["programs"]
+
+    def lists(node, label=None):
+        label = node.get("label") or label
+        if node["type"] == "choose":
+            yield label, node
+        for item in node.get("items") or []:
+            yield from lists(item, label)
+
+    small, labs = [], []
+    for stem, entries in rules.items():
+        with open(os.path.join("data", "ucsc", "programs", stem + ".json"), encoding="utf-8") as f:
+            sections = json.load(f)["sections"]
+        for rule in entries:
+            for section in [s for s in sections if s["name"] == rule["section"]]:
+                for label, node in lists(section["requirement"]):
+                    if rule.get("list") not in (None, label):
+                        continue
+                    alone = [i["code"] for i in node["items"] if i["type"] == "course"]
+                    small += [(stem, c) for c in alone if credits_of(c, catalog) < (rule.get("credits") or 0)]
+                    labs += [(stem, c) for c in alone if rule.get("labs") and c.endswith("L") and c[:-1] in codes_in(node) and credits_of(c, catalog) < 5]
+    check("no small course counts alone", not small, small[:5])
+    check("no small lab counts alone", not labs, labs[:5])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsc", "raw_courses.json"), encoding="utf-8") as f:
@@ -145,5 +224,7 @@ if __name__ == "__main__":
     test_tidy()
     test_readings(ucsc_parser)
     test_labels(ucsc_parser)
+    test_whole_courses()
+    test_built_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

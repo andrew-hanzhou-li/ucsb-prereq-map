@@ -250,17 +250,22 @@
       "type": "choose",
       "count": 1,
       "label": "Upper-Division and Graduate Elective",
-      "notes": "Lecture and required concurrent lab course counts as one course. Graduate courses on the page (ECE 222A, 264, 269, CSE 276) are not listed.",
+      "notes": "Lecture and required concurrent lab course counts as one course. Graduate courses on the page (ECE 222A, 264, 269, CSE 276) are not listed. Lecture/lab combinations count as one course; the lab is needed only when the lecture requires it.",
       "items": [
        {
-        "type": "course",
-        "code": "ECE 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 102L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 102L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -268,24 +273,34 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ECE 130",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 130",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 130L",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "ECE 130L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 135L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 135L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -323,14 +338,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ECE 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 171L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 171L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -343,14 +363,19 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "ECE 175",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ECE 175L",
-        "status": "active"
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ECE 175",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ECE 175L",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -395,11 +420,6 @@
        {
         "type": "course",
         "code": "CSE 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CSE 156L",
         "status": "active"
        }
       ]
@@ -616,11 +636,6 @@
   },
   {
    "code": "CSE 156",
-   "status": "active",
-   "section": "Electives"
-  },
-  {
-   "code": "CSE 156L",
    "status": "active",
    "section": "Electives"
   },
