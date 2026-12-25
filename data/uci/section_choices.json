@@ -256,7 +256,7 @@
         "type": "choose",
         "count": 3,
         "label": "B, C and D. Three courses",
-        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180 or H180A-H180B-H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, 177 with 177L, or graduate CHEM 201-205). D: one more from either list.",
+        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180, H180A, H180B or H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, or 177 with 177L). D: one more from either list. The catalog also accepts graduate courses, CHEM 201-205 and four-unit CHEM courses numbered 210-269, which this list leaves out.",
         "items": [
          {
           "type": "course",
@@ -1095,56 +1095,112 @@
      "label": "C. Lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "C. Lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 65"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 65 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 65"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 66"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 66 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 66"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 67"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 67 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 67"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 68"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 68 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 68"
+         }
+        ]
        }
       ],
-      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+      "notes": "Six quarters of lessons in one of these areas. Waived for junior transfers admitted into the B.Mus. degree."
      },
-     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+     "why": "'Six quarters of lessons in one of the following areas': six quarters of one course, not one course."
     },
     {
      "section": "Core requirements",
      "label": "D. Advanced lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "D. Advanced lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 165"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 165 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 165"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 166"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 166 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 166"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 167"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 167 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 167"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 168"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 168 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 168"
+         }
+        ]
        }
       ],
-      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The plan counts six quarters in one area; the catalog doesn't say if areas can be mixed."
      },
      "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
     },
@@ -3785,56 +3841,112 @@
      "label": "C. Lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "C. Lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 65"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 66 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 66"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 66"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 65 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 65"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 67"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 67 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 67"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 68"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 68 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 68"
+         }
+        ]
        }
       ],
-      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+      "notes": "Six quarters of lessons in one of these areas. Waived for junior transfers admitted into the B.Mus. degree."
      },
-     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+     "why": "'Six quarters of lessons in one of the following areas': six quarters of one course, not one course."
     },
     {
      "section": "Core requirements",
      "label": "D. Advanced lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "D. Advanced lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 165"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 166 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 166"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 166"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 165 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 165"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 167"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 167 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 167"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 168"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 168 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 168"
+         }
+        ]
        }
       ],
-      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The plan counts six quarters in one area; the catalog doesn't say if areas can be mixed."
      },
      "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
     },
@@ -3887,56 +3999,112 @@
      "label": "C. Lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "C. Lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 65"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 68 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 68"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 66"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 65 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 65"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 67"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 66 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 66"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 68"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 67 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 67"
+         }
+        ]
        }
       ],
-      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+      "notes": "Six quarters of lessons in one of these areas. Waived for junior transfers admitted into the B.Mus. degree."
      },
-     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+     "why": "'Six quarters of lessons in one of the following areas': six quarters of one course, not one course."
     },
     {
      "section": "Core requirements",
      "label": "D. Advanced lessons",
      "node": {
       "type": "choose",
-      "count": 6,
+      "count": 1,
       "label": "D. Advanced lessons",
       "items": [
        {
-        "type": "course",
-        "code": "MUSIC 165"
+        "type": "choose",
+        "count": 6,
+        "label": "Voice: MUSIC 168 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 168"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 166"
+        "type": "choose",
+        "count": 6,
+        "label": "Piano: MUSIC 165 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 165"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 167"
+        "type": "choose",
+        "count": 6,
+        "label": "Strings: MUSIC 166 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 166"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSIC 168"
+        "type": "choose",
+        "count": 6,
+        "label": "Winds: MUSIC 167 for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 167"
+         }
+        ]
        }
       ],
-      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The plan counts six quarters in one area; the catalog doesn't say if areas can be mixed."
      },
      "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
     },
