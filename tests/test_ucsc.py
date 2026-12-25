@@ -217,6 +217,28 @@ def test_built_lists():
     check("no small lab counts alone", not labs, labs[:5])
 
 
+def test_not_shared():
+    """A course of these sections counts for nothing else (the pages say so),
+    although a DC or exit course may elsewhere."""
+    with open(os.path.join("data", "ucsc", "section_choices.json"), encoding="utf-8") as f:
+        programs = json.load(f)["programs"]
+
+    def shared_groups(node):
+        return bool(node.get("may_share")) + sum(shared_groups(i) for i in node.get("items") or [])
+
+    shared, missing = [], []
+    for stem, spec in programs.items():
+        if not spec.get("not_shared"):
+            continue
+        with open(os.path.join("data", "ucsc", "programs", stem + ".json"), encoding="utf-8") as f:
+            sections = {s["name"]: s["requirement"] for s in json.load(f)["sections"]}
+        named = spec["not_shared"].get("sections", list(sections))
+        missing += [(stem, name) for name in named if name not in sections]
+        shared += [(stem, name) for name in named if name in sections and shared_groups(sections[name])]
+    check("a section that may not share doesn't", not shared, shared)
+    check("... and each one named is on the page", not missing, missing)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsc", "raw_courses.json"), encoding="utf-8") as f:
@@ -226,5 +248,6 @@ if __name__ == "__main__":
     test_labels(ucsc_parser)
     test_whole_courses()
     test_built_lists()
+    test_not_shared()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

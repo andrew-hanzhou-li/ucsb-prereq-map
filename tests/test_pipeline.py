@@ -233,6 +233,14 @@ def test_lists_without_a_number():
     c.course_sets["both"]["structure"]["rules"].append({"condition": "any", "rules": [{"name": "courseNumber", "type": "is", "value": "1"}]})
     check("an empty list of another kind stays empty", codes(c.rule(in_list)) == [], c.rule(in_list))
 
+    c.active.update(["MUS 101", "MUS 101A", "MUS 101ML", "MUS 168A", "MUS 168B", "MUS 168CC", "MUS 1010A"])
+    topics = "<p>- MUS 101AA-ZZ</p><p>- MUS 168B-ZZ (max of 8 units)</p><p>MUS 101AA-ZZ counts once.</p>"
+    check("'MUS 101AA-ZZ' as a line of the notes -> every lettered course from that letter on",
+          c.lettered_topics(topics) == ["MUS 101A", "MUS 101ML", "MUS 168B", "MUS 168CC"], c.lettered_topics(topics))
+    node = c.rule(courses_rule("completedAnyOf", ["MUS 168B", "ECON 1"], id="topics", notes=topics))
+    check("... and they join the rule's list, each once",
+          sorted(codes(node)) == ["ECON 1", "MUS 101A", "MUS 101ML", "MUS 168B", "MUS 168CC"], node)
+
 
 def test_changed_rules():
     """The corrections "change" (a rule asks for more than its structure
@@ -479,6 +487,12 @@ def test_hand_fixes():
     more = node["items"][1]
     check("add_from: a rule in words gets the other group's list, and its words become the note",
           more["type"] == "choose" and len(more["items"]) == 2 and more["items"] == node["items"][0]["items"] and more["notes"].startswith("One more course"), node)
+
+    minor = {"type": "all", "items": [{"type": "choose", "count": 2, "label": "Minor", "items": [one("MUS 1"), one("MUS 2"), one("MUS 3")]}]}
+    node, _ = fixed(minor, {"label": "Minor", "apart": {"units": 8, "label": "8 units of its own"}})
+    both, own = node["items"][0]["items"]
+    check("apart: the rule's courses may count elsewhere too, except for that many units",
+          both["may_share"] and both["count"] == 2 and own["type"] == "units" and own["units"] == 8 and "may_share" not in own and codes(own) == codes(both), node)
 
     six = {"type": "choose", "count": 6, "items": [one("MUS 1"), one("MUS 2")]}
     check("a list that asks for more than it has keeps its number", prose.without_repeats(six)["count"] == 6)
