@@ -1147,10 +1147,6 @@
     "type": "all",
     "items": [
      {
-      "text": "Or one of the senior comprehensive options for Earth sciences B.S. (see Comprehensive Requirement under the Earth Sciences B.S.).",
-      "type": "text"
-     },
-     {
       "type": "choose",
       "count": 1,
       "items": [
@@ -1198,6 +1194,55 @@
         "type": "course",
         "code": "ENVS 196",
         "status": "active"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 189A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 189B",
+          "status": "active"
+         }
+        ],
+        "label": "Earth sciences: summer field study"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 195",
+          "status": "active"
+         }
+        ],
+        "label": "Earth sciences: senior thesis"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "EART 191",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 191C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EART 191D",
+          "status": "active"
+         }
+        ],
+        "count": 1,
+        "label": "Earth sciences: a capstone course"
        }
       ]
      }
@@ -1209,7 +1254,9 @@
  ],
  "overrides_applied": [
   "The page requires three upper-division ENVS courses (ENVS 101-179), at least one from the social science list; the file made it a choose-3 of one choose-1 list, so only one course could count.",
-  "The page requires three additional upper-division Earth sciences courses (EART 100 - EART 191C); the file made it a choose-3 of one choose-1 list, so only one course could count."
+  "The page requires three additional upper-division Earth sciences courses (EART 100 - EART 191C); the file made it a choose-3 of one choose-1 list, so only one course could count.",
+  "'Students satisfy the senior comprehensive requirement in environmental studies or Earth sciences by completing either' an environmental studies option or 'one of the senior comprehensive options for Earth sciences B.S.' The Earth sciences options stood only in words, so they are added from that major's page.",
+  "The words 'Or one of the senior comprehensive options for Earth sciences B.S.' are counted now."
  ],
  "courses": [
   {
@@ -1571,6 +1618,11 @@
    "code": "EART 191C",
    "status": "active",
    "section": "Electives"
+  },
+  {
+   "code": "EART 191D",
+   "status": "active",
+   "section": "Comprehensive Requirement"
   },
   {
    "code": "EART 195",

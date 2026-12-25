@@ -694,9 +694,12 @@ def main():
             # requirements are met by courses that also count in the major:
             # CSE 115A is a DC course and an upper-division elective.)
             # (Unless the page says the DC course counts for nothing else, as
-            # Games B.A.'s does: a hand fix's "not_shared" then turns this off.)
-            not_shared = bool((choices.get(file_stem) or {}).get("not_shared"))
-            for section in ([] if not_shared else result["sections"]):
+            # Games B.A.'s does: a hand fix's "not_shared" then turns this off,
+            # in the "sections" it names or, if it names none, in the whole program.)
+            not_shared = (choices.get(file_stem) or {}).get("not_shared")
+            for section in result["sections"]:
+                if not_shared and section["name"] in not_shared.get("sections", [section["name"]]):
+                    continue
                 if SHARED_SECTIONS.search(section["name"]):
                     section["requirement"]["may_share"] = True
                 with_shared_groups(section["requirement"])

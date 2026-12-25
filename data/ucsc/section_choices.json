@@ -2006,6 +2006,51 @@
      },
      "why": "The page says five additional electives; the two 'Focus' lists are advice ('should consider'), not required courses."
     }
+   ],
+   "edits": [
+    {
+     "section": "Five additional upper-division or graduate electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "course",
+       "code": "CSE 115A"
+      },
+      {
+       "type": "course",
+       "code": "ECE 121"
+      },
+      {
+       "type": "course",
+       "code": "ECE 141"
+      },
+      {
+       "type": "course",
+       "code": "ECE 157"
+      },
+      {
+       "type": "course",
+       "code": "ECE 157L"
+      },
+      {
+       "type": "course",
+       "code": "ECE 167"
+      },
+      {
+       "type": "course",
+       "code": "ECE 171"
+      },
+      {
+       "type": "course",
+       "code": "ECE 171L"
+      },
+      {
+       "type": "course",
+       "code": "ECE 173"
+      }
+     ],
+     "why": "Comprehensive Requirement: 'This course can count as one of the five required electives.' CSE 115A and the ECE courses of that list were not in the elective list."
+    }
    ]
   },
   "global-and-community-health-b-s-public-and-community-health-concentration": {
@@ -9431,7 +9476,7 @@
        {
         "type": "all",
         "label": "A) Research Project",
-        "notes": "15-25 page paper: MUSC 195A (Senior Thesis) taken concurrently with one listed research course. Graduate course MUSC 200 is also listed. MUSC 200 cannot be double counted if taken for the Graduate-Level Research Requirement.",
+        "notes": "15-25 page paper: MUSC 195A (Senior Thesis) taken concurrently with one listed research course. Graduate course MUSC 200 is also listed. MUSC 200 cannot be double counted if taken for the Graduate-Level Research Requirement. The research course cannot double count with the modules or the upper-division electives.",
         "items": [
          {
           "type": "choose",
@@ -9600,13 +9645,20 @@
           "type": "course",
           "code": "MUSC 196A"
          }
-        ]
+        ],
+        "may_share": true
        }
       ]
      },
      "why": "The page: the capstone is 'either' the research project option 'or' the creative portfolio option, not both."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page, under Research Project: 'Cannot double count with modular or upper-division electives.' The creative portfolio course may not count with the modules only."
+   }
   },
   "music-b-a-western-music-concentration": {
    "replace": [
@@ -17080,6 +17132,63 @@
      },
      "why": "The page requires three additional upper-division Earth sciences courses (EART 100 - EART 191C); the file made it a choose-3 of one choose-1 list, so only one course could count."
     }
+   ],
+   "edits": [
+    {
+     "section": "Comprehensive Requirement",
+     "item": 1,
+     "add": [
+      {
+       "type": "all",
+       "label": "Earth sciences: summer field study",
+       "items": [
+        {
+         "type": "course",
+         "code": "EART 189A"
+        },
+        {
+         "type": "course",
+         "code": "EART 189B"
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "label": "Earth sciences: senior thesis",
+       "items": [
+        {
+         "type": "course",
+         "code": "EART 195"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "count": 1,
+       "label": "Earth sciences: a capstone course",
+       "items": [
+        {
+         "type": "course",
+         "code": "EART 191"
+        },
+        {
+         "type": "course",
+         "code": "EART 191C"
+        },
+        {
+         "type": "course",
+         "code": "EART 191D"
+        }
+       ]
+      }
+     ],
+     "why": "'Students satisfy the senior comprehensive requirement in environmental studies or Earth sciences by completing either' an environmental studies option or 'one of the senior comprehensive options for Earth sciences B.S.' The Earth sciences options stood only in words, so they are added from that major's page."
+    },
+    {
+     "section": "Comprehensive Requirement",
+     "remove_item": 0,
+     "why": "The words 'Or one of the senior comprehensive options for Earth sciences B.S.' are counted now."
+    }
    ]
   },
   "environmental-studies-economics-combined-major-b-a": {
@@ -17720,6 +17829,37 @@
       ]
      },
      "why": "The page allows critical studies (FILM 145, 160, 180 series) and production (FILM 150, 170 series) courses; the file listed only the single codes FILM 160 and FILM 180 and left out series members such as FILM 160H, 162, 165A-G, 168, 151, 152 and 171-179."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Electives",
+     "label": "Upper-division electives",
+     "add": [
+      {
+       "type": "course",
+       "code": "ANTH 110P"
+      },
+      {
+       "type": "course",
+       "code": "HAVC 141O"
+      },
+      {
+       "type": "course",
+       "code": "LALS 122"
+      }
+     ],
+     "limits": [
+      {
+       "most": 2,
+       "codes": [
+        "ANTH 110P",
+        "HAVC 141O",
+        "LALS 122"
+       ]
+      }
+     ],
+     "why": "The diversity course satisfies its requirement 'along with its respective category of the Core Curriculum or upper-division elective requirement', and 'Non-FILM courses on this list will count toward the two-course maximum'. The three courses outside FILM were not in the elective list."
     }
    ]
   },
@@ -19782,6 +19922,36 @@
       "notes": "Four courses from this list. No more than one can be lower-division and at least two must be HAVC-sponsored courses. They also count as upper-division electives or geographic regional courses. Students can petition to apply other courses; HAVC 199 or HIS 199 may count under certain circumstances."
      },
      "why": "The page says students 'must successfully complete four courses from the Approved Concentration Courses list' (at least two HAVC-sponsored), and that they fulfill elective or regional requirements; the file required all 18."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper-Division Courses",
+     "label": "Plus five upper-division electives:",
+     "add": [
+      {
+       "type": "course",
+       "code": "ANTH 187"
+      },
+      {
+       "type": "course",
+       "code": "ANTH 187B"
+      },
+      {
+       "type": "course",
+       "code": "ANTH 196J"
+      },
+      {
+       "type": "course",
+       "code": "HIS 104D"
+      },
+      {
+       "type": "course",
+       "code": "VAST 188J"
+      }
+     ],
+     "note": "The upper-division concentration courses from other departments count here too.",
+     "why": "'Upper-division concentration courses fulfill elective requirements for the major.' The five from other departments were not in the elective list."
     }
    ]
   },
@@ -21862,6 +22032,200 @@
      "course": "CT 1",
      "times": 3,
      "why": "'Take three quarters of colloquium: CT 1'."
+    }
+   ]
+  },
+  "computer-science-b-a": {
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "range",
+       "subject": "AM",
+       "from": 100,
+       "to": 189
+      },
+      {
+       "type": "range",
+       "subject": "BME",
+       "from": 100,
+       "to": 189
+      },
+      {
+       "type": "range",
+       "subject": "CMPM",
+       "from": 100,
+       "to": 189
+      },
+      {
+       "type": "range",
+       "subject": "ECE",
+       "from": 100,
+       "to": 189
+      },
+      {
+       "type": "range",
+       "subject": "STAT",
+       "from": 100,
+       "to": 189
+      },
+      {
+       "type": "range",
+       "subject": "TIM",
+       "from": 100,
+       "to": 189
+      }
+     ],
+     "why": "'Three courses from the list ... including at least one upper-division CSE course(s)', and 'Any 5-credit or more upper-division course with a number between 100 and 189 offered by Baskin Engineering': the list had only the CSE courses. 'A passed capstone course also counts toward ... upper-division electives', and CMPM 172 is one.",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "CSE 100",
+        "CSE 100L",
+        "CSE 101",
+        "CSE 101M",
+        "CSE 101P",
+        "CSE 102",
+        "CSE 103",
+        "CSE 104",
+        "CSE 105",
+        "CSE 106",
+        "CSE 107",
+        "CSE 108",
+        "CSE 108C",
+        "CSE 110A",
+        "CSE 110B",
+        "CSE 111",
+        "CSE 112",
+        "CSE 113",
+        "CSE 114A",
+        "CSE 114B",
+        "CSE 115B",
+        "CSE 115C",
+        "CSE 115D",
+        "CSE 117",
+        "CSE 118",
+        "CSE 119",
+        "CSE 120",
+        "CSE 121",
+        "CSE 122",
+        "CSE 123A",
+        "CSE 123B",
+        "CSE 125",
+        "CSE 127A",
+        "CSE 127B",
+        "CSE 129B",
+        "CSE 129C",
+        "CSE 130",
+        "CSE 132",
+        "CSE 134",
+        "CSE 136",
+        "CSE 138",
+        "CSE 140",
+        "CSE 142",
+        "CSE 143",
+        "CSE 144",
+        "CSE 145",
+        "CSE 146",
+        "CSE 150",
+        "CSE 151",
+        "CSE 151L",
+        "CSE 152",
+        "CSE 153",
+        "CSE 156",
+        "CSE 156L",
+        "CSE 157",
+        "CSE 160",
+        "CSE 161",
+        "CSE 161L",
+        "CSE 162",
+        "CSE 162L",
+        "CSE 163",
+        "CSE 164",
+        "CSE 165",
+        "CSE 167",
+        "CSE 168",
+        "CSE 180",
+        "CSE 181",
+        "CSE 182",
+        "CSE 183",
+        "CSE 184",
+        "CSE 185C",
+        "CSE 186",
+        "CSE 187",
+        "CSE 195"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "feminist-studies-b-a": {
+   "not_shared": {
+    "why": "The page: 11 courses, 'including FMST 1, one lower-division feminist studies course, FMST 100, and a comprehensive senior exit requirement', and 'seven additional' electives. So the senior exit course is not one of the seven."
+   }
+  },
+  "global-and-community-health-b-s-biomedical-concentration": {
+   "edits": [
+    {
+     "section": "Lower-Division Courses",
+     "label": "Language Requirement",
+     "note": "SPAN 1 to SPAN 4 'or the equivalent': if you already know Spanish, ask the program which of them you still need.",
+     "why": "'SPAN 1-SPAN 4 or the equivalent and one quarter of Spanish for health-care workers (SPAN 5M).' The words 'or the equivalent' were not shown."
+    }
+   ]
+  },
+  "mathematics-theory-and-computation-b-s": {
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "course",
+       "code": "MATH 145"
+      },
+      {
+       "type": "course",
+       "code": "MATH 148"
+      },
+      {
+       "type": "course",
+       "code": "AM 114"
+      },
+      {
+       "type": "course",
+       "code": "AM 147"
+      },
+      {
+       "type": "course",
+       "code": "MATH 115"
+      },
+      {
+       "type": "course",
+       "code": "MATH 116"
+      },
+      {
+       "type": "course",
+       "code": "MATH 134"
+      },
+      {
+       "type": "course",
+       "code": "MATH 140"
+      },
+      {
+       "type": "course",
+       "code": "MATH 160"
+      },
+      {
+       "type": "course",
+       "code": "MATH 162"
+      }
+     ],
+     "why": "'If a student takes more than one course from the Analysis or Algebra Computation requirement lists, the extra course(s) can be counted toward the elective requirements.' These ten courses were not in the elective list. One course still counts once."
     }
    ]
   }

@@ -767,7 +767,7 @@
       "type": "choose",
       "count": 5,
       "label": "Plus five upper-division electives:",
-      "notes": "Any HAVC courses numbered 110-191. HAVC courses numbered 180-189 are cross-regional and topical courses; they count as electives but not as regional courses.",
+      "notes": "Any HAVC courses numbered 110-191. HAVC courses numbered 180-189 are cross-regional and topical courses; they count as electives but not as regional courses. The upper-division concentration courses from other departments count here too.",
       "items": [
        {
         "type": "course",
@@ -1473,6 +1473,31 @@
         "type": "course",
         "code": "HAVC 191W",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 187",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 187B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 196J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HIS 104D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VAST 188J",
+        "status": "active"
        }
       ]
      },
@@ -1837,23 +1862,24 @@
  "overrides_applied": [
   "The page says take four lower-division courses, each from a different geographic region (and HAVC 80 may fill one); the file allowed several from one region and left out HAVC 80.",
   "The page asks for five upper-division electives (any HAVC 110-191); the file made it a choose-5 of one choose-1 list, so only one course could count.",
-  "The page says students 'must successfully complete four courses from the Approved Concentration Courses list' (at least two HAVC-sponsored), and that they fulfill elective or regional requirements; the file required all 18."
+  "The page says students 'must successfully complete four courses from the Approved Concentration Courses list' (at least two HAVC-sponsored), and that they fulfill elective or regional requirements; the file required all 18.",
+  "'Upper-division concentration courses fulfill elective requirements for the major.' The five from other departments were not in the elective list."
  ],
  "courses": [
   {
    "code": "ANTH 187",
    "status": "active",
-   "section": "Approved Concentration Courses List"
+   "section": "Upper-Division Courses"
   },
   {
    "code": "ANTH 187B",
    "status": "active",
-   "section": "Approved Concentration Courses List"
+   "section": "Upper-Division Courses"
   },
   {
    "code": "ANTH 196J",
    "status": "active",
-   "section": "Approved Concentration Courses List"
+   "section": "Upper-Division Courses"
   },
   {
    "code": "HAVC 10",
@@ -2708,12 +2734,12 @@
   {
    "code": "HIS 104D",
    "status": "active",
-   "section": "Approved Concentration Courses List"
+   "section": "Upper-Division Courses"
   },
   {
    "code": "VAST 188J",
    "status": "active",
-   "section": "Approved Concentration Courses List"
+   "section": "Upper-Division Courses"
   }
  ]
 }
