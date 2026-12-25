@@ -10,12 +10,16 @@ test_pipeline.py: checks for the smaller pipeline scripts, on made-up data.
   with two rows for one score is found, and so is an alternative ("one of")
   that isn't one of the exam's courses.
 - campuses/ucla/build_ap.py: two AP exams under one short name are split.
+- convert/edits.py, convert/prose.py: hand fixes that add a group, repeat a
+  course or borrow another group's list.
+- campuses/ucr/build_majors.py: "ANTH 115E-Z" means every lettered course.
 - .github/workflows/claude.yml: who can start the Claude workflow.
 
 Nothing here reads data/ or the network.
 """
 
 import contextlib
+import importlib.util
 import io
 import os
 import re
@@ -29,6 +33,7 @@ import build_credit
 import build_majors
 import fetch
 from build_majors import Converter
+from convert import edits, prose
 
 passed = 0
 failed = 0
@@ -428,6 +433,69 @@ def test_claude_workflow():
         check("claude workflow: %s: a stranger can't use Andrew's" % kind, not starts_claude(event(kind, other, andrew)))
 
 
+def one(code):
+    return {"type": "course", "code": code, "status": "active"}
+
+
+def test_hand_fixes():
+    """The keys of a hand fix (section_choices.json) for rules that the
+    catalog's record leaves out."""
+    catalog = {code: {"subject": code.split()[0]} for code in ("MUS 1", "MUS 2", "MUS 3", "MUS 4")}
+
+    def fixed(requirement, *fixes):
+        program = {"name": "Music", "sections": [{"name": "Major", "requirement": requirement}]}
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            edits.with_section_choices(program, {"edits": [dict(f, section="Major") for f in fixes]}, catalog)
+        return program["sections"][0]["requirement"], printed.getvalue()
+
+    node, printed = fixed({"type": "all", "items": [one("MUS 1"), one("MUS 2")]}, {"course": "MUS 2", "times": 3, "note": "Three quarters."})
+    lessons = node["items"][1]
+    check("times: a course to take three times becomes 'choose 3' of it",
+          lessons["type"] == "choose" and lessons["count"] == 3 and codes(lessons) == ["MUS 2"] and lessons["notes"] == "Three quarters.", node)
+    check("times: more than the list has is meant, so no warning", printed == "", printed)
+    check("times: the other course stays as it was", node["items"][0] == one("MUS 1"), node)
+
+    tracks = {"type": "choose", "count": 1, "items": [{"type": "all", "items": [one("MUS 1"), one("MUS 3")]},
+                                                     {"type": "all", "items": [one("MUS 2"), one("MUS 3")]},
+                                                     {"type": "choose", "count": 1, "items": [one("MUS 3"), one("MUS 4")]}]}
+    node, _ = fixed(tracks, {"course": "MUS 3", "times": 2})
+    check("times: in every track that requires the course, but not where a list only offers it",
+          [t["items"][-1].get("count") for t in node["items"][:2]] == [2, 2] and node["items"][2]["items"][0] == one("MUS 3"), node)
+    _, printed = fixed({"type": "all", "items": [one("MUS 1")]}, {"course": "MUS 4", "times": 2})
+    check("times: a course that isn't there gives a warning", "not found" in printed, printed)
+
+    node, _ = fixed({"type": "all", "items": [one("MUS 1")]}, {"new": "Practicum", "count": 1, "may_share": True, "add": [one("MUS 2"), one("MUS 3")]})
+    check("new: a group of its own at the end of the section",
+          node["items"][0] == one("MUS 1") and node["items"][1]["label"] == "Practicum" and node["items"][1]["may_share"]
+          and codes(node["items"][1]) == ["MUS 2", "MUS 3"], node)
+    node, _ = fixed({"type": "choose", "count": 1, "items": [one("MUS 1"), one("MUS 2")]}, {"new": "First", "position": 0, "count": 1, "add": [one("MUS 3")]})
+    check("new: beside a section that was one list, which stays whole",
+          node["type"] == "all" and node["items"][0]["label"] == "First" and node["items"][1]["count"] == 1 and codes(node["items"][1]) == ["MUS 1", "MUS 2"], node)
+
+    lists = {"type": "all", "items": [{"type": "choose", "count": 1, "label": "Electives", "items": [one("MUS 1"), {"type": "choose", "count": 1, "items": [one("MUS 2"), one("MUS 3")]}]},
+                                      {"type": "text", "label": "One more", "text": "One more course from Electives."}]}
+    node, _ = fixed(lists, {"label": "One more", "count": 1, "add_from": ["Electives"]})
+    more = node["items"][1]
+    check("add_from: a rule in words gets the other group's list, and its words become the note",
+          more["type"] == "choose" and len(more["items"]) == 2 and more["items"] == node["items"][0]["items"] and more["notes"].startswith("One more course"), node)
+
+    six = {"type": "choose", "count": 6, "items": [one("MUS 1"), one("MUS 2")]}
+    check("a list that asks for more than it has keeps its number", prose.without_repeats(six)["count"] == 6)
+
+
+def test_lettered_courses():
+    spec = importlib.util.spec_from_file_location("ucr_majors", os.path.join(sys.path[0], "campuses", "ucr", "build_majors.py"))
+    ucr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ucr)
+    catalog = {code: {"code": code, "title": "", "status": "active"} for code in ("ANTH 100", "ANTH 115", "ANTH 115E", "ANTH 115M", "ANTH 115A", "ANTH 1150")}
+    listed = ucr.with_lettered_courses({"type": "choose", "count": 2, "items": [one("ANTH 100"), one("ANTH 115")]}, ["ANTH 115"], catalog)
+    check("lettered: a list gets every course from E to Z", codes(listed) == ["ANTH 100", "ANTH 115", "ANTH 115E", "ANTH 115M"], listed)
+    required = ucr.with_lettered_courses({"type": "all", "items": [one("ANTH 115")]}, ["ANTH 115"], catalog)
+    check("lettered: required by itself, it's 'one of' them",
+          required["items"][0]["type"] == "choose" and required["items"][0]["count"] == 1 and codes(required["items"][0]) == ["ANTH 115", "ANTH 115E", "ANTH 115M"], required)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_build_majors()
@@ -437,5 +505,7 @@ if __name__ == "__main__":
     test_build_credit()
     test_ucla_ap_names()
     test_claude_workflow()
+    test_hand_fixes()
+    test_lettered_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
