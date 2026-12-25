@@ -2410,13 +2410,17 @@
    }
   },
   "vWNTsyXphvYy0lSOkCEn": {
+   "exclude": {
+    "courses": ["ARTHI 186A", "ARTHI 186B", "ARTHI 186C", "ARTHI 186D", "ARTHI 186G", "ARTHI 186H", "ARTHI 186L", "ARTHI 186N", "ARTHI 186P", "ARTHI 186Q", "ARTHI 186RW", "ARTHI 186SR", "ARTHI 186SV", "ARTHI 186T"],
+    "why": "\"A maximum of 4 units from the approved ARTHI 186 courses can be applied to the minor\": the catalog doesn't say which ones are approved, so none counts by itself. The note tells the student."
+   },
    "change": {
     "G7UcEtcu": {
      "node": {
       "items": [{"items_of": "G7UcEtcu"}, {"numbered": "ARTHI 136"}, {"numbered": "ARTHI 137"}, {"numbered": "ARTHI 142"}],
-      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}, {"most": 4, "units": true, "codes": [{"numbered": "ARTHI 186"}]}]
+      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}]
      },
-     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. It also names ARTHI 186AA-ZZ, and \"a maximum of 4 units from the approved ARTHI 186 courses can be applied to the minor\"."
+     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. (It also names ARTHI 186, but only \"approved\" ones, so those stay out.)"
     }
    }
   },
