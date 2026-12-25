@@ -90,28 +90,9 @@
       "notes": "Students who fail a section of MUSC 31 do not have to repeat the failed section, so long as they: 1) have passed the associated section of MUSC 30; 2) have passed their final quarter of MUSC 31 (i.e. fall 31, related to MUSC 30A); 3) have passed at least half of their total required sections of 31 (i.e., one section for the jazz minor track) Any student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering."
      },
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Lower-Division Theory and Improvisation",
-      "notes": "Take one of MUSC 20C or MUSC 74, or two quarters of MUSC 3. Those two quarters of MUSC 3 also count toward the three jazz ensemble quarters.",
-      "may_share": true,
-      "items": [
-       {
-        "type": "course",
-        "code": "MUSC 20C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 74",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSC 3",
-        "status": "active"
-       }
-      ]
+      "type": "text",
+      "text": "Lower-Division Theory and Improvisation (MUSC 20C, MUSC 74, or two quarters of MUSC 3) is counted with the jazz ensembles, under Performing Ensembles.",
+      "label": "Lower-Division Theory and Improvisation"
      }
     ]
    }
@@ -236,19 +217,84 @@
     "items": [
      {
       "type": "choose",
-      "count": 3,
-      "label": "Jazz Ensembles",
-      "notes": "Take three quarters of MUSC 3 and/or MUSC 164. Both may be repeated. If you take two quarters of MUSC 3 instead of MUSC 74 or MUSC 20C, you need only one more jazz ensemble quarter. Contact the instructors for audition information.",
+      "count": 1,
+      "label": "Jazz Ensembles, with Lower-Division Theory and Improvisation",
+      "notes": "MUSC 3 and MUSC 164 may be repeated. Contact the instructors for audition information.",
       "items": [
        {
-        "type": "course",
-        "code": "MUSC 3",
-        "status": "active"
+        "type": "all",
+        "label": "MUSC 20C or MUSC 74, and three jazz ensemble quarters",
+        "items": [
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Lower-division theory and improvisation",
+          "items": [
+           {
+            "type": "course",
+            "code": "MUSC 20C",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 74",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Three quarters of MUSC 3 and/or MUSC 164",
+          "items": [
+           {
+            "type": "course",
+            "code": "MUSC 3",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 164",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUSC 164",
-        "status": "active"
+        "type": "all",
+        "label": "Or two quarters of MUSC 3 in place of MUSC 20C or 74, and one more jazz ensemble quarter",
+        "items": [
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Two quarters of MUSC 3",
+          "items": [
+           {
+            "type": "course",
+            "code": "MUSC 3",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "One more quarter of MUSC 3 or MUSC 164",
+          "items": [
+           {
+            "type": "course",
+            "code": "MUSC 3",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MUSC 164",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -387,8 +433,8 @@
   }
  ],
  "overrides_applied": [
-  "The page: take one of MUSC 20C / MUSC 74, 'Or two quarters of the following course' MUSC 3; these are alternatives. 'If a student elects to take two quarters of MUSC 3 instead of MUSC 74 or MUSC 20C, they are only required to do one additional quarter of a jazz ensemble': they count in both places.",
-  "The page: 'Take three quarters of MUSC 3 and/or MUSC 164'; one or the other, not both. Three quarters, so three places; the two courses may be repeated.",
+  "The page: 'Or two quarters of the following course' MUSC 3. Those quarters also change how many ensemble quarters are needed, so both rules are in one group (the next fix).",
+  "The page: 'Take three quarters of MUSC 3 and/or MUSC 164. If a student elects to take two quarters of MUSC 3 instead of MUSC 74 or MUSC 20C, they are only required to do one additional quarter of a jazz ensemble'. The two routes are written out, with the lower-division theory and improvisation course in them.",
   "The page: 'students pursuing this minor must take three elective ensembles' from the list; not all."
  ],
  "courses": [
@@ -405,7 +451,7 @@
   {
    "code": "MUSC 3",
    "status": "active",
-   "section": "Lower-Division Courses"
+   "section": "Performing Ensembles"
   },
   {
    "code": "MUSC 5A",
@@ -470,7 +516,7 @@
   {
    "code": "MUSC 20C",
    "status": "active",
-   "section": "Lower-Division Courses"
+   "section": "Performing Ensembles"
   },
   {
    "code": "MUSC 30A",
@@ -500,7 +546,7 @@
   {
    "code": "MUSC 74",
    "status": "active",
-   "section": "Lower-Division Courses"
+   "section": "Performing Ensembles"
   },
   {
    "code": "MUSC 77",
