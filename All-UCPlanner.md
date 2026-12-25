@@ -460,6 +460,8 @@ An outside audit compared 1,781 programs with their catalog pages. Its 93 heavie
 - **UCLA** has a `section_choices.json` now, read at the end of `build_majors.py`, in the same format.
 - **A second reading** by checkers who hadn't written the fixes compared 107 changed programs with the catalog. What they found is corrected too: the M.E.T. programs at Berkeley need two sections of UGBA 196, Irvine's six quarters of lessons are in one area, and a course that Davis lists under several codes counts under each in Plant Biology A.B.
 - **Numbers that differ for transfer students** (Irvine's and Santa Cruz's music majors): the plan counts the number for students who start as frosh, and the note gives the other.
+- **The electives of the UCSB music majors** ("to bring the total to 71 units") can be more than a student needs: the number is what is left after the smallest units of every other course, and a quarter of lessons has 3 or 4 units. The note says so. A second list ("or 71 units in all") can't count repeated lessons, because each repeat belongs to one list.
+- **Santa Cruz's Jazz minor** has its lower-division theory course in one group with the jazz ensembles: two quarters of MUSC 3 take the place of the course and of two ensemble quarters.
 - **Shown in words, not counted:**
   - UCLA Biology's two laboratory courses: the catalog doesn't say which courses are laboratory courses.
   - Riverside's applied mathematics options in biology, chemistry and environmental sciences: the catalog doesn't say if the core's MATH 135A-B or 149A-B also count in the option's list. The plan counts them as before, and a note tells the student.
