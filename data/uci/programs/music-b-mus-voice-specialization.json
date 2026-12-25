@@ -266,9 +266,9 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 6,
       "label": "C. Lessons",
-      "notes": "Six quarters of lessons in one of the following areas (MUSIC 65-68); waived for junior transfers admitted into the B.Mus. degree.",
+      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree.",
       "items": [
        {
         "type": "course",
@@ -294,9 +294,9 @@
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 6,
       "label": "D. Advanced lessons",
-      "notes": "After successful completion of the sixth quarter jury, six additional quarters of instrumental or vocal instruction (MUSIC 165-168).",
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated.",
       "items": [
        {
         "type": "course",
@@ -306,11 +306,6 @@
        {
         "type": "course",
         "code": "MUSIC 166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUSIC 166P",
         "status": "active"
        },
        {
@@ -363,18 +358,25 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "MUSIC 164",
-        "status": "active",
-        "notes": "Opera Workshop: three quarters"
+        "type": "choose",
+        "count": 3,
+        "label": "Opera Workshop",
+        "notes": "MUSIC 164 in three quarters.",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 164",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
      {
       "type": "choose",
-      "count": 1,
+      "count": 9,
       "label": "B. Choral ensembles",
-      "notes": "Nine quarters of choral ensembles (minimum of three quarters for junior transfers; minimum of six quarters for sophomore transfers).",
+      "notes": "Nine quarters of choral ensembles (minimum of three quarters for junior transfers; minimum of six quarters for sophomore transfers). The courses may be repeated.",
       "items": [
        {
         "type": "course",
@@ -390,7 +392,63 @@
      }
     ]
    }
+  },
+  {
+   "name": "Common Curriculum (Section A of the B.A.)",
+   "requirement": {
+    "type": "all",
+    "notes": "MUSIC 15 is repeatable and must be taken from the start of the major; a Musicianship Proficiency Exam must be passed within six quarters of entering the major.",
+    "items": [
+     {
+      "type": "course",
+      "code": "MUSIC 15",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 16A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 16B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 16C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 16D",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 39A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 39B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "MUSIC 51",
+      "status": "active"
+     }
+    ]
+   }
   }
+ ],
+ "overrides_applied": [
+  "Page: 'In addition to completing the Common Curriculum (in section A of the B.A. in Music requirements), students in the B.Mus. program must ...'; section A of the B.A. lists MUSIC 15, 16A-16D, 39A-39B, 51.",
+  "'Six quarters of lessons in one of the following areas': six places, not one.",
+  "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course.",
+  "'MUSIC 164 Opera Workshop (three quarters)': three places, not one.",
+  "'Complete nine quarters of choral ensembles': nine places, not one."
  ],
  "courses": [
   {
@@ -429,9 +487,44 @@
    "section": "Core requirements"
   },
   {
+   "code": "MUSIC 15",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
+   "code": "MUSIC 16A",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
+   "code": "MUSIC 16B",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
+   "code": "MUSIC 16C",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
+   "code": "MUSIC 16D",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
    "code": "MUSIC 32",
    "status": "active",
    "section": "Core requirements"
+  },
+  {
+   "code": "MUSIC 39A",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
+  },
+  {
+   "code": "MUSIC 39B",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
   },
   {
    "code": "MUSIC 40B",
@@ -477,6 +570,11 @@
    "code": "MUSIC 49",
    "status": "active",
    "section": "Core requirements"
+  },
+  {
+   "code": "MUSIC 51",
+   "status": "active",
+   "section": "Common Curriculum (Section A of the B.A.)"
   },
   {
    "code": "MUSIC 65",
@@ -665,11 +763,6 @@
   },
   {
    "code": "MUSIC 166",
-   "status": "active",
-   "section": "Core requirements"
-  },
-  {
-   "code": "MUSIC 166P",
    "status": "active",
    "section": "Core requirements"
   },

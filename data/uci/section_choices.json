@@ -227,6 +227,171 @@
   "chemistry-b-s-american-chemical-society-certification": {
    "shared": [
     "American Chemical Society Certification"
+   ],
+   "replace": [
+    {
+     "section": "American Chemical Society Certification",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "all",
+        "label": "A. Chemical Biology lecture and lab courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 152"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 128"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 128L"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "B, C and D. Three courses",
+        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180 or H180A-H180B-H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, 177 with 177L, or graduate CHEM 201-205). D: one more from either list.",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 153"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 156"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 160"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 180"
+         },
+         {
+          "type": "course",
+          "code": "CHEM H180A"
+         },
+         {
+          "type": "course",
+          "code": "CHEM H180B"
+         },
+         {
+          "type": "course",
+          "code": "CHEM H180C"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 125"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 127"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 133"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 133L"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHEM 138"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 141"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 150"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 150L"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "CHEM 177"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 177L"
+           }
+          ]
+         }
+        ],
+        "limits": [
+         {
+          "least": 1,
+          "codes": [
+           "CHEM 153",
+           "CHEM 156",
+           "CHEM 160",
+           "CHEM 180",
+           "CHEM H180A",
+           "CHEM H180B",
+           "CHEM H180C"
+          ]
+         },
+         {
+          "least": 1,
+          "codes": [
+           "CHEM 125",
+           "CHEM 127",
+           "CHEM 133",
+           "CHEM 133L",
+           "CHEM 138",
+           "CHEM 141",
+           "CHEM 150",
+           "CHEM 150L",
+           "CHEM 177",
+           "CHEM 177L"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "E. Independent research with a written thesis",
+        "notes": "Thesis submitted as part of CHEM 180W or CHEM H181W",
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 180W"
+         },
+         {
+          "type": "course",
+          "code": "CHEM H181W"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each."
+    }
    ]
   },
   "chemistry-b-s-concentration-in-chemical-biology": {
@@ -787,6 +952,20 @@
      },
      "why": "Page: 'Plus two additional four-unit MATH courses numbered 100-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses."
     }
+   ],
+   "edits": [
+    {
+     "section": "D. Teacher preparation",
+     "course": "MATH 192",
+     "times": 2,
+     "why": "'MATH 192 (Two quarters)'."
+    },
+    {
+     "section": "D. Teacher preparation",
+     "course": "EDUC 158",
+     "times": 2,
+     "why": "'EDUC 158 (Two quarters)'."
+    }
    ]
   },
   "mathematics-b-s-specialization-in-mathematics-for-education": {
@@ -913,20 +1092,141 @@
     },
     {
      "section": "Core requirements",
+     "label": "C. Lessons",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "C. Lessons",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 65"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 66"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 67"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 68"
+       }
+      ],
+      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+     },
+     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+    },
+    {
+     "section": "Core requirements",
      "label": "D. Advanced lessons",
      "node": {
       "type": "choose",
-      "count": 1,
+      "count": 6,
       "label": "D. Advanced lessons",
       "items": [
-       "MUSIC 165",
-       "MUSIC 166",
-       "MUSIC 167",
-       "MUSIC 168"
+       {
+        "type": "course",
+        "code": "MUSIC 165"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 166"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 167"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 168"
+       }
       ],
-      "notes": "After successful completion of the sixth quarter jury, six additional quarters of instrumental or vocal instruction (MUSIC 165-168)."
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
      },
-     "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168'; MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
+     "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
+    },
+    {
+     "section": "Piano Specialization",
+     "label": "A. Complete",
+     "node": {
+      "type": "all",
+      "label": "A. Complete",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 21A"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 21B"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 21C"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 122A"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 122B"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 122C"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 126"
+       },
+       {
+        "type": "choose",
+        "count": 12,
+        "label": "Chamber Ensembles",
+        "notes": "MUSIC 176 in 12 quarters (at least six quarters for junior transfers).",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 176"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'MUSIC 176 Chamber Ensembles (12 quarters)': twelve places, not one."
+    },
+    {
+     "section": "Piano Specialization",
+     "label": "B. Accompanying and related courses",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "label": "B. Accompanying and related courses",
+      "notes": "Complete three quarters of courses from the following. The courses may be repeated.",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 162P"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 164P"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 166P"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 197"
+       }
+      ]
+     },
+     "why": "'Complete three quarters of courses from the following': three places, not one."
     }
    ]
   },
@@ -2467,8 +2767,34 @@
    ]
   },
   "physics-b-s-specialization-in-astrophysics": {
-   "shared": [
-    "Astrophysics Specialization"
+   "replace": [
+    {
+     "section": "Astrophysics Specialization",
+     "label": "A. Complete",
+     "node": {
+      "type": "all",
+      "label": "A. Complete",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 61C"
+         }
+        ],
+        "label": "Introduction to Astrophysics",
+        "may_share": true,
+        "notes": "PHYSICS 61C also fills the place of PHYSICS 61B or 61C in the major."
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 139"
+       }
+      ]
+     },
+     "why": "Only PHYSICS 61C is also in the major's own list. 'Select five additional coherently related four-unit courses': B's three and C's two courses come on top of the core, so they may not share with it."
+    }
    ]
   },
   "psychology-b-a": {
@@ -3369,6 +3695,396 @@
       "may_share": true
      },
      "why": "The page says the 80 practicum hours are completed 'in conjunction with' the listed courses, so the course may also count in another group; the practicum adds no 17th course (16 courses are A-H)."
+    }
+   ]
+  },
+  "art-history-b-a": {
+   "replace": [
+    {
+     "section": "Departmental Requirements for the Major",
+     "label": "Eight upper-division Art History courses",
+     "node": {
+      "type": "choose",
+      "count": 8,
+      "label": "Eight upper-division Art History courses",
+      "items": [
+       {
+        "type": "range",
+        "subject": "ART HIS",
+        "from": 100,
+        "to": 198
+       }
+      ],
+      "notes": "ART HIS 190W and the courses you use for D come on top of these eight."
+     },
+     "why": "'14 courses are required': 3 + 8 + ART HIS 190W + 2 seminars. The eight may share with the regions and periods, not with C and D."
+    },
+    {
+     "section": "Departmental Requirements for the Major",
+     "label": "D. Select one of the following options",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "D. Select one of the following options",
+      "items": [
+       {
+        "type": "choose",
+        "count": 2,
+        "label": "Option 1",
+        "notes": "Two quarters of ART HIS 198 (on different topics).",
+        "items": [
+         {
+          "type": "course",
+          "code": "ART HIS 198"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "Option 2",
+        "items": [
+         {
+          "type": "course",
+          "code": "ART HIS 196"
+         },
+         {
+          "type": "course",
+          "code": "ART HIS 198"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'Two quarters of ART HIS 198' or 'one quarter of ART HIS 196 and ART HIS 198': the first option is two courses."
+    }
+   ]
+  },
+  "music-b-mus-strings-specialization": {
+   "replace": [
+    {
+     "section": "Common Curriculum (Section A of the B.A.)",
+     "new": true,
+     "node": {
+      "type": "all",
+      "items": [
+       "MUSIC 15",
+       "MUSIC 16A",
+       "MUSIC 16B",
+       "MUSIC 16C",
+       "MUSIC 16D",
+       "MUSIC 39A",
+       "MUSIC 39B",
+       "MUSIC 51"
+      ],
+      "notes": "MUSIC 15 is repeatable and must be taken from the start of the major; a Musicianship Proficiency Exam must be passed within six quarters of entering the major."
+     },
+     "why": "Page: 'In addition to completing the Common Curriculum (in section A of the B.A. in Music requirements), students in the B.Mus. program must ...'; section A of the B.A. lists MUSIC 15, 16A-16D, 39A-39B, 51."
+    },
+    {
+     "section": "Core requirements",
+     "label": "C. Lessons",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "C. Lessons",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 65"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 66"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 67"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 68"
+       }
+      ],
+      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+     },
+     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+    },
+    {
+     "section": "Core requirements",
+     "label": "D. Advanced lessons",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "D. Advanced lessons",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 165"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 166"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 167"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 168"
+       }
+      ],
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
+     },
+     "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
+    },
+    {
+     "section": "Strings Specialization (Violin, Viola, Violoncello, and Double Bass)",
+     "label": "A. Orchestra and chamber ensembles",
+     "node": {
+      "type": "choose",
+      "count": 12,
+      "label": "A. Orchestra and chamber ensembles",
+      "notes": "Complete 12 quarters (six quarters for junior transfers, nine quarters for sophomore transfers) of the following. The courses may be repeated.",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 160"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 176"
+       }
+      ]
+     },
+     "why": "'Complete 12 quarters': twelve places, not one."
+    }
+   ]
+  },
+  "music-b-mus-voice-specialization": {
+   "replace": [
+    {
+     "section": "Common Curriculum (Section A of the B.A.)",
+     "new": true,
+     "node": {
+      "type": "all",
+      "items": [
+       "MUSIC 15",
+       "MUSIC 16A",
+       "MUSIC 16B",
+       "MUSIC 16C",
+       "MUSIC 16D",
+       "MUSIC 39A",
+       "MUSIC 39B",
+       "MUSIC 51"
+      ],
+      "notes": "MUSIC 15 is repeatable and must be taken from the start of the major; a Musicianship Proficiency Exam must be passed within six quarters of entering the major."
+     },
+     "why": "Page: 'In addition to completing the Common Curriculum (in section A of the B.A. in Music requirements), students in the B.Mus. program must ...'; section A of the B.A. lists MUSIC 15, 16A-16D, 39A-39B, 51."
+    },
+    {
+     "section": "Core requirements",
+     "label": "C. Lessons",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "C. Lessons",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 65"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 66"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 67"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 68"
+       }
+      ],
+      "notes": "Six quarters of lessons in one of these areas; the courses may be repeated. Waived for junior transfers admitted into the B.Mus. degree."
+     },
+     "why": "'Six quarters of lessons in one of the following areas': six places, not one."
+    },
+    {
+     "section": "Core requirements",
+     "label": "D. Advanced lessons",
+     "node": {
+      "type": "choose",
+      "count": 6,
+      "label": "D. Advanced lessons",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 165"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 166"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 167"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 168"
+       }
+      ],
+      "notes": "After you pass the sixth quarter jury: six more quarters of instrumental or vocal lessons (MUSIC 165-168). The courses may be repeated."
+     },
+     "why": "Page: 'six additional quarters of instrumental or vocal instruction from the following: MUSIC 165-168': six places, not one. MUSIC 166P is String Accompaniment (a Piano Specialization B course), not a lesson course."
+    },
+    {
+     "section": "Voice Specialization",
+     "label": "A. Complete",
+     "node": {
+      "type": "all",
+      "label": "A. Complete",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 156A"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 156B"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 158A"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 158B"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 158C"
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Opera Workshop",
+        "notes": "MUSIC 164 in three quarters.",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUSIC 164"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'MUSIC 164 Opera Workshop (three quarters)': three places, not one."
+    },
+    {
+     "section": "Voice Specialization",
+     "label": "B. Choral ensembles",
+     "node": {
+      "type": "choose",
+      "count": 9,
+      "label": "B. Choral ensembles",
+      "notes": "Nine quarters of choral ensembles (minimum of three quarters for junior transfers; minimum of six quarters for sophomore transfers). The courses may be repeated.",
+      "items": [
+       {
+        "type": "course",
+        "code": "MUSIC 162"
+       },
+       {
+        "type": "course",
+        "code": "MUSIC 171"
+       }
+      ]
+     },
+     "why": "'Complete nine quarters of choral ensembles': nine places, not one."
+    }
+   ]
+  },
+  "east-asian-cultures-b-a": {
+   "edits": [
+    {
+     "section": "Departmental Requirements for the Major in East Asian Cultures",
+     "course": "EAS 155",
+     "times": 2,
+     "why": "'Select two quarters of EAS 155'."
+    }
+   ]
+  },
+  "game-design-and-interactive-media-b-s": {
+   "edits": [
+    {
+     "section": "Upper-division",
+     "course": "GDIM 129",
+     "times": 2,
+     "why": "'GDIM 129 (must be taken twice)'."
+    }
+   ]
+  },
+  "international-studies-b-a": {
+   "edits": [
+    {
+     "section": "Requirements for the Major",
+     "course": "INTL ST 183A",
+     "times": 2,
+     "why": "'Two quarters of INTL ST 183A'."
+    }
+   ]
+  },
+  "literary-journalism-b-a": {
+   "edits": [
+    {
+     "section": "Major requirements",
+     "course": "LIT JRN 101BW",
+     "times": 3,
+     "why": "'LIT JRN 101BW (three times, on various topics)'."
+    },
+    {
+     "section": "Major requirements",
+     "course": "LIT JRN 103",
+     "times": 3,
+     "why": "'LIT JRN 103 (three lectures as topics vary)'."
+    }
+   ]
+  },
+  "literary-journalism-minor": {
+   "edits": [
+    {
+     "section": "Requirements for the minor",
+     "course": "LIT JRN 103",
+     "times": 3,
+     "why": "'LIT JRN 103 (three times, on various topics.)'."
+    }
+   ]
+  },
+  "music-b-a-emphasis-in-integrated-composition-improvisation-and-technology": {
+   "edits": [
+    {
+     "section": "Emphasis in Integrated Composition, Improvisation, and Technology",
+     "course": "MUSIC 186",
+     "times": 4,
+     "why": "'Complete four quarters of the following: MUSIC 186'."
+    }
+   ]
+  },
+  "music-theatre-b-f-a": {
+   "edits": [
+    {
+     "section": "Requirements",
+     "course": "DRAMA 145",
+     "times": 3,
+     "why": "'DRAMA 145 (taken three times)'."
+    },
+    {
+     "section": "Requirements",
+     "course": "DRAMA 142",
+     "times": 2,
+     "why": "'DRAMA 142 (freshmen: 2 quarters, transfers: 1 quarter)'."
     }
    ]
   }

@@ -343,9 +343,15 @@
       "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "MATH 192",
-        "status": "active",
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 192",
+          "status": "active"
+         }
+        ],
         "notes": "Two quarters."
        },
        {
@@ -386,9 +392,15 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "EDUC 158",
-      "status": "active",
+      "type": "choose",
+      "count": 2,
+      "items": [
+       {
+        "type": "course",
+        "code": "EDUC 158",
+        "status": "active"
+       }
+      ],
       "notes": "Two quarters."
      },
      {
@@ -406,7 +418,9 @@
   }
  ],
  "overrides_applied": [
-  "Page: 'Plus two additional four-unit MATH courses numbered 100-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses."
+  "Page: 'Plus two additional four-unit MATH courses numbered 100-189'. The page asks for four-unit MATH courses; the list also let 1-unit laboratories (and the 1-unit MATH 99 seminar) count as whole courses.",
+  "'MATH 192 (Two quarters)'.",
+  "'EDUC 158 (Two quarters)'."
  ],
  "courses": [
   {

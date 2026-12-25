@@ -25,9 +25,15 @@
         "type": "all",
         "items": [
          {
-          "type": "course",
-          "code": "CRSN 55",
-          "status": "active"
+          "type": "choose",
+          "count": 2,
+          "items": [
+           {
+            "type": "course",
+            "code": "CRSN 55",
+            "status": "active"
+           }
+          ]
          }
         ],
         "label": "Take this course twice:"
@@ -79,6 +85,7 @@
    "name": "Upper-Division Core Courses",
    "requirement": {
     "type": "all",
+    "notes": "Topics taught in CRSN 151C vary by quarter. It may be repeated for additional upper-division credit or as a capstone option if the repeated course is on a different topic.",
     "items": [
      {
       "type": "course",
@@ -91,16 +98,19 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "CRSN 151C",
-      "status": "active"
-     },
-     {
-      "type": "text",
-      "text": "Perspectives on Sustainability and Justice (5 credits), or a second CRSN 151C course."
+      "type": "choose",
+      "count": 2,
+      "label": "CRSN 151C and one more core course",
+      "notes": "Take CRSN 151C, then Perspectives on Sustainability and Justice (5 credits) or a second CRSN 151C on another topic. The catalog gives Perspectives no course number, so ask the program how it is listed.",
+      "items": [
+       {
+        "type": "course",
+        "code": "CRSN 151C",
+        "status": "active"
+       }
+      ]
      }
-    ],
-    "notes": "Topics taught in CRSN 151C vary by quarter. It may be repeated for additional upper-division credit or as a capstone option if the repeated course is on a different topic."
+    ]
    }
   },
   {
@@ -556,9 +566,15 @@
       "label": "Option 1: IDEASS Capstone",
       "items": [
        {
-        "type": "course",
-        "code": "CRSN 152",
-        "status": "active",
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "course",
+          "code": "CRSN 152",
+          "status": "active"
+         }
+        ],
         "notes": "Take three times (9 credits total)."
        }
       ]
@@ -1455,7 +1471,10 @@
  ],
  "overrides_applied": [
   "The page offers Option 1 or Option 2; Option 2 is one Breadth Elective plus a CRSN or another Breadth Elective.",
-  "The page says all students take one 5-credit course from the CRSN or Breadth Electives lists."
+  "The page says all students take one 5-credit course from the CRSN or Breadth Electives lists.",
+  "'Perspectives on Sustainability and Justice (5 credits), or a second CRSN 151C course' is a fourth core course. The page gives it no course number, so the second place is a second CRSN 151C.",
+  "'Take this course twice: CRSN 55'.",
+  "'Take the following course three times (9 credits total): CRSN 152'."
  ],
  "courses": [
   {

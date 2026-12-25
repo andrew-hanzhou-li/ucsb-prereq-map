@@ -90,8 +90,8 @@
        {
         "type": "choose",
         "count": 8,
-        "may_share": true,
         "label": "Eight upper-division Art History courses",
+        "notes": "ART HIS 190W and the courses you use for D come on top of these eight.",
         "items": [
          {
           "type": "course",
@@ -741,14 +741,21 @@
       "label": "D. Select one of the following options",
       "items": [
        {
-        "type": "course",
-        "code": "ART HIS 198",
-        "status": "active",
-        "notes": "Two quarters of ART HIS 198"
+        "type": "choose",
+        "count": 2,
+        "label": "Option 1",
+        "notes": "Two quarters of ART HIS 198 (on different topics).",
+        "items": [
+         {
+          "type": "course",
+          "code": "ART HIS 198",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "all",
-        "notes": "One quarter of ART HIS 198",
+        "label": "Option 2",
         "items": [
          {
           "type": "course",
@@ -767,6 +774,10 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "'14 courses are required': 3 + 8 + ART HIS 190W + 2 seminars. The eight may share with the regions and periods, not with C and D.",
+  "'Two quarters of ART HIS 198' or 'one quarter of ART HIS 196 and ART HIS 198': the first option is two courses."
  ],
  "courses": [
   {

@@ -224,9 +224,17 @@
       "label": "A. Complete",
       "items": [
        {
-        "type": "course",
-        "code": "PHYSICS 61C",
-        "status": "active"
+        "type": "all",
+        "label": "Introduction to Astrophysics",
+        "may_share": true,
+        "notes": "PHYSICS 61C also fills the place of PHYSICS 61B or 61C in the major.",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 61C",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -480,10 +488,12 @@
        }
       ]
      }
-    ],
-    "may_share": true
+    ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Only PHYSICS 61C is also in the major's own list. 'Select five additional coherently related four-unit courses': B's three and C's two courses come on top of the core, so they may not share with it."
  ],
  "courses": [
   {

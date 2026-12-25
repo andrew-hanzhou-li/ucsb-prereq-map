@@ -797,123 +797,38 @@
      },
      {
       "type": "choose",
-      "count": 1,
-      "label": "B. One course",
-      "items": [
+      "count": 3,
+      "label": "B, C and D. Three courses",
+      "notes": "B: one laboratory course (CHEM 153, 156, 160, 180 or H180A-H180B-H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, 177 with 177L, or graduate CHEM 201-205). D: one more from either list.",
+      "limits": [
        {
-        "type": "course",
-        "code": "CHEM 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 156",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 180",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM H180A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM H180B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM H180C",
-        "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "label": "C. One course or the lecture/lab pair",
-      "notes": "Graduate CHEM 201-205 options left out.",
-      "items": [
-       {
-        "type": "course",
-        "code": "CHEM 125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 127",
-        "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 133",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 133L",
-          "status": "active"
-         }
+        "least": 1,
+        "codes": [
+         "CHEM 153",
+         "CHEM 156",
+         "CHEM 160",
+         "CHEM 180",
+         "CHEM H180A",
+         "CHEM H180B",
+         "CHEM H180C"
         ]
        },
        {
-        "type": "course",
-        "code": "CHEM 138",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 141",
-        "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 150",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 150L",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHEM 177",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 177L",
-          "status": "active"
-         }
+        "least": 1,
+        "codes": [
+         "CHEM 125",
+         "CHEM 127",
+         "CHEM 133",
+         "CHEM 133L",
+         "CHEM 138",
+         "CHEM 141",
+         "CHEM 150",
+         "CHEM 150L",
+         "CHEM 177",
+         "CHEM 177L"
         ]
        }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 1,
-      "label": "D. One more course or lecture/lab pair from list B or C",
+      ],
       "items": [
        {
         "type": "course",
@@ -1039,6 +954,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each."
  ],
  "courses": [
   {

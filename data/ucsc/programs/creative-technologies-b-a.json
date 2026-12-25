@@ -19,9 +19,15 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "CT 1",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "items": [
+         {
+          "type": "course",
+          "code": "CT 1",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Take three quarters of colloquium:"
@@ -155,6 +161,9 @@
     "may_share": true
    }
   }
+ ],
+ "overrides_applied": [
+  "'Take three quarters of colloquium: CT 1'."
  ],
  "courses": [
   {
