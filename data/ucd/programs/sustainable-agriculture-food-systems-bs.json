@@ -23,14 +23,29 @@
    "name": "English Composition Requirement",
    "requirement": {
     "type": "all",
+    "notes": "4-8 units, each course with a grade of C- (or P) or better.",
     "items": [
      {
-      "text": "(1) Either two courses emphasizing written expression or one course emphasizing written expression and one course emphasizing oral expression, with a grade of C- (or P) or better. The following UC Davis courses satisfy this requirement:",
-      "type": "text"
+      "type": "choose",
+      "count": 1,
+      "label": "Oral expression: CMN 001 or CMN 001V",
+      "items": [
+       {
+        "type": "course",
+        "code": "CMN 001",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CMN 001V",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "choose",
       "count": 1,
+      "label": "Written expression: one course",
       "items": [
        {
         "type": "course",
@@ -78,213 +93,152 @@
         "status": "active"
        },
        {
-        "count": 1,
-        "label": "UWP 102 series",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 102A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102G",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102H",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102J",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102K",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102L",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102M",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102N",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 102O",
-          "status": "active"
-         }
-        ],
-        "notes": "UWP 102 series"
-       },
-       {
-        "count": 1,
-        "label": "UWP 104 series",
-        "type": "choose",
-        "items": [
-         {
-          "type": "course",
-          "code": "UWP 104A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104AY",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104C",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104D",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104E",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104F",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FV",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104FY",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104I",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104J",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "UWP 104T",
-          "status": "active"
-         }
-        ],
-        "notes": "UWP 104 series"
-       },
-       {
-        "text": "AND one course selected from the courses not selected above, or:",
-        "type": "text"
-       },
-       {
         "type": "course",
-        "code": "CMN 001",
+        "code": "UWP 102A",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "CMN 001V",
+        "code": "UWP 102B",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "COM 001",
+        "code": "UWP 102C",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "COM 002",
+        "code": "UWP 102D",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "COM 003",
+        "code": "UWP 102E",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "COM 004",
+        "code": "UWP 102F",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "NAS 005",
+        "code": "UWP 102G",
         "status": "active"
        },
        {
-        "text": "(2) Advanced Placement English score of 4 of 5 PLUS any course listed in 1(a) or 1(b) above EXCEPT UWP 001 or ENL 003 .",
-        "type": "text"
+        "type": "course",
+        "code": "UWP 102H",
+        "status": "active"
        },
        {
-        "text": "(3) By successfully passing the English Composition Examination administered by the College of Letters & Science upon completion of 70 units of degree credit (the examination does not yield credit).",
-        "type": "text"
+        "type": "course",
+        "code": "UWP 102I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102K",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102M",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102N",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 102O",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104AV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104AY",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104F",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104FV",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104FY",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104I",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104J",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "UWP 104T",
+        "status": "active"
        }
-      ],
-      "notes": "Must include CMN 001 or CMN 001V ."
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Other ways to meet the written part: an Advanced Placement English score of 4 or 5 plus one course from these lists except UWP 001 or ENL 003, or passing the English Composition Examination after 70 units. CMN 001 or CMN 001V is required either way."
      }
-    ],
-    "notes": "See College requirement."
+    ]
    }
   },
   {
@@ -1936,6 +1890,9 @@
    }
   }
  ],
+ "overrides_applied": [
+  "'Either two courses emphasizing written expression or one course emphasizing written expression and one course emphasizing oral expression' and 'Must include CMN 001 or CMN 001V': so CMN 001 or 001V and one written course. One course of any kind finished it before."
+ ],
  "courses": [
   {
    "code": "ABT 049",
@@ -2153,26 +2110,6 @@
    "section": "English Composition Requirement"
   },
   {
-   "code": "COM 001",
-   "status": "active",
-   "section": "English Composition Requirement"
-  },
-  {
-   "code": "COM 002",
-   "status": "active",
-   "section": "English Composition Requirement"
-  },
-  {
-   "code": "COM 003",
-   "status": "active",
-   "section": "English Composition Requirement"
-  },
-  {
-   "code": "COM 004",
-   "status": "active",
-   "section": "English Composition Requirement"
-  },
-  {
    "code": "CRD 001",
    "status": "active",
    "section": "Track (choose one)"
@@ -2341,11 +2278,6 @@
    "code": "MAT 016B",
    "status": "inactive",
    "section": "Track (choose one)"
-  },
-  {
-   "code": "NAS 005",
-   "status": "active",
-   "section": "English Composition Requirement"
   },
   {
    "code": "NAS 123",

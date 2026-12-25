@@ -373,7 +373,7 @@
        {
         "type": "all",
         "label": "Additional Coursework",
-        "notes": "NSED 174 is named as the concurrent fieldwork course for NSED 100 and NSED 120",
+        "notes": "17 units, with the fieldwork course NSED 174",
         "items": [
          {
           "type": "choose",
@@ -393,7 +393,16 @@
           "code": "NSED 120",
           "notes": "Taken concurrently with the fieldwork course NSED 174"
          },
-         "NSED 130"
+         "NSED 130",
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "NSED 174, taken twice",
+          "notes": "Fieldwork (1 unit): once with NSED 100 and once with NSED 120.",
+          "items": [
+           "NSED 174"
+          ]
+         }
         ]
        },
        {
@@ -415,7 +424,7 @@
        }
       ]
      },
-     "why": "The page says the history requirement is NSED 180 OR one of HIST 138T/180T/187T, and the research requirement is NSED 150 OR UGIS 188 OR UGIS 189. The UC Berkeley options are not Merced courses, so they are named in notes."
+     "why": "The page says the history requirement is NSED 180 OR one of HIST 138T/180T/187T, and the research requirement is NSED 150 OR UGIS 188 OR UGIS 189. The UC Berkeley options are not Merced courses, so they are named in notes. NSED 174 is taken 'concurrently' with both NSED 100 and NSED 120, and the heading's 17 units are 4 + 4 + 4 + 3 and two times its 1 unit."
     }
    ]
   },
@@ -1237,6 +1246,126 @@
       "notes": "Two courses (8 units) from the electives of the Neuroscience B.S. or B.A. majors."
      },
      "why": "The page says: take a minimum of 2 courses (8 units) from the electives of the Neuroscience BS or BA Majors."
+    }
+   ]
+  },
+  "liberal-studies-b-a-humanities-and-arts-emphasis": {
+   "replace": [
+    {
+     "section": "Upper-division units in all",
+     "new": true,
+     "position": 2,
+     "node": {
+      "type": "units",
+      "units": 30,
+      "may_share": true,
+      "label": "30 upper-division units in all",
+      "notes": "LBST 191, your specialization's upper-division courses and your electives together. With a specialization of 16 units you need 10 elective units, with Environmental Humanities 14, and with Spanish without SPAN 050 six.",
+      "items": [
+       "LBST 191",
+       {
+        "type": "any",
+        "subject": "ANTH",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "CCST",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "COGS",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "CRES",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "CRS",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "ECON",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "EH",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "ENG",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "GASP",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "GEOG",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "HIST",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "HS",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "MGMT",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "PH",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "PHIL",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "POLI",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "PSY",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "SOC",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "SPAN",
+        "level": "upper"
+       },
+       {
+        "type": "any",
+        "subject": "WRI",
+        "level": "upper"
+       }
+      ]
+     },
+     "why": "'Upper Division Requirements [30 Units]' and 'Complete six to 14 upper division units' of electives: how many depends on the specialization, so the total of 30 is counted."
     }
    ]
   }
