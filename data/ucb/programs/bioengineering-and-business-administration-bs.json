@@ -188,13 +188,19 @@
      {
       "type": "all",
       "label": "M.E.T. Special Topics",
-      "notes": "Complete the following special topics courses: UGBA 196 001, \"Managing Technological Innovation\" and UGBA 196 002, \"Entrepreneurship and Strategic Growth\" Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+      "notes": "Complete the following special topics courses: UGBA 196 001, \"Managing Technological Innovation\" and UGBA 196 002, \"Entrepreneurship and Strategic Growth\"",
       "catalog_rule_id": "cMeVDh8o",
       "items": [
        {
-        "type": "course",
-        "code": "UGBA 196",
-        "status": "active"
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "UGBA 196",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -3692,6 +3698,7 @@
   }
  ],
  "overrides_applied": [
-  "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
+  "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words.",
+  "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
  ]
 }

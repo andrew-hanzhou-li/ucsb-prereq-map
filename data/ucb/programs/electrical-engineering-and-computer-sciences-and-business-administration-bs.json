@@ -32,10 +32,10 @@
       "label": "Preparatory Subject Matter"
      },
      {
-      "type": "all",
+      "type": "choose",
       "items": [
        {
-        "type": "choose",
+        "type": "all",
         "items": [
          {
           "type": "course",
@@ -44,44 +44,56 @@
          },
          {
           "type": "course",
-          "code": "PHYSICS 7A",
+          "code": "PHYSICS 5B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
           "status": "active"
          }
-        ],
-        "count": 1,
-        "label": "Physics A Option"
+        ]
        },
        {
-        "type": "choose",
+        "type": "all",
         "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "PHYSICS 7B",
           "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 7A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PHYSICS 5B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PHYSICS 5BL",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "PHYSICS 5B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 5BL",
+          "status": "active"
          }
-        ],
-        "count": 1,
-        "label": "Physics B Option"
+        ]
        }
       ],
       "label": "Physics",
       "notes": "Physics A Option:\nComplete at least 1 of the following Courses:\n- PHYSICS 5A - Introductory Mechanics and Relativity\n- PHYSICS 7A - Physics for Scientists and Engineers\nPhysics B Option:\nComplete at least 1 of the following options:\n- PHYSICS 7B - Physics for Scientists and Engineers\n- PHYSICS 5B - Introductory Electromagnetism, Waves, and Optics\nAND PHYSICS 5BL - Introduction to Experimental Physics",
-      "catalog_rule_id": "mxrKyEBE"
+      "catalog_rule_id": "mxrKyEBE",
+      "count": 1
      },
      {
       "type": "all",
@@ -167,13 +179,19 @@
      {
       "type": "all",
       "label": "M.E.T. Special Topics",
-      "notes": "Complete the following special topics courses: UGBA 196 001, \"Managing Technological Innovation\" and UGBA 196 002, \"Entrepreneurship and Strategic Growth\" Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+      "notes": "Complete the following special topics courses: UGBA 196 001, \"Managing Technological Innovation\" and UGBA 196 002, \"Entrepreneurship and Strategic Growth\"",
       "catalog_rule_id": "TR8zbc4s",
       "items": [
        {
-        "type": "course",
-        "code": "UGBA 196",
-        "status": "active"
+        "type": "choose",
+        "count": 2,
+        "items": [
+         {
+          "type": "course",
+          "code": "UGBA 196",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -4674,6 +4692,8 @@
   }
  ],
  "overrides_applied": [
-  "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
+  "Catalog notes: the 7 series, or the 5 series, or 7A plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.' One of three groups.",
+  "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words.",
+  "UGBA 196 001 and UGBA 196 002 ('4 units total') are two sections of one course number, so it's taken twice."
  ]
 }

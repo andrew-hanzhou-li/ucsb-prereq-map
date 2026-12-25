@@ -269,7 +269,7 @@ class Converter:
                 node["units"] = int(needed) if float(needed).is_integer() else needed
                 others = int(others) if float(others).is_integer() else others
                 note = ("The catalog: electives to bring the total to %d units. The rest of this section "
-                        "comes to at least %g units, so this list needs %g." % (node["to_total"], others, node["units"]))
+                        "comes to at least %g units, so this list needs %g (less if your courses there have more units)." % (node["to_total"], others, node["units"]))
                 node["list_note"] = note
                 del node["to_total"]
 

@@ -196,6 +196,7 @@
      },
      {
       "type": "all",
+      "label": "Plant Biology",
       "items": [
        {
         "type": "course",
@@ -213,14 +214,41 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 117",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "PLB 127",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 127",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -235,11 +263,15 @@
           "type": "course",
           "code": "PLB 116",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 116",
+          "status": "active"
          }
         ]
        }
-      ],
-      "label": "Plant Biology"
+      ]
      },
      {
       "type": "units",
@@ -289,14 +321,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PLB 117",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 119",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 119",
+          "status": "active"
+         }
+        ],
+        "count": 1
        },
        {
         "type": "course",
@@ -314,9 +352,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PLS 144",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 144",
+          "status": "active"
+         }
+        ],
+        "count": 1
        },
        {
         "type": "course",
@@ -354,24 +403,20 @@
         "status": "inactive"
        },
        {
-        "type": "course",
-        "code": "PLB 116",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLB 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 127",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 116",
+          "status": "active"
+         }
+        ],
+        "count": 1
        },
        {
         "type": "course",
@@ -384,9 +429,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PLB 148",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 148",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLP 148",
+          "status": "active"
+         }
+        ],
+        "count": 1
        },
        {
         "type": "course",
@@ -394,9 +450,25 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PLP 123",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLP 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENT 123",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 123",
+          "status": "active"
+         }
+        ],
+        "count": 1
        },
        {
         "type": "course",
@@ -481,9 +553,10 @@
  ],
  "overrides_applied": [
   "The page lists the 002-or-004 series, the 008 series (6 units) and 'Choose one' statistics (4 units) as separate requirements; only the 002/004 series is an either/or.",
+  "The page's PLB/EVE 117, PLB/PLS/EVE 127 and PLB/PLS 116: one course under several codes.",
   "The page puts CHE 002C / 004C under a 'Recommended' subheader and does not count it in the 34-unit subtotal.",
   "The page puts EVE 100 and PLB/PLP 148 under a 'Recommended' subheader; the 41-42 unit depth subtotal does not include them.",
-  "The page gives this rule 13 units and points to the B.S.'s electives list (its upper-division courses). It was shown only in words, without the number."
+  "The page gives this rule 13 units and points to the B.S.'s electives list (its upper-division courses). It was shown only in words, without the number. ('Additional' units, so without the required PLB 117 and PLB 127. A course listed under several codes counts under each.)"
  ],
  "courses": [
   {
@@ -592,6 +665,16 @@
    "section": "Preparatory Subject Matter"
   },
   {
+   "code": "ENT 123",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ESM 144",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "ESP 121",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -633,6 +716,16 @@
   },
   {
    "code": "EVE 102",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "EVE 117",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "EVE 119",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -697,6 +790,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "PLB 123",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "PLB 126",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -732,12 +830,22 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "PLP 148",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "PLP 150",
    "status": "inactive",
    "section": "Depth Subject Matter"
   },
   {
    "code": "PLS 112",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 116",
    "status": "active",
    "section": "Depth Subject Matter"
   },

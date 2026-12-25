@@ -8156,6 +8156,79 @@
       "label": "Chemistry"
      },
      "why": "The page lists the 002-or-004 series, the 008 series (6 units) and 'Choose one' statistics (4 units) as separate requirements; only the 002/004 series is an either/or."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "label": "Plant Biology",
+     "node": {
+      "type": "all",
+      "label": "Plant Biology",
+      "items": [
+       {
+        "type": "course",
+        "code": "PLB 105"
+       },
+       {
+        "type": "course",
+        "code": "PLB 111"
+       },
+       {
+        "type": "course",
+        "code": "PLB 112"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 117"
+         },
+         {
+          "type": "course",
+          "code": "EVE 117"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 127"
+         },
+         {
+          "type": "course",
+          "code": "PLS 127"
+         },
+         {
+          "type": "course",
+          "code": "EVE 127"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EVE 140"
+         },
+         {
+          "type": "course",
+          "code": "PLB 116"
+         },
+         {
+          "type": "course",
+          "code": "PLS 116"
+         }
+        ]
+       }
+      ]
+     },
+     "why": "The page's PLB/EVE 117, PLB/PLS/EVE 127 and PLB/PLS 116: one course under several codes."
     }
    ],
    "edits": [
@@ -8209,12 +8282,18 @@
        "code": "HYD 124"
       },
       {
-       "type": "course",
-       "code": "PLB 117"
-      },
-      {
-       "type": "course",
-       "code": "PLB 119"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "PLB 119"
+        },
+        {
+         "type": "course",
+         "code": "EVE 119"
+        }
+       ]
       },
       {
        "type": "course",
@@ -8229,8 +8308,18 @@
        "code": "PLS 130"
       },
       {
-       "type": "course",
-       "code": "PLS 144"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "PLS 144"
+        },
+        {
+         "type": "course",
+         "code": "ESM 144"
+        }
+       ]
       },
       {
        "type": "course",
@@ -8261,20 +8350,18 @@
        "code": "EVE 140"
       },
       {
-       "type": "course",
-       "code": "PLB 116"
-      },
-      {
-       "type": "course",
-       "code": "PLB 127"
-      },
-      {
-       "type": "course",
-       "code": "PLS 127"
-      },
-      {
-       "type": "course",
-       "code": "EVE 127"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "PLB 116"
+        },
+        {
+         "type": "course",
+         "code": "PLS 116"
+        }
+       ]
       },
       {
        "type": "course",
@@ -8285,16 +8372,40 @@
        "code": "PLB 143"
       },
       {
-       "type": "course",
-       "code": "PLB 148"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "PLB 148"
+        },
+        {
+         "type": "course",
+         "code": "PLP 148"
+        }
+       ]
       },
       {
        "type": "course",
        "code": "PLB 113"
       },
       {
-       "type": "course",
-       "code": "PLP 123"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "PLP 123"
+        },
+        {
+         "type": "course",
+         "code": "ENT 123"
+        },
+        {
+         "type": "course",
+         "code": "PLB 123"
+        }
+       ]
       },
       {
        "type": "course",
@@ -8333,7 +8444,7 @@
        "code": "PLS 158"
       }
      ],
-     "why": "The page gives this rule 13 units and points to the B.S.'s electives list (its upper-division courses). It was shown only in words, without the number."
+     "why": "The page gives this rule 13 units and points to the B.S.'s electives list (its upper-division courses). It was shown only in words, without the number. ('Additional' units, so without the required PLB 117 and PLB 127. A course listed under several codes counts under each.)"
     }
    ]
   },
@@ -59990,8 +60101,18 @@
        "code": "RST 162"
       },
       {
-       "type": "course",
-       "code": "WMS 184"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "WMS 184"
+        },
+        {
+         "type": "course",
+         "code": "GSW 184"
+        }
+       ]
       }
      ],
      "limits": [
