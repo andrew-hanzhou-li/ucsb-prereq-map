@@ -12,7 +12,7 @@ Stepwise is a free, unofficial degree planner for all nine undergraduate Univers
 
 ## What it covers
 
-The site has 1,781 majors and minors (`site/data/campuses.json`). An emphasis or concentration with its own requirements counts as its own program. Every campus publishes its catalog in a different format, so each campus has its own fetcher and its own converter.
+The site has 1,790 majors and minors (`site/data/campuses.json`). An emphasis or concentration with its own requirements counts as its own program. Every campus publishes its catalog in a different format, so each campus has its own fetcher and its own converter.
 
 | Campus | Terms | Programs | Catalog source | Prerequisite reader: labeled courses read exactly right |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ The site has 1,781 majors and minors (`site/data/campuses.json`). An emphasis or
 | Irvine | Quarters | 148 majors, 82 minors | CourseLeaf catalogue pages; terms from Anteater API | 95 of 100 |
 | Los Angeles | Quarters | 145 majors | CourseLoop JSON; terms from the Schedule of Classes | 289 of 300 |
 | Merced | Semesters | 146 majors, 35 minors | Acalog catalog; terms from the Banner class schedule | 100 of 100 |
-| Riverside | Quarters | 162 majors, 70 minors | The 653-page catalog PDF; terms from the Banner class schedule | 89 of 100 |
+| Riverside | Quarters | 164 majors, 77 minors | The 654-page catalog PDF; terms from the Banner class schedule | 89 of 100 |
 | San Diego | Quarters | 180 majors, plus department maps | Catalog HTML pages; terms from the Schedule of Classes | 97 of 100 |
 | Santa Barbara | Quarters | 134 majors, 56 minors | Coursedog API | 135 of 150 |
 | Santa Cruz | Quarters | 98 majors, 43 minors | SmartCatalog pages | 91 of 100 |

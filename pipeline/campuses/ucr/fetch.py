@@ -3,8 +3,8 @@ fetch.py (UC Riverside): download the General Catalog and the class schedule.
 
     python pipeline/campuses/ucr/fetch.py [catalog|schedule|all]
 
-Reads   https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf
-                                    the 2026-27 General Catalog, a 653-page
+Reads   https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf
+                                    the 2026-27 General Catalog, a 654-page
                                     PDF; courses, requisites and every
                                     major's requirements are in it
         https://registrationssb.ucr.edu/StudentRegistrationSsb/ssb/...
@@ -18,6 +18,11 @@ Writes  data/ucr/raw/catalog.pdf
 
 Riverside publishes its catalog only as a PDF. Its columns come out in the
 right order with pdftotext's default (not -layout) mode.
+
+The registrar puts a corrected edition under a new name and takes the old one
+away (the site's links then lead nowhere): look for the current link on
+registrar.ucr.edu/registering/catalog and change CATALOG_URL here, in extract.py,
+in build_majors.py and in site/campus.js. The page numbers can move too.
 
 A file already saved isn't downloaded again; delete it to fetch it anew.
 The schedule is read one page of 500 sections at a time, with a pause
@@ -33,7 +38,7 @@ import time
 import urllib.parse
 import urllib.request
 
-CATALOG_URL = "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf"
+CATALOG_URL = "https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf"
 BANNER = "https://registrationssb.ucr.edu/StudentRegistrationSsb/ssb"
 RAW_DIR = os.path.join("data", "ucr", "raw")
 USER_AGENT = "prereq-planner (student project)"

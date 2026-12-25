@@ -11,6 +11,7 @@ The last check scores the reader on tests/ucr_labels.json.
 import importlib.util
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, "pipeline")
@@ -126,11 +127,46 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def test_links():
+    """Every course and program links to the catalog PDF the site names (the
+    registrar once put a corrected edition under a new name, and 232 programs
+    linked to a page that was gone)."""
+    with open(os.path.join("site", "campus.js"), encoding="utf-8") as f:
+        home = re.search(r'catalogHome: "(https://documents\.ucr\.edu/[^"]+)"', f.read()).group(1)
+    with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
+        courses = json.load(f)["courses"]
+    with open(os.path.join("data", "ucr", "programs", "index.json"), encoding="utf-8") as f:
+        programs = json.load(f)["majors"]
+    link = re.compile(re.escape(home) + r"#page=[1-9]\d{0,2}$")
+    wrong = [c["code"] for c in courses if not link.match(c["url"])] + [p["name"] for p in programs if not link.match(p["source"])]
+    check("every course and program links to a page of the site's catalog PDF", not wrong, wrong[:5])
+
+
+def test_programs_without_subject():
+    """The programs whose section has no "Subject abbreviation" line, which
+    the first reading of the catalog missed."""
+    with open(os.path.join("data", "ucr", "programs", "index.json"), encoding="utf-8") as f:
+        names = {p["name"]: p for p in json.load(f)["majors"]}
+    for name in ("Classical Studies B.A.", "Classical Studies Minor", "Languages B.A.", "Arabic Minor", "Korean Minor",
+                 "Chicano Bilingual-Bicultural Studies Minor", "Marxist Studies Minor",
+                 "Medical and Health Humanities Studies Minor", "Western American Studies Minor"):
+        check("Riverside has the " + name, name in names)
+    # Each one's page is a page its text was cut from.
+    texts = {"Classical Studies B.A.": "classical-studies", "Languages B.A.": "languages", "Korean Minor": "korean-minor",
+             "Marxist Studies Minor": "marxist-studies-minor", "Western American Studies Minor": "western-american-studies-minor"}
+    for name, slug in texts.items():
+        with open(os.path.join("data", "ucr", "program_text", slug + ".txt"), encoding="utf-8") as f:
+            pages = re.findall(r"^\[page (\d+)\]$", f.read(), re.M)
+        check(name + " links to the page of its text", names[name]["source"].split("#page=")[1] in pages, names[name]["source"])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
         ucr_parser = build_prereqs.make_parser(json.load(f)["courses"])
     test_readings(ucr_parser)
     test_labels(ucr_parser)
+    test_links()
+    test_programs_without_subject()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

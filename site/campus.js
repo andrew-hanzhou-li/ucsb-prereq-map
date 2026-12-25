@@ -135,7 +135,7 @@ const CAMPUS_DETAILS = {
     degree: { units: 180, upper: null },
     about: ["MATH 009A", "MATH 009B", "PSYC 001", "MATH 09HA", "CS 010A", "CS 010B", "MATH 008B"],
     catalog: "UC Riverside General Catalog",
-    catalogHome: "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf",
+    catalogHome: "https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf",
     courseUrl: null,
     program: "major or minor", programs: "majors and minors", apChart: true, exampleCourse: "CS 010A",
     transcript: { system: "R'Web", name: "unofficial transcript from R'Web", format: "banner", columns: "auto",

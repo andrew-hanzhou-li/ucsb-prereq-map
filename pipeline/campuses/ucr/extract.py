@@ -19,7 +19,9 @@ or to a "... Courses" heading. Graduate courses (200 and up) are left out.
 
 Codes keep the catalog's zero-padded numbers ("CS 010A"), as the schedule
 does. "offered" lists the quarters a course ran in during the terms
-fetch.py reads (Fall 2024 to Fall 2026).
+fetch.py reads (Fall 2024 to Fall 2026). Without the saved schedule (a new
+edition of the PDF needs only the PDF), each course keeps the quarters it has
+in raw_courses.json.
 """
 
 import glob
@@ -90,7 +92,7 @@ def head_of(lines, i):
     return match.group(1), match.group(2) or "", units.group("title").strip(), units.group("units")
 
 
-CATALOG_URL = "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf"
+CATALOG_URL = "https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf"
 PAGES = []      # the PDF page of each line clean_lines keeps
 
 
@@ -176,16 +178,25 @@ def offerings():
     return found
 
 
+def known_offerings():
+    """{code: list of quarter names} from the courses as they were last written."""
+    if not os.path.exists(OUTPUT):
+        return {}
+    with open(OUTPUT, encoding="utf-8") as f:
+        return {course["code"]: course["offered"] for course in json.load(f)["courses"]}
+
+
 def main():
     lines = clean_lines(open(COLUMNS, encoding="utf-8").read())
     ran = offerings()
+    known = {} if ran else known_offerings()
     result, seen = [], {}
     for code, topics, title, units, text, page in entries_of(lines):
         subject, number = code.split(" ")
         if number_of(number) >= 200:
             continue
         hours, prereq, description, cross = fields_of(code, topics, title, units, text)
-        quarters = set(ran.get(code, set()))
+        quarters = set(ran.get(code) or known.get(code) or [])
         if topics:
             # Topics courses run as CHN 118E, 118M, ...
             for other, qs in ran.items():

@@ -43,7 +43,7 @@ COURSES = os.path.join("data", "ucr", "raw_courses.json")
 SECTION_CHOICES = os.path.join("data", "ucr", "section_choices.json")
 OUTPUT_DIR = os.path.join("data", "ucr", "programs")
 UNFIXED_DIR = os.path.join("data", "ucr", "raw", "unfixed")
-CATALOG_URL = "https://documents.ucr.edu/registrar/UCR%20Catalog%202026-2027_updated.pdf"
+CATALOG_URL = "https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf"
 CATALOG_YEAR = "2026-27"
 DEGREE_NAMES = {"BA": "B.A.", "BS": "B.S.", "BA/BS": "B.A./B.S.", "Minor": "Minor"}
 

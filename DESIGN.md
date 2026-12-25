@@ -1,6 +1,6 @@
 # Design: Stepwise
 
-Stepwise is a static web app that turns the General Catalogs of all nine undergraduate UC campuses into prerequisite maps for 1,781 majors and minors, plus a term-by-term planner with AP and college credit, grades and GPA.
+Stepwise is a static web app that turns the General Catalogs of all nine undergraduate UC campuses into prerequisite maps for 1,790 majors and minors, plus a term-by-term planner with AP and college credit, grades and GPA.
 
 It started as a UCSB-only site, so this file uses UCSB's pipeline as the worked example, and its numbers are UCSB's unless it says otherwise. The other eight campuses share the graph builder and the whole site. Each of them has its own fetcher, prerequisite reader and program converter in `pipeline/campuses/<campus>/`. The [README](README.md) summarizes them, and [docs/PLAN-all-uc.md](docs/PLAN-all-uc.md) has the details for each campus.
 
@@ -70,7 +70,7 @@ The site is one page with one plain script per job:
 
 `fetch.py` sends the same requests catalog.ucsb.edu makes to its Coursedog backend. That returns exactly what the catalog shows, without cleaning up HTML, and eight requests cover every course. The cost is depending on an undocumented endpoint, and the catalog ID and date must be updated each year.
 
-The other campuses are read from whatever their catalogs offer: the same Coursedog system at Berkeley, CourseLoop JSON at UCLA, a 653-page PDF at Riverside, and catalog pages at the rest.
+The other campuses are read from whatever their catalogs offer: the same Coursedog system at Berkeley, CourseLoop JSON at UCLA, a 654-page PDF at Riverside, and catalog pages at the rest.
 
 ### A hand-written parser for prerequisite English
 

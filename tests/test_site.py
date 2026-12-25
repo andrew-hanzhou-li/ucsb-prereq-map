@@ -928,6 +928,11 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = [ucsc_progress(psychology, "Upper-Division Courses", subfields, ["PSYC 102", "PSYC 120", "PSYC 140B"]),
            ucsc_progress(psychology, "Upper-Division Courses", subfields, ["PSYC 102", "PSYC 103", "PSYC 104"])]
     check("ucsc: Psychology needs one course in each of three subfields", got[0] == [3, 3] and got[1][0] < 3, got)
+    # Four electives of 5 credits or more: 2-credit labs alone are none, and a
+    # lecture with its lab is one (pipeline/campuses/ucsc/whole_courses.py).
+    electives = ("computer-science-b-s", "Electives", "List of B.S. electives:")
+    got = [ucsc_progress(*electives, ["CSE 100L", "CSE 151L", "CSE 156L", "CSE 162L"]), ucsc_progress(*electives, ["CSE 162", "CSE 162L"])]
+    check("ucsc: labs alone are no electives, a lecture with its lab is one", got == [[0, 4], [1, 4]], got)
     # A course taught only in Fall is planned in a Fall quarter.
     ucsc_open(sociology)
     got = ucsd.evaluate("() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true); return plan.placed['SOCY 3A'] || ''; }")
@@ -946,7 +951,7 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
           ucsd.evaluate("QUARTERS.map(q => q.name).join(',')") == "Fall,Winter,Spring,Summer" and
           "UC Riverside General Catalog" in ucsd.inner_text("#footer-catalog"))
     got = ucsd.evaluate("catalogLinkFor('CS 010A', courseInfo('CS 010A').url)")
-    check("ucr: a course links to its page of the catalog PDF", "UCR%20Catalog" in got and "#page=" in got, got)
+    check("ucr: a course links to its page of the catalog PDF", "UCR_Catalog_2026-2027" in got and "#page=" in got, got)
     got = ucsd.evaluate("""() => { plan.placed = {'MATH 011': '1-F', 'MATH 09HC': '1-W', 'EE 020B': '1-S', 'CS 010A': '1-F', 'CS 111': '2-F'}; plan.electives = [];
                                    const all = missingPrereqs('CS 111');
                                    delete plan.placed['CS 010A'];
@@ -960,6 +965,12 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes every section of Computer Science B.S.", got and all(got), got)
+    # Medical and Health Humanities: 12 units from three streams, at most 8 from one.
+    ucr_open("medical-and-health-humanities-studies-minor")
+    got = ucsd.evaluate("""() => [['GSST 161', 'GSST 183', 'GSST 189'], ['GSST 161', 'GSST 183', 'PHIL 112']].map(codes => {
+        plan.electives = []; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWS'[i]]));
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[1], 's0.1')); return [p.have, p.need]; })""")
+    check("ucr: a third course from one stream doesn't count, one from another does", got == [[8, 12], [12, 12]], got)
     # Environmental Sciences: an "at least 16 units of ENSC/ENTX" list with
     # cross-listed twins (ENSC 103 / ENTX 103) and a pair of "one of"s
     # (BCH 110A/110HA and BCH 110B/110HB).

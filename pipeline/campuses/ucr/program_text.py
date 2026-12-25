@@ -20,6 +20,10 @@ b) ..."), then lists its courses under "Lower-Division Courses". The
 majors and minors are written as prose, so they are turned into program
 files by translation (see data/ucr/TRANSLATE.md), not by a parser; this
 script only cuts out the text each translation reads.
+
+A few programs have no "Subject abbreviation" line, because they have no
+courses of their own (Marxist Studies) or stand before the first language's
+courses (Classical Studies). They are listed by hand in WITHOUT_SUBJECT.
 """
 
 import json
@@ -32,6 +36,19 @@ PAGE = re.compile(r"^=== page (\d+) ")
 PAGE_NUMBER = re.compile(r"^(\|\s*\d+|\d+\s*\|)$")
 SUBJECTS = re.compile(r"^Subject abbreviations?:\s*(.*)$", re.I)
 COURSE_LIST = re.compile(r"^(Lower-Division|Upper-Division|Graduate|Professional) Courses$")
+
+# Programs without a "Subject abbreviation" line: the name, the lines the text
+# starts at, and the line it stops before.
+WITHOUT_SUBJECT = [
+    ("Chicano Bilingual-Bicultural Studies Minor", ["The Chicano Bilingual-Bicultural Studies minor"], "See Minors under the College of Humanities,"),
+    ("Arabic Minor", ["Arabic Minor"], "Arabic Language"),
+    ("Classical Studies", ["Classical Studies", "College of Humanities, Arts,"], "Subject abbreviation: CLA"),
+    ("Korean Minor", ["Korean Minor"], "Korean Courses"),
+    ("Languages", ["Languages", "Committee in Charge"], "Subject abbreviation: LTLG"),
+    ("Marxist Studies Minor", ["Marxist Studies", "Minor"], "See Minors under the College of Humanities,"),
+    ("Medical and Health Humanities Studies Minor", ["Medical and Health", "Humanities Studies", "Minor"], "Purpose"),
+    ("Western American Studies Minor", ["The Western American Studies minor is"], "See Minors under the College of Humanities,"),
+]
 
 
 def slug_of(name):
@@ -66,6 +83,17 @@ def heading_before(lines, i):
     return " ".join(name), j + 1
 
 
+def part_without_subject(lines, name, first_lines, stop):
+    """The lines of a program in WITHOUT_SUBJECT."""
+    texts = [text.strip() for _, text in lines]
+    for i in range(len(texts)):
+        if texts[i:i + len(first_lines)] == first_lines:
+            for j in range(i + 1, len(texts)):
+                if texts[j].startswith(stop):
+                    return lines[i:j]
+    raise ValueError("%s: its text isn't where WITHOUT_SUBJECT says; look it up in %s" % (name, COLUMNS))
+
+
 def main():
     lines = read_lines()
     starts = []
@@ -75,8 +103,7 @@ def main():
             name, first = heading_before(lines, i)
             subjects = re.findall(r"\b[A-Z]{2,5}\b", match.group(1))
             starts.append((first, i, name, subjects))
-    os.makedirs(OUT_DIR, exist_ok=True)
-    index, used = [], set()
+    parts = []      # [(name, subjects, lines)]
     for k, (first, at, name, subjects) in enumerate(starts):
         end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
         # The program text ends where the course list begins.
@@ -84,7 +111,12 @@ def main():
             if COURSE_LIST.match(lines[j][1].strip()):
                 end = j
                 break
-        body = lines[first:end]
+        parts.append((name, subjects, lines[first:end]))
+    parts += [(name, [], part_without_subject(lines, name, first_lines, stop)) for name, first_lines, stop in WITHOUT_SUBJECT]
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    index, used = [], set()
+    for name, subjects, body in parts:
         text = "\n".join(t for _, t in body)
         if not re.search(r"(?i)\b(major|minor)\b", text):
             continue

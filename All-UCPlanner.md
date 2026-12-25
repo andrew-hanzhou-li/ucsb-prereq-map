@@ -22,7 +22,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Berkeley | live, semesters | final4 94/100 | 123 majors + 123 minors | 123/123 |
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
-| Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 162 majors + 70 minors | 143/162 (19 short only by retired or Summer-only required courses) |
+| Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 164 majors + 77 minors | 143/162 (19 short only by retired or Summer-only required courses) |
 | Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | 148/148 (1 late: Computer Engineering's Fall-only chain) |
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 
@@ -212,8 +212,9 @@ python3 pipeline/build_graph.py --campus ucm
   | Third | 19 changed | 215/223 | 6 |
   | Fourth | 6 changed | 73/73 | 0 |
 
+- **Small courses and labs** (2026-12-24): `data/ucsc/whole_courses.json` lists the electives where the page asks for courses of 5 credits or more, or counts a lecture and its lab as one course (69 programs, 109 entries, each with the page's sentences). `whole_courses.py` applies it after the hand fixes; the build stops when a sentence is no longer on the page, so read the page again and correct the entry.
 - **Known limits:** listed in `docs/PLAN-all-uc.md` (text rules with no list, repeatable courses counted once, a few inexpressible rules, Biology B.A. physics choice unclear on the page). Sweep: 98/98 complete; 2 flagged (Marine Biology OCEA 101 wants MATH 16B/19B beside the chosen calculus; Robotics PHYS 133).
-- **Site tests added:** quarters and footer; CSE 101 requisite; SOCY 105A-B in the core and the DC (sharing); Psychology "one in each subfield"; Auto-fill puts SOCY 3A in Fall.
+- **Site tests added:** quarters and footer; CSE 101 requisite; SOCY 105A-B in the core and the DC (sharing); Psychology "one in each subfield"; labs alone are no electives; Auto-fill puts SOCY 3A in Fall.
 
 ## 8b. Planner changes made during Santa Cruz (all campuses)
 
@@ -225,8 +226,9 @@ python3 pipeline/build_graph.py --campus ucm
 
 ## 8c. UC Riverside: details (finished 2026-12-04)
 
-- **Source:** the 2026-27 General Catalog PDF (`data/ucr/raw/catalog.pdf`, 653 pages) and the Banner schedule Fall 2024 to Fall 2026 (`data/ucr/raw/schedule/`, quarters offered). Codes are zero-padded ("CS 010A", "MATH 09HA", "CHEM 1HLA"). Each course links to its PDF page (`#page=N`).
-- **PDF text:** `pdf_text.py` cuts columns; from page 111 on, the standard gutters x=206 and x=392 when few words cross them. `extract.py`: 3815 courses. `program_text.py`: one text per department (`data/ucr/program_text/`).
+- **Source:** the 2026-27 General Catalog PDF (`data/ucr/raw/catalog.pdf`, 654 pages; the edition of 2026-12-22, `UCR_Catalog_2026-2027_Updated_V2.pdf`) and the Banner schedule Fall 2024 to Fall 2026 (`data/ucr/raw/schedule/`, quarters offered). Codes are zero-padded ("CS 010A", "MATH 09HA", "CHEM 1HLA"). Each course links to its PDF page (`#page=N`).
+- **New edition of the PDF:** the registrar gives it a new name and takes the old one away, and page numbers move. Then: change the address in `fetch.py`, `extract.py`, `build_majors.py` and `site/campus.js` (`tests/test_ucr.py` checks that they agree); run `pdf_text.py`, `extract.py` (it keeps the quarters when the schedule isn't saved) and `program_text.py`; compare the department texts with the ones in git; correct `pages` in the translations.
+- **PDF text:** `pdf_text.py` cuts columns; from page 111 on, the standard gutters x=206 and x=392 when few words cross them. `extract.py`: 3828 courses. `program_text.py`: one text per department (`data/ucr/program_text/`); programs without a "Subject abbreviation" line are listed in its `WITHOUT_SUBJECT`.
 - **Requisites:** `build_prereqs.py` (Davis-style reader plus Riverside rules: lecture-and-lab pairs, two-quarter sequence pairs, "one of the following: ..., or consent", "2 of the following"). Frozen final 89/100 exact.
 - **Programs:** prose, so all were translated by Sonnet agents (`data/ucr/majors_translated/bNN.json`; re-translations `rN.json` win by name), guide `data/ucr/TRANSLATE.md`, check `check_translations.py`. `build_majors.py` maps codes to the catalog's (topics segments, extra zeros, "TFDP 198" to TFDP 198I, cross-list aliases), writes unit caps as `{"most": N, "units": true}`, joins cross-listed twins in a choice list (only true twin groups), flattens a "one of" in a "one of".
 - **Hand fixes:** `data/ucr/section_choices.json` (55 programs): Davis `replace`/`remove`, Berkeley `edits`, and `shared` (section names whose requirement gets `may_share`). Write fixes against `data/ucr/raw/unfixed/`.
@@ -241,7 +243,7 @@ python3 pipeline/build_graph.py --campus ucm
   | Fifth | 3 changed | 22/22 | 0 |
 
 - **Known limits:** retired required courses with no successor (SOC 003, TFDP 020, CS 009P, MATH 008B, BUS 124A/B, CPLT 141, ...); Summer-only courses (GEO 102B, GSST 001 per the schedule) placed only with summers; text rules with no list. Judgement fixes: Biomedical CHEM 112A-C also takes CHEM 008A-C with labs, STAT 100A also takes STAT 010.
-- **Site tests added:** quarters and footer; PDF page links; CS 111 requisite; CHEM honors lecture-lab pair; Auto-fill completes Computer Science B.S.; Environmental Sciences electives (twins, paired one-ofs); Applied Math Chemistry option (shared sections).
+- **Site tests added:** quarters and footer; PDF page links; CS 111 requisite; CHEM honors lecture-lab pair; Auto-fill completes Computer Science B.S.; Environmental Sciences electives (twins, paired one-ofs); the Medical and Health Humanities streams; Applied Math Chemistry option (shared sections).
 
 ## 8d. Planner changes made during Riverside (all campuses)
 
