@@ -151,55 +151,6 @@
       "label": "Differential Equations"
      },
      {
-      "type": "choose",
-      "count": 1,
-      "label": "Plans: physics or statistics course",
-      "notes": "Plan 1 (General Mathematics) requires PHY 009A. Plan 2 (Mathematics for Secondary Teaching) takes any one of these.",
-      "items": [
-       {
-        "type": "course",
-        "code": "PHY 007A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PHY 009A",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "STA 013",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 013V",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 013Y",
-          "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "STA 032",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STA 100",
-        "status": "active"
-       }
-      ]
-     },
-     {
       "type": "all",
       "items": [
        {
@@ -544,6 +495,17 @@
          }
         ],
         "label": "C. Capstone Course"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 009A",
+          "status": "active"
+         }
+        ],
+        "label": "Preparatory physics course"
        }
       ]
      },
@@ -871,6 +833,54 @@
          }
         ],
         "label": "C. Capstone Course"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHY 007A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 009A",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "STA 013",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013V",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STA 013Y",
+            "status": "active"
+           }
+          ],
+          "count": 1
+         },
+         {
+          "type": "course",
+          "code": "STA 032",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STA 100",
+          "status": "active"
+         }
+        ],
+        "count": 1,
+        "label": "Preparatory physics or statistics course"
        }
       ]
      }
@@ -881,7 +891,10 @@
  "overrides_applied": [
   "The page says 'Choose one option': (a) MAT 022A and MAT 108, (b) MAT 027A and MAT 108, or (c) MAT 067 alone; the file lets MAT 022A or MAT 108 alone count.",
   "The page lists MAT 022AL with 'Equivalent MATLAB knowledge' as the other way, and notes students can learn it on their own or in ENG 006.",
-  "The page lists PHY 009A under Plan 1 and 'Choose one' of PHY 007A, PHY 009A, STA 013, STA 032, STA 100 under Plan 2: one course, by plan, not both."
+  "The page lists PHY 009A under Plan 1 and 'Choose one' of PHY 007A, PHY 009A, STA 013, STA 032, STA 100 under Plan 2: one course, by plan, not both.",
+  "'Plan I: PHY 009A' and 'Plan 2: choose one' of five courses: the physics or statistics course now stands in each plan.",
+  "'Plan I: General Mathematics: PHY 009A': any of the five courses of Plan 2 finished it.",
+  "'Plan 2: Mathematics for Secondary Teaching: choose one' of PHY 007A, PHY 009A, STA 013, STA 032 and STA 100."
  ],
  "courses": [
   {
@@ -1172,37 +1185,37 @@
   {
    "code": "PHY 007A",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "PHY 009A",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "STA 013",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "STA 013V",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "STA 013Y",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "STA 032",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   },
   {
    "code": "STA 100",
    "status": "active",
-   "section": "Preparatory Subject Matter"
+   "section": "Plan (choose one)"
   }
  ]
 }

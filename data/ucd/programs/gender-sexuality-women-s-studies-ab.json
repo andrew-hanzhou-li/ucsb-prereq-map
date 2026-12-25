@@ -54,19 +54,20 @@
         "notes": "Lower-division GSW/WMS courses used to meet this requirement may not duplicate those used to meet other GSW requirements.",
         "items": [
          {
-          "type": "course",
-          "code": "GSW 090X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 098",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 099",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GSW 020",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "WMS 020",
+            "status": "active"
+           }
+          ]
          },
          {
           "type": "choose",
@@ -83,6 +84,31 @@
             "status": "active"
            }
           ]
+         },
+         {
+          "type": "course",
+          "code": "GSW 075",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GSW 080",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GSW 090X",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GSW 098",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GSW 099",
+          "status": "active"
          }
         ]
        },
@@ -1005,7 +1031,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'One additional lower division GSW/WMS course' (4 units); the file requires GSW 090X, GSW 098, GSW 099 and GSW 025 all.",
+  "The page says 'One additional lower division GSW/WMS course' (4 units); the file requires GSW 090X, GSW 098, GSW 099 and GSW 025 all. The rows 'GSW courses' and 'WMS courses' take any lower division course of the two subjects.",
   "The page says 'choose four upper division Gender, Sexuality, & Women's Studies courses (WMS) and two elective courses' (24 units); only the two electives were counted, the four GSW courses were left as text."
  ],
  "courses": [
@@ -1326,6 +1352,11 @@
   },
   {
    "code": "GSW 070",
+   "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "GSW 075",
    "status": "active",
    "section": "Preparatory Subject Matter"
   },

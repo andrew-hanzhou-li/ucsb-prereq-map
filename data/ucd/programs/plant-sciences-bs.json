@@ -517,7 +517,8 @@
           "status": "active"
          }
         ],
-        "label": "Required Major Electives (not included in AOS unit count):"
+        "label": "Required Major Electives (not included in AOS unit count):",
+        "may_share": true
        },
        {
         "type": "choose",
@@ -685,12 +686,6 @@
       "type": "all",
       "label": "Crop Production & Agroecology Option",
       "items": [
-       {
-        "type": "course",
-        "code": "PLS 150",
-        "status": "active",
-        "label": "Required Major Electives; not included in AOS unit count:"
-       },
        {
         "type": "all",
         "items": [
@@ -907,6 +902,18 @@
           "status": "active"
          }
         ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLS 150",
+          "status": "active"
+         }
+        ],
+        "label": "Required Major Electives; not included in AOS unit count (PLS 150)",
+        "may_share": true
        }
       ]
      },
@@ -1039,7 +1046,8 @@
           "status": "active"
          }
         ],
-        "label": "Required Major Electives; not included in AOS unit count:"
+        "label": "Required Major Electives; not included in AOS unit count:",
+        "may_share": true
        },
        {
         "type": "all",
@@ -1263,7 +1271,10 @@
         ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Restricted Elective; choose one:",
+        "notes": "BIT 150, or one additional course from the Production list or from Depth Subject Matter.",
         "items": [
          {
           "type": "course",
@@ -1271,11 +1282,214 @@
           "status": "active"
          },
          {
-          "text": "Choose one additional course from either Production or Depth Subject Matter.",
-          "type": "text"
+          "type": "course",
+          "code": "ENH 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENH 125",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "PLS 007",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 007V",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLS 049",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 112",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 113",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 114",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 160",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 170A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 170B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 171",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENH 006",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 100",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "EVE 100V",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EVE 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLB 127",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 127",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLB 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 116",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "ENH 160",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ENH 160L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLB 117",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 136Y",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PLS 147",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PLS 147L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PLS 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENT 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "NEM 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLB 119",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLP 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 105",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PLS 176",
+          "status": "active"
          }
-        ],
-        "label": "Restricted Elective; choose one:"
+        ]
        }
       ]
      },
@@ -1370,7 +1584,11 @@
   "The page says 'Choose at least three of the following' (9-13 units); the file required all nine.",
   "The page says 'Choose one' (4 units) for ESP 171 or ESP 179; the file required both.",
   "The page says 'Production; choose one' (2-5 units); the file required all of them.",
-  "The page says 'Depth; choose three' (11-12 units); the file required all seven."
+  "The page says 'Depth; choose three' (11-12 units); the file required all seven.",
+  "'Restricted Elective; choose one: BIT 150; Choose one additional course from either Production or Depth Subject Matter': BIT 150 was required.",
+  "'Required Major Electives; not included in AOS unit count': these are restricted electives of the major that this option names, so they count there too; two more were asked for on top.",
+  "'Required Major Electives; not included in AOS unit count': these are restricted electives of the major that this option names, so they count there too; two more were asked for on top.",
+  "'Required Major Electives; not included in AOS unit count': these are restricted electives of the major that this option names, so they count there too; two more were asked for on top."
  ],
  "courses": [
   {

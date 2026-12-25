@@ -33,84 +33,77 @@
   {
    "name": "Elective Courses",
    "requirement": {
-    "type": "all",
+    "type": "units",
+    "units": 9,
+    "label": "Choose 9 or more units",
     "items": [
      {
-      "type": "units",
-      "units": 9,
-      "items": [
-       {
-        "type": "course",
-        "code": "ABT 181N",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ABT 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100AL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100BL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100C",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "PLS 100CL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SSC 109",
-        "status": "active"
-       }
-      ]
+      "type": "course",
+      "code": "ABT 181N",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "ABT 182",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100A",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100AL",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100B",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100BL",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100C",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "PLS 100CL",
+      "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "SSC 109",
+      "status": "active"
      },
      {
       "type": "choose",
       "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PLS 120",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "STA 100",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "PLS 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "STA 100",
+        "status": "active"
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "'Elective Courses | 9': the choice of PLS 120 or STA 100 stands inside the 9 units, and it was asked for on top."
  ],
  "courses": [
   {

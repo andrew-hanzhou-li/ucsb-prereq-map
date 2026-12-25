@@ -274,59 +274,48 @@
       "status": "active"
      },
      {
-      "type": "all",
-      "label": "Organic Chemistry",
+      "type": "choose",
+      "count": 1,
+      "label": "Organic Chemistry (choose a series)",
       "items": [
        {
-        "type": "choose",
-        "count": 1,
-        "label": "Organic series (choose one)",
+        "type": "all",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 118A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 118B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 118C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHE 118A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHE 128A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 128B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHE 128C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHE 118B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 118C",
+          "status": "active"
          }
         ]
        },
        {
         "type": "all",
         "items": [
+         {
+          "type": "course",
+          "code": "CHE 128A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 128B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 128C",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "CHE 129A",
@@ -343,9 +332,10 @@
      },
      {
       "type": "units",
-      "units": 11,
-      "label": "Additional Upper Division Units",
-      "notes": "Complete enough additional upper division units in Chemistry (CHE) or related areas (approved in advance by the major advisor) to reach at least 43 upper division major units: 11 to 18 units depending on the series chosen. Must include at least one course with formal lectures. Units from the series not chosen cannot count.",
+      "units": 43,
+      "label": "At least 43 upper-division units in all",
+      "notes": "The courses above count here too; more upper-division Chemistry courses fill the rest, 11 to 18 units depending on the series. Courses in related areas must be approved in advance by the major advisor. At least one of the additional courses must have formal lectures. Units from the series you did not choose cannot count.",
+      "may_share": true,
       "items": [
        {
         "type": "course",
@@ -579,7 +569,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says Organic Chemistry: 'Choose a series' CHE 118A-C OR CHE 128A-C, AND CHE 129A-B; the file requires both the 118 and 128 series."
+  "The page says Organic Chemistry: 'Choose a series' CHE 118A-C OR CHE 128A-C, AND CHE 129A-B; the file requires both the 118 and 128 series. 'Organic Chemistry | 12-13': CHE 118A-C is 12 units with its laboratories, and CHE 128A-C with 129A-B is 13, so the 129 laboratories go with the 128 series. 'Complete enough additional upper division units ... to reach at least 43 total units': the 11 units asked for were right for one pair of series only."
  ],
  "courses": [
   {

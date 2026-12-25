@@ -106,9 +106,10 @@
      },
      {
       "type": "units",
-      "units": 6,
-      "label": "Additional courses to reach at least 18 total units",
-      "notes": "Choose additional courses from the five above and/or this list to reach at least 18 total units for the minor.",
+      "units": 18,
+      "label": "At least 18 units in all",
+      "notes": "The four courses above count here too; more courses from the five above or from this list fill the rest.",
+      "may_share": true,
       "items": [
        {
         "type": "course",
@@ -195,16 +196,6 @@
        },
        {
         "type": "course",
-        "code": "EPS 150A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 150A",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "EPS 150B",
         "status": "active"
        },
@@ -212,6 +203,22 @@
         "type": "course",
         "code": "HYD 144",
         "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
@@ -220,7 +227,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course."
+  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course. The four courses are 14 or 15 of the 18 units, and 6 more were asked for."
  ],
  "courses": [
   {

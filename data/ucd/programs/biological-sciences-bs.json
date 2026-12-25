@@ -457,13 +457,13 @@
      {
       "type": "all",
       "label": "Section 3: Laboratory Requirement",
-      "notes": "Course(s) selected to fulfill the laboratory requirement may also satisfy restricted elective or depth subject matter units (but not both).",
       "items": [
        {
         "type": "choose",
         "count": 1,
         "label": "Laboratory requirement",
-        "notes": "Choose course(s) for a minimum total of six hours/week of laboratory or field work.",
+        "notes": "Choose course(s) for a minimum total of six hours/week of laboratory or field work. A laboratory course may also count as a depth topic or as a restricted elective, but not as both.",
+        "may_share": true,
         "items": [
          {
           "type": "choose",
@@ -624,7 +624,96 @@
       "type": "units",
       "units": 11,
       "label": "Section 4: Restricted Electives",
-      "notes": "Choose at least three courses for a minimum of 11 units from the Approved Upper Division Restricted Electives and/or laboratory courses (all letter graded upper division courses in BIS, ENT, ETX, EVE, EXB, MCB, MMG, NPB, PLB, WFC, plus the listed courses). Up to 3 of the 11 units may come from approved seminar/research courses (courses numbered 189, 190/190C, 192, 194H, 199 in ABI, ANS, BIS, BIT, ENH, ENT, ETX, EVE, MCB, MIC, MMG, NPB, PLB, PLP, PLS, VEN, WFC, and the listed seminar courses). No class or laboratory used for Section 1 or Section 2 may be used here; only letter graded courses count.",
+      "notes": "Choose at least three courses. No class or laboratory used for Section 1 or Section 2 may be used here. Only letter graded courses count, unless they are approved seminar or research courses.",
+      "limits": [
+       {
+        "most": 3,
+        "units": true,
+        "codes": [
+         "BIS 122P",
+         "BIS 123",
+         "BIS 133",
+         "EVE 111",
+         "ESP 111",
+         "MCB 138",
+         "MCB 139",
+         "MCB 148",
+         "MCB 158",
+         "MCB 178",
+         "MCB 191",
+         "MCB 193",
+         "MMG 191",
+         "NPB 139",
+         "NPB 159",
+         "NPB 169",
+         "ABI 189",
+         "ABI 189D",
+         "ABI 192",
+         "ABI 199",
+         "ANS 190C",
+         "ANS 192",
+         "ANS 194HA",
+         "ANS 194HB",
+         "ANS 194HC",
+         "ANS 199",
+         "BIS 192",
+         "BIS 194H",
+         "BIS 199",
+         "BIT 189L",
+         "BIT 192",
+         "BIT 194H",
+         "BIT 199",
+         "ENT 192",
+         "ENT 199",
+         "ETX 190",
+         "ETX 190C",
+         "ETX 192",
+         "ETX 194HA",
+         "ETX 194HB",
+         "ETX 194HC",
+         "ETX 199",
+         "EVE 189",
+         "EVE 190",
+         "EVE 192",
+         "EVE 194HA",
+         "EVE 194HB",
+         "EVE 194HC",
+         "EVE 199",
+         "MCB 190C",
+         "MCB 192",
+         "MCB 194H",
+         "MCB 199",
+         "MMG 190C",
+         "MMG 192",
+         "MMG 194H",
+         "MMG 199",
+         "NPB 190C",
+         "NPB 192",
+         "NPB 194HA",
+         "NPB 194HB",
+         "NPB 194HC",
+         "NPB 199",
+         "PLB 189",
+         "PLB 190C",
+         "PLB 192",
+         "PLB 194H",
+         "PLB 199",
+         "PLP 192",
+         "PLP 199",
+         "PLS 189L",
+         "PLS 190",
+         "PLS 190C",
+         "PLS 192",
+         "PLS 194H",
+         "PLS 199",
+         "VEN 192",
+         "VEN 199",
+         "WFC 190",
+         "WFC 192",
+         "WFC 199"
+        ]
+       }
+      ],
       "items": [
        {
         "type": "course",
@@ -2660,6 +2749,216 @@
         "type": "course",
         "code": "WFC 195",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ABI 189",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ABI 189D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ABI 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ABI 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 190C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 194HA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 194HB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 194HC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANS 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIS 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIS 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIT 189L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIT 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIT 194H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "BIT 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENT 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENT 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ETX 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EVE 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MCB 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MMG 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MMG 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "NPB 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLB 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLP 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLP 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 189L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 190",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 190C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 194H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PLS 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "VEN 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 192",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "WFC 199",
+        "status": "active"
        }
       ]
      }
@@ -2673,10 +2972,30 @@
   "The page says 'Choose the 017 or 021 series'; the file requires both series.",
   "The page gives 'BIS 105 or BIS 102 OR BIS 102V & BIS 103'; the file dropped BIS 102/102V.",
   "The page says 'Choose one from each topic'; the file requires every Microbiology, Plant and Animal course.",
-  "The page offers two ways (two 3-hour courses or one 6-hour course) to reach six hours/week; the file also lists every lab course again as required.",
-  "The page says 'Choose at least three or more courses for a minimum of 11 units from the list of Approved Upper Division Restrictive Electives'; the lists are options, not required."
+  "The page offers two ways (two 3-hour courses or one 6-hour course) to reach six hours/week; the file also lists every lab course again as required. 'Course(s) selected to fulfill the laboratory requirement may also satisfy restricted elective or depth subject matter units (but not both)': the course counted once only.",
+  "The page says 'Choose at least three or more courses for a minimum of 11 units from the list of Approved Upper Division Restrictive Electives'; the lists are options, not required. 'Courses numbered 189, 190/190C, 192, 194H, and 199 in ABI, ANS, BIS ...' and sixteen listed courses are the approved seminar and research courses, 'up to three of the 11 units': most of them were missing, and the three units were only in words."
  ],
  "courses": [
+  {
+   "code": "ABI 189",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ABI 189D",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ABI 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ABI 199",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
   {
    "code": "ANG 105",
    "status": "active",
@@ -2699,6 +3018,36 @@
   },
   {
    "code": "ANS 170",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 190C",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 194HA",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 194HB",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 194HC",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANS 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -2903,7 +3252,17 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "BIS 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "BIS 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -2924,6 +3283,26 @@
   },
   {
    "code": "BIT 161B",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIT 189L",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIT 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIT 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIT 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -3173,6 +3552,16 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "ENT 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ENT 199",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "EPS 107",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -3393,6 +3782,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "ETX 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "ETX 194HA",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -3404,6 +3798,11 @@
   },
   {
    "code": "ETX 194HC",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ETX 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -3573,6 +3972,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "EVE 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "EVE 194HA",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -3584,6 +3988,11 @@
   },
   {
    "code": "EVE 194HC",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "EVE 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -3893,6 +4302,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "MCB 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "MCB 193",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -3904,6 +4318,11 @@
   },
   {
    "code": "MCB 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MCB 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -3983,7 +4402,17 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "MMG 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "MMG 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4268,6 +4697,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "NPB 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "NPB 194HA",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -4279,6 +4713,11 @@
   },
   {
    "code": "NPB 194HC",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "NPB 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4393,7 +4832,17 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "PLB 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "PLB 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLB 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4404,6 +4853,16 @@
   },
   {
    "code": "PLP 130",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLP 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLP 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4459,6 +4918,36 @@
   },
   {
    "code": "PLS 172",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 189L",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 190",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 190C",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "PLS 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4534,6 +5023,16 @@
   },
   {
    "code": "VEN 110",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "VEN 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "VEN 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -4743,7 +5242,17 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "WFC 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "WFC 195",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "WFC 199",
    "status": "active",
    "section": "Depth Subject Matter"
   }

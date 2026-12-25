@@ -36,10 +36,21 @@
      {
       "type": "all",
       "label": "Electives",
+      "notes": "To satisfy the interdisciplinary component of the minor, students must either split their coursework roughly equally between two programs/departments or take coursework in at least three programs/departments.",
       "items": [
        {
         "type": "choose",
         "count": 2,
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "HDE 012",
+           "HDE 012V",
+           "GSW 070"
+          ]
+         }
+        ],
         "items": [
          {
           "type": "course",
@@ -160,7 +171,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose two Field B courses ... to achieve a total of 18-20 units' for the whole minor; the file put min_units=18 on the two-course group, which can never reach 18."
+  "The page says 'Choose two Field B courses ... to achieve a total of 18-20 units' for the whole minor; the file put min_units=18 on the two-course group, which can never reach 18. 'Students may take no more than one lower division course to satisfy requirements for the minor': HDE 012 and GSW 070 both counted."
  ],
  "courses": [
   {

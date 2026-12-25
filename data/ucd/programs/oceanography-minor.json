@@ -41,9 +41,20 @@
       "label": "Choose two",
       "items": [
        {
-        "type": "course",
-        "code": "ESP 150A",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -86,9 +97,20 @@
       "notes": "Choose additional courses from above and/or from the following list to reach at least 18 total units for the minor.",
       "items": [
        {
-        "type": "course",
-        "code": "ESP 150A",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 150A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -177,7 +199,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units' (8 units); the outline also listed every course of the pool as required."
+  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units' (8 units); the outline also listed every course of the pool as required. The row reads 'GEL/ESP/EPS 150A': the current EPS 150A was not accepted."
  ],
  "courses": [
   {
@@ -207,6 +229,11 @@
   },
   {
    "code": "EPS 116",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "EPS 150A",
    "status": "active",
    "section": "Requirements"
   },

@@ -72,7 +72,9 @@
          "ABT 181N",
          "ABT 182",
          "ESM 185",
-         "ESM 186"
+         "ESM 186",
+         "LED 150",
+         "ABT 150"
         ]
        }
       ],
@@ -193,6 +195,22 @@
         "type": "course",
         "code": "ESM 186",
         "status": "active"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 150",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ABT 150",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -205,7 +223,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose at least one course from three areas: 17' units (Total Units 20 with the 3-unit LED 010); the file counted only one course per area and kept the 17 units as a note."
+  "The page says 'Choose at least one course from three areas: 17' units (Total Units 20 with the 3-unit LED 010); the file counted only one course per area and kept the 17 units as a note. The Methods list also has 'LED/ABT 150, Introduction to Geographic Information Systems'."
  ],
  "courses": [
   {
@@ -240,6 +258,11 @@
   },
   {
    "code": "AAS 182",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "ABT 150",
    "status": "active",
    "section": "Requirements"
   },
@@ -300,6 +323,11 @@
   },
   {
    "code": "LED 010",
+   "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "LED 150",
    "status": "active",
    "section": "Requirements"
   },
