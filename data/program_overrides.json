@@ -1538,31 +1538,20 @@
            "MCDB 170",
            "MCDB 172"
           ],
-          "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+          "limits": [
+           {"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]},
+           {"least": 32, "units": true, "codes": [
+            {"numbered": "EEMB 100-131"}, {"numbered": "EEMB 133-157"}, "EEMB 158", {"numbered": "EEMB 159-199"}, "EEMB W 146",
+            "ENV S 111", "ENV S 119", "ENV S 128", "ENV S 133", "ENV S 152", "ENV S 171", "EARTH 111", "EARTH 111L", "EARTH 141", "EARTH 148"
+           ]}
+          ]
          }
         ]
        }
       ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together, also more courses of areas A to D.",
-     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The 9 units leave out the courses of areas A to D, so that they stay free for their area; more of them count in the 48 units. The other areas' lists it names are added to the list."
-    },
-    "sg110ZTh": {
-     "node": {
-      "type": "all",
-      "items": [
-       {"items_of": "sg110ZTh"},
-       {
-        "label": "At least 32 of the 48 units in EEMB courses",
-        "may_share": true,
-        "type": "units",
-        "units": 32,
-        "items": [{"numbered": "EEMB 100-199"}, "EEMB W 146"],
-        "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
-       }
-      ]
-     },
-     "why": "\"Finally, a minimum of 32 units must be completed through courses within the EEMB Department\". The catalog has it only in words, under the electives."
+     "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together, also more courses of areas A to D. At least 32 of the 48 units must be EEMB courses.",
+     "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". \"Finally, a minimum of 32 units must be completed through courses within the EEMB Department\": the second list counts it (a course the catalog also lists under ENV S or EARTH is an EEMB course), and the note says it. How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The 9 units leave out the courses of areas A to D, so that they stay free for their area; more of them count in the 48 units. The other areas' lists it names are added to the list."
     }
    }
   },
@@ -2425,9 +2414,9 @@
     "G7UcEtcu": {
      "node": {
       "items": [{"items_of": "G7UcEtcu"}, {"numbered": "ARTHI 136"}, {"numbered": "ARTHI 137"}, {"numbered": "ARTHI 142"}],
-      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}]
+      "limits": [{"least": 12, "units": true, "codes": [{"numbered": "ARTHI 100-199"}, {"numbered": "ARTHIW 100-199"}]}, {"most": 4, "units": true, "codes": [{"numbered": "ARTHI 186"}]}]
      },
-     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. (It also names ARTHI 186, but only \"approved\" ones, so those stay out.)"
+     "why": "\"20 upper-division units from the following, with at least 12 units from Art History\". The note adds \"ARTHI 136AA-ZZ, 137AA-ZZ, 142AA-ZZ\", which the list leaves out. It also names ARTHI 186AA-ZZ, and \"a maximum of 4 units from the approved ARTHI 186 courses can be applied to the minor\"."
     }
    }
   },

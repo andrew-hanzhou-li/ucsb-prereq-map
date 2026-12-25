@@ -1457,7 +1457,11 @@
        {
         "type": "any",
         "subject": "MAT",
-        "level": "upper"
+        "level": "upper",
+        "except": [
+         "MAT 135A",
+         "MAT 197TC"
+        ]
        },
        {
         "type": "any",
@@ -1636,6 +1640,26 @@
         "type": "any",
         "subject": "BIM",
         "level": "upper"
+       },
+       {
+        "type": "course",
+        "code": "ENG 100"
+       },
+       {
+        "type": "course",
+        "code": "ENG 190"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116A"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116B"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116C"
        }
       ],
       "label": "Technical Electives",
@@ -1682,10 +1706,45 @@
          "EMS 198",
          "EMS 199"
         ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "ENG 100"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "ENG 190"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116A"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116B"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116C"
+        ]
        }
       ]
      },
-     "why": "The page says 'Choose 8 units' across the Chemistry, Engineering, Mathematics, Physics, Statistics, Biological Sciences, Economics and Management lists; the file also requires CHE 002A-C, ENG 035, 045, all BIS, ECN and MGT courses listed. 'Any upper division engineering course not used in satisfaction of core degree requirements', with 'a maximum of 6 units' of courses numbered 190C, 192, 198 and 199: only the ENG and ECS courses counted."
+     "why": "The page says 'Choose 8 units' across the Chemistry, Engineering, Mathematics, Physics, Statistics, Biological Sciences, Economics and Management lists; the file also requires CHE 002A-C, ENG 035, 045, all BIS, ECN and MGT courses listed. 'Any upper division engineering course not used in satisfaction of core degree requirements', with 'a maximum of 6 units' of courses numbered 190C, 192, 198 and 199: only the ENG and ECS courses counted. 'Except MAT 135A, MAT 197TC', and five courses 'restricted to 1 unit of technical elective': the first two counted, and the five gave no unit at all."
     }
    ]
   },
@@ -23426,6 +23485,10 @@
       "items": [
        {
         "type": "course",
+        "code": "ENG 006"
+       },
+       {
+        "type": "course",
         "code": "MAT 022AL"
        },
        {
@@ -23433,9 +23496,10 @@
         "text": "Equivalent MATLAB knowledge."
        }
       ],
-      "label": "MATLAB (0-1 unit)"
+      "label": "MATLAB (0-1 unit)",
+      "may_share": true
      },
-     "why": "The page lists MAT 022AL with 'Equivalent MATLAB knowledge' as the other way, and notes students can learn it on their own or in ENG 006."
+     "why": "The page lists MAT 022AL with 'Equivalent MATLAB knowledge' as the other way, and notes students can learn it on their own or in ENG 006. 'Enroll in ENG 006, or in the 1 unit course MAT 022AL': ENG 006 counts here and, as one of its options, under Programming."
     },
     {
      "section": "Preparatory Subject Matter",
@@ -36766,7 +36830,8 @@
          "BIS 192",
          "BIS 197T",
          "BIS 198",
-         "BIS 199"
+         "BIS 199",
+         "BIS 101D"
         ]
        },
        {
@@ -36843,7 +36908,8 @@
          "NPB 192",
          "NPB 197T",
          "NPB 198",
-         "NPB 199"
+         "NPB 199",
+         "NPB 101D"
         ]
        },
        {
@@ -36854,7 +36920,10 @@
          "PLB 192",
          "PLB 197T",
          "PLB 198",
-         "PLB 199"
+         "PLB 199",
+         "PLB 111D",
+         "PLB 112D",
+         "PLB 113D"
         ]
        },
        {
@@ -37129,7 +37198,7 @@
        }
       ]
      },
-     "why": "The page says 'Choose at least three or more courses for a minimum of 11 units from the list of Approved Upper Division Restrictive Electives'; the lists are options, not required. 'Courses numbered 189, 190/190C, 192, 194H, and 199 in ABI, ANS, BIS ...' and sixteen listed courses are the approved seminar and research courses, 'up to three of the 11 units': most of them were missing, and the three units were only in words."
+     "why": "The page says 'Choose at least three or more courses for a minimum of 11 units from the list of Approved Upper Division Restrictive Electives'; the lists are options, not required. 'Courses numbered 189, 190/190C, 192, 194H, and 199 in ABI, ANS, BIS ...' and sixteen listed courses are the approved seminar and research courses, 'up to three of the 11 units': most of them were missing, and the three units were only in words. 'Discussion section courses noted with a \"D\" affiliated with letter graded courses do not fulfill restrictive elective units': five of them counted."
     }
    ],
    "remove": [
@@ -48274,7 +48343,8 @@
          "PHY 116B",
          "PHY 116C",
          "PHY 195",
-         "PHY 197T"
+         "PHY 197T",
+         "PHY 198"
         ]
        },
        {
@@ -48487,6 +48557,22 @@
         "type": "any",
         "subject": "BIM",
         "level": "upper"
+       },
+       {
+        "type": "course",
+        "code": "ENG 100"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116A"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116B"
+       },
+       {
+        "type": "course",
+        "code": "PHY 116C"
        }
       ],
       "label": "Technical Electives",
@@ -48534,10 +48620,38 @@
          "EMS 199",
          "ENG 198"
         ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "ENG 100"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116A"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116B"
+        ]
+       },
+       {
+        "most": 1,
+        "units": true,
+        "codes": [
+         "PHY 116C"
+        ]
        }
       ]
      },
-     "why": "The page says 'Choose 9 units' and that units in excess of 32 upper division elective units count toward Technical Electives, with a footnote allowing 'any upper division engineering course not used in satisfaction of core degree requirements'; the file counted no engineering courses at all. The other engineering subjects are listed too, and the maximum of 6 units of courses numbered 190C, 192, 198 and 199 is counted."
+     "why": "The page says 'Choose 9 units' and that units in excess of 32 upper division elective units count toward Technical Electives, with a footnote allowing 'any upper division engineering course not used in satisfaction of core degree requirements'; the file counted no engineering courses at all. The other engineering subjects are listed too, and the maximum of 6 units of courses numbered 190C, 192, 198 and 199 is counted. ENG 100 and PHY 116A-C are 'restricted to 1 unit of technical elective' (they gave none), and PHY 198 is excluded."
     }
    ],
    "remove": [
@@ -48637,8 +48751,18 @@
           "code": "EPS 131"
          },
          {
-          "type": "course",
-          "code": "EPS 160"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "EPS 160"
+           },
+           {
+            "type": "course",
+            "code": "GEL 160"
+           }
+          ]
          },
          {
           "type": "course",
@@ -53808,23 +53932,30 @@
         "code": "WFC 134L"
        },
        {
-        "type": "course",
-        "code": "PLB 116"
-       },
-       {
-        "type": "course",
-        "code": "PLB 119"
-       },
-       {
-        "type": "course",
-        "code": "PLB 102"
+        "type": "choose",
+        "count": 1,
+        "may_share": true,
+        "label": "A course that is the organismal lecture and lab at once",
+        "items": [
+         {
+          "type": "course",
+          "code": "PLB 116"
+         },
+         {
+          "type": "course",
+          "code": "PLB 119"
+         },
+         {
+          "type": "course",
+          "code": "PLB 102"
+         }
+        ]
        }
       ],
       "label": "Complete one lab associated with either the cross-cutting ecology or organismal biology course",
-      "notes": "PLB 116, PLB 119 and PLB 102 fulfill both the organismal lecture and lab requirements.",
-      "may_share": true
+      "notes": "PLB 116, PLB 119 and PLB 102 fulfill both the organismal lecture and lab requirements."
      },
-     "why": "The page says 'Complete one lab associated with either the cross-cutting ecology or organismal biology course' (0-4 units); the file requires every listed lab. PLB 102, PLB/PLS 116 and PLB/EVE 119: 'fulfills both the organismal lecture and lab requirements, simultaneously', and a lab was still asked for."
+     "why": "The page says 'Complete one lab associated with either the cross-cutting ecology or organismal biology course' (0-4 units); the file requires every listed lab. PLB 102, PLB/PLS 116 and PLB/EVE 119: 'fulfills both the organismal lecture and lab requirements, simultaneously', and a lab was still asked for. Only those three may count twice: 'Courses appearing in more than one section can only be used to fulfill one section' (ESP 151L is also a field methods course)."
     }
    ],
    "edits": [
@@ -53833,6 +53964,17 @@
      "label": "Honors Thesis",
      "optional": true,
      "why": "The page heads this group 'Honors Thesis; Optional' (ESM 194H, 0-3 units)."
+    },
+    {
+     "section": "Core Subject Matter",
+     "label": "Environmental Data Science",
+     "add": [
+      {
+       "type": "course",
+       "code": "LED 150"
+      }
+     ],
+     "why": "'ABT/LED 150': the course under its other number."
     }
    ]
   },
@@ -57290,6 +57432,10 @@
          {
           "type": "course",
           "code": "ABT 150"
+         },
+         {
+          "type": "course",
+          "code": "LED 150"
          }
         ]
        },
@@ -57347,7 +57493,7 @@
        }
       ]
      },
-     "why": "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161."
+     "why": "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161. 'or ABT/LED 150' beside LED 120: both numbers of the course count."
     }
    ],
    "edits": [
@@ -61279,6 +61425,33 @@
       ]
      },
      "why": "'Elective Courses | 9': the choice of PLS 120 or STA 100 stands inside the 9 units, and it was asked for on top."
+    },
+    {
+     "section": "Required Courses",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ABT 150"
+         },
+         {
+          "type": "course",
+          "code": "LED 150"
+         }
+        ]
+       },
+       {
+        "type": "course",
+        "code": "ESM 186"
+       }
+      ]
+     },
+     "why": "'ABT/LED 150': the course under its other number counts too."
     }
    ]
   }

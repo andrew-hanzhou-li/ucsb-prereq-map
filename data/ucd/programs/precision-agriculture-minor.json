@@ -18,9 +18,20 @@
     "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "ABT 150",
-      "status": "active"
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "ABT 150",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LED 150",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "course",
@@ -103,7 +114,8 @@
   }
  ],
  "overrides_applied": [
-  "'Elective Courses | 9': the choice of PLS 120 or STA 100 stands inside the 9 units, and it was asked for on top."
+  "'Elective Courses | 9': the choice of PLS 120 or STA 100 stands inside the 9 units, and it was asked for on top.",
+  "'ABT/LED 150': the course under its other number counts too."
  ],
  "courses": [
   {
@@ -123,6 +135,11 @@
   },
   {
    "code": "ESM 186",
+   "status": "active",
+   "section": "Required Courses"
+  },
+  {
+   "code": "LED 150",
    "status": "active",
    "section": "Required Courses"
   },

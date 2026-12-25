@@ -4198,6 +4198,7 @@ def check_plans(p):
     check_plans_links(page)
     check_plans_retired_taken(page)
     check_plans_unit_cap(page)
+    check_plans_slots_in_total(page)
     check_plans_exam_counts_once(page)
     check_plans_transcript_order(page)
     check_plans_one_of(page)
@@ -4499,6 +4500,28 @@ def check_plans_summer_courses(page):
     open_empty_plan(page, "ucsb", "computer-science-bs")
     got = page.evaluate(in_summer)
     check("plans: at UCSB, whose lists leave summer out, summer quarters are still used", got[0] > 0, got)
+
+
+def check_plans_slots_in_total(page):
+    """An elective slot kept in a list is also a place in a total that counts
+    the whole list ("at least 18 units in all"): Auto-fill kept a second one."""
+    open_empty_plan(page, "ucd", "biological-sciences-minor")
+    slots = "plan.electives.filter(e => !isGeSlot(e))"
+    got = page.evaluate("() => { autoFill(true); const own = %s; return [own.length, own.reduce((n, e) => n + slotUnits(e), 0), everyRequirementPlanned()]; }" % slots)
+    check("plans: Auto-fill keeps 5 places for a minor of 18 units (Davis Biological Sciences)", got == [5, 20, True], got)
+    got = page.evaluate("() => { plan.electives = %s.slice(0, 2); planChanged(); return listsInTotals(); }" % slots)
+    check("plans: ... and its total counts the places of the five lists", got == {"s0.5": ["s0.0", "s0.1", "s0.2", "s0.3", "s0.4"]}, got)
+    got = requirement_counts(page, ["s0.0", "s0.1", "s0.2", "s0.5"])
+    check("plans: ... two of them are 8 of its 18 units", got == ["3/3", "3/3", "0/3", "8/18"], got)
+    # The minor's courses may meet a requirement of the major, but 20 units may not.
+    open_empty_plan(page, "ucla", "environmental-science-bs")
+    got = page.evaluate("""() => { autoFill(true); const inMinor = coursesInRequirement(nodeForKey("s1.3.0"));
+      return [everyRequirementPlanned(), Object.keys(plan.placed).filter(c => inMinor.includes(c)).length + plan.electives.filter(e => e.key.startsWith("s1.3.0.")).length]; }""")
+    check("plans: ... and a minor of 7 courses with 20 units of its own gets 7 (UCLA Environmental Science)", got == [True, 7], got)
+    # "9 units of electives, or 48 units in all": a student takes one of the two ways.
+    open_empty_plan(page, "ucsb", "ecology-and-evolution-ba")
+    got = page.evaluate("listsInTotals()['s1.4.0.1']")
+    check("plans: ... but a place in one option is none in the other", "s1.3" in got and "s1.4.0.0" not in got, got)
 
 
 def check_plans_moved_by_hand(page):

@@ -524,8 +524,57 @@ function fillGroups(lists, first, kept) {
 }
 
 // A list's elective slots: each fills a place until its course is chosen.
+// (A total has the slots of the lists it counts too, listsInTotals.)
 function slotsOf(key) {
-  return (plan.electives || []).filter(e => slotKey(e) === key);
+  const counts = listsInTotals()[key] || [];
+  return (plan.electives || []).filter(e => slotKey(e) === key || counts.includes(slotKey(e)));
+}
+
+/*
+  "At least 18 units in all" counts the courses of the lists beside it. So a
+  slot kept in one of those lists is a place in the total as well, and
+  Auto-fill keeps no second one for it. { the total's place: the places of
+  the lists whose every course it counts }. One of the two is may_share, or a
+  course would count in only one of them.
+*/
+const totalsKnown = new WeakMap();      // (worked out once for the programs on screen)
+function listsInTotals() {
+  if (!graph || !graph.major) return {};
+  if (totalsKnown.has(graph.major)) return totalsKnown.get(graph.major);
+  const lists = [];
+  (function visit(nodes, share, options) {
+    for (const [key, node] of nodes) {
+      if (node.optional || !node.items) continue;
+      const shared = share || Boolean(node.may_share);
+      if (node.type === "choose" || node.type === "units") lists.push({ key: key, node: node, share: shared, options: options });
+      const isOneOf = node.type === "choose" && node.count === 1;
+      visit(node.items.map((item, i) => [key + "." + i, item]), shared, isOneOf ? options.concat(key) : options);
+    }
+  })(graph.major.sections.map((s, i) => ["s" + i, s.requirement]), false, []);
+  const isIn = (key, other) => key.startsWith(other + ".");
+  // (Two options of one "one of": a student takes only one of them.)
+  const step = (key, other) => key.split(".")[other.split(".").length];
+  const apart = (a, b) => a.options.some(key => isIn(b.key, key) && step(a.key, key) !== step(b.key, key));
+  const program = key => slotHome(key).program;
+  const totals = {}, taken = [];
+  for (const total of lists.filter(l => l.node.type === "units")) {
+    const beside = lists.filter(l => l !== total && (l.share || total.share) && !isIn(l.key, total.key) && !isIn(total.key, l.key) &&
+                                     !apart(total, l) && program(l.key) === program(total.key));
+    if (!beside.length) continue;
+    const codes = new Set(coursesInRequirement(total.node));
+    const inside = beside.filter(l => !l.node.open && !hasWords(l.node) && coursesInRequirement(l.node).every(code => codes.has(code)));
+    // (A course counts in one total that isn't shared itself, so its slot does too.)
+    const free = total.share ? inside : inside.filter(l => !taken.some(([list, other]) => list === l && !apart(other, total)));
+    if (!total.share) free.forEach(l => taken.push([l, total]));
+    if (free.length) totals[total.key] = free.map(l => l.key);
+  }
+  totalsKnown.set(graph.major, totals);
+  return totals;
+}
+
+// Whether a list has a rule in words among its options.
+function hasWords(node) {
+  return node.type === "text" || (node.items || []).some(hasWords);
 }
 
 /*

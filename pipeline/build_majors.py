@@ -94,6 +94,9 @@ class Converter:
         self.active = active_codes
         self.units = units or {}          # code -> fewest units it can be taken for
         self.overrides = overrides
+        # The rules whose list a hand fix makes a choice of (their old type no longer counts).
+        changes = [change["node"] for fix in overrides.values() for change in fix.get("change", {}).values() if "node" in change]
+        self.made_choices = {rule_id for node in changes for rule_id in lists_used(node)}
 
     # ------------------------------------------------------------- courses
     def course(self, ref):
@@ -226,7 +229,9 @@ class Converter:
             node["type"] = "choose"
             node["count"] = quarters
 
-        if node["type"] in ("choose", "units") and rule.get("subRules") is None:
+        # (A long list under "complete all of" is a choice only after its hand fix.)
+        if rule.get("subRules") is None and (node["type"] in ("choose", "units") or
+                                             node["type"] == "all" and rule.get("id") in self.made_choices):
             listed = {course.get("code") for course in walk(node)}
             node["items"] += [self.course(code) for code in self.lettered_topics(rule.get("notes")) if code not in listed]
 
@@ -513,6 +518,16 @@ class Converter:
 
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
                 "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+
+
+def lists_used(written):
+    """The ids of the catalog rules whose lists a hand-written node uses."""
+    if isinstance(written, list):
+        return [rule_id for part in written for rule_id in lists_used(part)]
+    if not isinstance(written, dict):
+        return []
+    named = [written["items_of"]] if "items_of" in written else written.get("courses_of", [])
+    return named + lists_used(written.get("items", []))
 
 
 def passes(code, test):

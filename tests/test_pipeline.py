@@ -240,6 +240,13 @@ def test_lists_without_a_number():
     node = c.rule(courses_rule("completedAnyOf", ["MUS 168B", "ECON 1"], id="topics", notes=topics))
     check("... and they join the rule's list, each once",
           sorted(codes(node)) == ["ECON 1", "MUS 101A", "MUS 101ML", "MUS 168B", "MUS 168CC"], node)
+    # "Complete all of" a long list: nobody has to take every topic, unless a hand fix makes a choice of the list.
+    every = courses_rule("completedAllOf", ["MUS 168B", "ECON 1"], id="topics", notes=topics)
+    check("... but not a list of required courses", codes(c.rule(every)) == ["MUS 168B", "ECON 1"], c.rule(every))
+    for items in ([{"items_of": "topics"}], [{"type": "choose", "count": 1, "items": [{"courses_of": ["other", "topics"]}]}]):
+        fixed = converter({"program": {"change": {"above": {"node": {"items": items}, "why": "The page"}}}})
+        fixed.active.update(c.active)
+        check("... unless a hand fix makes a choice of it", len(codes(fixed.rule(every))) == 5, fixed.rule(every))
 
 
 def test_changed_rules():

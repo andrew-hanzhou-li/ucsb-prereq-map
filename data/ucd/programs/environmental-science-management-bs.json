@@ -735,6 +735,11 @@
           "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "LED 150",
+        "status": "active"
        }
       ],
       "label": "Environmental Data Science"
@@ -1635,7 +1640,6 @@
           "count": 1,
           "label": "Complete one lab associated with either the cross-cutting ecology or organismal biology course",
           "notes": "PLB 116, PLB 119 and PLB 102 fulfill both the organismal lecture and lab requirements.",
-          "may_share": true,
           "items": [
            {
             "type": "course",
@@ -1683,19 +1687,27 @@
             "status": "active"
            },
            {
-            "type": "course",
-            "code": "PLB 116",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 119",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLB 102",
-            "status": "inactive"
+            "type": "choose",
+            "count": 1,
+            "may_share": true,
+            "label": "A course that is the organismal lecture and lab at once",
+            "items": [
+             {
+              "type": "course",
+              "code": "PLB 116",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PLB 119",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PLB 102",
+              "status": "inactive"
+             }
+            ]
            }
           ]
          }
@@ -3072,8 +3084,9 @@
   "Same: section B is a pool for the 'choose three' rule, not a list of all-required courses.",
   "The page subheader says 'Choose one cross-cutting ecology course' (3-5 units); the file requires every listed course.",
   "The page subheader says 'Choose one organismal biology course' (3-5 units); the file requires every listed course.",
-  "The page says 'Complete one lab associated with either the cross-cutting ecology or organismal biology course' (0-4 units); the file requires every listed lab. PLB 102, PLB/PLS 116 and PLB/EVE 119: 'fulfills both the organismal lecture and lab requirements, simultaneously', and a lab was still asked for.",
-  "The page heads this group 'Honors Thesis; Optional' (ESM 194H, 0-3 units)."
+  "The page says 'Complete one lab associated with either the cross-cutting ecology or organismal biology course' (0-4 units); the file requires every listed lab. PLB 102, PLB/PLS 116 and PLB/EVE 119: 'fulfills both the organismal lecture and lab requirements, simultaneously', and a lab was still asked for. Only those three may count twice: 'Courses appearing in more than one section can only be used to fulfill one section' (ESP 151L is also a field methods course).",
+  "The page heads this group 'Honors Thesis; Optional' (ESM 194H, 0-3 units).",
+  "'ABT/LED 150': the course under its other number."
  ],
  "courses": [
   {
@@ -3720,6 +3733,11 @@
    "code": "HYD 150",
    "status": "active",
    "section": "Track (choose one)"
+  },
+  {
+   "code": "LED 150",
+   "status": "active",
+   "section": "Core Subject Matter"
   },
   {
    "code": "MAT 016A",
