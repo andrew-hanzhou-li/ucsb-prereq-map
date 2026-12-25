@@ -22,7 +22,7 @@ State and working notes for the all-UC planner. Read this before any work on it.
 | Berkeley | live, semesters | final4 94/100 | 123 majors + 123 minors | 123/123 |
 | Davis | live 2026-12-04 (main `1b24190`) | final 92/100 exact, 95/100 course logic | 117 majors + 119 minors | 111/117 (6 short only by retired required courses) |
 | Santa Cruz | live 2026-12-04 (main `4544c36`) | final 91/100 exact, 93/100 course logic | 98 majors + 43 minors | 98/98 |
-| Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 164 majors + 77 minors | 143/162 (19 short only by retired or Summer-only required courses) |
+| Riverside | live 2026-12-04 | final 89/100 exact (frozen) | 164 majors + 77 minors | 143/162 on 2026-12-04 (19 short only by retired or Summer-only required courses); the two majors added 2026-12-24 complete |
 | Irvine | live 2026-12-04 (branch `uci`) | final 95/100 exact (frozen) | 148 majors + 82 minors | 148/148 (1 late: Computer Engineering's Fall-only chain) |
 | Merced | live 2026-12-05 | final 100/100 exact (frozen) | 146 majors + 35 minors | 140/146 (6 short only by codes the catalog lacks; 1 late) |
 

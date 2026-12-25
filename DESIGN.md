@@ -118,7 +118,7 @@ Memoization means each course is computed once, however many courses depend on i
 
 ### The map: steps, and arrows on demand
 
-Courses sit in numbered steps, with each course's prerequisites in an earlier step. Arrows appear only when you point at or click a course: red for what it needs, blue for what it unlocks. A hundred courses with every arrow drawn is unreadable, so this follows the department flowchart, which hides arrows until hover. Steps come from the prerequisites, so all 1,781 programs lay themselves out.
+Courses sit in numbered steps, with each course's prerequisites in an earlier step. Arrows appear only when you point at or click a course: red for what it needs, blue for what it unlocks. A hundred courses with every arrow drawn is unreadable, so this follows the department flowchart, which hides arrows until hover. Steps come from the prerequisites, so all 1,790 programs lay themselves out.
 
 An earlier version used the dagre layout library. The step layout replaced it.
 
