@@ -219,7 +219,9 @@ def test_built_lists():
 
 def test_not_shared():
     """A course of these sections counts for nothing else (the pages say so),
-    although a DC or exit course may elsewhere."""
+    although a DC or exit course may elsewhere. Only a group that the hand fix
+    itself marks may still share: the Global Musics portfolio course can't
+    count with the modules, but it can with the electives."""
     with open(os.path.join("data", "ucsc", "section_choices.json"), encoding="utf-8") as f:
         programs = json.load(f)["programs"]
 
@@ -234,7 +236,8 @@ def test_not_shared():
             sections = {s["name"]: s["requirement"] for s in json.load(f)["sections"]}
         named = spec["not_shared"].get("sections", list(sections))
         missing += [(stem, name) for name in named if name not in sections]
-        shared += [(stem, name) for name in named if name in sections and shared_groups(sections[name])]
+        by_hand = {fix["section"]: shared_groups(fix["node"]) for fix in spec.get("replace") or []}
+        shared += [(stem, name) for name in named if name in sections and shared_groups(sections[name]) > by_hand.get(name, 0)]
     check("a section that may not share doesn't", not shared, shared)
     check("... and each one named is on the page", not missing, missing)
 
