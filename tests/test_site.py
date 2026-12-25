@@ -3278,6 +3278,8 @@ def check_yourself(p):
           "Every requirement" not in message and "can't count the requirements of History" in message and "Read them" in message and
           "In History (minor) it can't count anything." in area.inner_text(), [message, area.inner_text()[:300]])
     open_page(page, "#ucb/plan/public-health-ba")
+    # (No program has such a list any more, so its 6 units are taken out here.)
+    page.evaluate("graph.major.sections.find(s => s.name === 'Electives').requirement.items[1].units = null; planChanged()")
     check("check yourself: a list without a number of units says so", page.evaluate(
         "document.querySelector('.plan-reqs').textContent.includes('Stepwise has no number of units for this list') && !document.querySelector('.plan-reqs').textContent.includes('null')"))
     check("check yourself: no JavaScript errors", not page.errors, page.errors)
