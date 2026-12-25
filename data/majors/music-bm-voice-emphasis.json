@@ -321,69 +321,167 @@
      },
      {
       "type": "choose",
-      "count": 3,
       "items": [
        {
-        "type": "course",
-        "code": "MUS A 132",
-        "status": "inactive"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Chamber Choir",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 136",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 136",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Concert Choir",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 137",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 137",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Singing Gauchos",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 137M",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 137M",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Or three from the whole list",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 132",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 137M",
+          "status": "active"
+         }
+        ]
        }
       ],
       "catalog_rule_id": "ioKxGGT4",
-      "label": "D."
+      "label": "D.",
+      "count": 1
      },
      {
       "type": "choose",
-      "count": 3,
       "items": [
        {
-        "type": "course",
-        "code": "MUS A 132",
-        "status": "inactive"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Opera Workshop",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 138",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 136",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Chamber Choir",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 136",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 137",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Concert Choir",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 137",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 137M",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Three quarters of the Singing Gauchos",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 137M",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 138",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 138P",
-        "status": "inactive"
+        "type": "choose",
+        "count": 3,
+        "label": "Or three from the whole list",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 132",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 137M",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 138",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 138P",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "catalog_rule_id": "bTCpHMXe",
-      "label": "E."
+      "label": "E.",
+      "count": 1
      },
      {
       "type": "choose",
@@ -1015,6 +1113,10 @@
     "notes": "- Up to 8 units of upper-division electives (Area J) may be taken in music courses at the College of Creative Studies.\n- All auditions, including recital auditions, must be reviewed by the Voice Committee and approved by at least two members of the committee. Junior and senior recitals may not be given until the appropriate recital audition had been approved.\n- All students enrolled in applied vocal instruction are required to elect a choir (MUS A36 /A136, A37 /137, A37M/A137M or A132) if their participation is needed."
    }
   }
+ ],
+ "overrides_applied": [
+  "\"All students enrolled in applied vocal instruction are required to elect a choir\". So \"at least 3 of the following\" choirs are three quarters, and one choir may be taken again. Areas D and E together ask for six quarters, and only four of their courses are taught now.",
+  "The same for area E, whose list has the Opera Workshop too."
  ],
  "courses": [
   {

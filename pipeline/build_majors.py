@@ -226,6 +226,10 @@ class Converter:
             node["type"] = "choose"
             node["count"] = quarters
 
+        if node["type"] in ("choose", "units") and rule.get("subRules") is None:
+            listed = {course.get("code") for course in walk(node)}
+            node["items"] += [self.course(code) for code in self.lettered_topics(rule.get("notes")) if code not in listed]
+
         rule_id = rule.get("id")
         if rule_id:
             node["catalog_rule_id"] = rule_id
@@ -234,6 +238,21 @@ class Converter:
             if text:
                 node[key] = text
         return node
+
+    def lettered_topics(self, notes):
+        """The current courses of each note line that only names a topics series:
+        "- ENGL 101AA-ZZ" is every lettered ENGL 101 (101ML, 101S), and
+        "- HIST 168B-ZZ" each from 168B on. The catalog's list leaves them out."""
+        codes = []
+        for line in clean_text(notes).split("\n"):
+            series = re.match(r"(?:- )?([A-Z][A-Z &]*?) ?(\d+)([A-Z]{1,2})-ZZ(?: \([Mm]ax of \d+ units\))?$", line)
+            if not series:
+                continue
+            subject, number, first = series.groups()
+            letters = re.compile(re.escape(subject + " " + number) + "([A-Z]{1,2})$")
+            found = [(letters.match(code), code) for code in sorted(self.active, key=sort_key)]
+            codes += [code for match, code in found if match and match.group(1) >= first[:1]]
+        return codes
 
     def list_rule(self, items, rule):
         """A catalog list under "complete all of" ("Upper Division Music - All",

@@ -133,50 +133,74 @@
      },
      {
       "type": "choose",
-      "count": 3,
       "items": [
        {
-        "type": "course",
-        "code": "MUS A 40",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Brass Repertoire for three quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 45",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 45BR",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 43",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 44",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 45",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 45BR",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 45H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 46",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 49",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Or three ensembles from the whole list",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 40",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 43",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 44",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 45",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 45BR",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 45H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 46",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 49",
+          "status": "active"
+         }
+        ]
        }
       ],
-      "catalog_rule_id": "KJdegBoB"
+      "catalog_rule_id": "KJdegBoB",
+      "count": 1
      },
      {
       "type": "choose",
@@ -292,51 +316,75 @@
      },
      {
       "type": "choose",
-      "count": 6,
       "items": [
        {
-        "type": "course",
-        "code": "MUS A 140",
-        "status": "active"
+        "type": "choose",
+        "count": 6,
+        "label": "Brass Repertoire for six quarters",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 145BR",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "MUS A 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 145",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 145BR",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 145H",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 146",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 149",
-        "status": "active"
+        "type": "choose",
+        "count": 6,
+        "label": "Or six ensembles from the whole list",
+        "items": [
+         {
+          "type": "course",
+          "code": "MUS A 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 145",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 145BR",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 145H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 146",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "MUS A 149",
+          "status": "active"
+         }
+        ]
        }
       ],
       "catalog_rule_id": "X4HBoJQk",
-      "label": "D."
+      "label": "D.",
+      "count": 1
      },
      {
       "type": "all",
@@ -1064,6 +1112,10 @@
     "notes": "- Up to 8 units of upper-division elective (Area G) may be taken in music courses at the College of Creative Studies.\n- All auditions, including recital auditions, must be reviewed by the Woodwinds/Brass/Percussion Committee and approved by at least two members of the committee. Junior and senior recitals may not be given until the appropriate recital audition has been approved.\n- All students enrolled in applied instruction are required to elect Chamber Orchestra (MUS A42/A142), or Wind Ensemble (MUS A34/A134) if their participation is needed. Students may take both courses simultaneously.\n- All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence, for 1-4 units."
    }
   }
+ ],
+ "overrides_applied": [
+  "\"All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence\". So the catalog's \"at least 3 of the following\" ensembles are three quarters, and one ensemble may be taken again. Two ways: the brass courses again and again, or three from the whole list.",
+  "The same for the upper-division ensembles: six quarters, not six different ensembles."
  ],
  "courses": [
   {

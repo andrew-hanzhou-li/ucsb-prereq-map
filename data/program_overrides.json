@@ -1119,6 +1119,7 @@
        {
         "type": "all",
         "label": "Area A: Social Sciences",
+        "notes": "Global Studies courses count by petition only, with these instructors: GLOBL 111 Brysk; 120 and 124 Thaler; 130 and 132 Cerpa Vielma; 162 Amar; 173 Barandiaran.",
         "items": [
          {"label": "16 units from this area", "type": "units", "units": 16, "items": [{"courses_of": ["d9fig1sg"]}]},
          {
@@ -1150,6 +1151,7 @@
           "type": "choose",
           "count": 1,
           "label": "One course from Area A: Social Sciences",
+          "notes": "Global Studies courses count by petition only, with these instructors: GLOBL 111 Brysk; 120 and 124 Thaler; 130 and 132 Cerpa Vielma; 162 Amar; 173 Barandiaran.",
           "items": [{"courses_of": ["d9fig1sg"]}]
          },
          {
@@ -1175,6 +1177,7 @@
           "type": "choose",
           "count": 1,
           "label": "One course from Area A: Social Sciences",
+          "notes": "Global Studies courses count by petition only, with these instructors: GLOBL 111 Brysk; 120 and 124 Thaler; 130 and 132 Cerpa Vielma; 162 Amar; 173 Barandiaran.",
           "items": [{"courses_of": ["d9fig1sg"]}]
          },
          {
@@ -1215,7 +1218,7 @@
          {"least": 1, "codes": [{"courses_of": ["HniHiPv5"]}]}
         ]
        },
-       {"type": "choose", "count": 1, "label": "Area A: SOCIAL SCIENCES", "items": [{"courses_of": ["RAqyl3PI"]}]},
+       {"type": "choose", "count": 1, "label": "Area A: SOCIAL SCIENCES", "notes": "Global Studies courses count by petition only, with these instructors: GLOBL 111 Brysk; 120 and 124 Thaler; 130 and 132 Cerpa Vielma; 162 Amar; 173 Barandiaran.", "items": [{"courses_of": ["RAqyl3PI"]}]},
        {"rule": "lSwyfPzh"},
        {"rule": "HniHiPv5"}
       ]
@@ -1543,6 +1546,23 @@
      },
      "note": "The catalog: electives to bring the total to 48 units. 9 units of electives are always enough, and the second list counts all your upper-division courses together, also more courses of areas A to D.",
      "why": "\"Additional UD courses offered in EEMB, or from Areas B-D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 9 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The 9 units leave out the courses of areas A to D, so that they stay free for their area; more of them count in the 48 units. The other areas' lists it names are added to the list."
+    },
+    "sg110ZTh": {
+     "node": {
+      "type": "all",
+      "items": [
+       {"items_of": "sg110ZTh"},
+       {
+        "label": "At least 32 of the 48 units in EEMB courses",
+        "may_share": true,
+        "type": "units",
+        "units": 32,
+        "items": [{"numbered": "EEMB 100-199"}, "EEMB W 146"],
+        "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
+       }
+      ]
+     },
+     "why": "\"Finally, a minimum of 32 units must be completed through courses within the EEMB Department\". The catalog has it only in words, under the electives."
     }
    }
   },
@@ -1791,6 +1811,7 @@
       "items": [{"courses_of": ["zPkw6HFc", "WxdiJT8i"]}],
       "limits": [{"least": 3, "codes": [{"courses_of": ["zPkw6HFc"]}]}]
      },
+     "note": "The courses must come from at least 3 different departments. ENGL 165EM, ENGL 197 and the ENGL 192 topics count by petition only. The catalog lists Area B (ANTH, CH ST, ENV S, GEOG and SOC courses) as a group of its own, so ask the minor's advisor if you plan no course from it.",
      "why": "\"20 UD units from the following courses, taken from at least 3 different departments, and at least 3 courses taken from Area A (Humanities courses)\". The catalog stores three courses from Area A and one from Area B: 16 units. The three departments can't be checked here."
     }
    }
@@ -2554,6 +2575,10 @@
     "pvz3jg7i": {
      "node": {"type": "choose", "count": 1},
      "why": "\"1 class from Statistical Analysis\". The catalog stores all three as required, which would also break its total of 44-48 units."
+    },
+    "Jv767zHD": {
+     "node": {"type": "choose", "count": 3, "items": [{"courses_of": ["Jv767zHD"]}]},
+     "why": "\"3 classes from Geographical Techniques\", and \"Geography 115A-B-C or 176A-B-C are recommended sequences\". The catalog stores each sequence as one entry; it is three classes, as in the Physical Geography BS, whose list names each course alone."
     }
    }
   },
@@ -2620,6 +2645,86 @@
      "node": {"type": "units", "units": 12},
      "note": "The catalog: electives to bring the total to 71 units. The rest of this section comes to at least 59 units, so this list needs 12, or 6 if you take MUS 108 for 3 units each time.",
      "why": "\"Any pre-approved UC courses to bring the total UD units for the major to at least 71\". The catalog stores 2 units. Areas A to E come to at least 59 units: 12 + 24 (MUS 174, no longer in the course list, counted as 4) + 2 + 8 + 13 (six quarters of MUS 108 at 2 units, and MUS A 140B)."
+    }
+   }
+  },
+  "BMMUSICTROMBONE": {
+   "change": {
+    "iT648q4r": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Brass Repertoire for three quarters", "items": ["MUS A 45", "MUS A 45BR"]}, {"type": "choose", "count": 3, "label": "Or three ensembles from the whole list", "items": [{"items_of": "iT648q4r"}]}]},
+     "why": "\"All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence\". So the catalog's \"at least 3 of the following\" ensembles are three quarters, and one ensemble may be taken again. Two ways: the brass courses again and again, or three from the whole list."
+    },
+    "FfISdhdQ": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 6, "label": "Brass Repertoire for six quarters", "items": ["MUS A 145", "MUS A 145BR"]}, {"type": "choose", "count": 6, "label": "Or six ensembles from the whole list", "items": [{"items_of": "FfISdhdQ"}]}]},
+     "why": "The same for the upper-division ensembles: six quarters, not six different ensembles."
+    }
+   }
+  },
+  "BMMUSICTRUMPET": {
+   "change": {
+    "d0GHDxNM": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Brass Repertoire for three quarters", "items": ["MUS A 45", "MUS A 45BR"]}, {"type": "choose", "count": 3, "label": "Or three ensembles from the whole list", "items": [{"items_of": "d0GHDxNM"}]}]},
+     "why": "\"All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence\". So the catalog's \"at least 3 of the following\" ensembles are three quarters, and one ensemble may be taken again. Two ways: the brass courses again and again, or three from the whole list."
+    },
+    "LSgZHhfa": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 6, "label": "Brass Repertoire for six quarters", "items": ["MUS A 145", "MUS A 145BR"]}, {"type": "choose", "count": 6, "label": "Or six ensembles from the whole list", "items": [{"items_of": "LSgZHhfa"}]}]},
+     "why": "The same for the upper-division ensembles: six quarters, not six different ensembles."
+    }
+   }
+  },
+  "BMMUSICTUBA": {
+   "change": {
+    "KJdegBoB": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Brass Repertoire for three quarters", "items": ["MUS A 45", "MUS A 45BR"]}, {"type": "choose", "count": 3, "label": "Or three ensembles from the whole list", "items": [{"items_of": "KJdegBoB"}]}]},
+     "why": "\"All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence\". So the catalog's \"at least 3 of the following\" ensembles are three quarters, and one ensemble may be taken again. Two ways: the brass courses again and again, or three from the whole list."
+    },
+    "X4HBoJQk": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 6, "label": "Brass Repertoire for six quarters", "items": ["MUS A 145", "MUS A 145BR"]}, {"type": "choose", "count": 6, "label": "Or six ensembles from the whole list", "items": [{"items_of": "X4HBoJQk"}]}]},
+     "why": "The same for the upper-division ensembles: six quarters, not six different ensembles."
+    }
+   }
+  },
+  "BMMUSICFRHORN": {
+   "change": {
+    "wDQZY4X8": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Brass Repertoire for three quarters", "items": ["MUS A 45", "MUS A 45BR"]}, {"type": "choose", "count": 3, "label": "Or three ensembles from the whole list", "items": [{"items_of": "wDQZY4X8"}]}]},
+     "why": "\"All brass majors are required to elect Brass Repertoire (MUS A45/A145) every quarter in residence\". So the catalog's \"at least 3 of the following\" ensembles are three quarters, and one ensemble may be taken again. Two ways: the brass courses again and again, or three from the whole list."
+    },
+    "LO89NcdX": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 6, "label": "Brass Repertoire for six quarters", "items": ["MUS A 145", "MUS A 145BR"]}, {"type": "choose", "count": 6, "label": "Or six ensembles from the whole list", "items": [{"items_of": "LO89NcdX"}]}]},
+     "why": "The same for the upper-division ensembles: six quarters, not six different ensembles."
+    }
+   }
+  },
+  "BMMUSICVOICE": {
+   "change": {
+    "ioKxGGT4": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Three quarters of the Chamber Choir", "items": ["MUS A 136"]}, {"type": "choose", "count": 3, "label": "Three quarters of the Concert Choir", "items": ["MUS A 137"]}, {"type": "choose", "count": 3, "label": "Three quarters of the Singing Gauchos", "items": ["MUS A 137M"]}, {"type": "choose", "count": 3, "label": "Or three from the whole list", "items": [{"items_of": "ioKxGGT4"}]}]},
+     "why": "\"All students enrolled in applied vocal instruction are required to elect a choir\". So \"at least 3 of the following\" choirs are three quarters, and one choir may be taken again. Areas D and E together ask for six quarters, and only four of their courses are taught now."
+    },
+    "bTCpHMXe": {
+     "node": {"type": "choose", "count": 1, "items": [{"type": "choose", "count": 3, "label": "Three quarters of the Opera Workshop", "items": ["MUS A 138"]}, {"type": "choose", "count": 3, "label": "Three quarters of the Chamber Choir", "items": ["MUS A 136"]}, {"type": "choose", "count": 3, "label": "Three quarters of the Concert Choir", "items": ["MUS A 137"]}, {"type": "choose", "count": 3, "label": "Three quarters of the Singing Gauchos", "items": ["MUS A 137M"]}, {"type": "choose", "count": 3, "label": "Or three from the whole list", "items": [{"items_of": "bTCpHMXe"}]}]},
+     "why": "The same for area E, whose list has the Opera Workshop too."
+    }
+   }
+  },
+  "BACHAST": {
+   "change": {
+    "Q6Mt0MR4": {
+     "node": {"type": "units", "units": 8, "items": [{"courses_of": ["Q6Mt0MR4"]}]},
+     "why": "The catalog stores CH ST 168A, 168B, 168E, 168EH, 168GQ and 168I as one series to take whole, though some are retired and the area asks for 8 units. Each is a course of its own here, as in the electives."
+    },
+    "LqJaLLRb": {
+     "node": {"type": "units", "units": 8, "items": [{"courses_of": ["LqJaLLRb"]}]},
+     "why": "The same for CH ST 162A, 162B, 162C, 162D and 162L."
+    }
+   }
+  },
+  "BSEARTHGEOL": {
+   "change": {
+    "h6uKiRO5": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"Physics Course Options\". The catalog stores PHYS 6A-C with laboratories and one of the other two series as both required. The three other Earth Science emphases ask for one series."
     }
    }
   }
