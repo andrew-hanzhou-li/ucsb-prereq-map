@@ -60,7 +60,8 @@ function placeSteps(columns) {
       const alone = wanted === null && !followers[code];
       const top = Math.max(0, ...together[code].map(from => places[from] ? places[from].row + 1 : 0));
       let best = null;
-      for (let row = top; row < Math.max(rows, top + 1); row++) {
+      // (With no free place below what the course needs, the step gets one more line.)
+      for (let row = top; row < Math.max(rows, top + 1) || !best; row++) {
         for (let column = 0; column < columns; column++) {
           if (full.has(row + "," + column)) continue;
           // With no course to sit under, fill the step from its top left.

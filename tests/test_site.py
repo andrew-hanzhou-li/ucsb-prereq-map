@@ -5896,6 +5896,17 @@ def check_look(p):
     check("look phone: a tap shows that course's lines", phone.locator(".arrow").count() > 3)
     check("look phone: no JavaScript errors", not phone.errors, phone.errors)
     phone.close()
+
+    # At this width a step of this program has no free place below the course
+    # that another one needs. It gets one more line.
+    full = new_page(browser, viewport={"width": 1280, "height": 800})
+    open_page(full, "#ucr/mathematics-b-s-applied-mathematics-chemistry-option")
+    full.wait_for_timeout(400)
+    places = full.evaluate("""() => [...document.querySelectorAll('.step-row')].map(row =>
+        [...row.querySelectorAll('.grid > *')].map(box => box.style.gridRow + '/' + box.style.gridColumn))""")
+    check("look: a step with no free place gets one more line, and each course its own place",
+          not full.errors and places and all(len(set(step)) == len(step) and "/" not in step for step in places), [full.errors, places])
+    full.close()
     browser.close()
 
 
