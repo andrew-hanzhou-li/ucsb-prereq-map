@@ -319,6 +319,12 @@
       ]
      ],
      "why": "Catalog: 'Students must complete two courses in one language'."
+    },
+    {
+     "section": "Concentration (choose one)",
+     "course": "SCANDIN 149",
+     "times": 2,
+     "why": "'Students must complete SCANDIN 149 twice to satisfy this requirement.'"
     }
    ]
   },
@@ -2320,6 +2326,23 @@
       }
      ],
      "why": "Catalog: 'Any MELC 100-196 level course'."
+    },
+    {
+     "section": "Middle Eastern Languages and Literature: Hebrew",
+     "new": "Lower Division: Introduction to the Middle East",
+     "position": 1,
+     "all": true,
+     "add": [
+      {
+       "type": "course",
+       "code": "MELC 10"
+      },
+      {
+       "type": "course",
+       "code": "MELC 11"
+      }
+     ],
+     "why": "'MELC 10 (Middle Eastern Worlds: Ancient Egypt and Mesopotamia) and MELC 11 (The Modern Middle Eastern Worlds) are required courses for the major.' The other four paths list them; the record of the Hebrew path doesn't."
     }
    ]
   },
@@ -2460,6 +2483,18 @@
       }
      ],
      "why": "ESPM C130 and GEOG C136 are one cross-listed course, joined by 'and'; either code counts, so GEOG C136 stays as its own option."
+    },
+    {
+     "section": "Upper Division Electives by Concentration",
+     "new": "Additional elective (any concentration's list)",
+     "count": 1,
+     "add_from": [
+      "Biological Sciences Concentration",
+      "Physical Sciences Concentration",
+      "Social Sciences Concentration"
+     ],
+     "note": "Courses on the department's Environmental Sciences Electives List count too.",
+     "why": "Section notes: 'In addition to the concentration elective, all students take an additional elective from any area of concentration from the list below'. The record has no rule for it."
     }
    ]
   },
@@ -3924,6 +3959,20 @@
      ],
      "notes": "Catalog: Option 1 = independent study plus one lab; Option 2 = two lab courses (students complete two upper division lab courses either way)."
     }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Laboratory",
+     "label": "Laboratory (Option 1)",
+     "may_share": true,
+     "why": "'These courses are selected from the Upper Division Biological Sciences Core (Area A or Area B) or Area of Concentration requirements.' A laboratory course that counts there counts here too."
+    },
+    {
+     "section": "Upper Division Laboratory",
+     "label": "Laboratory (Option 2)",
+     "may_share": true,
+     "why": "'These courses are selected from the Upper Division Biological Sciences Core (Area A or Area B) or Area of Concentration requirements.' A laboratory course that counts there counts here too."
+    }
    ]
   },
   "rhetoric-ba": {
@@ -4013,6 +4062,76 @@
      "label": "Empirical Theory & Quantitative Methods: Lower Division",
      "may_share": true,
      "why": "POLSCI 3/W3 is also Methods Option 1 and the Distribution Empirical course; the same course counts in each."
+    },
+    {
+     "section": "Distribution",
+     "label": "American Politics",
+     "may_share": true,
+     "why": "Catalog narrative: 'Subfield distribution requirements can be completed with lower division OR upper division courses' and the specialization leaves only 'any remaining subfield distribution requirements'. A prerequisite or a specialization course counts here too."
+    },
+    {
+     "section": "Distribution",
+     "label": "Comparative Politics",
+     "may_share": true,
+     "why": "Catalog narrative: 'Subfield distribution requirements can be completed with lower division OR upper division courses' and the specialization leaves only 'any remaining subfield distribution requirements'. A prerequisite or a specialization course counts here too."
+    },
+    {
+     "section": "Distribution",
+     "label": "Political Theory",
+     "may_share": true,
+     "why": "Catalog narrative: 'Subfield distribution requirements can be completed with lower division OR upper division courses' and the specialization leaves only 'any remaining subfield distribution requirements'. A prerequisite or a specialization course counts here too."
+    },
+    {
+     "section": "Distribution",
+     "label": "International Relations",
+     "may_share": true,
+     "why": "Catalog narrative: 'Subfield distribution requirements can be completed with lower division OR upper division courses' and the specialization leaves only 'any remaining subfield distribution requirements'. A prerequisite or a specialization course counts here too."
+    },
+    {
+     "section": "Specialization",
+     "label": "American Politics: Lower Division",
+     "may_share": true,
+     "why": "The lower-division course of the specialization is one of the prerequisites (POLSCI 1, 2, 4, 5). The same course counts in both."
+    },
+    {
+     "section": "Specialization",
+     "label": "Comparative Politics: Lower Division",
+     "may_share": true,
+     "why": "The lower-division course of the specialization is one of the prerequisites (POLSCI 1, 2, 4, 5). The same course counts in both."
+    },
+    {
+     "section": "Specialization",
+     "label": "Political Theory: Lower Division",
+     "may_share": true,
+     "why": "The lower-division course of the specialization is one of the prerequisites (POLSCI 1, 2, 4, 5). The same course counts in both."
+    },
+    {
+     "section": "Specialization",
+     "label": "International Relations Lower Division",
+     "may_share": true,
+     "why": "The lower-division course of the specialization is one of the prerequisites (POLSCI 1, 2, 4, 5). The same course counts in both."
+    },
+    {
+     "section": "Distribution",
+     "label": "Political Theory",
+     "add": [
+      {
+       "type": "course",
+       "code": "POLSCI 4"
+      }
+     ],
+     "why": "'Subfield distribution requirements can be completed with lower division OR upper division courses.' The record's list has only the upper-division ones; POLSCI 4 is this subfield's lower-division course."
+    },
+    {
+     "section": "Distribution",
+     "label": "International Relations",
+     "add": [
+      {
+       "type": "course",
+       "code": "POLSCI 5"
+      }
+     ],
+     "why": "'Subfield distribution requirements can be completed with lower division OR upper division courses.' The record's list has only the upper-division ones; POLSCI 5 is this subfield's lower-division course."
     }
    ]
   },
@@ -4100,6 +4219,21 @@
       "Space Technologies",
       "Air Transportation/Aviation"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Business",
+     "label": "M.E.T. Special Topics",
+     "all": true,
+     "add": [
+      {
+       "type": "course",
+       "code": "UGBA 196"
+      }
+     ],
+     "note": "Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+     "why": "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
     }
    ]
   },
@@ -5288,6 +5422,21 @@
       "Natural Science: Option 7"
      ]
     }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Business",
+     "label": "M.E.T. Special Topics",
+     "all": true,
+     "add": [
+      {
+       "type": "course",
+       "code": "UGBA 196"
+      }
+     ],
+     "note": "Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+     "why": "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
+    }
    ]
   },
   "electrical-and-computer-engineering-bs": {
@@ -5897,6 +6046,19 @@
       }
      ],
      "why": "Catalog notes: the 7 series, or the 5 series, or 7A plus 5B and 5BL; 'Completion of Physics 5A and Physics 7B will not fulfill the physics requirement.' One of three groups."
+    },
+    {
+     "section": "Upper Division Business",
+     "label": "M.E.T. Special Topics",
+     "all": true,
+     "add": [
+      {
+       "type": "course",
+       "code": "UGBA 196"
+      }
+     ],
+     "note": "Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+     "why": "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
     }
    ]
   },
@@ -6384,20 +6546,6 @@
   },
   "statistics-ba": {
    "edits": [
-    {
-     "section": "Upper Division Requirements",
-     "label": "Core: Concepts in Computing with Data",
-     "drop": [
-      "DATA C100"
-     ],
-     "add": [
-      {
-       "type": "course",
-       "code": "DATA C100"
-      }
-     ],
-     "why": "Catalog item lists DATA C100 and STAT 33B as alternatives ('or'), not both required."
-    },
     {
      "section": "Cluster Courses",
      "label": "Approved Cluster Courses",
@@ -7120,6 +7268,40 @@
       }
      ],
      "why": "The Core rule's note on the catalog page reads 'Any BUDDSTD 100-196 level course'."
+    },
+    {
+     "section": "Upper Division Requirements",
+     "label": "Electives",
+     "count": 2,
+     "add": [
+      {
+       "type": "any",
+       "subject": "BUDDSTD",
+       "level": "upper",
+       "except": [
+        "BUDDSTD 197",
+        "BUDDSTD 198",
+        "BUDDSTD 199"
+       ]
+      },
+      {
+       "type": "course",
+       "code": "HISTART 134A"
+      },
+      {
+       "type": "course",
+       "code": "HISTART 134B"
+      },
+      {
+       "type": "course",
+       "code": "HISTART 134C"
+      },
+      {
+       "type": "text",
+       "text": "Or any course related to Buddhist Studies in Chinese, East Asian Languages, Japanese, Mongolian, South Asian or Southeast Asian Studies, or Tibetan. Ask an advisor."
+      }
+     ],
+     "why": "The record has this rule only in words. Its notes: 'Complete at least 2 of: Any BUDDSTD 100-196 level course; Any course related to Buddhist Studies in the subjects of CHINESE, EALANG, JAPAN, MONGOLN, SASIAN, SSEASN, or TIBETAN; HISTART 134A; HISTART 134B; HISTART 134C'."
     }
    ]
   },
@@ -8402,6 +8584,12 @@
       }
      ],
      "why": "The 18-unit list must also accept the Nutrition and Research/Lab courses, which the catalog says count toward it; they were missing from the list."
+    },
+    {
+     "section": "Preparatory Subject Matter",
+     "label": "Physiology",
+     "count": 1,
+     "why": "'INTEGBI 132 and 132L can satisfy this requirement'. The record asks for two of three pairs of a lecture and its lab, but its words say that one pair is enough: the 2 counts the two courses."
     }
    ]
   },
@@ -8782,6 +8970,33 @@
       "United States",
       "Comparative"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Students must complete five upper division courses",
+     "count": 5,
+     "may_share": true,
+     "add_from": [
+      "Africa",
+      "Asia",
+      "Europe",
+      "Latin America",
+      "Near & Middle East",
+      "United States",
+      "Comparative"
+     ],
+     "add": [
+      {
+       "type": "range",
+       "subject": "HISTORY",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "note": "Five upper-division courses in all. The two field courses count among them.",
+     "why": "'Students must complete five upper division courses and must take one course from two separate fields.' The record has the sentence only as a heading, so two courses finished the minor."
     }
    ]
   },
@@ -9331,6 +9546,447 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  "history-of-art-minor": {
+   "edits": [
+    {
+     "section": "Minor Requirements",
+     "item": 0,
+     "count": 5,
+     "why": "'Students minoring in the History of Art will take at least five courses (upper division lecture or seminar)'. Three is only the number that must be taken in the department at Berkeley, which the note says."
+    }
+   ]
+  },
+  "human-rights-interdisciplinary-minor": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Internship or Elective",
+     "add_from": [
+      "Electives"
+     ],
+     "why": "'Students can choose the GLOBAL 197 internship or an additional course from the Electives list above.' The record lists only the internship."
+    }
+   ]
+  },
+  "music-minor": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "A minimum of 5 upper division courses",
+     "count": 5,
+     "may_share": true,
+     "add": [
+      {
+       "type": "range",
+       "subject": "MUSIC",
+       "from": 100,
+       "to": 196
+      }
+     ],
+     "note": "Five upper-division courses in all, the ensembles included. A maximum of 2 transfer credit courses is allowed.",
+     "why": "'A minimum of 5 upper division courses from the lists below is required.' The record has the sentence only as a heading, so two ensembles finished the minor."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Non-Performance Ensemble",
+     "count": 1,
+     "add": [
+      {
+       "type": "range",
+       "subject": "MUSIC",
+       "from": 100,
+       "to": 196,
+       "except": [
+        "MUSIC 116",
+        "MUSIC 140",
+        "MUSIC 141",
+        "MUSIC 141A",
+        "MUSIC 142",
+        "MUSIC 143",
+        "MUSIC 144",
+        "MUSIC 145",
+        "MUSIC 146B",
+        "MUSIC 147",
+        "MUSIC 147A",
+        "MUSIC 148",
+        "MUSIC 165"
+       ]
+      }
+     ],
+     "why": "'Students must take at least 1 non-performance ensemble course' and 'Any MUSIC 100-196 level course'. The record has the rule only in words."
+    }
+   ]
+  },
+  "public-health-ba": {
+   "edits": [
+    {
+     "section": "Electives",
+     "label": "Upper Division Electives",
+     "add": [
+      {
+       "type": "course",
+       "code": "PBHLTH 101"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH C102"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 108"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 110A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 115"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 116"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 124"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 126"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 130"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 132"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155B"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155C"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155D"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155E"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 167"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 170C"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 177A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 181"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 182"
+      }
+     ],
+     "why": "Its notes: 'Any 3-unit PBHLTH 100-196 level course, excluding 141, 142, 145, 150 series, H195 series'. The record's list leaves them out."
+    },
+    {
+     "section": "Electives",
+     "item": 1,
+     "units": 6,
+     "add": [
+      {
+       "type": "course",
+       "code": "DATA C88S"
+      },
+      {
+       "type": "course",
+       "code": "STAT C88S"
+      },
+      {
+       "type": "course",
+       "code": "MATH 53"
+      },
+      {
+       "type": "course",
+       "code": "MATH 54"
+      },
+      {
+       "type": "course",
+       "code": "MBN 20"
+      },
+      {
+       "type": "course",
+       "code": "NUSCTX 11"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 101"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH C102"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 108"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 110A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 115"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 116"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 118"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 124"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 126"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 130"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 132"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155B"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155C"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155D"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 155E"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 167"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 170C"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 177A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 181"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 182"
+      }
+     ],
+     "why": "Its notes name DATA C88S, MATH 53, MATH 54, MBN 20, NUSCTX 11, STAT C88S and 'Any 3-unit PBHLTH 100-196 level course, excluding 141, 142, 145, 150 series, H195 series'. The record's list leaves them out, and gives the 6 units as a number of courses."
+    }
+   ]
+  },
+  "science-and-math-education-minor": {
+   "edits": [
+    {
+     "section": "Upper Division Requirements",
+     "item": 1,
+     "pair": [
+      "HISTORY 100ST",
+      "HISTORY 138T",
+      "HISTORY 180T",
+      "HISTORY 182AT"
+     ],
+     "why": "'Complete the following two courses' and 'The minor in Science and Math Education requires five courses'. The record says two of its three lines (EDSTEM 189 and one history course), but 'complete all' over them asked for three."
+    }
+   ]
+  },
+  "social-welfare-ba": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Social Welfare Topics",
+     "count": 1,
+     "add": [
+      {
+       "type": "range",
+       "subject": "SOCWEL",
+       "from": 100,
+       "to": 196,
+       "except": [
+        "SOCWEL 110",
+        "SOCWEL 112",
+        "SOCWEL 114"
+       ]
+      }
+     ],
+     "why": "'Complete at least one of: Any SOCWEL 100-196 level course'. The record has the rule only in words. The three core courses are left out of the list."
+    }
+   ]
+  },
+  "theater-performance-studies-minor": {
+   "replace": [
+    {
+     "section": "Required Lower Division",
+     "new": true,
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "THEATER 10"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 14"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 25AC"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 26"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 52AC"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 60"
+       }
+      ],
+      "label": "One lower-division course",
+      "notes": "THEATER 10 is required if you plan to take the acting training sequence."
+     },
+     "why": "'Select 1 of the following lower division courses'. The record has the minor's course list only as page text."
+    },
+    {
+     "section": "Required Upper Division Performance Studies Course",
+     "new": true,
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "THEATER 114"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 117AC"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 118AC"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 119"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 121"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 125"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 126"
+       },
+       {
+        "type": "course",
+        "code": "THEATER 151"
+       }
+      ],
+      "label": "One upper-division Performance Studies course"
+     },
+     "why": "'Select 1 upper division Performance Studies course'. The record has the minor's course list only as page text."
+    },
+    {
+     "section": "Elective Upper Division Courses",
+     "new": true,
+     "node": {
+      "type": "choose",
+      "count": 4,
+      "label": "Four electives",
+      "items": [
+       {
+        "type": "range",
+        "subject": "THEATER",
+        "from": 100,
+        "to": 196
+       }
+      ],
+      "notes": "A course with the same course number may be counted at most twice in the minor."
+     },
+     "why": "'Choose a minimum of 4 electives to build a focus in your studies.' The record has the minor's course list only as page text."
+    }
+   ]
+  },
+  "bioengineering-and-business-administration-bs": {
+   "edits": [
+    {
+     "section": "Upper Division Business",
+     "label": "M.E.T. Special Topics",
+     "all": true,
+     "add": [
+      {
+       "type": "course",
+       "code": "UGBA 196"
+      }
+     ],
+     "note": "Both sections are required: UGBA 196 001, Managing Technological Innovation, and UGBA 196 002, Entrepreneurship and Strategic Growth.",
+     "why": "\"Complete the following Special Topics courses\": 'UGBA 196 001, Managing Technological Innovation' and 'UGBA 196 002, Entrepreneurship and Strategic Growth'. The record has them only in words. They are two sections of one course number, so UGBA 196 is required once, with a note."
     }
    ]
   }

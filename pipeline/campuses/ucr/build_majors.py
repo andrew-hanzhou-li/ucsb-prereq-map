@@ -29,6 +29,7 @@ which is what a hand fix is written against.
 import glob
 import json
 import os
+import re
 import sys
 
 PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -46,6 +47,25 @@ UNFIXED_DIR = os.path.join("data", "ucr", "raw", "unfixed")
 CATALOG_URL = "https://documents.ucr.edu/registrar/UCR_Catalog_2026-2027_Updated_V2.pdf"
 CATALOG_YEAR = "2026-27"
 DEGREE_NAMES = {"BA": "B.A.", "BS": "B.S.", "BA/BS": "B.A./B.S.", "Minor": "Minor"}
+
+
+def with_lettered_courses(node, numbers, catalog):
+    """The catalog writes "ANTH 115E-Z" for every lettered course of a number
+    (ANTH 115E North American Prehistory, ANTH 115M Prehistory of California,
+    ...), each a course of its own. A list that names the bare number gets
+    them too; required by itself, the number becomes "one of" them."""
+    items = []
+    for item in node.get("items") or []:
+        items.append(with_lettered_courses(item, numbers, catalog))
+        if item.get("code") not in numbers:
+            continue
+        lettered = [rows.course_node(c, catalog) for c in sorted(catalog) if re.fullmatch(re.escape(item["code"]) + "[E-Z]", c)]
+        if node["type"] in ("choose", "units"):
+            have = {i.get("code") for i in node["items"]}
+            items += [c for c in lettered if c["code"] not in have]
+        elif lettered:
+            items[-1] = {"type": "choose", "count": 1, "items": [items[-1]] + lettered}
+    return dict(node, items=items) if "items" in node else node
 
 
 def main():
@@ -101,6 +121,8 @@ def main():
             rows.with_replacements(result, fixes, catalog)
             with_section_choices(result, fixes, catalog)
             with_shared_sections(result, fixes)
+            for section in result["sections"] if (fixes or {}).get("lettered") else []:
+                section["requirement"] = with_lettered_courses(section["requirement"], fixes["lettered"], catalog)
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]

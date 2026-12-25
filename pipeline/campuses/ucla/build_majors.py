@@ -44,11 +44,13 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # pipeline/
+from convert import edits, rows  # noqa: E402  (pipeline/convert/: hand fixes, as the other campuses)
 from convert.shorthand import expand  # noqa: E402  (pipeline/convert/: the same node format and shorthand as UCSD)
 
 RAW_MAJORS = os.path.join("data", "ucla", "raw", "majors")
 RAW_COURSES = os.path.join("data", "ucla", "raw", "courses")
 COURSES = os.path.join("data", "ucla", "raw_courses.json")
+SECTION_CHOICES = os.path.join("data", "ucla", "section_choices.json")      # hand fixes, by file name
 TRANSLATED = os.path.join("data", "ucla", "majors_translated.json")
 PROSE_OUT = os.path.join("data", "ucla", "majors_prose.json")
 PROGRAMS_DIR = os.path.join("data", "ucla", "programs")
@@ -1467,6 +1469,8 @@ def main():
     with open(os.path.join("data", "ucla", "subjects.json"), encoding="utf-8") as f:
         SUBJECT_CODES.update(json.load(f))
         SUBJECT_NAMES.update(SUBJECT_CODES.values())
+    with open(SECTION_CHOICES, encoding="utf-8") as f:
+        choices = json.load(f)["programs"]
     converter = Converter(subject_ids(), translated, catalog)
     os.makedirs(PROGRAMS_DIR, exist_ok=True)
     for old in glob.glob(os.path.join(PROGRAMS_DIR, "*.json")):
@@ -1516,6 +1520,9 @@ def main():
         program = {"id": "UCLA-" + page, "name": name, "kind": "major", "type": "Bachelor's Degree",
                    "catalog_year": CATALOG_YEAR, "source": SITE + "/major/2026/" + page,
                    "sections": sections, "narrative": []}
+        rows.with_replacements(program, choices.get(slug(name)), catalog)
+        edits.with_section_choices(program, choices.get(slug(name)), catalog)
+        sections = program["sections"]
         target = slug(name) + ".json"
         with open(os.path.join(PROGRAMS_DIR, target), "w", encoding="utf-8") as f:
             json.dump(program, f, indent=1, ensure_ascii=False)

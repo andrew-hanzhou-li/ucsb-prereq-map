@@ -93,6 +93,7 @@ def without_repeats(node):
     through two segments: "ENGR 001I or ENGR 001M") names it once."""
     if "items" not in node:
         return node
+    before = len(node["items"])
     items, seen = [], set()
     for item in (without_repeats(i) for i in node["items"]):
         key = item.get("code") if item.get("type") == "course" else None
@@ -101,7 +102,9 @@ def without_repeats(node):
         seen.add(key)
         items.append(item)
     node["items"] = items
-    if node.get("type") == "choose" and node.get("count", 1) > len(items):
+    # (A number that was larger than the list from the start means courses to
+    # repeat, "six quarters of LATIN 100-104", and stays.)
+    if node.get("type") == "choose" and len(items) < node.get("count", 1) <= before:
         node["count"] = len(items)
     if node.get("type") == "choose" and len(items) == 1 and node.get("count") == 1:
         kept = {k: node[k] for k in ("label", "notes", "optional", "may_share") if node.get(k)}
@@ -172,9 +175,9 @@ def with_twins_joined(node, catalog):
             items.append({"type": "choose", "count": 1, "items": members})
         else:
             items += members
-    node["items"] = items
-    if node.get("type") == "choose" and node.get("count", 1) > len(items):
+    if node.get("type") == "choose" and len(items) < node.get("count", 1) <= len(node["items"]):
         node["count"] = len(items)
+    node["items"] = items
     return node
 
 

@@ -117,10 +117,11 @@ def with_translations(node, catalog, hand, misses):
 def without_text_only_choices(node):
     """A choice whose only options are rules in words ("Choose three upper
     division courses outside of Statistics" over "A list of pre-approved
-    courses can be found at ...") can't be counted: it becomes words too."""
+    courses can be found at ...") can't be counted: it becomes words too.
+    (An "open" list stays: the planner fills it with elective slots.)"""
     for i, item in enumerate(node.get("items") or []):
         without_text_only_choices(item)
-        if item.get("type") in ("choose", "units") and item["items"] and \
+        if item.get("type") in ("choose", "units") and item["items"] and not item.get("open") and \
                 all(c.get("type") == "text" for c in item["items"]):
             words = " ".join([item.get("notes") or ""] + [c["text"] for c in item["items"]]).strip()
             node["items"][i] = {k: v for k, v in {"type": "text", "text": words, "label": item.get("label")}.items() if v}

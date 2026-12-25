@@ -34,6 +34,7 @@ sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py)
 from convert.edits import digits_of, resolved, with_section_choices   # noqa: E402  (pipeline/convert/)
+from convert.rows import with_replacements   # noqa: E402
 
 PROGRAMS = os.path.join("data", "ucb", "raw", "programs.json")
 COURSES = os.path.join("data", "ucb", "raw_courses.json")
@@ -295,6 +296,7 @@ def main():
         for section in result["sections"]:
             section["requirement"] = with_translations(section["requirement"], catalog, hand, misses)
         stem = shared.file_name(result["name"] + (" " + result["id"] if name_counts[program["name"]] > 1 else ""))[:-5]
+        with_replacements(result, choices.get(stem), catalog)
         with_section_choices(result, choices.get(stem), catalog)
         for section in result["sections"]:
             without_graduate_choices(section["requirement"])

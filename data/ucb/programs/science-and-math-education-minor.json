@@ -71,28 +71,34 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "HISTORY 100ST",
-        "status": "active"
-       },
-       {
         "type": "choose",
         "count": 1,
         "items": [
          {
           "type": "course",
-          "code": "HISTORY 138T",
+          "code": "HISTORY 100ST",
           "status": "active"
          },
          {
-          "type": "course",
-          "code": "HISTORY 180T",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "HISTORY 182AT",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "HISTORY 138T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "HISTORY 180T",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "HISTORY 182AT",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
@@ -157,5 +163,8 @@
    "status": "active",
    "section": "Upper Division Requirements"
   }
+ ],
+ "overrides_applied": [
+  "'Complete the following two courses' and 'The minor in Science and Math Education requires five courses'. The record says two of its three lines (EDSTEM 189 and one history course), but 'complete all' over them asked for three."
  ]
 }

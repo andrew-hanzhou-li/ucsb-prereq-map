@@ -717,11 +717,108 @@
       "label": "Core"
      },
      {
-      "type": "text",
-      "text": "Complete at least one of the Social Welfare Topics courses. (The list is on the program page.)",
+      "type": "choose",
       "label": "Social Welfare Topics",
-      "notes": "Complete at least one of:",
-      "catalog_rule_id": "JGmczouI"
+      "notes": "Complete at least one of the Social Welfare Topics courses.",
+      "catalog_rule_id": "JGmczouI",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCWEL 105",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 116",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 116H",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 120",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 148",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 150AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 150L",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 174",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 176AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 185AC",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL 186",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL C181",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL C185",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL H195A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL H195B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "SOCWEL N150L",
+        "status": "active"
+       }
+      ],
+      "count": 1
      }
     ]
    }
@@ -4633,12 +4730,12 @@
   {
    "code": "SOCWEL 105",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 107",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 110",
@@ -4656,19 +4753,39 @@
    "section": "Upper Division"
   },
   {
+   "code": "SOCWEL 116",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL 116H",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL 120",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL 125",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "SOCWEL 148",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 150AC",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 150L",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 151",
@@ -4681,19 +4798,54 @@
    "section": "Electives"
   },
   {
+   "code": "SOCWEL 174",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL 176AC",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
    "code": "SOCWEL 181",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 185AC",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
   },
   {
    "code": "SOCWEL 186",
    "status": "active",
-   "section": "Electives"
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL C181",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL C185",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL H195A",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL H195B",
+   "status": "active",
+   "section": "Upper Division"
+  },
+  {
+   "code": "SOCWEL N150L",
+   "status": "active",
+   "section": "Upper Division"
   },
   {
    "code": "STAT 2",
@@ -4815,5 +4967,8 @@
    "status": "active",
    "section": "Lower Division"
   }
+ ],
+ "overrides_applied": [
+  "'Complete at least one of: Any SOCWEL 100-196 level course'. The record has the rule only in words. The three core courses are left out of the list."
  ]
 }

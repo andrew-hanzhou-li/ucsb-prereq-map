@@ -6,6 +6,7 @@ Shared by several campus converters. A change here changes every campus
 that uses it: run python3 pipeline/check_converters.py after any change.
 """
 
+import copy
 import re
 
 import build_majors as shared   # pipeline/build_majors.py: file names, summaries
@@ -132,12 +133,47 @@ def with_choices_within(result, section, within, catalog):
     top["items"].insert(first, made)
 
 
+def find_courses(node, code):
+    """Every place that asks for a course by name (in an "all of" group, once
+    in each track); if there's none, the first list that offers it."""
+    required, offered = [], []
+
+    def look(n):
+        for item in n.get("items") or []:
+            if item.get("code") == code:
+                (required if n["type"] == "all" else offered).append(item)
+            look(item)
+    look({"type": "all", "items": [node]})
+    return required or offered[:1]
+
+
 def with_edit(result, section, edit, catalog):
     """One hand fix to one rule, found by its label: a catalog "complete all"
     over a pick-list becomes "choose N", a count that is really units
     becomes units, a range the catalog names only in words is added, and so
     on (each fix names its reason)."""
-    if "item" in edit:
+    if edit.get("new"):
+        # (A rule the record has only in words, "all students take one more
+        # elective": a new group of the section, filled by the keys below.)
+        top = section["requirement"]
+        if top.get("type") != "all":
+            top = section["requirement"] = {"type": "all", "items": [top]}
+        node = {"type": "choose", "count": 1, "items": [], "label": edit["new"]}
+        top["items"].insert(edit.get("position", len(top["items"])), node)
+    elif edit.get("times"):
+        # ("LIT JRN 101BW three times, on various topics": one course to
+        # take N times is "N of" a list with only that course.)
+        places = find_courses(section["requirement"], edit["course"])
+        for node in places:
+            once = dict(node)
+            node.clear()
+            node.update(type="choose", count=edit["times"], items=[once])
+            for key in ("label", "notes", "optional"):
+                if once.get(key):
+                    node[key] = once.pop(key)
+        node = places[0] if places else None
+        edit = dict(edit, label=edit["course"])
+    elif "item" in edit:
         # (A rule with no label: the section's Nth rule, counting from 0.)
         items = section["requirement"].get("items") or []
         node = items[edit["item"]] if edit["item"] < len(items) else None
@@ -161,7 +197,7 @@ def with_edit(result, section, edit, catalog):
     if node.get("type") == "text" and ("count" in edit or "units" in edit or edit.get("all")):
         # (A rule the catalog gives only in words, now counted: its words
         # stay as the rule's notes.)
-        node["notes"] = node.pop("text", "")
+        node["notes"] = node.pop("text", "").replace(" (The list is on the program page.)", "")
         node["items"] = []
     if "count" in edit:
         node.pop("units", None)
@@ -186,6 +222,19 @@ def with_edit(result, section, edit, catalog):
         have = set(course_codes(node))
         made = resolved({"type": "choose", "count": 1, "items": edit["add"]}, catalog)
         node["items"] = node.get("items", []) + [i for i in made["items"] if i.get("code") not in have]
+    if edit.get("add_from"):
+        # ("An additional course from the Electives list above": the courses
+        # of other groups of the section, a cross-listed pair still one item.)
+        have = set(course_codes(node))
+        for wanted in edit["add_from"]:
+            source = find_labelled(section["requirement"], wanted)
+            if source is None:
+                print("WARNING: %s: list %r not found in %r" % (result["name"], wanted, section["name"]))
+                continue
+            for item in source["items"]:
+                if item["type"] != "text" and not set(course_codes(item)) <= have:
+                    node["items"].append(copy.deepcopy(item))
+                    have.update(course_codes(item))
     if "remove_item" in edit:
         # (An item the catalog lists twice in one rule: once is enough, or
         # the rule could never be finished.)
@@ -207,12 +256,12 @@ def with_edit(result, section, edit, catalog):
     for key in ("limits", "min_units"):
         if key in edit:
             node[key] = edit[key]
-    for key in ("optional", "may_share"):
+    for key in ("optional", "may_share", "open"):
         if edit.get(key):
             node[key] = True
     if edit.get("note"):
         node["notes"] = ((node.get("notes") or "") + " " + edit["note"]).strip()
-    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])):
+    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times"):
         print("WARNING: %s: %r asks for %d of %d" % (result["name"], node.get("label"), node["count"], len(node["items"])))
 
 
