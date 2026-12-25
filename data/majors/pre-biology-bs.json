@@ -121,97 +121,86 @@
      },
      {
       "type": "choose",
-      "count": 1,
       "items": [
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 109A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 109B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 109C",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHEM 109A",
+          "status": "active"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 109AH",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 109BH",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "CHEM 109CH",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHEM 109AH",
+          "status": "active"
          }
-        ],
-        "catalog_rule_id": "SXB0ds7X",
-        "label": "Organic Chemistry lecture",
-        "notes": "Not required for Ecology and Evolution or Zoology. Other majors add laboratory requirements to lecture. Physiology and the MCDB majors require the entire 109 A-B-C or honors sequence. Aquatic Biology, Biological Science B.A. and B.S. majors require 109A-B or 109AH-BH."
+        ]
        },
        {
         "type": "choose",
         "count": 1,
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 3A",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MATH 34A",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHEM 109B",
+          "status": "active"
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 3B",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "MATH 34B",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "CHEM 109BH",
+          "status": "active"
          }
-        ],
-        "catalog_rule_id": "OKStviZ5",
-        "label": "Calculus",
-        "notes": "MCB Biochemistry-Molecular Biology emphasis requires Math 3A-B and beyond. The other majors give a choice of 3A-B or 34A-B."
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "CHEM 109C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 109CH",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 3A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 34A",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MATH 3B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATH 34B",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -226,49 +215,42 @@
           "type": "course",
           "code": "PSTAT 5A",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 4A",
-          "status": "active"
          }
-        ],
-        "catalog_rule_id": "mfVPqZf5",
-        "label": "Statistics or Advanced Calculus",
-        "notes": "PSTAT 5LS or 5A strongly recommended for EEMB majors. MCB Biochemistry-Molecular Biology emphasis requires Math 4A and Math 6A."
+        ]
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "PHYS 6A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 6B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PHYS 6C",
-          "status": "active"
-         }
-        ],
-        "catalog_rule_id": "jyx5XwNp",
-        "label": "Physics",
-        "notes": "Biological Sciences B.A. does not require 6C. Laboratories are required for all majors."
+        "type": "course",
+        "code": "MATH 4A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 6A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 6B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYS 6C",
+        "status": "active"
        }
       ],
       "catalog_rule_id": "WaEcOsrV",
       "label": "D.",
-      "description": "Two courses from the following:"
+      "description": "Two courses from the following:",
+      "count": 2,
+      "notes": "Pick the two that your later major needs. Organic chemistry: Physiology and the MCDB majors require the whole CHEM 109 sequence, Aquatic Biology and Biological Sciences 109A-B; Ecology and Evolution and Zoology don't. Calculus: Biochemistry-Molecular Biology requires MATH 3A-B, 4A and 6A; the others take 3A-B or 34A-B. PSTAT 5LS or 5A is strongly recommended for EEMB majors. Physics: Biological Sciences B.A. does not require 6C, and all majors require the laboratories."
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "\"Two courses from the following\". The catalog stores four subjects and one of them as enough, so one course finished it."
  ],
  "courses": [
   {

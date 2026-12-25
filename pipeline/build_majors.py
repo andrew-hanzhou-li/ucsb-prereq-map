@@ -140,12 +140,25 @@ class Converter:
         course_set = self.course_sets.get(set_id)
         if course_set is None:
             return [{"type": "text", "text": "Unknown course list " + set_id}]
-        nodes = [self.course(ref) for ref in course_set["courses"]]
+        refs = course_set["courses"] or self.impossible_set(course_set.get("structure") or {})
+        nodes = [self.course(ref) for ref in refs]
         nodes = [n for n in nodes if n["status"] == "active"]
         for node in nodes:
             node["from_list"] = course_set["name"]
         nodes.sort(key=lambda n: sort_key(n.get("code") or ""))
         return nodes
+
+    def impossible_set(self, structure):
+        """Two lists of the catalog ("Feminist Studies Electives") say a course
+        must be FEMST 120 *and* FEMST 121 *and* ..., which no course is, so the
+        catalog's copy is empty. Such parts, each with its own subject and
+        number, are read as "any of these"."""
+        parts = structure.get("rules") or []
+        names_courses = [{"subjectCode", "courseNumber"} <= {test.get("name") for test in part.get("rules") or []}
+                         for part in parts]
+        if structure.get("condition") != "all" or len(parts) < 2 or not all(names_courses):
+            return []
+        return [code for code in self.active if any(all(passes(code, test) for test in part["rules"]) for part in parts)]
 
     # --------------------------------------------------------------- rules
     def rule(self, rule):
@@ -165,13 +178,22 @@ class Converter:
             text = rule.get("value") if isinstance(rule.get("value"), str) else ""
             node = {"type": "text", "text": text or clean_text(rule.get("description"))}
         elif value.get("condition") in ("none", None):
-            node = {"type": "text", "text": clean_text(rule.get("description")) or "See the catalog."}
+            words = clean_text(rule.get("description")) or "See the catalog."
+            node = {"type": "text", "text": words}
+            if condition == "minimumCredits" and units and re.search(r"\bapproved\b", rule.get("notes") or ""):
+                # "Earn at least 8 units from the following", "See the department
+                # for a list of approved courses": the list isn't in the catalog,
+                # but the units are. An open list, filled with slots.
+                node = {"type": "units", "units": units, "open": True, "items": [
+                    {"type": "text", "text": "At least %s units from the department's list, which isn't in the catalog." % units}]}
         else:
             items = self.value_items(value)
             if condition == "completedAllOf" and whole_list(items):
                 node = self.list_rule(items, rule)
             elif condition == "completedAllOf":
                 node = {"type": "all", "items": items}
+            elif condition == "completedAnyOf" and whole_list(items) and total_asked(rule):
+                node = self.list_rule(items, rule)
             elif condition == "completedAnyOf":
                 node = {"type": "choose", "count": 1, "items": items}
             elif condition == "completedAtLeastXOf":
@@ -197,6 +219,13 @@ class Converter:
         if units and node["type"] in ("all", "choose") and "units" not in node:
             node["units"] = units
 
+        # "6 quarters at 3-4 units per quarter" beside one course (music
+        # lessons): the course is taken again each quarter, so it's "6 of" it.
+        quarters, _ = quarters_asked(clean_text(rule.get("notes")))
+        if quarters and node["type"] in ("all", "choose") and [i["type"] for i in node["items"]] == ["course"]:
+            node["type"] = "choose"
+            node["count"] = quarters
+
         rule_id = rule.get("id")
         if rule_id:
             node["catalog_rule_id"] = rule_id
@@ -217,12 +246,12 @@ class Converter:
         words = " ".join(clean_text(rule.get(k)) or "" for k in ("name", "description"))
         count = re.search(r"\b(%s|\d+)\s+(?:upper[- ]division\s+)?(?:courses|classes)\b" % "|".join(NUMBER_WORDS),
                           words, flags=re.IGNORECASE)
-        total = re.search(r"\b(?:bring|total)\b[^.]*?\bto\s+(?:at least\s+)?(\d+)\b", words, flags=re.IGNORECASE)
+        total = total_asked(rule)
         if count:
             word = count.group(1).lower()
             return {"type": "choose", "count": NUMBER_WORDS.get(word) or int(word), "items": items}
         if total:
-            return {"type": "units", "units": None, "to_total": int(total.group(1)), "items": items}
+            return {"type": "units", "units": None, "to_total": total, "items": items}
         return {"type": "choose", "count": 1, "items": items,
                 "list_note": "The catalog lists these courses without saying how many to take; ask the department."}
 
@@ -253,8 +282,15 @@ class Converter:
         if kind == "units":
             return node.get("units") or 0
         if kind == "choose":
-            options = sorted(self.fewest_units(i) for i in node["items"] if i.get("type") != "text")
-            return sum(options[:node.get("count") or 1])
+            # (A retired course has no units on record: the others say what the list asks.)
+            items = [i for i in node["items"] if i.get("type") != "text"]
+            known = [i for i in items if i.get("type") != "course" or i.get("code") in self.units]
+            options = sorted(self.fewest_units(i) for i in known or items)
+            count = node.get("count") or 1
+            if options and count > len(options):
+                # (More than the list has: its courses are taken again.)
+                return count * (quarters_asked(node.get("notes"))[1] or options[0])
+            return sum(options[:count])
         return 0
 
     # ------------------------------------------------------------ program
@@ -277,8 +313,6 @@ class Converter:
             sections.append(entry)
 
         self.fill_totals(sections)
-        for section in sections:
-            merge_list_notes(section["requirement"])
         result = {
             "id": program["programGroupId"],
             "name": program["name"],
@@ -291,6 +325,8 @@ class Converter:
             "sections": sections,
         }
         self.apply_overrides(result)
+        for section in result["sections"]:
+            merge_list_notes(section["requirement"])
         result["courses"] = course_summary(result)
         return result
 
@@ -386,6 +422,9 @@ class Converter:
             node.pop("units", None)
             node.pop("text", None)
         node.update(new)
+        if note or "units" in written or "count" in written:
+            # (The number was worked out by hand, not in fill_totals.)
+            node.pop("list_note", None)
         if note:
             node["notes"] = ((node.get("notes") or "") + " " + note).strip()
         # A limit names courses of its own list only.
@@ -455,6 +494,45 @@ class Converter:
 
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
                 "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+
+
+def passes(code, test):
+    """Does "FEMST 151AA" pass one test of a catalog list, such as
+    "courseNumber contains 151" or "courseNumber greaterThan 160"?"""
+    subject, number = code.rsplit(" ", 1)
+    value = str(test["value"]).upper()
+    if test["name"] == "subjectCode":
+        return subject == value
+    if test["type"] == "is":
+        return number == value
+    if test["type"] == "contains":
+        return value in number
+    if test["type"] == "doesNotContain":
+        return value not in number
+    if test["type"] == "greaterThan":
+        return sort_key(code)[1] > int(value)
+    if test["type"] == "lessThan":
+        return sort_key(code)[1] < int(value)
+    raise ValueError("a list test we don't know: %s" % test)
+
+
+def total_asked(rule):
+    """The 71 of "Electives ... to bring the total UD units to at least 71", or None."""
+    words = " ".join(clean_text(rule.get(k)) or "" for k in ("name", "description"))
+    found = re.search(r"\b(?:bring|total)\b[^.]*?\bto\s+(?:at least\s+)?(\d+)\b", words, flags=re.IGNORECASE)
+    return int(found.group(1)) if found else None
+
+
+def quarters_asked(notes):
+    """"6 quarters at 3-4 units per quarter" -> (6, 3): how many quarters, and
+    the fewest units of each. "6 quarters" -> (6, None). "Up to 6 quarters"
+    asks for no number, so it's (None, None), as are other notes."""
+    found = re.match(r"(\d+|%s) quarters?(?: at (\d+)(?:-\d+)? units per quarter)?\.?$" % "|".join(NUMBER_WORDS),
+                     (notes or "").strip(), flags=re.IGNORECASE)
+    if not found:
+        return None, None
+    word, units = found.group(1).lower(), found.group(2)
+    return NUMBER_WORDS.get(word) or int(word), int(units) if units else None
 
 
 def merge_list_notes(node):

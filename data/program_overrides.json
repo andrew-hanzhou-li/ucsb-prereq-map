@@ -1890,6 +1890,10 @@
     "why": "\"The following courses will not apply toward the major: Chemistry 102, 149, 183, 184, 192, 193, 194, 196, 198, and 199\"."
    },
    "change": {
+    "aJ2VA2CJ": {
+     "node": {"items": ["CHEM 150", "CHEM 173A", {"type": "choose", "count": 1, "items": ["CHEM 130A", "CHEM 109A", "CHEM 109AH"], "may_share": true}, {"type": "choose", "count": 1, "items": ["CHEM 130B", "CHEM 109B", "CHEM 109BH"], "may_share": true}, {"type": "choose", "count": 1, "items": ["CHEM 130C", "CHEM 109C", "CHEM 109CH"], "may_share": true}, {"type": "all", "items": ["CHEM 113A", "CHEM 113B", "CHEM 113C"]}]},
+     "why": "The organic chemistry sequence (\"CHEM 130A OR CHEM 109A OR CHEM 109AH\") is in the pre-major and again in area A of the upper division. It is one sequence, so the courses taken for the pre-major count here too."
+    },
     "W5KRtTGl": {
      "node": {"type": "units", "units": 3},
      "note": "The catalog: electives to bring the total to 44 units. The rest of this section comes to 41 units, so this list needs 3.",
@@ -1936,6 +1940,13 @@
      "CHEM 199"
     ],
     "why": "\"The following courses will not apply toward the minor: Chemistry 102, 149, 183, 184, 192, 193, 194, 196, 198, and 199\"."
+   },
+   "change": {
+    "Y1F4JLDc": {
+     "node": {"type": "units", "units": 11},
+     "note": "The minor needs at least 18 upper-division units. CHEM 150 and the CHEM 113 course come to 7, so this list needs 11.",
+     "why": "\"Additional upper-division units in Chemistry\" and \"At least 18 upper-division quarter units are completed for the minor\". The catalog stores one course. CHEM 150 (3 units) and one of CHEM 113A, 113B and 113C (4 units each) leave 11 units."
+    }
    }
   },
   "BALINGLASPTECH": {
@@ -2221,6 +2232,10 @@
   },
   "1Y81tx7rjeP3wMSGIBfV": {
    "change": {
+    "e8fXkwWu": {
+     "node": {"items": ["PHYS 6A", "PHYS 6AL", "PHYS 6B", "PHYS 6BL", "PHYS 6C", "PHYS 6CL"]},
+     "why": "The catalog's data pairs PHYS 6A with PHYS 6BL and then PHYS 6B with PHYS 6BL again. The other Earth Science majors pair each lecture with its own laboratory, PHYS 6A with 6AL, so the first 6BL is a slip for 6AL."
+    },
     "JCENVyKT": {
      "node": {
       "type": "all",
@@ -2513,6 +2528,98 @@
       ]
      },
      "why": "\"Five courses in at least two areas, of which at least three courses must be Classics courses\" and \"Up to 3 upper-division courses in Latin or Greek may be applied\". The catalog asks for 8 of the 4 areas, which nobody can finish. At most four from one area leaves one for a second."
+    }
+   }
+  },
+  "BAASNST": {
+   "change": {
+    "OMMguOSf": {
+     "node": {"type": "units", "units": 36, "items": [{"courses_of": ["dDqiR5ac", "KVQLyrgr", "r8GO0Mpb", "wP9da8zK", "h0ymTQzF", "gysh4KuK", "XNyCVY19", "tqCGOGLR", "idKpJnPc", "T4NtKjVA", "ll1MGxMh", "afUoWxYh"]}], "limits": [{"least": 20, "units": true, "codes": [{"courses_of": ["dDqiR5ac", "KVQLyrgr", "r8GO0Mpb", "wP9da8zK", "h0ymTQzF", "gysh4KuK", "XNyCVY19"]}]}, {"most": 4, "units": true, "codes": ["EACS 196"]}]},
+     "note": "JAPAN 180AA-ZZ also counts. The list joins the catalog's topics: Art, Film, and Music; Culture, Society, and Politics; History; Literature; Languages; Religious Traditions; and Other. Other East Asian language courses may be considered by petition.",
+     "why": "\"36 UD units overall are required. 20 units must be from Areas A (department courses focusing on East Asia, China, Japan, and Korea), and the remaining 16 units may be from either Areas A or B\". The catalog stores one group for each topic, with all 18 language courses as required (about 95 units in all), but its words ask for units, not for a course of each topic. \"A maximum of 4 total units from EACS 196 can apply towards the major\"."
+    }
+   }
+  },
+  "BALC&S": {
+   "change": {
+    "Rr4fmkub": {
+     "node": {"type": "choose", "count": 2, "items": [{"courses_of": ["hJDZgPpN", "CQ1MtgiX"]}], "limits": [{"most": 1, "codes": ["LING 191", "LING 192"]}]},
+     "note": "Any two courses: upper-division linguistics courses not used in the areas above, or courses of other departments in this list.",
+     "why": "\"Complete two courses from any of the following (up to 4 units of Linguistics 191 or 192 may be applied ...)\". The catalog stores two courses from each of its two lists, four in all. Four units of 191 or 192 are one of the two courses."
+    }
+   }
+  },
+  "BSGEOGPOCEANSCI": {
+   "change": {
+    "pvz3jg7i": {
+     "node": {"type": "choose", "count": 1},
+     "why": "\"1 class from Statistical Analysis\". The catalog stores all three as required, which would also break its total of 44-48 units."
+    }
+   }
+  },
+  "BSPRBIO": {
+   "change": {
+    "WaEcOsrV": {
+     "node": {"type": "choose", "count": 2, "items": [{"type": "choose", "count": 1, "items": ["CHEM 109A", "CHEM 109AH"]}, {"type": "choose", "count": 1, "items": ["CHEM 109B", "CHEM 109BH"]}, {"type": "choose", "count": 1, "items": ["CHEM 109C", "CHEM 109CH"]}, {"type": "choose", "count": 1, "items": ["MATH 3A", "MATH 34A"]}, {"type": "choose", "count": 1, "items": ["MATH 3B", "MATH 34B"]}, {"type": "choose", "count": 1, "items": ["PSTAT 5LS", "PSTAT 5A"]}, "MATH 4A", "PHYS 6A", "PHYS 6B", "PHYS 6C"]},
+     "note": "Pick the two that your later major needs. Organic chemistry: Physiology and the MCDB majors require the whole CHEM 109 sequence, Aquatic Biology and Biological Sciences 109A-B; Ecology and Evolution and Zoology don't. Calculus: Biochemistry-Molecular Biology requires MATH 3A-B, 4A and 6A; the others take 3A-B or 34A-B. PSTAT 5LS or 5A is strongly recommended for EEMB majors. Physics: Biological Sciences B.A. does not require 6C, and all majors require the laboratories.",
+     "why": "\"Two courses from the following\". The catalog stores four subjects and one of them as enough, so one course finished it."
+    }
+   }
+  },
+  "BATHTR": {
+   "change": {
+    "fpQqhfUm": {
+     "node": {"items": [{"items_of": "fpQqhfUm"}, "THTR 183", "THTR 184"]},
+     "why": "The nine courses of area C are lettered THTR 183 and 184 courses that the catalog no longer offers. The current catalog has them as THTR 183 (Asian Theater and Performance) and THTR 184 (African and Caribbean Performance)."
+    },
+    "fT78nBd9": {
+     "node": {"items": [{"type": "choose", "count": 1, "items": ["THTR 130", "THTR 180A", "THTR 180B", "THTR 180C", "THTR 180D", "THTR 180E", "THTR 180F", "THTR 180G", "THTR 181B", "THTR 181F", "THTR 181G", "THTR 181RU", "THTR 181S", "THTR 181SR", "THTR 181ST", "THTR 182A", "THTR 182BR", "THTR 182M", "THTR 182MC", "THTR 182MD", "THTR 182N", "THTR 182RM", "THTR 182RN", "THTR 182ST", "THTR 185C", "THTR 185I", "THTR 185MU", "THTR 185MX", "THTR 185ST", "THTR 185T", "THTR 185TD", "THTR 185TH", "THTR 187CP", "THTR 187D", "THTR 187FG", "THTR 187MU", "THTR 187PA", "THTR 187PH", "THTR 187PR", "THTR 187PS", "THTR 187RF", "THTR 187SP", "THTR 187ST", "THTR 187TA", "THTR 187TB", "THTR 188A", "THTR 188D", "THTR 188DA", "THTR 188DV", "THTR 188PT", "THTR 188S", "THTR 188ST", "THTR 188TP", "THTR 194L"]}, {"type": "choose", "count": 1, "items": ["THTR 183EA", "THTR 183SA", "THTR 183SE", "THTR 183ST", "THTR 184AA", "THTR 184CA", "THTR 184CD", "THTR 184SA", "THTR 184WA", "THTR 183", "THTR 184"]}, "THTR 192"]},
+     "why": "The same list as in area C: its courses are now THTR 183 and THTR 184."
+    }
+   }
+  },
+  "BAMUSST": {
+   "change": {
+    "tATFPTjs": {
+     "node": {"type": "choose", "count": 1, "items": [{"label": "Electives", "type": "units", "units": 25, "items": [{"items_of": "tATFPTjs"}]}, {"label": "Or 38 upper-division units in all, counting the courses of every area", "may_share": true, "type": "units", "units": 38, "items": [{"courses_of": ["NJlyJCja", "RMZUl7RR", "z09icOTU", "oYkdthqT", "tATFPTjs"]}]}]},
+     "note": "The catalog: electives to bring the total to 38 units. 25 units of electives are always enough, and the second list counts all your upper-division music courses together.",
+     "why": "\"Any pre-approved UC courses to bring the total UD units for the major to at least 38\". The catalog stores one course. The other areas come to at least 13 units (4 + 3 + 3 + 3)."
+    }
+   }
+  },
+  "BAMUSSTETHNOMUS": {
+   "change": {
+    "tRyFFyms": {
+     "node": {"type": "choose", "count": 1, "items": [{"label": "Electives", "type": "units", "units": 18, "items": [{"items_of": "tRyFFyms"}]}, {"label": "Or 38 upper-division units in all, counting the courses of every area", "may_share": true, "type": "units", "units": 38, "items": [{"courses_of": ["RPjzUxUz", "naSQm1N6", "TNp4OWlH", "z8S7ue2R", "OjDVf06A", "WOjL7564", "tRyFFyms"]}]}]},
+     "note": "The catalog: electives to bring the total to 38 units. 18 units of electives are always enough, and the second list counts all your upper-division music courses together. (MUS 188, taken three times, counts once there.)",
+     "why": "\"Any pre-approved UC courses to bring the total UD units for the major to at least 38\". The catalog stores one course. The other areas come to at least 20 units (4 + 3 + 3 + 3 + 4 + 3)."
+    }
+   }
+  },
+  "BAMUSSTWESTART": {
+   "change": {
+    "bqvsiGtj": {
+     "node": {"type": "choose", "count": 1, "items": [{"label": "Electives", "type": "units", "units": 17, "items": [{"items_of": "bqvsiGtj"}]}, {"label": "Or 38 upper-division units in all, counting the courses of every area", "may_share": true, "type": "units", "units": 38, "items": [{"courses_of": ["c7puEADy", "FAdESUju", "wnVVhfvp", "RVHZtwRu", "Yzax18LW", "ykJg5HJ8", "bqvsiGtj"]}]}]},
+     "note": "The catalog: electives to bring the total to 38 units. 17 units of electives are always enough, and the second list counts all your upper-division music courses together.",
+     "why": "\"Any pre-approved UC courses to bring the total UD units for the major to at least 38\". The catalog stores one course. The other areas come to at least 21 units (4 + 3 + 3 + 4 + 4 + 3)."
+    }
+   }
+  },
+  "BAMUSSTINTRDSTD": {
+   "change": {
+    "uVHtKvmw": {
+     "node": {"type": "all", "items": [{"type": "units", "units": 8, "open": true, "label": "Outside the Music Department", "items": [{"type": "text", "text": "At least 8 units of courses outside the Music Department."}]}, {"type": "units", "units": 17, "label": "More electives", "items": [{"items_of": "uVHtKvmw"}]}]},
+     "note": "The major needs 38 upper-division units. The other areas come to at least 13, so the electives need 25, or fewer if your lessons and ensembles have more units.",
+     "why": "\"38 UD Music units are required, distributed as follows\" and \"At least 8 units must be completed in courses taken outside the Music Department\". The catalog stores one course. The other areas come to at least 13 units (4 + 3 + 3 + 3)."
+    }
+   }
+  },
+  "BMMUSICCOMPOSTN": {
+   "change": {
+    "s9pwHL1o": {
+     "node": {"type": "units", "units": 12},
+     "note": "The catalog: electives to bring the total to 71 units. The rest of this section comes to at least 59 units, so this list needs 12, or 6 if you take MUS 108 for 3 units each time.",
+     "why": "\"Any pre-approved UC courses to bring the total UD units for the major to at least 71\". The catalog stores 2 units. Areas A to E come to at least 59 units: 12 + 24 (MUS 174, no longer in the course list, counted as 4) + 2 + 8 + 13 (six quarters of MUS 108 at 2 units, and MUS A 140B)."
     }
    }
   }

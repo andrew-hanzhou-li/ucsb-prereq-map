@@ -188,6 +188,47 @@ def test_build_majors():
     check("department_name: none known", build_majors.department_name(["XX"], {}) == "Other programs")
 
 
+def test_lists_without_a_number():
+    """What a list asks for when only the catalog's words say it: lessons
+    taken every quarter, "to bring the total to 71 units", a list the
+    department keeps, and a list no course can be on."""
+    c = converter()
+
+    lessons = courses_rule("completedAllOf", ["ECON 1"], id="lessons", notes="<p>6 quarters at 3-4 units per quarter</p>")
+    node = c.rule(lessons)
+    check("a course for six quarters -> 6 of it", node["type"] == "choose" and node["count"] == 6 and codes(node) == ["ECON 1"], node)
+    node = c.rule(dict(lessons, notes="<p>Up to 6 quarters at 3 units per quarter</p>"))
+    check("'up to 6 quarters' asks for no number", node["type"] == "all" and "count" not in node, node)
+
+    names = ["ECON %d" % n for n in range(100, 110)]
+    c.active.update(names)
+    c.course_sets["many"] = {"name": "Upper Division Economics", "courses": names}
+    for condition in ("completedAllOf", "completedAnyOf"):
+        electives = {"id": "more", "condition": condition, "value": {"condition": "courseSets", "values": [{"value": ["many"]}]},
+                     "description": "<p>Electives: major courses to bring UD units to at least 71</p>"}
+        program = {"programGroupId": "music", "name": "Music", "type": "Major", "requisites": {"requisitesSimple": [
+            {"name": "Upper Division", "rules": [courses_rule("completedAllOf", ["ECON 2"], id="one"), lessons, electives]}]}}
+        node = build_majors.find_rule(c.program(program), "more")
+        check("%s, 'to at least 71 units': 71 less one course (4) and six quarters at 3" % condition,
+              node["type"] == "units" and node["units"] == 49 and "needs 49" in node["notes"], node)
+
+    node = c.rule({"condition": "minimumCredits", "credits": 8, "value": {"condition": "none", "values": []},
+                   "notes": "<p>See the department for a list of approved courses.</p>"})
+    check("units from a list the department keeps -> an open list",
+          node["type"] == "units" and node["units"] == 8 and node["open"] and node["items"][0]["type"] == "text", node)
+
+    def is_course(subject, number, test="is"):
+        return {"condition": "all", "rules": [{"name": "subjectCode", "type": "is", "value": subject},
+                                              {"name": "courseNumber", "type": test, "value": number}]}
+    c.course_sets["both"] = {"name": "Electives", "courses": [], "structure": {
+        "condition": "all", "rules": [is_course("ECON", "1"), is_course("MATH", "104", "contains"), is_course("ECON", "108", "greaterThan")]}}
+    in_list = {"condition": "completedAnyOf", "value": {"condition": "courseSets", "values": [{"value": ["both"]}]}}
+    check("a list whose courses are joined by 'and' -> any of them",
+          codes(c.rule(in_list)) == ["ECON 1", "ECON 109", "MATH 104A"], c.rule(in_list))
+    c.course_sets["both"]["structure"]["rules"].append({"condition": "any", "rules": [{"name": "courseNumber", "type": "is", "value": "1"}]})
+    check("an empty list of another kind stays empty", codes(c.rule(in_list)) == [], c.rule(in_list))
+
+
 def test_changed_rules():
     """The corrections "change" (a rule asks for more than its structure
     says) and "one_of_sections" (a student takes only one of them)."""
@@ -390,6 +431,7 @@ def test_claude_workflow():
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_build_majors()
+    test_lists_without_a_number()
     test_changed_rules()
     test_fetch()
     test_build_credit()
