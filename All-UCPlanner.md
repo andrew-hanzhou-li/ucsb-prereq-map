@@ -448,7 +448,7 @@ Only a push to `main` changes the site. The owner's chat box (`docs/claude-chat.
 
 ## 8x. The heaviest audit findings (2026-12-24)
 
-An outside audit compared 1,781 programs with their catalog pages. Its 93 heaviest findings are corrected here, with some 30 programs that had the same mistake or one found beside it. Most were rules the catalog keeps only in words ("six quarters", "to bring the total to 71 units", "from the department's list"), so a list was empty, asked for one course, or let a student finish too early.
+An outside audit compared 1,781 programs with their catalog pages. Its 93 heaviest findings are corrected here, with 39 other programs (the same mistake, one found beside it, or a clearer note). Most were rules the catalog keeps only in words ("six quarters", "to bring the total to 71 units", "from the department's list"), so a list was empty, asked for one course, or let a student finish too early.
 - **UCSB, in the converter** (`pipeline/build_majors.py`): a course "for 6 quarters" is six of it (`quarters_asked()`); "electives to bring the total to 71" asks for what the rest of the section leaves (`total_asked()`, `fill_totals`); a list whose tests no course can pass together ("FEMST 120 and FEMST 121") is read as "any of" (`impossible_set()`); "8 units from a list of approved courses" becomes an `open` list.
 - **New keys of `edits`** (`pipeline/convert/edits.py`), for every campus with a `section_choices.json`:
   - `new`: a group the record leaves out, by its name, with `position` if it isn't the last;
