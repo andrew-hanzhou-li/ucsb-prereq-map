@@ -1364,14 +1364,20 @@
         "type": "choose",
         "items": [
          {
-          "type": "course",
-          "code": "AEROENG C166",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MECENG C166",
-          "status": "active"
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "AEROENG C166",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MECENG C166",
+            "status": "active"
+           }
+          ],
+          "count": 1
          }
         ],
         "catalog_rule_id": "G4StVu1W",

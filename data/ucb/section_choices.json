@@ -4260,12 +4260,18 @@
      ],
      "add": [
       {
-       "type": "course",
-       "code": "AEROENG C166"
-      },
-      {
-       "type": "course",
-       "code": "MECENG C166"
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "AEROENG C166"
+        },
+        {
+         "type": "course",
+         "code": "MECENG C166"
+        }
+       ]
       }
      ],
      "why": "'Four courses are required from two different areas: Two courses from one area, and two courses from another area': the one course of Fluid Mechanics counted as a whole area."
@@ -4544,7 +4550,7 @@
      "section": "Upper Division Requirements",
      "label": "Core",
      "all": true,
-     "why": "The catalog lists the nine Core courses (29 units) as all required; the units node let one be skipped."
+     "why": "The catalog says 'Earn at least 29 units from the following', and the nine entries are 32 units. The College of Engineering's degree table for this joint major (2026-27) has each of the nine as a course of its own, so all are required."
     }
    ]
   },
