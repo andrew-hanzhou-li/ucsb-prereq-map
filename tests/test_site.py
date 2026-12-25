@@ -2816,6 +2816,7 @@ MISSING_NOTES = """async files => {
       const shown = document.createElement('div');
       shown.innerHTML = noteHtml(node, key);
       shown.querySelectorAll('.req-note-dots, button').forEach(e => e.remove());
+      shown.querySelectorAll('.note-gap').forEach(e => e.replaceWith(' '));   // lines stay apart: "*" and "*" are no "**"
       const cut = shown.querySelector('a') !== null;       // a whole catalog page: its end is a link
       const page = squeeze(shown.textContent) + ' ' + (node.type === 'text' ? squeeze(node.text || node.description || '') : '');
       let place = 0;
