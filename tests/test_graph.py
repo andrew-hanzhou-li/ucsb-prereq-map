@@ -483,7 +483,7 @@ CORRECTED_RULES = [
     ("global-studies-ba", "P40t0YMP", "all: choose 2"),
     ("global-studies-ba", "vHBI6lCy", "choose 1: all, all"),
     # Lists that lacked courses the catalog's words allow.
-    ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3)"),
+    ("environmental-humanities-minor", "ODHfseUx", "units 20 (least 3, least 1)"),
     # Mathematics BA, and minors with two options.
     ("mathematics-ba", "x46WIpe6", "units 12 (least 8 units)"),
     ("philosophy-ba", "yQF5PNPt", "units 20 (most 12 units)"),
