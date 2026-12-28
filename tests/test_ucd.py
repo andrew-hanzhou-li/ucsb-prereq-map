@@ -569,6 +569,14 @@ def test_focus_area_math():
     check("focus math: Internship/Research says 3 units", research.get("text", "").startswith("3 units"), research)
 
 
+def test_competencies_share():
+    """Environmental Engineering: 'you can demonstrate achieving the required
+    competencies, while also meeting your major requirements'."""
+    section = [s for s in program("environmental-engineering-bs")["sections"] if "Competencies" in s["name"]]
+    check("competencies: Environmental Engineering's competencies may share courses",
+          len(section) == 1 and section[0]["requirement"].get("may_share") is True, section[:1])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -592,5 +600,6 @@ if __name__ == "__main__":
     test_waivers()
     test_series_as_courses()
     test_focus_area_math()
+    test_competencies_share()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
