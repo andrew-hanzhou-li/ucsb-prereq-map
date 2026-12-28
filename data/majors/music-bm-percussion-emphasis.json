@@ -717,8 +717,12 @@
      },
      {
       "type": "choose",
-      "count": 6,
       "items": [
+       {
+        "type": "course",
+        "code": "MUS A 149",
+        "status": "active"
+       },
        {
         "type": "course",
         "code": "MUS A 140",
@@ -738,20 +742,12 @@
         "type": "course",
         "code": "MUS A 145",
         "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 146",
-        "status": "inactive"
-       },
-       {
-        "type": "course",
-        "code": "MUS A 149",
-        "status": "active"
        }
       ],
       "catalog_rule_id": "sgDyhyek",
-      "label": "E."
+      "label": "E.",
+      "count": 6,
+      "notes": "Six quarters of these ensembles; an ensemble may be taken again. MUS A 146 is no longer in the course list."
      },
      {
       "type": "all",
@@ -1484,6 +1480,9 @@
     "notes": "- Up to 8 units of upper-division electives (Area H) may be taken in music courses at the College of Creative Studies.\n- All auditions, including recital auditions, must be reviewed by the Woodwinds/Brass/Percussion Committee and approved by at least two members of the committee. Junior and senior recitals may not be given until the appropriate recital audition has been approved.\n- All students enrolled in applied instruction in an orchestral instrument are required to elect orchestra (Mus A42/A142) or wind ensemble (Mus A34/A134), if their participation is needed."
    }
   }
+ ],
+ "overrides_applied": [
+  "\"Complete at least 6 of the following: MUS A 140, 143, 144, 145, 146, 149\". The catalog stores 6 of exactly six courses, so every ensemble was asked for, also MUS A 146, which is no longer taught. Area D beside it (6 of MUS A 134 and A 142) shows that 6 means quarters, with repeats. The Percussion Ensemble comes first, so Auto-fill takes it again."
  ],
  "courses": [
   {
@@ -2359,11 +2358,6 @@
   {
    "code": "MUS A 145",
    "status": "active",
-   "section": "UPPER-DIVISION MAJOR"
-  },
-  {
-   "code": "MUS A 146",
-   "status": "inactive",
    "section": "UPPER-DIVISION MAJOR"
   },
   {

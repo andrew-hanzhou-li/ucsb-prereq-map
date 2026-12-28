@@ -563,6 +563,12 @@ ADDED = [
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
 ]
 
+# "At least 6 of the following" ensembles, where a list of six means six quarters,
+# not every ensemble once: a count larger than the list (program, rule, count).
+REPEATED = [
+    ("music-bm-percussion-emphasis", "sgDyhyek", 6),
+]
+
 # Two concentrations or plans, of which a student takes one.
 ONE_OF_SECTIONS = [
     ("mathematics-ba", "UPPER-DIVISION MAJOR - one concentration"),
@@ -643,6 +649,11 @@ def test_ucsb_corrections():
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
     for program, rule_id, course_code in ADDED:
         check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    for program, rule_id, count in REPEATED:
+        node = rule(program, rule_id)
+        listed = [item for item in node.get("items", []) if item.get("code")]
+        check("%s: %s is %d quarters of %d courses, which may be taken again" % (program, rule_id, count, len(listed)),
+              node["type"] == "choose" and node.get("count") == count and 0 < len(listed) < count, (node["type"], node.get("count"), len(listed)))
     for program, name in ONE_OF_SECTIONS:
         ways = [section["requirement"] for section in read(program) if section["name"] == name]
         check("%s: one of two ways through" % program,
