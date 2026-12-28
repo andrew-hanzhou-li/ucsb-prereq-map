@@ -359,6 +359,20 @@ def test_catalog_corrections():
         check("%s: CSE 195 is a DC course or an elective, not both" % stem,
               bool(dc and electives) and "CSE 195" in codes_in(dc) and not shares(dc))
         check("%s: ... and may still be the senior thesis" % stem, bool(exit_part) and shares(exit_part) and "CSE 195" in codes_in(exit_part))
+    # "Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the
+    # upper-division elective requirement" (Earth sciences); "Courses used for the capstone requirement
+    # cannot be used for the elective or concentration requirements" (Spanish Studies B.A.).
+    for stem, course in (("earth-sciences-b-s-general-earth-sciences-major", "EART 195"), ("earth-sciences-b-s-geology-concentration", "EART 189B"),
+                         ("earth-sciences-b-s-geophysics-concentration", "EART 195"), ("earth-sciences-b-s-ocean-sciences-concentration", "EART 195"),
+                         ("earth-sciences-b-s-planetary-sciences-concentration", "EART 195"), ("earth-sciences-anthropology-combined-major-b-a", "EART 195"),
+                         ("spanish-studies-b-a", "SPAN 151")):
+        program = built_program(stem)
+        parts = {s["name"]: s["requirement"] for s in program["sections"]}
+        exit_part = parts.get("Comprehensive Requirement")
+        elsewhere = [n for name in parts if name not in ("Comprehensive Requirement", "Disciplinary Communication (DC) Requirement")
+                     for n in lists_with(program, name, course)]
+        check("%s: the comprehensive course %s is not also an elective" % (stem, course),
+              bool(exit_part and elsewhere) and course in codes_in(exit_part) and not shares(exit_part))
 
 
 if __name__ == "__main__":
