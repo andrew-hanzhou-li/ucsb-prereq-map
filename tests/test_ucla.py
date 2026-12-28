@@ -69,6 +69,8 @@ ALLOWED = [
     ("african-american-studies-ba", "Additional Upper-Division Electives", None, ["AF AMER 188A"]),
     ("cognitive-science-bs", "Upper-Division Electives", None, ["PSYCH 191CH"]),
     ("environmental-science-bs", "Earth and Environmental Science Minor", "The Major", ["EPS SCI 188SA", "EPS SCI 188SC"]),
+    # (Two of the four electives must be Spanish 160 topics; more may be.)
+    ("spanish-and-linguistics-ba", "Other upper-division Spanish electives", None, ["SPAN 160"]),
 ]
 
 
