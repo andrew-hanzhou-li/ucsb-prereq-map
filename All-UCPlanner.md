@@ -524,6 +524,19 @@ Rules added while fixing Riverside's audit rows (branch `site/ucr`). Hand fixes 
 - **Two lists with one cap.** A rule over two lists ("for 2.d) and 2.e) combined, not more than two courses may be taken from the same department", the nine Law and Society majors) is one choice of both lists with `least` limits for each list's share and `most` limits per department (edits `remove_item`, then `new`). History is HISA and HISE together.
 - **Courses only in words are counted when the total says so.** Anthropology's "at least 6 courses (24 units)" in a concentration includes two courses in two subdisciplines (four, one in each, for the four field approach). They are a units list of any upper-division ANTH course; the subdiscipline rule stays in the notes.
 
+## 8za. UCLA catalog corrections (2026-12-28, branch `site/ucla`)
+
+The 80 open UCLA rows of the outside audit, each read again with the catalog's words: 42 fixed, 18 shown as notes, and 20 left to the per-course unit rules (`research/ucla_unit_rules.json`). Also fixed: two rows that a catalog check opened later (Dance's Group 2 is at most 10 units; Geophysics' area groups are only suggestions), and two older points (Latin American Studies' languages, the Conservation Biology minor's field quarter). `tests/test_ucla.py` is new and runs in CI.
+- **New key of `edits`** (`pipeline/convert/edits.py`, every campus): `add_limits`, a list of limits added beside the ones the list already has. `limits` replaces them. Spanish and Portuguese needs both: "at least two in Spanish" and "at most three 197 or 199".
+- **`drop`** also takes the dropped codes out of the limits under the edited rule, and removes a limit that has no codes left.
+- **UCLA converter** (`pipeline/campuses/ucla/build_majors.py`):
+  - a rule's line becomes its notes if it says more than the bare rule (`says_more()`: over 40 characters after the first clause, without "(or ...)" asides). This changed the notes of 53 programs;
+  - an "all" that holds only one list gives that list its notes;
+  - "N units from one of the following groups" is one of the groups, each with N units (Computer Engineering);
+  - "X and Y must be taken together" makes the pair one option of each list that has both (`taken_together()`). A pair is not joined into the lists beside it;
+  - a substitution group inside a choice stays optional, so `with_substitutes()` makes the substitute an option of its course. Before, the substitute counted as one more course of the choice (Engineering Geology's three of EPS SCI 1, 51, 61, M71). This applies only to "may be substituted" sentences.
+- **Judgements:** Jewish Studies' "two 197 or 199 courses" includes HEBREW 197 and 199, because its electives take the whole Hebrew subject area. Latin American Studies counts each language sequence by its last course, and an elective slot can stand for another language.
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.
