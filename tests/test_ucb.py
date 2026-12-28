@@ -271,6 +271,13 @@ def test_pairs():
           and bio and {"BIOLOGY 1A", "BIOLOGY 1AL"} <= {i.get("code") for i in bio["items"]}
           and courses(options.get("CHEM 3A & 3AL plus one additional course", {})).get("CHEM 3A") == "active", sorted(options))
     check("Engineering Physics: no unnamed course left", all(n.get("code") for n in nodes(node) if n["type"] == "course"))
+    # Microbial Biology: the Core Electives' "PLANTBI 120 AND PLANTBI 120L" is one
+    # item in every concentration list too (ucb/microbial-biology-bs/3).
+    for label in ("Host-Pathogen Interactions", "Evolution/Computational Genomics", "Ecology & Environmental Microbiology", "Microbial Biotechnology"):
+        node = labelled("microbial-biology-bs", label)[0]
+        pairs = [i for i in node["items"] if i["type"] == "all" and set(courses(i)) == {"PLANTBI 120", "PLANTBI 120L"}]
+        alone = [i for i in node["items"] if i["type"] == "course" and i["code"] in ("PLANTBI 120", "PLANTBI 120L")]
+        check("Microbial Biology %s: PLANTBI 120 with 120L is one course" % label, len(pairs) == 1 and not alone)
 
 
 def main():
