@@ -238,6 +238,16 @@ def test_philosophy_emphasis_shares_core():
           (core_count, [n["count"] for n in total["items"]]))
 
 
+def test_world_literature_language_shared():
+    """World Literature and Culture: the secondary-language terminal course
+    (LTFR 2C, ...) may also finish the lower-division language sequence."""
+    stem = "world-literature-and-culture-ba"
+    terminal = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Secondary Language and Literature"][0]
+    lower = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Lower Division"][0]
+    check("world literature: terminal course shared", terminal.get("may_share") is True)
+    check("world literature: LTFR 2C in both lists", "LTFR 2C" in codes_in(terminal) and "LTFR 2C" in codes_in(lower))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -250,5 +260,6 @@ if __name__ == "__main__":
     test_regex_speed()
     test_bisp_lab_or_elective()
     test_philosophy_emphasis_shares_core()
+    test_world_literature_language_shared()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
