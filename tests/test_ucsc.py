@@ -284,8 +284,11 @@ def options_of(node):
 def test_catalog_corrections():
     """Rules the outside audit found that the files missed (checked against each page)."""
     # "ENVS 115A and 115L, taken together, are approved as one elective."
-    for stem in ("environmental-sciences-b-s", "earth-sciences-minor"):
-        found = [n for n in lists_with(built_program(stem), "Upper-Division Courses", "ENVS 115A") if n.get("count") == 5]
+    for stem, section, count in (("environmental-sciences-b-s", "Upper-Division Courses", 5), ("earth-sciences-minor", "Upper-Division Courses", 5),
+                                 ("earth-sciences-b-s-general-earth-sciences-major", "Electives", 4), ("earth-sciences-b-s-geology-concentration", "Electives", 2),
+                                 ("earth-sciences-b-s-geophysics-concentration", "Electives", 4), ("earth-sciences-b-s-ocean-sciences-concentration", "Electives", 4),
+                                 ("earth-sciences-b-s-planetary-sciences-concentration", "Electives", 3)):
+        found = [n for n in lists_with(built_program(stem), section, "ENVS 115A") if n.get("count") == count]
         got = options_of(found[0]) if found else []
         check("%s: ENVS 115A with 115L is one elective" % stem,
               "ENVS 115A+ENVS 115L" in got and "ENVS 115A" not in got and "ENVS 115L" not in got, got[-3:])
