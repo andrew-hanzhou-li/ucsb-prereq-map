@@ -152,11 +152,14 @@ def test_programs():
                  "chemistry-b-s-concentration-in-chemical-biology", "chemistry-b-s-concentration-in-chemistry-education",
                  "chemistry-b-s-specialization-in-environmental-chemistry", "chemistry-b-s-specialization-in-medicinal-chemistry",
                  "chemistry-b-s-specialization-in-nuclear-and-radiochemistry", "chemistry-b-s-specialization-in-synthetic-chemistry"):
-        for label in ("Laboratories", "One more elective"):
-            node = labelled(stem, "Elective Requirements", label)
-            check("%s %s takes honors research" % (stem, label), node is not None and set(honors) <= set(codes_in(node)))
-            check("%s %s counts CHEM 180 or H180 once" % (stem, label),
-                  node is not None and {"most": 1, "codes": honors} in (node.get("limits") or []))
+        node = labelled(stem, "Elective Requirements", "Laboratories")
+        check("%s Laboratories takes honors research" % stem, node is not None and set(honors) <= set(codes_in(node)))
+        check("%s Laboratories counts CHEM 180 or H180 once" % stem,
+              node is not None and {"most": 1, "codes": honors} in (node.get("limits") or []))
+        # (A limit holds inside one list only: research counts in the laboratory list
+        # alone, so it can't count once there and again in "One more elective".)
+        node = labelled(stem, "Elective Requirements", "One more elective")
+        check("%s One more elective takes no research" % stem, node is not None and not set(honors) & set(codes_in(node)))
     node = labelled("chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science",
                     "Concentration in Theoretical and Computational Chemistry and Quantum Science", "Further courses")
     check("theoretical chemistry: further courses take honors research once",
