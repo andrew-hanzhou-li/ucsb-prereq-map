@@ -349,6 +349,18 @@ def test_biology_labs_counted():
           all(c.startswith("BIEB") for c in codes_in(bieb[0])))
 
 
+def test_one_special_studies_elective():
+    """"One quarter of BISP 193, 196, 197, or 199 may count toward the
+    upper-division elective requirement for any biology major"; BISP 198 is
+    P/NP only, and only BISP 193, 195P, 196, 197 and 199 are excused from
+    letter grades (BIOL-ug)."""
+    cap = {"most": 1, "codes": ["BISP 193", "BISP 196", "BISP 197", "BISP 199"]}
+    for stem in BIOLOGY_BS + ["biology-bs-bioinformatics"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("one special-studies elective in %s" % stem, electives and all(
+            cap in n["limits"] and "BISP 198" not in codes_in(n) and "BISP 193" in codes_in(n) for n in electives))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -370,5 +382,6 @@ if __name__ == "__main__":
     test_se_199_four_units_shown()
     test_business_psychology_open_elective_units()
     test_biology_labs_counted()
+    test_one_special_studies_elective()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
