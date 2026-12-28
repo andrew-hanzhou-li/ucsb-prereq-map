@@ -251,6 +251,13 @@ def test_programs():
         rules = json.load(f).get("one_credit") or []
     check("computational physics: only one of ENGRCEE 20, EECS 10, EECS 12 and I&C SCI 31 counts",
           {"codes": ["ENGRCEE 20", "EECS 10", "EECS 12", "I&C SCI 31"]} in rules)
+    # "A total of six elective courses": one programming course, three upper-division, two
+    # more; statistics is allowed ("no more than one"), not a list of its own.
+    lower = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: lower-division electives")
+    upper = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives")
+    check("computational physics: six electives, and no statistics course required",
+          [i["count"] for i in lower["items"]] + [i["count"] for i in upper["items"]] == [1, 3, 2] and
+          "STATS 7" not in codes_in(lower) and "STATS 7" in codes_in(upper))
     labs = {"MATH 105LA", "MATH 105LB", "MATH 107L"}
     upper = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives")
     check("computational physics: no 1-unit laboratory counts as an elective",
