@@ -226,6 +226,38 @@ def test_courses_in_lists():
           len(area) == 1 and {"BIO 101", "CHEM 111"} <= set(area[0]["codes"]) and area[0].get("least") == 1, area)
 
 
+def test_or_rows_in_units_lists():
+    """In "Complete 12 units from the following course options", a row
+    "PSY 130 or PSY 133 or PSY 134 or PSY 136" is one option: a units list
+    counts every course of it, so each such row has a limit of one."""
+    lists = [
+        ("neuroscience-b-a", "Upper Division Elective Requirements"),
+        ("neuroscience-b-s-neuroscience-of-human-health-and-development-emphasis",
+         "Neuroscience of Human Health and Development Emphasis Requirements"),
+        ("neuroscience-b-s-computational-perceptual-and-cognitive-neuroscience-emphasis",
+         "Computational, Perceptual and Cognitive Neuroscience Emphasis Requirements"),
+    ]
+    def units_lists(node):
+        if node.get("type") == "units":
+            yield node
+        for item in node.get("items") or []:
+            yield from units_lists(item)
+
+    unlimited = []
+    for stem, section in lists:
+        rows = 0
+        for rule in units_lists(program_rule(stem, section)):
+            most_one = [sorted(l["codes"]) for l in rule.get("limits") or [] if l.get("most") == 1 and not l.get("units")]
+            for item in rule["items"]:
+                if item["type"] == "choose" and item.get("count") == 1:
+                    rows += 1
+                    if sorted(rule_codes(item)) not in most_one:
+                        unlimited.append((stem, rule_codes(item)))
+        if not rows:
+            unlimited.append((stem, "no or rows"))
+    check("an or row of a units list counts one course", not unlimited, unlimited)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -234,5 +266,6 @@ if __name__ == "__main__":
     test_labels(ucm_parser)
     test_unit_headings()
     test_courses_in_lists()
+    test_or_rows_in_units_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
