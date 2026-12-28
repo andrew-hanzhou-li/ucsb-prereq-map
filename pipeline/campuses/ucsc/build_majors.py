@@ -537,14 +537,17 @@ def options_node(options, kinds):
 # 4. Blocks -> sections
 # ---------------------------------------------------------------------------
 
-def with_shared_groups(node):
+def with_shared_groups(node, apart=()):
     """The same for a DC or comprehensive group inside a section
     ("Disciplinary Communication (DC) Requirement" under Electrical
-    Engineering's "Course Requirements")."""
+    Engineering's "Course Requirements"), but not for the groups labeled as
+    in `apart` (a hand fix's not_shared "groups")."""
+    if node.get("label") in apart:
+        return
     if SHARED_SECTIONS.search(node.get("label") or "") and node.get("type") != "course":
         node["may_share"] = True
     for item in node.get("items") or []:
-        with_shared_groups(item)
+        with_shared_groups(item, apart)
 
 
 def with_or_headings(node):
@@ -695,14 +698,18 @@ def main():
             # CSE 115A is a DC course and an upper-division elective.)
             # (Unless the page says the DC course counts for nothing else, as
             # Games B.A.'s does: a hand fix's "not_shared" then turns this off,
-            # in the "sections" it names or, if it names none, in the whole program.)
+            # in the "sections" it names or, if it names none, in the whole program.
+            # "groups" names DC or comprehensive groups inside a section that don't
+            # share, where the section's other such groups do: Computer Engineering's
+            # DC group, beside its capstone group.)
             not_shared = (choices.get(file_stem) or {}).get("not_shared")
+            apart = set((not_shared or {}).get("groups") or [])
             for section in result["sections"]:
                 if not_shared and section["name"] in not_shared.get("sections", [section["name"]]):
                     continue
                 if SHARED_SECTIONS.search(section["name"]):
                     section["requirement"]["may_share"] = True
-                with_shared_groups(section["requirement"])
+                with_shared_groups(section["requirement"], apart)
             kept = []
             for section in result["sections"]:
                 requirement = section["requirement"]

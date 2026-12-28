@@ -6,7 +6,8 @@ test_ucsc.py: checks on UC Santa Cruz's prerequisite reader.
 Each case is a real catalog line (or a short made-up one) whose reading went
 wrong once. Needs data/ucsc/raw_courses.json (from extract.py) for Santa
 Cruz's subject codes. One check scores the reader on tests/ucsc_labels.json. The
-last checks are on small courses and labs in lists of electives (whole_courses.py).
+last checks are on small courses and labs in lists of electives (whole_courses.py)
+and on rules of the built programs that an outside audit found missing.
 """
 
 import importlib.util
@@ -242,6 +243,156 @@ def test_not_shared():
     check("... and each one named is on the page", not missing, missing)
 
 
+def built_program(stem):
+    with open(os.path.join("data", "ucsc", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def lists_with(program, section, code):
+    """The lists ("choose" or "units") of a section that offer `code`, alone or in a group."""
+    found = []
+
+    def visit(node):
+        if node.get("type") in ("choose", "units") and code in codes_in(node):
+            found.append(node)
+        for item in node.get("items") or []:
+            visit(item)
+    for part in program["sections"]:
+        if part["name"] == section:
+            visit(part["requirement"])
+    return found
+
+
+def options_of(node):
+    return ["+".join(codes_in(item)) for item in node.get("items") or []]
+
+
+def test_catalog_corrections():
+    """Rules the outside audit found that the files missed (checked against each page)."""
+    # "ENVS 115A and 115L, taken together, are approved as one elective."
+    for stem in ("environmental-sciences-b-s", "earth-sciences-minor"):
+        found = [n for n in lists_with(built_program(stem), "Upper-Division Courses", "ENVS 115A") if n.get("count") == 5]
+        got = options_of(found[0]) if found else []
+        check("%s: ENVS 115A with 115L is one elective" % stem,
+              "ENVS 115A+ENVS 115L" in got and "ENVS 115A" not in got and "ENVS 115L" not in got, got[-3:])
+    # Courses the page names in words, beside the list's rows.
+    for stem, section, code, also, most in (
+            ("economics-b-a", "Upper-Division Courses", "ECON 105", ["ECON 195", "ECON 199"], ["ECON 195", "ECON 199"]),
+            ("global-economics-b-a", "Upper-Division Courses", "CRWN 152", ["ECON 195", "ECON 199"], None),
+            ("environmental-studies-economics-combined-major-b-a", "Electives", "ENVS 120", ["BIOE 151A", "BIOE 151B", "BIOE 151C", "BIOE 151D"], None),
+            ("east-asian-studies-minor", "Upper-Division Courses", "ANTH 130C", ["HIS 199", "LIT 199A", "CHIN 199"], ["CHIN 199", "HIS 199", "JAPN 199"])):
+        found = lists_with(built_program(stem), section, code)
+        got = options_of(found[-1]) if found else []
+        check("%s: %s in the list" % (stem, ", ".join(also)), all(c in got for c in also), got[-6:])
+        if most:
+            limits = found[-1].get("limits") or [] if found else []
+            check("%s: at most one of %s" % (stem, ", ".join(most)),
+                  any(l.get("most") == 1 and set(most) <= set(l["codes"]) for l in limits), limits)
+    # (BIOE 151A-D also count toward the natural sciences course that the ENVS list needs.)
+    found = lists_with(built_program("environmental-studies-economics-combined-major-b-a"), "Electives", "BIOE 151A")
+    check("BIOE 151A is a natural sciences course", any(l.get("least") == 1 and "BIOE 151A" in l["codes"] for l in found[-1].get("limits") or []))
+    # "NRS/BIOL 188, California Ecology and Conservation course, ... will satisfy 1/2 DC credit":
+    # half a course can't be counted, and today's BIOL 188 is another course, so the words are shown.
+    for stem in ("ecology-and-evolution-b-s", "marine-biology-b-s", "plant-sciences-b-s", "biology-b-a"):
+        dc = [s["requirement"] for s in built_program(stem)["sections"] if s["name"] == "Disciplinary Communication (DC) Requirement"]
+        notes = dc[0].get("notes") or "" if dc else ""
+        check("%s: the DC notes tell of the half DC credit" % stem, "California Ecology and Conservation" in notes and "1/2 DC credit" in notes, notes[-200:])
+        check("%s: BIOL 188 is no DC course" % stem, bool(dc) and "BIOL 188" not in codes_in(dc[0]))
+    # "FMST 193, 198, and 199 do not count toward this five-course minimum" (of FMST courses):
+    # they are still electives ("Courses may be chosen from FMST 100-199").
+    found = lists_with(built_program("feminist-studies-b-a"), "Requirements", "FMST 100")
+    found = [n for n in found if n.get("label") == "Upper-division electives"]
+    got = options_of(found[0]) if found else []
+    check("Feminist Studies: FMST 193, 198 and 199 are electives", all(c in got for c in ("FMST 193", "FMST 198", "FMST 199")), got[-5:])
+    # "One thesis individual study course may also count toward both the thesis requirement as
+    # well as one of the upper-division elective courses": one of SOCY 195A-C is in the list,
+    # and the thesis (comprehensive) section shares its courses.
+    thesis = ["SOCY 195A", "SOCY 195B", "SOCY 195C"]
+    for stem in ("sociology-b-a-general-sociology-major", "sociology-b-a-sociology-major-with-intensive-concentration-in-djs"):
+        program = built_program(stem)
+        found = [n for n in lists_with(program, "Upper-Division Courses", "SOCY 111") if n.get("count") == 5]
+        got = options_of(found[0]) if found else []
+        limits = found[0].get("limits") or [] if found else []
+        check("%s: a thesis course may be an elective" % stem, all(c in got for c in thesis), got[-4:])
+        check("%s: ... only one" % stem, any(l.get("most") == 1 and set(l["codes"]) == set(thesis) for l in limits), limits)
+        exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
+        check("%s: ... and counts for the thesis too" % stem, bool(exit_part) and exit_part[0].get("may_share") is True)
+    # "A number of courses offered by UC Online ... have been approved for substitution of major
+    # requirements. Please see the GCH B.A. advisor": no list on the page, so the words are shown.
+    upper = [s["requirement"] for s in built_program("global-and-community-health-b-a")["sections"] if s["name"] == "Upper-Division Courses"]
+    notes = upper[0].get("notes") or "" if upper else ""
+    check("Global and Community Health B.A.: the notes tell of the UC Online substitutes", "UC Online" in notes and "advisor" in notes, notes)
+    # "Thesis (2-3 quarters): ... (POLI 195A, POLI 195B, POLI 195C)": the third quarter is optional.
+    thesis = []
+
+    def find_thesis(node):
+        if node.get("label") == "Thesis (2-3 quarters)":
+            thesis.append(node)
+        for item in node.get("items") or []:
+            find_thesis(item)
+    for part in built_program("politics-b-a")["sections"]:
+        find_thesis(part["requirement"])
+    needed = [i["code"] for i in thesis[0]["items"] if not i.get("optional")] if thesis else []
+    check("Politics B.A.: a thesis of two quarters is enough", needed == ["POLI 195A", "POLI 195B"] and "POLI 195C" in codes_in(thesis[0]), needed)
+    # CSE 131 is in the page's table, though not in the course list: a student who took it may use it.
+    found = lists_with(built_program("robotics-engineering-b-s"), "Electives", "CSE 140")
+    got = options_of(found[0]) if found else []
+    check("Robotics Engineering B.S.: CSE 131 is an elective", "CSE 131" in got, got[-6:])
+    # Western Music: "an additional MUSC 105-series course, not already taken, or ... MUSC 120":
+    # the comprehensive course can't also be the history elective, so nothing in it may share.
+    program = built_program("music-b-a-western-music-concentration")
+    exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
+
+    def shares(node):
+        return bool(node.get("may_share")) or any(shares(i) for i in node.get("items") or [])
+    check("Western Music: the comprehensive MUSC 105 course is an additional one",
+          bool(exit_part) and not shares(exit_part[0]) and "MUSC 120" in codes_in(exit_part[0]) and "MUSC 105A" in codes_in(exit_part[0]))
+    # Computer Science B.A.: "CSE 195 can count toward ... upper-division electives ... or completing
+    # the DC requirement, but not both": the DC section doesn't share, the senior thesis still does.
+    # (The B.S. page: "Course CSE 195 may be used either as an elective, or to satisfy the DC
+    # requirement, but not for both.")
+    for stem in ("computer-science-b-a", "computer-science-b-s"):
+        program = built_program(stem)
+        parts = {s["name"]: s["requirement"] for s in program["sections"]}
+        dc, exit_part = parts.get("Disciplinary Communication (DC) Requirement"), parts.get("Comprehensive Requirement")
+        electives = lists_with(program, "Electives", "CSE 195")
+        check("%s: CSE 195 is a DC course or an elective, not both" % stem,
+              bool(dc and electives) and "CSE 195" in codes_in(dc) and not shares(dc))
+        check("%s: ... and may still be the senior thesis" % stem, bool(exit_part) and shares(exit_part) and "CSE 195" in codes_in(exit_part))
+    # "Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the
+    # upper-division elective requirement" (Earth sciences); "Courses used for the capstone requirement
+    # cannot be used for the elective or concentration requirements" (Spanish Studies B.A.).
+    for stem, course in (("earth-sciences-b-s-general-earth-sciences-major", "EART 195"), ("earth-sciences-b-s-geology-concentration", "EART 189B"),
+                         ("earth-sciences-b-s-geophysics-concentration", "EART 195"), ("earth-sciences-b-s-ocean-sciences-concentration", "EART 195"),
+                         ("earth-sciences-b-s-planetary-sciences-concentration", "EART 195"), ("earth-sciences-anthropology-combined-major-b-a", "EART 195"),
+                         ("spanish-studies-b-a", "SPAN 151")):
+        program = built_program(stem)
+        parts = {s["name"]: s["requirement"] for s in program["sections"]}
+        exit_part = parts.get("Comprehensive Requirement")
+        elsewhere = [n for name in parts if name not in ("Comprehensive Requirement", "Disciplinary Communication (DC) Requirement")
+                     for n in lists_with(program, name, course)]
+        check("%s: the comprehensive course %s is not also an elective" % (stem, course),
+              bool(exit_part and elsewhere) and course in codes_in(exit_part) and not shares(exit_part))
+    # Computer Engineering B.S.: "CSE 195 (if not used to satisfy the DC or capstone requirement)".
+    # Its DC group, inside "Course Requirements (all concentrations)", doesn't share; the capstone
+    # group beside it still does (CSE 123A-B may also be electives), with the rule in its notes.
+    program = built_program("computer-engineering-b-s")
+    groups = {}
+
+    def labelled_groups(node):
+        if node.get("label"):
+            groups.setdefault(node["label"], node)
+        for item in node.get("items") or []:
+            labelled_groups(item)
+    for part in program["sections"]:
+        labelled_groups(part["requirement"])
+    dc, exit_part, capstone = (groups.get(k) for k in ("Disciplinary Communication (DC) Requirement", "Comprehensive Requirement", "Capstone Requirement"))
+    check("Computer Engineering B.S.: the DC course CSE 195 is not also a concentration elective",
+          bool(dc) and "CSE 195" in codes_in(dc) and not shares(dc) and bool(lists_with(program, "Concentration Courses", "CSE 195")))
+    check("... the capstone still shares, and its notes tell of CSE 195 and ECE 118",
+          bool(exit_part and capstone) and shares(exit_part) and "CSE 195" in (capstone.get("notes") or "") and "ECE 118" in (capstone.get("notes") or ""))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsc", "raw_courses.json"), encoding="utf-8") as f:
@@ -252,5 +403,6 @@ if __name__ == "__main__":
     test_whole_courses()
     test_built_lists()
     test_not_shared()
+    test_catalog_corrections()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

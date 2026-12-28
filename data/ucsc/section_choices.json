@@ -1586,6 +1586,21 @@
      },
      "why": "The page says 'students must complete all courses listed within their selected concentration': the four concentrations are alternatives, not all required."
     }
+   ],
+   "not_shared": {
+    "sections": [],
+    "groups": [
+     "Disciplinary Communication (DC) Requirement"
+    ],
+    "why": "The page's concentration electives list 'CSE 195 (if not used to satisfy the DC or capstone requirement)'. CSE 195 is the only DC course in another list (CSE 185E/S are excluded there), so the DC group doesn't share. The capstone group still shares: the page doesn't bar CSE 123A-B or CSE 129A-C from the electives."
+   },
+   "edits": [
+    {
+     "section": "Course Requirements (all concentrations)",
+     "label": "Capstone Requirement",
+     "note": "CSE 195 used for the capstone (or for the DC requirement) can't also be the concentration's upper-division elective, and ECE 118 may not also be used as a concentration elective.",
+     "why": "The page: 'CSE 195 (if not used to satisfy the DC or capstone requirement)' under each concentration's elective, and 'May not also be used as a concentration elective' under ECE 118. The capstone group shares its other courses, so the CSE 195 rule there is in words."
+    }
    ]
   },
   "computer-science-b-s": {
@@ -1825,7 +1840,13 @@
      },
      "why": "The page says four courses from the list, at least one CSE course and at most two from applied mathematics, statistics or mathematics."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Disciplinary Communication (DC) Requirement"
+    ],
+    "why": "The page: 'Course CSE 195 may be used either as an elective, or to satisfy the DC requirement, but not for both.' CSE 195 is the only DC course in another list (the electives). The comprehensive (senior thesis) still shares."
+   }
   },
   "computer-science-minor": {
    "replace": [
@@ -2939,7 +2960,13 @@
      },
      "why": "The page says 'Geology Elective: One of the following'; the file required all nine courses."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
   },
   "earth-sciences-anthropology-combined-major-b-a": {
    "replace": [
@@ -3247,7 +3274,13 @@
      },
      "why": "The page says 'Students complete seven electives, three in Earth sciences and four in anthropology'; the file kept the four anthropology electives only in a note, so progress showed three electives."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
   },
   "environmental-sciences-b-s": {
    "replace": [
@@ -3288,6 +3321,19 @@
        {
         "type": "course",
         "code": "ECE 180J"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "ENVS 115A"
+         },
+         {
+          "type": "course",
+          "code": "ENVS 115L"
+         }
+        ]
        }
       ],
       "limits": [
@@ -3301,7 +3347,7 @@
       ],
       "notes": "Upper-division courses of 5 credits or more. ENVS 115A and 115L taken together count as one elective. METX 150 and ECE 180J are also allowed. Up to two courses from other departments by advisor permission. Lecture/lab combinations count as one course. Courses used for the comprehensive requirement may not count here."
      },
-     "why": "The page says METX 150 and ECE 180J are also allowed as electives; the file's list left them out."
+     "why": "The page says METX 150 and ECE 180J are also allowed as electives; the file's list left them out. ENVS 115A and 115L together are approved as one elective; the file had them only in the notes."
     },
     {
      "section": "Comprehensive Requirement",
@@ -4645,6 +4691,11 @@
          },
          {
           "type": "course",
+          "code": "CSE 131",
+          "notes": "On the program page, but not in the 2026-27 course list: it counts if you have taken it."
+         },
+         {
+          "type": "course",
           "code": "CSE 140"
          },
          {
@@ -4664,7 +4715,7 @@
        }
       ]
      },
-     "why": "The page requires 'Advanced Robotics Elective: One of the following' (ECE 215...ECE 263, all graduate level) plus one upper-division/graduate elective; the file lost the first."
+     "why": "The page requires 'Advanced Robotics Elective: One of the following' (ECE 215...ECE 263, all graduate level) plus one upper-division/graduate elective; the file lost the first. CSE 131 is in the page's list (not in the current course list), so it is an option too; the file had left it out."
     },
     {
      "section": "Disciplinary Communication (DC) Requirement",
@@ -7516,7 +7567,13 @@
      },
      "why": "The page says 'Choose one course from the list below or from the Languages and Linguistics or Literature and Culture Concentration lists above'; the file offered only the 39 listed."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used for the capstone requirement cannot be used for the elective or concentration requirements.' So the capstone counts only for the comprehensive."
+   }
   },
   "latin-american-and-latino-studies-b-a-latin-american-and-latino-studies-major": {
    "edits": [
@@ -9807,7 +9864,13 @@
      },
      "why": "The page: 'expected to complete six quarters of applied lessons'; the listed courses are options to repeat, not all required. Six quarters, so six places."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'students may either take an additional MUSC 105-series course, not already taken, or the following course: MUSC 120'. So the comprehensive course is not also the Elective Upper-Division History course (one MUSC 105 course)."
+   }
   },
   "music-b-m": {
    "replace": [
@@ -11893,6 +11956,31 @@
       ]
      },
      "why": "The page says four core courses (two from one group, one from each of two others) and four electives from POLI 100-189; the file required four whole groups and counted four electives from a single choice."
+    },
+    {
+     "section": "Comprehensive Requirement",
+     "label": "Thesis (2-3 quarters)",
+     "node": {
+      "type": "all",
+      "label": "Thesis (2-3 quarters)",
+      "items": [
+       {
+        "type": "course",
+        "code": "POLI 195A"
+       },
+       {
+        "type": "course",
+        "code": "POLI 195B"
+       },
+       {
+        "type": "course",
+        "code": "POLI 195C",
+        "optional": true
+       }
+      ],
+      "notes": "A senior thesis of at least 50 pages over two or three quarters (POLI 195A, 195B and, for a third quarter, 195C)."
+     },
+     "why": "The page heads the thesis 'Thesis (2-3 quarters)' and the courses say 'over two or three quarters', so POLI 195C is optional; the file asked for all three."
     }
    ]
   },
@@ -12027,12 +12115,34 @@
          "subject": "SOCY",
          "from": 110,
          "to": 189
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195A"
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195B"
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195C"
         }
        ],
-       "notes": "Five sociology electives of 5 credits or more. Up to two pre-approved outside courses can count."
+       "notes": "Five sociology electives of 5 credits or more. Up to two pre-approved outside courses can count. A student who writes a senior thesis may also count one thesis course (SOCY 195A, 195B or 195C) as one of these electives.",
+       "limits": [
+        {
+         "most": 1,
+         "codes": [
+          "SOCY 195A",
+          "SOCY 195B",
+          "SOCY 195C"
+         ]
+        }
+       ]
       }
      ],
-     "why": "The page says five sociology electives numbered 110-189."
+     "why": "The page says five sociology electives numbered 110-189. The page: 'One thesis individual study course may also count toward both the thesis requirement as well as one of the upper-division elective courses', so one of SOCY 195A-C is in the list (the thesis section may share it)."
     }
    ]
   },
@@ -12078,12 +12188,34 @@
          "subject": "SOCY",
          "from": 110,
          "to": 189
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195A"
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195B"
+        },
+        {
+         "type": "course",
+         "code": "SOCY 195C"
         }
        ],
-       "notes": "Five upper-division electives of 5 credits or more, from Sociology 110-189 or the pre-approved list."
+       "notes": "Five upper-division electives of 5 credits or more, from Sociology 110-189 or the pre-approved list. A student who writes a senior thesis may also count one thesis course (SOCY 195A, 195B or 195C) as one of these electives.",
+       "limits": [
+        {
+         "most": 1,
+         "codes": [
+          "SOCY 195A",
+          "SOCY 195B",
+          "SOCY 195C"
+         ]
+        }
+       ]
       }
      ],
-     "why": "The page says five upper-division electives from Sociology 110-189 or the pre-approved list."
+     "why": "The page says five upper-division electives from Sociology 110-189 or the pre-approved list. The page: 'One thesis individual study course may also count toward both the thesis requirement as well as one of the upper-division elective courses', so one of SOCY 195A-C is in the list (the thesis section may share it)."
     }
    ]
   },
@@ -13458,9 +13590,9 @@
         "code": "BIOE 174"
        }
       ],
-      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed."
+      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the biology bachelor of arts degree is satisfied by completing two of the following Ecology and Evolutionary Biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed. NRS/XBIO 188/XENV 188, the California Ecology and Conservation course, taken spring 2023 or later, satisfies 1/2 DC credit. The plan can't count half a course: for this course, ask an EEB undergraduate advisor (eebadvising@ucsc.edu)."
      },
-     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups."
+     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups. The page's sentence on the California Ecology and Conservation course (1/2 DC credit) is in the notes: the plan can't count half a course, and today's BIOL 188 is another course."
     },
     {
      "section": "Comprehensive Requirement",
@@ -13808,9 +13940,9 @@
         "code": "BIOE 174"
        }
       ],
-      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in ecology and evolution is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed."
+      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in ecology and evolution is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed. NRS/BIOL 188, the California Ecology and Conservation course, taken spring 2023 or later, satisfies 1/2 DC credit. The plan can't count half a course: for this course, ask an EEB undergraduate advisor (eebadvising@ucsc.edu). It is not today's BIOL 188 (A Life in Medicine)."
      },
-     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups."
+     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups. The page's sentence on the California Ecology and Conservation course (1/2 DC credit) is in the notes: the plan can't count half a course, and today's BIOL 188 is another course."
     },
     {
      "section": "Comprehensive Requirement",
@@ -14686,9 +14818,9 @@
         "code": "BIOE 174"
        }
       ],
-      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) Requirement. The DC requirement in marine biology is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed."
+      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) Requirement. The DC requirement in marine biology is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed. NRS/BIOL 188, the California Ecology and Conservation course, taken spring 2023 or later, satisfies 1/2 DC credit. The plan can't count half a course: for this course, ask an EEB undergraduate advisor (eebadvising@ucsc.edu). It is not today's BIOL 188 (A Life in Medicine)."
      },
-     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups."
+     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups. The page's sentence on the California Ecology and Conservation course (1/2 DC credit) is in the notes: the plan can't count half a course, and today's BIOL 188 is another course."
     },
     {
      "section": "Comprehensive Requirement",
@@ -15380,9 +15512,9 @@
         "code": "BIOE 174"
        }
       ],
-      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in plant sciences is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed."
+      "notes": "Students of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in plant sciences is satisfied by completing two of the following ecology and evolutionary biology courses: Lecture and 2-credit lab combinations count as a single course. To receive DC credit for BIOE 129, BIOE 129L must also be completed. NRS/BIOL 188, the California Ecology and Conservation course, taken spring 2023 or later, satisfies 1/2 DC credit. The plan can't count half a course: for this course, ask an EEB undergraduate advisor (eebadvising@ucsc.edu). It is not today's BIOL 188 (A Life in Medicine)."
      },
-     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups."
+     "why": "The page says the DC requirement is satisfied by completing two of the listed courses (the file made it ALL of 29 courses); DC courses may also count toward other groups. The page's sentence on the California Ecology and Conservation course (1/2 DC credit) is in the notes: the plan can't count half a course, and today's BIOL 188 is another course."
     },
     {
      "section": "Comprehensive Requirement",
@@ -16696,6 +16828,14 @@
        {
         "type": "course",
         "code": "CRWN 152"
+       },
+       {
+        "type": "course",
+        "code": "ECON 195"
+       },
+       {
+        "type": "course",
+        "code": "ECON 199"
        }
       ],
       "limits": [
@@ -16765,11 +16905,18 @@
          "ECON 194",
          "CRWN 152"
         ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "ECON 195",
+         "ECON 199"
+        ]
        }
       ],
       "notes": "Students take five additional economics electives from the three lists. At least three courses must come from the General Economics Electives list. No more than two from the Finance Electives list. No more than one from the Business Management Electives. ECON 191, 192, 193 and 193F may not be used. Either ECON 195 or ECON 199 may fill one of the five electives."
      },
-     "why": "The page: five electives from three lists with at least three general, at most two finance and at most one business management (the file made each list ALL of its courses)."
+     "why": "The page: five electives from three lists with at least three general, at most two finance and at most one business management (the file made each list ALL of its courses). ECON 195 or ECON 199 may fill one of the five electives (the page says so), so both are in the list, at most one of them."
     }
    ]
   },
@@ -16953,13 +17100,21 @@
          {
           "type": "course",
           "code": "CRWN 152"
+         },
+         {
+          "type": "course",
+          "code": "ECON 195"
+         },
+         {
+          "type": "course",
+          "code": "ECON 199"
          }
         ],
         "notes": "The fourth elective may be any additional 5-credit economics elective course numbered 100-189 or CRWN 152. No course may satisfy more than one requirement. Either ECON 195 or ECON 199 may be used to fill one of the four electives."
        }
       ]
      },
-     "why": "The page: three from the list PLUS one additional economics course (the file wrapped the two parts in 'choose 4 of', which counts four items of two)."
+     "why": "The page: three from the list PLUS one additional economics course (the file wrapped the two parts in 'choose 4 of', which counts four items of two). Either ECON 195 or ECON 199 may fill one of the four electives (the page says so); the file had them only in the notes."
     }
    ],
    "edits": [
@@ -17354,6 +17509,22 @@
           "subject": "ENVS",
           "from": 101,
           "to": 179
+         },
+         {
+          "type": "course",
+          "code": "BIOE 151A"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 151B"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 151C"
+         },
+         {
+          "type": "course",
+          "code": "BIOE 151D"
          }
         ],
         "label": "Three courses from ENVS 101-179",
@@ -17404,7 +17575,7 @@
       ],
       "notes": "Six upper-division elective courses. Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture."
      },
-     "why": "The page asks for three Economics electives and three ENVS 101-179 courses (one from the natural sciences list); the file also had the two lists as ALL-of groups, which asked for every course on them."
+     "why": "The page asks for three Economics electives and three ENVS 101-179 courses (one from the natural sciences list); the file also had the two lists as ALL-of groups, which asked for every course on them. BIOE 151A-D are on the page's natural sciences list, so they count as ENVS electives too; the file named them only in the at-least-one rule."
     }
    ]
   },
@@ -19419,9 +19590,9 @@
         "notes": "One course from each of the four context areas, plus two additional electives from any of the areas. No one course can satisfy multiple requirements. Lecture/lab combinations count as one course."
        }
       ],
-      "notes": "All students must complete and pass two common core courses: one in Community Analysis and one in Social Analysis for Global and Community Health."
+      "notes": "All students must complete and pass two common core courses: one in Community Analysis and one in Social Analysis for Global and Community Health. Some UC Online courses have been approved as substitutes for major requirements. The plan doesn't list them: ask the GCH B.A. advisor for the current list."
      },
-     "why": "The page says 'Choose one course' for each of the two common core requirements and one course from each of four context areas plus two more electives; the file made every list all-of."
+     "why": "The page says 'Choose one course' for each of the two common core requirements and one course from each of four context areas plus two more electives; the file made every list all-of. The page says some UC Online courses are approved substitutes and the advisor has the list; with no list on the page, the notes say so."
     }
    ]
   },
@@ -22200,12 +22371,39 @@
       }
      ]
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [
+     "Disciplinary Communication (DC) Requirement"
+    ],
+    "why": "The page: 'The course used for the DC requirement cannot also be used as an upper-division elective' and 'CSE 195 can count toward satisfying the minimum number of upper-division electives requirement or completing the DC requirement, but not both.' CSE 195 is the only DC course in the elective list. The comprehensive (senior thesis) still shares, so CSE 195 can be the thesis and the DC course."
+   }
   },
   "feminist-studies-b-a": {
    "not_shared": {
     "why": "The page: 11 courses, 'including FMST 1, one lower-division feminist studies course, FMST 100, and a comprehensive senior exit requirement', and 'seven additional' electives. So the senior exit course is not one of the seven."
-   }
+   },
+   "edits": [
+    {
+     "section": "Requirements",
+     "label": "Upper-division electives",
+     "add": [
+      {
+       "type": "course",
+       "code": "FMST 193"
+      },
+      {
+       "type": "course",
+       "code": "FMST 198"
+      },
+      {
+       "type": "course",
+       "code": "FMST 199"
+      }
+     ],
+     "why": "The page: electives 'may be chosen from FMST 100-199', and 'FMST 193, 198, and 199 do not count toward this five-course minimum' (of FMST courses). They are still electives; the list had left them out."
+    }
+   ]
   },
   "global-and-community-health-b-s-biomedical-concentration": {
    "edits": [
@@ -22267,6 +22465,351 @@
      "why": "'If a student takes more than one course from the Analysis or Algebra Computation requirement lists, the extra course(s) can be counted toward the elective requirements.' These ten courses were not in the elective list. One course still counts once."
     }
    ]
+  },
+  "earth-sciences-minor": {
+   "edits": [
+    {
+     "section": "Upper-Division Courses",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
+  },
+  "east-asian-studies-minor": {
+   "replace": [
+    {
+     "section": "Upper-Division Courses",
+     "label": "Upper-Division Electives",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "items": [
+       {
+        "type": "course",
+        "code": "ANTH 130C"
+       },
+       {
+        "type": "course",
+        "code": "ANTH 130G"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 103"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 104"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 105"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 107"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 108"
+       },
+       {
+        "type": "course",
+        "code": "CHIN 199"
+       },
+       {
+        "type": "course",
+        "code": "ECON 149"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122A"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122B"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122C"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122D"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122E"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 122F"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 127A"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 127B"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 190D"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 190F"
+       },
+       {
+        "type": "course",
+        "code": "HAVC 190G"
+       },
+       {
+        "type": "course",
+        "code": "HIS 101D"
+       },
+       {
+        "type": "course",
+        "code": "HIS 101F"
+       },
+       {
+        "type": "course",
+        "code": "HIS 106B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 140B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 140C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 140D"
+       },
+       {
+        "type": "course",
+        "code": "HIS 140E"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150A"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150B"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150D"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150E"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150F"
+       },
+       {
+        "type": "course",
+        "code": "HIS 150G"
+       },
+       {
+        "type": "course",
+        "code": "HIS 190G"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194C"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194E"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194M"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194U"
+       },
+       {
+        "type": "course",
+        "code": "HIS 194Y"
+       },
+       {
+        "type": "course",
+        "code": "JAPN 103"
+       },
+       {
+        "type": "course",
+        "code": "JAPN 104"
+       },
+       {
+        "type": "course",
+        "code": "JAPN 105"
+       },
+       {
+        "type": "course",
+        "code": "JAPN 199"
+       },
+       {
+        "type": "course",
+        "code": "JAPN 109"
+       },
+       {
+        "type": "course",
+        "code": "LIT 133F"
+       },
+       {
+        "type": "course",
+        "code": "LIT 133E"
+       },
+       {
+        "type": "course",
+        "code": "LIT 133G"
+       },
+       {
+        "type": "course",
+        "code": "LIT 133H"
+       },
+       {
+        "type": "course",
+        "code": "LIT 133I"
+       },
+       {
+        "type": "course",
+        "code": "LIT 141B"
+       },
+       {
+        "type": "course",
+        "code": "LIT 141C"
+       },
+       {
+        "type": "course",
+        "code": "LIT 149C"
+       },
+       {
+        "type": "course",
+        "code": "LIT 162B"
+       },
+       {
+        "type": "course",
+        "code": "POLI 140D"
+       },
+       {
+        "type": "course",
+        "code": "POLI 141"
+       },
+       {
+        "type": "course",
+        "code": "POLI 161"
+       },
+       {
+        "type": "course",
+        "code": "POLI 190T"
+       },
+       {
+        "type": "course",
+        "code": "SOCY 128"
+       },
+       {
+        "type": "course",
+        "code": "THEA 161D"
+       },
+       {
+        "type": "course",
+        "code": "SOCY 128J"
+       },
+       {
+        "type": "course",
+        "code": "HIS 199"
+       },
+       {
+        "type": "course",
+        "code": "LIT 199A"
+       },
+       {
+        "type": "course",
+        "code": "LIT 199B"
+       },
+       {
+        "type": "course",
+        "code": "LIT 199C"
+       }
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "CHIN 199",
+         "HIS 199",
+         "JAPN 199",
+         "LIT 199A",
+         "LIT 199B",
+         "LIT 199C"
+        ]
+       }
+      ],
+      "notes": "Three additional 5-credit upper-division courses from the East Asian studies curriculum. One of them may be a topically appropriate individual study: CHIN 199, HIS 199, JAPN 199, LIT 199 (now LIT 199A-C), etc."
+     },
+     "why": "The page allows one individual study among the three electives and names CHIN 199, HIS 199, JAPN 199 and LIT 199; the list had only CHIN 199 and JAPN 199. LIT 199 is now LIT 199A-C (5 credits; LIT 199F has 2). At most one individual study counts."
+    }
+   ]
+  },
+  "earth-sciences-b-s-general-earth-sciences-major": {
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot be used to satisfy the upper-division elective requirement or the field/laboratory/data analysis requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
+  },
+  "earth-sciences-b-s-geophysics-concentration": {
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
+  },
+  "earth-sciences-b-s-ocean-sciences-concentration": {
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
+  },
+  "earth-sciences-b-s-planetary-sciences-concentration": {
+   "not_shared": {
+    "sections": [
+     "Comprehensive Requirement"
+    ],
+    "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
+   }
   }
  }
 }
