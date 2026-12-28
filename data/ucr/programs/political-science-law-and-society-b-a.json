@@ -1614,8 +1614,7 @@
      },
      {
       "type": "choose",
-      "count": 3,
-      "label": "d) Three courses",
+      "count": 5,
       "items": [
        {
         "type": "course",
@@ -1651,15 +1650,7 @@
         "type": "course",
         "code": "SOC 159",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 2,
-      "label": "e) Two courses",
-      "notes": "LWSO 175 (E-Z).",
-      "items": [
+       },
        {
         "type": "course",
         "code": "HISA 120A",
@@ -1725,7 +1716,69 @@
         "code": "SOC 180",
         "status": "active"
        }
-      ]
+      ],
+      "label": "d) and e) Three courses from list d) and two from list e)",
+      "limits": [
+       {
+        "least": 3,
+        "codes": [
+         "ANTH 127",
+         "ECON 119",
+         "HISE 153",
+         "PHIL 165",
+         "POSC 167",
+         "PSYC 175",
+         "SOC 159"
+        ]
+       },
+       {
+        "least": 2,
+        "codes": [
+         "HISA 120A",
+         "HISA 120B",
+         "HISE 123",
+         "LWSO 175",
+         "LWSO 175E",
+         "PHIL 164",
+         "POSC 111",
+         "POSC 166",
+         "POSC 168",
+         "POSC 186",
+         "SOC 147",
+         "SOC 149",
+         "SOC 180"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "HISA 120A",
+         "HISA 120B",
+         "HISE 123",
+         "HISE 153"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "POSC 111",
+         "POSC 166",
+         "POSC 167",
+         "POSC 168",
+         "POSC 186"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "SOC 147",
+         "SOC 149",
+         "SOC 159",
+         "SOC 180"
+        ]
+       }
+      ],
+      "notes": "d) ANTH 127, ECON 119, HISE 153, PHIL 165, POSC 167, PSYC 175, SOC 159. e) HISA 120A, HISA 120B, HISE 123, LWSO 175 (E-Z), PHIL 164, POSC 111, POSC 166, POSC 168, POSC 186, SOC 147, SOC 149, SOC 180. (HISA and HISE courses are both History.)"
      },
      {
       "type": "course",
@@ -1739,7 +1792,10 @@
  "overrides_applied": [
   "The page lists 'POSC 182E' under American politics and 'POSC 182F or POSC 182G' under international relations; the course list has all of them as POSC 182.",
   "The page lists 'POSC 182E' under American politics and 'POSC 182F or POSC 182G' under international relations; the course list has all of them as POSC 182.",
-  "Catalog p. 559: 'Not more than 2 courses from the 190 series and POSC 142L and POSC 142M are allowed toward the nine-course upper-division requirement.' POSC 142L and 142M count, inside the cap of two."
+  "Catalog p. 559: 'Not more than 2 courses from the 190 series and POSC 142L and POSC 142M are allowed toward the nine-course upper-division requirement.' POSC 142L and 142M count, inside the cap of two.",
+  "Lists d) and e) are rebuilt below as one choice of five, so the department cap of the note holds across both.",
+  "Lists d) and e) are rebuilt below as one choice of five, so the department cap of the note holds across both.",
+  "Note to 2.d) and 2.e): 'For sections 2.d) and 2.e) combined, not more than two courses may be taken from the same department.' The two lists become one choice of five (three from d, two from e) so the cap can hold across both: at most two History (HISA/HISE), Political Science or Sociology courses; the other departments have at most two courses in the lists."
  ],
  "courses": [
   {

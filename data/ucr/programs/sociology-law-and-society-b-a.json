@@ -821,8 +821,7 @@
      },
      {
       "type": "choose",
-      "count": 3,
-      "label": "d: Three courses chosen from",
+      "count": 5,
       "items": [
        {
         "type": "course",
@@ -858,14 +857,7 @@
         "type": "course",
         "code": "SOC 159",
         "status": "active"
-       }
-      ]
-     },
-     {
-      "type": "choose",
-      "count": 2,
-      "label": "e: Two courses chosen from",
-      "items": [
+       },
        {
         "type": "course",
         "code": "HISA 120A",
@@ -931,7 +923,69 @@
         "code": "SOC 180",
         "status": "active"
        }
-      ]
+      ],
+      "label": "d) and e) Three courses from list d) and two from list e)",
+      "limits": [
+       {
+        "least": 3,
+        "codes": [
+         "ANTH 127",
+         "ECON 119",
+         "HISE 153",
+         "PHIL 165",
+         "POSC 167",
+         "PSYC 175",
+         "SOC 159"
+        ]
+       },
+       {
+        "least": 2,
+        "codes": [
+         "HISA 120A",
+         "HISA 120B",
+         "HISE 123",
+         "LWSO 175",
+         "LWSO 175E",
+         "PHIL 164",
+         "POSC 111",
+         "POSC 166",
+         "POSC 168",
+         "POSC 186",
+         "SOC 147",
+         "SOC 149",
+         "SOC 180"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "HISA 120A",
+         "HISA 120B",
+         "HISE 123",
+         "HISE 153"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "POSC 111",
+         "POSC 166",
+         "POSC 167",
+         "POSC 168",
+         "POSC 186"
+        ]
+       },
+       {
+        "most": 2,
+        "codes": [
+         "SOC 147",
+         "SOC 149",
+         "SOC 159",
+         "SOC 180"
+        ]
+       }
+      ],
+      "notes": "d) ANTH 127, ECON 119, HISE 153, PHIL 165, POSC 167, PSYC 175, SOC 159. e) HISA 120A, HISA 120B, HISE 123, LWSO 175 (E-Z), PHIL 164, POSC 111, POSC 166, POSC 168, POSC 186, SOC 147, SOC 149, SOC 180. (HISA and HISE courses are both History.)"
      },
      {
       "type": "course",
@@ -945,7 +999,10 @@
  ],
  "overrides_applied": [
   "Text: \"No more than 5 units from any combination of SOC 190, SOC 197, SOC 198-I\"; the file capped them at 2 units and named SOC 198, which the catalog lacks (SOC 198I).",
-  "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
+  "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires.",
+  "Lists d) and e) are rebuilt below as one choice of five, so the department cap of the note holds across both.",
+  "Lists d) and e) are rebuilt below as one choice of five, so the department cap of the note holds across both.",
+  "Note to 2.d) and 2.e): 'For sections 2.d) and 2.e) combined, not more than two courses may be taken from the same department.' The two lists become one choice of five (three from d, two from e) so the cap can hold across both: at most two History (HISA/HISE), Political Science or Sociology courses; the other departments have at most two courses in the lists."
  ],
  "courses": [
   {

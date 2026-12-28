@@ -387,6 +387,29 @@ def test_anthropology_concentration_units():
         got = counted(option)
         check("Riverside Anthropology/Law and Society %s: the concentration counts 24 units" % option["label"], got == (24, []), got)
 
+def test_law_and_society_two_per_department():
+    """Law and Society majors: "For sections 2.d) and 2.e) combined, not more
+    than two courses may be taken from the same department" (pp. 115, 155,
+    ...). Lists d) and e) are one choice of five (three from d, two from e)
+    so the cap holds across both: History (HISA and HISE), Political Science
+    and Sociology are the departments with more than two courses in them.
+    The minor's page has no such sentence."""
+    d = {"ANTH 127", "ECON 119", "HISE 153", "PHIL 165", "POSC 167", "PSYC 175", "SOC 159"}
+    caps = [{"HISA 120A", "HISA 120B", "HISE 123", "HISE 153"}, {"POSC 111", "POSC 166", "POSC 167", "POSC 168", "POSC 186"},
+            {"SOC 147", "SOC 149", "SOC 159", "SOC 180"}]
+    for stem in ("anthropology", "economics", "history", "philosophy", "political-science", "psychology", "sociology", "sociology-b-s", None):
+        name = "law-and-society-b-a" if stem is None else stem.replace("-b-s", "") + "-law-and-society-" + ("b-s" if stem.endswith("-b-s") else "b-a")
+        with open(os.path.join("data", "ucr", "programs", name + ".json"), encoding="utf-8") as f:
+            section = next(s for s in json.load(f)["sections"] if "Law and Society" in s["name"] and "36 units" in s["name"])
+        both = [i for i in section["requirement"]["items"] if i.get("count") == 5]
+        limits = both[0].get("limits", []) if len(both) == 1 else []
+        got = (sorted(len(l["codes"]) for l in limits if l.get("least")), [set(l["codes"]) for l in limits if l.get("most") == 2],
+               {l["least"] for l in limits if set(l["codes"]) == d})
+        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 13], caps, {3}), got)
+    minor = program_node("law-and-society-minor", "Upper Division")
+    check("Riverside Law and Society minor: its lists stay apart (no department cap on its page)",
+          [i.get("count") for i in minor["items"]] == [None, 3, 2], [i.get("count") for i in minor["items"]])
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
@@ -407,5 +430,6 @@ if __name__ == "__main__":
     test_latin_american_minor_old_codes()
     test_japanese_mcs_134_misprint()
     test_anthropology_concentration_units()
+    test_law_and_society_two_per_department()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
