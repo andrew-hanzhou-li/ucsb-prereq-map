@@ -304,6 +304,14 @@ def test_catalog_corrections():
     found = [n for n in found if n.get("label") == "Upper-division electives"]
     got = options_of(found[0]) if found else []
     check("Feminist Studies: FMST 193, 198 and 199 are electives", all(c in got for c in ("FMST 193", "FMST 198", "FMST 199")), got[-5:])
+    # "a minimum of five courses ... designated FMST, not including FMST 193, FMST 198, or FMST 199";
+    # cross-listed courses count. FMST 1, the lower-division course, FMST 100 and the exit course give
+    # four, so at least one elective must be another.
+    limits = found[0].get("limits") or [] if found else []
+    least = [l for l in limits if l.get("least") == 1]
+    check("Feminist Studies: at least one elective is an FMST course",
+          len(least) == 1 and "FMST 120" in least[0]["codes"] and "HIS 119" in least[0]["codes"] and "HIS 112" not in least[0]["codes"]
+          and not {"FMST 193", "FMST 198", "FMST 199"} & set(least[0]["codes"]), limits)
     # "One thesis individual study course may also count toward both the thesis requirement as
     # well as one of the upper-division elective courses": one of SOCY 195A-C is in the list,
     # and the thesis (comprehensive) section shares its courses.
