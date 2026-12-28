@@ -242,6 +242,13 @@ def test_programs():
           singly(node, ["MATH 105A", "MATH 105B", "MATH 107", "COMPSCI 166"]))
     # "Five additional coherently related four-unit courses": the 1-unit laboratories
     # MATH 105LA, 105LB and 107L are taken with their lectures and are no electives alone.
+    # "ENGRCEE 20, EECS 10, EECS 12, and I&C SCI 31 are considered equivalent; only one counts
+    # toward the lower division requirement": they are in three lists, so the rule is a
+    # course-level one (data/uci/no_double_credit.json), and the graph carries it.
+    with open(os.path.join("site", "data", "uci", stem + ".json"), encoding="utf-8") as f:
+        rules = json.load(f).get("one_credit") or []
+    check("computational physics: only one of ENGRCEE 20, EECS 10, EECS 12 and I&C SCI 31 counts",
+          {"codes": ["ENGRCEE 20", "EECS 10", "EECS 12", "I&C SCI 31"]} in rules)
     labs = {"MATH 105LA", "MATH 105LB", "MATH 107L"}
     upper = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives")
     check("computational physics: no 1-unit laboratory counts as an elective",
