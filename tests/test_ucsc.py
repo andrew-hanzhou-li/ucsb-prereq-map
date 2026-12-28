@@ -263,6 +263,20 @@ def lists_with(program, section, code):
     return found
 
 
+def labelled_in(program):
+    """Each label of a built program, with the first node that has it."""
+    found = {}
+
+    def visit(node):
+        if node.get("label"):
+            found.setdefault(node["label"], node)
+        for item in node.get("items") or []:
+            visit(item)
+    for part in program["sections"]:
+        visit(part["requirement"])
+    return found
+
+
 def options_of(node):
     return ["+".join(codes_in(item)) for item in node.get("items") or []]
 
@@ -270,8 +284,11 @@ def options_of(node):
 def test_catalog_corrections():
     """Rules the outside audit found that the files missed (checked against each page)."""
     # "ENVS 115A and 115L, taken together, are approved as one elective."
-    for stem in ("environmental-sciences-b-s", "earth-sciences-minor"):
-        found = [n for n in lists_with(built_program(stem), "Upper-Division Courses", "ENVS 115A") if n.get("count") == 5]
+    for stem, section, count in (("environmental-sciences-b-s", "Upper-Division Courses", 5), ("earth-sciences-minor", "Upper-Division Courses", 5),
+                                 ("earth-sciences-b-s-general-earth-sciences-major", "Electives", 4), ("earth-sciences-b-s-geology-concentration", "Electives", 2),
+                                 ("earth-sciences-b-s-geophysics-concentration", "Electives", 4), ("earth-sciences-b-s-ocean-sciences-concentration", "Electives", 4),
+                                 ("earth-sciences-b-s-planetary-sciences-concentration", "Electives", 3)):
+        found = [n for n in lists_with(built_program(stem), section, "ENVS 115A") if n.get("count") == count]
         got = options_of(found[0]) if found else []
         check("%s: ENVS 115A with 115L is one elective" % stem,
               "ENVS 115A+ENVS 115L" in got and "ENVS 115A" not in got and "ENVS 115L" not in got, got[-3:])
@@ -304,6 +321,14 @@ def test_catalog_corrections():
     found = [n for n in found if n.get("label") == "Upper-division electives"]
     got = options_of(found[0]) if found else []
     check("Feminist Studies: FMST 193, 198 and 199 are electives", all(c in got for c in ("FMST 193", "FMST 198", "FMST 199")), got[-5:])
+    # "a minimum of five courses ... designated FMST, not including FMST 193, FMST 198, or FMST 199";
+    # cross-listed courses count. FMST 1, the lower-division course, FMST 100 and the exit course give
+    # four, so at least one elective must be another.
+    limits = found[0].get("limits") or [] if found else []
+    least = [l for l in limits if l.get("least") == 1]
+    check("Feminist Studies: at least one elective is an FMST course",
+          len(least) == 1 and "FMST 120" in least[0]["codes"] and "HIS 119" in least[0]["codes"] and "HIS 112" not in least[0]["codes"]
+          and not {"FMST 193", "FMST 198", "FMST 199"} & set(least[0]["codes"]), limits)
     # "One thesis individual study course may also count toward both the thesis requirement as
     # well as one of the upper-division elective courses": one of SOCY 195A-C is in the list,
     # and the thesis (comprehensive) section shares its courses.
@@ -317,6 +342,10 @@ def test_catalog_corrections():
         check("%s: ... only one" % stem, any(l.get("most") == 1 and set(l["codes"]) == set(thesis) for l in limits), limits)
         exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
         check("%s: ... and counts for the thesis too" % stem, bool(exit_part) and exit_part[0].get("may_share") is True)
+        # "STAT 5, STAT 7, PSYC 2, or their articulated equivalents ... may substitute for SOCY 3B."
+        stats = labelled_in(program).get("SOCY 3B or a substitute") or {}
+        check("%s: STAT 5, STAT 7 or PSYC 2 may take SOCY 3B's place" % stem,
+              stats.get("count") == 1 and options_of(stats) == ["SOCY 3B", "STAT 5", "STAT 7+STAT 7L", "PSYC 2"], options_of(stats))
     # "A number of courses offered by UC Online ... have been approved for substitution of major
     # requirements. Please see the GCH B.A. advisor": no list on the page, so the words are shown.
     upper = [s["requirement"] for s in built_program("global-and-community-health-b-a")["sections"] if s["name"] == "Upper-Division Courses"]
@@ -338,6 +367,36 @@ def test_catalog_corrections():
     found = lists_with(built_program("robotics-engineering-b-s"), "Electives", "CSE 140")
     got = options_of(found[0]) if found else []
     check("Robotics Engineering B.S.: CSE 131 is an elective", "CSE 131" in got, got[-6:])
+    # "Advanced Robotics Elective. One of the following: ECE 215 ... ECE 263": graduate courses the
+    # course data lacks, so an open list of one keeps the required course's place.
+    advanced = labelled_in(built_program("robotics-engineering-b-s")).get("Advanced Robotics Elective") or {}
+    check("Robotics Engineering B.S.: the Advanced Robotics Elective is counted",
+          advanced.get("type") == "choose" and advanced.get("count") == 1 and advanced.get("open") is True and "ECE 215" in (advanced.get("notes") or ""), advanced)
+    # Computer Science B.S.: "At most two courses can be from applied mathematics, statistics or mathematics,
+    # of which at most one may be substituted with two physics classes" from four pairs.
+    electives = labelled_in(built_program("computer-science-b-s")).get("List of B.S. electives:") or {}
+    pairs = [o for o in options_of(electives) if o.startswith("PHYS")]
+    physics = {"PHYS 6A", "PHYS 6B", "PHYS 6C", "PHYS 5A", "PHYS 15A", "PHYS 5B", "PHYS 5C", "PHYS 15C"}
+    caps = [(l.get("most"), set(l["codes"])) for l in electives.get("limits") or [] if l.get("most")]
+    check("Computer Science B.S.: two physics classes can be one elective, within the math limit, once",
+          sorted(pairs) == sorted(["PHYS 6A+PHYS 6C", "PHYS 6A+PHYS 6B", "PHYS 5A+PHYS 5C", "PHYS 5A+PHYS 15C", "PHYS 15A+PHYS 5C",
+                                   "PHYS 15A+PHYS 15C", "PHYS 5A+PHYS 5B", "PHYS 15A+PHYS 5B"])
+          and any(most == 2 and physics <= codes and "MATH 110" in codes for most, codes in caps)
+          and any(most == 1 and codes == physics for most, codes in caps), (pairs, [(m, len(c)) for m, c in caps]))
+    # East Asian Studies minor: six courses, "five of which must be 5-credit upper-division courses";
+    # "Additional lower-division coursework in Chinese or Japanese language may be needed": the language
+    # series is shown from the student's placement, not counted.
+    language = labelled_in(built_program("east-asian-studies-minor")).get("Language") or {}
+    check("East Asian Studies minor: the lower-division language series isn't required in full",
+          language.get("optional") is True and "placement exam" in (language.get("notes") or "") and "CHIN 1" in codes_in(language), language.get("optional"))
+    # Earth Sciences/Anthropology: "Students may count courses either from the CHEM 3 series or the
+    # CHEM 4 series, but they may not count both": the five science courses are one of two lists.
+    science = labelled_in(built_program("earth-sciences-anthropology-combined-major-b-a")).get("Plus five lower-division science courses") or {}
+    ways = science.get("items") or []
+    check("Earth Sciences/Anthropology: CHEM 3 and CHEM 4 series don't count together",
+          science.get("type") == "choose" and science.get("count") == 1 and len(ways) == 2 and all(w.get("count") == 5 for w in ways)
+          and "CHEM 3A" in codes_in(ways[0]) and "CHEM 4A" not in codes_in(ways[0]) and "CHEM 4A" in codes_in(ways[1]) and "CHEM 3A" not in codes_in(ways[1])
+          and all("BIOL 20A" in codes_in(w) for w in ways), [w.get("label") for w in ways])
     # Western Music: "an additional MUSC 105-series course, not already taken, or ... MUSC 120":
     # the comprehensive course can't also be the history elective, so nothing in it may share.
     program = built_program("music-b-a-western-music-concentration")
@@ -391,6 +450,17 @@ def test_catalog_corrections():
           bool(dc) and "CSE 195" in codes_in(dc) and not shares(dc) and bool(lists_with(program, "Concentration Courses", "CSE 195")))
     check("... the capstone still shares, and its notes tell of CSE 195 and ECE 118",
           bool(exit_part and capstone) and shares(exit_part) and "CSE 195" in (capstone.get("notes") or "") and "ECE 118" in (capstone.get("notes") or ""))
+    # Global Economics B.A.: "No course may satisfy more than one requirement": ECON 104, the core's
+    # DC course, is also in the fourth elective's ECON 100-189, so the core's DC group doesn't share.
+    program = built_program("global-economics-b-a")
+    groups = {}
+    for part in program["sections"]:
+        if part["name"] == "Upper-Division Courses":
+            labelled_groups(part["requirement"])
+    core_dc = groups.get("Plus one of the following disciplinary communication (DC) courses:")
+    fourth = lists_with(program, "Upper-Division Courses", "CRWN 152")
+    check("Global Economics B.A.: ECON 104 is the DC course or the fourth elective, not both",
+          bool(core_dc and fourth) and "ECON 104" in codes_in(core_dc) and "ECON 104" in codes_in(fourth[-1]) and not shares(core_dc))
 
 
 if __name__ == "__main__":

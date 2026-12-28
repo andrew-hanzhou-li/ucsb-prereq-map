@@ -1728,6 +1728,110 @@
          {
           "type": "course",
           "code": "CMPM 172"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 6A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 6C"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 6A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 6B"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 5A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 5C"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 5A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 15C"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 15A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 5C"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 15A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 15C"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 5A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 5B"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHYS 15A"
+           },
+           {
+            "type": "course",
+            "code": "PHYS 5B"
+           }
+          ]
          }
         ],
         "label": "List of B.S. electives:",
@@ -1751,7 +1855,15 @@
            "MATH 160",
            "MATH 161",
            "MATH 162",
-           "STAT 132"
+           "STAT 132",
+           "PHYS 6A",
+           "PHYS 6B",
+           "PHYS 6C",
+           "PHYS 5A",
+           "PHYS 15A",
+           "PHYS 5B",
+           "PHYS 5C",
+           "PHYS 15C"
           ]
          },
          {
@@ -1832,13 +1944,26 @@
            "CSE 186",
            "CSE 187"
           ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "PHYS 6A",
+           "PHYS 6B",
+           "PHYS 6C",
+           "PHYS 5A",
+           "PHYS 15A",
+           "PHYS 5B",
+           "PHYS 5C",
+           "PHYS 15C"
+          ]
          }
         ],
         "notes": "At least one must be a CSE course. At most two from applied mathematics, statistics or mathematics (one of these two may be replaced by two physics classes: PHYS 6A+6C, 6A+6B, 5A (or 15A)+5C (or 15C), or 5A (or 15A)+5B). Lecture/lab combinations count as one course; CSE courses numbered 201-279 also count."
        }
       ]
      },
-     "why": "The page says four courses from the list, at least one CSE course and at most two from applied mathematics, statistics or mathematics."
+     "why": "The page says four courses from the list, at least one CSE course and at most two from applied mathematics, statistics or mathematics. One of the two applied mathematics, statistics or mathematics courses may be two physics classes, from the page's four pairs (PHYS 6A and 6C, 6A and 6B, 5A or 15A and 5C or 15C, 5A or 15A and 5B; written out as eight pairs): each pair is one elective, within the at-most-two limit, and at most one pair counts. The physics labs are not part of the major."
     }
    ],
    "not_shared": {
@@ -2966,7 +3091,29 @@
      "Comprehensive Requirement"
     ],
     "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
-   }
+   },
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
   },
   "earth-sciences-anthropology-combined-major-b-a": {
    "replace": [
@@ -3067,82 +3214,134 @@
        },
        {
         "type": "choose",
-        "count": 5,
+        "count": 1,
         "label": "Plus five lower-division science courses",
         "items": [
          {
-          "type": "course",
-          "code": "BIOL 20A"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20B"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20C"
-         },
-         {
-          "type": "all",
+          "type": "choose",
+          "count": 5,
+          "label": "With the CHEM 3 series",
           "items": [
            {
             "type": "course",
-            "code": "PHYS 6A"
+            "code": "BIOL 20A"
            },
            {
             "type": "course",
-            "code": "PHYS 6L"
+            "code": "BIOE 20B"
+           },
+           {
+            "type": "course",
+            "code": "BIOE 20C"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6A"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6L"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6B"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6M"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3A"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3B"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3C"
            }
           ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 5,
+          "label": "With the CHEM 4 series",
           "items": [
            {
             "type": "course",
-            "code": "PHYS 6B"
+            "code": "BIOL 20A"
            },
            {
             "type": "course",
-            "code": "PHYS 6M"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3A"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3B"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4A"
+            "code": "BIOE 20B"
            },
            {
             "type": "course",
-            "code": "CHEM 4AL"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4B"
+            "code": "BIOE 20C"
            },
            {
-            "type": "course",
-            "code": "CHEM 4BL"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6A"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6L"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6B"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6M"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 4A"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 4AL"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 4B"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 4BL"
+             }
+            ]
            }
           ]
          }
@@ -3151,7 +3350,7 @@
        }
       ]
      },
-     "why": "The page pairs MATH 11A with 11B (OR MATH 19A with 19B), and says a lab with its lecture counts as one of the five science courses; the file let 11A or 11B alone count, listed PHYS 6A/6L separately, and merged CHEM 4A-4BL into one course."
+     "why": "The page pairs MATH 11A with 11B (OR MATH 19A with 19B), and says a lab with its lecture counts as one of the five science courses; the file let 11A or 11B alone count, listed PHYS 6A/6L separately, and merged CHEM 4A-4BL into one course. 'Students may count courses either from the CHEM 3 series or the CHEM 4 series, but they may not count both': the five courses are one of two lists, one with each series."
     },
     {
      "section": "Disciplinary Communication (DC) Requirement",
@@ -4576,9 +4775,12 @@
       "type": "all",
       "items": [
        {
-        "type": "text",
+        "type": "choose",
+        "count": 1,
+        "open": true,
         "label": "Advanced Robotics Elective",
-        "text": "Advanced Robotics Elective: one of ECE 215, ECE 216, ECE 240, ECE 242, ECE 243, ECE 244, ECE 245, ECE 246, ECE 249 or ECE 263 (graduate-level courses)."
+        "items": [],
+        "notes": "Advanced Robotics Elective: one of ECE 215, ECE 216, ECE 240, ECE 242, ECE 243, ECE 244, ECE 245, ECE 246, ECE 249 or ECE 263 (graduate-level courses). These graduate courses aren't in the course list, so the plan keeps a place for one."
        },
        {
         "type": "choose",
@@ -4715,7 +4917,7 @@
        }
       ]
      },
-     "why": "The page requires 'Advanced Robotics Elective: One of the following' (ECE 215...ECE 263, all graduate level) plus one upper-division/graduate elective; the file lost the first. CSE 131 is in the page's list (not in the current course list), so it is an option too; the file had left it out."
+     "why": "The page requires 'Advanced Robotics Elective: One of the following' (ECE 215...ECE 263, all graduate level) plus one upper-division/graduate elective; the file lost the first. CSE 131 is in the page's list (not in the current course list), so it is an option too; the file had left it out. The Advanced Robotics Elective is one required course from a list of graduate courses that the course data lacks; it is an open list of one, so a plan keeps its place (it was words only)."
     },
     {
      "section": "Disciplinary Communication (DC) Requirement",
@@ -12099,6 +12301,54 @@
       "notes": "Prerequisite: SOCY 3A and the DC requirement. Minimum two quarters of thesis study; SOCY 195C is optional."
      },
      "why": "The page says a minimum of two quarters; SOCY 195C is optional."
+    },
+    {
+     "section": "Lower-Division Courses",
+     "label": "Lower-division core courses",
+     "node": {
+      "type": "all",
+      "label": "Lower-division core courses:",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCY 3A"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "SOCY 3B or a substitute",
+        "items": [
+         {
+          "type": "course",
+          "code": "SOCY 3B"
+         },
+         {
+          "type": "course",
+          "code": "STAT 5"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "STAT 7"
+           },
+           {
+            "type": "course",
+            "code": "STAT 7L"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PSYC 2"
+         }
+        ]
+       }
+      ],
+      "notes": "Sociology majors who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A. Sociology majors who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100. The opposite substitution does not apply; neither LALS 100A nor PSYC 100 can be substituted with SOCY 3A. STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B."
+     },
+     "why": "The page: 'STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B.' So SOCY 3B is one of these (STAT 7 with its required concurrent lab STAT 7L); the file required SOCY 3B by name."
     }
    ],
    "edits": [
@@ -12172,6 +12422,54 @@
       "notes": "Prerequisite: SOCY 3A and the DC requirement. Minimum two quarters of thesis study; SOCY 195C is optional."
      },
      "why": "The page says a minimum of two quarters; SOCY 195C is optional."
+    },
+    {
+     "section": "Lower-Division Courses",
+     "label": "Lower-division core courses",
+     "node": {
+      "type": "all",
+      "label": "Lower-division core courses:",
+      "items": [
+       {
+        "type": "course",
+        "code": "SOCY 3A"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "SOCY 3B or a substitute",
+        "items": [
+         {
+          "type": "course",
+          "code": "SOCY 3B"
+         },
+         {
+          "type": "course",
+          "code": "STAT 5"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "STAT 7"
+           },
+           {
+            "type": "course",
+            "code": "STAT 7L"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PSYC 2"
+         }
+        ]
+       }
+      ],
+      "notes": "Sociology students who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A. Sociology students who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100. The opposite substitution does not apply, LALS 100A nor PSYC 100 can be substituted with SOCY 3A. STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B."
+     },
+     "why": "The page: 'STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B.' So SOCY 3B is one of these (STAT 7 with its required concurrent lab STAT 7L); the file required SOCY 3B by name."
     }
    ],
    "edits": [
@@ -17129,7 +17427,14 @@
      ],
      "why": "The page's Area Study section requires two courses outside economics; the file had no entry for it."
     }
-   ]
+   ],
+   "not_shared": {
+    "sections": [],
+    "groups": [
+     "Plus one of the following disciplinary communication (DC) courses:"
+    ],
+    "why": "The page: 'The fourth elective may be any additional 5-credit economics elective course numbered 100-189 or CRWN 152. No course may satisfy more than one requirement.' ECON 104, a DC course of the upper-division core, is in that range, so the core's DC group doesn't share. The DC section itself still shares (it repeats the core's DC course)."
+   }
   },
   "education-democracy-and-justice-b-a": {
    "replace": [
@@ -22401,7 +22706,59 @@
        "code": "FMST 199"
       }
      ],
-     "why": "The page: electives 'may be chosen from FMST 100-199', and 'FMST 193, 198, and 199 do not count toward this five-course minimum' (of FMST courses). They are still electives; the list had left them out."
+     "why": "The page: electives 'may be chosen from FMST 100-199', and 'FMST 193, 198, and 199 do not count toward this five-course minimum' (of FMST courses). They are still electives; the list had left them out. The five FMST courses the page asks for ('courses designated FMST, not including FMST 193, FMST 198, or FMST 199'; cross-listed courses count): FMST 1, the lower-division course, FMST 100 and the exit course give four, so at least one elective is an FMST course or one cross-listed with FMST.",
+     "limits": [
+      {
+       "least": 1,
+       "codes": [
+        "FMST 100",
+        "FMST 102",
+        "FMST 105",
+        "FMST 112",
+        "FMST 115",
+        "FMST 117",
+        "FMST 120",
+        "FMST 123",
+        "FMST 124",
+        "FMST 125",
+        "FMST 126",
+        "FMST 129",
+        "FMST 131",
+        "FMST 132",
+        "FMST 133",
+        "FMST 135",
+        "FMST 136",
+        "FMST 139",
+        "FMST 145",
+        "FMST 147",
+        "FMST 150",
+        "FMST 175",
+        "FMST 176",
+        "FMST 188",
+        "FMST 189",
+        "FMST 194A",
+        "FMST 194B",
+        "FMST 194C",
+        "FMST 194D",
+        "FMST 194F",
+        "FMST 194G",
+        "FMST 194H",
+        "FMST 194I",
+        "FMST 194K",
+        "FMST 194M",
+        "FMST 194O",
+        "FMST 194Q",
+        "FMST 194T",
+        "FMST 194W",
+        "FMST 194X",
+        "FMST 194Y",
+        "FMST 195",
+        "HIS 119",
+        "PHIL 147",
+        "ANTH 148"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -22777,6 +23134,15 @@
      },
      "why": "The page allows one individual study among the three electives and names CHIN 199, HIS 199, JAPN 199 and LIT 199; the list had only CHIN 199 and JAPN 199. LIT 199 is now LIT 199A-C (5 credits; LIT 199F has 2). At most one individual study counts."
     }
+   ],
+   "edits": [
+    {
+     "section": "Lower-Division Courses",
+     "label": "Language",
+     "optional": true,
+     "note": "The minor's six courses are the core course and five upper-division courses; this language series is the preparation for the upper-division language courses, taken from the course the placement exam names: \"Additional lower-division coursework in Chinese or Japanese language may be needed in order to gain the proficiency necessary to take the upper-division Chinese or Japanese language courses required for this minor.\"",
+     "why": "The page counts six courses (one core, five upper-division) and says lower-division language 'may be needed' for proficiency, starting where the placement exam puts the student. The file required all of CHIN 1-6 or JAPN 1-6, so a student who placed into CHIN 103 was told to take six more courses. The series is shown, not counted."
+    }
    ]
   },
   "earth-sciences-b-s-general-earth-sciences-major": {
@@ -22785,7 +23151,29 @@
      "Comprehensive Requirement"
     ],
     "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot be used to satisfy the upper-division elective requirement or the field/laboratory/data analysis requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
-   }
+   },
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
   },
   "earth-sciences-b-s-geophysics-concentration": {
    "not_shared": {
@@ -22793,7 +23181,29 @@
      "Comprehensive Requirement"
     ],
     "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
-   }
+   },
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
   },
   "earth-sciences-b-s-ocean-sciences-concentration": {
    "not_shared": {
@@ -22801,7 +23211,29 @@
      "Comprehensive Requirement"
     ],
     "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
-   }
+   },
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
   },
   "earth-sciences-b-s-planetary-sciences-concentration": {
    "not_shared": {
@@ -22809,7 +23241,29 @@
      "Comprehensive Requirement"
     ],
     "why": "The page: 'Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.' So the comprehensive course counts only there (the DC section, which the page lets share, still counts it)."
-   }
+   },
+   "edits": [
+    {
+     "section": "Electives",
+     "item": 0,
+     "add": [
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "ENVS 115A"
+        },
+        {
+         "type": "course",
+         "code": "ENVS 115L"
+        }
+       ]
+      }
+     ],
+     "why": "The page approves ENVS 115A and ENVS 115L, taken together, as one elective; the file had them only in the notes."
+    }
+   ]
   }
  }
 }

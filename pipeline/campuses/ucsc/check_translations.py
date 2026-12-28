@@ -45,14 +45,16 @@ def problems_of(entries, catalog, subjects):
             problems.append("%s: a text node needs its text" % where)
         if kind in ("all", "choose", "units"):
             items = node.get("items") or []
-            if not items:
+            # (An "open" list may name fewer courses than it asks for, or none: the
+            # department keeps the list, and the plan holds places for them.)
+            if not items and not node.get("open"):
                 problems.append("%s: no items" % where)
             if kind == "choose":
                 count = node.get("count")
                 countable = [i for i in items if i.get("type") != "text"]
                 if not isinstance(count, int) or count < 1:
                     problems.append("%s: bad count %r" % (where, count))
-                elif count > len(countable) and not any(i.get("type") in ("any", "range") for i in items):
+                elif count > len(countable) and not node.get("open") and not any(i.get("type") in ("any", "range") for i in items):
                     problems.append("%s: count %d but only %d items to count" % (where, count, len(countable)))
             if kind == "units" and not isinstance(node.get("units"), (int, float)):
                 problems.append("%s: bad units %r" % (where, node.get("units")))
