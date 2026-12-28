@@ -860,7 +860,7 @@ def test_other_codes_read_by_hand():
 
 def test_one_credit():
     """Courses of which only one earns credit: a program gets the rules it can meet."""
-    tree = {"type": "all", "items": [req_course(code) for code in ("A 1", "B 1", "C 1", "D 1", "E 1")]}
+    tree = {"type": "choose", "count": 2, "items": [req_course(code) for code in ("A 1", "B 1", "C 1", "D 1", "E 1")]}
     major = {"id": "UCSD-MAJOR-x", "kind": "major", "sections": [{"name": "Core", "requirement": tree}]}
     ONE_CREDIT.extend([
         {"codes": ["A 1", "B 1", "Z 1"], "kind": "one_of"}, {"codes": ["A 1", "Z 1"], "kind": "one_of"},
@@ -869,11 +869,50 @@ def test_one_credit():
         {"codes": ["E 1", "E 2"], "kind": "one_of"}])
     SAME_COURSES.update({"E 1": ["E 2"], "E 2": ["E 1"]})
     got, department = one_credit(major), one_credit(dict(major, kind="department"))
+    both = {"type": "all", "items": [req_course("A 1"), req_course("B 1")]}
+    asks = one_credit(dict(major, sections=major["sections"] + [{"name": "Both", "requirement": both}]))
     ONE_CREDIT.clear()
     SAME_COURSES.clear()
     check("one credit: the rules with two courses of the program", got == [
         {"codes": ["A 1", "B 1"]}, {"codes": ["C 1"], "after": ["A 1", "B 1"]}, {"codes": ["D 1"], "after": ["A 1"], "units": 2}], got)
     check("one credit: a department's list has none", department == [])
+    check("one credit: no rule against two courses the program asks for", asks == got[1:], asks)
+
+
+def always_taken(node, together):
+    """The codes that doing this node always takes. `together` gets each such set:
+    a "complete all" with both CHEM 132A and CHEM 132B in it wants both."""
+    if node.get("optional"):
+        return set()
+    if node["type"] == "course":
+        return {node["code"]} if node.get("code") else set()
+    parts = [always_taken(item, together) for item in node.get("items") or []]
+    if node["type"] != "all" and not (node["type"] == "choose" and node.get("count") == len(parts)):
+        return set()
+    codes = set().union(*parts)
+    together.append(codes)
+    return codes
+
+
+def test_one_credit_fits_programs():
+    """No rule says "only one of these earns credit" about two courses that the
+    program itself asks for."""
+    for campus in sorted(CAMPUS_PATHS):
+        rules, against = 0, []
+        for path in glob.glob(os.path.join("site", "data", campus, "*.json")):
+            with open(path, encoding="utf-8") as f:
+                graph = json.load(f)
+            if not isinstance(graph, dict) or not graph.get("one_credit"):
+                continue
+            together = []
+            sections = [always_taken(s["requirement"], together) for s in graph["major"]["sections"] if not s.get("optional")]
+            together.append(set().union(*sections))
+            for rule in graph["one_credit"]:
+                rules += 1
+                if not rule.get("after"):
+                    against += [(os.path.basename(path), sorted(codes & set(rule["codes"]))) for codes in together if len(codes & set(rule["codes"])) > 1]
+        check("%s: some programs know courses of which only one earns credit" % campus, rules > 0)
+        check("%s: no such rule about two courses a program asks for" % campus, not against, against[:5])
 
 
 def test_other_codes_everywhere():
@@ -935,6 +974,7 @@ if __name__ == "__main__":
     test_other_codes()
     test_other_codes_read_by_hand()
     test_one_credit()
+    test_one_credit_fits_programs()
     test_other_codes_everywhere()
     test_site_names()
     print("%d checks passed, %d failed" % (passed, failed))

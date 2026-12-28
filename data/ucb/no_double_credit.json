@@ -1,0 +1,2463 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "AEROENG C184",
+    "CIVENG C138"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MECENG C184, CIVENG C138 | creditRestrictionCourses: MECENG C184, AEROENG C184",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for AEROENG C184 after completing\" each"
+  },
+  {
+   "codes": [
+    "AFRICAM 131",
+    "AFRICAM N131"
+   ],
+   "kind": "not_after",
+   "first": "AFRICAM N131",
+   "quote": "creditRestrictionCourses: AFRICAM N131, group 1002551",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for AFRICAM 131 after completing\" each"
+  },
+  {
+   "codes": [
+    "AFRICAM C156",
+    "GEOG C155"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: GEOG C155 | creditRestrictionCourses: AFRICAM C156",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for AFRICAM C156 after completing\" each"
+  },
+  {
+   "codes": [
+    "AMERSTD 138AC",
+    "HISTORY C139D"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: HISTORY C139D | creditRestrictionCourses: AMERSTD 138AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for AMERSTD 138AC after completing\" each"
+  },
+  {
+   "codes": [
+    "AMERSTD C112",
+    "GEOG C160"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: GEOG C160 | creditRestrictionCourses: AMERSTD C112",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for AMERSTD C112 after completing\" each"
+  },
+  {
+   "codes": [
+    "ANTHRO 3AC",
+    "ANTHRO 3"
+   ],
+   "kind": "not_after",
+   "first": "ANTHRO 3",
+   "quote": "creditRestrictionCourses: ANTHRO 3, group 1008911, group 1009131, group 1009141",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ANTHRO 3AC after completing\" each"
+  },
+  {
+   "codes": [
+    "ART C100",
+    "HISTART C106"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: GEOG C100, HISTART C106 | creditRestrictionCourses: ART C100, GEOG C100",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ART C100 after completing\" each"
+  },
+  {
+   "codes": [
+    "ASAMST 143",
+    "ASAMST 143AC"
+   ],
+   "kind": "not_after",
+   "first": "ASAMST 143AC",
+   "quote": "creditRestrictionCourses: ASAMST 143AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ASAMST 143 after completing\" each"
+  },
+  {
+   "codes": [
+    "ASAMST 145",
+    "ASAMST 145AC"
+   ],
+   "kind": "not_after",
+   "first": "ASAMST 145AC",
+   "quote": "creditRestrictionCourses: ASAMST 145AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ASAMST 145 after completing\" each"
+  },
+  {
+   "codes": [
+    "BIOENG 102",
+    "MECENG C85"
+   ],
+   "kind": "not_after",
+   "first": "MECENG C85",
+   "quote": "Students will receive no credit for BIO ENG 102 after completing MEC ENG C85.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "BIOENG 103",
+    "CHEM 120B"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 120B",
+   "quote": "creditRestrictionCourses: MCELLBI C100A, CHEM 120B, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BIOENG 103 after completing\" each"
+  },
+  {
+   "codes": [
+    "BIOENG 103",
+    "CHEM C130"
+   ],
+   "kind": "not_after",
+   "first": "CHEM C130",
+   "quote": "creditRestrictionCourses: MCELLBI C100A, CHEM 120B, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BIOENG 103 after completing\" each"
+  },
+  {
+   "codes": [
+    "BIOENG 103",
+    "MCELLBI C100A"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI C100A",
+   "quote": "creditRestrictionCourses: MCELLBI C100A, CHEM 120B, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BIOENG 103 after completing\" each"
+  },
+  {
+   "codes": [
+    "BIOENG C131",
+    "BIOENG 131"
+   ],
+   "kind": "not_after",
+   "first": "BIOENG 131",
+   "quote": "creditRestrictionCourses: BIOENG 131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BIOENG C131 after completing\" each"
+  },
+  {
+   "codes": [
+    "BIOENG C137",
+    "MECENG C178"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MECENG C178 | creditRestrictionCourses: BIOENG C137",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BIOENG C137 after completing\" each"
+  },
+  {
+   "codes": [
+    "BURMESE 1A",
+    "BURMESE 1B"
+   ],
+   "kind": "not_after",
+   "first": "BURMESE 1B",
+   "quote": "creditRestrictionCourses: BURMESE 1B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for BURMESE 1A after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 120A",
+    "CHEM 130B"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 130B",
+   "quote": "creditRestrictionCourses: CHEM 130B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 120A after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 125",
+    "CHEM C182"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: EPS C182, CHEM C182 | creditRestrictionCourses: CHEM 125, EPS C182",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 125 after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 125",
+    "EPS C182"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: EPS C182, CHEM C182 | creditRestrictionCourses: CHEM C182, CHEM 125",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 125 after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 135",
+    "MCELLBI 100B"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 100B",
+   "quote": "creditRestrictionCourses: MCELLBI 102, MCELLBI 100B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 135 after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 135",
+    "MCELLBI 102"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MCELLBI 102, MCELLBI 100B | creditRestrictionCourses: CHEM C130, MCELLBI 100B, CHEM 135, MCELLBI C100A, MCELLBI 110",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 135 after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 1A",
+    "CHEM 1AD"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 1AD",
+   "quote": "creditRestrictionCourses: CHEM 4A, CHEM 1AD",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 1A after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 1A",
+    "CHEM 4A"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM 4A, CHEM 1AD | creditRestrictionCourses: CHEM 1A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 1A after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 1AL",
+    "CHEM 4A"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 4A",
+   "quote": "creditRestrictionCourses: CHEM 4A, CHEM 1A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 1AL after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 1B",
+    "CHEM 4B"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 4B",
+   "quote": "creditRestrictionCourses: CHEM 4B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 1B after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 3A",
+    "CHEM 12A"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM 12A | creditRestrictionCourses: CHEM 3AL, CHEM 3A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 3A after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 3AL",
+    "CHEM 12A"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM 12A | creditRestrictionCourses: CHEM 3AL, CHEM 3A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 3AL after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 3B",
+    "CHEM 12B"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM 12B | creditRestrictionCourses: CHEM 3B, CHEM 3BL",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 3B after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM 3BL",
+    "CHEM 12B"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM 12B | creditRestrictionCourses: CHEM 3B, CHEM 3BL",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM 3BL after completing\" each"
+  },
+  {
+   "codes": [
+    "CHEM N3AL",
+    "CHEM 12A"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 12A",
+   "quote": "creditRestrictionCourses: CHEM 12A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHEM N3AL after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 100XA",
+    "CHINESE 100A"
+   ],
+   "kind": "not_after",
+   "first": "CHINESE 100A",
+   "quote": "creditRestrictionCourses: CHINESE 100A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 100XA after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 10X",
+    "CHINESE 10A"
+   ],
+   "kind": "not_after",
+   "first": "CHINESE 10A",
+   "quote": "creditRestrictionCourses: CHINESE 10A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 10X after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 1B",
+    "CHINESE 1X"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1031521, CHINESE 1X | creditRestrictionCourses: CHINESE 1A, CHINESE 1B, CHINESE 1Y, group 1031521",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 1B after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 1X",
+    "CHINESE 1A"
+   ],
+   "kind": "not_after",
+   "first": "CHINESE 1A",
+   "quote": "creditRestrictionCourses: CHINESE 1A, CHINESE 1B, CHINESE 1Y, group 1031521",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 1X after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 1Y",
+    "CHINESE 1A"
+   ],
+   "kind": "not_after",
+   "first": "CHINESE 1A",
+   "quote": "creditRestrictionCourses: CHINESE 1B, CHINESE 1A, CHINESE 1X, group 1031521",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 1Y after completing\" each"
+  },
+  {
+   "codes": [
+    "CHINESE 1Y",
+    "CHINESE 1B"
+   ],
+   "kind": "not_after",
+   "first": "CHINESE 1B",
+   "quote": "creditRestrictionCourses: CHINESE 1B, CHINESE 1A, CHINESE 1X, group 1031521",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CHINESE 1Y after completing\" each"
+  },
+  {
+   "codes": [
+    "CIVENG 120",
+    "CIVENG 140"
+   ],
+   "kind": "not_after",
+   "first": "CIVENG 140",
+   "quote": "creditRestrictionCourses: CIVENG 140, group 1034521",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CIVENG 120 after completing\" each"
+  },
+  {
+   "codes": [
+    "CIVENG 126",
+    "MECENG 104"
+   ],
+   "kind": "not_after",
+   "first": "MECENG 104",
+   "quote": "creditRestrictionCourses: MECENG 104",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CIVENG 126 after completing\" each"
+  },
+  {
+   "codes": [
+    "CIVENG 187",
+    "CIVENG 190S"
+   ],
+   "kind": "not_after",
+   "first": "CIVENG 190S",
+   "quote": "Students will receive no credit for CIV ENG 187 after completing CIV ENG 190S.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "CIVENG C138",
+    "MECENG C184"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MECENG C184, AEROENG C184 | creditRestrictionCourses: CIVENG C138, AEROENG C184",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CIVENG C138 after completing\" each"
+  },
+  {
+   "codes": [
+    "CMPBIO C131",
+    "BIOENG 131"
+   ],
+   "kind": "not_after",
+   "first": "BIOENG 131",
+   "quote": "creditRestrictionCourses: BIOENG 131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CMPBIO C131 after completing\" each"
+  },
+  {
+   "codes": [
+    "COGSCI 1",
+    "COGSCI 1B"
+   ],
+   "kind": "not_after",
+   "first": "COGSCI 1B",
+   "quote": "Students will receive no credit for COG SCI 1 after completing COG SCI C1, COG SCI N1, or COG SCI 1B.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "COGSCI C131",
+    "COGSCI 131"
+   ],
+   "kind": "not_after",
+   "first": "COGSCI 131",
+   "quote": "Students will receive no credit for COG SCI C131 after completing COG SCI 131.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "COMLIT 151",
+    "AGRS 130"
+   ],
+   "kind": "not_after",
+   "first": "AGRS 130",
+   "quote": "creditRestrictionCourses: group 1104381, MELC 108, AGRS 130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for COMLIT 151 after completing\" each"
+  },
+  {
+   "codes": [
+    "COMPSCI 195",
+    "COMPSCI H195"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1237961, COMPSCI H195, group 1237962 | creditRestrictionCourses: group 1237961, COMPSCI 195, group 1237962",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for COMPSCI 195 after completing\" each"
+  },
+  {
+   "codes": [
+    "COMPSCI 61B",
+    "COMPSCI 61BL"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for COMPSCI 61B after completing COMPSCI 61BL, or COMPSCI 47B. | creditRestrictionCourses: COMPSCI 47B, COMPSCI 61B",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "COMPSCI 70",
+    "MATH 55"
+   ],
+   "kind": "not_after",
+   "first": "MATH 55",
+   "quote": "creditRestrictionCourses: MATH 55",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for COMPSCI 70 after completing\" each"
+  },
+  {
+   "codes": [
+    "COMPSCI C176",
+    "COMPSCI 176"
+   ],
+   "kind": "not_after",
+   "first": "COMPSCI 176",
+   "quote": "Students will receive no credit for COMPSCI C176 after completing COMPSCI 176.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "COMPSCI C177",
+    "ECON C147"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: ECON C147 | creditRestrictionCourses: COMPSCI C177",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for COMPSCI C177 after completing\" each"
+  },
+  {
+   "codes": [
+    "CYPLAN 115",
+    "CYPLAN N115"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CYPLAN N115 | creditRestrictionCourses: CYPLAN 115",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for CYPLAN 115 after completing\" each"
+  },
+  {
+   "codes": [
+    "DUTCH C170",
+    "HISTORY C194"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: SOCIOL C189, HISTORY C194 | creditRestrictionCourses: SOCIOL C189, DUTCH C170",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for DUTCH C170 after completing\" each"
+  },
+  {
+   "codes": [
+    "DUTCH C170",
+    "SOCIOL C189"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: SOCIOL C189, HISTORY C194 | creditRestrictionCourses: DUTCH C170, HISTORY C194",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for DUTCH C170 after completing\" each"
+  },
+  {
+   "codes": [
+    "EALANG C134",
+    "SLAVIC C134N"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: SLAVIC C134N | creditRestrictionCourses: EALANG C134",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for EALANG C134 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 1",
+    "ECON 2"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: ECON 2 | Students will receive no credit for ECON 2 after completing ENVECON 1, ECON 3, or ECON 1.",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON 1 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 100A",
+    "ECON 101A"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 100A after completing ECON 101A, UGBA 101A, or ECON S100A. | Students will receive no credit for ECON 101A after completing ECON 100A, or UGBA 101A.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 100A",
+    "UGBA 101A"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 100A after completing ECON 101A, UGBA 101A, or ECON S100A. | Students will receive no credit for UGBA 101A after completing ECON 100A, ECON 101A, BUS ADM 110, ENVECON 100, BUS ADM S110, IAS 106, or POLECON 106.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 100B",
+    "ECON 101B"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 100B after completing ECON 101B, UGBA 101B, or ECON S100B. | creditRestrictionCourses: UGBA 101B, ECON 100B",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 100B",
+    "UGBA 101B"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 100B after completing ECON 101B, UGBA 101B, or ECON S100B. | Students will receive no credit for UGBA 101B after completing ECON 100B, ECON 101B, BUS ADM 111, IAS 107, or POLECON 107.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 101A",
+    "UGBA 101A"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 101A after completing ECON 100A, or UGBA 101A. | Students will receive no credit for UGBA 101A after completing ECON 100A, ECON 101A, BUS ADM 110, ENVECON 100, BUS ADM S110, IAS 106, or POLECON 106.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 101B",
+    "UGBA 101B"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: UGBA 101B, ECON 100B | Students will receive no credit for UGBA 101B after completing ECON 100B, ECON 101B, BUS ADM 111, IAS 107, or POLECON 107.",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON 101B after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 104",
+    "ECON C110"
+   ],
+   "kind": "not_after",
+   "first": "ECON C110",
+   "quote": "creditRestrictionCourses: group 1232294, group 1232291, ECON C110, POLSCI C135, group 1232292, group 1232293, group 1053271",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON 104 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 104",
+    "POLSCI C135"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI C135",
+   "quote": "creditRestrictionCourses: group 1232294, group 1232291, ECON C110, POLSCI C135, group 1232292, group 1232293, group 1053271",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON 104 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 113",
+    "ECON N113"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 113 after completing ECON N113. | Students will receive no credit for ECON N113 after completing ECON 113.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 136",
+    "UGBA 103"
+   ],
+   "kind": "not_after",
+   "first": "UGBA 103",
+   "quote": "creditRestrictionCourses: group 1053521, UGBA 103",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON 136 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON 140",
+    "ECON 141"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 140 after completing ECON 141. | Students will receive no credit for ECON 141 after completing ECON S141, or ECON 140.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 151",
+    "ECON 152"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for ECON 151 after completing ECON 152. | Students will receive no credit for ECON 152 after completing ECON 151.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON C181",
+    "ECON N181"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1225421, ECON N181, UGBA 118, ENVECON C181 | creditRestrictionCourses: group 1052171, ECON C181, ENVECON C181",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON C181 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON C181",
+    "UGBA 118"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1225421, ECON N181, UGBA 118, ENVECON C181 | creditRestrictionCourses: group 1052171, ECON C181, group 1024531, ENVECON C181",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON C181 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON C184",
+    "ENVECON C132"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: ENVECON C132 | creditRestrictionCourses: ECON C184",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON C184 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON C3",
+    "ECON 1"
+   ],
+   "kind": "not_after",
+   "first": "ECON 1",
+   "quote": "creditRestrictionCourses: group 1053191, ENVECON C1, ECON 1",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON C3 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON H191",
+    "ECON 191"
+   ],
+   "kind": "not_after",
+   "first": "ECON 191",
+   "quote": "Students will receive no credit for ECON H191 after completing ECON 191.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON N136",
+    "ECON 136"
+   ],
+   "kind": "not_after",
+   "first": "ECON 136",
+   "quote": "creditRestrictionCourses: group 1053521, ECON 136",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON N136 after completing\" each"
+  },
+  {
+   "codes": [
+    "ECON N181",
+    "ENVECON C181"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1052171, ECON C181, ENVECON C181 | creditRestrictionCourses: group 1225421, ECON N181, ECON C181, UGBA 118",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ECON N181 after completing\" each"
+  },
+  {
+   "codes": [
+    "EDUC C148",
+    "GLOBAL C128"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: GLOBAL C128 | creditRestrictionCourses: EDUC C148",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for EDUC C148 after completing\" each"
+  },
+  {
+   "codes": [
+    "ELENG 105",
+    "ELENG 140"
+   ],
+   "kind": "not_after",
+   "first": "ELENG 140",
+   "quote": "Students will receive no credit for EL ENG 105 after completing EL ENG 240A, or EL ENG 140.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ENERES C100",
+    "PUBPOL C184"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PUBPOL C184 | creditRestrictionCourses: ENERES C100",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENERES C100 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENERES C180",
+    "ENERES 180"
+   ],
+   "kind": "not_after",
+   "first": "ENERES 180",
+   "quote": "creditRestrictionCourses: ENERES 180",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENERES C180 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENERES C192",
+    "UGBA C192R"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: UGBA C192R | creditRestrictionCourses: ENERES C192",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENERES C192 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENGIN 120",
+    "INDENG 120"
+   ],
+   "kind": "not_after",
+   "first": "INDENG 120",
+   "quote": "creditRestrictionCourses: INDENG 120, group 1067061",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENGIN 120 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENGIN 7",
+    "ENGIN W7"
+   ],
+   "kind": "not_after",
+   "first": "ENGIN W7",
+   "quote": "Students will receive no credit for ENGIN 7 after completing ENGIN 77, or ENGIN W7.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ENGLISH 165AC",
+    "ENGLISH 165"
+   ],
+   "kind": "not_after",
+   "first": "ENGLISH 165",
+   "quote": "creditRestrictionCourses: ENGLISH 165",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENGLISH 165AC after completing\" each"
+  },
+  {
+   "codes": [
+    "ENVECON 100",
+    "ECON 100A"
+   ],
+   "kind": "not_after",
+   "first": "ECON 100A",
+   "quote": "Students will receive no credit for ENVECON 100 after completing ECON 100A.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ENVECON C1",
+    "ECON 1"
+   ],
+   "kind": "not_after",
+   "first": "ECON 1",
+   "quote": "creditRestrictionCourses: group 1053191, ECON C3, ECON 1",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENVECON C1 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENVECON C180",
+    "ENERES 180"
+   ],
+   "kind": "not_after",
+   "first": "ENERES 180",
+   "quote": "creditRestrictionCourses: ENERES 180",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENVECON C180 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENVECON C181",
+    "UGBA 118"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1225421, ECON N181, ECON C181, UGBA 118 | creditRestrictionCourses: group 1052171, ECON C181, group 1024531, ENVECON C181",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ENVECON C181 after completing\" each"
+  },
+  {
+   "codes": [
+    "ENVECON N151",
+    "ECON C171"
+   ],
+   "kind": "not_after",
+   "first": "ECON C171",
+   "quote": "Students will receive no credit for ENVECON N151 after completing ECON N171, ENVECON C151, or ECON C171.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ENVECON N151",
+    "ENVECON C151"
+   ],
+   "kind": "not_after",
+   "first": "ENVECON C151",
+   "quote": "Students will receive no credit for ENVECON N151 after completing ECON N171, ENVECON C151, or ECON C171.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "EPS 82",
+    "EPS N82"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for EPS 82 after completing EPS N82. | creditRestrictionCourses: EPS 82",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "EPS C181",
+    "GEOG C139"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1072771, GEOG C139, group 1072751, group 1088091 | creditRestrictionCourses: group 1072771, group 1072751, EPS C181, group 1088091",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for EPS C181 after completing\" each"
+  },
+  {
+   "codes": [
+    "ESPM C115A",
+    "INTEGBI C171"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: INTEGBI C171, group 1074751 | creditRestrictionCourses: ESPM C115A, group 1074751",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ESPM C115A after completing\" each"
+  },
+  {
+   "codes": [
+    "ESPM C125",
+    "GEOG C148"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: INTEGBI C166, GEOG C148 | creditRestrictionCourses: INTEGBI C166, ESPM C125",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ESPM C125 after completing\" each"
+  },
+  {
+   "codes": [
+    "ESPM C125",
+    "INTEGBI C166"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: INTEGBI C166, GEOG C148 | creditRestrictionCourses: ESPM C125, GEOG C148",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ESPM C125 after completing\" each"
+  },
+  {
+   "codes": [
+    "ESPM C156",
+    "INTEGBI C145"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: INTEGBI C145 | creditRestrictionCourses: ESPM C156",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ESPM C156 after completing\" each"
+  },
+  {
+   "codes": [
+    "ESPM C172",
+    "ESPM 172"
+   ],
+   "kind": "not_after",
+   "first": "ESPM 172",
+   "quote": "Students will receive no credit for ESPM C172 after completing CIV ENG 172, or ESPM 172.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ESPM W169",
+    "ESPM 169"
+   ],
+   "kind": "not_after",
+   "first": "ESPM 169",
+   "quote": "Students will receive no credit for ESPM W169 after completing ESPM 169.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "ETHSTD 100",
+    "ETHSTD N100"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1078441, group 1078451, ETHSTD N100 | creditRestrictionCourses: group 1078451, ETHSTD 100",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 100 after completing\" each"
+  },
+  {
+   "codes": [
+    "ETHSTD 103A",
+    "ETHSTD 103B"
+   ],
+   "kind": "not_after",
+   "first": "ETHSTD 103B",
+   "quote": "creditRestrictionCourses: ETHSTD 103B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 103A after completing\" each"
+  },
+  {
+   "codes": [
+    "ETHSTD 147",
+    "ETHSTD N147"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: ETHSTD N147 | creditRestrictionCourses: ETHSTD 147",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 147 after completing\" each"
+  },
+  {
+   "codes": [
+    "ETHSTD 160AC",
+    "PUBPOL 160AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PUBPOL 160AC | creditRestrictionCourses: ETHSTD 160AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 160AC after completing\" each"
+  },
+  {
+   "codes": [
+    "ETHSTD 190",
+    "ETHSTD N144"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1078511, ETHSTD N144 | creditRestrictionCourses: ETHSTD 190, group 1077651, group 1078511",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 190 after completing\" each"
+  },
+  {
+   "codes": [
+    "ETHSTD 197AC",
+    "PUBPOL 162AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PUBPOL 162AC | creditRestrictionCourses: ETHSTD 197AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for ETHSTD 197AC after completing\" each"
+  },
+  {
+   "codes": [
+    "FILM 125",
+    "FILM 129"
+   ],
+   "kind": "not_after",
+   "first": "FILM 129",
+   "quote": "Students will receive no credit for FILM 125 after completing FILM 28A, or FILM 129.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "GEOG C100",
+    "HISTART C106"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: ART C100, HISTART C106 | creditRestrictionCourses: ART C100, GEOG C100",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GEOG C100 after completing\" each"
+  },
+  {
+   "codes": [
+    "GEOG C135",
+    "GEOG 135"
+   ],
+   "kind": "not_after",
+   "first": "GEOG 135",
+   "quote": "Students will receive no credit for GEOG C135 after completing GEOG 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "GEOG C148",
+    "INTEGBI C166"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: INTEGBI C166, ESPM C125 | creditRestrictionCourses: ESPM C125, GEOG C148",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GEOG C148 after completing\" each"
+  },
+  {
+   "codes": [
+    "GEOG C32",
+    "GLOBAL 10A"
+   ],
+   "kind": "not_after",
+   "first": "GLOBAL 10A",
+   "quote": "creditRestrictionCourses: GLOBAL 10A, GLOBAL C10A, PACS 10, group 1048131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GEOG C32 after completing\" each"
+  },
+  {
+   "codes": [
+    "GEOG C32",
+    "PACS 10"
+   ],
+   "kind": "not_after",
+   "first": "PACS 10",
+   "quote": "creditRestrictionCourses: GLOBAL 10A, GLOBAL C10A, PACS 10, group 1048131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GEOG C32 after completing\" each"
+  },
+  {
+   "codes": [
+    "GEOG N130",
+    "GEOG 130"
+   ],
+   "kind": "not_after",
+   "first": "GEOG 130",
+   "quote": "creditRestrictionCourses: group 1087641, group 1087631, GEOG 130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GEOG N130 after completing\" each"
+  },
+  {
+   "codes": [
+    "GERMAN 131",
+    "GERMAN 140"
+   ],
+   "kind": "not_after",
+   "first": "GERMAN 140",
+   "quote": "creditRestrictionCourses: GERMAN 140, group 1089861",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GERMAN 131 after completing\" each"
+  },
+  {
+   "codes": [
+    "GERMAN 157B",
+    "GERMAN 157"
+   ],
+   "kind": "not_after",
+   "first": "GERMAN 157",
+   "quote": "creditRestrictionCourses: GERMAN 157",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GERMAN 157B after completing\" each"
+  },
+  {
+   "codes": [
+    "GERMAN H196A",
+    "GERMAN H196"
+   ],
+   "kind": "not_after",
+   "first": "GERMAN H196",
+   "quote": "creditRestrictionCourses: GERMAN H196",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GERMAN H196A after completing\" each"
+  },
+  {
+   "codes": [
+    "GERMAN H196B",
+    "GERMAN H196"
+   ],
+   "kind": "not_after",
+   "first": "GERMAN H196",
+   "quote": "creditRestrictionCourses: GERMAN H196",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GERMAN H196B after completing\" each"
+  },
+  {
+   "codes": [
+    "GLOBAL 173",
+    "PACS 126"
+   ],
+   "kind": "not_after",
+   "first": "PACS 126",
+   "quote": "creditRestrictionCourses: PACS 126",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GLOBAL 173 after completing\" each"
+  },
+  {
+   "codes": [
+    "GLOBAL C10A",
+    "GLOBAL 10A"
+   ],
+   "kind": "not_after",
+   "first": "GLOBAL 10A",
+   "quote": "creditRestrictionCourses: GLOBAL 10A, GEOG C32, PACS 10, group 1048131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GLOBAL C10A after completing\" each"
+  },
+  {
+   "codes": [
+    "GLOBAL C10A",
+    "PACS 10"
+   ],
+   "kind": "not_after",
+   "first": "PACS 10",
+   "quote": "creditRestrictionCourses: GLOBAL 10A, GEOG C32, PACS 10, group 1048131",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GLOBAL C10A after completing\" each"
+  },
+  {
+   "codes": [
+    "GREEK 105",
+    "GREEK 125"
+   ],
+   "kind": "not_after",
+   "first": "GREEK 125",
+   "quote": "creditRestrictionCourses: GREEK 125",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GREEK 105 after completing\" each"
+  },
+  {
+   "codes": [
+    "GWS 181AC",
+    "ETHSTD 181AC"
+   ],
+   "kind": "not_after",
+   "first": "ETHSTD 181AC",
+   "quote": "creditRestrictionCourses: SOCWEL 185AC, ETHSTD 181AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GWS 181AC after completing\" each"
+  },
+  {
+   "codes": [
+    "GWS 181AC",
+    "SOCWEL 185AC"
+   ],
+   "kind": "not_after",
+   "first": "SOCWEL 185AC",
+   "quote": "creditRestrictionCourses: SOCWEL 185AC, ETHSTD 181AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GWS 181AC after completing\" each"
+  },
+  {
+   "codes": [
+    "GWS 80",
+    "LS C180Y"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: LS C180Y | creditRestrictionCourses: GWS 80",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for GWS 80 after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTART 11",
+    "HISTART 10B"
+   ],
+   "kind": "not_after",
+   "first": "HISTART 10B",
+   "quote": "Students will receive no credit for HISTART 11 after completing HISTART 10B, or HISTART C11.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "HISTART C156B",
+    "HISTORY C188A"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: HISTORY C188A | creditRestrictionCourses: HISTART C156B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTART C156B after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 127AC",
+    "HISTORY 128AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1101591, HISTORY 128AC, group 1098531 | creditRestrictionCourses: HISTORY 127AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 127AC after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 160",
+    "ECON 115"
+   ],
+   "kind": "not_after",
+   "first": "ECON 115",
+   "quote": "creditRestrictionCourses: ECON 115",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 160 after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 175B",
+    "HISTORY C175B"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY C175B",
+   "quote": "creditRestrictionCourses: HISTORY C175B, UGIS C155, RELIGST C135",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 175B after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 175B",
+    "RELIGST C135"
+   ],
+   "kind": "not_after",
+   "first": "RELIGST C135",
+   "quote": "creditRestrictionCourses: HISTORY C175B, UGIS C155, RELIGST C135",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 175B after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 175B",
+    "UGIS C155"
+   ],
+   "kind": "not_after",
+   "first": "UGIS C155",
+   "quote": "creditRestrictionCourses: HISTORY C175B, UGIS C155, RELIGST C135",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 175B after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY 180",
+    "HISTORY 180T"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY 180T",
+   "quote": "creditRestrictionCourses: HISTORY 180T",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY 180 after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY C182A",
+    "HISTORY 182AT"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY 182AT",
+   "quote": "Students will receive no credit for HISTORY C182A after completing ISF C100G, HISTORY 182AT, or HISTORY 182CT.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "HISTORY C182A",
+    "HISTORY 182CT"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY 182CT",
+   "quote": "Students will receive no credit for HISTORY C182A after completing ISF C100G, HISTORY 182AT, or HISTORY 182CT.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "HISTORY C182A",
+    "ISF C100G"
+   ],
+   "kind": "not_after",
+   "first": "ISF C100G",
+   "quote": "Students will receive no credit for HISTORY C182A after completing ISF C100G, HISTORY 182AT, or HISTORY 182CT.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "HISTORY C183A",
+    "STS C103"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: STS C103 | creditRestrictionCourses: HISTORY C183A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY C183A after completing\" each"
+  },
+  {
+   "codes": [
+    "HISTORY C194",
+    "SOCIOL C189"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: SOCIOL C189, DUTCH C170 | creditRestrictionCourses: DUTCH C170, HISTORY C194",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for HISTORY C194 after completing\" each"
+  },
+  {
+   "codes": [
+    "INDENG 142A",
+    "COMPSCI 189"
+   ],
+   "kind": "not_after",
+   "first": "COMPSCI 189",
+   "quote": "Students will receive no credit for IND ENG 142A after completing IND ENG 142, IND ENG 242, IND ENG 242A, COMPSCI 189, COMPSCI 289, or STAT 154.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INDENG 142A",
+    "INDENG 142"
+   ],
+   "kind": "not_after",
+   "first": "INDENG 142",
+   "quote": "Students will receive no credit for IND ENG 142A after completing IND ENG 142, IND ENG 242, IND ENG 242A, COMPSCI 189, COMPSCI 289, or STAT 154.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INDENG 142A",
+    "STAT 154"
+   ],
+   "kind": "not_after",
+   "first": "STAT 154",
+   "quote": "Students will receive no credit for IND ENG 142A after completing IND ENG 142, IND ENG 242, IND ENG 242A, COMPSCI 189, COMPSCI 289, or STAT 154.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INDENG 165",
+    "STAT 135"
+   ],
+   "kind": "not_after",
+   "first": "STAT 135",
+   "quote": "creditRestrictionCourses: STAT 135",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for INDENG 165 after completing\" each"
+  },
+  {
+   "codes": [
+    "INDENG 171",
+    "UGBA 105"
+   ],
+   "kind": "not_after",
+   "first": "UGBA 105",
+   "quote": "Students will receive no credit for IND ENG 171 after completing UGBA 105.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INDENG 172",
+    "STAT 134"
+   ],
+   "kind": "not_after",
+   "first": "STAT 134",
+   "quote": "Students will receive no credit for IND ENG 172 after completing STAT 134, or STAT C140.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INDENG 172",
+    "STAT C140"
+   ],
+   "kind": "not_after",
+   "first": "STAT C140",
+   "quote": "Students will receive no credit for IND ENG 172 after completing STAT 134, or STAT C140.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "INTEGBI 132",
+    "MCELLBI 136"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MCELLBI 136 | creditRestrictionCourses: INTEGBI 132",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for INTEGBI 132 after completing\" each"
+  },
+  {
+   "codes": [
+    "INTEGBI 132L",
+    "MCELLBI 32L"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 32L",
+   "quote": "creditRestrictionCourses: group 1185371, group 1150961, group 1185331, group 1185461, MCELLBI 32L, group 1185361",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for INTEGBI 132L after completing\" each"
+  },
+  {
+   "codes": [
+    "INTEGBI 31",
+    "INTEGBI C144"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI C144",
+   "quote": "creditRestrictionCourses: group 1230941, group 1110001, group 1232523, group 1232743, group 1234211, group 1234682, group 1238162, group 1240392, group 1230841, group 1110011, group 1104501, group 1232524, group 1232741, group 1234681, group 1238161, group 1240391, INTEGBI C144",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for INTEGBI 31 after completing\" each"
+  },
+  {
+   "codes": [
+    "INTEGBI C139",
+    "INTEGBI 139"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI 139",
+   "quote": "Students will receive no credit for INTEGBI C139 after completing INTEGBI 139, or INTEGBI C139.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "JEWISH 175B",
+    "HISTORY C175B"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY C175B",
+   "quote": "Students will receive no credit for JEWISH 175B after completing HISTORY C175B.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "JEWISH 178",
+    "HISTORY 178"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY 178",
+   "quote": "Students will receive no credit for JEWISH 178 after completing HISTORY 178.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "KOREAN 10BX",
+    "KOREAN 10B"
+   ],
+   "kind": "not_after",
+   "first": "KOREAN 10B",
+   "quote": "creditRestrictionCourses: group 1118341, KOREAN 10B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for KOREAN 10BX after completing\" each"
+  },
+  {
+   "codes": [
+    "LATIN 1",
+    "LATIN 15"
+   ],
+   "kind": "not_after",
+   "first": "LATIN 15",
+   "quote": "creditRestrictionCourses: LATIN 15",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for LATIN 1 after completing\" each"
+  },
+  {
+   "codes": [
+    "LATIN C140",
+    "LATIN 140"
+   ],
+   "kind": "not_after",
+   "first": "LATIN 140",
+   "quote": "creditRestrictionCourses: MEDST C140, LATIN 140",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for LATIN C140 after completing\" each"
+  },
+  {
+   "codes": [
+    "LEGALST 106WI",
+    "LEGALST 106"
+   ],
+   "kind": "not_after",
+   "first": "LEGALST 106",
+   "quote": "Students will receive no credit for LEGALST 106WI after completing LEGALST 106.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "LEGALST 185AC",
+    "ETHSTD 181AC"
+   ],
+   "kind": "not_after",
+   "first": "ETHSTD 181AC",
+   "quote": "creditRestrictionCourses: ETHSTD 181AC, SOCWEL 185AC, GWS 181AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for LEGALST 185AC after completing\" each"
+  },
+  {
+   "codes": [
+    "LEGALST 185AC",
+    "GWS 181AC"
+   ],
+   "kind": "not_after",
+   "first": "GWS 181AC",
+   "quote": "creditRestrictionCourses: ETHSTD 181AC, SOCWEL 185AC, GWS 181AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for LEGALST 185AC after completing\" each"
+  },
+  {
+   "codes": [
+    "LEGALST 185AC",
+    "SOCWEL 185AC"
+   ],
+   "kind": "not_after",
+   "first": "SOCWEL 185AC",
+   "quote": "creditRestrictionCourses: ETHSTD 181AC, SOCWEL 185AC, GWS 181AC",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for LEGALST 185AC after completing\" each"
+  },
+  {
+   "codes": [
+    "LINGUIS 150",
+    "LINGUIS 150A"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for LINGUIS 150 after completing LINGUIS 150A. | Students will receive no credit for LINGUIS 150A after completing LINGUIS 150.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MATH 104",
+    "MATH H104"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MATH H104 | creditRestrictionCourses: MATH 104",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 104 after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 110",
+    "MATH H110"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1147281, MATH H110, group 1145131, group 1147471, group 1145161 | creditRestrictionCourses: MATH 110, group 1145131, group 1147491, group 1145161",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 110 after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 113",
+    "MATH H113"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MATH H113, group 1145151, group 1147271 | creditRestrictionCourses: group 1147271, group 1145151, MATH 113",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 113 after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 16A",
+    "MATH 51"
+   ],
+   "kind": "not_after",
+   "first": "MATH 51",
+   "quote": "creditRestrictionCourses: MATH 51, group 1575441, group 1575561, group 1144961",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 16A after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 16B",
+    "MATH 51"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1145031, MATH 51, MATH 52, group 1144981, group 1145491, group 1144991 | creditRestrictionCourses: XMATH 51, MATH 16B, group 1575691, group 1575561, group 1144961",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 16B after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 16B",
+    "MATH 52"
+   ],
+   "kind": "not_after",
+   "first": "MATH 52",
+   "quote": "creditRestrictionCourses: group 1145031, MATH 51, MATH 52, group 1144981, group 1145491, group 1144991",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 16B after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 185",
+    "MATH H185"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1145231, MATH H185 | creditRestrictionCourses: MATH 185",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH 185 after completing\" each"
+  },
+  {
+   "codes": [
+    "MATH 54",
+    "MATH 56"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for MATH 54 after completing MATH H54, MATH N54, MATH W54, or MATH 56. | Students will receive no credit for MATH 56 after completing MATH 54, MATH N54, or MATH W54.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MATH 54",
+    "MATH H54"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for MATH 54 after completing MATH H54, MATH N54, MATH W54, or MATH 56. | creditRestrictionCourses: MATH 54, group 1575631",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MATH H53",
+    "MATH 53"
+   ],
+   "kind": "not_after",
+   "first": "MATH 53",
+   "quote": "creditRestrictionCourses: group 1147801, MATH 53, group 1575421",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MATH H53 after completing\" each"
+  },
+  {
+   "codes": [
+    "MBN 10",
+    "NUSCTX 10S"
+   ],
+   "kind": "not_after",
+   "first": "NUSCTX 10S",
+   "quote": "Students will receive no credit for MBN 10 after completing NUTRSCI 10, NUTRSCI S10X, or NUSCTX 10S.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI 102",
+    "CHEM C130"
+   ],
+   "kind": "not_after",
+   "first": "CHEM C130",
+   "quote": "creditRestrictionCourses: CHEM C130, MCELLBI 100B, CHEM 135, MCELLBI C100A, MCELLBI 110",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 102 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 102",
+    "MCELLBI 100B"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 100B",
+   "quote": "creditRestrictionCourses: CHEM C130, MCELLBI 100B, CHEM 135, MCELLBI C100A, MCELLBI 110",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 102 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 102",
+    "MCELLBI 110"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: CHEM C130, MCELLBI 100B, CHEM 135, MCELLBI C100A, MCELLBI 110 | creditRestrictionCourses: MCELLBI 102",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 102 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 102",
+    "MCELLBI C100A"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI C100A",
+   "quote": "creditRestrictionCourses: CHEM C130, MCELLBI 100B, CHEM 135, MCELLBI C100A, MCELLBI 110",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 102 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 50",
+    "CHEM 135"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 135",
+   "quote": "creditRestrictionCourses: CHEM 135, MCELLBI 102, MCELLBI C100A, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 50 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 50",
+    "CHEM C130"
+   ],
+   "kind": "not_after",
+   "first": "CHEM C130",
+   "quote": "creditRestrictionCourses: CHEM 135, MCELLBI 102, MCELLBI C100A, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 50 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 50",
+    "MCELLBI 102"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 102",
+   "quote": "creditRestrictionCourses: CHEM 135, MCELLBI 102, MCELLBI C100A, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 50 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 50",
+    "MCELLBI C100A"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI C100A",
+   "quote": "creditRestrictionCourses: CHEM 135, MCELLBI 102, MCELLBI C100A, CHEM C130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI 50 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI 55",
+    "CHEM 135"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 135",
+   "quote": "Students will receive no credit for MCELLBI 55 after completing CHEM C130, MCELLBI 150, MCELLBI C103, MCELLBI 102, or CHEM 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI 55",
+    "CHEM C130"
+   ],
+   "kind": "not_after",
+   "first": "CHEM C130",
+   "quote": "Students will receive no credit for MCELLBI 55 after completing CHEM C130, MCELLBI 150, MCELLBI C103, MCELLBI 102, or CHEM 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI 55",
+    "MCELLBI 102"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 102",
+   "quote": "Students will receive no credit for MCELLBI 55 after completing CHEM C130, MCELLBI 150, MCELLBI C103, MCELLBI 102, or CHEM 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI 55",
+    "MCELLBI 150"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 150",
+   "quote": "Students will receive no credit for MCELLBI 55 after completing CHEM C130, MCELLBI 150, MCELLBI C103, MCELLBI 102, or CHEM 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI 55",
+    "MCELLBI C103"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI C103",
+   "quote": "Students will receive no credit for MCELLBI 55 after completing CHEM C130, MCELLBI 150, MCELLBI C103, MCELLBI 102, or CHEM 135.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MCELLBI C117",
+    "PLANTBI C136"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PLANTBI C136 | creditRestrictionCourses: MCELLBI C117",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI C117 after completing\" each"
+  },
+  {
+   "codes": [
+    "MCELLBI C175",
+    "UGBA C195C"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: UGBA C195C | creditRestrictionCourses: MCELLBI C175",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MCELLBI C175 after completing\" each"
+  },
+  {
+   "codes": [
+    "MECENG 151A",
+    "MECENG 151"
+   ],
+   "kind": "not_after",
+   "first": "MECENG 151",
+   "quote": "creditRestrictionCourses: MECENG 151, MECENG 250A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MECENG 151A after completing\" each"
+  },
+  {
+   "codes": [
+    "MEDIAST 111B",
+    "MEDIAST 111"
+   ],
+   "kind": "not_after",
+   "first": "MEDIAST 111",
+   "quote": "Students will receive no credit for MEDIAST 111B after completing MEDIAST 111.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MEDIAST 111C",
+    "MEDIAST 111"
+   ],
+   "kind": "not_after",
+   "first": "MEDIAST 111",
+   "quote": "Students will receive no credit for MEDIAST 111C after completing MEDIAST 111.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "MUSIC 108",
+    "MUSIC 108M"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: MUSIC 108M | creditRestrictionCourses: MUSIC 108",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for MUSIC 108 after completing\" each"
+  },
+  {
+   "codes": [
+    "MUSIC 150A",
+    "MUSIC 150"
+   ],
+   "kind": "not_after",
+   "first": "MUSIC 150",
+   "quote": "Students will receive no credit for MUSIC 150A after completing MUSIC 150.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU 163",
+    "INTEGBI 142L"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI 142L",
+   "quote": "Students will receive no credit for NEU 163 after completing INTEGBI 142L, or NEU 163C.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU 163",
+    "NEU 163C"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for NEU 163 after completing INTEGBI 142L, or NEU 163C. | Students will receive no credit for NEU 163C after completing INTEGBI 142L, or NEU 163.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU 163C",
+    "INTEGBI 142L"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI 142L",
+   "quote": "Students will receive no credit for NEU 163C after completing INTEGBI 142L, or NEU 163.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU 61",
+    "NEU 100A"
+   ],
+   "kind": "not_after",
+   "first": "NEU 100A",
+   "quote": "Students will receive no credit for NEU 61 after completing NEU C61, MCELLBI 104, CHEM C130, MCELLBI 110, MCELLBI C130, MCELLBI 136, MCELLBI 160, PSYCH 110, or NEU 100A.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU 61",
+    "PSYCH 110"
+   ],
+   "kind": "not_after",
+   "first": "PSYCH 110",
+   "quote": "Students will receive no credit for NEU 61 after completing NEU C61, MCELLBI 104, CHEM C130, MCELLBI 110, MCELLBI C130, MCELLBI 136, MCELLBI 160, PSYCH 110, or NEU 100A.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "CHEM C130"
+   ],
+   "kind": "not_after",
+   "first": "CHEM C130",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "INTEGBI 132"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI 132",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "MCELLBI 104"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 104",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "MCELLBI 136"
+   ],
+   "kind": "not_after",
+   "first": "MCELLBI 136",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "PSYCH 110"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110. | Students will receive no credit for PSYCH 110 after completing PSYCH N110, or NEU C61.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NEU C61",
+    "PSYCH N110"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for NEU C61 after completing CHEM C130, MCELLBI N61, MCELLBI 61, MCELLBI W61, MCELLBI 104, MCELLBI 110, MCELLBI 130, MCELLBI 136, MCELLBI 160, INTEGBI 132, PSYCH 110, or PSYCH N110. | Students will receive no credit for PSYCH N110 after completing PSYCH 110, or NEU C61.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "NUCENG 170B",
+    "NUCENG 167"
+   ],
+   "kind": "not_after",
+   "first": "NUCENG 167",
+   "quote": "creditRestrictionCourses: NUCENG 167",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for NUCENG 170B after completing\" each"
+  },
+  {
+   "codes": [
+    "PHILOS 185",
+    "PHILOS 187"
+   ],
+   "kind": "not_after",
+   "first": "PHILOS 187",
+   "quote": "creditRestrictionCourses: PHILOS 187",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PHILOS 185 after completing\" each"
+  },
+  {
+   "codes": [
+    "PHILOS N188",
+    "PHILOS 188"
+   ],
+   "kind": "not_after",
+   "first": "PHILOS 188",
+   "quote": "creditRestrictionCourses: PHILOS 188, group 1180841",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PHILOS N188 after completing\" each"
+  },
+  {
+   "codes": [
+    "PHILOS W12A",
+    "PHILOS 12A"
+   ],
+   "kind": "not_after",
+   "first": "PHILOS 12A",
+   "quote": "creditRestrictionCourses: PHILOS 12A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PHILOS W12A after completing\" each"
+  },
+  {
+   "codes": [
+    "PHYSED C165L",
+    "INTEGBI C125L"
+   ],
+   "kind": "not_after",
+   "first": "INTEGBI C125L",
+   "quote": "creditRestrictionCourses: INTEGBI C125L, PHYSED C165",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PHYSED C165L after completing\" each"
+  },
+  {
+   "codes": [
+    "PHYSED C165L",
+    "PHYSED C165"
+   ],
+   "kind": "not_after",
+   "first": "PHYSED C165",
+   "quote": "creditRestrictionCourses: INTEGBI C125L, PHYSED C165",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PHYSED C165L after completing\" each"
+  },
+  {
+   "codes": [
+    "PHYSICS W89",
+    "PHYSICS 89"
+   ],
+   "kind": "not_after",
+   "first": "PHYSICS 89",
+   "quote": "Students will receive no credit for PHYSICS W89 after completing PHYSICS 89.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLECON 106",
+    "IAS 106"
+   ],
+   "kind": "not_after",
+   "first": "IAS 106",
+   "quote": "Students will receive no credit for POLECON 106 after completing ECON 100A, ECON 101A, UGBA 101A, or IAS 106.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 1",
+    "XPOLSCI 1"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for POL SCI 1 after completing XPOLSCI 1. | Students will receive no credit for XPOLSCI 1 after completing POL SCI 1.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 123L",
+    "POLSCI 123"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI 123",
+   "quote": "Students will receive no credit for POL SCI 123L after completing POL SCI 123.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 138M",
+    "POLSCI 123C"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI 123C",
+   "quote": "Students will receive no credit for POL SCI 138M after completing POL SCI 123C.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 138S",
+    "POLSCI 124G"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI 124G",
+   "quote": "Students will receive no credit for POL SCI 138S after completing POL SCI 124G.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 149K",
+    "POLSCI 141A"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI 141A",
+   "quote": "creditRestrictionCourses: POLSCI 141A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for POLSCI 149K after completing\" each"
+  },
+  {
+   "codes": [
+    "POLSCI 164A",
+    "POLSCI W164A"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for POL SCI 164A after completing POL SCI N164A, or POL SCI W164A. | Students will receive no credit for POL SCI W164A after completing POL SCI 164A, or POL SCI N164A.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "POLSCI 167",
+    "POLSCI 167AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: POLSCI 167AC | Students will receive no credit for POL SCI 167AC after completing POL SCI 167.",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for POLSCI 167 after completing\" each"
+  },
+  {
+   "codes": [
+    "POLSCI 3",
+    "POLSCI W3"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for POL SCI 3 after completing POL SCI N3, or POL SCI W3. | creditRestrictionCourses: POLSCI 3, group 1543031",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 1",
+    "PSYCH 2"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH 1 after completing PSYCH 2, PSYCH W1, PSYCH N1, or XPSYCH 1. | creditRestrictionCourses: PSYCH N1, PSYCH 1, group 1199451",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 110",
+    "PSYCH N110"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH 110 after completing PSYCH N110, or NEU C61. | Students will receive no credit for PSYCH N110 after completing PSYCH 110, or NEU C61.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 125",
+    "PSYCH 192"
+   ],
+   "kind": "not_after",
+   "first": "PSYCH 192",
+   "quote": "creditRestrictionCourses: PSYCH 192",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PSYCH 125 after completing\" each"
+  },
+  {
+   "codes": [
+    "PSYCH 130",
+    "PSYCH N130"
+   ],
+   "kind": "not_after",
+   "first": "PSYCH N130",
+   "quote": "Students will receive no credit for PSYCH 130 after completing PSYCH S130, PSYCH S130X, or PSYCH N130.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 134",
+    "PSYCH N134"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH 134 after completing PSYCH N134. | Students will receive no credit for PSYCH N134 after completing PSYCH 134.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 150",
+    "PSYCH N150"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PSYCH N150, group 1199181, group 1199171 | creditRestrictionCourses: group 1199181, PSYCH 150, group 1199171",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PSYCH 150 after completing\" each"
+  },
+  {
+   "codes": [
+    "PSYCH 160",
+    "PSYCH N160"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH 160 after completing PSYCH S160, PSYCH S160X, PSYCH N160, or SOCIOL 150. | Students will receive no credit for PSYCH N160 after completing PSYCH 160, or SOCIOL 150.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH 160",
+    "SOCIOL 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH 160 after completing PSYCH S160, PSYCH S160X, PSYCH N160, or SOCIOL 150. | creditRestrictionCourses: PSYCH 160, group 1199211, PSYCH N160",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH N140",
+    "PSYCH 140"
+   ],
+   "kind": "not_after",
+   "first": "PSYCH 140",
+   "quote": "creditRestrictionCourses: PSYCH 140",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PSYCH N140 after completing\" each"
+  },
+  {
+   "codes": [
+    "PSYCH N160",
+    "SOCIOL 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for PSYCH N160 after completing PSYCH 160, or SOCIOL 150. | creditRestrictionCourses: PSYCH 160, group 1199211, PSYCH N160",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH N180",
+    "PSYCH 180"
+   ],
+   "kind": "not_after",
+   "first": "PSYCH 180",
+   "quote": "Students will receive no credit for PSYCH N180 after completing PSYCH 180, or UGBA 105.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PSYCH N180",
+    "UGBA 105"
+   ],
+   "kind": "not_after",
+   "first": "UGBA 105",
+   "quote": "Students will receive no credit for PSYCH N180 after completing PSYCH 180, or UGBA 105.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "PUNJABI 15",
+    "PUNJABI 1A"
+   ],
+   "kind": "not_after",
+   "first": "PUNJABI 1A",
+   "quote": "creditRestrictionCourses: PUNJABI 1A, PUNJABI 1B, group 1174761, group 1174771",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PUNJABI 15 after completing\" each"
+  },
+  {
+   "codes": [
+    "PUNJABI 1B",
+    "PUNJABI 15"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: PUNJABI 15, group 1174771 | creditRestrictionCourses: PUNJABI 1A, PUNJABI 1B, group 1174761, group 1174771",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for PUNJABI 1B after completing\" each"
+  },
+  {
+   "codes": [
+    "SASIAN C142",
+    "SASIAN 142"
+   ],
+   "kind": "not_after",
+   "first": "SASIAN 142",
+   "quote": "creditRestrictionCourses: group 1235501, group 1233902, SASIAN 142",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SASIAN C142 after completing\" each"
+  },
+  {
+   "codes": [
+    "SASIAN C144",
+    "SASIAN 144"
+   ],
+   "kind": "not_after",
+   "first": "SASIAN 144",
+   "quote": "Students will receive no credit for SASIAN C144 after completing HISTORY 144, or SASIAN 144.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "SCANDIN C160",
+    "SCANDIN 160"
+   ],
+   "kind": "not_after",
+   "first": "SCANDIN 160",
+   "quote": "creditRestrictionCourses: SCANDIN 160",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SCANDIN C160 after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 111AC",
+    "SOCIOL 111"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 111",
+   "quote": "creditRestrictionCourses: SOCIOL 111",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 111AC after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 113AC",
+    "SOCIOL 113"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 113",
+   "quote": "creditRestrictionCourses: SOCIOL 113",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 113AC after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 116AC",
+    "PUBPOL 160AC"
+   ],
+   "kind": "not_after",
+   "first": "PUBPOL 160AC",
+   "quote": "Students will receive no credit for SOCIOL 116AC after completing PUB POL 160AC.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "SOCIOL 130AC",
+    "SOCIOL 130"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 130",
+   "quote": "creditRestrictionCourses: SOCIOL 130",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 130AC after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 131",
+    "SOCIOL 131AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1211671, SOCIOL 131AC, group 1213971, group 1213961 | creditRestrictionCourses: group 1211671, SOCIOL 131, group 1213961, group 1213971",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 131 after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 145",
+    "SOCIOL 145AC"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: group 1212091, SOCIOL 145AC, group 1212101 | creditRestrictionCourses: group 1212091, group 1212101, SOCIOL 145",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 145 after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 149P",
+    "SOCIOL 149"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 149",
+   "quote": "Students will receive no credit for SOCIOL 149P after completing SOCIOL 149.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "SOCIOL 152AC",
+    "SOCIOL 152"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 152",
+   "quote": "Students will receive no credit for SOCIOL 152AC after completing SOCIOL 152.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "SOCIOL 182",
+    "SOCIOL 131"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 131",
+   "quote": "creditRestrictionCourses: SOCIOL 131, group 1211691",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 182 after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCIOL 3AC",
+    "SOCIOL 1"
+   ],
+   "kind": "not_after",
+   "first": "SOCIOL 1",
+   "quote": "creditRestrictionCourses: SOCIOL 1, group 1214141",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCIOL 3AC after completing\" each"
+  },
+  {
+   "codes": [
+    "SOCWEL 116",
+    "SOCWEL 105"
+   ],
+   "kind": "not_after",
+   "first": "SOCWEL 105",
+   "quote": "creditRestrictionCourses: SOCWEL 105",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SOCWEL 116 after completing\" each"
+  },
+  {
+   "codes": [
+    "SPANISH 122",
+    "SPANISH 112"
+   ],
+   "kind": "not_after",
+   "first": "SPANISH 112",
+   "quote": "creditRestrictionCourses: SPANISH 112",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SPANISH 122 after completing\" each"
+  },
+  {
+   "codes": [
+    "SPANISH H195",
+    "SPANISH H195A"
+   ],
+   "kind": "not_after",
+   "first": "SPANISH H195A",
+   "quote": "creditRestrictionCourses: SPANISH H195A, SPANISH H195B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SPANISH H195 after completing\" each"
+  },
+  {
+   "codes": [
+    "SPANISH H195",
+    "SPANISH H195B"
+   ],
+   "kind": "not_after",
+   "first": "SPANISH H195B",
+   "quote": "creditRestrictionCourses: SPANISH H195A, SPANISH H195B",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SPANISH H195 after completing\" each"
+  },
+  {
+   "codes": [
+    "SPANISH H195B",
+    "SPANISH H195A"
+   ],
+   "kind": "not_after",
+   "first": "SPANISH H195A",
+   "quote": "creditRestrictionCourses: SPANISH H195A",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for SPANISH H195B after completing\" each"
+  },
+  {
+   "codes": [
+    "STAT 2",
+    "STAT 20"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: STAT 20, STAT 21, group 1220541, group 1220841, group 1220411, group 1221431, group 1221521, group 1221581, STAT W21 | Students will receive no credit for STAT 20 after completing STAT W21, STAT 2, STAT 5, STAT 21, STAT N21, STAT 2X, STAT S20, STAT 21X, or STAT 25.",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for STAT 2 after completing\" each"
+  },
+  {
+   "codes": [
+    "STAT 2",
+    "STAT 21"
+   ],
+   "kind": "one_of",
+   "quote": "creditRestrictionCourses: STAT 20, STAT 21, group 1220541, group 1220841, group 1220411, group 1221431, group 1221521, group 1221581, STAT W21 | Students will receive no credit for STAT 21 after completing STAT 20, STAT W21, STAT 25, STAT 2X, STAT 21X, STAT S21, STAT 5, STAT 2, or STAT N21.",
+   "source": "data/ucb/raw/courses.json, structured field creditRestrictionCourses (no catalog sentence in the data); read as \"no credit for STAT 2 after completing\" each"
+  },
+  {
+   "codes": [
+    "STAT 20",
+    "STAT 21"
+   ],
+   "kind": "one_of",
+   "quote": "Students will receive no credit for STAT 20 after completing STAT W21, STAT 2, STAT 5, STAT 21, STAT N21, STAT 2X, STAT S20, STAT 21X, or STAT 25. | Students will receive no credit for STAT 21 after completing STAT 20, STAT W21, STAT 25, STAT 2X, STAT 21X, STAT S21, STAT 5, STAT 2, or STAT N21.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "STAT 20",
+    "STAT W21"
+   ],
+   "kind": "not_after",
+   "first": "STAT W21",
+   "quote": "Students will receive no credit for STAT 20 after completing STAT W21, STAT 2, STAT 5, STAT 21, STAT N21, STAT 2X, STAT S20, STAT 21X, or STAT 25.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "STAT 21",
+    "STAT W21"
+   ],
+   "kind": "not_after",
+   "first": "STAT W21",
+   "quote": "Students will receive no credit for STAT 21 after completing STAT 20, STAT W21, STAT 25, STAT 2X, STAT 21X, STAT S21, STAT 5, STAT 2, or STAT N21.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "STAT C140",
+    "EECS 126"
+   ],
+   "kind": "not_after",
+   "first": "EECS 126",
+   "quote": "Students will receive no credit for STAT C140 after completing STAT 134, or EECS 126.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "STAT C140",
+    "STAT 134"
+   ],
+   "kind": "not_after",
+   "first": "STAT 134",
+   "quote": "Students will receive no credit for STAT C140 after completing STAT 134, or EECS 126.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "UGBA 101A",
+    "ENVECON 100"
+   ],
+   "kind": "not_after",
+   "first": "ENVECON 100",
+   "quote": "Students will receive no credit for UGBA 101A after completing ECON 100A, ECON 101A, BUS ADM 110, ENVECON 100, BUS ADM S110, IAS 106, or POLECON 106.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "XETHSTD 21AC",
+    "ETHSTD 21AC"
+   ],
+   "kind": "not_after",
+   "first": "ETHSTD 21AC",
+   "quote": "Students will receive no credit for XETHSTD 21AC after completing ETH STD 21AC.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "XHISTOR 7B",
+    "HISTORY 7B"
+   ],
+   "kind": "not_after",
+   "first": "HISTORY 7B",
+   "quote": "Students will receive no credit for XHISTOR 7B after completing HISTORY 7B.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "XMATH 51",
+    "MATH 16B"
+   ],
+   "kind": "not_after",
+   "first": "MATH 16B",
+   "quote": "Students will receive no credit for XMATH 51 after completing MATH N1A, MATH 16B, MATH 51, or MATH N16B.",
+   "source": "course catalog (Credit Restrictions)"
+  },
+  {
+   "codes": [
+    "XPOLSCI 2",
+    "POLSCI 2"
+   ],
+   "kind": "not_after",
+   "first": "POLSCI 2",
+   "quote": "Students will receive no credit for XPOLSCI 2 after completing POL SCI 2.",
+   "source": "course catalog (Credit Restrictions)"
+  }
+ ]
+}

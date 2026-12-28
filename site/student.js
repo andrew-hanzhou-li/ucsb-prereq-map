@@ -132,9 +132,18 @@ function withoutCredit(code, others) {
   return null;
 }
 
+// (For a course that isn't planned yet, so before its quarter is known: "not after
+// BILD 1" keeps BILD 10 out beside a planned BILD 1, and BILD 1 beside a planned BILD 10.)
 function besidePlan(code) {
-  if (!(graph.one_credit || []).length) return null;
-  return withoutCredit(code, Object.keys(nodesById).filter(c => inPlanOrDone(c)));
+  const own = codesOf(code);
+  const there = codes => codes.find(c => !own.includes(c) && inPlanOrDone(c));
+  for (const rule of graph.one_credit || []) {
+    if (rule.units) continue;
+    const rival = rule.codes.some(c => own.includes(c)) ? there(rule.after || rule.codes)
+                : rule.after && rule.after.some(c => own.includes(c)) ? rule.codes.find(c => plannedAs(c) && !isDone(c)) : null;
+    if (rival) return rival;
+  }
+  return null;
 }
 
 // Is `code` taken after `other`? (Without quarters for both, nobody can say: no.)

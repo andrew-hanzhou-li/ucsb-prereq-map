@@ -127,18 +127,40 @@ def codes_named(major):
     return codes
 
 
+def asked_together(major):
+    """The sets of courses that this program asks for as a whole: all of a list,
+    and all of the sections that everyone takes."""
+    sets = []
+
+    def always(node):
+        if node.get("optional"):
+            return set()
+        if node["type"] == "course":
+            return {node["code"]} if node.get("code") else set()
+        parts = [always(item) for item in node.get("items") or []]
+        if node["type"] != "all" and not (node["type"] == "choose" and node.get("count") == len(parts)):
+            return set()
+        sets.append(set().union(*parts))
+        return sets[-1]
+
+    whole = [always(s["requirement"]) for s in major["sections"] if not s.get("optional")]
+    return sets + [set().union(*whole)]
+
+
 def one_credit(major):
     """The rules "no credit for both CSE 151A and COGS 188" that this program can
     meet: at least two different courses of the rule are in its tree. "No credit for
     BILD 10 after BILD 1" is written {"codes": ["BILD 10"], "after": ["BILD 1"]}, and
     with "units": 2 it earns 2 units then. (A department's list shows every course it
-    has and asks for all of them, so it gets no rules.)"""
+    has and asks for all of them, so it gets no rules.) A program that itself asks for
+    two of a rule's courses knows better: the rule isn't used there (San Diego's
+    Environmental Anthropology takes CSE 6R with CSE 8A)."""
     stem = major["id"].removeprefix("UCSD-MAJOR-").removeprefix("UCSD-MINOR-")
     if not ONE_CREDIT or major["kind"] == "department":
         return []
     named = codes_named(major)
     named |= {other for code in named for other in SAME_COURSES.get(code, [])}
-    rules, after = [], {}
+    rules, after, together = [], {}, asked_together(major)
     for rule in ONE_CREDIT:
         if rule.get("programs") and stem not in rule["programs"]:
             continue
@@ -146,7 +168,8 @@ def one_credit(major):
         if len({min([code] + SAME_COURSES.get(code, [])) for code in codes}) < 2:
             continue
         if rule["kind"] == "one_of":
-            rules.append({"codes": codes})
+            if not any(len(asked & set(codes)) > 1 for asked in together):
+                rules.append({"codes": codes})
         elif rule["first"] in codes:
             for code in codes:
                 if code != rule["first"]:
@@ -684,7 +707,7 @@ def main():
     # courses its catalog marks as repeatable in a field and not in the text.)
     for name, take in (("no_double_credit.json", lambda found: ONE_CREDIT.extend(found["rules"])),
                        ("repeatable.json", lambda found: [catalog[c].update(repeats=True) for c in found["codes"] if c in catalog])):
-        path = os.path.join("data", campus, name)
+        path = os.path.join("data", name) if campus == "ucsb" else os.path.join("data", campus, name)
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 take(json.load(f))

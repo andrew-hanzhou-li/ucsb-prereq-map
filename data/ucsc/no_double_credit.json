@@ -1,0 +1,343 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "BIOC 163B",
+    "CHEM 163B"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and CHEM 163B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 131",
+    "BIOL 130"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 130.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 150",
+    "ENVS 104A"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and ENVS 104A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151A",
+    "BIOE 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151A",
+    "BIOE 150L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151A",
+    "ENVS 104A"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151B",
+    "BIOE 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151B",
+    "BIOE 150L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151B",
+    "ENVS 104A"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151C",
+    "BIOE 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151C",
+    "BIOE 150L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151C",
+    "ENVS 104A"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151D",
+    "BIOE 150"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151D",
+    "BIOE 150L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 151D",
+    "ENVS 104A"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOE 150, BIOE 150L, ENVS 104A or ENVS 196A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOE 165",
+    "ENVS 120"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and ENVS 120.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOL 100",
+    "BIOC 100C"
+   ],
+   "kind": "not_after",
+   "quote": "Students cannot receive credit for this course after they have completed the BIOC 100A, BIOC 100B, and BIOC 100C sequence.",
+   "source": "course catalog",
+   "first": "BIOC 100C"
+  },
+  {
+   "codes": [
+    "BIOL 101L",
+    "BIOL 102L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 102L, BIOL 107L, BIOL 122K, CHEM 160K, or CHEM 161K.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOL 101L",
+    "BIOL 107L"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 102L, BIOL 107L, BIOL 122K, CHEM 160K, or CHEM 161K.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOL 101L",
+    "BIOL 122K"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 102L, BIOL 107L, BIOL 122K, CHEM 160K, or CHEM 161K.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOL 101L",
+    "CHEM 160K"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 102L, BIOL 107L, BIOL 122K, CHEM 160K, or CHEM 161K.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "BIOL 101L",
+    "CHEM 161K"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and BIOL 102L, BIOL 107L, BIOL 122K, CHEM 160K, or CHEM 161K.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 103",
+    "BIOC 100B"
+   ],
+   "kind": "not_after",
+   "quote": "Students cannot receive credit for this course after they have completed any two courses from the BIOC 100A, BIOC 100B, and BIOC 100C sequence.",
+   "source": "course catalog",
+   "first": "BIOC 100B"
+  },
+  {
+   "codes": [
+    "CSE 101P",
+    "CSE 101"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and CSE 101.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 115D",
+    "CSE 115B"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for both CSE 115D and any part of the 115B-115C sequence.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 115D",
+    "CSE 115C"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for both CSE 115D and any part of the 115B-115C sequence.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 13S",
+    "ECE 13"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for both CSE 13S and ECE 13.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 182",
+    "CSE 180"
+   ],
+   "kind": "not_after",
+   "first": "CSE 180",
+   "quote": "Students that have taken and passed CSE 180 cannot receive credit for CSE 182.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 183",
+    "CSE 186"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and CSE 186.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 20",
+    "CSE 30"
+   ],
+   "kind": "not_after",
+   "first": "CSE 30",
+   "quote": "Students may not receive credit for CSE 20 after receiving credit for CSE 30.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 100A",
+    "ECON 100M"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and course 100M.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 100B",
+    "ECON 100N"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and course 100N.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 111A",
+    "MATH 111T"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and MATH 111T.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PHIL 7",
+    "PHIL 9"
+   ],
+   "kind": "one_of",
+   "quote": "Students may not receive credit for this course and PHIL 9.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "STAT 5",
+    "STAT 7"
+   ],
+   "kind": "not_after",
+   "first": "STAT 7",
+   "quote": "Students cannot receive credit for this course if they have already received credit for STAT 7 or STAT 17.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "THEA 161U",
+    "THEA 80X"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and THEA 80X.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "TIM 147",
+    "CSE 145"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for this course and CSE 145.",
+   "source": "course catalog"
+  }
+ ]
+}

@@ -1,0 +1,956 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "ANTHRO 10A",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , SOC SCI 10A , POL SCI 10A.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ANTHRO 10A",
+    "SOC SCI 10A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , SOC SCI 10A , POL SCI 10A.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ANTHRO 10B",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10B, SOCECOL 13 , SOC SCI 10B , POL SCI 10B.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ANTHRO 10B",
+    "SOC SCI 10B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10B, SOCECOL 13 , SOC SCI 10B , POL SCI 10B.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ANTHRO 10C",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10C, SOCECOL 13 , SOC SCI 10C , POL SCI 10C.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ANTHRO 10C",
+    "SOC SCI 10C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10C, SOCECOL 13 , SOC SCI 10C , POL SCI 10C.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "BIO SCI 93",
+    "BIO SCI 97"
+   ],
+   "kind": "not_after",
+   "first": "BIO SCI 97",
+   "quote": "BIO SCI 93 may not be taken for credit if taken after BIO SCI 97 or BIO SCI 98 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "BIO SCI 93",
+    "BIO SCI 98"
+   ],
+   "kind": "not_after",
+   "first": "BIO SCI 98",
+   "quote": "BIO SCI 93 may not be taken for credit if taken after BIO SCI 97 or BIO SCI 98 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "BIO SCI 94",
+    "BIO SCI E106"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with BIO SCI 94 , BIO SCI E106 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "BIO SCI D133",
+    "BIO SCI N172"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with BIO SCI N172 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "BIO SCI E109",
+    "PHRMSCI 120"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PHRMSCI 120 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "BIO SCI M115",
+    "BIO SCI M122"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with BIO SCI M122 , BIO SCI M118L .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "BIO SCI M115",
+    "BIO SCI M118L"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with BIO SCI M122 , BIO SCI M118L .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CBE 105",
+    "CHEM 132A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM 132A , CHEM 132B , CHEM 132C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CBE 105",
+    "CHEM 132B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM 132A , CHEM 132B , CHEM 132C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CBE 105",
+    "CHEM 132C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM 132A , CHEM 132B , CHEM 132C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CHEM 1LC",
+    "CHEM M2LA"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM H2LA, CHEM M2LA .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CHEM 1LD",
+    "CHEM M2LB"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM H2LB, CHEM M2LB .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CHEM 51LB",
+    "CHEM M52LA"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM H52LA, CHEM M52LA .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CHEM 51LC",
+    "CHEM M52LB"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with CHEM H52LB, CHEM M52LB .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COGS 120A",
+    "PSY 102C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSY 102C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COGS 7A",
+    "COGS 9A"
+   ],
+   "kind": "not_after",
+   "first": "COGS 9A",
+   "quote": "COGS 7A may not be taken for credit if taken after or concurrently with COGS 9A , COGS 9B , PSY 21 , or PSY 22 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "COGS 7A",
+    "COGS 9B"
+   ],
+   "kind": "not_after",
+   "first": "COGS 9B",
+   "quote": "COGS 7A may not be taken for credit if taken after or concurrently with COGS 9A , COGS 9B , PSY 21 , or PSY 22 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "COMPSCI 122B",
+    "COMPSCI 137"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with COMPSCI 137 , IN4MATX 124.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COMPSCI 143A",
+    "EECS 111"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 111 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COMPSCI 152",
+    "EECS 112"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with I&C SCI 160, EECS 112 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COMPSCI 171",
+    "EECS 118"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 118 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "COMPSCI 178",
+    "EECS 125"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 125 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CSE 112",
+    "EECS 119"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 119 , EECS 170D .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "CSE 112",
+    "EECS 170D"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 119 , EECS 170D .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EARTHSS 17",
+    "PUBHLTH 90"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PUBHLTH 90 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 1",
+    "ECON 20A"
+   ],
+   "kind": "not_after",
+   "first": "ECON 20A",
+   "quote": "ECON 1 may not be taken for credit if taken after or concurrently with ECON 20A or ECON 20B .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 1",
+    "ECON 20B"
+   ],
+   "kind": "not_after",
+   "first": "ECON 20B",
+   "quote": "ECON 1 may not be taken for credit if taken after or concurrently with ECON 20A or ECON 20B .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "ECON 100A",
+    "ECON 105A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 105A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 100B",
+    "ECON 105B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 105B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 100C",
+    "ECON 105C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 105C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 122A",
+    "ECON 123A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 123A , ECON 123B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 122A",
+    "ECON 123B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 123A , ECON 123B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 122B",
+    "ECON 123B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 123B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 123A",
+    "ECON 122B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ECON 122A , ECON 122B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 20A",
+    "MGMT 4A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with MGMT 4A , ECON 23 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ECON 20A",
+    "ECON 23"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with MGMT 4A , ECON 23 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EDUC 10",
+    "SOCECOL 10"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 10 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EDUC 15",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 13 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EECS 10",
+    "EECS 12"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 12 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ENGRMAE 10",
+    "EECS 10"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 10 , EECS 12 , BME 60B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ENGRMAE 10",
+    "EECS 12"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 10 , EECS 12 , BME 60B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ENGRMAE 10",
+    "BME 60B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EECS 10 , EECS 12 , BME 60B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "ENGRMAE 185",
+    "MATH 105A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with MATH 105A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EURO ST 10",
+    "EURO ST S10"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EURO ST S10 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "EURO ST S11",
+    "EURO ST 11"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with EURO ST 11 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "I&C SCI 10",
+    "I&C SCI 31"
+   ],
+   "kind": "not_after",
+   "first": "I&C SCI 31",
+   "quote": "I&C SCI 10 may not be taken for credit if taken after I&C SCI 31 , I&C SCI 32 , I&C SCI H32 , I&C SCI 51 , or SWE 43 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "I&C SCI 10",
+    "I&C SCI 32"
+   ],
+   "kind": "not_after",
+   "first": "I&C SCI 32",
+   "quote": "I&C SCI 10 may not be taken for credit if taken after I&C SCI 31 , I&C SCI 32 , I&C SCI H32 , I&C SCI 51 , or SWE 43 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "I&C SCI 10",
+    "I&C SCI H32"
+   ],
+   "kind": "not_after",
+   "first": "I&C SCI H32",
+   "quote": "I&C SCI 10 may not be taken for credit if taken after I&C SCI 31 , I&C SCI 32 , I&C SCI H32 , I&C SCI 51 , or SWE 43 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "I&C SCI 10",
+    "SWE 43"
+   ],
+   "kind": "not_after",
+   "first": "SWE 43",
+   "quote": "I&C SCI 10 may not be taken for credit if taken after I&C SCI 31 , I&C SCI 32 , I&C SCI H32 , I&C SCI 51 , or SWE 43 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "I&C SCI 3",
+    "IN4MATX 161"
+   ],
+   "kind": "not_after",
+   "first": "IN4MATX 161",
+   "quote": "I&C SCI 3 may not be taken for credit after IN4MATX 161 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "I&C SCI 4",
+    "IN4MATX 131"
+   ],
+   "kind": "not_after",
+   "first": "IN4MATX 131",
+   "quote": "I&C SCI 4 may not be taken for credit after IN4MATX 131 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "JAPANSE 2A",
+    "JAPANSE 2B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with JAPANSE 2A , JAPANSE 2B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "JAPANSE 2C",
+    "JAPANSE 2B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with JAPANSE 2C , JAPANSE 2B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "LPS 105B",
+    "MATH 150"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with MATH 150 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "MATH 150",
+    "PHILOS 105B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with LPS 105B , PHILOS 105B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "MATH 178",
+    "COMPSCI 178"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with COMPSCI 178 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "MATH 2A",
+    "MATH 5A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with MATH 5A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "MATH 5B",
+    "MATH 2B"
+   ],
+   "kind": "not_after",
+   "first": "MATH 2B",
+   "quote": "MATH 5B may not be taken for credit if taken after MATH 2B .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "MGMT 7",
+    "STATS 7"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with STATS 7 , STATS 8 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "MGMT 7",
+    "STATS 8"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with STATS 7 , STATS 8 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PHYSICS 196A",
+    "PHYSICS H196A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PHYSICS H196A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PHYSICS 196B",
+    "PHYSICS H196B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PHYSICS H196B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PHYSICS 196C",
+    "PHYSICS H196C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PHYSICS H196C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PHYSICS 3A",
+    "PHYSICS 7C"
+   ],
+   "kind": "not_after",
+   "first": "PHYSICS 7C",
+   "quote": "PHYSICS 3A may not be taken for credit if taken after PHYSICS 7C .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "PHYSICS 50",
+    "PHYSICS 100"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PHYSICS 100 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PSY 184S",
+    "PSY 192X"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSY 192X .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PSY 21",
+    "COGS 9A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with COGS 9A , COGS 9B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PSY 21",
+    "COGS 9B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with COGS 9A , COGS 9B .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PSY 9",
+    "COGS 9A"
+   ],
+   "kind": "not_after",
+   "first": "COGS 9A",
+   "quote": "PSY 9 may not be taken for credit if taken after or concurrently with COGS 9A , COGS 9B , PSY 21 , or PSY 22 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "PSY 9",
+    "COGS 9B"
+   ],
+   "kind": "not_after",
+   "first": "COGS 9B",
+   "quote": "PSY 9 may not be taken for credit if taken after or concurrently with COGS 9A , COGS 9B , PSY 21 , or PSY 22 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "PUBHLTH 7A",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 13 , STATS 7 , STATS 8 , MGMT 7 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PUBHLTH 7A",
+    "STATS 7"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 13 , STATS 7 , STATS 8 , MGMT 7 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PUBHLTH 7A",
+    "STATS 8"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 13 , STATS 7 , STATS 8 , MGMT 7 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "PUBHLTH 7A",
+    "MGMT 7"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 13 , STATS 7 , STATS 8 , MGMT 7 .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10A",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , POL SCI 10A, SOCIOL 10A , ECON 15A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10A",
+    "SOCIOL 10A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , POL SCI 10A, SOCIOL 10A , ECON 15A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10A",
+    "ECON 15A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , POL SCI 10A, SOCIOL 10A , ECON 15A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10B",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ANTHRO 10B , POL SCI 10B, SOCECOL 13 , SOCIOL 10B , PSYCH 10B.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10B",
+    "SOCIOL 10B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ANTHRO 10B , POL SCI 10B, SOCECOL 13 , SOCIOL 10B , PSYCH 10B.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10C",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ANTHRO 10C , POL SCI 10C, PSYCH 10C, SOCECOL 13 , SOCIOL 10C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOC SCI 10C",
+    "SOCIOL 10C"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with ANTHRO 10C , POL SCI 10C, PSYCH 10C, SOCECOL 13 , SOCIOL 10C .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCECOL 13",
+    "COGS 10A"
+   ],
+   "kind": "not_after",
+   "first": "COGS 10A",
+   "quote": "SOCECOL 13 may not be taken for credit if taken after or concurrently with COGS 10A , SOCIOL 10A , SOC SCI 10A , STATS 7 , STATS 8 , STATS 67 , or EDUC 15 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "SOCECOL 195",
+    "SOCECOL 195W"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCECOL 195W .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCIOL 10A",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10A, SOCECOL 13 , SOC SCI 10A , POL SCI 10A.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCIOL 10B",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10B, SOCECOL 13 , SOC SCI 10B , POL SCI 10B.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCIOL 10C",
+    "SOCECOL 13"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with PSYCH 10C, SOCECOL 13 , SOC SCI 10C , POL SCI 10C.",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCIOL 157AW",
+    "SOCIOL 157A"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCIOL 157A .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SOCIOL 173",
+    "SOCIOL 173W"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SOCIOL 173W .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "SPANISH 3",
+    "SPANISH 3H"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with SPANISH 3H .",
+   "source": "course catalogue (Overlaps with)"
+  },
+  {
+   "codes": [
+    "STATS 67",
+    "STATS 120B"
+   ],
+   "kind": "not_after",
+   "first": "STATS 120B",
+   "quote": "STATS 67 may not be taken for credit concurrently with or after STATS 120B .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 7",
+    "STATS 110"
+   ],
+   "kind": "not_after",
+   "first": "STATS 110",
+   "quote": "STATS 7 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 7",
+    "STATS 111"
+   ],
+   "kind": "not_after",
+   "first": "STATS 111",
+   "quote": "STATS 7 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 7",
+    "STATS 112"
+   ],
+   "kind": "not_after",
+   "first": "STATS 112",
+   "quote": "STATS 7 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 8",
+    "STATS 110"
+   ],
+   "kind": "not_after",
+   "first": "STATS 110",
+   "quote": "STATS 8 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 8",
+    "STATS 111"
+   ],
+   "kind": "not_after",
+   "first": "STATS 111",
+   "quote": "STATS 8 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "STATS 8",
+    "STATS 112"
+   ],
+   "kind": "not_after",
+   "first": "STATS 112",
+   "quote": "STATS 8 may not be taken for credit if taken after or concurrently with STATS 110 , STATS 111 , or STATS 112 .",
+   "source": "course catalogue (Restrictions)"
+  },
+  {
+   "codes": [
+    "SWE 124",
+    "COMPSCI 122B"
+   ],
+   "kind": "one_of",
+   "quote": "Overlaps with COMPSCI 122B .",
+   "source": "course catalogue (Overlaps with)"
+  }
+ ]
+}

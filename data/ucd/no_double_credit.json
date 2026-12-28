@@ -1,0 +1,2958 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "ABI 102",
+    "BIS 102"
+   ],
+   "kind": "not_after",
+   "first": "BIS 102",
+   "quote": "Not open for credit to students who have completed BIS 102 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ABI 103",
+    "BIS 103"
+   ],
+   "kind": "not_after",
+   "first": "BIS 103",
+   "quote": "Not open for credit to students who have completed BIS 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ABT 150",
+    "ABT 181N"
+   ],
+   "kind": "not_after",
+   "first": "ABT 181N",
+   "quote": "Not open for credit to students who have completed ABT 180/PLS 180, ABT 181N ; LDA 150, LED 150 , ABT 150 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ANS 100",
+    "NPB 101"
+   ],
+   "kind": "not_after",
+   "first": "NPB 101",
+   "quote": "Not open for credit to students who have taken NPB 101 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ANS 136",
+    "ANS 137"
+   ],
+   "kind": "not_after",
+   "first": "ANS 137",
+   "quote": "Not open for credit to students who have previously completed ANS 136A or ANS 137 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ANT 126B",
+    "ANT 131"
+   ],
+   "kind": "not_after",
+   "first": "ANT 131",
+   "quote": "No credit if taken ANT 131 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARB 001A",
+    "ARB 002"
+   ],
+   "kind": "not_after",
+   "first": "ARB 002",
+   "quote": "Not open for credit to students who have completed ARB 001 , ARB 002 , or ARB 003 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARB 001A",
+    "ARB 003"
+   ],
+   "kind": "not_after",
+   "first": "ARB 003",
+   "quote": "Not open for credit to students who have completed ARB 001 , ARB 002 , or ARB 003 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 106",
+    "ECN 140"
+   ],
+   "kind": "not_after",
+   "first": "ECN 140",
+   "quote": "Not open for credit to students who have enrolled in or completed ECN 140 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 113",
+    "ARE 136"
+   ],
+   "kind": "not_after",
+   "first": "ARE 136",
+   "quote": "Not open for credit to students who have completed ARE 136 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 113",
+    "MGT 114"
+   ],
+   "kind": "partial",
+   "first": "MGT 114",
+   "units": 2,
+   "quote": "Only two units of credit for students who have previously taken MGT 114 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 120S",
+    "ARE 120"
+   ],
+   "kind": "not_after",
+   "first": "ARE 120",
+   "quote": "Not open for credit to students who have taken ARE 120 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 143",
+    "ARE 171"
+   ],
+   "kind": "not_after",
+   "first": "ARE 171",
+   "quote": "Not open for credit to students concurrently enrolled in or have completed ARE 171 or ARE 171A.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 147",
+    "ARE 100A"
+   ],
+   "kind": "partial",
+   "first": "ARE 100A",
+   "units": 2,
+   "quote": "Students who have had or are taking ARE 100A , ECN 100, or the equivalent, may receive only 2 units of credit, so must enroll in ARE 147M instead.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 171",
+    "ECN 134"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed ECN 134 or ECN 134Y . | No credit for students who have completed ARE 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ARE 171",
+    "ECN 134Y"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed ECN 134 or ECN 134Y . | No credit for students who have completed ARE 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ART 010D",
+    "ART 010F"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken ART 010F . | Not open for credit to students who have taken ART 010D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 020",
+    "ENG 105"
+   ],
+   "kind": "partial",
+   "first": "ENG 105",
+   "units": 2,
+   "quote": "Only 2 units of credit to students who have previously taken ECH 051 , ENG 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 102",
+    "BIS 104"
+   ],
+   "kind": "partial",
+   "first": "BIS 104",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed BIS 104 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 105",
+    "BIS 107"
+   ],
+   "kind": "not_after",
+   "first": "BIS 107",
+   "quote": "No credit for students who have taken MAT 107 or BIS 107 ; only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 105",
+    "MAT 107"
+   ],
+   "kind": "not_after",
+   "first": "MAT 107",
+   "quote": "No credit for students who have taken MAT 107 or BIS 107 ; only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 105",
+    "MAT 135A"
+   ],
+   "kind": "partial",
+   "first": "MAT 135A",
+   "units": 2,
+   "quote": "No credit for students who have taken MAT 107 or BIS 107 ; only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 105",
+    "STA 131A"
+   ],
+   "kind": "partial",
+   "first": "STA 131A",
+   "units": 2,
+   "quote": "No credit for students who have taken MAT 107 or BIS 107 ; only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 108",
+    "EEC 150"
+   ],
+   "kind": "not_after",
+   "first": "EEC 150",
+   "quote": "No credit for students who have taken EEC 150 ; 2 units of credit for students who have taken EME 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIM 108",
+    "EME 171"
+   ],
+   "kind": "partial",
+   "first": "EME 171",
+   "units": 2,
+   "quote": "No credit for students who have taken EEC 150 ; 2 units of credit for students who have taken EME 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIO 001",
+    "BIS 002B"
+   ],
+   "kind": "not_after",
+   "first": "BIS 002B",
+   "quote": "No credit to students who have taken BIS 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIO 001L",
+    "BIS 002B"
+   ],
+   "kind": "not_after",
+   "first": "BIS 002B",
+   "quote": "No credit to students who have taken BIS 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIO 002",
+    "BIS 002A"
+   ],
+   "kind": "not_after",
+   "first": "BIS 002A",
+   "quote": "Not open for credit to students who have taken BIS 002A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 002D",
+    "BIS 104"
+   ],
+   "kind": "not_after",
+   "first": "BIS 104",
+   "quote": "Not open for credit to students who have taken BIS 104 and NPB 110A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 010",
+    "BIS 002A"
+   ],
+   "kind": "not_after",
+   "first": "BIS 002A",
+   "quote": "Not open for credit to students who have completed BIS 002A or NEM 010V or equivalent.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 102",
+    "ABI 102"
+   ],
+   "kind": "partial",
+   "first": "ABI 102",
+   "units": 1,
+   "quote": "Only 1 unit of credit for students who have completed ABI 102 ; only 1.5 units of credit for students who have completed BIS 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 102",
+    "BIS 105"
+   ],
+   "kind": "partial",
+   "first": "BIS 105",
+   "units": 1.5,
+   "quote": "Only 1 unit of credit for students who have completed ABI 102 ; only 1.5 units of credit for students who have completed BIS 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 102V",
+    "ABI 102"
+   ],
+   "kind": "partial",
+   "first": "ABI 102",
+   "units": 1,
+   "quote": "Only 1 unit of credit for students who have completed ABI 102 ; only 1.5 units of credit for students who have completed BIS 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 102V",
+    "BIS 105"
+   ],
+   "kind": "partial",
+   "first": "BIS 105",
+   "units": 1.5,
+   "quote": "Only 1 unit of credit for students who have completed ABI 102 ; only 1.5 units of credit for students who have completed BIS 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 103",
+    "ABI 103"
+   ],
+   "kind": "partial",
+   "first": "ABI 103",
+   "units": 1,
+   "quote": "1.5 units of credit for students who have completed BIS 105 ; 1 unit of credit if students who have completed ABI 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 103",
+    "BIS 105"
+   ],
+   "kind": "partial",
+   "first": "BIS 105",
+   "units": 1.5,
+   "quote": "1.5 units of credit for students who have completed BIS 105 ; 1 unit of credit if students who have completed ABI 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 105",
+    "BIS 102"
+   ],
+   "kind": "partial",
+   "first": "BIS 102",
+   "units": 1.5,
+   "quote": "1.5 units of credit for students who have completed BIS 102 or BIS 103 ; no credit for students who have completed both BIS 102 and BIS 103; 1 unit of credit for students who have completed ABI 102 or ABI 103 ; no credit for students who have completed both ABI 102 and ABI 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 105",
+    "BIS 103"
+   ],
+   "kind": "partial",
+   "first": "BIS 103",
+   "units": 1.5,
+   "quote": "1.5 units of credit for students who have completed BIS 102 or BIS 103 ; no credit for students who have completed both BIS 102 and BIS 103; 1 unit of credit for students who have completed ABI 102 or ABI 103 ; no credit for students who have completed both ABI 102 and ABI 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 107",
+    "MAT 135A"
+   ],
+   "kind": "partial",
+   "first": "MAT 135A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIS 107",
+    "STA 131A"
+   ],
+   "kind": "partial",
+   "first": "STA 131A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "BIT 150",
+    "ECS 124"
+   ],
+   "kind": "partial",
+   "first": "ECS 124",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed ECS 124 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CDM 159",
+    "TCS 159"
+   ],
+   "kind": "not_after",
+   "first": "TCS 159",
+   "quote": "Not open for credit to students who have taken TCS 159 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002A",
+    "CHE 002AH"
+   ],
+   "kind": "one_of",
+   "quote": "Only 3 units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002AH or CHE 004B . | Not open for credit to students who have taken CHE 002A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002A",
+    "CHE 004A"
+   ],
+   "kind": "partial",
+   "first": "CHE 004A",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002AH or CHE 004B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002A",
+    "CHE 004B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 004B",
+   "quote": "Only 3 units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002AH or CHE 004B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002B",
+    "CHE 002BH"
+   ],
+   "kind": "one_of",
+   "quote": "Only three units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002BH or CHE 004B . | Not open for credit to students who have taken CHE 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002B",
+    "CHE 004A"
+   ],
+   "kind": "partial",
+   "first": "CHE 004A",
+   "units": 3,
+   "quote": "Only three units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002BH or CHE 004B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002B",
+    "CHE 004B"
+   ],
+   "kind": "one_of",
+   "quote": "Only three units of credit for students who have completed CHE 004A ; not open for credit for students who have completed CHE 002BH or CHE 004B . | Only three units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002B or 002BH .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 002C",
+    "CHE 002CH"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken CHE 002CH . | Not open for credit to students who have taken CHE 002C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004A",
+    "CHE 002A"
+   ],
+   "kind": "partial",
+   "first": "CHE 002A",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002AH or 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004A",
+    "CHE 002AH"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002AH",
+   "quote": "Only 3 units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002AH or 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004A",
+    "CHE 002B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002B",
+   "quote": "Only 3 units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002AH or 002B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004B",
+    "CHE 002A"
+   ],
+   "kind": "partial",
+   "first": "CHE 002A",
+   "units": 3,
+   "quote": "Only three units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002B or 002BH .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004B",
+    "CHE 002BH"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002BH",
+   "quote": "Only three units of credit for students who have completed CHE 002A ; not open for credit for students who have completed CHE 002B or 002BH .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004C",
+    "CHE 002C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002C",
+   "quote": "Not open for credit for students who have completed CHE 002C or 002CH .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 004C",
+    "CHE 002CH"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002CH",
+   "quote": "Not open for credit for students who have completed CHE 002C or 002CH .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 008A",
+    "CHE 118A"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118A",
+   "quote": "No credit to students who have completed CHE 118A or 128A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 008A",
+    "CHE 128A"
+   ],
+   "kind": "not_after",
+   "first": "CHE 128A",
+   "quote": "No credit to students who have completed CHE 118A or 128A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 010",
+    "CHE 002A"
+   ],
+   "kind": "not_after",
+   "first": "CHE 002A",
+   "quote": "Not open for credit to students who have had CHE 002A ; but students with credit for CHE 010 may take CHE 002A for full credit.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 008A"
+   ],
+   "kind": "partial",
+   "first": "CHE 008A",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have completed CHE 008A with a C- or better; only 2 units of credit for students who have completed CHE 118A or CHE 128A with a C- or better; not open for credit to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 008B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 008B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 118A"
+   ],
+   "kind": "partial",
+   "first": "CHE 118A",
+   "units": 2,
+   "quote": "Only 3 units of credit for students who have completed CHE 008A with a C- or better; only 2 units of credit for students who have completed CHE 118A or CHE 128A with a C- or better; not open for credit to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 118B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 118C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118C",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 128A"
+   ],
+   "kind": "partial",
+   "first": "CHE 128A",
+   "units": 2,
+   "quote": "Only 3 units of credit for students who have completed CHE 008A with a C- or better; only 2 units of credit for students who have completed CHE 118A or CHE 128A with a C- or better; not open for credit to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 128B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 128B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103A",
+    "CHE 128C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 128C",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103B",
+    "CHE 008B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 008B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , or CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103B",
+    "CHE 118B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , or CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103B",
+    "CHE 118C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118C",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , or CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103B",
+    "CHE 128B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 128B",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , or CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 103B",
+    "CHE 128C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 128C",
+   "quote": "Not open for enrollment to students who have completed CHE 008B , CHE 118B , CHE 118C , CHE 128B , or CHE 128C with a C- or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 118A",
+    "CHE 008B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 008B",
+   "quote": "Only 2 units credit for students who have completed CHE 008A ; not open for credit to students who have completed CHE 008B or CHE 128A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 118A",
+    "CHE 128A"
+   ],
+   "kind": "one_of",
+   "quote": "Only 2 units credit for students who have completed CHE 008A ; not open for credit to students who have completed CHE 008B or CHE 128A . | Only 2 units credit allowed for students who have completed CHE 008A ; not open for credit to students who have completed CHE 008B or 118A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 118B",
+    "CHE 128B"
+   ],
+   "kind": "partial",
+   "first": "CHE 128B",
+   "units": 1,
+   "quote": "Only 1 unit of credit to students who completed CHE 128B .; not open for credit to students who have completed 8 or more units of CHE 128 and CHE 129.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 118C",
+    "CHE 128C"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CHE 128C . | Full credit to students who completed CHE 118B ; Not open for credit to students who have completed CHE 118C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 128A",
+    "CHE 008B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 008B",
+   "quote": "Only 2 units credit allowed for students who have completed CHE 008A ; not open for credit to students who have completed CHE 008B or 118A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 128B",
+    "CHE 118B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118B",
+   "quote": "Full credit to students who completed CHE 008B or CHE 118A ; not open for credit to students who have completed CHE 118B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 129A",
+    "CHE 118B"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118B",
+   "quote": "Full credit to students who completed CHE 008B ; not open for credit to students who have completed CHE 118B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHE 129B",
+    "CHE 118C"
+   ],
+   "kind": "not_after",
+   "first": "CHE 118C",
+   "quote": "Not open for credit to students who have completed CHE 118C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHI 021S",
+    "CHI 021"
+   ],
+   "kind": "not_after",
+   "first": "CHI 021",
+   "quote": "Not open for credit to students who have completed CHI 021 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHI 040",
+    "CHI 040S"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CHI 040S . | Not open for credit to students who have completed CHI 040 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHI 122S",
+    "CHI 122"
+   ],
+   "kind": "not_after",
+   "first": "CHI 122",
+   "quote": "Not open for credit to students who have completed CHI 122 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHI 131S",
+    "CHI 131"
+   ],
+   "kind": "not_after",
+   "first": "CHI 131",
+   "quote": "Not open for credit to students who have completed CHI 131 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHI 184",
+    "CHI 184S"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CHI 184S . | Not open for credit to students who have completed CHI 184 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CHN 010",
+    "CHN 104"
+   ],
+   "kind": "not_after",
+   "first": "CHN 104",
+   "quote": "Not open for credit to students who have already taken, or are taking concurrently, CHN 104 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "CMN 170",
+    "CMN 170V"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CMN 170V . | Not open for credit to students who have completed CMN 170 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EAS 113",
+    "CHN 113"
+   ],
+   "kind": "not_after",
+   "first": "CHN 113",
+   "quote": "Not open for credit to students who have completed CHN 113 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECH 152A",
+    "ENG 105"
+   ],
+   "kind": "not_after",
+   "first": "ENG 105",
+   "quote": "Not open for credit to students who have completed ENG 105 or ENG 105A.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECI 100",
+    "ENG 103"
+   ],
+   "kind": "not_after",
+   "first": "ENG 103",
+   "quote": "Not open for credit to students who have taken ENG 103 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECI 140A",
+    "CHE 100"
+   ],
+   "kind": "not_after",
+   "first": "CHE 100",
+   "quote": "Not open for credit to students who have taken ECH 140 or CHE 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECI 140A",
+    "ECH 140"
+   ],
+   "kind": "not_after",
+   "first": "ECH 140",
+   "quote": "Not open for credit to students who have taken ECH 140 or CHE 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 001AV",
+    "ECN 001A"
+   ],
+   "kind": "not_after",
+   "first": "ECN 001A",
+   "quote": "Not open for credit to students who have taken ECN 001A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 100A",
+    "ARE 100A"
+   ],
+   "kind": "not_after",
+   "first": "ARE 100A",
+   "quote": "Not open for credit to students that have taken ARE 100A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 100AV",
+    "ARE 100A"
+   ],
+   "kind": "not_after",
+   "first": "ARE 100A",
+   "quote": "Not open for credit to students that have taken ARE 100A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 100B",
+    "ARE 100B"
+   ],
+   "kind": "not_after",
+   "first": "ARE 100B",
+   "quote": "Not open for credit to students that have taken ARE 100B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 160A",
+    "ECN 162"
+   ],
+   "kind": "partial",
+   "first": "ECN 162",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed ECN 162 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 160AY",
+    "ECN 162"
+   ],
+   "kind": "partial",
+   "first": "ECN 162",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed ECN 162 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 160B",
+    "ECN 162"
+   ],
+   "kind": "partial",
+   "first": "ECN 162",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed ECN 162 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 162",
+    "ECN 160A"
+   ],
+   "kind": "not_after",
+   "first": "ECN 160A",
+   "quote": "Not open for credit to students who have completed ECN 160A or ECN 160B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 162",
+    "ECN 160B"
+   ],
+   "kind": "not_after",
+   "first": "ECN 160B",
+   "quote": "Not open for credit to students who have completed ECN 160A or ECN 160B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 162Y",
+    "ECN 160A"
+   ],
+   "kind": "not_after",
+   "first": "ECN 160A",
+   "quote": "Not open for credit to students who have completed ECN 160A or ECN 160B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECN 162Y",
+    "ECN 160B"
+   ],
+   "kind": "not_after",
+   "first": "ECN 160B",
+   "quote": "Not open for credit to students who have completed ECN 160A or ECN 160B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 032A",
+    "ECS 032B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032B",
+   "quote": "No credit to students who have completed ECS 032B , ECS 032C , ECS 036A , ECS 036B , ECS 036C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 032A",
+    "ECS 032C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032C",
+   "quote": "No credit to students who have completed ECS 032B , ECS 032C , ECS 036A , ECS 036B , ECS 036C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 032A",
+    "ECS 036C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 036C",
+   "quote": "No credit to students who have completed ECS 032B , ECS 032C , ECS 036A , ECS 036B , ECS 036C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 032AV",
+    "ECS 032B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032B",
+   "quote": "No credit to students who have completed ECS 032B , ECS 032C , ECS 036A , ECS 036B , ECS 036C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 032AV",
+    "ECS 032C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032C",
+   "quote": "No credit to students who have completed ECS 032B , ECS 032C , ECS 036A , ECS 036B , ECS 036C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 036A",
+    "ECS 032B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032B",
+   "quote": "Only 2 units of credit to students who have completed ECS 032A or ECS 032AV ; no credit to students who have completed ECS 032B , ECS 032C , ECS 034 , ECS 040 or ECS 060.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 036A",
+    "ECS 032C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 032C",
+   "quote": "Only 2 units of credit to students who have completed ECS 032A or ECS 032AV ; no credit to students who have completed ECS 032B , ECS 032C , ECS 034 , ECS 040 or ECS 060.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 036A",
+    "ECS 034"
+   ],
+   "kind": "not_after",
+   "first": "ECS 034",
+   "quote": "Only 2 units of credit to students who have completed ECS 032A or ECS 032AV ; no credit to students who have completed ECS 032B , ECS 032C , ECS 034 , ECS 040 or ECS 060.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 111",
+    "ECS 171"
+   ],
+   "kind": "not_after",
+   "first": "ECS 171",
+   "quote": "No credit if student has taken ECS 171 ; not intended for Computer Science and Computer Science Engineering Majors.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 113",
+    "ECS 153A"
+   ],
+   "kind": "not_after",
+   "first": "ECS 153A",
+   "quote": "No credit allowed to students who have completed ECS 153A , 153B , or 153C.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 113",
+    "ECS 153B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 153B",
+   "quote": "No credit allowed to students who have completed ECS 153A , 153B , or 153C.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 113",
+    "ECS 153C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 153C",
+   "quote": "No credit allowed to students who have completed ECS 153A , 153B , or 153C.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 115",
+    "ECS 152A"
+   ],
+   "kind": "not_after",
+   "first": "ECS 152A",
+   "quote": "No credit for students who have completed any of ECS 152A , ECS 152B , ECS 152C , EEC 173A , or EEC 173B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 115",
+    "ECS 152B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 152B",
+   "quote": "No credit for students who have completed any of ECS 152A , ECS 152B , ECS 152C , EEC 173A , or EEC 173B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 115",
+    "ECS 152C"
+   ],
+   "kind": "not_after",
+   "first": "ECS 152C",
+   "quote": "No credit for students who have completed any of ECS 152A , ECS 152B , ECS 152C , EEC 173A , or EEC 173B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 115",
+    "EEC 173A"
+   ],
+   "kind": "not_after",
+   "first": "EEC 173A",
+   "quote": "No credit for students who have completed any of ECS 152A , ECS 152B , ECS 152C , EEC 173A , or EEC 173B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 115",
+    "EEC 173B"
+   ],
+   "kind": "not_after",
+   "first": "EEC 173B",
+   "quote": "No credit for students who have completed any of ECS 152A , ECS 152B , ECS 152C , EEC 173A , or EEC 173B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 116",
+    "ECS 165A"
+   ],
+   "kind": "not_after",
+   "first": "ECS 165A",
+   "quote": "Not open for credit for students who have completed ECS 165A or ECS 165B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 116",
+    "ECS 165B"
+   ],
+   "kind": "not_after",
+   "first": "ECS 165B",
+   "quote": "Not open for credit for students who have completed ECS 165A or ECS 165B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 117",
+    "ECS 122A"
+   ],
+   "kind": "not_after",
+   "first": "ECS 122A",
+   "quote": "No credit if ECS 122A has been taken.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 154A",
+    "EEC 170"
+   ],
+   "kind": "partial",
+   "first": "EEC 170",
+   "units": 1,
+   "quote": "Only 1 unit of credit allowed for students who have taken EEC 170 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ECS 180",
+    "ECS 189G"
+   ],
+   "kind": "not_after",
+   "first": "ECS 189G",
+   "quote": "No credit to students who have taken ECS 189G .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EEC 100",
+    "ENG 100"
+   ],
+   "kind": "partial",
+   "first": "ENG 100",
+   "units": 3.5,
+   "quote": "Students who have completed ENG 100 may receive 3.5 units of credit.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EME 108",
+    "BIM 111"
+   ],
+   "kind": "partial",
+   "first": "BIM 111",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have previously taken BIM 111 ; 2 units of credit for students who have previously taken EBS 165 ; 1 unit of credit allowed for students who have completed EME 107B (former version of EME 108 ).",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EME 108",
+    "EBS 165"
+   ],
+   "kind": "partial",
+   "first": "EBS 165",
+   "units": 2,
+   "quote": "Only 3 units of credit for students who have previously taken BIM 111 ; 2 units of credit for students who have previously taken EBS 165 ; 1 unit of credit allowed for students who have completed EME 107B (former version of EME 108 ).",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EME 109",
+    "ECI 141L"
+   ],
+   "kind": "partial",
+   "first": "ECI 141L",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have previously taken ECH 155A; 2 units of credit for students who have previously taken ECH 155B; 3 units of credit for students who have previously taken ECI 141L ; 1 unit of credit for students who have already completed EME 107A (former version of EME 109 ).",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ENG 100",
+    "EEC 100"
+   ],
+   "kind": "partial",
+   "first": "EEC 100",
+   "units": 1.5,
+   "quote": "Students who have completed EEC 100 may receive only 1.5 units of credit.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EPS 001",
+    "EPS 050"
+   ],
+   "kind": "not_after",
+   "first": "EPS 050",
+   "quote": "Not open for credit to students who have taken GEL 050 or EPS 050 ; only 2 credits for students who have taken GEL 002 or EPS 002.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EPS 016",
+    "EPS 116"
+   ],
+   "kind": "not_after",
+   "first": "EPS 116",
+   "quote": "Not open for credit to students who have taken GEL 016 or GEL 016V or GEL 116 or GEL 116N or EPS 116 or ESP 116N .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "EPS 016V",
+    "EPS 116"
+   ],
+   "kind": "not_after",
+   "first": "EPS 116",
+   "quote": "Not open for credit to students who have taken GEL 016 or GEL 016V or GEL 116 or GEL 116N or EPS 116 or ESP 116N .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ESP 100",
+    "EVE 101"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken EVE 101 . | Not open for credit to students who have taken ESP 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "FRE 021",
+    "FRE 021Y"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed FRE 021S or FRE 021Y . | No credit for students who have completed FRE 021 or FRE 021S.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 020",
+    "WMS 020"
+   ],
+   "kind": "not_after",
+   "first": "WMS 020",
+   "quote": "Not open for credit to students who have taken former course WMS 020 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 138",
+    "WMS 138"
+   ],
+   "kind": "not_after",
+   "first": "WMS 138",
+   "quote": "Not open for credit to students who have taken WMS 138 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 145",
+    "WMS 145"
+   ],
+   "kind": "not_after",
+   "first": "WMS 145",
+   "quote": "Not open for credit to students who have taken WMS 145 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 146",
+    "WMS 146"
+   ],
+   "kind": "not_after",
+   "first": "WMS 146",
+   "quote": "Not open for credit to students who have taken WMS 146 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 160",
+    "WMS 160"
+   ],
+   "kind": "not_after",
+   "first": "WMS 160",
+   "quote": "Not Open for credit to students who have taken WMS 160 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 162",
+    "WMS 162"
+   ],
+   "kind": "not_after",
+   "first": "WMS 162",
+   "quote": "Not Open for credit to students who have taken WMS 162 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 182",
+    "WMS 182"
+   ],
+   "kind": "not_after",
+   "first": "WMS 182",
+   "quote": "Not open for credit to students who have taken WMS182.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 184",
+    "WMS 184"
+   ],
+   "kind": "not_after",
+   "first": "WMS 184",
+   "quote": "Not open for credit to students who have taken WMS 184 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "GSW 187",
+    "WMS 187"
+   ],
+   "kind": "not_after",
+   "first": "WMS 187",
+   "quote": "Not open for credit to students who have taken WMS 187 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "HDE 110",
+    "HDE 110V"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken HDE 110V . | Not open for credit to students who have taken HDE 110 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "HIS 138A",
+    "HIS 002"
+   ],
+   "kind": "partial",
+   "first": "HIS 002",
+   "units": 2,
+   "quote": "Only 2 units of credit will be allowed to students who have completed former HIS 137B.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "HIS 180BN",
+    "HIS 180C"
+   ],
+   "kind": "not_after",
+   "first": "HIS 180C",
+   "quote": "Not open for credit to students who have taken HIS 180A or HIS 180C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "HIS 191F",
+    "HIS 190C"
+   ],
+   "kind": "not_after",
+   "first": "HIS 190C",
+   "quote": "Not open for credit to students who have completed HIS 190C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ITA 101",
+    "ITA 101S"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed ITA 101S | Not open for credit to students who have completed ITA 101 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ITA 104",
+    "ITA 104S"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed ITA 104S . | No credit allowed to those who have completed ITA 104 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ITA 107S",
+    "ITA 107"
+   ],
+   "kind": "not_after",
+   "first": "ITA 107",
+   "quote": "Not open for credit to students who have completed ITA 107 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ITA 108S",
+    "ITA 108"
+   ],
+   "kind": "not_after",
+   "first": "ITA 108",
+   "quote": "Not open for credit to students who have completed ITA 108 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "ITA 145S",
+    "ITA 145"
+   ],
+   "kind": "not_after",
+   "first": "ITA 145",
+   "quote": "Not open for credit to students who have completed ITA 145 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 017A",
+    "MAT 021B"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021B",
+   "quote": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 016A.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 017A",
+    "MAT 021C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021C",
+   "quote": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 016A.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 017B",
+    "MAT 021C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021C",
+   "quote": "Not open for credit to students who have completed MAT 016C, MAT 021B , or MAT 021C ; only 2 units of credit for students who have completed MAT 016B.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019A",
+    "MAT 017B"
+   ],
+   "kind": "not_after",
+   "first": "MAT 017B",
+   "quote": "Not open for credit to students who have completed MAT 016A, MAT 016B, MAT 016C, MAT 017B , MAT 017C , MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019A",
+    "MAT 017C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 017C",
+   "quote": "Not open for credit to students who have completed MAT 016A, MAT 016B, MAT 016C, MAT 017B , MAT 017C , MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019A",
+    "MAT 021B"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021B",
+   "quote": "Not open for credit to students who have completed MAT 016A, MAT 016B, MAT 016C, MAT 017B , MAT 017C , MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019A",
+    "MAT 021C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021C",
+   "quote": "Not open for credit to students who have completed MAT 016A, MAT 016B, MAT 016C, MAT 017B , MAT 017C , MAT 021A , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019B",
+    "MAT 017C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 017C",
+   "quote": "Not open for credit to students who have completed MAT 016B, 016C, MAT 017C , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 019B",
+    "MAT 021C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 021C",
+   "quote": "Not open for credit to students who have completed MAT 016B, 016C, MAT 017C , MAT 021B , or MAT 021C ; only 2 units of credit to students who have completed MAT 017B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 021A",
+    "MAT 017B"
+   ],
+   "kind": "not_after",
+   "first": "MAT 017B",
+   "quote": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B , or MAT 017C ; only 2 units of credit to students who have completed MAT 016A or MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 021A",
+    "MAT 017C"
+   ],
+   "kind": "not_after",
+   "first": "MAT 017C",
+   "quote": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B , or MAT 017C ; only 2 units of credit to students who have completed MAT 016A or MAT 017A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 021B",
+    "MAT 017C"
+   ],
+   "kind": "partial",
+   "first": "MAT 017C",
+   "units": 2,
+   "quote": "Only 2 units of credit to students who have completed MAT 016B, MAT 016C, MAT 017B , or MAT 017C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 107",
+    "MAT 135A"
+   ],
+   "kind": "partial",
+   "first": "MAT 135A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MAT 107",
+    "STA 131A"
+   ],
+   "kind": "partial",
+   "first": "STA 131A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed MAT 135A or STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MCB 124",
+    "CHE 108"
+   ],
+   "kind": "not_after",
+   "first": "CHE 108",
+   "quote": "Not open for credit to students who have completed CHE 108 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MCB 185",
+    "ECS 032A"
+   ],
+   "kind": "partial",
+   "first": "ECS 032A",
+   "units": 2,
+   "quote": "Only two units of credit for students who have previously taken ECS 012 or ECS 032A or ECS 032AV or ENG 006 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MCB 185",
+    "ECS 032AV"
+   ],
+   "kind": "partial",
+   "first": "ECS 032AV",
+   "units": 2,
+   "quote": "Only two units of credit for students who have previously taken ECS 012 or ECS 032A or ECS 032AV or ENG 006 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MCB 185",
+    "ENG 006"
+   ],
+   "kind": "partial",
+   "first": "ENG 006",
+   "units": 2,
+   "quote": "Only two units of credit for students who have previously taken ECS 012 or ECS 032A or ECS 032AV or ENG 006 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MGT 114",
+    "ARE 113"
+   ],
+   "kind": "partial",
+   "first": "ARE 113",
+   "units": 2,
+   "quote": "Only two units of credit for students who have taken ARE 113 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MGT 116",
+    "ARE 171"
+   ],
+   "kind": "not_after",
+   "first": "ARE 171",
+   "quote": "Not open for credit to students who have taken MGT 160 or ARE 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MGT 116",
+    "MGT 160"
+   ],
+   "kind": "not_after",
+   "first": "MGT 160",
+   "quote": "Not open for credit to students who have taken MGT 160 or ARE 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MMG 010",
+    "MMG 102"
+   ],
+   "kind": "not_after",
+   "first": "MMG 102",
+   "quote": "Not open for credit to students who have completed MIC 101, MIC 102, MIC 104, or MMG 102 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MMG 107L",
+    "MMG 103L"
+   ],
+   "kind": "partial",
+   "first": "MMG 103L",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who completed MIC 101 before spring 2016, or who have completed MIC 103L or MMG 103L ; not open to students who have completed MIC 102L or MIC 104L .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MMG 162",
+    "MMI 177"
+   ],
+   "kind": "partial",
+   "first": "MMI 177",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have taken PMI 128 or MMI 177 or MMI 177 ; no credit if student has taken MIC 162.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MMG 162",
+    "PMI 128"
+   ],
+   "kind": "partial",
+   "first": "PMI 128",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have taken PMI 128 or MMI 177 or MMI 177 ; no credit if student has taken MIC 162.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "MUS 013",
+    "MUS 016A"
+   ],
+   "kind": "not_after",
+   "first": "MUS 016A",
+   "quote": "No credit to students who have previously completed MUS 016A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 010",
+    "NPB 101"
+   ],
+   "kind": "not_after",
+   "first": "NPB 101",
+   "quote": "Not open for credit to students who have completed NPB 101 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 012",
+    "NPB 101"
+   ],
+   "kind": "not_after",
+   "first": "NPB 101",
+   "quote": "Not open for credit for students who have completed NPB 100 , NPB 101 , NPB 112, or PSC 121 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 100",
+    "NPB 110B"
+   ],
+   "kind": "not_after",
+   "first": "NPB 110B",
+   "quote": "Not open for credit to students who have completed NPB 110B , NPB 112, NPB 160, NPB 161 or NPB 162 , or NSC 221 or NSC 222 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 100",
+    "NPB 162"
+   ],
+   "kind": "not_after",
+   "first": "NPB 162",
+   "quote": "Not open for credit to students who have completed NPB 110B , NPB 112, NPB 160, NPB 161 or NPB 162 , or NSC 221 or NSC 222 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 101",
+    "NPB 110C"
+   ],
+   "kind": "not_after",
+   "first": "NPB 110C",
+   "quote": "Not open for credit to students who have completed NPB 110C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "NPB 101V",
+    "NPB 110C"
+   ],
+   "kind": "not_after",
+   "first": "NPB 110C",
+   "quote": "Not open for credit to students who have completed NPB 110C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHI 012",
+    "PHI 112"
+   ],
+   "kind": "not_after",
+   "first": "PHI 112",
+   "quote": "Not open for credit to students who have taken PHI 112 , PHI 113 , PHI 134 , or PHI 135 and passed with a grade of C or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHI 012",
+    "PHI 113"
+   ],
+   "kind": "not_after",
+   "first": "PHI 113",
+   "quote": "Not open for credit to students who have taken PHI 112 , PHI 113 , PHI 134 , or PHI 135 and passed with a grade of C or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHI 012",
+    "PHI 134"
+   ],
+   "kind": "not_after",
+   "first": "PHI 134",
+   "quote": "Not open for credit to students who have taken PHI 112 , PHI 113 , PHI 134 , or PHI 135 and passed with a grade of C or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHI 012",
+    "PHI 135"
+   ],
+   "kind": "not_after",
+   "first": "PHI 135",
+   "quote": "Not open for credit to students who have taken PHI 112 , PHI 113 , PHI 134 , or PHI 135 and passed with a grade of C or better.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 007A"
+   ],
+   "kind": "not_after",
+   "first": "PHY 007A",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 007B"
+   ],
+   "kind": "not_after",
+   "first": "PHY 007B",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 007C"
+   ],
+   "kind": "not_after",
+   "first": "PHY 007C",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 009B"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009B",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 009C"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009C",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 001B",
+    "PHY 009D"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009D",
+   "quote": "Not open for credit to students who have received credit for PHY 007A , PHY 007B , PHY 007C , PHY 009B , PHY 009C , or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 007A",
+    "PHY 001B"
+   ],
+   "kind": "partial",
+   "first": "PHY 001B",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed PHY 001B or PHY 009B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 007A",
+    "PHY 009B"
+   ],
+   "kind": "partial",
+   "first": "PHY 009B",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed PHY 001B or PHY 009B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 007B",
+    "PHY 001A"
+   ],
+   "kind": "partial",
+   "first": "PHY 001A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed PHY 001A or PHY 009A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 007B",
+    "PHY 009A"
+   ],
+   "kind": "partial",
+   "first": "PHY 009A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed PHY 001A or PHY 009A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 007C",
+    "PHY 009C"
+   ],
+   "kind": "partial",
+   "first": "PHY 009C",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed PHY 009C or PHY 005C.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009A",
+    "PHY 001A"
+   ],
+   "kind": "partial",
+   "first": "PHY 001A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B ; not open for credit to students who have completed PHY 009HA .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009A",
+    "PHY 007B"
+   ],
+   "kind": "partial",
+   "first": "PHY 007B",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B ; not open for credit to students who have completed PHY 009HA .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009A",
+    "PHY 009HA"
+   ],
+   "kind": "one_of",
+   "quote": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B ; not open for credit to students who have completed PHY 009HA . | Only 2 units of credit for students who have completed PHY 007B ; not open for credit to students who have completed PHY 009A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009B",
+    "ENG 105"
+   ],
+   "kind": "not_after",
+   "first": "ENG 105",
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009HB , PHY 009HC , or ENG 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009B",
+    "PHY 007A"
+   ],
+   "kind": "partial",
+   "first": "PHY 007A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009HB , PHY 009HC , or ENG 105 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009B",
+    "PHY 009HB"
+   ],
+   "kind": "one_of",
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009HB , PHY 009HC , or ENG 105 . | Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009B",
+    "PHY 009HC"
+   ],
+   "kind": "one_of",
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009HB , PHY 009HC , or ENG 105 . | Only 2 units of credit for students who have completed PHY 007C ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009C",
+    "PHY 007C"
+   ],
+   "kind": "partial",
+   "first": "PHY 007C",
+   "units": 3,
+   "quote": "Only 3 units of credit for students who have completed PHY 007C ; not open for credit to students who have completed PHY 009HD .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009C",
+    "PHY 009HD"
+   ],
+   "kind": "one_of",
+   "quote": "Only 3 units of credit for students who have completed PHY 007C ; not open for credit to students who have completed PHY 009HD . | Not open for credit to students who have completed PHY 009C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HA",
+    "PHY 007B"
+   ],
+   "kind": "partial",
+   "first": "PHY 007B",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 007B ; not open for credit to students who have completed PHY 009A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HB",
+    "PHY 007A"
+   ],
+   "kind": "partial",
+   "first": "PHY 007A",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HB",
+    "PHY 009D"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009D",
+   "quote": "Only 2 units of credit for students who have completed PHY 007A ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HC",
+    "PHY 007C"
+   ],
+   "kind": "partial",
+   "first": "PHY 007C",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have completed PHY 007C ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HC",
+    "PHY 009D"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009D",
+   "quote": "Only 2 units of credit for students who have completed PHY 007C ; not open for credit to students who have completed PHY 009B or PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 009HE",
+    "PHY 009D"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009D",
+   "quote": "Not open for credit to students who have completed PHY 009D .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010C",
+    "PHY 009A"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009A",
+   "quote": "Not open for credit to students who have completed any quarter of PHY 009A /B/C/D or PHY 009HA /HB/HC/HD/HE or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010C",
+    "PHY 009HA"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HA",
+   "quote": "Not open for credit to students who have completed any quarter of PHY 009A /B/C/D or PHY 009HA /HB/HC/HD/HE or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009A"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009A",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009B"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009B",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009C"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009C",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009D"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009D",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009HA"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HA",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009HB"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HB",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009HC"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HC",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009HD"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HD",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 009HE"
+   ],
+   "kind": "not_after",
+   "first": "PHY 009HE",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 010CY",
+    "PHY 010C"
+   ],
+   "kind": "not_after",
+   "first": "PHY 010C",
+   "quote": "Not open for credit to students who have completed PHY 010C , any quarter of PHY 009A , PHY 009B , PHY 009C , PHY 009D , PHY 009HA , PHY 009HB , PHY 009HC , PHY 009HD , or PHY 009HE , or any upper division PHY course.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 117",
+    "PHY 116A"
+   ],
+   "kind": "partial",
+   "first": "PHY 116A",
+   "units": 2,
+   "quote": "2 units of credit if student has taken PHY 116A ; no credit if student has taken PHY 116B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 117",
+    "PHY 116B"
+   ],
+   "kind": "not_after",
+   "first": "PHY 116B",
+   "quote": "2 units of credit if student has taken PHY 116A ; no credit if student has taken PHY 116B .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 118",
+    "PHY 116B"
+   ],
+   "kind": "partial",
+   "first": "PHY 116B",
+   "units": 2,
+   "quote": "2 units of credit if student has taken PHY 116B ; no credit if student has taken PHY 116C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PHY 118",
+    "PHY 116C"
+   ],
+   "kind": "not_after",
+   "first": "PHY 116C",
+   "quote": "2 units of credit if student has taken PHY 116B ; no credit if student has taken PHY 116C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 101",
+    "NPB 100"
+   ],
+   "kind": "partial",
+   "first": "NPB 100",
+   "units": 2,
+   "quote": "Only 2 units of credit for those students who have completed NPB 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 122",
+    "PSC 150"
+   ],
+   "kind": "not_after",
+   "first": "PSC 150",
+   "quote": "Not open for credit to students who have completed former PSC 150 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 123",
+    "PSC 152"
+   ],
+   "kind": "not_after",
+   "first": "PSC 152",
+   "quote": "Not open for credit to students who have completed former PSC 152 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140",
+    "HDE 100A"
+   ],
+   "kind": "partial",
+   "first": "HDE 100A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140",
+    "HDE 100AV"
+   ],
+   "kind": "partial",
+   "first": "HDE 100AV",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140",
+    "HDE 100B"
+   ],
+   "kind": "partial",
+   "first": "HDE 100B",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140V",
+    "HDE 100A"
+   ],
+   "kind": "partial",
+   "first": "HDE 100A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140V",
+    "HDE 100AV"
+   ],
+   "kind": "partial",
+   "first": "HDE 100AV",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140V",
+    "HDE 100B"
+   ],
+   "kind": "partial",
+   "first": "HDE 100B",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140Y",
+    "HDE 100A"
+   ],
+   "kind": "partial",
+   "first": "HDE 100A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140Y",
+    "HDE 100AV"
+   ],
+   "kind": "partial",
+   "first": "HDE 100AV",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 140Y",
+    "HDE 100B"
+   ],
+   "kind": "partial",
+   "first": "HDE 100B",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have completed HDE 100A or HDE 100AV or HDE 100B ; not open for credit to students who have completed PSC 112.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 146",
+    "PSC 133"
+   ],
+   "kind": "not_after",
+   "first": "PSC 133",
+   "quote": "Not open for credit to students who have completed former PSC 133 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 151",
+    "PSC 145"
+   ],
+   "kind": "not_after",
+   "first": "PSC 145",
+   "quote": "Not open for credit to students who have completed former PSC 145 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 151V",
+    "PSC 145"
+   ],
+   "kind": "not_after",
+   "first": "PSC 145",
+   "quote": "Not open for credit to students who have completed former PSC 145 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 156",
+    "HDE 100C"
+   ],
+   "kind": "partial",
+   "first": "HDE 100C",
+   "units": 2,
+   "quote": "Only two units of credit to students who have taken HDE 100C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "PSC 185",
+    "PSC 120"
+   ],
+   "kind": "not_after",
+   "first": "PSC 120",
+   "quote": "Not open for credit to students who have completed PSC 120 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SOC 056Y",
+    "SOC 056"
+   ],
+   "kind": "not_after",
+   "first": "SOC 056",
+   "quote": "Not open for credit to students who have taken SOC 046B or SOC 056 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SOC 193",
+    "SOC 194HA"
+   ],
+   "kind": "not_after",
+   "first": "SOC 194HA",
+   "quote": "Not open for credit to students who have completed SOC 194HA .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 021",
+    "SPA 021V"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit for students who have completed equivalent SPA 021S, SPA 021V or SPA 021Y . | Not open for credit to students who have taken equivalent SPA 021 , SPA 021Y or SPA 021S.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 021",
+    "SPA 021Y"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit for students who have completed equivalent SPA 021S, SPA 021V or SPA 021Y . | Not open for credit to students who have taken equivalent SPA 021 , SPA 021S or SPA 021V .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 021V",
+    "SPA 021Y"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken equivalent SPA 021 , SPA 021Y or SPA 021S. | Not open for credit to students who have taken equivalent SPA 021 , SPA 021S or SPA 021V .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 022",
+    "SPA 022V"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit for students who have completed equivalent SPA 022S, SPA 022V or SPA 022Y . | Not open for credit to students who have taken SPA 022 , SPA 022Y , or SPA 022S.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 022",
+    "SPA 022Y"
+   ],
+   "kind": "not_after",
+   "first": "SPA 022Y",
+   "quote": "Not open for credit for students who have completed equivalent SPA 022S, SPA 022V or SPA 022Y .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 022V",
+    "SPA 022Y"
+   ],
+   "kind": "not_after",
+   "first": "SPA 022Y",
+   "quote": "Not open for credit to students who have taken SPA 022 , SPA 022Y , or SPA 022S.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 141",
+    "SPA 141S"
+   ],
+   "kind": "not_after",
+   "first": "SPA 141S",
+   "quote": "Not open for students who have completed equivalent SPA 141S .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "SPA 148",
+    "SPA 148S"
+   ],
+   "kind": "not_after",
+   "first": "SPA 148S",
+   "quote": "Not open for students who have completed equivalent SPA 148S .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 010",
+    "STA 013"
+   ],
+   "kind": "not_after",
+   "first": "STA 013",
+   "quote": "No credit if student has taken STA 013 or STA 013Y or higher.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 010",
+    "STA 013Y"
+   ],
+   "kind": "not_after",
+   "first": "STA 013Y",
+   "quote": "No credit if student has taken STA 013 or STA 013Y or higher.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 013",
+    "STA 013V"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit for students who have completed STA 013V /Y, or higher. | Not open for credit for students who have completed STA 013 /Y, or higher.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 013Y",
+    "STA 013"
+   ],
+   "kind": "not_after",
+   "first": "STA 013",
+   "quote": "No credit if student has taken STA 013 , or higher.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 015A",
+    "STA 013"
+   ],
+   "kind": "not_after",
+   "first": "STA 013",
+   "quote": "Not open for credit to students who have taken STA 013 or STA 032 or STA 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 015A",
+    "STA 032"
+   ],
+   "kind": "not_after",
+   "first": "STA 032",
+   "quote": "Not open for credit to students who have taken STA 013 or STA 032 or STA 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 015A",
+    "STA 100"
+   ],
+   "kind": "not_after",
+   "first": "STA 100",
+   "quote": "Not open for credit to students who have taken STA 013 or STA 032 or STA 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 032",
+    "STA 013"
+   ],
+   "kind": "partial",
+   "first": "STA 013",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have taken STA 013 ; not open for credit to students who have taken STA 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 032",
+    "STA 100"
+   ],
+   "kind": "not_after",
+   "first": "STA 100",
+   "quote": "Only 2 units of credit allowed to students who have taken STA 013 ; not open for credit to students who have taken STA 100 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 035A",
+    "STA 013"
+   ],
+   "kind": "partial",
+   "first": "STA 013",
+   "units": 2,
+   "quote": "Not open for credit to students who have taken STA 032 or STA 100 ; only 2 units of credit for students who have taken STA 013 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 035A",
+    "STA 032"
+   ],
+   "kind": "not_after",
+   "first": "STA 032",
+   "quote": "Not open for credit to students who have taken STA 032 or STA 100 ; only 2 units of credit for students who have taken STA 013 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 035A",
+    "STA 100"
+   ],
+   "kind": "not_after",
+   "first": "STA 100",
+   "quote": "Not open for credit to students who have taken STA 032 or STA 100 ; only 2 units of credit for students who have taken STA 013 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 109",
+    "ECS 171"
+   ],
+   "kind": "not_after",
+   "first": "ECS 171",
+   "quote": "Not open for credit to students who have taken STA 142A or ECS 171 ; only 2 units credit for students who have taken STA 035C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 109",
+    "STA 142A"
+   ],
+   "kind": "not_after",
+   "first": "STA 142A",
+   "quote": "Not open for credit to students who have taken STA 142A or ECS 171 ; only 2 units credit for students who have taken STA 035C .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 130A",
+    "STA 131A"
+   ],
+   "kind": "partial",
+   "first": "STA 131A",
+   "units": 2,
+   "quote": "Only 2 units of credit allowed to students who have taken STA 131A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 131A",
+    "MAT 135A"
+   ],
+   "kind": "not_after",
+   "first": "MAT 135A",
+   "quote": "Not open for credit to students who have completed MAT 135A .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "STA 142A",
+    "ECS 171"
+   ],
+   "kind": "partial",
+   "first": "ECS 171",
+   "units": 2,
+   "quote": "Only 2 units of credit for students who have previously taken ECS 171 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "TAE 016",
+    "ABT 016"
+   ],
+   "kind": "not_after",
+   "first": "ABT 016",
+   "quote": "Not open for credit to students who have taken ABT 016 .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 001",
+    "UWP 001V"
+   ],
+   "kind": "not_after",
+   "first": "UWP 001V",
+   "quote": "Not open for credit to students who have taken UWP 001Y or UWP 001V .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 001",
+    "UWP 001Y"
+   ],
+   "kind": "not_after",
+   "first": "UWP 001Y",
+   "quote": "Not open for credit to students who have taken UWP 001Y or UWP 001V .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102G",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102H",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102I",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102J",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102K",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 102L",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104A",
+    "UWP 104AV"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104AY or UWP 104AV . | Not open for credit to students who have taken UWP 104A or 104AY .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104A",
+    "UWP 104AY"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104AY or UWP 104AV . | Not open for credit to students who have taken UWP 104A or UWP 104AV .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104AV",
+    "UWP 104AY"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104A or 104AY . | Not open for credit to students who have taken UWP 104A or UWP 104AV .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104F",
+    "UWP 104FV"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104FY or UWP 104FV . | Not open for credit to students who have taken UWP 104F or UWP 104FY .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104F",
+    "UWP 104FY"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104FY or UWP 104FV . | Not open for credit to students who have taken UWP 104F or UWP 104FV .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104FV",
+    "UWP 104FY"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have taken UWP 104F or UWP 104FY . | Not open for credit to students who have taken UWP 104F or UWP 104FV .",
+   "source": "course catalog (Credit Limitation)"
+  },
+  {
+   "codes": [
+    "UWP 104I",
+    "UWP 102A"
+   ],
+   "kind": "not_after",
+   "first": "UWP 102A",
+   "quote": "Not open for credit to students who have completed UWP 102A .",
+   "source": "course catalog (Credit Limitation)"
+  }
+ ]
+}

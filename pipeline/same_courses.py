@@ -13,7 +13,8 @@ The catalogs say it in three ways:
     the other, their titles may differ: "Afro-American Prose", "African American
     Prose".)
   - Not at all: two departments print one title, one number of units and one
-    description, but for a word or two (Berkeley's DATA C104, HISTORY C184D and STS C104D).
+    description (Berkeley's DATA C104, HISTORY C184D and STS C104D): alike at the
+    start, but for a word or two, and with at least 78% of all words the same.
 
 Two codes are left apart when the catalog's own facts disagree: other units, or
 another title and another description (Santa Cruz's ANTH 140 and CRES 140 name

@@ -1,0 +1,712 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "AN N EA 14",
+    "AN N EA 14W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 14W. | Not open for credit to students with credit for course 14.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "AN N EA 15",
+    "AN N EA 15W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 15W. | Not open for credit to students with credit for course 15.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "AN N EA M60W",
+    "AN N EA M60"
+   ],
+   "kind": "not_after",
+   "first": "AN N EA M60",
+   "quote": "Not open for credit to students with credit for course M60.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIA AM 10",
+    "ASIA AM 10W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 10W. | Not open for credit to students with credit for course 10.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIA AM 20W",
+    "ASIA AM 20"
+   ],
+   "kind": "not_after",
+   "first": "ASIA AM 20",
+   "quote": "Not open for credit to students with credit for course 20.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIA AM 30",
+    "ASIA AM 30W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 30W. | Not open for credit to students with credit for course 30.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIA AM 40W",
+    "ASIA AM 40"
+   ],
+   "kind": "not_after",
+   "first": "ASIA AM 40",
+   "quote": "Not open for credit to students with credit for course 40.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIA AM 50W",
+    "ASIA AM 50"
+   ],
+   "kind": "not_after",
+   "first": "ASIA AM 50",
+   "quote": "Not open for credit to students with credit for course 50.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ASIAN M60",
+    "ASIAN M60W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course M60W. | Not open for credit to students with credit for course M60.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHIN 50",
+    "CHIN 50W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 50W. | Not open for credit to students with credit for course 50.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHIN M60",
+    "CHIN M60W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course M60W. | Not open for credit to students with credit for course M60.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM HLT 171",
+    "COM HLT 171XP"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 171XP. | Not open for credit to students with credit for course 171.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1A",
+    "COM LIT 2AW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2AW or 4AW. | Not open for credit to students with credit for course 1A or 4AW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1A",
+    "COM LIT 4AW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2AW or 4AW. | Not open for credit to students with credit for course 1A or 2AW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1B",
+    "COM LIT 2BW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2BW or 4BW. | Not open for credit to students with credit for course 1B or 4BW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1B",
+    "COM LIT 4BW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2BW or 4BW. | Not open for credit to students with credit for course 1B or 2BW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1C",
+    "COM LIT 2CW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2CW or 4CW. | Not open for credit to students with credit for course 1C or 4CW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1C",
+    "COM LIT 4CW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2CW or 4CW. | Not open for credit to students with credit for course 1C or 2CW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1D",
+    "COM LIT 2DW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2DW or 4DW. | Not open for credit to students with credit for course 1D or 4DW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 1D",
+    "COM LIT 4DW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 2DW or 4DW. | Not open for credit to students with credit for course 1D or 2DW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 2AW",
+    "COM LIT 4AW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 1A or 4AW. | Not open for credit to students with credit for course 1A or 2AW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 2BW",
+    "COM LIT 4BW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 1B or 4BW. | Not open for credit to students with credit for course 1B or 2BW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 2CW",
+    "COM LIT 4CW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 1C or 4CW. | Not open for credit to students with credit for course 1C or 2CW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "COM LIT 2DW",
+    "COM LIT 4DW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 1D or 4DW. | Not open for credit to students with credit for course 1D or 2DW.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EC ENGR 100",
+    "EC ENGR 110"
+   ],
+   "kind": "not_after",
+   "first": "EC ENGR 110",
+   "quote": "Not open for credit to students with credit for course 110.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 106F",
+    "MGMT 130A"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for Management 130A. | Not open for credit to students with credit for Economics 106F.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 170",
+    "ECON 171"
+   ],
+   "kind": "not_after",
+   "first": "ECON 171",
+   "quote": "Not open for credit to students with credit for former course 170 or 171.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 127",
+    "EDUC 128"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 128. | Not open for credit to students with credit for course 127.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130AX",
+    "EDUC 130BX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130BX, 130CX, or 130EX. | Not open for credit to students with credit for course 130AX, 130CX, or 130EX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130AX",
+    "EDUC 130CX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130BX, 130CX, or 130EX. | Not open for credit to students with credit for course 130AX, 130BX, or 130EX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130AX",
+    "EDUC 130EX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130BX, 130CX, or 130EX. | Not open for credit to students with credit for course 130AX, 130BX, or 130CX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130BX",
+    "EDUC 130CX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130AX, 130CX, or 130EX. | Not open for credit to students with credit for course 130AX, 130BX, or 130EX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130BX",
+    "EDUC 130EX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130AX, 130CX, or 130EX. | Not open for credit to students with credit for course 130AX, 130BX, or 130CX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 130CX",
+    "EDUC 130EX"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 130AX, 130BX, or 130EX. | Not open for credit to students with credit for course 130AX, 130BX, or 130CX.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EDUC 144",
+    "EDUC 144XP"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 144XP. | Not open for credit to students with credit for course 144.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 122"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 122",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 124A"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 124A",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 124B"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 124B",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 129"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 129",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 132"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 132",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 136"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 136",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL 151B"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 151B",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 100",
+    "EE BIOL C126"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL C126",
+   "quote": "Not open for credit to students with credit for course 118, 122, 124A, 124B, 125, C126, 129, 132, 134B, 136, or 151B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 120",
+    "EE BIOL 185"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 185. | Not open for credit to students with credit for course 120.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 160",
+    "EE BIOL 162"
+   ],
+   "kind": "not_after",
+   "first": "EE BIOL 162",
+   "quote": "Not open for credit to students with credit for course 162.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EE BIOL 170",
+    "PHYSCI 166"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for Physiological Science 166. | Not open for credit to students with credit for Ecology and Evolutionary Biology 170 or to Physiological Science majors.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENGL 136A",
+    "ENGL 136B"
+   ],
+   "kind": "not_after",
+   "first": "ENGL 136B",
+   "quote": "Not open for credit to students with credit for course 136B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENGL 137A",
+    "ENGL 137B"
+   ],
+   "kind": "not_after",
+   "first": "ENGL 137B",
+   "quote": "Not open for credit to students with credit for course 137B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENV HLT 100",
+    "ENV HLT 120"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 120. | Not open for credit to students with credit for course 100.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EPIDEM 100",
+    "EPIDEM 120"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 120. | Not open for credit to students with credit for course 100.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "FRNCH 14",
+    "FRNCH 14W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 14W. | Not open for credit to students with credit for course 14.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "HIST M60W",
+    "HIST M60"
+   ],
+   "kind": "not_after",
+   "first": "HIST M60",
+   "quote": "Not open for credit to students with credit for course M60.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "IRANIAN M60W",
+    "IRANIAN M60"
+   ],
+   "kind": "not_after",
+   "first": "IRANIAN M60",
+   "quote": "Not open for credit to students with credit for course M60.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "KOREA 40W",
+    "KOREA 50"
+   ],
+   "kind": "not_after",
+   "first": "KOREA 50",
+   "quote": "Not open for credit to students with credit for course 50.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "LING 102",
+    "LING 103"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 103. | Not open for credit to students with credit for course 102.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "LING 119A",
+    "LING 120A"
+   ],
+   "kind": "not_after",
+   "first": "LING 120A",
+   "quote": "Not open for credit to students with credit for course 120A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 110A",
+    "MATH 117"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 117. | Not open for credit to students with credit for course 110A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 151AH",
+    "MATH 151A"
+   ],
+   "kind": "not_after",
+   "first": "MATH 151A",
+   "quote": "Not open for credit to students with credit for course 151A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 174E",
+    "ECON 141"
+   ],
+   "kind": "not_after",
+   "first": "ECON 141",
+   "quote": "Not open for credit to students with credit for course 174A, Economics 141, or Statistics C183/C283.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 174E",
+    "STATS C183"
+   ],
+   "kind": "not_after",
+   "first": "STATS C183",
+   "quote": "Not open for credit to students with credit for course 174A, Economics 141, or Statistics C183/C283.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 182",
+    "COM SCI 180"
+   ],
+   "kind": "not_after",
+   "first": "COM SCI 180",
+   "quote": "Not open for credit to students with credit for Computer Science 180.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 31AL",
+    "MATH 31A"
+   ],
+   "kind": "not_after",
+   "first": "MATH 31A",
+   "quote": "Not open for credit to students with credit for course 31A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 61",
+    "MATH 180"
+   ],
+   "kind": "not_after",
+   "first": "MATH 180",
+   "quote": "Not open for credit to students with credit for course 180 or 184.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 61",
+    "MATH 184"
+   ],
+   "kind": "not_after",
+   "first": "MATH 184",
+   "quote": "Not open for credit to students with credit for course 180 or 184.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCD BIO 144",
+    "CHEM 153B"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 153B",
+   "quote": "Not open for credit to students with credit for Chemistry 153B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCD BIO 165A",
+    "MCD BIO 100"
+   ],
+   "kind": "not_after",
+   "first": "MCD BIO 100",
+   "quote": "Not open for credit to students with credit for course 100.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MECH&AE 157W",
+    "MECH&AE 157"
+   ],
+   "kind": "not_after",
+   "first": "MECH&AE 157",
+   "quote": "Not open for credit to students with credit for course 157.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PHILOS 22",
+    "PHILOS 22W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 22W. | Not open for credit to students with credit for course 22.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PSYCH 127A",
+    "PSYCH 127B"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 127B or 127C. | Not open for credit to students with credit for course 127A or 127C.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PSYCH 127A",
+    "PSYCH 127C"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 127B or 127C. | Not open for credit to students with credit for course 127A or 127B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PSYCH 127B",
+    "PSYCH 127C"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 127A or 127C. | Not open for credit to students with credit for course 127A or 127B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PUB HLT C150",
+    "PUB HLT 50A"
+   ],
+   "kind": "not_after",
+   "first": "PUB HLT 50A",
+   "quote": "Not open for credit to students with credit for course 50A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "RELIGN M60A",
+    "RELIGN M60W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course M60W. | Not open for credit to students with credit for course M60A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "RELIGN M60B",
+    "RELIGN M61W"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course M61W. | Not open for credit to students with credit for course M60B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "RUSSN 90B",
+    "RUSSN 90BW"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students with credit for course 90BW. | Not open for credit to students with credit for course 90B.",
+   "source": "course catalog"
+  }
+ ]
+}

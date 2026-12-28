@@ -1,0 +1,127 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "CEE 110",
+    "ESS 110"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): ESS 110.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CRS 010",
+    "CRS 100"
+   ],
+   "kind": "not_after",
+   "first": "CRS 100",
+   "quote": "Cannot be taken for credit after CRS 100.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 120",
+    "ENGR 193"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): ENGR 190, ENGR 193, ENGR 194.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CSE 120",
+    "ENGR 194"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): ENGR 190, ENGR 193, ENGR 194.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 001H",
+    "ECON 001"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): ECON 001.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ECON 102",
+    "ECON 100"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): ECON 100.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 005",
+    "MATH 011"
+   ],
+   "kind": "not_after",
+   "first": "MATH 011",
+   "quote": "Cannot be taken for credit after MATH 011, MATH 021.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 011",
+    "MATH 021"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): MATH 021.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 012",
+    "MATH 022"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): MATH 022.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 130",
+    "MATH 131"
+   ],
+   "kind": "one_of",
+   "quote": "Cannot also be taken (similar content): MATH 131.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PSY 193H",
+    "PSY 194H"
+   ],
+   "kind": "not_after",
+   "first": "PSY 194H",
+   "quote": "Cannot be taken for credit after PSY 194H.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "SPAN 050",
+    "SPAN 190"
+   ],
+   "kind": "not_after",
+   "first": "SPAN 190",
+   "quote": "Cannot be taken for credit after SPAN 190.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "SPAN 103",
+    "SPAN 190"
+   ],
+   "kind": "not_after",
+   "first": "SPAN 190",
+   "quote": "Cannot be taken for credit after SPAN 190.",
+   "source": "course catalog"
+  }
+ ]
+}

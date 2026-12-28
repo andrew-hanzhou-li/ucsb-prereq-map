@@ -1,0 +1,497 @@
+{
+ "about": "Courses of which the catalog gives credit for only one, in its own words. kind \"one_of\": whichever counts first. kind \"not_after\": the other course earns no credit once `first` is done, but both count the other way round. kind \"partial\": it earns only `units` after `first`. Only rules whose courses can meet in one program, and none against two courses that a program itself asks for. Read by pipeline/build_graph.py (one_credit).",
+ "rules": [
+  {
+   "codes": [
+    "AS AM 100BB",
+    "AS AM 102"
+   ],
+   "kind": "not_after",
+   "first": "AS AM 102",
+   "quote": "Not open for credit to students who have completed Asian American Studies 52 or 102.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109A",
+    "CHEM 109AH"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Chemistry 109AH. | Not open for credit to students who have completed Chemistry 109A or 130A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109AH",
+    "CHEM 130A"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Chemistry 109A or 130A. | Not open for credit to students who have completed Chemistry 109A or 109AH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109B",
+    "CHEM 109BH"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Chemistry 109BH. | Not open for credit to students who have completed Chemistry 109B or 130B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109BH",
+    "CHEM 130B"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Chemistry 109B or 130B. | Not open for credit to students who have completed Chemistry 109B or 109BH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109C",
+    "CHEM 109CH"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed 109CH. | Not open for credit to students who have completed Chemistry 109C or 130C.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 109CH",
+    "CHEM 130C"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Chemistry 109C or 130C. | Not open for credit to students who have completed 109CH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 112B",
+    "CHEM 113B"
+   ],
+   "kind": "one_of",
+   "quote": "Not open to students who have completed Chemistry 113B | Not open to students who have completed Chemistry 112B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 112C",
+    "CHEM 113C"
+   ],
+   "kind": "one_of",
+   "quote": "Not open to students who have completed Chemistry 113C. | Not open to students who have completed Chemistry 112C.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 113A",
+    "CHEM 112A"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 112A",
+   "quote": "Not open to students who have completed Chemistry 112A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 130A",
+    "CHEM 109A"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 109A",
+   "quote": "Not open for credit to students who have completed Chemistry 109A or 109AH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 130B",
+    "CHEM 109B"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 109B",
+   "quote": "Not open for credit to students who have completed Chemistry 109B or 109BH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 1A",
+    "CHEM 2A"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CHEM 2A or CHEM 3A and the course may not be taken concurrently. | Not open for credit to students who have completed CHEM 1A or CHEM 3A and the courses may not be taken concurrently.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM 1B",
+    "CHEM 2B"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed CHEM 2B or CHEM 3B, and the courses may not be taken concurrently. | Not open for credit to students who have completed CHEM 1B or CHEM 3B and the courses may not be taken concurrently.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM W 109C",
+    "CHEM 109C"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 109C",
+   "quote": "Not open for credit to students who have completed 109CH or 109C (CHEM W 109C is the online version of CHEM 109C).",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CHEM W 109C",
+    "CHEM 109CH"
+   ],
+   "kind": "not_after",
+   "first": "CHEM 109CH",
+   "quote": "Not open for credit to students who have completed 109CH or 109C (CHEM W 109C is the online version of CHEM 109C).",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CMPSC 8",
+    "CMPSC 16"
+   ],
+   "kind": "not_after",
+   "first": "CMPSC 16",
+   "quote": "Not open for credit to students who have completed CMPSC 16 or ENGR 3 or ENGR W3 or ECE 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "CMPSCW 8",
+    "CMPSC 16"
+   ],
+   "kind": "not_after",
+   "first": "CMPSC 16",
+   "quote": "Not open for credit to students who have completed CMPSC 16 or ENGR 3 or ENGR W3 or ECE 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EEMB 129",
+    "MCDB 101A"
+   ],
+   "kind": "not_after",
+   "first": "MCDB 101A",
+   "quote": "Not open for credit to students who have completed MCDB 101A-B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EEMB 129",
+    "MCDB 101A"
+   ],
+   "kind": "partial",
+   "first": "MCDB 101A",
+   "units": 2,
+   "quote": "Reduced credit (2.0 units) to students who have credit for MCDB 101A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EEMB 129",
+    "MCDB 101B"
+   ],
+   "kind": "not_after",
+   "first": "MCDB 101B",
+   "quote": "Not open for credit to students who have completed MCDB 101A-B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EEMB 137",
+    "EARTH 141"
+   ],
+   "kind": "not_after",
+   "first": "EARTH 141",
+   "quote": "Not open for credit to students who have completed Botany 110, or Geol 141.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "EEMB 137L",
+    "EARTH 111L"
+   ],
+   "kind": "not_after",
+   "first": "EARTH 111L",
+   "quote": "Not open for credit to students who have completed Botany 110L or Geol 111L.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENGL 15",
+    "ENGL 15SH"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed English 15SH. | Not open for credit to students who have completed English 15.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENGL 23",
+    "ENGL 122CC"
+   ],
+   "kind": "not_after",
+   "first": "ENGL 122CC",
+   "quote": "Not open for credit to students who have completed English 122CC or Environmental Studies 122CC.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "ENGL 92FE",
+    "ENGL 192FE"
+   ],
+   "kind": "one_of",
+   "quote": "Students cannot receive credit for ENGL 92FE if they have credit for ENGL 192FE (much of the content overlaps even though one is LD and the other is UD). | Students cannot receive credit for ENGL 192FE if they have credit for ENGL 92FE (much of the content overlaps even though one is LD and the other is UD).",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "HIST 170B",
+    "HIST 148A"
+   ],
+   "kind": "not_after",
+   "first": "HIST 148A",
+   "quote": "Not open for credit to students who have completed History 148A or 148B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "HIST 170B",
+    "HIST 148B"
+   ],
+   "kind": "not_after",
+   "first": "HIST 148B",
+   "quote": "Not open for credit to students who have completed History 148A or 148B.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "HIST 2C",
+    "HIST 2CH"
+   ],
+   "kind": "not_after",
+   "first": "HIST 2CH",
+   "quote": "Not open for credit to students who have completed History 2CH.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 2B",
+    "MATH 3B"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Math 3B or 3BS or have passed the AP Calculus BC exam. | Not open for credit to students who have completed Math 2B or 3BS or have passed the AP Calculus BC exam.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 34B",
+    "MATH 2B"
+   ],
+   "kind": "not_after",
+   "first": "MATH 2B",
+   "quote": "Not open for credit to students who have completed Math 2B or 3B or 34LB or are simultaneously enrolled in 2B or 3B or 34LB, or have passed the AP Calculus BC exam.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATH 34B",
+    "MATH 3B"
+   ],
+   "kind": "not_after",
+   "first": "MATH 3B",
+   "quote": "Not open for credit to students who have completed Math 2B or 3B or 34LB or are simultaneously enrolled in 2B or 3B or 34LB, or have passed the AP Calculus BC exam.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MATRL 101",
+    "MATRL 100B"
+   ],
+   "kind": "one_of",
+   "quote": "If students take Matrl 101 and Matrl 100B, they will only receive major credit for one course.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 101A",
+    "EEMB 129"
+   ],
+   "kind": "partial",
+   "first": "EEMB 129",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units will be given to students who have received credit for EEMB 129.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 101B",
+    "EEMB 129"
+   ],
+   "kind": "partial",
+   "first": "EEMB 129",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units will be given to students who have received credit for EEMB 129.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 108A",
+    "MCDB 110"
+   ],
+   "kind": "partial",
+   "first": "MCDB 110",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units for those who have completed MCDB 110.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 108A",
+    "MCDB W 108A"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed Biology 108A or MCDB W 108A. | Not open for credit to students who have completed Biology 108A or MCDB 108A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 108B",
+    "MCDB 110"
+   ],
+   "kind": "partial",
+   "first": "MCDB 110",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units for those who have completed MCDB 110.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 110",
+    "MCDB 108A"
+   ],
+   "kind": "partial",
+   "first": "MCDB 108A",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units for those who have completed MCDB 108A.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 132",
+    "MCDB 139"
+   ],
+   "kind": "one_of",
+   "quote": "Not open for credit to students who have completed MCDB 139 (MCDB 139 and MCDB 132 cannot be taken concurrently). | Not open for credit to students who have completed MCDB 132 (MCDB 132 and MCDB 139 cannot be taken concurrently).",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 1B",
+    "EEMB 7"
+   ],
+   "kind": "partial",
+   "first": "EEMB 7",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units will be given for those who have completed EEMB 7.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 20",
+    "EEMB 2"
+   ],
+   "kind": "not_after",
+   "first": "EEMB 2",
+   "quote": "Not open for credit toward graduation to students who completed EEMB 20, EEMB 22, EEMB W 22, MCDB 1A, EEMB 2, MCDB 1B, or EEMB 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 20",
+    "EEMB 3"
+   ],
+   "kind": "not_after",
+   "first": "EEMB 3",
+   "quote": "Not open for credit toward graduation to students who completed EEMB 20, EEMB 22, EEMB W 22, MCDB 1A, EEMB 2, MCDB 1B, or EEMB 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 20",
+    "MCDB 1A"
+   ],
+   "kind": "not_after",
+   "first": "MCDB 1A",
+   "quote": "Not open for credit toward graduation to students who completed EEMB 20, EEMB 22, EEMB W 22, MCDB 1A, EEMB 2, MCDB 1B, or EEMB 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB 20",
+    "MCDB 1B"
+   ],
+   "kind": "not_after",
+   "first": "MCDB 1B",
+   "quote": "Not open for credit toward graduation to students who completed EEMB 20, EEMB 22, EEMB W 22, MCDB 1A, EEMB 2, MCDB 1B, or EEMB 3.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "MCDB W 108A",
+    "MCDB 110"
+   ],
+   "kind": "partial",
+   "first": "MCDB 110",
+   "units": 2,
+   "quote": "Reduced credit of 2.0 units for those who have completed MCDB 110.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "PHYS 1",
+    "PHYS 21"
+   ],
+   "kind": "not_after",
+   "first": "PHYS 21",
+   "quote": "Not open for credit to students who have completed Physics 20 and Physics 21.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "RG ST 128A",
+    "RG ST 128"
+   ],
+   "kind": "not_after",
+   "first": "RG ST 128",
+   "quote": "May not be taken for credit by students who have completed Religious Studies 128.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "SPAN 178",
+    "SPAN 180"
+   ],
+   "kind": "not_after",
+   "first": "SPAN 180",
+   "quote": "Not open for credit by students who have taken Spanish 180.",
+   "source": "course catalog"
+  },
+  {
+   "codes": [
+    "SPAN 25",
+    "SPAN 1"
+   ],
+   "kind": "not_after",
+   "first": "SPAN 1",
+   "quote": "Designed for non-native speakers; not open to students who have scored a 1 on the Spanish Fluency Evaluation.",
+   "source": "course catalog"
+  }
+ ]
+}

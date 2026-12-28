@@ -4970,6 +4970,12 @@ def check_plans_one_course(page):
     open_empty_plan(page, "ucb", "political-economy-minor")
     got = [page.evaluate(have, ["s2.1.1", [code, "ECON 121", "ECON 123"]]) for code in ("ECON C102", "ENVECON C102")]
     check("one course: 'at most two ECON courses' holds with ECON C102, which is also ENVECON C102", got == [2, 3], got)
+    # (The same department's other code doesn't get past a limit that names only one of them.)
+    for program, key, others, codes in [("psychology-ba", "s2", ["ANTHRO 106", "ANTHRO 109"], ("COGSCI 131", "COGSCI C131")),
+                                        ("gender-and-women-s-studies-ba", "s2.1", ["AFRICAM 109"], ("ETHSTD 126", "ETHSTD C126"))]:
+        open_empty_plan(page, "ucb", program)
+        got = [page.evaluate(have, [key, [code] + others]) for code in codes] + [page.evaluate(have, [key, others])]
+        check("one course: a limit in %s holds with %s as with %s" % (program, codes[1], codes[0]), got[0] == got[1] == got[2] > 0, got)
     open_empty_plan(page, "ucm", "cognitive-science-b-a")
     got = [page.evaluate(have, ["s6", codes]) for codes in (["PHIL 110A", "CSE 173"], ["PHIL 101", "PHIL 102"])]
     check("one course: two Cognitive Science courses taken under other codes both count, two Philosophy courses don't", got == [2, 1], got)

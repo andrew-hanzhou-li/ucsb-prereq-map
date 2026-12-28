@@ -426,14 +426,11 @@ function fillGroups(lists, first, kept) {
                                               units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: [] }]));
   // Is a course one of a limit's? (Merced's PHIL 110A is also COGS 110A, so
   // it can count as that one, and "at most one Philosophy course" leaves it out.)
-  // (And under the code the student has it, where the list names only another:
-  // ENVECON C102 isn't one of "at most two ECON courses", though it is ECON C102.)
-  const asHeld = (limit, code) => limit.most !== undefined && heldAs(code) || code;
   const inLimit = (limit, option) => limit.most !== undefined && option.names ? option.names.every(code => limit.codes.includes(code))
-                                                                              : coursesOf(option).some(c => isOfLimit(limit, asHeld(limit, c.code)));
+                                                                              : coursesOf(option).some(c => isOfLimit(limit, c.code));
   // How much a course adds to a limit: units for "up to 8 units of CS 188",
   // else one course (or the series it stands for).
-  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => asHeld(limit, c.code)).filter(code => isOfLimit(limit, code)))
+  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => c.code).filter(code => isOfLimit(limit, code)))
                                                  : (option.weight || 1);
   // A list is full at its count, or past it while a unit minimum ("six courses,
   // 24 units") isn't met yet, or an "at least" (which slots can't meet).
@@ -660,9 +657,14 @@ function filledPlaces(node, key, counted) {
 
 // Is a course one of a limit's? "At least three EPS courses" takes one listed
 // together with EPS under any of its codes (ESPM C129 is EPS C129). "At most two
-// ECON courses" is about the code the student has (see asTaken).
+// ECON courses" is about the code the student has (see asTaken): ENVECON C102 is
+// ECON C102 too, but no ECON course. The same department's other code is
+// (COGSCI C131 under a limit that names COGSCI 131).
 function isOfLimit(limit, code) {
-  return limit.codes.includes(code) || (limit.least !== undefined && codesOf(code).some(c => limit.codes.includes(c)));
+  if (limit.least !== undefined) return codesOf(code).some(c => limit.codes.includes(c));
+  const own = heldAs(code) || code;
+  const department = c => c.replace(/ \S+$/, "");
+  return codesOf(own).some(c => limit.codes.includes(c) && department(c) === department(own));
 }
 
 // How much the courses counted in a list have of one of its limits: places,
