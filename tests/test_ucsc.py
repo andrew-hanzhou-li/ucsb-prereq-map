@@ -275,6 +275,22 @@ def test_catalog_corrections():
         got = options_of(found[0]) if found else []
         check("%s: ENVS 115A with 115L is one elective" % stem,
               "ENVS 115A+ENVS 115L" in got and "ENVS 115A" not in got and "ENVS 115L" not in got, got[-3:])
+    # Courses the page names in words, beside the list's rows.
+    for stem, section, code, also, most in (
+            ("economics-b-a", "Upper-Division Courses", "ECON 105", ["ECON 195", "ECON 199"], ["ECON 195", "ECON 199"]),
+            ("global-economics-b-a", "Upper-Division Courses", "CRWN 152", ["ECON 195", "ECON 199"], None),
+            ("environmental-studies-economics-combined-major-b-a", "Electives", "ENVS 120", ["BIOE 151A", "BIOE 151B", "BIOE 151C", "BIOE 151D"], None),
+            ("east-asian-studies-minor", "Upper-Division Courses", "ANTH 130C", ["HIS 199", "LIT 199A", "CHIN 199"], ["CHIN 199", "HIS 199", "JAPN 199"])):
+        found = lists_with(built_program(stem), section, code)
+        got = options_of(found[-1]) if found else []
+        check("%s: %s in the list" % (stem, ", ".join(also)), all(c in got for c in also), got[-6:])
+        if most:
+            limits = found[-1].get("limits") or [] if found else []
+            check("%s: at most one of %s" % (stem, ", ".join(most)),
+                  any(l.get("most") == 1 and set(most) <= set(l["codes"]) for l in limits), limits)
+    # (BIOE 151A-D also count toward the natural sciences course that the ENVS list needs.)
+    found = lists_with(built_program("environmental-studies-economics-combined-major-b-a"), "Electives", "BIOE 151A")
+    check("BIOE 151A is a natural sciences course", any(l.get("least") == 1 and "BIOE 151A" in l["codes"] for l in found[-1].get("limits") or []))
 
 
 if __name__ == "__main__":
