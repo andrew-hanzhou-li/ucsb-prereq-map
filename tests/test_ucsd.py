@@ -292,6 +292,17 @@ def test_four_bieb_courses():
           and "BIEB 121" in codes_in(four))
 
 
+def test_at_most_four_194_seminars():
+    """"Students may receive credit for up to four Advanced Topics in Modern
+    Biology (194) courses" (BIOL-ug): a limit on each biology major's electives."""
+    seminars = {"BIBC 194", "BICD 194", "BIEB 194", "BIMM 194", "BIPN 194", "BISP 194"}
+    for stem in BIOLOGY_BS + ["biology-bs-bioinformatics"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("at most four 194 seminars in %s" % stem, electives and all(
+            any(l.get("most") == 4 and set(l["codes"]) == seminars for l in n.get("limits", [])) and "up to four" in n["notes"]
+            for n in electives))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -309,5 +320,6 @@ if __name__ == "__main__":
     test_physics_biophysics_electives()
     test_series_read_as_choices()
     test_four_bieb_courses()
+    test_at_most_four_194_seminars()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
