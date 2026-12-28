@@ -414,6 +414,24 @@ def test_bulleted_lists():
           any("CHE 128A - CHE 128B - CHE 129A - CHE 118C" in n for n in program("plant-biology-bs")["narrative"]))
 
 
+def test_page_replacements():
+    """The page's own "PLS/PLB 102 & PLB/EVE 108 are replaced by PLS/EVE/PLB
+    127": where a list offers the old course it offers PLS 127 too."""
+    majors = davis_majors()
+    catalog = {"PLS 127": {}, "EVE 127": {}, "PLB 127": {}}
+    replaced = majors.page_replacements(["PLS/PLB 102 & PLB/EVE 108 are replaced by PLS/EVE/PLB 127."], catalog)
+    check("replaced: the page's sentence is read",
+          replaced == {"PLS 102": "PLS 127", "PLB 102": "PLS 127", "PLB 108": "PLS 127", "EVE 108": "PLS 127"}, replaced)
+    one = lambda code: {"type": "course", "code": code}
+    made = majors.with_page_replacements({"type": "choose", "count": 1, "items": [one("PLS 102"), one("PLB 108"), one("PLS 116")]}, replaced)
+    check("replaced: the new course once, after the old ones",
+          [i["code"] for i in made["items"]] == ["PLS 102", "PLB 108", "PLS 127", "PLS 116"], made)
+    for stem, beside in [("ecological-management-restoration-bs", "PLS 116"), ("environmental-horticulture-urban-forestry-bs", "PLB 117"),
+                         ("environmental-horticulture-urban-forestry-bs", "ESM 141")]:
+        check("replaced: %s offers PLS 127 beside %s" % (stem, beside),
+              any(any(i.get("code") == beside for i in n["items"]) for n in in_program(stem, "PLS 127")))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -427,5 +445,6 @@ if __name__ == "__main__":
     test_missing_courses()
     test_unit_caps()
     test_bulleted_lists()
+    test_page_replacements()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

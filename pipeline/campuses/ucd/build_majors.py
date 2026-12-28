@@ -729,6 +729,37 @@ def with_one_of_limits(node):
     return node
 
 
+def page_replacements(narrative, catalog):
+    """The page's own sentences "PLS/PLB 102 & PLB/EVE 108 are replaced by
+    PLS/EVE/PLB 127": {old code: the current course}."""
+    found = {}
+    for text in narrative:
+        for match in re.finditer(r"([A-Z][A-Z/0-9 ,&]+?)\s+(?:are |is )?replaced by\s+([A-Z]{2,4}(?:/[A-Z]{2,4})*)\s+(\d{3}[A-Z]*)", text):
+            current = [c for c in (s + " " + match.group(3) for s in match.group(2).split("/")) if c in catalog]
+            if not current:
+                continue
+            for subjects, number in re.findall(r"([A-Z]{2,4}(?:/[A-Z]{2,4})*)\s+(\d{3}[A-Z]*)", match.group(1)):
+                for subject in subjects.split("/"):
+                    found[subject + " " + number] = current[0]
+    return found
+
+
+def with_page_replacements(node, replaced):
+    """Where a list offers a course the page says was replaced, it offers the
+    course that replaced it too (the old one stays, not offered now)."""
+    for item in node.get("items") or []:
+        with_page_replacements(item, replaced)
+    if node.get("type") not in ("choose", "units"):
+        return node
+    have = {i.get("code") for i in node["items"]}
+    for i, item in reversed(list(enumerate(node["items"]))):
+        current = replaced.get(item.get("code"))
+        if current and current not in have:
+            node["items"].insert(i + 1, {"type": "course", "code": current, "status": "active"})
+            have.add(current)
+    return node
+
+
 def one_course(code):
     """A name for the course a code is: the same for an old code and the one
     that took its place, and for the codes of one row ("GEL/ESP/EPS 150A")."""
@@ -847,9 +878,10 @@ def main():
         with_replacements(result, choices.get(file_stem), catalog)
         with_section_choices(result, choices.get(file_stem), catalog)
         with_units_by_hand(result, choices.get(file_stem))
+        replaced = page_replacements(result["narrative"], catalog)
         kept = []
         for section in result["sections"]:
-            requirement = section["requirement"]
+            requirement = with_page_replacements(section["requirement"], replaced)
             if "items" in requirement and not requirement["items"]:
                 # (A section left with only notes: they go to the program's notes.)
                 if requirement.get("notes"):
