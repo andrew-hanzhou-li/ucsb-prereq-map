@@ -579,6 +579,18 @@ ADDED = [
     ("global-studies-ba", "kciAVKUT", "PORT 128"),
     ("music-studies-ba", "ddOw0CsX", "MUS A 34"),
     ("music-studies-ba", "ddOw0CsX", "MUS A 70T"),
+    # Courses a list's own words name ("FEMST 70 also qualifies").
+    ("chicana-and-chicano-studies-ba", "q3R6VCaX", "WRIT 109CS"),
+    ("feminist-studies-ba", "a9g6fXx6", "FEMST 70"),
+    ("feminist-studies-minor", "MUjrEsue", "FEMST 70"),
+    ("feminist-studies-minor", "tHX5B1wn", "FEMST 147Q"),
+    ("music-bm-composition-emphasis", "FxEpGZfE", "MUS 109LD"),
+    ("music-bm-composition-emphasis", "wrbr3xHg", "MUS 4C"),
+    ("spanish-minor", "zJPE5ZNN", "SPAN 133E"),
+    ("theater-minor", "eWwPT1an", "THTR 180G"),
+    ("political-science-ba", "q5Eh7buk", "POL S 158"),
+    ("political-science-ba", "q5Eh7buk", "POL SW 157"),
+    ("portuguese-ba", "TAegytII", "SPAN 149E"),
 ]
 
 # "At least 6 of the following" ensembles, where a list of six means six quarters,
