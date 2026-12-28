@@ -148,6 +148,19 @@ def test_excluded_courses():
     check("Classics minor: no H195A/H195B honors course counts",
           not {"AGRS H195A", "AGRS H195B", "GREEK H195A", "GREEK H195B", "LATIN H195A", "LATIN H195B"} & set(have), sorted(have)[:5])
 
+    # "ENGIN ... 183 series ... excluded": the catalog's C183F is the series' F
+    # (ucb/energy-engineering-bs/3, engineering-physics-bs/6, nuclear-engineering-bs/2,
+    # materials-science-and-engineering-nuclear-engineering-bs/3).
+    for stem, label in (("energy-engineering-bs", "Upper Division Engineering Electives"), ("engineering-physics-bs", "Engineering"),
+                        ("nuclear-engineering-bs", "Technical Electives"),
+                        ("materials-science-and-engineering-nuclear-engineering-bs", "Technical Electives")):
+        have = courses(labelled(stem, label)[0])
+        check("%s: no ENGIN 183-series course counts" % stem, not [c for c in have if c.startswith("ENGIN") and "183" in c]
+              and "ENGIN 120" in have, [c for c in have if "183" in c])
+    # Nuclear Engineering excludes "INDENG ... 171 (if taken Sp23 or later)" (ucb/nuclear-engineering-bs/1).
+    have = courses(labelled("nuclear-engineering-bs", "Technical Electives")[0])
+    check("Nuclear Engineering: INDENG 171 isn't a technical elective", "INDENG 171" not in have and "INDENG 160" in have)
+
 
 def main():
     test_retired_courses_kept()
