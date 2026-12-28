@@ -612,6 +612,12 @@ ADDED = [
     ("theater-production-and-design-minor", "GRNIbT09", "THTR 135"),
 ]
 
+# Rules the plan can't check, told in the list's notes (program, rule, words).
+NOTED = [
+    ("zoology-bs", "imKmcNlk", "EARTH 121 and MCDB 101A count toward the 48 units only when they fill area A"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5", "LAIS 100 and 100S count toward the 20 units only as your list A course"),
+]
+
 # "At least 14 courses and at least 56 units": the units too (program, rule, units).
 MIN_UNITS = [
     ("computer-science-bs", "uTi3hqSv", 56),
@@ -712,6 +718,8 @@ def test_ucsb_corrections():
     total = [node for node in nodes(rule("dance-ba", "n7Sh55fB")) if node.get("may_share")]
     check("dance-ba: the 36 units count at most 10 units of DANCE 173 and 174",
           total and {"most": 10, "units": True, "codes": ["DANCE 173", "DANCE 174"]} in total[0].get("limits", []), total and total[0].get("limits"))
+    for program, rule_id, words in NOTED:
+        check("%s: %s tells the student '%s'" % (program, rule_id, words), words in (rule(program, rule_id).get("notes") or ""))
     for program, rule_id, units in MIN_UNITS:
         node = rule(program, rule_id)
         check("%s: %s asks for at least %d units" % (program, rule_id, units), node.get("min_units") == units, node.get("min_units"))
