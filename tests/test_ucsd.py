@@ -361,6 +361,22 @@ def test_one_special_studies_elective():
             cap in n["limits"] and "BISP 198" not in codes_in(n) and "BISP 193" in codes_in(n) for n in electives))
 
 
+def site_graph(stem):
+    with open(os.path.join("site", "data", "ucsd", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_bisp_lab_or_elective_counted():
+    """The BISP lab-or-elective rule (BIOL-ug) is counted now: in the six
+    majors whose lab takes BISP 196, 197 or 199, only one of them earns
+    credit (data/ucsd/no_double_credit.json)."""
+    for stem in BIOLOGY_BS:
+        rules = site_graph(stem).get("one_credit", [])
+        check("one BISP 196/197/199 in %s" % stem, {"codes": ["BISP 196", "BISP 197", "BISP 199"]} in rules)
+    check("no BISP lab rule outside those majors",
+          not any("BISP 196" in r["codes"] for r in site_graph("biology-bs-bioinformatics").get("one_credit", [])))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -383,5 +399,6 @@ if __name__ == "__main__":
     test_business_psychology_open_elective_units()
     test_biology_labs_counted()
     test_one_special_studies_elective()
+    test_bisp_lab_or_elective_counted()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
