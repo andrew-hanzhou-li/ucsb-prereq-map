@@ -27,7 +27,14 @@ import re
 # "Same course as History 168B", "Cross-listed with SIO 164"; "History 25 and
 # Japanese 25 are the same course": the numbers are after or before the words.
 SAID_THE_SAME = re.compile(r"(?i)\b(?:same (?:course )?as|cross-?listed (?:with|as))\b([^.;)]*)")
-SAID_AFTER = re.compile(r"\b(?:are|is) (?:the same courses?|cross-?listed)\b(?! as)")
+SAID_AFTER = re.compile(r"\b(?:are|is) (?:the same courses?|cross-?listed)\b")
+# "May be repeated for credit with topic change", "Course is repeatable to 12 units",
+# "May be taken for credit three times" (San Diego), "May be taken unlimited times" (Irvine).
+REPEATS = re.compile(r"(?i)\b(?:may|can) be repeated\b|\brepeatable\b|\brepeated for (?:additional )?credit\b|"
+                     r"\bmay (?:also )?be taken (?:for (?:repeat )?credit )?(?:for )?(?:up to |a total of |a maximum of )?"
+                     r"(?:(?:[2-9]|\d\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|unlimited)\s+times|twice|more than once)\b")
+# "May not be repeated", "No seminars with the same suffix may be repeated."
+REPEATS_NOT = re.compile(r"(?i)\bnot (?:normally )?(?:be repeated|repeatable)\b|\bcannot (?:normally )?be repeated\b|\bno seminars?\b")
 NUMBER = re.compile(r"\b[A-Z]{0,2}\d+[A-Z]*\b")
 
 # Titles that many departments use for their own courses.
@@ -72,6 +79,12 @@ def text_of(course):
     return re.sub(r"\W+", " ", (course.get("description") or "").lower()).strip()
 
 
+def repeats(course):
+    """Can a student take this course more than once for credit?"""
+    text = "%s. %s" % (course.get("comments") or "", course.get("description") or "")
+    return bool(course.get("repeats")) or any(REPEATS.search(s) and not REPEATS_NOT.search(s) for s in re.split(r"[.;]", text))
+
+
 def one_text(one, other):
     """Do two descriptions say the same from start to end? Santa Cruz's BIOL 100 and
     CHEM 103, both "Biochemistry", begin alike and are two courses: 71% of their
@@ -98,12 +111,18 @@ def named_in_full(catalog):
 
 
 def named_in_words(catalog):
-    """[(code, other code)] from "Same course as History 168B"."""
+    """[(code, other code)] from "Same course as History 168B". Two of one department
+    ("Physics 3L is the same course as Physics 7L") have each other's number in the words."""
     numbered, named = {}, {}
     for code, course in catalog.items():
         numbered.setdefault(course["number"], []).append(code)
         named[code] = {number for words in words_about(course) for number in NUMBER.findall(words)}
     pairs = []
+    for code, course in catalog.items():
+        for number in named[code] - {course["number"]}:
+            pairs += [(code, other) for other in numbered.get(number, [])
+                      if catalog[other]["subject"] == course["subject"] and course["number"] in named[code] | named[other] and
+                      alike(title_of(course), title_of(catalog[other]))]
     for code, course in catalog.items():
         for number in named[code]:
             others = [other for other in numbered.get(number, [])
@@ -143,7 +162,9 @@ def printed_the_same(catalog, extra):
     titled = {}
     for code, course in catalog.items():
         text = text_of(course)
-        if len(text) >= (80 if extra else 50) and not GENERIC.search(title_of(course)):
+        # (Nor, unless the texts are the same to the letter, for one that can be
+        # repeated: two UCLA departments' "Collaborative Learning Theory" practicum.)
+        if len(text) >= (80 if extra else 50) and not GENERIC.search(title_of(course)) and not (extra and repeats(course)):
             # (A lower-division course isn't its upper-division twin, nor that its graduate one.)
             level = min(int(digits(code) or 0) // 100, 2)
             # (The start of the text, up to a word or two: "Topics include design", "Topics: design".)
@@ -200,8 +221,11 @@ def same_courses(catalog, more=()):
     pairs = [(code, other) for code, other in pairs if len(namers.get(other, ())) < 2]
     pairs = [pair for pair in pairs + named_in_words(catalog) + printed_alike(catalog) if pair[0] != pair[1] and agree(catalog, *pair)]
     group = {}
+    units = lambda codes: {catalog[code]["units"] for code in codes if catalog.get(code, {}).get("units")}
     for a, b in pairs + named_in_full(catalog) + [tuple(pair) for pair in more]:
         joined = group.get(a, {a}) | group.get(b, {b})
+        if len(units(joined)) > 1:
+            continue        # (A chain of pairs mustn't join courses with other units.)
         for code in joined:
             group[code] = joined
     return {code: sorted(codes - {code}) for code, codes in group.items()}

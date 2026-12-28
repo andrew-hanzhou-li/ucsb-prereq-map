@@ -35,7 +35,7 @@ import build_majors
 import fetch
 from build_majors import Converter
 from convert import edits, prose, rows
-from same_courses import same_courses
+from same_courses import repeats, same_courses
 
 passed = 0
 failed = 0
@@ -557,6 +557,24 @@ def test_same_courses():
     got = same_courses(dict([course("BIOL 100", "Biochemistry", description=text + " " + longer),
                              course("CHEM 103", "Biochemistry", description=text + " " + longer.replace("word", "other"))]))
     check("same course: two descriptions that only begin alike are two courses", got == {}, got)
+    got = same_courses(dict([course("PHYS 3L", "Physics Laboratory", "1"), course("PHYS 4L", "Physics Laboratory", "1"),
+                             course("PHYS 7L", "Physics Laboratory", "1", comments="Physics 3L is the same course as Physics 7L.")]))
+    check("same course: two of one department, said in words", got == {"PHYS 3L": ["PHYS 7L"], "PHYS 7L": ["PHYS 3L"]}, got)
+    again = " May be repeated for credit with consent of instructor."
+    pair = lambda one, other: same_courses(dict([course("PHYSCI 192B", "Collaborative Learning", description=one), course("PHYSICS 192M", "Collaborative Learning", description=other)]))
+    check("same course: a repeatable one needs the same text to the letter",
+          [pair(text + again, text.replace("how data are", "how the new data are") + again), len(pair(text + again, text + again))] == [{}, 2])
+    check("same course: a chain of pairs doesn't join courses with other units",
+          same_courses(dict([course("A 1", "Data", "4", ["B 1"]), course("B 1", "Data", "", ["A 1", "C 1"]), course("C 1", "Data", "2", ["B 1"])])) ==
+          {"A 1": ["B 1"], "B 1": ["A 1"]})
+    said = {"May be repeated for credit with topic change.": True, "Course is repeatable to a maximum of 12 units.": True,
+            "May be taken for credit up to three times.": True, "May be taken unlimited times as topics vary.": True, "May be taken for credit twice.": True,
+            "Course may not be repeated.": False, "No seminars with the same suffix may be repeated.": False, "Cannot be repeated for credit.": False,
+            "A repeated-measures design.": False, "LAIS 101S is a legal repeat of LAIS 101.": False, "May be taken concurrently with MATH 3A.": False,
+            "Not repeatable for credit. Letter grading.": False}
+    wrong = [words for words, yes in said.items() if repeats({"description": words}) != yes]
+    check("repeatable: only where the catalog says so", not wrong, wrong)
+    check("repeatable: or its own field does", repeats({"description": "", "repeats": True}))
     got = same_courses(dict([course("GRAD 280", "Writing", description=text), course("WRIT 280AA", "Writing", description=text),
                              course("WRIT 280", "Writing", description=text.replace("how data are", "how the data are"))]))
     check("same course: a course has one twin in a department, the one to the letter", got == {"GRAD 280": ["WRIT 280AA"], "WRIT 280AA": ["GRAD 280"]}, got)

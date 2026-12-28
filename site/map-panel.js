@@ -128,7 +128,7 @@ function showCourse(course) {
   if (course.units) facts.push(escapeHtml(course.units) + (String(course.units) === "1" ? " unit" : " units"));
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
   if (facts.length) html += '<p class="facts">' + facts.join(", ") + "</p>";
-  html += otherCodesNote(course.id);
+  html += otherCodesNote(course.id) + oneCreditNote(course.id);
   if (isRetired(course.id)) html += retiredNote(course.id);
 
   if (fromCredit) {

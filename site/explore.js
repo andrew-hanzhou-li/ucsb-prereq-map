@@ -38,7 +38,12 @@ function earnedCodes() {
     if (row && row.equivalents.length) codes.add(row.equivalents[0]);
   }
   const once = new Set();
-  for (const code of codes) if (!plannedAs(code) && !codesOf(code).some(c => once.has(c))) once.add(code);
+  const own = new Set();
+  for (const code of codes) {
+    if ((canRepeat.has(code) ? plan.placed[code] : plannedAs(code)) || own.has(ownName(code))) continue;
+    own.add(ownName(code));
+    once.add(code);
+  }
   return Array.from(once);
 }
 
@@ -56,15 +61,15 @@ function unitTotals() {
   const counted = new Set();
   for (const code of Object.keys(plan.placed)) {
     if (failedCourse(code)) continue;      // (no units for a failed course)
-    if (codesOf(code).some(c => counted.has(c))) continue;     // (nor for the same course again)
-    counted.add(code);
+    if (counted.has(ownName(code))) continue;     // (nor for the same course again)
+    counted.add(ownName(code));
     const units = unitsOf(code);
     planned += units;
     if (isUpperDivision(code)) upper += units;
   }
   planned += (plan.electives || []).reduce((sum, e) => sum + slotUnits(e), 0);
   for (const code of earnedCodes()) {
-    const units = nodesById[code] || (plan.info || {})[code] ? unitsOf(code) : ELECTIVE_UNITS;
+    const units = codesOf(code).some(c => nodesById[c] || (plan.info || {})[c]) ? unitsOf(code) : ELECTIVE_UNITS;
     earned += units;
     if (isUpperDivision(code)) upper += units;
   }
