@@ -46,6 +46,8 @@
      },
      {
       "type": "all",
+      "label": "Lower-division core courses:",
+      "notes": "Sociology majors who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A. Sociology majors who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100. The opposite substitution does not apply; neither LALS 100A nor PSYC 100 can be substituted with SOCY 3A. STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B.",
       "items": [
        {
         "type": "course",
@@ -53,13 +55,43 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "SOCY 3B",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "SOCY 3B or a substitute",
+        "items": [
+         {
+          "type": "course",
+          "code": "SOCY 3B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "STAT 5",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "STAT 7",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "STAT 7L",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "PSYC 2",
+          "status": "active"
+         }
+        ]
        }
-      ],
-      "label": "Lower-division core courses:",
-      "notes": "Sociology majors who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A. Sociology majors who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100. The opposite substitution does not apply; neither LALS 100A nor PSYC 100 can be substituted with SOCY 3A. STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B."
+      ]
      }
     ]
    }
@@ -651,9 +683,15 @@
  ],
  "overrides_applied": [
   "The page says a minimum of two quarters; SOCY 195C is optional.",
+  "The page: 'STAT 5, STAT 7, PSYC 2, or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B.' So SOCY 3B is one of these (STAT 7 with its required concurrent lab STAT 7L); the file required SOCY 3B by name.",
   "The page says five sociology electives numbered 110-189. The page: 'One thesis individual study course may also count toward both the thesis requirement as well as one of the upper-division elective courses', so one of SOCY 195A-C is in the list (the thesis section may share it)."
  ],
  "courses": [
+  {
+   "code": "PSYC 2",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
   {
    "code": "SOCY 1",
    "status": "active",
@@ -1158,6 +1196,21 @@
    "code": "SOCY 196S",
    "status": "active",
    "section": "Comprehensive Requirement"
+  },
+  {
+   "code": "STAT 5",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "STAT 7",
+   "status": "active",
+   "section": "Lower-Division Courses"
+  },
+  {
+   "code": "STAT 7L",
+   "status": "active",
+   "section": "Lower-Division Courses"
   }
  ]
 }

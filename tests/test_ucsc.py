@@ -342,6 +342,10 @@ def test_catalog_corrections():
         check("%s: ... only one" % stem, any(l.get("most") == 1 and set(l["codes"]) == set(thesis) for l in limits), limits)
         exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
         check("%s: ... and counts for the thesis too" % stem, bool(exit_part) and exit_part[0].get("may_share") is True)
+        # "STAT 5, STAT 7, PSYC 2, or their articulated equivalents ... may substitute for SOCY 3B."
+        stats = labelled_in(program).get("SOCY 3B or a substitute") or {}
+        check("%s: STAT 5, STAT 7 or PSYC 2 may take SOCY 3B's place" % stem,
+              stats.get("count") == 1 and options_of(stats) == ["SOCY 3B", "STAT 5", "STAT 7+STAT 7L", "PSYC 2"], options_of(stats))
     # "A number of courses offered by UC Online ... have been approved for substitution of major
     # requirements. Please see the GCH B.A. advisor": no list on the page, so the words are shown.
     upper = [s["requirement"] for s in built_program("global-and-community-health-b-a")["sections"] if s["name"] == "Upper-Division Courses"]
