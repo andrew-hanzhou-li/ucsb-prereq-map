@@ -315,6 +315,17 @@ def test_se_199_four_units_shown():
               and "total of four units" in electives[0].get("notes", ""))
 
 
+def test_business_psychology_open_elective_units():
+    """Business Psychology: "PSYC 100-111, 122-193, 195P (four units)" is a
+    four-unit elective, so the one-unit PSYC 192 alone doesn't finish it."""
+    for stem in ["business-psychology-bs", "business-psychology-bs-marketing", "business-psychology-bs-operations",
+                 "business-psychology-bs-stem"]:
+        elective = program_nodes(stem, lambda n: n.get("label") == "One Open Elective in Psychology")
+        check("open psychology elective is four units in %s" % stem, len(elective) == 1 and elective[0]["type"] == "units"
+              and elective[0]["units"] == 4 and "(four units)" in elective[0].get("notes", "")
+              and {"PSYC 101", "PSYC 195P", "AIP 197"} <= codes_in(elective[0]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -334,5 +345,6 @@ if __name__ == "__main__":
     test_four_bieb_courses()
     test_at_most_four_194_seminars()
     test_se_199_four_units_shown()
+    test_business_psychology_open_elective_units()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
