@@ -577,6 +577,16 @@ def test_competencies_share():
           len(section) == 1 and section[0]["requirement"].get("may_share") is True, section[:1])
 
 
+def test_suggested_double_count():
+    """Plant Sciences BS, Applied Plant Ecology Option: 'Suggest selecting one
+    of these to meet the major's Ecology depth requirement' (ENH 160 & 160L,
+    PLB 117, PLS 147 & 147L): one of them counts in both places."""
+    shared = [n for n in in_program("plant-sciences-bs", "PLB 117") if n.get("may_share")]
+    check("suggested: the footnoted Ecology courses may count in the option too",
+          len(shared) == 1 and {"ENH 160", "PLB 117", "PLS 147"} <=
+          {c for i in shared[0]["items"] for c in ([i.get("code")] + [j.get("code") for j in i.get("items") or []])}, shared)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -601,5 +611,6 @@ if __name__ == "__main__":
     test_series_as_courses()
     test_focus_area_math()
     test_competencies_share()
+    test_suggested_double_count()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

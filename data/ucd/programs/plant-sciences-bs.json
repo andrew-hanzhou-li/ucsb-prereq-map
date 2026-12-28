@@ -399,44 +399,53 @@
         "label": "Ecology",
         "items": [
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
+          "may_share": true,
+          "label": "ENH 160 & 160L, PLB 117 or PLS 147 & 147L",
+          "notes": "Suggest selecting one of these to meet the major’s Ecology depth requirement: in the Applied Plant Ecology Option, the one you take there counts here too.",
           "items": [
            {
-            "type": "course",
-            "code": "ENH 160",
-            "status": "active"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "ENH 160",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ENH 160L",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
-            "code": "ENH 160L",
+            "code": "PLB 117",
             "status": "active"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PLS 147",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PLS 147L",
+              "status": "active"
+             }
+            ]
            }
           ]
-         },
-         {
-          "type": "course",
-          "code": "PLB 117",
-          "status": "active"
          },
          {
           "type": "course",
           "code": "PLS 136Y",
           "status": "active"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "PLS 147",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "PLS 147L",
-            "status": "active"
-           }
-          ]
          },
          {
           "type": "course",
@@ -1594,7 +1603,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Restricted electives; choose at least two from two different categories' (7-10 units); the file required every course in all three categories.",
+  "The page says 'Restricted electives; choose at least two from two different categories' (7-10 units); the file required every course in all three categories. The Applied Plant Ecology Option's footnote on ENH 160 & 160L, PLB 117 and PLS 147 & 147L says 'Suggest selecting one of these to meet the major’s Ecology depth requirement': one of them counts for both.",
   "The page says 'Plant & Ecosystem Ecology; choose at least four' (12-17 units); the file required all 15 courses.",
   "The page says 'choose at least one' (3-5 units); the file required every course.",
   "The page says 'Production; choose two' (4-9 units); the file required all of them.",
