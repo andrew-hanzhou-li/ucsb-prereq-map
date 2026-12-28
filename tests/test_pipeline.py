@@ -235,6 +235,27 @@ def test_lists_without_a_number():
     c.course_sets["both"]["structure"]["rules"].append({"condition": "any", "rules": [{"name": "courseNumber", "type": "is", "value": "1"}]})
     check("an empty list of another kind stays empty", codes(c.rule(in_list)) == [], c.rule(in_list))
 
+    # The catalog's copy of a list lacks courses newer than the copy; its rule takes them.
+    c.active.update(["ANTH 104AH", "ANTH 99", "ANTH 250", "ANTH 200", "SOC 108", "WRIT 109HU"])
+    c.facts = {"SOC 108": {"departments": ["ANTH"], "college": "L&S"}, "ANTH 104AH": {"departments": ["ANTH"]}}
+    upper = lambda *more: {"condition": "all", "rules": [
+        {"name": "subjectCode", "type": "is", "value": "ANTH"}, {"name": "courseNumber", "type": "greaterThan", "value": "99"},
+        {"name": "courseNumber", "type": "lessThan", "value": "200"},
+        {"condition": "any", "rules": [{"name": "hibernateTerm", "type": "isEmpty"}]}] + list(more)}
+    c.course_sets["anth"] = {"name": "Upper Division Anthropology", "courses": ["ANTH 300"], "structure": upper()}
+    anth = {"condition": "completedAnyOf", "value": {"condition": "courseSets", "values": [{"value": ["anth"]}]}}
+    check("a list's rule adds current courses its copy lacks; a retired one on the copy stays out",
+          codes(c.rule(anth)) == ["ANTH 104AH"], codes(c.rule(anth)))
+    c.course_sets["anth"]["courses"] = ["ANTH 300", "ECON 101"]
+    check("... but not when a current course of the copy fails the rule (the rule is read wrongly)",
+          codes(c.rule(anth)) == ["ECON 101"], codes(c.rule(anth)))
+    c.course_sets["anth"] = {"name": "x", "courses": ["ANTH 300"], "structure": upper({"name": "termsOffered", "type": "is", "value": "F"})}
+    check("... nor when the rule has a test we can't read", codes(c.rule(anth)) == [], codes(c.rule(anth)))
+    c.course_sets["anth"] = {"name": "x", "courses": ["ANTH 104AH"], "structure": {"condition": "any", "rules": [
+        {"name": "departments", "type": "is", "value": ["ANTH"]}, {"name": "code", "type": "is", "value": "WRIT109HU"}]}}
+    check("... departments and codes without spaces are read",
+          codes(c.rule(anth)) == ["ANTH 104AH", "SOC 108", "WRIT 109HU"], codes(c.rule(anth)))
+
     c.active.update(["MUS 101", "MUS 101A", "MUS 101ML", "MUS 168A", "MUS 168B", "MUS 168CC", "MUS 1010A"])
     topics = "<p>- MUS 101AA-ZZ</p><p>- MUS 168B-ZZ (max of 8 units)</p><p>MUS 101AA-ZZ counts once.</p>"
     check("'MUS 101AA-ZZ' as a line of the notes -> every lettered course from that letter on",

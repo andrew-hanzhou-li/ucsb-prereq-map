@@ -561,6 +561,18 @@ ADDED = [
     ("english-minor", "iEZDHqdS", "ENGL 10"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "GREEK 110"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
+    # Courses newer than the catalog's copy of a list, which its rule takes.
+    ("anthropology-ba", "oQQ8ule5", "ANTH 104AH"),
+    ("anthropology-ba-biological-emphasis", "Ez7xsLEM", "ANTH 119R"),
+    ("professional-writing-minor", "JJAScDXO", "WRIT 105AI"),
+    ("professional-writing-minor", "JJAScDXO", "WRIT 105DS"),
+    ("russian-and-east-european-studies-ba", "vEiorVS6", "SLAV 175C"),
+    ("russian-minor", "vOgB7jKR", "SLAV 183"),
+    ("english-minor", "MtP8TVH7", "ENGL 134RN"),
+    ("history-ba", "VmGABvol", "HIST 110R"),
+    # "Any upper division History course with the letter R": the catalog's list stops at 189.
+    ("history-ba", "VmGABvol", "HIST 192R"),
+    ("history-of-policy-law-and-governance-ba", "MSDw4ixb", "HIST 192R"),
 ]
 
 # "At least 6 of the following" ensembles, where a list of six means six quarters,

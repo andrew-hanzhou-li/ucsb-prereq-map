@@ -88,11 +88,12 @@ def clean_text(text):
 
 
 class Converter:
-    def __init__(self, data, active_codes, overrides, units=None):
+    def __init__(self, data, active_codes, overrides, units=None, facts=None):
         self.course_sets = data["course_sets"]
         self.group_ids = data["course_group_ids"]
         self.active = active_codes
         self.units = units or {}          # code -> fewest units it can be taken for
+        self.facts = facts or {}          # code -> its "departments" and "college", for list tests
         self.overrides = overrides
         # The rules whose list a hand fix makes a choice of (their old type no longer counts).
         changes = [change["node"] for fix in overrides.values() for change in fix.get("change", {}).values() if "node" in change]
@@ -139,17 +140,35 @@ class Converter:
         These lists are defined by a rule (e.g. "PSTAT, numbered 100-199"), and
         the catalog's copy of the list also holds every old course that ever
         matched the rule, including long-retired ones. We keep only courses in
-        the current course list, which is what the rule means today."""
+        the current course list, which is what the rule means today. The copy
+        also lacks the newest courses that match the rule (ANTH 104AH, WRIT
+        105AI): those are added (newer_courses)."""
         course_set = self.course_sets.get(set_id)
         if course_set is None:
             return [{"type": "text", "text": "Unknown course list " + set_id}]
         refs = course_set["courses"] or self.impossible_set(course_set.get("structure") or {})
         nodes = [self.course(ref) for ref in refs]
+        listed = {n["code"] for n in nodes if n["status"] == "active"}
+        nodes += [self.course(code) for code in self.newer_courses(course_set, listed)]
         nodes = [n for n in nodes if n["status"] == "active"]
         for node in nodes:
             node["from_list"] = course_set["name"]
         nodes.sort(key=lambda n: sort_key(n.get("code") or ""))
         return nodes
+
+    def newer_courses(self, course_set, listed):
+        """Current courses that a catalog list's rule takes ("ANTH, numbered
+        100-199") but that its copy of the list doesn't have yet: courses newer
+        than the copy. Only when every test of the rule can be read and every
+        current course of the copy passes it, so a rule read wrongly adds nothing."""
+        structure = course_set.get("structure")
+        if not course_set["courses"] or not structure:
+            return []
+        facts = lambda code: self.facts.get(code) or {}
+        if any(admits(code, structure, facts(code)) is not True for code in listed):
+            return []
+        return sorted((code for code in self.active if code not in listed and admits(code, structure, facts(code))),
+                      key=sort_key)
 
     def impossible_set(self, structure):
         """Two lists of the catalog ("Feminist Studies Electives") say a course
@@ -550,6 +569,36 @@ def passes(code, test):
     raise ValueError("a list test we don't know: %s" % test)
 
 
+def admits(code, structure, facts):
+    """Does a catalog list's rule take this current course? True, False, or
+    None when the rule has a test we can't read. "facts" are the course's
+    "departments" and "college". A test of "hibernateTerm" (courses not taught
+    for a while) passes: our course list has only courses that aren't
+    hibernating (fetch.py asks for those)."""
+    if "rules" in structure:
+        results = [admits(code, part, facts) for part in structure["rules"]]
+        if None in results:
+            return None
+        return all(results) if structure.get("condition") == "all" else any(results)
+    name, kind, value = structure.get("name"), structure.get("type"), structure.get("value")
+    subject, number = code.rsplit(" ", 1)
+    if name == "hibernateTerm":
+        return True
+    if name == "subjectCode" and kind in ("is", "contains"):
+        return subject == str(value) if kind == "is" else str(value) in subject
+    if name == "courseNumber" and kind == "isNot":
+        return number != str(value).upper()
+    if name == "courseNumber" and kind in ("is", "contains", "doesNotContain", "greaterThan", "lessThan"):
+        return passes(code, structure)
+    if name == "departments" and kind == "is":
+        return bool(set(value if isinstance(value, list) else [value]) & set(facts.get("departments") or []))
+    if name == "code" and kind == "is":
+        return code.replace(" ", "") == str(value).replace(" ", "")
+    if name == "collegeCode" and kind == "is":
+        return facts.get("college") == value
+    return None
+
+
 def total_asked(rule):
     """The 71 of "Electives ... to bring the total UD units to at least 71", or None."""
     words = " ".join(clean_text(rule.get(k)) or "" for k in ("name", "description"))
@@ -697,7 +746,8 @@ def main():
     with open("data/program_overrides.json", encoding="utf-8") as f:
         overrides = json.load(f)["programs"]
 
-    converter = Converter(data, active, overrides, units)
+    facts = {c["code"]: {"departments": c.get("departments") or [], "college": c.get("college")} for c in courses}
+    converter = Converter(data, active, overrides, units, facts)
     dept_names = data.get("department_names") or {}
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
