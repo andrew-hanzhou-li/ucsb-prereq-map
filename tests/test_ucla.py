@@ -168,7 +168,26 @@ def test_equivalent_credit():
           any(codes(i) == {"PSYCH M117A", "PSYCH M117B", "PSYCH M117C"} for i in options))
 
 
+# Courses the catalog's words rule out of a program, in no list (honors sections aside).
+RULED_OUT = {
+    "data-theory-bs": ["STATS 189", "STATS 189HC"],
+    "electrical-engineering-bs": ["EC ENGR 100", "EC ENGR CM182"],
+    "physiological-science-bs": ["PHYSCI 189HC", "PHYSCI 191H", "PHYSCI 192", "PHYSCI 193", "PHYSCI 195", "PHYSCI 196"],
+}
+
+
+def test_ruled_out():
+    for program, courses in RULED_OUT.items():
+        listed = set()
+        for section in read(program):
+            if not section.get("optional"):
+                listed |= codes(section["requirement"])
+                listed |= {c for n in nodes(section["requirement"]) for l in n.get("limits", []) for c in l["codes"]}
+        check("%s: courses the catalog rules out are in no list or limit" % program, not listed & set(courses), sorted(listed & set(courses)))
+
+
 if __name__ == "__main__":
+    test_ruled_out()
     test_equivalent_credit()
     test_one_of_groups()
     test_allowed_courses()
