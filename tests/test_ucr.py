@@ -330,6 +330,16 @@ def test_biomedical_math_grouping():
           short(d) == ["all", None, ["choose", 1, "MATH 008B", "MATH 009A"], "MATH 009B"], short(d))
 
 
+def test_tfdp_minor_production_units():
+    """Theatre, Film, and Digital Production minor: "Four (4) units from TFDP
+    170, ... or TFDP 175" (catalog p. 640), courses of 1 to 4 or 5 units: 4
+    units, not one course."""
+    node = program_node("theatre-film-and-digital-production-minor", "Requirements", 3)
+    check("Riverside TFDP minor: four units of production",
+          node.get("label") == "Four units of production" and node["type"] == "units" and node["units"] == 4 and
+          [i["code"] for i in node["items"]] == ["TFDP 170", "TFDP 171", "TFDP 172", "TFDP 173", "TFDP 174", "TFDP 175"], node)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -345,5 +355,6 @@ if __name__ == "__main__":
     test_program_wide_rules_are_shown()
     test_versions_of_one_course_count_once()
     test_biomedical_math_grouping()
+    test_tfdp_minor_production_units()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
