@@ -513,6 +513,15 @@ def test_course_in_two_categories():
           len(fields) == 1 and "POL 126 under both Comparative Politics and International Relations" in fields[0].get("notes", ""), fields[:1])
 
 
+def test_one_row_across_groups():
+    """Psychology AB's Core Group D row 'PSC 140 or ... HDE 100BV' is one
+    course: the site can't limit it across Group D and the second-course list,
+    so both say so."""
+    lists = [n for n in in_program("psychology-ab", "HDE 100A") if n["type"] == "choose"]
+    check("one row: both core lists with HDE 100A say only one of the row counts",
+          len(lists) == 2 and all("only one of them counts in the core groups" in n.get("notes", "") for n in lists), len(lists))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -531,5 +540,6 @@ if __name__ == "__main__":
     test_topic_conditions()
     test_excluded_courses()
     test_course_in_two_categories()
+    test_one_row_across_groups()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
