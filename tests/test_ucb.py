@@ -257,9 +257,11 @@ def test_limits():
     # Across lists: data/ucb/no_double_credit.json, with the page's words.
     with open(os.path.join("data", "ucb", "no_double_credit.json"), encoding="utf-8") as f:
         rules = json.load(f)["rules"]
+    rules = [r for r in rules if r.get("programs") == [program("statistics-ba")["id"]]]     # (by the program's id; the others hold everywhere)
+    check("no double credit: the Statistics page's two rules", len(rules) == 2)
     page = json.dumps(program("statistics-ba"))
     for rule in rules:
-        have = {c["code"] for c in program(rule["programs"][0])["courses"]} if rule["programs"] else set(CATALOG)
+        have = {c["code"] for c in program("statistics-ba")["courses"]}
         check("no double credit: %s are courses of the program, and the quote is the page's" % ", ".join(rule["codes"]),
               set(rule["codes"]) <= have and rule["quote"] in page and rule["kind"] in ("one_of", "not_after", "partial"))
 
