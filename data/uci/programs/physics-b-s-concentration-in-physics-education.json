@@ -203,14 +203,46 @@
       "status": "active"
      },
      {
-      "type": "course",
-      "code": "PHYSICS 125A",
-      "status": "active"
-     },
-     {
-      "type": "course",
-      "code": "PHYSICS 194",
-      "status": "active"
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "PHYSICS 125A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHYSICS 194",
+          "status": "active"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "EDUC 143AW",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EDUC 143BW",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EDUC 148",
+          "status": "active"
+         }
+        ]
+       }
+      ],
+      "notes": "PHYSICS 125A and PHYSICS 194, or, for Cal Teach students, EDUC 143AW, EDUC 143BW and EDUC 148 in their place. PHYSICS 194 is also the first part of the upper-division writing requirement (then PHYSICS 121W); the page doesn't say how Cal Teach students meet that part."
      }
     ]
    }
@@ -296,7 +328,9 @@
   }
  ],
  "overrides_applied": [
-  "'An Education course, four general science courses, a research methods course, ...' and 'Select four courses from the following': CHEM 1A-1C and PHYSICS 20A-20B are printed as series rows, but each is a general science course of its own."
+  "'An Education course, four general science courses, a research methods course, ...' and 'Select four courses from the following': CHEM 1A-1C and PHYSICS 20A-20B are printed as series rows, but each is a general science course of its own.",
+  "PHYSICS 194 moves into the choice below, beside PHYSICS 125A (Cal Teach substitution).",
+  "'Successful completion of EDUC 143AW - EDUC 143BW and EDUC 148 will be accepted in lieu of PHYSICS 125A and PHYSICS 194 for Cal Teach students.': the concentration's Departmental Requirements take PHYSICS 125A and 194, or the three Cal Teach courses in their place. (The program page says it; it was only in the program's notes, and both physics courses were required.)"
  ],
  "courses": [
   {
@@ -338,6 +372,21 @@
    "code": "EDUC 55",
    "status": "active",
    "section": "Physics Education: Requirements"
+  },
+  {
+   "code": "EDUC 143AW",
+   "status": "active",
+   "section": "Departmental Requirements"
+  },
+  {
+   "code": "EDUC 143BW",
+   "status": "active",
+   "section": "Departmental Requirements"
+  },
+  {
+   "code": "EDUC 148",
+   "status": "active",
+   "section": "Departmental Requirements"
   },
   {
    "code": "MATH 2A",

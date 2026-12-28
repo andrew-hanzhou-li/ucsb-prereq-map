@@ -205,7 +205,7 @@
     "type": "choose",
     "count": 4,
     "label": "D. Select four additional courses",
-    "notes": "Language Science courses not used toward any other requirement, or courses from the list.",
+    "notes": "Language Science courses not used toward any other requirement, or courses from the list. No more than two courses numbered LSCI 195A, 195B, 195C or 199 count toward the major: one here and one in C.",
     "items": [
      {
       "type": "course",
@@ -592,12 +592,24 @@
       "code": "MUSIC 158C",
       "status": "active"
      }
+    ],
+    "limits": [
+     {
+      "most": 1,
+      "codes": [
+       "LSCI 195A",
+       "LSCI 195B",
+       "LSCI 195C",
+       "LSCI 199"
+      ]
+     }
     ]
    }
   }
  ],
  "overrides_applied": [
-  "'D. Select four additional courses ... or courses from the following': the list prints CHINESE 100A-100C, JAPANSE 100A-100B and MUSIC 158A-158C as series rows, but the rule counts courses, so each course of them is one of the four."
+  "'D. Select four additional courses ... or courses from the following': the list prints CHINESE 100A-100C, JAPANSE 100A-100B and MUSIC 158A-158C as series rows, but the rule counts courses, so each course of them is one of the four.",
+  "'No more than two courses numbered LSCI 195A, LSCI 195B, LSCI 195C, or 199 may be counted toward the major.' A limit holds inside one list only; C takes one of LSCI 195A-C (one place), so D takes at most one of them or LSCI 199, and the two lists together take at most two."
  ],
  "courses": [
   {
