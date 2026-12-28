@@ -390,6 +390,18 @@ def test_programs():
               sorted(core - have))
         check("%s: BIO SCI 100 and CHEM 51C, 51LC" % stem,
               not variation & have if education else variation <= have, sorted(variation & have))
+        # (The catalogue page itself, read 2026-12-28: a statistics course, BIO SCI 90L, a
+        # seminar, the honors and majors courses, and each physics series with its own labs.)
+        more = {"STATS 7", "STATS 8", "MATH 2D", "MATH 3A", "BIO SCI 90L", "BIO SCI 2A", "BIO SCI 190",
+                "BIO SCI H93", "CHEM M2A", "CHEM M2LB", "CHEM M52LA"}
+        check("%s: statistics, BIO SCI 90L, the seminar and the honors courses" % stem, more <= have,
+              sorted(more - have))
+        physics = next((n for n in nodes_of(section["requirement"]) if n.get("label", "").startswith("Physics")), None) if section else None
+        check("%s: each physics series with its own labs, one choice" % stem,
+              physics is not None and physics.get("type") == "choose" and
+              [sorted(codes_in(o)) for o in physics["items"]] == [
+                  ["PHYSICS 3A", "PHYSICS 3B", "PHYSICS 3C", "PHYSICS 3LB", "PHYSICS 3LC"],
+                  ["PHYSICS 7C", "PHYSICS 7D", "PHYSICS 7E", "PHYSICS 7LC", "PHYSICS 7LD"]])
 
 
 if __name__ == "__main__":

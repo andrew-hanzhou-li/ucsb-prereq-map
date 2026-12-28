@@ -91,35 +91,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -145,34 +217,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -180,6 +243,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -188,7 +254,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "Major Requirements",
@@ -230,32 +296,103 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall. Biology/Education majors do not take BIO SCI 100, CHEM 51C or CHEM 51LC.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others. Biology/Education majors do not take BIO SCI 100, CHEM 51C or CHEM 51LC (their own outline).",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
-         "BIO SCI 99"
-        ],
-        "label": "Biology"
+         "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         }
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -281,34 +418,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -316,6 +444,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -324,7 +455,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "C. Upper-Division Biology Electives",
@@ -1202,35 +1333,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -1256,34 +1459,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -1291,6 +1485,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -1299,7 +1496,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "Major Requirements",
@@ -1876,35 +2073,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -1930,34 +2199,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -1965,6 +2225,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -1973,7 +2236,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "Major Requirements",
@@ -6193,35 +6456,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -6247,34 +6582,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -6282,6 +6608,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -6290,7 +6619,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "Major Requirements for the B.S. in Human Biology",
@@ -6350,35 +6679,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -6404,34 +6805,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -6439,6 +6831,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -6447,7 +6842,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     },
     {
      "section": "B. Upper-Division Electives",
@@ -6695,35 +7090,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -6749,34 +7216,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -6784,6 +7242,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -6792,7 +7253,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     }
    ]
   },
@@ -6804,35 +7265,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -6858,34 +7391,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -6893,6 +7417,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -6901,7 +7428,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     }
    ]
   },
@@ -6913,35 +7440,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -6967,34 +7566,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -7002,6 +7592,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -7010,7 +7603,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     }
    ]
   },
@@ -7022,35 +7615,107 @@
      "position": 0,
      "node": {
       "type": "all",
-      "notes": "All School of Biological Sciences majors take these. The list follows the school's student affairs pages and sample programs, not its School Requirements catalogue page, so check it with an adviser. The sample programs also put BIO SCI 2A and BIO SCI 90L in the first fall.",
+      "notes": "All School of Biological Sciences majors take these (School Requirements, catalogue page, read 2026-12-28). Also: a 2.0 GPA in the core; four upper-division electives and two upper-division labs; writing: BIO SCI 100 with C- or better, then two labs from its list with C- or better. The honors and majors courses (BIO SCI H93, H94, H97; CHEM M2A-M2C with M2LA-M2LB; CHEM M52LA-M52LB) count in place of the others.",
       "items": [
        {
         "type": "all",
+        "label": "Biology",
         "items": [
-         "BIO SCI 93",
-         "BIO SCI 94",
-         "BIO SCI 97",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 93",
+           "BIO SCI H93"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 94",
+           "BIO SCI H94"
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 97",
+           "BIO SCI H97"
+          ]
+         },
          "BIO SCI 98",
          "BIO SCI 99",
+         "BIO SCI 90L",
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           "BIO SCI 2A",
+           "BIO SCI 190"
+          ],
+          "label": "Freshman or transfer seminar"
+         },
          "BIO SCI 100"
-        ],
-        "label": "Biology"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "General Chemistry",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           "CHEM 1A",
+           "CHEM 1B",
+           "CHEM 1C",
+           "CHEM 1LC",
+           "CHEM 1LD"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "CHEM M2A",
+           "CHEM M2B",
+           "CHEM M2C",
+           "CHEM M2LA",
+           "CHEM M2LB"
+          ]
+         }
+        ]
        },
        {
         "type": "all",
+        "label": "Organic Chemistry",
         "items": [
-         "CHEM 1A",
-         "CHEM 1B",
-         "CHEM 1C",
-         "CHEM 1LC",
-         "CHEM 1LD",
          "CHEM 51A",
          "CHEM 51B",
-         "CHEM 51LB",
          "CHEM 51C",
-         "CHEM 51LC"
-        ],
-        "label": "Chemistry"
+         {
+          "type": "choose",
+          "count": 1,
+          "label": "Organic Chemistry laboratories",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             "CHEM 51LB",
+             "CHEM 51LC"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "CHEM M52LA",
+             "CHEM M52LB"
+            ]
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -7076,34 +7741,25 @@
        {
         "type": "choose",
         "count": 1,
-        "label": "Physics",
+        "items": [
+         "STATS 7",
+         "STATS 8",
+         "MATH 2D",
+         "MATH 3A"
+        ],
+        "label": "Statistics or mathematics: select one"
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Physics, with its own laboratories",
         "items": [
          {
           "type": "all",
           "items": [
            "PHYSICS 3A",
            "PHYSICS 3B",
-           "PHYSICS 3C"
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           "PHYSICS 7C",
-           "PHYSICS 7D",
-           "PHYSICS 7E"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "label": "Physics laboratories",
-        "items": [
-         {
-          "type": "all",
-          "items": [
+           "PHYSICS 3C",
            "PHYSICS 3LB",
            "PHYSICS 3LC"
           ]
@@ -7111,6 +7767,9 @@
          {
           "type": "all",
           "items": [
+           "PHYSICS 7C",
+           "PHYSICS 7D",
+           "PHYSICS 7E",
            "PHYSICS 7LC",
            "PHYSICS 7LD"
           ]
@@ -7119,7 +7778,7 @@
        }
       ]
      },
-     "why": "'All students must meet the School Requirements.' The school's list: academic progress page (undergraduate.bio.uci.edu/resources/academic-progress/: BIO SCI 93-99, CHEM 1A-1C, 1LC, 1LD, 51A, 51B, 51LB, 51C, 51LC, math and physics series); Biology/Education outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors'); math and physics courses from the sample programs and the school's EAP physics form (MATH 5A and 5B)."
+     "why": "'All students must meet the School Requirements.' The list is the School Requirements section of the school's catalogue page (catalogue.uci.edu/charliedunlopschoolofbiologicalsciences), read 2026-12-28 in a browser by the other session; Biology/Education keeps the exceptions of its own outline ('BIO SCI 100, CHEM 51C, and CHEM 51LC are not required of Biology/Education majors')."
     }
    ]
   }
