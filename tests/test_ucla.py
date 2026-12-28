@@ -218,7 +218,19 @@ def test_from_lists():
               wanted and codes(node) == wanted and not node.get("open"), sorted(codes(node) ^ wanted)[:8])
 
 
+def test_unit_totals():
+    node = group("philosophy-ba", "Electives", section_name="The Major")
+    check("philosophy-ba: the three electives bring 12 of the 52 units", node.get("min_units") == 12, node.get("min_units"))
+    node = group("portuguese-and-brazilian-studies-ba", "At least 45 units in all", section_name="The Major")
+    lists = codes(group("portuguese-and-brazilian-studies-ba", "Linguistics and Literature Core Courses")) | \
+        codes(group("portuguese-and-brazilian-studies-ba", "Upper-Division Elective Courses"))
+    check("portuguese-and-brazilian-studies-ba: 45 units in all over the core and the electives, shared with them",
+          node.get("type") == "units" and node.get("units") == 45 and node.get("may_share") and lists and codes(node) == lists,
+          (node.get("type"), node.get("units"), sorted(codes(node) ^ lists)[:5]))
+
+
 if __name__ == "__main__":
+    test_unit_totals()
     test_from_lists()
     test_ruled_out()
     test_equivalent_credit()
