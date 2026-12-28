@@ -119,6 +119,17 @@ SPLIT_RULE = re.compile(r"^Select\b[^:]*?\b" + COUNT + r"\s+courses?\b[^:]*?\ban
 ALL_RULE = re.compile(r"^(?:Complete|Take)\b[^:]*\b(?:as follows|the following|all)\b", re.IGNORECASE)
 
 
+def says_more(line):
+    """A "complete all" line with a rule of its own after it: "Complete the
+    following course. All capstone projects ... take the form of an electronic
+    portfolio", "Complete the following two departmental breadth courses (if one
+    or both of these courses are taken as part of the technical breadth
+    requirement, students must select a replacement ...)". Its words are kept."""
+    first = re.match(r"[^.:(]*", line).group(0)
+    rest = line[len(first):].lstrip(".: ")
+    return len(re.sub(r"\s*\((?:or|and|see|e\.g\.)[^()]*\)", "", rest)) > 40
+
+
 def plain(markup):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", markup or "")).strip()
 
@@ -574,7 +585,7 @@ class Converter:
             return None
         if node["type"] != "text" and title:
             node["label"] = title
-        if node["type"] != "text" and line and (not ALL_RULE.match(line) or (
+        if node["type"] != "text" and line and (not ALL_RULE.match(line) or says_more(line) or (
                 # ("Complete a total of 10 courses … Five courses must be from labor studies":
                 # a list with a limit keeps the rule that states it.)
                 node["type"] in ("choose", "units")
@@ -1080,6 +1091,11 @@ def pruned(node):
         inner = dict(items[0])
         if node.get("label") and not inner.get("label"):
             inner["label"] = node["label"]
+        # (The outer one's words stay: "Students must complete two quarters of
+        # Ethnomusicology 186. Additionally, ... 5 to 10 pages of writing" says
+        # more than the inner "taken two times".)
+        if node.get("notes") and (not inner.get("notes") or re.fullmatch(r"taken \w+ times", inner["notes"])):
+            inner["notes"] = node["notes"]
         return inner
     return dict(node, items=items)
 

@@ -91,6 +91,16 @@ NOTES = [
      "Preparation for the Major", "outside the Ethnomusicology Department"),
     ("linguistics-ba", "Upper-Division Electives", "The Major", "from another department"),
     ("theater-ba", "Additional Electives", "The Major", "Film, Television, and Digital Media"),
+    # The words of a group the converter used to drop: the outer group of a
+    # course taken twice, and a "complete the following" line with a rule after it.
+    ("ethnomusicology-ba", "Performance/Composition Capstone", "The Major", "public performance that is 25 to 45 minutes"),
+    ("ethnomusicology-ba", "Scholarly Research Capstone", "The Major", "30 to 40 pages"),
+    ("ethnomusicology-ba", "Independent Capstone", "The Major", "5 to 10 pages of writing"),
+    ("music-education-ba", "Capstone Project", "The Major", "electronic portfolio"),
+    ("aerospace-engineering-bs", "Departmental Breadth Courses", "The Major", "replacement upper-division course"),
+    ("mechanical-engineering-bs", "Departmental Breadth Courses", "The Major", "replacement upper-division course"),
+    ("european-languages-and-transcultural-studies-ba", "Language (Beginner Level)", "Preparation for the Major", "Danish, Dutch, Finnish"),
+    ("african-and-middle-eastern-studies-ba", "Capstone", "The Major", "travel-abroad program"),
 ]
 
 # Limits inside a list: program, group, section, the limit (most N, units or
@@ -101,6 +111,8 @@ LIMITS = [
 
 
 def test_notes_and_limits():
+    english = [n.get("text", "") for section in read("english-ba") for n in nodes(section["requirement"]) if n["type"] == "text"]
+    check("english-ba: the IGETC way to the language requirement is shown", any("IGETC" in t for t in english))
     for program, label, section, words in NOTES:
         node = group(program, label, section_name=section)
         check("%s: %r shows %r" % (program, label, words), words in node.get("notes", ""), node.get("notes"))
