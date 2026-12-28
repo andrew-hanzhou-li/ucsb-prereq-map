@@ -266,9 +266,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Microbiology"
@@ -648,6 +659,11 @@
    "code": "MAT 021C",
    "status": "active",
    "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MMG 102",

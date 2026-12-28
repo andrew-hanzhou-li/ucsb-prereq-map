@@ -40,6 +40,11 @@
         "type": "course",
         "code": "DES 127A",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LDA 003",
+        "status": "inactive"
        }
       ]
      },
@@ -136,9 +141,20 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "EPS 108",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 108",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 108",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "course",
@@ -235,6 +251,16 @@
   {
    "code": "ESP 171",
    "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 108",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "LDA 003",
+   "status": "inactive",
    "section": "Requirements"
   },
   {

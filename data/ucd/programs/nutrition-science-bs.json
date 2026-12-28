@@ -380,9 +380,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -2229,6 +2240,11 @@
    "code": "MCB 162",
    "status": "active",
    "section": "Option (choose one)"
+  },
+  {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MIC 103L",

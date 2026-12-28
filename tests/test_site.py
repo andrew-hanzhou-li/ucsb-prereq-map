@@ -4213,6 +4213,7 @@ def check_plans(p):
     check_plans_davis_online(page)
     check_plans_one_course(page)
     check_plans_davis_units(page)
+    check_plans_davis_retired(page)
     check_plans_older_slots(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
@@ -5030,6 +5031,24 @@ def check_plans_davis_units(page):
     got = page.evaluate("""() => { autoFill(true); return [everyRequirementPlanned(), unitsOf('ATM 192'), 'ATM 199' in plan.placed]; }""")
     check("Davis units: ATM 192 for 2 units is enough, without ATM 199", got == [True, 2, False], got)
     page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
+
+
+def check_plans_davis_retired(page):
+    """A retired code the page names is an option, "not offered now": Auto-fill never plans it, and a student who took it has the option done."""
+    key_of = """code => { let key = null; graph.major.sections.forEach((s, i) => (function walk(n, k) {
+        if (!key && (n.items || []).some(c => c.type === 'course' && c.code === code)) key = k;
+        (n.items || []).forEach((c, j) => walk(c, k + '.' + j)); })(s.requirement, 's' + i)); return key; }"""
+    # "MMG 102 or MIC 102" (Biochemical Engineering); "GEL 050 or EPS 050", the retired code first (Geology).
+    for program, old, new in [("biochemical-engineering-bs", "MIC 102", "MMG 102"), ("geology-bs", "GEL 050", "EPS 050")]:
+        open_empty_plan(page, "ucd", program)
+        got = page.evaluate("""([old, now, keyOf]) => { const key = (eval(keyOf))(old); const count = () => { const p = progress(nodeForKey(key), key); return p.have + '/' + p.need; };
+          const status = (graph.nodes.find(n => n.id === old) || {}).status; const before = count();
+          taken = new Set([old]); doneChanged(); planChanged(); const done = count();
+          autoFill(true); const kept = [old in plan.placed, now in plan.placed];
+          taken = new Set(); doneChanged(); plan = emptyPlan(); planChanged(); autoFill(true);
+          return [status, before, done, kept, old in plan.placed, now in plan.placed, everyRequirementPlanned()]; }""", [old, new, key_of])
+        check("Davis retired: %s is an inactive option beside %s; taken, it finishes the option and Auto-fill adds no %s; Auto-fill plans %s, never %s (%s)"
+              % (old, new, new, new, old, program), got == ["inactive", "0/1", "1/1", [False, False], False, True, True], got)
 
 
 def check_plans_older_slots(page):

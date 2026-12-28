@@ -308,14 +308,36 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "EPS 001",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 001",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 001",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EPS 020",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 020",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 020",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Geology"
@@ -1888,6 +1910,16 @@
    "code": "FST 109",
    "status": "active",
    "section": "Focused Depth Subject Matter"
+  },
+  {
+   "code": "GEL 001",
+   "status": "inactive",
+   "section": "Science/Math Preparatory"
+  },
+  {
+   "code": "GEL 020",
+   "status": "inactive",
+   "section": "Science/Math Preparatory"
   },
   {
    "code": "HIS 017A",

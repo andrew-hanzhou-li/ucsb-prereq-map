@@ -62,9 +62,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "LED 030",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 030",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 030",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Landscape Architecture"
@@ -814,6 +825,11 @@
    "code": "EVE 100V",
    "status": "active",
    "section": "Option (choose one)"
+  },
+  {
+   "code": "LDA 030",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "LED 030",

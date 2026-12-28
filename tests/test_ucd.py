@@ -171,6 +171,93 @@ def test_printed_units():
     check("units by hand: or for that course only", first["items"][0].get("printed") == "3" and "printed" not in first["items"][1], result)
 
 
+def davis_majors():
+    spec = importlib.util.spec_from_file_location("ucd_build_majors", os.path.join("pipeline", "campuses", "ucd", "build_majors.py"))
+    majors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(majors)
+    return majors
+
+
+def program(stem):
+    with open(os.path.join("data", "ucd", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def lists_with(node, code):
+    """Every choice or unit list whose own options include the course."""
+    if node.get("type") in ("choose", "units") and any(i.get("type") == "course" and i["code"] == code for i in node["items"]):
+        yield node
+    for item in node.get("items") or []:
+        yield from lists_with(item, code)
+
+
+def in_program(stem, code):
+    return [n for s in program(stem)["sections"] for n in lists_with(s["requirement"], code)]
+
+
+def test_retired_codes():
+    """A retired code the page names stays an inactive option (the proposal in
+    review/retired-courses.md); exclusions never become options."""
+    majors = davis_majors()
+    rows = majors.shared_rows
+    catalog = {"MMG 102": {"title": "Introductory Microbiology", "comments": "Not open for credit to students who have taken MIC 102.",
+                           "description": "", "subject": "MMG", "units": "3"},
+               "ANT 101": {"title": "A", "comments": "", "description": "", "subject": "ANT", "units": "4"},
+               "ANT 133": {"title": "B", "comments": "", "description": "", "subject": "ANT", "units": "4"}}
+    rows.MARK_PAGE_CODES = True
+    try:
+        both = majors.with_page_codes({"type": "choose", "count": 1, "items": [rows.course_node("MMG 102", catalog),
+                                                                               rows.course_node("MIC 102", catalog)]})
+        alone = majors.with_page_codes({"type": "all", "items": [rows.course_node("MIC 102", catalog)]})
+        nested = majors.with_page_codes({"type": "units", "units": 10, "items": [
+            {"type": "choose", "count": 1, "items": [rows.course_node("MIC 102", catalog), rows.course_node("MIC 103L", catalog)]},
+            {"type": "choose", "count": 1, "items": [rows.course_node("MMG 102", catalog), rows.course_node("MIC 102", catalog)]}]})
+    finally:
+        rows.MARK_PAGE_CODES = False
+    check("retired: 'MMG 102 or MIC 102' keeps the page's old code, inactive",
+          both == {"type": "choose", "count": 1, "items": [{"type": "course", "code": "MMG 102", "status": "active"},
+                                                         {"type": "course", "code": "MIC 102", "status": "inactive"}]}, both)
+    check("retired: an old code by itself is still the course that replaced it",
+          alone == {"type": "all", "items": [{"type": "course", "code": "MMG 102", "status": "active"}]}, alone)
+    check("retired: the old code stays where the new one is elsewhere in the same list",
+          [c["code"] for c in majors.courses_under(nested)] == ["MIC 102", "MIC 103L", "MMG 102", "MIC 102"], nested)
+    check("retired: no marks are left", "page_code" not in json.dumps([both, alone, nested]))
+    # (Real pages, rebuilt: data/ucd/programs.)
+    got = [[c["code"] + ("" if c["status"] == "active" else "*") for c in n["items"]] for n in in_program("biochemical-engineering-bs", "MIC 102")]
+    check("retired: Biochemical Engineering: MMG 102 or MIC 102 (inactive)", got == [["MMG 102", "MIC 102*"]], got)
+    got = [[c["code"] for c in n["items"]] for n in in_program("sexuality-studies-minor", "WMS 170")]
+    check("retired: Sexuality Studies: WMS 170 or GSW 170, not GSW 170 twice", got == [["WMS 170", "GSW 170"]], got)
+
+    # Exclusions: "any upper division ANT course except ANT 101 and ANT 140A".
+    made = rows.resolved({"type": "any", "subject": "ANT", "level": "upper", "except": ["ANT 101", "ANT 140A"]}, catalog)
+    check("retired: an excluded course is never an option", [c["code"] for c in made["items"]] == ["ANT 133"], made)
+    # Every exclusion written by hand (section_choices.json, majors_translated.json):
+    # none of its courses is an option of the same rule.
+    with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
+        real = {c["code"]: c for c in json.load(f)["courses"]}
+    with open(os.path.join("data", "ucd", "section_choices.json"), encoding="utf-8") as f:
+        fixes = json.load(f)["programs"]
+    with open(os.path.join("data", "ucd", "majors_translated.json"), encoding="utf-8") as f:
+        translated = json.load(f)
+
+    def with_except(node):
+        if isinstance(node, dict):
+            if node.get("except"):
+                yield node
+            for value in node.values():
+                yield from with_except(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from with_except(value)
+
+    wrong, seen = [], 0
+    for node in list(with_except(fixes)) + list(with_except(translated)):
+        seen += 1
+        options = {c["code"] for c in majors.courses_under({"items": [rows.resolved(node, real)]})}
+        wrong += sorted(options & set(node["except"]))
+    check("retired: no course a hand rule excludes is its option (%d rules)" % seen, seen > 0 and not wrong, wrong)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -180,5 +267,6 @@ if __name__ == "__main__":
     test_readings(ucd_parser)
     test_labels(ucd_parser)
     test_printed_units()
+    test_retired_codes()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

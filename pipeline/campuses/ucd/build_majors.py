@@ -46,7 +46,7 @@ PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
-from convert import edits   # noqa: E402  (pipeline/convert/: code shared by several campuses)
+from convert import edits, rows as shared_rows   # noqa: E402  (pipeline/convert/: code shared by several campuses)
 from convert.rows import REPLACED, course_node, with_replacements, with_translations, without_doubles, without_text_ids, without_text_only_choices   # noqa: E402  (pipeline/convert/)
 
 RAW_DIR = os.path.join("data", "ucd", "raw", "programs")
@@ -696,6 +696,33 @@ def with_units_by_hand(result, spec):
 # 7. Programs
 # ---------------------------------------------------------------------------
 
+def with_page_codes(node):
+    """A retired code stays as the page writes it where the page also names the
+    course that took its place in the same list: "MMG 102 or MIC 102" is MMG
+    102, or MIC 102 (inactive), not MMG 102 twice. A student who took MIC 102
+    counts it there; the two are one course (other_codes.json), so it counts
+    once. A retired code by itself still becomes the current course, which
+    can be planned. Takes out the "page_code" marks of course_node()."""
+    if node.get("type") in ("choose", "units"):
+        courses = list(courses_under(node))
+        codes = [c["code"] for c in courses]
+        for course in courses:
+            if course.get("page_code") and codes.count(course["code"]) > 1:
+                codes.remove(course["code"])
+                course["code"], course["status"] = course["page_code"], "inactive"
+    node.pop("page_code", None)
+    for item in node.get("items") or []:
+        with_page_codes(item)
+    return node
+
+
+def courses_under(node):
+    for item in node.get("items") or []:
+        if item.get("type") == "course":
+            yield item
+        yield from courses_under(item)
+
+
 def program_name(page):
     title = re.search(r"<title>(?:General Catalog - )?(.*?)</title>", page, re.S)
     words = plain_text(title.group(1)) if title else ""
@@ -717,6 +744,7 @@ def narrative_of(parts):
 
 def main():
     sys.stdout.reconfigure(errors="replace")
+    shared_rows.MARK_PAGE_CODES = True
     with open(COURSES, encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
     with open(PAGES, encoding="utf-8") as f:
@@ -780,7 +808,7 @@ def main():
                 if requirement.get("notes"):
                     result["narrative"].append(requirement["notes"])
                 continue
-            requirement = section["requirement"] = with_printed_units(without_doubles(requirement), catalog)
+            requirement = section["requirement"] = with_printed_units(without_doubles(with_page_codes(requirement)), catalog)
             without_text_only_choices({"items": [requirement]})
             without_text_ids(requirement)
             kept.append(section)

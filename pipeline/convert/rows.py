@@ -15,16 +15,25 @@ import build_majors as shared   # pipeline/build_majors.py: file names, summarie
 # student who took GEL 108 has EPS 108 (same_courses.py).
 REPLACED = set()
 
+# True: a replaced code keeps the page's own code in "page_code", so that the
+# converter can show it where the page names both ("MMG 102 or MIC 102").
+# Davis turns it on (and takes the marks out again); other campuses don't.
+MARK_PAGE_CODES = False
+
 
 def course_node(code, catalog, title=""):
     """A course; a code the catalog no longer has is replaced by the course
     that took its place, if one did (GEL 108 -> EPS 108)."""
+    page_code = code
     if code not in catalog:
         current = successor(code, title, catalog)
         if current:
             REPLACED.add((code, current))
             code = current
-    return {"type": "course", "code": code, "status": "active" if code in catalog else "inactive"}
+    node = {"type": "course", "code": code, "status": "active" if code in catalog else "inactive"}
+    if MARK_PAGE_CODES and code != page_code:
+        node["page_code"] = page_code
+    return node
 
 
 def successor(code, title, catalog):

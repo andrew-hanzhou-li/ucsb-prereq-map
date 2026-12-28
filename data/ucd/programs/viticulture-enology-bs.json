@@ -237,9 +237,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -1122,6 +1133,11 @@
    "code": "MGT 011B",
    "status": "active",
    "section": "Restricted Electives"
+  },
+  {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MIC 103L",

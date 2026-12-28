@@ -350,9 +350,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Microbiology"
@@ -892,6 +903,11 @@
    "code": "MCB 182",
    "status": "active",
    "section": "Restricted Electives"
+  },
+  {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MMG 102",
