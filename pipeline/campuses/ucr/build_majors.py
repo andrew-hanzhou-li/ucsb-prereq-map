@@ -20,7 +20,8 @@ campuses. Here the translations are made ready: a course written as a plain
 string becomes a course node with its status, "any"/"range" items become the
 courses they stand for (pipeline/convert/rows.py), a segment of a topics course
 ("ENGR 001I") becomes the topics course ("ENGR 001"), and the hand fixes are
-applied (Davis's "replace"/"remove" and Berkeley's "edits").
+applied (Davis's "replace"/"remove" and Berkeley's "edits"; "narrative" adds
+sentences of the catalog that apply to the whole program).
 
 --unfixed writes the files without the hand fixes to data/ucr/raw/unfixed/,
 which is what a hand fix is written against.
@@ -118,6 +119,9 @@ def main():
                 requirement = rows.resolved(expanded(section["requirement"], catalog, topics, aliases), catalog)
                 result["sections"].append({"name": section["name"], "requirement": requirement})
             fixes = written_out(choices.get(file_stem), catalog, topics, aliases)
+            # (A rule of the whole program that the translation left out:
+            # "Juries are mandatory for ... the Performance Track".)
+            result["narrative"] += [note for note in (fixes or {}).get("narrative") or [] if note not in result["narrative"]]
             rows.with_replacements(result, fixes, catalog)
             with_section_choices(result, fixes, catalog)
             with_shared_sections(result, fixes)

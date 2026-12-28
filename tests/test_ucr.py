@@ -278,6 +278,21 @@ def test_courses_the_catalog_allows_are_in_lists():
           [l.get("least") for l in limit_of(electives, "CS 141")] == [2] and not limit_of(electives, "ENGR 180W"), electives.get("limits"))
 
 
+def test_program_wide_rules_are_shown():
+    """Rules of the whole program that no list can hold are in the program's
+    notes: the online-unit limit of every Education, Society, and Human
+    Development concentration (catalog p. 325), and the juries of the Music
+    Performance Track (p. 513)."""
+    def narrative(stem):
+        with open(os.path.join("data", "ucr", "programs", stem + ".json"), encoding="utf-8") as f:
+            return " ".join(json.load(f)["narrative"])
+    for concentration in ("education-for-social-justice", "learning-and-behavioral-studies", "teaching-and-learning-with-multiple-subject"):
+        stem = "education-society-and-human-development-b-a-%s-concentration" % concentration
+        check("Riverside %s: the online-unit limit is in its notes" % stem,
+              narrative(stem).count("No more than 50 percent of the units in the major may be completed in an online course") == 1)
+    check("Riverside Music Performance Track: the juries are in its notes", "Juries are mandatory" in narrative("music-b-a-performance-track"))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -290,5 +305,6 @@ if __name__ == "__main__":
     test_either_or_in_unit_lists()
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
+    test_program_wide_rules_are_shown()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
