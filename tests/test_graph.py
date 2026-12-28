@@ -607,6 +607,11 @@ ADDED = [
     ("physics-ba", "v5sqvmOd", "GEOG 115A"),
 ]
 
+# "At least 14 courses and at least 56 units": the units too (program, rule, units).
+MIN_UNITS = [
+    ("computer-science-bs", "uTi3hqSv", 56),
+]
+
 # "At least 6 of the following" ensembles, where a list of six means six quarters,
 # not every ensemble once: a count larger than the list (program, rule, count).
 REPEATED = [
@@ -693,6 +698,9 @@ def test_ucsb_corrections():
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
     for program, rule_id, course_code in ADDED:
         check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    for program, rule_id, units in MIN_UNITS:
+        node = rule(program, rule_id)
+        check("%s: %s asks for at least %d units" % (program, rule_id, units), node.get("min_units") == units, node.get("min_units"))
     for program, rule_id, count in REPEATED:
         node = rule(program, rule_id)
         listed = [item for item in node.get("items", []) if item.get("code")]
