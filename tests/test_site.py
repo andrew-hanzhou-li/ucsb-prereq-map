@@ -986,6 +986,16 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes Applied Mathematics (Chemistry option); the Natural Sciences sequence shares its courses", got and all(got), got)
+    # One MATH 005C fills both calculus rows "b) 005C or 007B or 009B or 09HB"
+    # and "c) 005C or 009C"; 005C alone leaves row a open.
+    got = ucsd.evaluate("""() => [['MATH 005A', 'MATH 005B', 'MATH 005C'], ['MATH 005C'], ['MATH 009A', 'MATH 009B']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWS'[i]]));
+        const i = graph.major.sections.findIndex(s => s.name.startsWith('Lower-division requirements for all programs'));
+        return graph.major.sections[i].requirement.items.slice(0, 3).map((row, j) => {
+            const p = withAllocation(() => progress(row, 's' + i + '.' + j)); return p.have >= p.need; }); })""")
+    check("ucr: MATH 005B and 005C fill Mathematics's three calculus rows; 005C alone not row a; 009A-B not row c",
+          got == [[True, True, True], [False, True, True], [True, True, False]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
     # A retired course (the program names it; the current catalog doesn't
     # list it): never planned, marked "Retired" with the last catalog that
     # listed it, and a student who took it can mark it taken, and it counts.

@@ -160,6 +160,33 @@ def test_programs_without_subject():
         check(name + " links to the page of its text", names[name]["source"].split("#page=")[1] in pages, names[name]["source"])
 
 
+MATH_005C_PROGRAMS = ["mathematics-b-s-applied-mathematics-%s" % o for o in (
+    "biology-option", "chemistry-option", "economics-option", "environmental-sciences-option",
+    "general-applied-math-option", "physics-option")] + [
+    "mathematics-b-s-computational-mathematics", "mathematics-b-s-pure-mathematics",
+    "mathematics-for-secondary-school-teachers-b-s", "mathematics-minor"]
+
+
+def test_math_005c_fills_two_rows():
+    """The Mathematics programs' calculus rows: "b) MATH 005C or MATH 007B or
+    MATH 009B or MATH 09HB; c) MATH 005C or MATH 009C" (catalog pp. 476-477).
+    One MATH 005C fills both rows (it gives the credit of 009B and 009C), so
+    row c may share its course; rows a and b don't, so 005C alone still
+    leaves row a open and no other course counts twice."""
+    def codes(node):
+        return [node["code"]] if node.get("type") == "course" else [c for i in node.get("items") or [] for c in codes(i)]
+    for stem in MATH_005C_PROGRAMS:
+        with open(os.path.join("data", "ucr", "programs", stem + ".json"), encoding="utf-8") as f:
+            program = json.load(f)
+        section = next(s for s in program["sections"] if "MATH 009C" in codes(s["requirement"]))
+        rows = section["requirement"]["items"][:3]
+        got = [(sorted(codes(r)), bool(r.get("may_share"))) for r in rows]
+        check("Riverside %s: MATH 005C counts in calculus rows b and c, only row c is shared" % stem,
+              got == [(["MATH 005B", "MATH 007A", "MATH 009A", "MATH 09HA"], False),
+                      (["MATH 005C", "MATH 007B", "MATH 009B", "MATH 09HB"], False),
+                      (["MATH 005C", "MATH 009C"], True)] and "MATH 005C" in rows[2].get("notes", ""), got)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -168,5 +195,6 @@ if __name__ == "__main__":
     test_labels(ucr_parser)
     test_links()
     test_programs_without_subject()
+    test_math_005c_fills_two_rows()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
