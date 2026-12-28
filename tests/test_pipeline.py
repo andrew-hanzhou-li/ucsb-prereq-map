@@ -235,6 +235,13 @@ def test_lists_without_a_number():
     c.course_sets["both"]["structure"]["rules"].append({"condition": "any", "rules": [{"name": "courseNumber", "type": "is", "value": "1"}]})
     check("an empty list of another kind stays empty", codes(c.rule(in_list)) == [], c.rule(in_list))
 
+    # A course named twice in one list, by its code and by an internal ID for the same code.
+    c.course_sets["twice"] = {"name": "Philosophy", "courses": ["MATH 104A", "id123", "ECON 10A", "MATH 104A"]}
+    twice = {"condition": "completedAnyOf", "value": {"condition": "courseSets", "values": [{"value": ["twice"]}]}}
+    check("a catalog list that names a course twice has it once", codes(c.rule(twice)) == ["ECON 10A", "MATH 104A"], codes(c.rule(twice)))
+    node = c.rule(courses_rule("completedAllOf", ["ECON 1", "id123", "ECON 10A", "ECON 1"], id="twice"))
+    check("a rule that names a course twice has it once", codes(node) == ["ECON 1", "ECON 10A"], codes(node))
+
     # The catalog's copy of a list lacks courses newer than the copy; its rule takes them.
     c.active.update(["ANTH 104AH", "ANTH 99", "ANTH 250", "ANTH 200", "SOC 108", "WRIT 109HU"])
     c.facts = {"SOC 108": {"departments": ["ANTH"], "college": "L&S"}, "ANTH 104AH": {"departments": ["ANTH"]}}

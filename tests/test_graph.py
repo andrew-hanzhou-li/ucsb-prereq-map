@@ -712,6 +712,27 @@ def test_ucsb_corrections():
             check("%s: no course of the %d units also fills another section" % (program, total), not elsewhere, sorted(elsewhere)[:8])
 
 
+def test_ucsb_lists_once():
+    """No list of a UCSB program names one course twice. (The catalog names some
+    twice: by code and by an internal ID for it, PHIL 125 in Philosophy.)"""
+    import glob
+    def lists(node):
+        yield node
+        for item in node.get("items", []):
+            yield from lists(item)
+    twice = []
+    for path in sorted(glob.glob(os.path.join("data", "majors", "*.json"))):
+        if path.endswith("index.json"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            program = json.load(f)
+        for section in program["sections"]:
+            for node in lists(section["requirement"]):
+                listed = [item["code"] for item in node.get("items", []) if item["type"] == "course" and item.get("code")]
+                twice += ["%s: %s" % (os.path.basename(path), code) for code in sorted(set(listed)) if listed.count(code) > 1]
+    check("UCSB: no list names a course twice", not twice, twice[:10])
+
+
 def test_other_codes():
     """One course, several codes: build_graph.py writes them into `same_as`."""
     catalog = {"CHEM 1HLA": {}, "CHEM 001A": {}}
@@ -822,6 +843,7 @@ if __name__ == "__main__":
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
     test_ucsb_corrections()
+    test_ucsb_lists_once()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()

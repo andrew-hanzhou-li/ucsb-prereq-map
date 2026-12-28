@@ -116,18 +116,22 @@ class Converter:
         """The list inside a rule's "value" -> a list of nodes.
 
         Each entry is a group of one or more courses joined by "and" (take
-        them all, e.g. a sequence) or "or" (take any one of them)."""
+        them all, e.g. a sequence) or "or" (take any one of them). A course
+        the list names twice (once by its code and once by an internal ID that
+        stands for the same code, or twice by its code) is in it once."""
         items = []
         kind = value.get("condition")
+        listed = lambda code: any(item["type"] == "course" and code and item.get("code") == code for item in items)
         for entry in value.get("values") or []:
             refs = entry.get("value") or []
             if kind == "courseSets":
                 for set_id in refs:
-                    items.extend(self.expand_set(set_id))
+                    items.extend(node for node in self.expand_set(set_id) if not listed(node.get("code")))
                 continue
             courses = [self.course(ref) for ref in refs]
             if len(courses) == 1:
-                items.append(courses[0])
+                if not listed(courses[0]["code"]):
+                    items.append(courses[0])
             elif entry.get("logic") == "or":
                 items.append({"type": "choose", "count": 1, "items": courses})
             else:
@@ -151,6 +155,7 @@ class Converter:
         listed = {n["code"] for n in nodes if n["status"] == "active"}
         nodes += [self.course(code) for code in self.newer_courses(course_set, listed)]
         nodes = [n for n in nodes if n["status"] == "active"]
+        nodes = [n for i, n in enumerate(nodes) if n["code"] not in {m["code"] for m in nodes[:i]}]   # each code once
         for node in nodes:
             node["from_list"] = course_set["name"]
         nodes.sort(key=lambda n: sort_key(n.get("code") or ""))
