@@ -81,7 +81,8 @@ SUBJECT_WORDS = None
 
 def number_list(line, catalog):
     """"CHMENG 143, 148, 170A" or "Anthropology 1, C100, C103" -> the codes;
-    None unless every number names a course of that subject. Notes in
+    None unless at least half of the numbers name a course of that subject
+    (the others are retired courses, kept). Notes in
     brackets and a "+" ("12B+") are dropped; "1A and 1AL (must take both)"
     lists both courses."""
     global SUBJECT_WORDS
@@ -104,11 +105,13 @@ def number_list(line, catalog):
     codes = [subject + " " + n for n in numbers]
     # (Graduate courses, 200 and up, aren't in the undergraduate list; they're left out.)
     codes = [c for c in codes if int(re.search(r"\d+", c.rsplit(" ", 1)[1]).group(0)) < 200]
-    # (A course no longer in the catalog is left out, as long as most are there.)
+    # (A course no longer in the catalog stays, as long as most are there: a
+    # student who took it before it was retired still has it. The caller
+    # marks it inactive, so Auto-fill doesn't plan it.)
     known = [c for c in codes if c in catalog]
     if not known or len(known) * 2 < len(codes):
         return None
-    return known
+    return codes
 
 
 def translated(text, catalog):

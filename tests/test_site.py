@@ -824,6 +824,38 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {'MATH 51': '1-F', 'MATH 52': '1-S', 'PHYSICS 7A': '1-F', 'PHYSICS 7B': '1-S', 'ASTRON 7A': '2-F'}; plan.electives = [];
                                    return missingPrereqs('ASTRON 7A'); }""")
     check("ucb: MATH 51 and 52 meet a requisite written as MATH 1A-1B", got == [], got)
+    # Retired courses the page names stay in their list, inactive: a student who
+    # took them is done, and Auto-fill plans a course the catalog still offers.
+    forestry = "ecosystem-management-and-forestry-bs-042e8u"
+    open_page(ucsd, "#ucb/plan/" + forestry)
+    got = ucsd.evaluate("""() => {
+      plan.placed = {}; plan.electives = []; plan.units = {}; plan.auto = {}; taken.clear();
+      taken.add('MATH 1A'); taken.add('MATH 1B'); doneChanged();
+      let key = null, node = null;
+      graph.major.sections.forEach((s, i) => (function walk(n, k) {
+        if (!node && n.label === 'Calculus') { key = k; node = n; }
+        (n.items || []).forEach((c, j) => walk(c, k + '.' + j));
+      })(s.requirement, 's' + i));
+      const p = withAllocation(() => progress(node, key));
+      taken.clear(); doneChanged();
+      return [p.have, p.need]; }""")
+    check("ucb: Forestry's calculus is done with the retired MATH 1A and 1B the page names, once taken", got[0] == got[1] == 1, got)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ucb", "raw_courses.json"), encoding="utf-8") as f:
+        in_catalog = {c["code"] for c in json.load(f)["courses"]}
+    got = ucsd.evaluate("""() => {
+      plan.placed = {}; plan.electives = []; plan.units = {}; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true);
+      return Object.keys(plan.placed); }""")
+    check("ucb: Auto-fill takes Forestry's calculus from offered courses, never MATH 1A-1B, and plans no retired course",
+          [c for c in got if c not in in_catalog] == [] and len([c for c in got if c in ("MATH 16A", "MATH 16B", "MATH 10A", "MATH 10B")]) == 2, got)
+    for major in ("chemical-engineering-bs", "statistics-ba", "nuclear-engineering-bs", "philosophy-ba"):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ucb", "programs", major + ".json"), encoding="utf-8") as f:
+            retired = [c["code"] for c in json.load(f)["courses"] if c["code"] not in in_catalog]
+        open_page(ucsd, "#ucb/plan/" + major)
+        got = ucsd.evaluate("""() => {
+          plan.placed = {}; plan.electives = []; plan.units = {}; plan.auto = {}; taken.clear(); doneChanged(); autoFill(true);
+          return Object.keys(plan.placed); }""")
+        check("ucb: %s lists retired courses but Auto-fill plans none of them" % major,
+              len(retired) > 5 and [c for c in got if c in retired] == [], [len(retired), [c for c in got if c in retired]])
     ucsd.evaluate("localStorage.removeItem('prereq.ucb.plan')")
 
     # UC Davis: quarters, choices over groups, unit minimums, variable units.

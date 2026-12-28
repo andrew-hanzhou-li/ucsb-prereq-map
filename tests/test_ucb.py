@@ -1,0 +1,137 @@
+"""
+test_ucb.py: checks on UC Berkeley's program converter and its hand fixes.
+
+    py tests/test_ucb.py
+
+Each case is a real catalog rule (or a short made-up one) whose reading went
+wrong once. Needs data/ucb/raw_courses.json and data/ucb/programs/ (from
+build_majors.py).
+"""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, "pipeline")
+sys.path.insert(0, os.path.join("pipeline", "campuses", "ucb"))
+
+import build_majors as ucb_majors   # noqa: E402  (pipeline/campuses/ucb/build_majors.py)
+import check_translations           # noqa: E402
+
+passed = failed = 0
+
+
+def check(name, condition, detail=""):
+    global passed, failed
+    if condition:
+        passed += 1
+    else:
+        failed += 1
+        print("FAIL: %s %s" % (name, detail))
+
+
+with open(os.path.join("data", "ucb", "raw_courses.json"), encoding="utf-8") as f:
+    CATALOG = {c["code"]: c for c in json.load(f)["courses"]}
+
+
+def program(stem):
+    with open(os.path.join("data", "ucb", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def nodes(node):
+    yield node
+    for item in node.get("items") or []:
+        yield from nodes(item)
+
+
+def labelled(stem, label, section=None):
+    """The nodes of a program with that label (in that section, if given)."""
+    return [n for s in program(stem)["sections"] if section is None or s["name"] == section
+            for n in nodes(s["requirement"]) if n.get("label") == label]
+
+
+def courses(node):
+    return {n["code"]: n.get("status") for n in nodes(node) if n["type"] == "course"}
+
+
+def test_retired_courses_kept():
+    # A list of numbers keeps a retired course the page names, as long as most
+    # are current: CHMENG C195A is no longer in the course list.
+    got = ucb_majors.number_list("Chemical Engineering 143, 148, C195A", CATALOG)
+    check("number list keeps a retired course", got == ["CHMENG 143", "CHMENG 148", "CHMENG C195A"], got)
+    check("number list: still nothing when most numbers aren't courses",
+          ucb_majors.number_list("Chemical Engineering 143, C191Y, C192Y", CATALOG) is None)
+    made = ucb_majors.translated("Complete at least 1 of:\n- Chemical Engineering 143, 148, C195A", CATALOG)
+    got = {i["code"]: i["status"] for i in made["items"]}
+    check("a retired course in a list is an inactive option",
+          got == {"CHMENG 143": "active", "CHMENG 148": "active", "CHMENG C195A": "inactive"}, got)
+    # The same in the rebuilt program (ucb/chemical-engineering-bs/13 and 14).
+    lists = labelled("chemical-engineering-bs", "Chemical Engineering Elective")
+    check("Chemical Engineering's ChemE electives keep C195A, inactive",
+          [courses(n).get("CHMENG C195A") for n in lists].count("inactive") >= 2, [courses(n).get("CHMENG C195A") for n in lists])
+
+
+def test_retired_courses_in_hand_translations():
+    # Every retired course a hand-translated rule's words name is in its node
+    # (check_translations.py; KNOWN holds the codes left out on purpose).
+    rows = [r for r in check_translations.missing() if not r["known"]]
+    check("hand translations keep the retired courses their words name", rows == [],
+          ["%s %s" % (r["program"], r["code"]) for r in rows[:10]])
+    # Philosophy's electives (a hand fix): AFRICAM 124 is an option and one of
+    # the non-PHILOS courses of which only one counts; PHILOS C167 isn't.
+    node = labelled("philosophy-ba", "Electives", "Upper Division")[0]
+    limit = node["limits"][0]["codes"]
+    check("Philosophy: retired AFRICAM 124 is an inactive elective, inside the one-non-PHILOS limit",
+          courses(node).get("AFRICAM 124") == "inactive" and "AFRICAM 124" in limit, courses(node).get("AFRICAM 124"))
+    check("Philosophy: retired PHILOS C167 is an elective, outside the non-PHILOS limit",
+          courses(node).get("PHILOS C167") == "inactive" and "PHILOS C167" not in limit)
+    # MCB, Genetics track 1: INTEGBI 163 is in List A, so it is in List A's "at least one".
+    node = labelled("molecular-and-cell-biology-ba", "Electives", "Emphasis (choose one)")
+    node = [n for n in node if "INTEGBI 163" in courses(n)]
+    check("MCB Genetics tracks: INTEGBI 163 is a List A option",
+          len(node) == 2 and all(any("INTEGBI 163" in l["codes"] and "INTEGBI 162" in l["codes"] for l in n["limits"]) for n in node))
+
+
+def test_exclusions_stay_out():
+    # A code the words exclude is never made an option, retired or not.
+    subjects = {c["subject"] for c in CATALOG.values()}
+    words = check_translations.subject_words()
+    text = ("Students have the option of using 3 units from the following:\n- EECS 16B\n"
+            "- ELENG or COMPSCI 195, H196, 197 will not be accepted\n"
+            "- Public Health: C102, 112. Not 141, PBHLTH 145\n"
+            "Exclusions - technical electives cannot include:\n- INDENG 95, 171\n- MATH 153")
+    got = check_translations.excluded_codes(text, subjects, words)
+    check("exclusions: heading, line and sentence", {"INDENG 95", "INDENG 171", "MATH 153", "COMPSCI H196", "PBHLTH 145"} <= got
+          and not {"EECS 16B", "PBHLTH C102", "PBHLTH 112"} & got, sorted(got))
+    # Nuclear Engineering names retired ENGIN 170, INDENG 95, INTEGBI 88 and
+    # MATH 153 only among its exclusions; its retired EECS 16B is an option.
+    node = labelled("nuclear-engineering-bs", "Technical Electives")[0]
+    have = courses(node)
+    check("Nuclear Engineering: excluded retired courses aren't options",
+          not {"ENGIN 170", "INDENG 95", "INTEGBI 88", "MATH 153"} & set(have) and have.get("EECS 16B") == "inactive",
+          sorted({"ENGIN 170", "INDENG 95", "INTEGBI 88", "MATH 153"} & set(have)))
+    node = labelled("electrical-engineering-and-computer-science-minor", "Electives")[0]
+    check("EECS minor: COMPSCI H196 'will not be accepted', so it isn't an option", "COMPSCI H196" not in courses(node))
+    made = ucb_majors.translated("Complete at least 1 of:\n- Chemical Engineering 143, 148, C195A\n- CHMENG C195A is excluded.", CATALOG)
+    check("converter: an excluded retired course isn't an option", [i["code"] for i in made["items"]] == ["CHMENG 143", "CHMENG 148"],
+          [i["code"] for i in made["items"]])
+    # No hand-translated node holds a retired code that its own words exclude.
+    hand = json.load(open(check_translations.TRANSLATED, encoding="utf-8"))
+    wrong = []
+    for stem, node in check_translations.translated_nodes(hand):
+        excluded = check_translations.excluded_codes(node.get("notes") or "", subjects, words)
+        wrong += ["%s %s" % (stem, c) for c in check_translations.codes_of(node) if c in excluded and c not in CATALOG]
+    check("no translated list offers a retired course its words exclude", wrong == [], wrong[:10])
+
+
+def main():
+    test_retired_courses_kept()
+    test_retired_courses_in_hand_translations()
+    test_exclusions_stay_out()
+    print("%d checks passed, %d failed" % (passed, failed))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
