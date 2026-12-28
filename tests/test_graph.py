@@ -523,6 +523,8 @@ CORRECTED_RULES = [
     ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
     ("biochemistry-bs", "euAfQhUG", "units 5 (most 1)"),
     ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "units 10 (least 1)"),
+    # A course and its online version, printed as both required.
+    ("geography-ba", "C8n4xQp8", "all: course, course, course, choose 1"),
 ]
 
 # Courses a program's notes say don't count.
