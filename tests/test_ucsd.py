@@ -409,6 +409,13 @@ def test_icam_vis_110_topics():
           and not any(i["type"] == "text" for i in advanced[0]["items"]))
 
 
+def test_cogs_107c_or_psyc_108():
+    """Linguistics, Speech and Language Sciences: "COGS 107C and PSYC 108 may
+    not both be taken for credit toward the major" (LING-ug), across lists."""
+    rules = site_graph("linguistics-ba-speech-and-language-sciences").get("one_credit", [])
+    check("linguistics SLS: only one of COGS 107C, PSYC 108", {"codes": ["COGS 107C", "PSYC 108"]} in rules, rules)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -435,5 +442,6 @@ if __name__ == "__main__":
     test_shm_capstone_elective_counted()
     test_world_literature_twelve_upper_division()
     test_icam_vis_110_topics()
+    test_cogs_107c_or_psyc_108()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
