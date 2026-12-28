@@ -255,7 +255,23 @@ def test_together():
                   len(options) == 1 and not alone, (len(options), [i["code"] for i in alone]))
 
 
+def test_substitutes_in_a_choice():
+    # "Select three courses from: EPS SCI 1, 51, 61, M71", with substitutes for 1
+    # and M71: a substitute takes its course's place, it isn't a fourth and fifth
+    # course of the three.
+    node = group("engineering-geology-bs", "Earth, Planetary, and Space Sciences", section_name="Preparation for the Major")
+    options = [sorted(codes(i)) for i in node["items"]]
+    check("engineering-geology-bs: three of EPS SCI 1 (or a substitute), 51, 61, M71 (or C&EE M20)",
+          node.get("count") == 3 and len(options) == 4 and ["C&EE M20", "EPS SCI M71"] in options
+          and any("EPS SCI 1" in o and "CLUSTER 70A" in o and "EPS SCI 17" in o for o in options)
+          and not any(i.get("optional") for i in node["items"]), options)
+    node = group("earth-and-environmental-science-ba", "EPS SCI M71 or C&EE M20")
+    check("earth-and-environmental-science-ba: C&EE M20 is a substitute for EPS SCI M71",
+          node.get("type") == "choose" and sorted(codes(node)) == ["C&EE M20", "EPS SCI M71"], node.get("type"))
+
+
 if __name__ == "__main__":
+    test_substitutes_in_a_choice()
     test_together()
     test_unit_totals()
     test_from_lists()

@@ -583,8 +583,13 @@ class Converter:
         if node is not None and node["type"] in ("all", "choose", "units"):
             # Optional groups count only where the major requires them as a whole:
             # inside a choice, "the honors series" is one of the ways to meet it.
+            # (Not a substitution, "Earth, Planetary, and Space Sciences 1 may be
+            # substituted with ...": with_substitutes() makes it an option of the
+            # course it replaces, so the two don't count as two of the three.)
             for part in node["items"]:
-                if node["type"] != "all" and part.get("optional"):
+                own = (part.get("_line") or part.get("notes") or "").strip()
+                if node["type"] != "all" and part.get("optional") and \
+                        not (SUBSTITUTE_FOR.match(own) or SUBSTITUTE_WITH.match(own) or SUBSTITUTE_SERIES.search(own)):
                     del part["optional"]
         if node is not None and node["type"] != "text" and (OPTIONAL_TITLE.search(title) or
                                                        (not IMPERATIVE.match(line) and OPTIONAL_LINE.search(line)) or
