@@ -318,6 +318,17 @@ def test_philosophy_additional_courses():
           sorted(upper - {"PHIL 191"} - have))
 
 
+def test_catalog_typo_his_123():
+    """Liberal Studies (Social Science): the page prints "HIS 123", a code no
+    course has, in Analytics of Prosperity; it is HIST 123 (CRES 123)."""
+    stem = "liberal-studies-b-a-social-science-emphasis"
+    rule = program_rule(stem, "Social Sciences Specializations", "Analytics of Prosperity")
+    with open(os.path.join("data", "ucm", "programs", stem + ".json"), encoding="utf-8") as f:
+        text = f.read()
+    check("Analytics of Prosperity takes HIST 123, not HIS 123",
+          "HIST 123" in rule_codes(rule) and '"HIS 123"' not in text, rule_codes(rule))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -330,5 +341,6 @@ if __name__ == "__main__":
     test_limits_name_courses_of_their_list()
     test_statics_either_code()
     test_philosophy_additional_courses()
+    test_catalog_typo_his_123()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
