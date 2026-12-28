@@ -251,8 +251,8 @@ function unitRange(code) {
 // even if the catalog has changed them since.
 function unitsOf(code) {
   const range = unitRange(code);
-  // (Planned under another of its codes: the units chosen there.)
-  const planned = plannedAs(code) || code;
+  // (Planned, or marked as taken, under another of its codes: the units chosen there.)
+  const planned = (plan.placed[code] ? code : plannedAs(code)) || [code].concat(codesOf(code)).find(c => plan.units[c] !== undefined) || code;
   const chosen = plan.units[planned];
   if (plan.grades[planned] && chosen !== undefined) return chosen;
   if (chosen >= range[0] && chosen <= range[1]) return chosen;

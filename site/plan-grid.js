@@ -64,7 +64,8 @@ function chipHtml(code) {
   const problems = missingPrereqs(code);
   const failed = failedCourse(code);
   const classes = ["chip"];
-  if (problems.length || failed) classes.push("warn");
+  const twice = plannedTwice(code);
+  if (problems.length || failed || twice) classes.push("warn");
   if (code === planSelected) classes.push("selected");
   // A place held for the course that replaces a retired one (planSubstitutes).
   const substitute = isSubstitute(code);
@@ -74,6 +75,7 @@ function chipHtml(code) {
   if (assumed) classes.push("assumed");
   const hover = substitute ? "Not in the current catalog: this place is for the course your department names instead"
               : failed ? "Failed: it doesn't count, so plan it again"
+              : twice ? "The same course as " + twice + ", so it counts once"
               : problems.length ? "Needs first: " + problems.join("; ")
               : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
@@ -81,7 +83,8 @@ function chipHtml(code) {
   const needs = problems.length && !substitute
     ? '<span class="chip-needs">needs ' + escapeHtml(problems[0].replace(/ \((planned for|not in your plan)[^)]*\)$/, "")) +
       (problems.length > 1 ? " and " + (problems.length - 1) + " more" : "") + "</span>"
-    : failed ? '<span class="chip-needs">failed, take it again</span>' : "";
+    : failed ? '<span class="chip-needs">failed, take it again</span>'
+    : twice ? '<span class="chip-needs">same as ' + escapeHtml(twice) + "</span>" : "";
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
          '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
@@ -131,7 +134,7 @@ function showPlanCourse(code) {
   } else {
     html += '<p class="facts">' + unitsOf(code) + " units</p>";
   }
-  html += otherCodesNote(code);
+  html += otherCodesNote(code) + oneCreditNote(code);
   if (isRetired(code)) {
     html += retiredNote(code);
   } else if (cannotTakeNow(code)) {
@@ -156,6 +159,10 @@ function showPlanCourse(code) {
   if (failedCourse(code)) html += failedNote(code);      // grades.js
   if (plan.placed[code]) {
     html += "<p>Planned for <strong>" + escapeHtml(slotName(plan.placed[code])) + "</strong>.</p>";
+    if (plannedTwice(code)) {
+      html += '<div class="flag"><p>This is the same course as ' + escapeHtml(plannedTwice(code)) +
+              ", which is in your plan too. It counts once, so remove one of them.</p></div>";
+    }
     const problems = missingPrereqs(code);
     if (problems.length) {
       html += '<h3><span class="needs-key">Needs first</span></h3><ul>' +

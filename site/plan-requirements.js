@@ -88,10 +88,13 @@ function allocateWith(first) {
   Object.defineProperty(counted, "sameExam", { value: sameExam });   // left out: another course of its AP exam counts
   const toTake = new Set();
   Object.defineProperty(counted, "toTake", { value: toTake });       // of those, the ones their program counts nowhere
+  const noCredit = new Map();
+  Object.defineProperty(counted, "noCredit", { value: noCredit });   // left out: earns no credit beside this other course
   for (const sections of Object.values(sectionsByProgram)) {
     const result = countProgram(sections, first);
     Object.assign(counted, result.counted);
     result.somewhere.forEach(code => somewhere.add(code));
+    result.noCredit.forEach((other, code) => { if (!result.somewhere.has(code)) noCredit.set(code, other); });
     result.sameExam.forEach(code => {
       sameExam.add(code);
       if (!result.somewhere.has(code) && !plannedAs(code)) toTake.add(code);
@@ -214,7 +217,7 @@ function canBeRaised(found, start, i) {
   for (const j of reached) {      // (it grows on the way)
     const top = tops[j];
     const inside = lists.groups.filter(g => isIn(g.key, top));
-    const plain = inside.every(g => !(g.limits || []).length && !g.minUnits && !g.share && g.options.every(o => !o.with && (o.weight || 1) === 1));
+    const plain = inside.every(g => !(g.limits || []).length && !g.minUnits && !g.eachUnits && !g.share && g.options.every(o => !o.with && (o.weight || 1) === 1));
     if (!plain || !inside.length) return true;      // (no list of its own: a pair, inside the list that names it)
     const slots = inside.flatMap(g => lists.slotsIn.get(g));
     const courses = inside.flatMap(g => g.kind === "units" ? start.counted[g.key] || [] : g.options.filter(o => start.counted[o.key]).map(o => o.code));
@@ -332,12 +335,12 @@ function requirementGroups(sections) {
     const kept = withoutTwins(node.items);
     if (node.type === "units") {
       const options = coursesInRequirement(node).map(code => ({ code: code, key: key }));
-      groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [] });
+      groups.push({ kind: "units", key: key, need: node.units, share: share, options: options, limits: node.limits || [], eachUnits: node.each_units || 0 });
       return;
     }
     if (node.type === "choose") {
       const options = [];
-      const hasRules = Boolean((node.limits || []).length || node.min_units);
+      const hasRules = Boolean((node.limits || []).length || node.min_units || node.each_units);
       node.items.forEach(function (item, i) {
         if (!kept.includes(item)) return;
         // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
@@ -346,7 +349,7 @@ function requirementGroups(sections) {
         else visit(item, key + "." + i, share, false);
       });
       if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
-                                        limits: node.limits || [], minUnits: node.min_units || 0 });
+                                        limits: node.limits || [], minUnits: node.min_units || 0, eachUnits: node.each_units || 0 });
       return;
     }
     node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
@@ -395,6 +398,7 @@ function fillGroups(lists, first, kept) {
   const countedSomewhere = new Set();
   const choices = examChoices();
   const sameExam = new Set();
+  const noCredit = new Map();
   const usedAt = {};      // course -> the places it already counts, [key, code]
   const same = code => lists.sameAs.get(code);     // (all codes of a course are one course)
   // Two places in different options of one "one of" choice can share a
@@ -409,23 +413,27 @@ function fillGroups(lists, first, kept) {
   const outrightAt = new Set();
   const places = [];      // everything counted, in order
   const coursesOf = option => [option].concat(option.with || []);      // (a pair: both)
-  const spent = option => choices.length > 0 &&
-    examSpent(option.code, places.flatMap(coursesOf).filter(place => !apart(place.key, option.key)).map(place => place.code), choices);
-  const free = (code, key, outright) => (usedAt[same(code)] || []).every(([other]) =>
-    apart(other, key) || (outright && outrightAt.has(other)));
+  const countedBeside = option => places.flatMap(coursesOf).filter(place => !apart(place.key, option.key)).map(place => place.code);
+  const spent = option => choices.length > 0 && examSpent(option.code, countedBeside(option), choices);
+  const rivalOf = option => (graph.one_credit || []).length > 0 ? withoutCredit(option.code, countedBeside(option)) : null;
+  const free = (code, key, outright) => (usedAt[same(code)] || []).filter(([other]) =>
+    !apart(other, key) && !(outright && outrightAt.has(other))).length < timesHeld(code);
   // Each list's count so far, and how many of each limit's courses it has.
   // (Its elective slots fill places from the start.)
   const slotsIn = lists.slotsIn;
   const unitsIn = slots => slots.reduce((sum, e) => sum + slotUnits(e), 0);
   const state = new Map(groups.map(g => [g, { got: g.kind === "units" ? unitsIn(slotsIn.get(g)) : slotsIn.get(g).length,
-                                              units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: new Set() }]));
+                                              units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: [] }]));
   // Is a course one of a limit's? (Merced's PHIL 110A is also COGS 110A, so
   // it can count as that one, and "at most one Philosophy course" leaves it out.)
+  // (And under the code the student has it, where the list names only another:
+  // ENVECON C102 isn't one of "at most two ECON courses", though it is ECON C102.)
+  const asHeld = (limit, code) => limit.most !== undefined && heldAs(code) || code;
   const inLimit = (limit, option) => limit.most !== undefined && option.names ? option.names.every(code => limit.codes.includes(code))
-                                                                              : coursesOf(option).some(c => isOfLimit(limit, c.code));
+                                                                              : coursesOf(option).some(c => isOfLimit(limit, asHeld(limit, c.code)));
   // How much a course adds to a limit: units for "up to 8 units of CS 188",
   // else one course (or the series it stands for).
-  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => c.code).filter(code => isOfLimit(limit, code)))
+  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => asHeld(limit, c.code)).filter(code => isOfLimit(limit, code)))
                                                  : (option.weight || 1);
   // A list is full at its count, or past it while a unit minimum ("six courses,
   // 24 units") isn't met yet, or an "at least" (which slots can't meet).
@@ -454,17 +462,23 @@ function fillGroups(lists, first, kept) {
     if (full(group)) return false;
     const courses = coursesOf(option);
     if (!courses.every(c => lists.planned.has(c.code) && (group.share || free(c.code, c.key, group.outright)))) return false;
-    if (courses.some(c => st.has.has(same(c.code)))) return false;      // (a shared list, too, counts a course once)
+    // (A shared list, too, counts a course once; and no place is filled twice.)
+    if (courses.some(c => st.has.filter(code => code === same(c.code)).length >= timesHeld(c.code))) return false;
+    if (group.kind === "units" ? (counted[group.key] || []).includes(option.code) : counted[option.key]) return false;
     if (option.place && Object.keys(counted).some(key => key.startsWith(option.place + "."))) return false;     // its place is filled
     if (!allowed(group, option)) return false;
+    // ("Two electives, a minimum of 4 units each": a lecture with its lab is one.)
+    if (group.eachUnits && totalUnits(courses.map(c => c.code)) < group.eachUnits) return false;
     const left = courses.filter(spent);
     if (left.length) { left.forEach(c => sameExam.add(c.code)); return false; }
+    const unpaid = courses.filter(rivalOf);
+    if (unpaid.length) { unpaid.forEach(c => noCredit.set(c.code, rivalOf(c))); return false; }
     places.push(option);
     (group.limits || []).forEach((limit, i) => { if (inLimit(limit, option)) st.usedIn[i] += measure(limit, option); });
     st.units += totalUnits(courses.map(c => c.code));
     if (group.outright) outrightAt.add(option.key);
     for (const c of courses) {
-      st.has.add(same(c.code));
+      st.has.push(same(c.code));
       if (!group.share) (usedAt[same(c.code)] = usedAt[same(c.code)] || []).push([c.key, c.code]);
       countedSomewhere.add(c.code);
     }
@@ -528,7 +542,7 @@ function fillGroups(lists, first, kept) {
     state.get(group).units -= unitsIn(slots);
     group.options.filter(option => !waits(option)).forEach(option => take(group, option));
   }
-  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, places: places, usedAt: usedAt };
+  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, noCredit: noCredit, places: places, usedAt: usedAt };
 }
 
 // A list's elective slots: each fills a place until its course is chosen.
@@ -802,9 +816,9 @@ function unitsNotSetHtml(code, key) {
   const parts = key.split(".");
   const asksUnits = parts.some(function (_, i) {
     const above = i > 0 && nodeForKey(parts.slice(0, i).join("."));
-    return above && (above.type === "units" || above.min_units);
+    return above && (above.type === "units" || above.min_units || above.each_units);
   });
-  if (range[0] === range[1] || !asksUnits || !isDone(code) || plannedAs(code) || plan.units[code] !== undefined) return "";
+  if (range[0] === range[1] || !asksUnits || !isDone(code) || plannedAs(code) || codesOf(code).some(c => plan.units[c] !== undefined)) return "";
   return ' <span class="req-elsewhere">counted as ' + range[0] + (range[0] === 1 ? " unit" : " units") +
          ': <button type="button" class="text-button" data-plan-show="' + escapeHtml(code) + '">set your units</button></span>';
 }
@@ -891,6 +905,7 @@ function limitWords(node) {
     return limit.most !== undefined ? "; at most " + amount + " from " + codes
                                     : "; at least " + amount + " from " + codes;
   }).join("") + (node.min_units ? "; at least " + node.min_units + " units in all" : "") +
+    (node.each_units ? "; each course for at least " + node.each_units + " units" : "") +
     (node.items || []).filter(item => item.type === "course" && item.weight > 1)
       .map(item => "; " + item.code + " counts as " + item.weight + " courses").join("");
 }
@@ -942,6 +957,8 @@ function requirementCourse(code) {
             (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "") +
             (failedCourse(other || code) ? ' <span class="flag">failed, take it again</span>' : "");
   }
+  const rival = (activeAllocation || allocateCourses()).noCredit.get(other || code);
+  if (rival) state += ' <span class="req-elsewhere">no credit beside ' + escapeHtml(rival) + "</span>";
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
          escapeHtml(code) + "</button></span> " + state;

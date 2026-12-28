@@ -2449,6 +2449,52 @@ function examUsed(code, counted, choices) {
   });
 }
 
+/*
+  "Students may not receive credit for both CSE 151A and COGS 188": they are two
+  courses, but only one of them earns credit, so only one can count. The rules
+  are in the graph's `one_credit` (build_graph.py):
+    { codes: ["CSE 151A", "COGS 188"] }           whichever counts first
+    { codes: ["BILD 10"], after: ["BILD 1"] }     BILD 10 earns nothing after
+                                                  BILD 1; before it, both count
+    { codes: ["ECE 109"], after: [...], units: 1 }     1 unit then: only a note
+    withoutCredit()   the course among `others` that leaves this one without
+                      credit, or null
+    besidePlan()      the same, among everything done or planned
+*/
+function withoutCredit(code, others) {
+  const own = codesOf(code);
+  for (const rule of graph.one_credit || []) {
+    if (rule.units || !rule.codes.some(c => own.includes(c))) continue;
+    // (After a course: whether or not that one counts for this program.)
+    const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other))
+                             : others.find(other => !own.includes(other) && codesOf(other).some(c => rule.codes.includes(c)));
+    if (rival) return rival;
+  }
+  return null;
+}
+
+function besidePlan(code) {
+  if (!(graph.one_credit || []).length) return null;
+  return withoutCredit(code, Object.keys(nodesById).filter(c => inPlanOrDone(c)));
+}
+
+// Is `code` taken after `other`? (Without quarters for both, nobody can say: no.)
+function comesAfter(code, other) {
+  const at = c => plannedAs(c) ? slotIndex(plan.placed[plannedAs(c)]) : -1;
+  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || isDone(other));
+}
+
+// For a course's panel: "Only one of CSE 151A and COGS 188 earns credit."
+function oneCreditNote(code) {
+  const own = codesOf(code);
+  const listed = (codes, word) => codes.length > 1 ? codes.slice(0, -1).join(", ") + word + codes[codes.length - 1] : codes[0];
+  const lines = (graph.one_credit || []).filter(rule => rule.codes.concat(rule.after || []).some(c => own.includes(c))).map(rule =>
+    !rule.after ? "Only one of " + listed(rule.codes, " and ") + " earns credit."
+                : rule.codes[0] + (rule.units ? " earns only " + rule.units + (rule.units === 1 ? " unit" : " units") : " earns no credit") +
+                  " after " + listed(rule.after, " or ") + ".");
+  return lines.length ? '<p class="note">' + escapeHtml(Array.from(new Set(lines)).join(" ")) + "</p>" : "";
+}
+
 function plannedAgain(code, counted) {
   if (!plan.placed[code] || !hasCredit(code) || taken.has(code) || credit.transfer.includes(code) || passedCourse(code)) return false;
   const byExam = [...(counted.somewhere || [])].filter(c => c !== code && !plan.placed[c] && hasCredit(c));
@@ -3685,6 +3731,8 @@ function combine(entries, graphs) {
     nodes: nodes,
     pools: pools,
     same_as: Object.assign({}, ...graphs.map(g => g.same_as || {})),
+    one_credit: graphs.flatMap(g => g.one_credit || []),
+    repeats: graphs.flatMap(g => g.repeats || []),
     stats: { courses_in_major: nodes.filter(n => n.in_major).length },
   };
 }
@@ -3922,33 +3970,69 @@ let twinOfBase = {};
   requirement that names another, and a list that names two counts it once.
     codesOf("DATA C100") -> ["COMPSCI C100", "DATA C100", "STAT C100"]
   The course's own code is among them, and so is its online twin.
+    countsAs(code)   the name it goes by when courses are counted. All its codes
+                     have one name, except where a student has a course that can
+                     be repeated ("with topic change") under two of them: UCLA's
+                     ENGL M191D and GENDER M191D were two topics, so two courses.
 */
 let codesOfCourse = {};
+let canRepeat = new Set();
 
 function codesOf(code) {
-  return codesOfCourse[code] || [code];
+  if (codesOfCourse[code]) return codesOfCourse[code];
+  // (An online course the map doesn't have: ECONW 1 beside its ECON 1.)
+  const base = onlineBase(code);
+  return base ? codesOf(base).concat(code) : [code];
+}
+
+function countsAs(code) {
+  const codes = codesOf(code);
+  if (codes.length > 1 && canRepeat.has(code)) {
+    const has = c => Boolean(taken.has(c) || credit.transfer.includes(c) || plan.placed[c]);
+    if (has(code) && codes.filter(has).length > 1) return code;
+  }
+  return codes[0];
+}
+
+// The code under which a student has this course: of an attempt that failed and
+// one that didn't, the one that didn't.
+function placedAs(code, has) {
+  const codes = [code].concat(codesOf(code));
+  return codes.find(c => has(c) && !failedCourse(c)) || codes.find(has) || null;
 }
 
 // The other code a student has this course under, taken or planned; null if
 // it's there under this one, or not at all.
 function heldAs(code) {
-  const has = c => Boolean(taken.has(c) || hasCredit(c) || plan.placed[c]);
-  return has(code) ? null : codesOf(code).find(has) || null;
+  const as = placedAs(code, c => Boolean(taken.has(c) || hasCredit(c) || plan.placed[c]));
+  return as === code ? null : as;
+}
+
+// The other code this planned course is planned under too, for the later of the
+// two (an old plan or a link can have both): it counts once. Null if there's none.
+function plannedTwice(code) {
+  if (!plan.placed[code] || canRepeat.has(code) || failedCourse(code)) return null;
+  const at = c => slotIndex(plan.placed[c]);
+  return codesOf(code).find(c => c !== code && plan.placed[c] && !failedCourse(c) &&
+                                 (at(c) < at(code) || (at(c) === at(code) && c < code))) || null;
 }
 
 // The code this course has in the plan: this one or another of its codes; null
 // if it isn't planned.
 function plannedAs(code) {
-  return plan.placed[code] ? code : codesOf(code).find(c => plan.placed[c]) || null;
+  return placedAs(code, c => Boolean(plan.placed[c]));
 }
 
 // "Same course as DATA C100 and STAT C100", for a course's panel. (Its online
 // twin has its own line on the map.)
 function otherCodesNote(code) {
-  const others = codesOf(code).filter(c => c !== code && c !== onlineTwin(code) && c !== onlineBase(code));
+  // (Nor the same code with other zeros, CHEM 01HLA.)
+  const plain = c => c.replace(/ 0+/, " ");
+  const others = codesOf(code).filter(c => c !== code && plain(c) !== plain(code) && c !== onlineTwin(code) && c !== onlineBase(code));
   if (!others.length) return "";
   const names = others.length > 1 ? others.slice(0, -1).join(", ") + " and " + others[others.length - 1] : others[0];
-  return '<p class="note">Same course as ' + escapeHtml(names) + ". It counts once, whichever code you took it under.</p>";
+  return '<p class="note">Same course as ' + escapeHtml(names) + ". It counts once, whichever code you took it under" +
+         (canRepeat.has(code) ? ", unless you took it again with another topic" : "") + ".</p>";
 }
 
 // (The codes joined so far are one array, shared by all of them.)
@@ -3973,6 +4057,7 @@ function onlineTwin(code) {
 function findTwins() {
   twinOfBase = {};
   codesOfCourse = {};
+  canRepeat = new Set((graph.repeats || []).concat(graph.nodes.filter(n => n.repeats).map(n => n.id)));
   for (const code of Object.keys(nodesById)) {
     const base = onlineBase(code);
     if (base) {
@@ -5447,7 +5532,7 @@ function showCourse(course) {
   if (course.units) facts.push(escapeHtml(course.units) + (String(course.units) === "1" ? " unit" : " units"));
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
   if (facts.length) html += '<p class="facts">' + facts.join(", ") + "</p>";
-  html += otherCodesNote(course.id);
+  html += otherCodesNote(course.id) + oneCreditNote(course.id);
   if (isRetired(course.id)) html += retiredNote(course.id);
 
   if (fromCredit) {
@@ -6277,8 +6362,8 @@ function unitRange(code) {
 // even if the catalog has changed them since.
 function unitsOf(code) {
   const range = unitRange(code);
-  // (Planned under another of its codes: the units chosen there.)
-  const planned = plannedAs(code) || code;
+  // (Planned, or marked as taken, under another of its codes: the units chosen there.)
+  const planned = (plan.placed[code] ? code : plannedAs(code)) || [code].concat(codesOf(code)).find(c => plan.units[c] !== undefined) || code;
   const chosen = plan.units[planned];
   if (plan.grades[planned] && chosen !== undefined) return chosen;
   if (chosen >= range[0] && chosen <= range[1]) return chosen;
@@ -6733,10 +6818,13 @@ function allocateWith(first) {
   Object.defineProperty(counted, "sameExam", { value: sameExam });   // left out: another course of its AP exam counts
   const toTake = new Set();
   Object.defineProperty(counted, "toTake", { value: toTake });       // of those, the ones their program counts nowhere
+  const noCredit = new Map();
+  Object.defineProperty(counted, "noCredit", { value: noCredit });   // left out: earns no credit beside this other course
   for (const sections of Object.values(sectionsByProgram)) {
     const result = countProgram(sections, first);
     Object.assign(counted, result.counted);
     result.somewhere.forEach(code => somewhere.add(code));
+    result.noCredit.forEach((other, code) => { if (!result.somewhere.has(code)) noCredit.set(code, other); });
     result.sameExam.forEach(code => {
       sameExam.add(code);
       if (!result.somewhere.has(code) && !plannedAs(code)) toTake.add(code);
@@ -6775,7 +6863,7 @@ function countProgram(sections, first) {
   // (Worked out once: the lists below are filled many times.)
   const codes = lists.groups.flatMap(g => g.options).flatMap(o => [o].concat(o.with || [])).map(o => o.code);
   lists.planned = new Set(codes.filter(countsInPlan));
-  lists.sameAs = new Map(codes.map(code => [code, codesOf(code)[0]]));
+  lists.sameAs = new Map(codes.map(code => [code, countsAs(code)]));
   lists.slotsIn = new Map(lists.groups.map(g => [g, slotsOf(g.key)]));
   // (Only what's done or planned matters from here on: a list can name 300 courses.)
   for (const group of lists.groups) {
@@ -7040,6 +7128,7 @@ function fillGroups(lists, first, kept) {
   const countedSomewhere = new Set();
   const choices = examChoices();
   const sameExam = new Set();
+  const noCredit = new Map();
   const usedAt = {};      // course -> the places it already counts, [key, code]
   const same = code => lists.sameAs.get(code);     // (all codes of a course are one course)
   // Two places in different options of one "one of" choice can share a
@@ -7054,8 +7143,9 @@ function fillGroups(lists, first, kept) {
   const outrightAt = new Set();
   const places = [];      // everything counted, in order
   const coursesOf = option => [option].concat(option.with || []);      // (a pair: both)
-  const spent = option => choices.length > 0 &&
-    examSpent(option.code, places.flatMap(coursesOf).filter(place => !apart(place.key, option.key)).map(place => place.code), choices);
+  const countedBeside = option => places.flatMap(coursesOf).filter(place => !apart(place.key, option.key)).map(place => place.code);
+  const spent = option => choices.length > 0 && examSpent(option.code, countedBeside(option), choices);
+  const rivalOf = option => (graph.one_credit || []).length > 0 ? withoutCredit(option.code, countedBeside(option)) : null;
   const free = (code, key, outright) => (usedAt[same(code)] || []).every(([other]) =>
     apart(other, key) || (outright && outrightAt.has(other)));
   // Each list's count so far, and how many of each limit's courses it has.
@@ -7066,11 +7156,14 @@ function fillGroups(lists, first, kept) {
                                               units: unitsIn(slotsIn.get(g)), usedIn: (g.limits || []).map(() => 0), has: new Set() }]));
   // Is a course one of a limit's? (Merced's PHIL 110A is also COGS 110A, so
   // it can count as that one, and "at most one Philosophy course" leaves it out.)
+  // (And under the code the student has it, where the list names only another:
+  // ENVECON C102 isn't one of "at most two ECON courses", though it is ECON C102.)
+  const asHeld = (limit, code) => limit.most !== undefined && heldAs(code) || code;
   const inLimit = (limit, option) => limit.most !== undefined && option.names ? option.names.every(code => limit.codes.includes(code))
-                                                                              : coursesOf(option).some(c => isOfLimit(limit, c.code));
+                                                                              : coursesOf(option).some(c => isOfLimit(limit, asHeld(limit, c.code)));
   // How much a course adds to a limit: units for "up to 8 units of CS 188",
   // else one course (or the series it stands for).
-  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => c.code).filter(code => isOfLimit(limit, code)))
+  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => asHeld(limit, c.code)).filter(code => isOfLimit(limit, code)))
                                                  : (option.weight || 1);
   // A list is full at its count, or past it while a unit minimum ("six courses,
   // 24 units") isn't met yet, or an "at least" (which slots can't meet).
@@ -7104,6 +7197,8 @@ function fillGroups(lists, first, kept) {
     if (!allowed(group, option)) return false;
     const left = courses.filter(spent);
     if (left.length) { left.forEach(c => sameExam.add(c.code)); return false; }
+    const unpaid = courses.filter(rivalOf);
+    if (unpaid.length) { unpaid.forEach(c => noCredit.set(c.code, rivalOf(c))); return false; }
     places.push(option);
     (group.limits || []).forEach((limit, i) => { if (inLimit(limit, option)) st.usedIn[i] += measure(limit, option); });
     st.units += totalUnits(courses.map(c => c.code));
@@ -7173,7 +7268,7 @@ function fillGroups(lists, first, kept) {
     state.get(group).units -= unitsIn(slots);
     group.options.filter(option => !waits(option)).forEach(option => take(group, option));
   }
-  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, places: places, usedAt: usedAt };
+  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, noCredit: noCredit, places: places, usedAt: usedAt };
 }
 
 // A list's elective slots: each fills a place until its course is chosen.
@@ -7449,7 +7544,7 @@ function unitsNotSetHtml(code, key) {
     const above = i > 0 && nodeForKey(parts.slice(0, i).join("."));
     return above && (above.type === "units" || above.min_units);
   });
-  if (range[0] === range[1] || !asksUnits || !isDone(code) || plannedAs(code) || plan.units[code] !== undefined) return "";
+  if (range[0] === range[1] || !asksUnits || !isDone(code) || plannedAs(code) || codesOf(code).some(c => plan.units[c] !== undefined)) return "";
   return ' <span class="req-elsewhere">counted as ' + range[0] + (range[0] === 1 ? " unit" : " units") +
          ': <button type="button" class="text-button" data-plan-show="' + escapeHtml(code) + '">set your units</button></span>';
 }
@@ -7587,6 +7682,8 @@ function requirementCourse(code) {
             (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "") +
             (failedCourse(other || code) ? ' <span class="flag">failed, take it again</span>' : "");
   }
+  const rival = (activeAllocation || allocateCourses()).noCredit.get(other || code);
+  if (rival) state += ' <span class="req-elsewhere">no credit beside ' + escapeHtml(rival) + "</span>";
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
          escapeHtml(code) + "</button></span> " + state;
@@ -8185,7 +8282,8 @@ function chipHtml(code) {
   const problems = missingPrereqs(code);
   const failed = failedCourse(code);
   const classes = ["chip"];
-  if (problems.length || failed) classes.push("warn");
+  const twice = plannedTwice(code);
+  if (problems.length || failed || twice) classes.push("warn");
   if (code === planSelected) classes.push("selected");
   // A place held for the course that replaces a retired one (planSubstitutes).
   const substitute = isSubstitute(code);
@@ -8195,6 +8293,7 @@ function chipHtml(code) {
   if (assumed) classes.push("assumed");
   const hover = substitute ? "Not in the current catalog: this place is for the course your department names instead"
               : failed ? "Failed: it doesn't count, so plan it again"
+              : twice ? "The same course as " + twice + ", so it counts once"
               : problems.length ? "Needs first: " + problems.join("; ")
               : assumed ? "When it's offered isn't listed; assumed " + REGULAR_TERMS.join(" and ").replace(/ and (?=.* and )/g, ", ")
               : plan.grades[code] ? "" : "Usually offered: " + courseInfo(code).offered.join(", ");
@@ -8202,7 +8301,8 @@ function chipHtml(code) {
   const needs = problems.length && !substitute
     ? '<span class="chip-needs">needs ' + escapeHtml(problems[0].replace(/ \((planned for|not in your plan)[^)]*\)$/, "")) +
       (problems.length > 1 ? " and " + (problems.length - 1) + " more" : "") + "</span>"
-    : failed ? '<span class="chip-needs">failed, take it again</span>' : "";
+    : failed ? '<span class="chip-needs">failed, take it again</span>'
+    : twice ? '<span class="chip-needs">same as ' + escapeHtml(twice) + "</span>" : "";
   return '<button type="button" class="' + classes.join(" ") + '" draggable="true" data-plan-show="' + escapeHtml(code) +
          '" data-plan-drag="' + escapeHtml(code) + '"' + (hover ? ' title="' + escapeHtml(hover) + '"' : "") + ">" +
          '<span class="chip-code">' + (problems.length && !substitute ? "! " : "") + escapeHtml(code) +
@@ -8252,7 +8352,7 @@ function showPlanCourse(code) {
   } else {
     html += '<p class="facts">' + unitsOf(code) + " units</p>";
   }
-  html += otherCodesNote(code);
+  html += otherCodesNote(code) + oneCreditNote(code);
   if (isRetired(code)) {
     html += retiredNote(code);
   } else if (cannotTakeNow(code)) {
@@ -8277,6 +8377,10 @@ function showPlanCourse(code) {
   if (failedCourse(code)) html += failedNote(code);      // grades.js
   if (plan.placed[code]) {
     html += "<p>Planned for <strong>" + escapeHtml(slotName(plan.placed[code])) + "</strong>.</p>";
+    if (plannedTwice(code)) {
+      html += '<div class="flag"><p>This is the same course as ' + escapeHtml(plannedTwice(code)) +
+              ", which is in your plan too. It counts once, so remove one of them.</p></div>";
+    }
     const problems = missingPrereqs(code);
     if (problems.length) {
       html += '<h3><span class="needs-key">Needs first</span></h3><ul>' +
@@ -8672,7 +8776,7 @@ function addCourse(code) {
     return;
   }
   const as = plannedAs(code);
-  if (as && as !== code && !failedCourse(as)) {
+  if (as && as !== code && !failedCourse(as) && !canRepeat.has(code)) {
     say(code + " is the same course as " + as + ", which is in your plan.");
     showPlanCourse(as);
     return;
@@ -8939,7 +9043,7 @@ function fillPlan(quiet) {
           .map(pair => pair[0]);
         for (const code of ordered) {
           if (countedHere(limit) >= limit.least) break;
-          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active" || besidePlan(code)) continue;
           // (A course whose "one of" item is met already, by a cross-listed
           // twin, adds nothing: ENSC 103 planned, ENTX 103 is left.)
           const twinPlanned = node.items.some(item => item.type === "choose" && item.count === 1 &&
@@ -9205,16 +9309,17 @@ function giveMissingUnits(node, key) {
   const places = inUnits ? [] : filledPlaces(node, key, counted);
   if (!inUnits && places.length < node.count) return;
   const codes = inUnits ? counted[key] || [] : places.flatMap(place => place.codes);
-  const spare = code => plan.auto[code] && plan.placed[code] && !plan.grades[code] ? unitRange(code)[1] - unitsOf(code) : 0;
+  const spare = code => plan.auto[plannedAs(code)] && !plan.grades[plannedAs(code)] ? unitRange(code)[1] - unitsOf(code) : 0;
   let missing = inUnits ? node.units - progressWith(node, key, counted).have : node.min_units - totalUnits(codes);
   if (missing <= 0 || codes.reduce((sum, code) => sum + spare(code), 0) < missing) return;
   for (const code of codes) {
     const more = Math.min(missing, spare(code));
     if (more <= 0) continue;
-    plan.units[code] = unitsOf(code) + more;
+    const as = plannedAs(code);
+    plan.units[as] = unitsOf(code) + more;
     missing -= more;
     // (With more units its quarter can go over the limit: then it goes to the first one with room.)
-    if (quarterUnits(plan.placed[code]) > plan.cap && placeCourse(code)) plan.auto[code] = true;
+    if (quarterUnits(plan.placed[as]) > plan.cap && placeCourse(as)) plan.auto[as] = true;
   }
 }
 
@@ -9237,7 +9342,14 @@ function oneOfCourses(node) {
 
 function pickCourses(node, key, there) {
   // Each course is an option; so is each course of a "one of" inside the
-  // list; a group ("all of") is one option, taken whole.
+  // list; a group ("all of") is one option, taken whole. (With "MATH 100A, 100B
+  // and one more" the one more isn't 100A or 100B again, though its list has them.)
+  const oneMore = function (oneOf, group) {
+    const named = group.items.filter(c => c.type === "course").map(c => c.code);
+    const others = oneOf.items.filter(c => !named.includes(c.code) && nodesById[c.code] && nodesById[c.code].status === "active" &&
+                                           !(besidePlan(c.code) && !there(c.code)));
+    return (others.length ? others : oneOf.items).map(c => c.code);
+  };
   const options = node.items.flatMap(function (item) {
     if (item.type === "course") return item.code ? [[item.code]] : [];
     if (item.type === "choose") return item.items.flatMap(function (c) {
@@ -9246,10 +9358,15 @@ function pickCourses(node, key, there) {
       if (c.type === "all" && c.items.every(d => d.type === "course" && d.code)) return [c.items.map(d => d.code)];
       return [];
     });
-    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? c.items[0].code : c.code)];
+    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? oneMore(c, item)[0] : c.code)];
     return [];
   });
-  const usable = options.filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active"));
+  // Last of all, such a group with a second "one more": the first can be missing in
+  // another list too. (Mathematics B.S. asks for one with MATH 140A-B and for one with
+  // 100A-B, so MATH 100C alone completes neither while the other has 100B.)
+  const withTwo = node.items.filter(item => item.type === "all" && item.items.some(c => oneOfCourses(c) && oneMore(c, item).length > 1))
+    .map(item => item.items.flatMap(c => oneOfCourses(c) ? oneMore(c, item).slice(0, 2) : [c.code]));
+  const usable = options.concat(withTwo).filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active"));
   const regular = option => option.every(code => {
     const quarters = (nodesById[code] || {}).offered || [];
     return !quarters.length || quarters.some(q => q !== "Summer");
@@ -9260,7 +9377,7 @@ function pickCourses(node, key, there) {
     return n + 1;
   }, 0);
   const ranked = usable.slice().sort((a, b) =>
-    (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+    (withTwo.includes(a) - withTwo.includes(b)) || (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
   // How many courses count inside this list. ("Choose three, at least 12
   // units": the first course doesn't raise the count of places filled, but
   // it does count here.)
@@ -9273,7 +9390,7 @@ function pickCourses(node, key, there) {
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
-    if (option.every(there)) continue;
+    if (option.every(there) || option.some(code => !there(code) && besidePlan(code))) continue;
     const countedBefore = node.min_units ? countedHere() : 0;
     const added = prerequisiteOrder(option.filter(code => !there(code))).filter(code => placeCourse(code));
     added.forEach(code => { plan.auto[code] = true; });
@@ -9673,6 +9790,12 @@ function moveSelected(step) {
 
 function moveTo(id, slotId) {
   const elective = (plan.electives || []).find(e => e.id === id);
+  // (Dropped under another code than the one in the plan: that one moves.)
+  const as = elective ? null : plannedAs(id);
+  if (as && as !== id && !failedCourse(as) && !canRepeat.has(id)) {
+    say(id + " is the same course as " + as + ", which is in your plan: " + as + " moves.");
+    id = as;
+  }
   if (elective) elective.slot = slotId;
   else {
     plan.placed[id] = slotId;
@@ -10133,7 +10256,14 @@ function failingGrade(code) {
 function failedNote(code) {
   return '<div class="flag"><p><strong>Failed (' + escapeHtml(plan.grades[code]) + ").</strong> It doesn't count toward your requirements, " +
          "and the courses that need it are marked !. The plan holds one attempt of each course: to plan the next one, set the grade " +
-         "below to “no grade yet” and move the course to the term you'll take it again. (This grade then leaves the GPA shown here.)</p></div>";
+         "below to “no grade yet” and move the course to the term you'll take it again. (This grade then leaves the GPA shown here.)" +
+         otherAttempt(code) + "</p></div>";
+}
+
+// A course with a second code can have its next attempt under that one.
+function otherAttempt(code) {
+  const other = codesOf(code).find(c => c !== code && nodesById[c] && !isRetired(c));
+  return other ? " Or plan it under its other code, " + escapeHtml(other) + "." : "";
 }
 
 /*
@@ -10150,6 +10280,7 @@ function gpaOf(untilSlotIndex) {
     const grade = plan.grades[code];
     if (!(grade in GRADE_POINTS)) continue;
     if (plan.placed[code] && atCollege(plan.placed[code])) continue;
+    if (repeatedLater(code, untilSlotIndex)) continue;
     if (untilSlotIndex !== undefined) {
       const slot = plan.placed[code];
       if (slot && slotIndex(slot) > untilSlotIndex) continue;
@@ -10159,6 +10290,14 @@ function gpaOf(untilSlotIndex) {
     points += GRADE_POINTS[grade] * u;
   }
   return { gpa: units ? points / units : null, units: units, points: points };
+}
+
+// Was this course taken again, for a letter grade, under another of its codes?
+// (The plan has one attempt for each code. Then only the later one counts.)
+function repeatedLater(code, untilSlotIndex) {
+  const at = c => plan.placed[c] ? slotIndex(plan.placed[c]) : -1;
+  return !canRepeat.has(code) && codesOf(code).some(c => c !== code && plan.grades[c] in GRADE_POINTS && at(c) > at(code) &&
+    (untilSlotIndex === undefined || at(c) <= untilSlotIndex));
 }
 
 function formatGpa(gpa) {
@@ -11196,8 +11335,9 @@ function drawTransfer() {
   const short = campusName();
   const college = plan.college || "";
   const courses = transferCourses();
-  const done = courses.filter(c => isDone(c)).length;
-  const atCollegeCount = courses.filter(c => plannedAs(c) && atCollege(plan.placed[plannedAs(c)])).length;
+  const once = courses.filter((c, i) => courses.findIndex(other => codesOf(other).includes(c)) === i);     // (a course under two codes)
+  const done = once.filter(c => isDone(c)).length;
+  const atCollegeCount = once.filter(c => plannedAs(c) && atCollege(plan.placed[plannedAs(c)])).length;
 
   let html = '<div class="transfer-page">';
   html += "<h2>Transferring to " + escapeHtml(short) + "</h2>";
@@ -11225,7 +11365,7 @@ function drawTransfer() {
   if (!courses.length) {
     html += "<p>This program lists no lower-division courses.</p>";
   } else {
-    html += "<p>" + courses.length + " courses" + (done ? "; " + done + " done" : "") +
+    html += "<p>" + once.length + " courses" + (done ? "; " + done + " done" : "") +
             (atCollegeCount ? "; " + atCollegeCount + " planned at " + escapeHtml(college) : "") + ". " +
             'Look up each one\'s match in your college\'s agreement on ' +
             '<a href="https://assist.org/" target="_blank" rel="noopener">ASSIST.org</a>. Take any without a match at ' +
@@ -11243,8 +11383,9 @@ function drawTransfer() {
         if (college && state.kind !== "college") {
           actions += ' <button type="button" class="text-button" data-transfer-plan="' + escapeHtml(code) + '">plan at college</button>';
         }
-      } else if (creditFor(code) && credit.transfer.includes(code)) {
-        actions += '<button type="button" class="text-button" data-transfer-untake="' + escapeHtml(code) + '">undo</button>';
+      } else if (codesOf(code).some(c => credit.transfer.includes(c))) {
+        const as = codesOf(code).find(c => credit.transfer.includes(c));
+        actions += '<button type="button" class="text-button" data-transfer-untake="' + escapeHtml(as) + '">undo</button>';
       }
       html += '<tr class="state-' + state.kind + '"><th scope="row"><span class="transfer-code">' + escapeHtml(code) + "</span> " +
               '<span class="transfer-title">' + escapeHtml(node.title || "") + "</span>" + choice + outside + "</th>" +
@@ -12034,8 +12175,8 @@ function unitTotals() {
   const counted = new Set();
   for (const code of Object.keys(plan.placed)) {
     if (failedCourse(code)) continue;      // (no units for a failed course)
-    if (codesOf(code).some(c => counted.has(c))) continue;     // (nor for the same course again)
-    counted.add(code);
+    if (counted.has(countsAs(code))) continue;     // (nor for the same course again)
+    counted.add(countsAs(code));
     const units = unitsOf(code);
     planned += units;
     if (isUpperDivision(code)) upper += units;

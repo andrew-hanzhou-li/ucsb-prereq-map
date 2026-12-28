@@ -18,7 +18,7 @@ function addCourse(code) {
     return;
   }
   const as = plannedAs(code);
-  if (as && as !== code && !failedCourse(as)) {
+  if (as && as !== code && !failedCourse(as) && !canRepeat.has(code)) {
     say(code + " is the same course as " + as + ", which is in your plan.");
     showPlanCourse(as);
     return;
@@ -285,7 +285,8 @@ function fillPlan(quiet) {
           .map(pair => pair[0]);
         for (const code of ordered) {
           if (countedHere(limit) >= limit.least) break;
-          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active") continue;
+          if (inPlanOrDone(code) || !nodesById[code] || nodesById[code].status !== "active" || besidePlan(code)) continue;
+          if (unitsOf(code) < (node.each_units || 0)) continue;
           // (A course whose "one of" item is met already, by a cross-listed
           // twin, adds nothing: ENSC 103 planned, ENTX 103 is left.)
           const twinPlanned = node.items.some(item => item.type === "choose" && item.count === 1 &&
@@ -551,16 +552,17 @@ function giveMissingUnits(node, key) {
   const places = inUnits ? [] : filledPlaces(node, key, counted);
   if (!inUnits && places.length < node.count) return;
   const codes = inUnits ? counted[key] || [] : places.flatMap(place => place.codes);
-  const spare = code => plan.auto[code] && plan.placed[code] && !plan.grades[code] ? unitRange(code)[1] - unitsOf(code) : 0;
+  const spare = code => plan.auto[plannedAs(code)] && !plan.grades[plannedAs(code)] ? unitRange(code)[1] - unitsOf(code) : 0;
   let missing = inUnits ? node.units - progressWith(node, key, counted).have : node.min_units - totalUnits(codes);
   if (missing <= 0 || codes.reduce((sum, code) => sum + spare(code), 0) < missing) return;
   for (const code of codes) {
     const more = Math.min(missing, spare(code));
     if (more <= 0) continue;
-    plan.units[code] = unitsOf(code) + more;
+    const as = plannedAs(code);
+    plan.units[as] = unitsOf(code) + more;
     missing -= more;
     // (With more units its quarter can go over the limit: then it goes to the first one with room.)
-    if (quarterUnits(plan.placed[code]) > plan.cap && placeCourse(code)) plan.auto[code] = true;
+    if (quarterUnits(plan.placed[as]) > plan.cap && placeCourse(as)) plan.auto[as] = true;
   }
 }
 
@@ -583,7 +585,14 @@ function oneOfCourses(node) {
 
 function pickCourses(node, key, there) {
   // Each course is an option; so is each course of a "one of" inside the
-  // list; a group ("all of") is one option, taken whole.
+  // list; a group ("all of") is one option, taken whole. (With "MATH 100A, 100B
+  // and one more" the one more isn't 100A or 100B again, though its list has them.)
+  const oneMore = function (oneOf, group) {
+    const named = group.items.filter(c => c.type === "course").map(c => c.code);
+    const others = oneOf.items.filter(c => !named.includes(c.code) && nodesById[c.code] && nodesById[c.code].status === "active" &&
+                                           !(besidePlan(c.code) && !there(c.code)));
+    return (others.length ? others : oneOf.items).map(c => c.code);
+  };
   const options = node.items.flatMap(function (item) {
     if (item.type === "course") return item.code ? [[item.code]] : [];
     if (item.type === "choose") return item.items.flatMap(function (c) {
@@ -592,10 +601,20 @@ function pickCourses(node, key, there) {
       if (c.type === "all" && c.items.every(d => d.type === "course" && d.code)) return [c.items.map(d => d.code)];
       return [];
     });
-    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? c.items[0].code : c.code)];
+    if (item.type === "all") return [item.items.map(c => oneOfCourses(c) ? oneMore(c, item)[0] : c.code)];
     return [];
   });
-  const usable = options.filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active"));
+  // Last of all, such a group with a second "one more": the first can be missing in
+  // another list too. (Mathematics B.S. asks for one with MATH 140A-B and for one with
+  // 100A-B, so MATH 100C alone completes neither while the other has 100B.)
+  const withTwo = node.items.filter(item => item.type === "all" && item.items.some(c => oneOfCourses(c) && oneMore(c, item).length > 1))
+    .map(item => item.items.flatMap(c => oneOfCourses(c) ? oneMore(c, item).slice(0, 2) : [c.code]));
+  // ("A minimum of 4 units each": a research course of 1 to 4 units is planned for 4,
+  // if the list has nothing else.)
+  const each = node.each_units || 0;
+  const most = option => option.reduce((sum, code) => sum + unitRange(code)[1], 0);
+  const small = option => totalUnits(option) < each;
+  const usable = options.concat(withTwo).filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active") && most(option) >= each);
   const regular = option => option.every(code => {
     const quarters = (nodesById[code] || {}).offered || [];
     return !quarters.length || quarters.some(q => q !== "Summer");
@@ -606,7 +625,7 @@ function pickCourses(node, key, there) {
     return n + 1;
   }, 0);
   const ranked = usable.slice().sort((a, b) =>
-    (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (missing(a) - missing(b)));
+    (withTwo.includes(a) - withTwo.includes(b)) || (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (small(a) - small(b)) || (missing(a) - missing(b)));
   // How many courses count inside this list. ("Choose three, at least 12
   // units": the first course doesn't raise the count of places filled, but
   // it does count here.)
@@ -619,9 +638,12 @@ function pickCourses(node, key, there) {
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
-    if (option.every(there)) continue;
+    if (option.every(there) || option.some(code => !there(code) && besidePlan(code))) continue;
     const countedBefore = node.min_units ? countedHere() : 0;
+    const forUnits = option.length === 1 && small(option) && !there(option[0]) ? option[0] : null;
+    if (forUnits) plan.units[forUnits] = each;
     const added = prerequisiteOrder(option.filter(code => !there(code))).filter(code => placeCourse(code));
+    if (forUnits && !added.length) delete plan.units[forUnits];
     added.forEach(code => { plan.auto[code] = true; });
     placed += added.length;
     // A variable-unit course in a list of units ("3 units of internship")
@@ -1019,6 +1041,12 @@ function moveSelected(step) {
 
 function moveTo(id, slotId) {
   const elective = (plan.electives || []).find(e => e.id === id);
+  // (Dropped under another code than the one in the plan: that one moves.)
+  const as = elective ? null : plannedAs(id);
+  if (as && as !== id && !failedCourse(as) && !canRepeat.has(id)) {
+    say(id + " is the same course as " + as + ", which is in your plan: " + as + " moves.");
+    id = as;
+  }
   if (elective) elective.slot = slotId;
   else {
     plan.placed[id] = slotId;
