@@ -71,6 +71,16 @@ ALLOWED = [
     ("environmental-science-bs", "Earth and Environmental Science Minor", "The Major", ["EPS SCI 188SA", "EPS SCI 188SC"]),
     # (Two of the four electives must be Spanish 160 topics; more may be.)
     ("spanish-and-linguistics-ba", "Other upper-division Spanish electives", None, ["SPAN 160"]),
+    # Independent study and research courses the catalog lets count (up to a limit).
+    ("ancient-near-east-and-egyptology-ba", "Required Elective Courses", "The Major", ["AN N EA 197", "AN N EA 199"]),
+    ("arabic-ba", "Electives", "The Major", ["ARABIC 197", "ARABIC 199"]),
+    ("arabic-ba", "Arabic or Islamic Studies", "The Major", ["ARABIC 197", "ARABIC 199"]),
+    ("iranian-studies-ba", "Electives", "The Major", ["IRANIAN 197", "IRANIAN 199"]),
+    ("jewish-studies-ba", "Electives", "The Major", ["JEWISH 197", "JEWISH 199"]),
+    ("biology-bs", "Systems", "The Major", ["EE BIOL 198A", "EE BIOL 198D", "EE BIOL 199"]),
+    ("biology-bs", "Evolution and Genetics", "The Major", ["EE BIOL 198A", "EE BIOL 199"]),
+    ("european-languages-and-transcultural-studies-ba", "Electives", "The Major", ["ELTS 195"]),
+    ("european-languages-and-transcultural-studies-with-german-ba", "Additional Electives", "The Major", ["ELTS 195"]),
 ]
 
 
@@ -131,6 +141,13 @@ LIMITS = [
     ("biology-bs", "Evolution and Genetics", "The Major", {"most": 1}, ["EE BIOL 120", "EE BIOL 185"]),
     ("biology-bs", "Information Flow", "The Major", {"most": 1}, ["PHYSCI 166", "EE BIOL 170"]),
     ("biology-bs", "Systems", "The Major", {"most": 1}, ["PHYSCI 166", "EE BIOL 170"]),
+    ("ancient-near-east-and-egyptology-ba", "Required Elective Courses", "The Major", {"most": 8, "units": True}, ["AN N EA 197", "AN N EA 199"]),
+    ("arabic-ba", "Electives", "The Major", {"most": 2}, ["ARABIC 197", "ARABIC 199"]),
+    ("iranian-studies-ba", "Electives", "The Major", {"most": 2}, ["IRANIAN 197", "IRANIAN 199"]),
+    ("jewish-studies-ba", "Electives", "The Major", {"most": 2}, ["JEWISH 197", "JEWISH 199"]),
+    ("biology-bs", "Systems", "The Major", {"most": 8, "units": True}, ["EE BIOL 198A", "EE BIOL 198D"]),
+    ("biology-bs", "Systems", "The Major", {"most": 4, "units": True}, ["EE BIOL 199"]),
+    ("european-languages-and-transcultural-studies-with-italian-ba", "Additional Electives", "The Major", {"most": 4, "units": True}, ["ELTS 195"]),
     # (The limit the list had already stays beside the new one.)
     ("spanish-and-portuguese-ba", "Upper-Division Elective Courses", "The Major", {"least": 2}, ["SPAN 100A"]),
 ]

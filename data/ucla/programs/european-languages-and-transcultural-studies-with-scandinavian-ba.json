@@ -1696,11 +1696,25 @@
           "type": "course",
           "code": "ELTS 191",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ELTS 195",
+          "status": "active"
          }
         ],
         "count": 2,
         "label": "Additional Electives",
-        "notes": "Select two courses from:"
+        "notes": "Select two courses from: Students may apply no more than 4 units of European Languages and Transcultural Studies 195, 197, and 199 as a substitution for one elective course. (The current catalog has no ELTS 197 or 199.)",
+        "limits": [
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "ELTS 195"
+          ]
+         }
+        ]
        }
       ],
       "label": "Electives"
@@ -1725,6 +1739,7 @@
  ],
  "narrative": [],
  "overrides_applied": [
-  "The catalog lists 'European Languages and Transcultural Studies 191' under Additional Electives, as a group with no course record, so the converter lost it."
+  "The catalog lists 'European Languages and Transcultural Studies 191' under Additional Electives, as a group with no course record, so the converter lost it.",
+  "'Students may apply no more than 4 units of European Languages and Transcultural Studies 195, 197, and 199 as a substitution for one elective course.' ELTS 195 (4 units) is the only one of the three in the course list."
  ]
 }

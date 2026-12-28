@@ -306,11 +306,30 @@
         "type": "course",
         "code": "ISLM ST C151",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARABIC 197",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARABIC 199",
+        "status": "active"
        }
       ],
       "count": 2,
       "label": "Arabic or Islamic Studies",
-      "notes": "Complete two upper-division courses from the Arabic subject area or Islamic studies subject area. Each course must be a minimum of 4 units."
+      "notes": "Complete two upper-division courses from the Arabic subject area or Islamic studies subject area. Each course must be a minimum of 4 units. No more than two upper-division 4-unit independent study or directed research courses (Arabic 197, 199) may be applied toward the major.",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "ARABIC 197",
+         "ARABIC 199"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",
@@ -569,16 +588,39 @@
         "type": "course",
         "code": "POL SCI 165",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARABIC 197",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ARABIC 199",
+        "status": "active"
        }
       ],
       "count": 6,
       "label": "Electives",
-      "notes": "Select six courses from:"
+      "notes": "Select six courses from: No more than two upper-division 4-unit independent study or directed research courses (Arabic 197, 199) may be applied toward the major.",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "ARABIC 197",
+         "ARABIC 199"
+        ]
+       }
+      ]
      }
     ],
     "label": "The Major"
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'No more than two upper-division 4-unit independent study or directed research courses (197, 199) may be applied toward the major.' Both lists take Arabic upper-division courses.",
+  "'No more than two upper-division 4-unit independent study or directed research courses (197, 199) may be applied toward the major.' Both lists take Arabic upper-division courses."
+ ]
 }
