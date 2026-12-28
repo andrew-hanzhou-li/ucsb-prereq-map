@@ -342,7 +342,10 @@ function fillPlan(quiet) {
       const set = sets.find(s => s.open && s.node === node);
       const picked = set ? set.options.indexOf(choices.get(set)) : 0;
       const order = node.items.map((item, j) => j).sort((a, b) => (b === picked) - (a === picked));
-      for (const j of order) {
+      // (Of whole tracks, only the chosen ones at first, also when one ends a course
+      // short: Davis's Sustainable Agriculture had places in all three of its tracks.)
+      const tracks = node.type === "choose" && node.items.every(item => item.type === "all");
+      for (const j of tracks && !lastResort ? order.slice(0, node.count) : order) {
         if (node.type === "choose" && met()) break;
         visit(node.items[j], key + "." + j, insideChoice || node.type === "choose");
       }

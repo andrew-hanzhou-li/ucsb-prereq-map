@@ -4292,6 +4292,7 @@ def check_plans(p):
     check_plans_second_attempt(page)
     check_plans_repeatable(page)
     check_plans_one_credit(page)
+    check_plans_shared_limits(page)
     check_plans_units_each(page)
     check_plans_davis_retired(page)
     check_plans_older_slots(page)
@@ -5230,6 +5231,40 @@ def check_plans_one_credit(page):
     check("Auto-fill's message: general education that didn't fit isn't 'every requirement'",
           ("didn't fit" in said) != ("Every requirement is planned" in said), said)
     page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
+
+
+def check_plans_shared_limits(page):
+    """"No more than 8 graded units of 195, 198A, 198B, 198C, and 199 may be applied
+    toward the major": one limit for all the lists together."""
+    counts = """placed => { taken = new Set(); plan = emptyPlan(); placed.forEach(([c, units], i) => { plan.placed[c] = '1-' + 'FWS'[i % 3]; if (units) plan.units[c] = units; });
+      planChanged(); doneChanged(); const c = allocateCourses();
+      return graph.major.sections.reduce((sum, s, i) => sum + progressWith(s.requirement, 's' + i, c).have, 0); }"""
+    shared = """limit => { (function strip(node) { delete node.limits; (node.items || []).forEach(strip); })({ items: graph.major.sections.map(s => s.requirement) });
+      if (limit.at) graph.major.sections[limit.at].requirement.limits = [limit]; else graph.major.limits = [limit]; lastAllocation = {}; }"""
+    codes = ["AF AMER 195", "AF AMER 198A", "AF AMER 198B", "AF AMER 198C", "AF AMER 199"]
+    three = [["AF AMER 195", 4], ["AF AMER 198A", 4], ["AF AMER 199", 4]]
+    open_empty_plan(page, "ucla", "african-american-studies-ba")
+    page.evaluate(shared, {"most": 99, "units": True, "codes": codes})
+    without = page.evaluate(counts, three)
+    page.evaluate(shared, {"most": 8, "units": True, "codes": codes})
+    got = [page.evaluate(counts, three[:n]) for n in (1, 2, 3)]
+    check("shared limit: 8 units of 195, 198A and 199 count in two lists, not 12", without == 3 and got == [1, 2, 2], [without, got])
+    line = page.evaluate("[...document.querySelectorAll('.req-shared')].map(p => p.textContent)")
+    check("shared limit: the panel says how much of it is used",
+          line == ["At most 8 units from AF AMER 195, AF AMER 198A, AF AMER 198B and 2 more in the whole program (8 of 8 used)."], line)
+    page.evaluate(shared, {"most": 1, "codes": codes, "at": 1})
+    got = page.evaluate(counts, three)
+    check("shared limit: on one section, for the lists inside it", got == 1, got)
+    # A second program doesn't use up the first one's limit.
+    open_page(page, "#ucla/plan/african-american-studies-ba+english-ba")
+    page.wait_for_timeout(300)
+    got = page.evaluate("graph.major.programs.map(p => Array.isArray(p.limits))")
+    check("shared limit: each program keeps its own", got == [True, True], got)
+    page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
+    # A course of a list too long for the map has its own units.
+    open_empty_plan(page, "ucla", "english-ba")
+    got = page.evaluate("() => { graph.pool_units = { 'ENGL 188SC': '2' }; plan.info = { 'ENGL 188SC': { units: '4', title: 'x' } }; return [unitRange('ENGL 188SC'), courseInfo('ENGL 188SC').title]; }")
+    check("pool units: a 2-unit course of a long list has 2", got == [[2, 2], "x"], got)
 
 
 def check_plans_davis_units(page):

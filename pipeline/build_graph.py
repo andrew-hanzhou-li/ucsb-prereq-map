@@ -524,6 +524,9 @@ def build_major(major, prereqs, catalog):
             "catalog_year": major["catalog_year"],
             "source": major["source"],
             "sections": major["sections"],
+            # (One cap for the lists of the whole program: "no more than 8 units
+            # of 195, 198 and 199 may be applied toward the major".)
+            **({"limits": major["limits"]} if major.get("limits") else {}),
             "narrative": major["narrative"],
             "overrides_applied": major.get("overrides_applied", []),
         },

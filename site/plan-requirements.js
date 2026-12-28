@@ -75,11 +75,12 @@ function bestAllocation() {
 
 // (`first`: courses a list counts before its others.)
 function allocateWith(first) {
-  const sectionsByProgram = {};
+  const sectionsByProgram = {}, limitsOf = {};
   const labels = (graph.major.programs || []).map(p => p.label);
   graph.major.sections.forEach(function (section, i) {
     const program = labels.length > 1 ? (labels.find(l => section.name.startsWith(l + " — ")) || "") : "";
     (sectionsByProgram[program] = sectionsByProgram[program] || []).push(["s" + i, section.requirement]);
+    limitsOf[program] = programLimits(program);
   });
   const counted = {};
   const somewhere = new Set();
@@ -90,9 +91,15 @@ function allocateWith(first) {
   Object.defineProperty(counted, "toTake", { value: toTake });       // of those, the ones their program counts nowhere
   const noCredit = new Map();
   Object.defineProperty(counted, "noCredit", { value: noCredit });   // left out: earns no credit beside this other course
-  for (const sections of Object.values(sectionsByProgram)) {
-    const result = countProgram(sections, first);
+  const atMost = {};
+  Object.defineProperty(counted, "atMost", { value: atMost });       // courses of which a shared limit counts only a part
+  const inShared = new Map();
+  Object.defineProperty(counted, "inShared", { value: inShared });   // how much each shared limit has
+  for (const [program, sections] of Object.entries(sectionsByProgram)) {
+    const result = countProgram(sections, first, limitsOf[program]);
     Object.assign(counted, result.counted);
+    Object.assign(atMost, result.counted.atMost);
+    result.inShared.forEach((amount, limit) => inShared.set(limit, amount));
     result.somewhere.forEach(code => somewhere.add(code));
     result.noCredit.forEach((other, code) => { if (!result.somewhere.has(code)) noCredit.set(code, other); });
     result.sameExam.forEach(code => {
@@ -128,8 +135,8 @@ function settled(code) {
 */
 const MOST_MOVES = 200;
 
-function countProgram(sections, first) {
-  const lists = requirementGroups(sections);
+function countProgram(sections, first, limits) {
+  const lists = requirementGroups(sections, limits);
   // (Worked out once: the lists below are filled many times.)
   const codes = lists.groups.flatMap(g => g.options).flatMap(o => [o].concat(o.with || [])).map(o => o.code);
   lists.planned = new Set(codes.filter(countsInPlan));
@@ -217,7 +224,7 @@ function canBeRaised(found, start, i) {
   for (const j of reached) {      // (it grows on the way)
     const top = tops[j];
     const inside = lists.groups.filter(g => isIn(g.key, top));
-    const plain = inside.every(g => !(g.limits || []).length && !g.minUnits && !g.eachUnits && !g.share && g.options.every(o => !o.with && (o.weight || 1) === 1));
+    const plain = inside.every(g => !(g.limits || []).length && !g.shared.length && !g.minUnits && !g.eachUnits && !g.share && g.options.every(o => !o.with && (o.weight || 1) === 1));
     if (!plain || !inside.length) return true;      // (no list of its own: a pair, inside the list that names it)
     const slots = inside.flatMap(g => lists.slotsIn.get(g));
     const courses = inside.flatMap(g => g.kind === "units" ? start.counted[g.key] || [] : g.options.filter(o => start.counted[o.key]).map(o => o.code));
@@ -311,9 +318,20 @@ function moveCourse(found, start, option, tried, depth) {
   return next;
 }
 
+/*
+  Shared limits: "no more than 8 units of 195, 198 and 199 may be applied toward
+  the major". A list's own limits are for that list. These stand on the program
+  (graph.major.limits) or on an "all of", and hold for all the lists inside it
+  together: each course counts once in them, however many lists it's in.
+*/
+function programLimits(label) {
+  const program = graph.major.programs && graph.major.programs.length > 1 ? graph.major.programs.find(p => p.label === label) : graph.major;
+  return (program && program.limits) || [];
+}
+
 // A program's groups (described above), the narrowest first, and the places
-// of its "one of" choices.
-function requirementGroups(sections) {
+// of its "one of" choices. (`limits`: the program's shared ones.)
+function requirementGroups(sections, limits) {
   const groups = [];
   const oneOf = new Set();      // places of "one of" choices: their options never meet
   // A requirement marked may_share ("the practicum may be the same course
@@ -321,8 +339,14 @@ function requirementGroups(sections) {
   // `outright`: reached only through "all of" groups. A course required
   // outright in two places (PSTAT 120A-B in Mathematics BA's core and its
   // statistics concentration) is taken once and counts in both.
-  function visit(node, key, share, outright) {
+  function visit(node, key, share, outright, shared) {
     if (!node || node.optional) return;
+    if (node.type === "all" && node.limits) shared = shared.concat(node.limits);
+    const from = groups.length;
+    addGroups(node, key, share, outright, shared);
+    groups.slice(from).forEach(g => { g.shared = g.shared || shared; });
+  }
+  function addGroups(node, key, share, outright, shared) {
     share = share || !!node.may_share;
     outright = outright !== false && node.type !== "choose" && node.type !== "units";
     if (node.type === "choose" && node.count === 1) oneOf.add(key);
@@ -346,15 +370,16 @@ function requirementGroups(sections) {
         // (A course may stand for a series: Japanese 100S counts as 100A-B-C.)
         if (item.type === "course") { if (item.code) options.push({ code: item.code, key: key + "." + i, weight: item.weight || 1 }); }
         else if (hasRules && isSmallGroup(item)) options.push(...smallGroupOptions(item, key + "." + i));
-        else visit(item, key + "." + i, share, false);
+        else visit(item, key + "." + i, share, false, shared);
       });
       if (options.length) groups.push({ kind: "choose", key: key, need: node.count, share: share, options: options,
                                         limits: node.limits || [], minUnits: node.min_units || 0, eachUnits: node.each_units || 0 });
       return;
     }
-    node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright); });
+    node.items.forEach((item, i) => { if (kept.includes(item)) visit(item, key + "." + i, share, outright, shared); });
   }
-  sections.forEach(([key, requirement]) => visit(requirement, key, false));
+  sections.forEach(([key, requirement]) => visit(requirement, key, false, true,
+    graph.major.sections[Number(key.slice(1))].optional ? [] : limits || []));
   groups.forEach(g => g.options.forEach(option => { option.group = g; }));
   groups.forEach((g, order) => { g.order = order; });
   // (On a tie, a course required by name goes before a list that also
@@ -439,7 +464,22 @@ function fillGroups(lists, first, kept) {
     return got >= group.need && !(group.minUnits && units < group.minUnits) &&
            (group.limits || []).every((limit, i) => limit.least === undefined || usedIn[i] >= limit.least);
   };
+  // The shared limits: how much each has so far, and of which courses.
+  const inShared = new Map();
+  Object.defineProperty(counted, "atMost", { value: {} });
+  const sharedState = limit => inShared.get(limit) || { amount: 0, has: new Set() };
+  const newTo = (limit, group, option) => coursesOf(option).map(c => c.code).filter(code => isOfLimit(limit, code) &&
+    (!sharedState(limit).has.has(same(code)) || (timesHeld(code) > 1 && !group.share)));
+  const adds = (limit, group, option) => {
+    const codes = newTo(limit, group, option);
+    return limit.units ? totalUnits(codes) : codes.length ? option.weight || 1 : 0;
+  };
+  // (In a list counted in units, what is left of a unit limit counts: 4 units of a
+  // 5-unit course after 4 of 8.)
+  const fitsShared = (group, option) => group.shared.every(limit => limit.most === undefined || !adds(limit, group, option) ||
+    (group.kind === "units" && limit.units ? sharedState(limit).amount < limit.most : sharedState(limit).amount + adds(limit, group, option) <= limit.most));
   const allowed = function (group, option) {
+    if (!fitsShared(group, option)) return false;
     const { got, usedIn } = state.get(group);
     const step = group.kind === "units" ? unitsOf(option.code) : (option.weight || 1);
     return (group.limits || []).every(function (limit, i) {
@@ -471,6 +511,15 @@ function fillGroups(lists, first, kept) {
     const unpaid = courses.filter(rivalOf);
     if (unpaid.length) { unpaid.forEach(c => noCredit.set(c.code, rivalOf(c))); return false; }
     places.push(option);
+    let part = Infinity;      // (the units that a shared limit leaves of a course)
+    group.shared.forEach(function (limit) {
+      const { amount, has } = sharedState(limit);
+      const more = adds(limit, group, option);
+      if (!more) return;
+      if (limit.most !== undefined) part = Math.min(part, limit.most - amount);
+      newTo(limit, group, option).forEach(code => has.add(same(code)));
+      inShared.set(limit, { amount: limit.most === undefined ? amount + more : Math.min(limit.most, amount + more), has: has });
+    });
     (group.limits || []).forEach((limit, i) => { if (inLimit(limit, option)) st.usedIn[i] += measure(limit, option); });
     st.units += totalUnits(courses.map(c => c.code));
     if (group.outright) outrightAt.add(option.key);
@@ -481,7 +530,8 @@ function fillGroups(lists, first, kept) {
     }
     if (group.kind === "units") {
       (counted[group.key] = counted[group.key] || []).push(option.code);
-      st.got += cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1));
+      if (part < unitsOf(option.code)) counted.atMost[group.key + " " + option.code] = part;
+      st.got += Math.min(part, cappedUnits(group.limits, option.code, counted[group.key].slice(0, -1)));
     } else {
       courses.forEach(c => { counted[c.key] = true; });
       st.got += option.weight || 1;
@@ -539,7 +589,7 @@ function fillGroups(lists, first, kept) {
     state.get(group).units -= unitsIn(slots);
     group.options.filter(option => !waits(option)).forEach(option => take(group, option));
   }
-  return { counted: counted, somewhere: countedSomewhere, sameExam: sameExam, noCredit: noCredit, places: places, usedAt: usedAt };
+  return { counted: counted, inShared: new Map(Array.from(inShared, ([limit, { amount }]) => [limit, amount])), somewhere: countedSomewhere, sameExam: sameExam, noCredit: noCredit, places: places, usedAt: usedAt };
 }
 
 // A list's elective slots: each fills a place until its course is chosen.
@@ -733,7 +783,8 @@ function progressWith(node, key, counted) {
     let done = 0;
     const before = [];
     for (const code of counted[key] || []) {
-      const amount = cappedUnits(node.limits, code, before);
+      const part = (counted.atMost || {})[key + " " + code];
+      const amount = Math.min(part === undefined ? Infinity : part, cappedUnits(node.limits, code, before));
       units += amount;
       if (finished(code)) done += amount;
       before.push(code);
@@ -857,7 +908,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "all") rule = depth > 0 ? "All of these" : "";
   // The catalog often repeats the section's name as a rule's label; skip that.
   const label = node.label && node.label.toLowerCase() !== (sectionName || "").split(" — ").pop().toLowerCase() ? node.label : "";
-  const head = [label, rule].filter(Boolean).join(": ") + limitWords(node) + (node.optional && depth > 0 ? " (optional)" : "");
+  const head = [label, rule].filter(Boolean).join(": ") + (node.type === "all" ? "" : limitWords(node)) + (node.optional && depth > 0 ? " (optional)" : "");
   const isChoice = node.type === "choose";
   // (Keys use each item's place in the full list, so slots stay matched.)
   const kept = withoutTwins(node.items);
@@ -876,7 +927,7 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
   // The top of an area has no line of its own: the area itself folds.
   if (depth === 0) {
     return '<li class="req-group">' + (head ? '<span class="req-head">' + escapeHtml(head) + "</span> " : "") + slotButton +
-           noteHtml(node, key) + "<ul>" + items + "</ul></li>";
+           noteHtml(node, key) + sharedLimitsHtml(node) + "<ul>" + items + "</ul></li>";
   }
   /*
     Inside an area, a group's courses hang off a thin vertical line, as in a
@@ -893,17 +944,34 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
          '<span class="req-head">' + escapeHtml(head || "Courses") + "</span>" +
          (showProgress && progressText(p) ? " " + progressHtml(p) : "") +
          (collapsed ? ' <span class="req-hidden">(' + count + (count === 1 ? " course" : " courses") + ")</span>" : "") +
-         "</button>" + slotButton + noteHtml(node, key) +
+         "</button>" + slotButton + noteHtml(node, key) + sharedLimitsHtml(node) +
          '<div class="req-children"><button type="button" class="req-thread" data-req-toggle="' + escapeHtml(key) +
          '" aria-label="Collapse this group" tabindex="-1"></button><ul>' + items + "</ul></div></li>";
+}
+
+// A line for each shared limit of an "all of", or of a program: "At most 8 units
+// from AF AMER 195, AF AMER 198A, AF AMER 199 in all of these together (4 of 8 used)."
+// Call inside withAllocation().
+function sharedLimitsHtml(node, label) {
+  if (node.type && node.type !== "all") return "";
+  return (node.limits || []).filter(limit => limit.most !== undefined).map(function (limit) {
+    const { codes, amount } = limitParts(limit);
+    const used = activeAllocation && activeAllocation.inShared.get(limit) || 0;
+    return '<p class="note req-shared">' + escapeHtml((label ? label + ": at" : "At") + " most " + amount + " from " + codes +
+      (node.type ? " in all of these together (" : " in the whole program (") + used + " of " + limit.most + " used).") + "</p>";
+  }).join("");
+}
+
+function limitParts(limit) {
+  const most = limit.most !== undefined ? limit.most : limit.least;
+  return { codes: limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more" : limit.codes.join(", "),
+           amount: limit.units ? most + " units" : most };
 }
 
 // "; at most 1 from PSYCH 127A, 127B, 127C" for a list's limits.
 function limitWords(node) {
   return (node.limits || []).map(function (limit) {
-    const codes = limit.codes.length > 4 ? limit.codes.slice(0, 3).join(", ") + " and " + (limit.codes.length - 3) + " more"
-                                         : limit.codes.join(", ");
-    const amount = limit.units ? (limit.most !== undefined ? limit.most : limit.least) + " units" : (limit.most !== undefined ? limit.most : limit.least);
+    const { codes, amount } = limitParts(limit);
     return limit.most !== undefined ? "; at most " + amount + " from " + codes
                                     : "; at least " + amount + " from " + codes;
   }).join("") + (node.min_units ? "; at least " + node.min_units + " units in all" : "") +
@@ -1026,7 +1094,9 @@ function drawRequirementAreas() {
     openArea = first ? first.key : areas[0] && areas[0].key;
   }
   // (With nothing left to plan, what's left to read comes first: plan-check.js.)
-  const html = creditSummaryHtml() + checkHtml() + areas.map(a =>
+  const programs = graph.major.programs && graph.major.programs.length > 1 ? graph.major.programs : [graph.major];
+  const shared = programs.map(p => sharedLimitsHtml({ limits: p.limits }, programs.length > 1 ? p.label : "")).join("");
+  const html = creditSummaryHtml() + checkHtml() + shared + areas.map(a =>
     '<details class="req-section" data-area="' + escapeHtml(a.key) + '"' + (a.key === openArea ? " open" : "") + "><summary><h3>" +
     escapeHtml(a.title) + " " + progressHtml(a.progress) + "</h3></summary>" +
     a.body + (a.key === "ge" ? "" : reportLinkHtml(graph.major.name, a.title)) + "</details>").join("");

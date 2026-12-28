@@ -528,10 +528,13 @@ Three rules the audit found in many programs at once.
   - "Concurrently" is read as "after", so two such courses in one quarter both count. In one quarter, or both only marked as taken, two courses of a `one_of` rule also both add their units.
   - A rule for some programs reaches the other program when two are open together.
   - `not_after` is left out where the first course isn't on the program's map at all.
-  - A variable-unit course added by hand to an `each_units` list doesn't count until its units are set, and nothing says why. A course from a long list has no units in the graph and is taken for 4.
-  - One cap for the whole major ("no more than 8 units of 195, 198 and 199") is written on each list, so each list allows it once.
+  - A variable-unit course added by hand to an `each_units` list doesn't count until its units are set, and nothing says why.
   - "You're close to" and "Compare with" don't know these rules. Davis, Santa Cruz and Merced keep "may be repeated" on pages that aren't saved.
 - **Units for each course.** `each_units: 4` on a list is UCLA's "three electives (minimum 4 units each)". A course with fewer units doesn't count there. One of 1 to 4 units counts when the student sets 4; Auto-fill plans it for 4, and only if the list has nothing else.
+
+- **Shared limits** (`programLimits()` and `fitsShared()` in `site/plan-requirements.js`). "No more than 8 units of 195, 198 and 199 may be applied toward the major" is one limit for several lists. `limits` on the program itself, or on an `all` node, holds for all the lists inside it together; a course counts once in it, however many lists it's in. In a list counted in units, what's left of a unit limit counts. A list's own `limits` stay for that list alone. Only `most` works on a program or an `all`. The panel shows each with how much of it is used. A list in an optional section doesn't use it up.
+- **Units of courses in long lists.** A course of a list too long for the map has no node, so the graph has its units in `pool_units` when they aren't 4 (UCLA's ENGL 188SC has 2).
+- **One track.** Of whole tracks ("complete one of the following tracks"), Auto-fill plans only the chosen one, also when it ends a course short.
 
 ## 8za. Riverside: rules from the catalog check (2026-12-28)
 

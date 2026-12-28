@@ -233,7 +233,9 @@ function courseInfo(code) {
     if (!node) saved = others.map(savedFor).find(Boolean) || {};
   }
   if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level, url: node.url };
-  return { title: saved.title || "", units: saved.units || "4", offered: saved.offered || [], requires: null, level: "" };
+  // (A course of a list too long for the map: the graph has its units when they aren't 4.)
+  const listed = graph && graph.pool_units ? codesOf(code).map(c => graph.pool_units[c]).find(Boolean) : null;
+  return { title: saved.title || "", units: listed || saved.units || "4", offered: saved.offered || [], requires: null, level: "" };
 }
 
 // "4" -> [4, 4]; "1-4" -> [1, 4]; "" -> [4, 4] (assume 4 if the catalog has none)
