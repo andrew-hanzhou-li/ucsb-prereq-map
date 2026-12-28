@@ -142,7 +142,24 @@ def test_one_of_groups():
           codes(sociology[0]) == {"SOCIOL CM124A", "COMM M144A", "SOCIOL CM125", "COMM M125"}, sociology)
 
 
+def test_equivalent_credit():
+    """Cognitive Science: M117A-C give credit for PSYCH 115 and two electives, so
+    PSYCH 115 brings two more electives and the M117 series doesn't."""
+    electives = group("cognitive-science-bs", "Upper-Division Electives")
+    check("cognitive-science-bs: three electives (12 units) beside either option",
+          electives.get("count") == 3 and electives.get("min_units") == 12, (electives.get("count"), electives.get("min_units")))
+    options = group("cognitive-science-bs", "Psychology 115").get("items", [])
+    first = [i for i in options if "PSYCH 115" in codes(i)]
+    more = group("cognitive-science-bs", "Two more upper-division electives")
+    check("cognitive-science-bs: PSYCH 115 comes with two more electives from the same list",
+          len(options) == 2 and first and more.get("count") == 2 and more.get("min_units") == 8
+          and codes(more) == codes(electives) and more in first[0]["items"])
+    check("cognitive-science-bs: the M117 series is an option by itself",
+          any(codes(i) == {"PSYCH M117A", "PSYCH M117B", "PSYCH M117C"} for i in options))
+
+
 if __name__ == "__main__":
+    test_equivalent_credit()
     test_one_of_groups()
     test_allowed_courses()
     test_notes_and_limits()

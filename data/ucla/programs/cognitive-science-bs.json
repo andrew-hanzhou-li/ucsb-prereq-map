@@ -328,12 +328,14 @@
       "type": "all",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
+        "label": "Psychology 115",
+        "notes": "Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives.",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "label": "PSYCH 115 or PSYCH M117A, PSYCH M117B, PSYCH M117C",
+          "type": "all",
+          "label": "Psychology 115, and two more upper-division electives",
           "items": [
            {
             "type": "course",
@@ -341,30 +343,1218 @@
             "status": "active"
            },
            {
-            "type": "all",
-            "label": "PSYCH M117A, PSYCH M117B, PSYCH M117C",
+            "type": "choose",
+            "count": 2,
+            "min_units": 8,
+            "label": "Two more upper-division electives",
+            "notes": "With Psychology 115 you take five upper-division electives in all; with M117A, M117B and M117C, three.",
             "items": [
              {
               "type": "course",
-              "code": "PSYCH M117A",
+              "code": "PSYCH 110",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSYCH M117B",
+              "code": "PSYCH 120A",
               "status": "active"
              },
              {
               "type": "course",
-              "code": "PSYCH M117C",
+              "code": "PSYCH 120B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 133B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 133C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 133E",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 133J",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 137A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M137B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 142H",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 155A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 155B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 156A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 161",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M166",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 196B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ANTHRO 124Q",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ANTHRO 136A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "ANTHRO M150",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 115",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 118",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 119",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 122",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 126",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM M127",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 131",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COMM 155",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MSC IND M103",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC M145",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC C177",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC 180",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC 181",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "NEUROSC 182",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 154",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C154B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 170",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 172",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 174",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 180",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 181",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCTRY M182",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 100A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 100B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 100C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 101B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 101C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS 115",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS C161",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "STATS C180",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 112A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 112B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 112C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 112D",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 112E",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 118",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119D",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119E",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119F",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119G",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119I",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119J",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119K",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119M",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119P",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119Q",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119U",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119V",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 119Y",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M119L",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M119N",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M119O",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH M119X",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124D",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124E",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124F",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124G",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124J",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124K",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 124L",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 111",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 112",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 117",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 118",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M119",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C121",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C122",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C124",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 131",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 132",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 133",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 134",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 136",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C137A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C137B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M138",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 143",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 144",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 145",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M146",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M148",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M151B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 152B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M152A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C160F",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 161",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 162",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 163",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 168",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 170A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M171L",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 172",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 174A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 174B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI C174C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 180",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 181",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M182",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI 183",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI M184",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "COM SCI CM186",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 103",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C104",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 105",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 110",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 110G",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C111",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 114",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 115",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M116",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 119A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 120A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 120B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 120C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 127",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C128A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C128B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 132",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING C140",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M141",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 144",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M146",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M150",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 160",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 161",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 165A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 165B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 165C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 170",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 175",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M176A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M176B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M177",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING M178",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 180",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 185A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "LING 185B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 110A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 110AH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 110B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 110BH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 110C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 111",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 114C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 114L",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH M114S",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 115A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 115AH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 115B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 116",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 117",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 118",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 120A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 120B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 121",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 123",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 131A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 131AH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 131B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 131BH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 131C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 132",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 132H",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 133",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 134",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 136",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 142",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 146",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH M148",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 151A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 151AH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 151B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 151BH",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 155",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 156",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 164",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 167",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 168",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 170A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 170B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 170E",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 170S",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "MATH 171",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS M124",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 125",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 126",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C127A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C127B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C127C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C128",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 129",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 130",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 131",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 132",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 133",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 133C",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS C133B",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS M134",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 136",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 137",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHILOS 138",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PSYCH 191CH",
               "status": "active"
              }
             ]
            }
           ]
+         },
+         {
+          "type": "all",
+          "label": "Psychology M117A, M117B and M117C",
+          "items": [
+           {
+            "type": "course",
+            "code": "PSYCH M117A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M117B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M117C",
+            "status": "active"
+           }
+          ]
          }
-        ],
-        "label": "Psychology 115"
+        ]
        },
        {
         "type": "choose",
@@ -1687,10 +2877,10 @@
         "status": "active"
        }
       ],
-      "count": 5,
+      "count": 3,
       "label": "Upper-Division Electives",
-      "notes": "Select five upper-division elective courses (20 units) from the following list of courses or ranges: Psychology 191CH may be applied only if its content is approved by the undergraduate advising office and it has not been applied toward the Psychology 195B or 196B requirement.",
-      "min_units": 20
+      "notes": "Select five upper-division elective courses (20 units) from the following list of courses or ranges: Psychology 191CH may be applied only if its content is approved by the undergraduate advising office and it has not been applied toward the Psychology 195B or 196B requirement. Three of the five electives are counted here; the other two are counted under Psychology 115, and Psychology M117A, M117B and M117C give credit for them.",
+      "min_units": 12
      },
      {
       "type": "choose",
@@ -1882,6 +3072,9 @@
  ],
  "narrative": [],
  "overrides_applied": [
-  "'Psychology 191CH may by applied only if content is approved by the undergraduate advising office and it has not been applied toward the Psychology 195B or 196B requirement.'"
+  "'Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives': three electives with M117A-C, five with PSYCH 115 (as in Neuroscience).",
+  "'Psychology 191CH may by applied only if content is approved by the undergraduate advising office and it has not been applied toward the Psychology 195B or 196B requirement.'",
+  "Three of the five electives here; the other two belong to the PSYCH 115 option (M117A-C gives credit for them).",
+  "The two electives that M117A-C gives credit for come from the same list."
  ]
 }
