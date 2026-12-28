@@ -291,6 +291,16 @@ def test_programs():
     check("global health minor: the capstone symposium is shown",
           "presented at a symposium" in notes_of("global-health-minor"))
 
+    # Asian Studies minor B: "Three quarters of course work in one Asian language ... beyond the
+    # first-year level": no single course (JAPANSE 104A, KOREAN 104A, CHINESE 115) is enough.
+    node = labelled("asian-studies-minor", "Requirements for the Interdisciplinary Minor in Asian Studies", "B. Three quarters")
+    options = (node or {}).get("items", [])
+    check("asian studies: each language option is three quarters",
+          len(options) == 4 and all(o.get("type") == "choose" and o.get("count") == 3 for o in options))
+    check("asian studies: JAPANSE 104A, KOREAN 104A and CHINESE 115 are quarters of a language, not whole options",
+          all(o.get("type") != "course" for o in options) and
+          {"JAPANSE 104A", "KOREAN 104A", "CHINESE 115", "CHINESE 2C", "CHINESE 103A"} <= set(codes_in(node)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
