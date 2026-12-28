@@ -488,6 +488,19 @@ def test_topic_conditions():
           any("MUS 198: Topic: Mariachi Ensemble only." in n for n in notes_with("latin-american-hemispheric-studies-minor", "MUS 198")))
 
 
+def test_excluded_courses():
+    """A course the page excludes from a list isn't an option there:
+    Mathematics BS's enrichment courses are 'MAT 111 - MAT 185B ... excluding
+    MAT 180'; Physics AB's 'fixed-unit upper division Physics course' (3-4
+    units) isn't finished by the 1-unit PHY 190."""
+    enrichment = in_program("mathematics-bs", "MAT 111")
+    check("excluded: Mathematics BS's two enrichment lists leave out MAT 180",
+          len(enrichment) == 2 and not any(i.get("code") == "MAT 180" for n in enrichment for i in n["items"]), len(enrichment))
+    check("excluded: MAT 180 stays a capstone course", in_program("mathematics-bs", "MAT 180"))
+    physics = [n for n in in_program("physics-ab", "PHY 190") if n.get("count") == 1]
+    check("excluded: Physics AB's fixed-unit course needs 3 units", len(physics) == 1 and physics[0].get("min_units") == 3, physics[:1])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -504,5 +517,6 @@ if __name__ == "__main__":
     test_page_replacements()
     test_lists_can_be_filled()
     test_topic_conditions()
+    test_excluded_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
