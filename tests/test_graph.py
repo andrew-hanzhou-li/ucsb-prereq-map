@@ -700,6 +700,11 @@ def test_ucsb_corrections():
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
     for program, rule_id, course_code in ADDED:
         check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    # Classics, Greek and Roman Culture: Greek and Latin courses are among the three Classics courses.
+    node = rule("classics-ba-greek-and-roman-culture-emphasis", "CHEMwjGV")
+    least = [limit for limit in node.get("limits", []) if limit.get("least") == 3]
+    check("classics-ba-greek-and-roman-culture-emphasis: GREEK and LATIN count toward the three Classics courses",
+          least and {"GREEK", "LATIN", "CLASS"} <= {code.rsplit(" ", 1)[0] for code in least[0]["codes"]}, least)
     for program, rule_id, units in MIN_UNITS:
         node = rule(program, rule_id)
         check("%s: %s asks for at least %d units" % (program, rule_id, units), node.get("min_units") == units, node.get("min_units"))
