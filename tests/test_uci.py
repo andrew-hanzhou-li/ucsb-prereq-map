@@ -1,5 +1,5 @@
 """
-test_uci.py: checks on UC Irvine's prerequisite reader.
+test_uci.py: checks on UC Irvine's prerequisite reader, and on program rules.
 
     py tests/test_uci.py
 
@@ -116,11 +116,59 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def program(stem):
+    with open(os.path.join("data", "uci", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def nodes_of(node):
+    yield node
+    for item in node.get("items") or []:
+        yield from nodes_of(item)
+
+
+def labelled(stem, section, label):
+    """The first group of a program's section whose label starts with `label`."""
+    for s in program(stem)["sections"]:
+        if s["name"] == section:
+            for node in nodes_of(s["requirement"]):
+                if (node.get("label") or "").startswith(label):
+                    return node
+    return None
+
+
+def codes_in(node):
+    return [n["code"] for n in nodes_of(node or {}) if n.get("type") == "course"]
+
+
+def test_programs():
+    """Program rules from the catalogue's pages that a translation or a
+    hand fix once got wrong."""
+    # Chemistry: "CHEM 180 and CHEM H180 can be counted toward this requirement no
+    # more than once" (the footnote on CHEM 180 in the laboratory list): honors
+    # research counts as a laboratory elective, once.
+    honors = ["CHEM 180", "CHEM H180A", "CHEM H180B", "CHEM H180C"]
+    for stem in ("chemistry-b-s", "chemistry-b-s-american-chemical-society-certification",
+                 "chemistry-b-s-concentration-in-chemical-biology", "chemistry-b-s-concentration-in-chemistry-education",
+                 "chemistry-b-s-specialization-in-environmental-chemistry", "chemistry-b-s-specialization-in-medicinal-chemistry",
+                 "chemistry-b-s-specialization-in-nuclear-and-radiochemistry", "chemistry-b-s-specialization-in-synthetic-chemistry"):
+        for label in ("Laboratories", "One more elective"):
+            node = labelled(stem, "Elective Requirements", label)
+            check("%s %s takes honors research" % (stem, label), node is not None and set(honors) <= set(codes_in(node)))
+            check("%s %s counts CHEM 180 or H180 once" % (stem, label),
+                  node is not None and {"most": 1, "codes": honors} in (node.get("limits") or []))
+    node = labelled("chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science",
+                    "Concentration in Theoretical and Computational Chemistry and Quantum Science", "Further courses")
+    check("theoretical chemistry: further courses take honors research once",
+          node is not None and set(honors) <= set(codes_in(node)) and {"most": 1, "codes": honors} in (node.get("limits") or []))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "uci", "raw_courses.json"), encoding="utf-8") as f:
         uci_parser = build_prereqs.make_parser(json.load(f)["courses"])
     test_readings(uci_parser)
     test_labels(uci_parser)
+    test_programs()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

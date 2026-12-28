@@ -318,7 +318,7 @@
       "type": "choose",
       "count": 6,
       "label": "Further courses from the above or the Chemistry major electives",
-      "notes": "At least nine courses in all from the lists above or the Chemistry major electives. Requires approval by a faculty advisor. CHEM 5, CHEM 107L and CHEM 152 are optional for this concentration.",
+      "notes": "At least nine courses in all from the lists above or the Chemistry major electives. Requires approval by a faculty advisor. CHEM 5, CHEM 107L and CHEM 152 are optional for this concentration. CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
       "items": [
        {
         "type": "course",
@@ -702,6 +702,32 @@
         "type": "course",
         "code": "EECS 22L",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM H180A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM H180B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHEM H180C",
+        "status": "active"
+       }
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "CHEM 180",
+         "CHEM H180A",
+         "CHEM H180B",
+         "CHEM H180C"
+        ]
        }
       ]
      }
@@ -710,7 +736,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives."
+  "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives. The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
  ],
  "courses": [
   {
@@ -925,6 +951,21 @@
   },
   {
    "code": "CHEM 197",
+   "status": "active",
+   "section": "Concentration in Theoretical and Computational Chemistry and Quantum Science"
+  },
+  {
+   "code": "CHEM H180A",
+   "status": "active",
+   "section": "Concentration in Theoretical and Computational Chemistry and Quantum Science"
+  },
+  {
+   "code": "CHEM H180B",
+   "status": "active",
+   "section": "Concentration in Theoretical and Computational Chemistry and Quantum Science"
+  },
+  {
+   "code": "CHEM H180C",
    "status": "active",
    "section": "Concentration in Theoretical and Computational Chemistry and Quantum Science"
   },
