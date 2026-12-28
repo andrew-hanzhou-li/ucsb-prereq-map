@@ -58,11 +58,13 @@
   {
    "name": "Upper-division courses (four courses, 16 units)",
    "requirement": {
-    "type": "all",
+    "type": "choose",
+    "count": 1,
+    "label": "BUS 133, or both BUS 106 and BUS 132, then other finance courses to make four",
     "items": [
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
+      "label": "With BUS 133",
       "items": [
        {
         "type": "course",
@@ -70,88 +72,165 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "BUS 106",
-        "status": "active"
+        "type": "choose",
+        "count": 3,
+        "label": "Additional upper-division finance courses",
+        "notes": "BUS 134 and BUS 136 are highly recommended",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUAS 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 138",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 139",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 140E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 147",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
      {
-      "type": "course",
-      "code": "BUS 132",
-      "status": "active"
-     },
-     {
-      "type": "choose",
-      "count": 2,
-      "label": "Additional upper-division finance courses to meet the 4-course requirement",
-      "notes": "BUS 134 and BUS 136 are highly recommended",
+      "type": "all",
+      "label": "With BUS 106 and BUS 132",
       "items": [
        {
         "type": "course",
-        "code": "BUAS 101",
+        "code": "BUS 106",
         "status": "active"
        },
        {
         "type": "course",
-        "code": "BUS 131",
+        "code": "BUS 132",
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "BUS 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 135",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 136",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 137",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 138",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 139",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 140E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BUS 147",
-        "status": "active"
+        "type": "choose",
+        "count": 2,
+        "label": "Additional upper-division finance courses",
+        "notes": "BUS 134 and BUS 136 are highly recommended",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUAS 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 135",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 136",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 137",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 138",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 139",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 140E",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 142",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BUS 147",
+          "status": "active"
+         }
+        ]
        }
       ]
      }
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Page (p. 185): 'Required: Either BUS 133 or BUS 106, BUS 132', then additional finance courses 'to meet 4-course minor requirement'. BUS 133 earns no credit beside BUS 132 or BUS 106, so the choice is BUS 133 or the pair."
  ],
  "courses": [
   {

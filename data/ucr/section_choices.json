@@ -1,6 +1,85 @@
 {
  "about": "Hand corrections to UC Riverside program files, from audits against the catalog pages. Keyed by file stem. 'replace': a section or a labeled group replaced by a node written from the page; 'remove': sections that are not requirements; 'edits': Berkeley-style edits. Each has 'why'.",
  "programs": {
+  "business-administration-finance-minor": {
+   "replace": [
+    {
+     "section": "Upper-division courses (four courses, 16 units)",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "BUS 133, or both BUS 106 and BUS 132, then other finance courses to make four",
+      "items": [
+       {
+        "type": "all",
+        "label": "With BUS 133",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUS 133"
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Additional upper-division finance courses",
+          "notes": "BUS 134 and BUS 136 are highly recommended",
+          "items": [
+           "BUAS 101",
+           "BUS 131",
+           "BUS 134",
+           "BUS 135",
+           "BUS 136",
+           "BUS 137",
+           "BUS 138",
+           "BUS 139",
+           "BUS 140E",
+           "BUS 141",
+           "BUS 142",
+           "BUS 147"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "With BUS 106 and BUS 132",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUS 106"
+         },
+         {
+          "type": "course",
+          "code": "BUS 132"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Additional upper-division finance courses",
+          "notes": "BUS 134 and BUS 136 are highly recommended",
+          "items": [
+           "BUAS 101",
+           "BUS 131",
+           "BUS 134",
+           "BUS 135",
+           "BUS 136",
+           "BUS 137",
+           "BUS 138",
+           "BUS 139",
+           "BUS 140E",
+           "BUS 141",
+           "BUS 142",
+           "BUS 147"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Page (p. 185): 'Required: Either BUS 133 or BUS 106, BUS 132', then additional finance courses 'to meet 4-course minor requirement'. BUS 133 earns no credit beside BUS 132 or BUS 106, so the choice is BUS 133 or the pair."
+    }
+   ]
+  },
   "anthropology-b-a-black-and-black-diaspora-studies-concentration": {
    "replace": [
     {
@@ -276,8 +355,7 @@
     "ANTH 115",
     "ANTH 140",
     "ANTH 142",
-    "ANTH 144",
-    "LWSO 175"
+    "ANTH 144"
    ],
    "why_lettered": "The catalog writes 'ANTH 115E-Z': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
@@ -307,7 +385,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -337,7 +414,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -849,7 +925,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -950,7 +1026,7 @@
          "HISA 120A",
          "HISA 120B",
          "HISE 123",
-         "LWSO 175",
+         "LWSO 175E",
          "PHIL 164",
          "POSC 111",
          "POSC 166",
@@ -970,10 +1046,6 @@
      "why": "Text: \"For this major, PSYC 012 fulfills a requirement in both Psychology and Law and Society.\""
     }
    ],
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "Requirements for Law and Society (36 units)",
@@ -1001,7 +1073,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -1031,7 +1102,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -2614,7 +2684,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -2693,7 +2763,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -4324,10 +4394,6 @@
      "why": "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
     }
    ],
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "Law and Society requirements (36 units)",
@@ -4355,7 +4421,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -4385,7 +4450,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -4697,10 +4761,6 @@
      "why": "Text: \"students may not count more than two courses toward both parts\" and c) names SOC 004, which the Sociology lower-division also requires."
     }
    ],
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "Law and Society requirements (36 units)",
@@ -4728,7 +4788,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -4758,7 +4817,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -5857,7 +5915,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -5879,7 +5937,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -5895,7 +5953,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -5917,7 +5975,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -5933,7 +5991,7 @@
      "section": "Lower-division requirements for all programs (33-36 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 476 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -6329,10 +6387,6 @@
    "why_lettered": "The catalog writes 'ANTH 115E-Z': each lettered course of the number is a course of its own, and any of them counts."
   },
   "economics-law-and-society-b-a": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "2. Law and Society requirements (36 units)",
@@ -6360,7 +6414,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -6390,7 +6443,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -6437,10 +6489,6 @@
    ]
   },
   "history-law-and-society-b-a": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "Law and Society requirements (36 units)",
@@ -6468,7 +6516,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -6498,7 +6545,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -6545,10 +6591,6 @@
    ]
   },
   "law-and-society-b-a": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "2. Law and Society requirements (36 units)",
@@ -6576,7 +6618,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -6606,7 +6647,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -6653,16 +6693,8 @@
    ]
   },
   "law-and-society-minor": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts."
   },
   "philosophy-law-and-society-b-a": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "2. Law and Society requirements (36 units)",
@@ -6690,7 +6722,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -6720,7 +6751,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -6768,10 +6798,6 @@
    ]
   },
   "political-science-law-and-society-b-a": {
-   "lettered": [
-    "LWSO 175"
-   ],
-   "why_lettered": "The catalog writes 'LWSO 175 (E-Z)': each lettered course of the number is a course of its own, and any of them counts.",
    "edits": [
     {
      "section": "Political Science requirements (60 units): Upper-division requirements (nine courses, at least 36 units)",
@@ -6836,7 +6862,6 @@
       "HISA 120A",
       "HISA 120B",
       "HISE 123",
-      "LWSO 175",
       "LWSO 175E",
       "PHIL 164",
       "POSC 111",
@@ -6866,7 +6891,6 @@
         "HISA 120A",
         "HISA 120B",
         "HISE 123",
-        "LWSO 175",
         "LWSO 175E",
         "PHIL 164",
         "POSC 111",
@@ -7825,7 +7849,7 @@
      "section": "1. Lower-division Mathematics requirements (27-29 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 477 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     }
    ]
@@ -7836,7 +7860,7 @@
      "section": "1. Lower-division courses (18-20 units)",
      "item": 2,
      "may_share": true,
-     "note": "MATH 005C counts for this row and the one before it: the catalog lists it in both, and it gives the credit of both MATH 009B and MATH 009C.",
+     "note": "MATH 005C gives credit for both MATH 009B and MATH 009C, so it meets this requirement and the one above.",
      "why": "Catalog p. 477 lists MATH 005C in b) (with 007B, 009B, 09HB) and in c) (with 009C); MATH 005C's own entry gives credit for 009B and 009C, and the unit range (005B and 005C, 5 units each, against 009A-C) only adds up if one 005C fills both rows. Only row c is shared, so no other course counts twice."
     },
     {
@@ -7953,7 +7977,7 @@
        ]
       }
      ],
-     "note": "Only one of each entry counts: BCH 100 or BCH 110A-110B; BCH 110C or BIOL 107A; BIOL 102 or BIOL 121. BCH 110A counts only together with BCH 110B (or their honors versions); the plan doesn't check that.",
+     "note": "One of each: BCH 100 or BCH 110A–110B (or honors); BCH 110C or BIOL 107A; BIOL 102 or BIOL 121. BCH 110A counts only together with BCH 110B; check this yourself.",
      "why": "Catalog p. 383-384: 'BCH 100 or both BCH 110A or BCH 110HA and BCH 110B or BCH 110HB; BCH 110C or BCH 110HC or BIOL 107A; BIOL 102 or BIOL 121/MCBL 121' are three entries of either-or courses. The 'at least 16 units' limit is kept as it was. A units list can't hold a pair, so 'BCH 110A only with 110B' is in words."
     }
    ]

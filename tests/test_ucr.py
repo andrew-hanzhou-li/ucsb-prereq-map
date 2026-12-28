@@ -9,6 +9,7 @@ The last check scores the reader on tests/ucr_labels.json.
 """
 
 import importlib.util
+import glob
 import json
 import os
 import re
@@ -231,6 +232,43 @@ def test_either_or_in_unit_lists():
           "only together with BCH 110B" in ensc["notes"], ensc.get("limits"))
 
 
+def test_notes_say_no_row_or_list_entry():
+    """Notes say what a student does, not "this row" or "list entries"."""
+    notes = [program_node("environmental-sciences-b-a-b-s", "2. Upper-division electives").get("notes", "")]
+    rows = program_node("mathematics-b-s-applied-mathematics-physics-option", "Lower-division requirements")
+    notes += [item.get("notes", "") for item in rows["items"]]
+    text = " ".join(notes)
+    check("Riverside notes: no 'row' or 'list entries'; MATH 005C's note names what it meets",
+          "list entries" not in text and "this row" not in text and "one of each" in text.lower()
+          and "so it meets this requirement and the one above" in text, notes)
+
+
+def test_finance_minor_two_routes():
+    """Finance minor (p. 185): BUS 133 and three electives, or BUS 106, BUS 132
+    and two; BUS 133 earns no credit beside the other two."""
+    section = program_node("business-administration-finance-minor", "Upper-division")
+    routes = []
+    for route in section.get("items", []):
+        routes.append(([i["code"] for i in route["items"] if i["type"] == "course"],
+                       [(i["count"], len(i["items"])) for i in route["items"] if i["type"] == "choose"]))
+    check("Riverside Finance minor: BUS 133 and three, or BUS 106 with BUS 132 and two",
+          (section.get("type"), section.get("count"), routes) ==
+          ("choose", 1, [(["BUS 133"], [(3, 12)]), (["BUS 106", "BUS 132"], [(2, 12)])]), routes)
+
+
+def test_no_bare_lettered_series_heading():
+    """"LWSO 175 (E-Z)" heads the lettered series (p. 452): no program lists
+    LWSO 175 itself beside its lettered courses."""
+    def codes(node):
+        return {node.get("code")}.union(*[codes(i) for i in node.get("items", [])])
+    both = []
+    for path in glob.glob(os.path.join("data", "ucr", "programs", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            sections = json.load(f).get("sections", [])
+        both += [path for s in sections if "LWSO 175" in codes(s["requirement"])]
+    check("Riverside: no program lists bare LWSO 175", not both, both)
+
+
 def test_units_are_not_course_numbers():
     """The course reader took a course number for units: "ECON 060
     Engineering ECON 060 Engineering Economics 4" (the code printed twice)
@@ -418,7 +456,7 @@ def test_law_and_society_two_per_department():
         limits = both[0].get("limits", []) if len(both) == 1 else []
         got = (sorted(len(l["codes"]) for l in limits if l.get("least")), [set(l["codes"]) for l in limits if l.get("most") == 2],
                {l["least"] for l in limits if set(l["codes"]) == d})
-        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 13], caps, {3}), got)
+        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 12], caps, {3}), got)
     minor = program_node("law-and-society-minor", "Upper Division")
     check("Riverside Law and Society minor: its lists stay apart (no department cap on its page)",
           [i.get("count") for i in minor["items"]] == [None, 3, 2], [i.get("count") for i in minor["items"]])
@@ -451,6 +489,9 @@ if __name__ == "__main__":
     test_programs_without_subject()
     test_math_005c_fills_two_rows()
     test_either_or_in_unit_lists()
+    test_notes_say_no_row_or_list_entry()
+    test_finance_minor_two_routes()
+    test_no_bare_lettered_series_heading()
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
