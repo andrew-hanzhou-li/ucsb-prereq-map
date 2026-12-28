@@ -50,6 +50,67 @@ CATALOG_YEAR = "2026-27"
 DEGREE_NAMES = {"BA": "B.A.", "BS": "B.S.", "BA/BS": "B.A./B.S.", "Minor": "Minor"}
 
 
+CODE = r"[A-Z]{2,5} (?:\d{3}[A-Z]{0,3}|\d{2}[A-Z]{1,3}|\d[A-Z]{2,3})"
+
+
+def versions_of(catalog):
+    """{code: its other versions}: a course and its summer, writing or honors
+    version (ANTH 127 and ANTH 127S, HIST 010 and HIST 010W, RLST 013 and
+    RLST 013H): one subject, a number that differs by one S, W or H, the same
+    title and units, and each entry says "Credit is awarded for one of ..."
+    with the other. A student gets credit for one of them only."""
+    def credit_codes(info):
+        found = set()
+        for sentence in re.findall(r"Credit is awarded for (?:only )?one of (?!the following sequences)([^.]*)", info.get("description") or ""):
+            found |= set(re.findall(CODE, sentence))
+        return found
+
+    def one_letter_more(short, long):
+        return any(long[:i] + long[i + 1:] == short for i in range(len(long)) if long[i] in "SWH")
+    versions = {}
+    for code, info in catalog.items():
+        subject, number = code.split(" ")
+        for other in credit_codes(info):
+            if other == code or other not in catalog or not other.startswith(subject + " "):
+                continue
+            o = catalog[other]
+            if (one_letter_more(number, other.split(" ")[1]) or one_letter_more(other.split(" ")[1], number)) and \
+                    code in credit_codes(o) and o["title"].lower() == info["title"].lower() and o["units"] == info["units"]:
+                versions.setdefault(code, set()).add(other)
+                versions.setdefault(other, set()).add(code)
+    return versions
+
+
+def with_versions_joined(node, versions):
+    """In a list of several courses, a course and its other version ("ANTH 127
+    or ANTH 127S", two items of "two courses from ...") are one choice: credit
+    is given for one of them. In a list counted in units, at most one of them
+    counts."""
+    if "items" not in node:
+        return node
+    node["items"] = [with_versions_joined(i, versions) for i in node["items"]]
+    if node.get("type") not in ("choose", "units") or (node.get("type") == "choose" and node.get("count") == 1):
+        return node
+    codes = [i.get("code") if i.get("type") == "course" else None for i in node["items"]]
+    groups = []
+    for code in codes:
+        if code and code in versions and not any(code in g for g in groups):
+            group = [code] + [c for c in codes if c and c != code and c in versions[code]]
+            if len(group) > 1:
+                groups.append(group)
+    for group in groups:
+        if node["type"] == "units":
+            limits = node.setdefault("limits", [])
+            if not any(limit.get("most") == 1 and set(limit["codes"]) == set(group) for limit in limits):
+                limits.append({"most": 1, "codes": group})
+            continue
+        at = codes.index(group[0])
+        joined = {"type": "choose", "count": 1, "items": [i for i in node["items"] if i.get("code") in group]}
+        node["items"] = [joined if k == at else i for k, i in enumerate(node["items"]) if k == at or i.get("code") not in group]
+        codes = [i.get("code") if i.get("type") == "course" else None for i in node["items"]]
+    return node
+
+
 def with_lettered_courses(node, numbers, catalog):
     """The catalog writes "ANTH 115E-Z" for every lettered course of a number
     (ANTH 115E North American Prehistory, ANTH 115M Prehistory of California,
@@ -75,6 +136,7 @@ def main():
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
     topics = {c for c, info in catalog.items() if info.get("topics")}
     aliases = aliases_of(catalog)
+    versions = versions_of(catalog)
     unfixed = "--unfixed" in sys.argv
     output_dir = UNFIXED_DIR if unfixed else OUTPUT_DIR
     choices = {}
@@ -131,7 +193,7 @@ def main():
             for section in result["sections"]:
                 requirement = section["requirement"]
                 rows.without_text_only_choices({"items": [requirement]})
-                requirement = with_twins_joined(requirement, catalog)
+                requirement = with_versions_joined(with_twins_joined(requirement, catalog), versions)
                 requirement = prose.without_single_option_choices(without_repeats(requirement))
                 section["requirement"] = requirement
                 kept.append(section)

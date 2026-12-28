@@ -293,6 +293,33 @@ def test_program_wide_rules_are_shown():
     check("Riverside Music Performance Track: the juries are in its notes", "Juries are mandatory" in narrative("music-b-a-performance-track"))
 
 
+def test_versions_of_one_course_count_once():
+    """A course and its summer, writing or honors version ("ANTH 127 or ANTH
+    127S", catalog p. 115): credit is given for one of them, so in a list of
+    several courses they are one choice, and a list counted in units counts
+    one of them."""
+    spec = importlib.util.spec_from_file_location("ucr_build_majors", os.path.join("pipeline", "campuses", "ucr", "build_majors.py"))
+    majors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(majors)
+    with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
+        catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    versions = majors.versions_of(catalog)
+    check("Riverside versions: ANTH 127S, HIST 010W, RLST 013H; not the parts of a language sequence",
+          versions.get("ANTH 127") == {"ANTH 127S"} and versions.get("HIST 010") == {"HIST 010W"} and
+          versions.get("RLST 013H") == {"RLST 013"} and "GER 001" not in versions and "EDUC 171" not in versions, versions.get("HIST 010"))
+    course = lambda code: {"type": "course", "code": code}
+    got = majors.with_versions_joined({"type": "choose", "count": 2, "items": [course("ANTH 103"), course("ANTH 127"), course("ANTH 127S")]}, versions)
+    check("Riverside versions: one choice in a list of two courses",
+          got["items"] == [course("ANTH 103"), {"type": "choose", "count": 1, "items": [course("ANTH 127"), course("ANTH 127S")]}], got)
+    got = majors.with_versions_joined({"type": "units", "units": 8, "items": [course("TFDP 177"), course("TFDP 177S"), course("TFDP 112F")]}, versions)
+    check("Riverside versions: one of them in a list counted in units",
+          len(got["items"]) == 3 and got["limits"] == [{"most": 1, "codes": ["TFDP 177", "TFDP 177S"]}], got)
+    minor = program_node("anthropology-minor", "Requirements", 0)
+    check("Riverside Anthropology minor: ANTH 127 or 127S is one of the two cultural courses",
+          {"type": "choose", "count": 1, "items": [{"type": "course", "code": "ANTH 127", "status": "active"},
+                                                   {"type": "course", "code": "ANTH 127S", "status": "active"}]} in minor["items"], minor["label"])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -306,5 +333,6 @@ if __name__ == "__main__":
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
+    test_versions_of_one_course_count_once()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

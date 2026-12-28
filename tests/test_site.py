@@ -1013,6 +1013,13 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         const p = withAllocation(() => progress(graph.major.sections[i].requirement.items[0], 's' + i + '.0')); return [p.have, p.need]; })""")
     check("ucr: Dance Making electives take movement practice courses, 4 units at most", got == [[4, 8], [4, 8]], got)
     ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # "ANTH 127 or ANTH 127S" (its summer version) is one of the minor's two cultural courses.
+    ucr_open("anthropology-minor")
+    got = ucsd.evaluate("""() => [['ANTH 127', 'ANTH 127S'], ['ANTH 127S', 'ANTH 103']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWS'[i]]));
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[0], 's0.0')); return [p.have, p.need]; })""")
+    check("ucr: ANTH 127 and its summer version ANTH 127S count as one course", got == [[1, 2], [2, 2]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
     # A retired course (the program names it; the current catalog doesn't
     # list it): never planned, marked "Retired" with the last catalog that
     # listed it, and a student who took it can mark it taken, and it counts.
