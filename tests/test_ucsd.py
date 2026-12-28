@@ -188,6 +188,42 @@ def test_regex_speed():
     check("'for' phrases are fast on a long run of digits", time.time() - start < 0.5, time.time() - start)
 
 
+# ---- Programs (data/ucsd/programs, built by build_majors.py from data/ucsd/majors) ----
+
+def program(stem):
+    with open(os.path.join("data", "ucsd", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def walk(node):
+    yield node
+    for item in node.get("items", []):
+        yield from walk(item)
+
+
+def program_nodes(stem, test=lambda n: True):
+    return [n for s in program(stem)["sections"] for n in walk(s["requirement"]) if test(n)]
+
+
+def codes_in(node):
+    return {n["code"] for n in walk(node) if n.get("type") == "course"}
+
+
+BIOLOGY_BS = ["ecology-behavior-and-evolution-bs", "general-biology-bs", "human-biology-bs", "microbiology-bs",
+              "molecular-and-cell-biology-bs", "neurobiology-bs"]
+
+
+def test_bisp_lab_or_elective():
+    """A BISP 196/197/199 used for the lab can't be followed by another as an
+    elective (BIOL-ug "Special Studies Courses"). The planner can't count
+    that across two lists, so the sentence is shown on the electives."""
+    for stem in BIOLOGY_BS:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("BISP lab sentence on %s electives" % stem,
+              electives and all("cannot also use subsequent quarters of BISP 196, 197, or 199" in (n.get("notes") or "")
+                                for n in electives), len(electives))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -198,5 +234,6 @@ if __name__ == "__main__":
     test_readings(ucsd_parser)
     test_grades_per_course()
     test_regex_speed()
+    test_bisp_lab_or_elective()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
