@@ -100,6 +100,14 @@ def test_retired_courses_in_hand_translations():
     # MCB, Genetics track 1: INTEGBI 163 is in List A, so it is in List A's "at least one".
     node = labelled("molecular-and-cell-biology-ba", "Electives", "Emphasis (choose one)")
     node = [n for n in node if "INTEGBI 163" in courses(n)]
+    # ... and retired PBHLTH 141 is in List B (ucb/molecular-and-cell-biology-ba/3, /5;
+    # life-science-business-and-entrepreneurship-ba-bs/13, /16).
+    for stem in ("molecular-and-cell-biology-ba", "life-science-business-and-entrepreneurship-ba-bs"):
+        lists = [n for s in program(stem)["sections"] for n in nodes(s["requirement"]) if n.get("label") == "Electives"
+                 and "PBHLTH 142" in courses(n) and "INTEGBI 163" in courses(n)]
+        check("%s Genetics tracks: PBHLTH 141 is a List B option" % stem, len(lists) == 2 and all(
+            courses(n).get("PBHLTH 141") == "inactive" and any("PBHLTH 141" in l["codes"] and "PBHLTH 142" in l["codes"] for l in n["limits"])
+            for n in lists))
     check("MCB Genetics tracks: INTEGBI 163 is a List A option",
           len(node) == 2 and all(any("INTEGBI 163" in l["codes"] and "INTEGBI 162" in l["codes"] for l in n["limits"]) for n in node))
 
