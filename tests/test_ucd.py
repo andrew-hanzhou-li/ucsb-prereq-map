@@ -522,6 +522,15 @@ def test_one_row_across_groups():
           len(lists) == 2 and all("only one of them counts in the core groups" in n.get("notes", "") for n in lists), len(lists))
 
 
+def test_emphasis_totals():
+    """Animal Science minor's Animal Biology emphasis is 'additional units to
+    complete the 20-unit total' (printed 8): with ANS 015 the three picks are
+    11 units, so the list says 9 more are needed then."""
+    extra = [n for n in in_program("animal-science-minor", "NUT 115") if n.get("label") == "Additional units to complete the 20-unit total"]
+    check("totals: Animal Biology says how many units complete the 20",
+          any("9 more units" in n.get("notes", "") for n in extra), [n.get("notes") for n in extra])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -541,5 +550,6 @@ if __name__ == "__main__":
     test_excluded_courses()
     test_course_in_two_categories()
     test_one_row_across_groups()
+    test_emphasis_totals()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
