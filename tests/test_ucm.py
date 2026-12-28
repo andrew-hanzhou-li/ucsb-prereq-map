@@ -258,6 +258,36 @@ def test_or_rows_in_units_lists():
     check("an or row of a units list counts one course", not unlimited, unlimited)
 
 
+def test_limits_name_courses_of_their_list():
+    """A limit is about courses of its own list. Environmental Engineering's
+    "A maximum of 4 Undergraduate Research (ENGR 095 /ENGR 195) units may be
+    used as technical elective units" named two courses the list didn't
+    have, so they couldn't count at all. Every Merced program: a course a
+    limit names is in its list, itself or under its other code."""
+    import glob
+    with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
+        twins = {c["code"]: c.get("cross_listed") or [] for c in json.load(f)["courses"]}
+
+    def walk(node):
+        yield node
+        for item in node.get("items") or []:
+            yield from walk(item)
+
+    outside = []
+    for path in sorted(glob.glob(os.path.join("data", "ucm", "programs", "*.json"))):
+        if path.endswith("index.json"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            sections = json.load(f)["sections"]
+        for section in sections:
+            for node in walk(section["requirement"]):
+                have = set(rule_codes(node))
+                for limit in node.get("limits") or []:
+                    outside += [(os.path.basename(path), c) for c in limit["codes"]
+                                if c not in have and not have & set(twins.get(c, []))]
+    check("a limit names only courses of its list", not outside, outside[:10])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -267,5 +297,6 @@ if __name__ == "__main__":
     test_unit_headings()
     test_courses_in_lists()
     test_or_rows_in_units_lists()
+    test_limits_name_courses_of_their_list()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
