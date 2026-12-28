@@ -308,8 +308,24 @@
                     "code": "SE 165"
                   },
                   {
-                    "type": "text",
-                    "text": "Additional Technical Elective"
+                    "type": "choose",
+                    "count": 1,
+                    "items": [
+                      {
+                        "type": "any",
+                        "subject": "SE",
+                        "level": "upper",
+                        "except": [
+                          "SE 165",
+                          "SE 195",
+                          "SE 197",
+                          "SE 198"
+                        ]
+                      }
+                    ],
+                    "label": "Additional technical elective",
+                    "open": true,
+                    "notes": "The catalog: \"SE 165 as the capstone course and an additional technical elective\". It is a fourth technical elective, besides the three below, chosen with the department's approval like them."
                   }
                 ],
                 "label": "SHM/NDE Capstone"

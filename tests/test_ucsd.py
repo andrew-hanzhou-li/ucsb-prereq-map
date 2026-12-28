@@ -377,6 +377,17 @@ def test_bisp_lab_or_elective_counted():
           not any("BISP 196" in r["codes"] for r in site_graph("biology-bs-bioinformatics").get("one_credit", [])))
 
 
+def test_shm_capstone_elective_counted():
+    """SHM/NDE: "SE 165 as the capstone course and an additional technical
+    elective" (SE-ug). The additional elective is a list the planner counts."""
+    for stem in ["structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation", "structural-engineering-bs"]:
+        capstone = program_nodes(stem, lambda n: n.get("label") == "SHM/NDE Capstone")
+        check("SHM/NDE capstone elective counted in %s" % stem, len(capstone) == 1 and
+              not any(i["type"] == "text" for i in capstone[0]["items"]) and
+              any(i.get("label") == "Additional technical elective" and "SE 181" in codes_in(i) and "SE 165" not in codes_in(i)
+                  for i in capstone[0]["items"]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -400,5 +411,6 @@ if __name__ == "__main__":
     test_biology_labs_counted()
     test_one_special_studies_elective()
     test_bisp_lab_or_elective_counted()
+    test_shm_capstone_elective_counted()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
