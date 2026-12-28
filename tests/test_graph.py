@@ -607,6 +607,9 @@ ADDED = [
     ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "ECE 130A"),
     ("physics-ba", "v5sqvmOd", "ME 151A"),
     ("physics-ba", "v5sqvmOd", "GEOG 115A"),
+    # A course the catalog names only by an internal ID it can't resolve.
+    ("theater-ba", "nl0gr3jW", "THTR 135"),
+    ("theater-production-and-design-minor", "GRNIbT09", "THTR 135"),
 ]
 
 # "At least 14 courses and at least 56 units": the units too (program, rule, units).
