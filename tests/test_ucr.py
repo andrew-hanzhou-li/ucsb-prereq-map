@@ -367,6 +367,26 @@ def test_japanese_mcs_134_misprint():
           node["label"] == "Japanese literature and culture" and "MCS 134" not in codes(node) and "JPN 134" in codes(node) and
           "MCS 114" in node["notes"], node["label"])
 
+def test_anthropology_concentration_units():
+    """Anthropology: "At least 6 courses (24 units) in one area of
+    concentration" (p. 114): the two courses in two subdisciplines (four, one
+    in each, for the four field approach) come on top of the concentration's
+    list, so they are counted, not only words: 24 units for the B.A., 28 for
+    the B.S. (one more course in the list). Also inside Anthropology/Law and
+    Society, which takes the B.A. requirements."""
+    def counted(node):
+        return sum(i["units"] for i in node["items"] if i["type"] == "units"), [i["type"] for i in node["items"] if i["type"] == "text"]
+    names = {"archeology": "Archeology", "medical-anthropology": "Medical Anthropology",
+             "black-and-black-diaspora-studies": "Black and Black Diaspora Studies", "four-field-approach": "Four field approach"}
+    for degree, units in (("b-a", 24), ("b-s", 28)):
+        for stem, name in names.items():
+            got = counted(program_node("anthropology-%s-%s-concentration" % (degree, stem), "3. At least 6 courses"))
+            check("Riverside Anthropology %s %s: the concentration counts %d units" % (degree.upper(), name, units), got == (units, []), got)
+    options = program_node("anthropology-law-and-society-b-a", "1. Anthropology requirements", 2)
+    for option in options["items"]:
+        got = counted(option)
+        check("Riverside Anthropology/Law and Society %s: the concentration counts 24 units" % option["label"], got == (24, []), got)
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
@@ -386,5 +406,6 @@ if __name__ == "__main__":
     test_tfdp_minor_production_units()
     test_latin_american_minor_old_codes()
     test_japanese_mcs_134_misprint()
+    test_anthropology_concentration_units()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
