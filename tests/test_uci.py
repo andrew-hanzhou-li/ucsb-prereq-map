@@ -245,6 +245,14 @@ def test_programs():
           node is not None and not unlettered & set(codes_in(node)) and "BIO SCI N120A" not in codes_in(node) and
           {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N110"} <= set(codes_in(node)))
 
+    # Environmental and Earth System Science: the Geosciences Education concentration (a
+    # teaching credential, not planned) is shown in words, as an optional section.
+    section = next((s for s in program("environmental-and-earth-system-science-b-s")["sections"]
+                    if "Geosciences Education" in s["name"]), None)
+    check("earth system science: the Geosciences Education concentration is shown, optional and uncounted",
+          section is not None and section.get("optional") and section["requirement"]["type"] == "text" and
+          "EDUC 158" in section["requirement"]["text"])
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
