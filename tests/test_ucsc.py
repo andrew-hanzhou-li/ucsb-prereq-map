@@ -373,6 +373,24 @@ def test_catalog_corrections():
                      for n in lists_with(program, name, course)]
         check("%s: the comprehensive course %s is not also an elective" % (stem, course),
               bool(exit_part and elsewhere) and course in codes_in(exit_part) and not shares(exit_part))
+    # Computer Engineering B.S.: "CSE 195 (if not used to satisfy the DC or capstone requirement)".
+    # Its DC group, inside "Course Requirements (all concentrations)", doesn't share; the capstone
+    # group beside it still does (CSE 123A-B may also be electives), with the rule in its notes.
+    program = built_program("computer-engineering-b-s")
+    groups = {}
+
+    def labelled_groups(node):
+        if node.get("label"):
+            groups.setdefault(node["label"], node)
+        for item in node.get("items") or []:
+            labelled_groups(item)
+    for part in program["sections"]:
+        labelled_groups(part["requirement"])
+    dc, exit_part, capstone = (groups.get(k) for k in ("Disciplinary Communication (DC) Requirement", "Comprehensive Requirement", "Capstone Requirement"))
+    check("Computer Engineering B.S.: the DC course CSE 195 is not also a concentration elective",
+          bool(dc) and "CSE 195" in codes_in(dc) and not shares(dc) and bool(lists_with(program, "Concentration Courses", "CSE 195")))
+    check("... the capstone still shares, and its notes tell of CSE 195 and ECE 118",
+          bool(exit_part and capstone) and shares(exit_part) and "CSE 195" in (capstone.get("notes") or "") and "ECE 118" in (capstone.get("notes") or ""))
 
 
 if __name__ == "__main__":
