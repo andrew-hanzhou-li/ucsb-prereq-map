@@ -172,6 +172,13 @@ def test_programs():
     top = [i for s in program(stem)["sections"] if s["name"] == "Departmental Requirements" for i in s["requirement"]["items"]]
     check("computational physics: PHYSICS 53 is no longer required outright", not any(i.get("code") == "PHYSICS 53" for i in top))
 
+    # Pharmaceutical Sciences: "To count as an upper division elective, PHRMSCI H199 must be
+    # taken in addition to at least 12 units of PHRMSCI 199 or ..." (no node holds it: a note).
+    for stem in ("pharmaceutical-sciences-b-s", "pharmaceutical-sciences-b-s-medicinal-pharmacology-specialization"):
+        node = labelled(stem, "E. Upper-Division Electives", "Upper-division electives")
+        check("%s: the PHRMSCI H199 condition is shown" % stem,
+              node is not None and "PHRMSCI H199" in codes_in(node) and "at least 12 units of PHRMSCI 199" in (node.get("notes") or ""))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
