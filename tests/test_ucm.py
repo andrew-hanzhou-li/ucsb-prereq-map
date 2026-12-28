@@ -1,5 +1,5 @@
 """
-test_ucm.py: checks on UC Merced's requisite reader.
+test_ucm.py: checks on UC Merced's requisite reader and program files.
 
     py tests/test_ucm.py
 
@@ -117,11 +117,83 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def program_rule(stem, section, label=None):
+    """A rule of a built program file (data/ucm/programs/<stem>.json): the
+    section's requirement, or the first rule under it whose label starts so."""
+    with open(os.path.join("data", "ucm", "programs", stem + ".json"), encoding="utf-8") as f:
+        sections = json.load(f)["sections"]
+
+    def find(node):
+        if (node.get("label") or "").lower().startswith(label.lower()):
+            return node
+        for item in node.get("items") or []:
+            found = find(item)
+            if found is not None:
+                return found
+        return None
+    for s in sections:
+        if s["name"] == section:
+            return s["requirement"] if label is None else find(s["requirement"])
+    return None
+
+
+def rule_codes(node):
+    """Every course code in a rule."""
+    if node.get("type") == "course":
+        return [node["code"]]
+    return [c for item in node.get("items") or [] for c in rule_codes(item)]
+
+
+def test_unit_headings():
+    """Merced's headings give a list's units ("Upper Division Electives (20
+    units)", "[15-16 units]": the low end). Courses of 2 or 3 units then need
+    one more course, so each of these lists has the heading's units as its
+    minimum."""
+    cogs_ba, cogs_bs = "cognitive-science-b-a", "cognitive-science-b-s"
+    dsc = "data-science-and-computing-b-s-%s-emphasis"
+    mist = "management-of-innovation-sustainability-and-technology-b-a-%s-emphasis"
+    elective = "Additional Upper Division Elective Requirement"
+    wanted = [
+        (cogs_ba, "Additional Upper Division Cognitive Science Requirement", "Additional Upper Division Cognitive Science Requirement", 16),
+        (cogs_ba, elective, elective, 4),
+        (cogs_bs, "Additional Upper Division Cognitive Science Requirement", "Additional Upper Division Cognitive Science Requirement", 16),
+        (cogs_bs, elective, elective, 4),
+        (cogs_ba + "-cognitive-neuroscience-emphasis", "Cognitive Neuroscience Emphasis Track Requirements", "Upper Division Emphasis Track Requirement", 16),
+        (cogs_ba + "-cognitive-neuroscience-emphasis", "Cognitive Neuroscience Emphasis Track Requirements", elective, 4),
+        (cogs_bs + "-cognitive-neuroscience-emphasis", "Cognitive Neuroscience Emphasis Track Requirements", "Fourth Emphasis Course", 4),
+        (cogs_bs + "-cognitive-neuroscience-emphasis", "Cognitive Neuroscience Emphasis Track Requirements", elective, 4),
+        (cogs_ba + "-language-and-culture-emphasis", "Language and Culture Emphasis Track Requirements", "Fourth Emphasis Course", 4),
+        (cogs_ba + "-language-and-culture-emphasis", "Language and Culture Emphasis Track Requirements", elective, 4),
+        (cogs_bs + "-language-and-culture-emphasis", "Language and Culture Emphasis Track Requirements", "Fourth Emphasis Course", 4),
+        (cogs_bs + "-language-and-culture-emphasis", "Language and Culture Emphasis Track Requirements", elective, 4),
+        (cogs_ba + "-computation-and-cognition-emphasis", "Computation and Cognition Emphasis Track Requirements", "Fourth Emphasis Course", 4),
+        (cogs_ba + "-computation-and-cognition-emphasis", "Computation and Cognition Emphasis Track Requirements", elective, 4),
+        (cogs_bs + "-computation-and-cognition-emphasis", "Computation and Cognition Emphasis Track Requirements", "Fourth Emphasis Course", 4),
+        (cogs_bs + "-computation-and-cognition-emphasis", "Computation and Cognition Emphasis Track Requirements", elective, 4),
+        ("communication-and-media-b-a", "Upper Division Major Requirements", "Upper Division Electives", 20),
+        (mist % "custom", "Custom Emphasis Requirements", "MIST Core Elective Requirement", 15),
+        (mist % "sustainability-management", "Sustainability Management Emphasis Requirements", "MIST Core Elective Requirement", 15),
+        ("psychology-b-a", "Upper Division Major Requirements", "Upper Division Psychology Requirement", 8),
+        ("psychology-b-a-health-psychology-emphasis", "Upper Division Major Requirements", "Upper Division Psychology Requirement", 8),
+        ("psychology-b-a-social-psychology-emphasis", "Upper Division Major Requirements", "Upper Division Psychology Requirement", 8),
+        ("history-b-a", "Lower Division Major Requirements", "Additional History Courses", 12),
+    ] + [(dsc % e, "Upper Division Computational and Statistical Electives", "Upper Division Computational and Statistical Electives", 10)
+         for e in ("applied-mathematics", "biology", "environmental-systems-science", "materials-science-and-engineering",
+                   "physics", "chemistry", "custom")]
+    wrong = []
+    for stem, section, label, units in wanted:
+        rule = program_rule(stem, section, label)
+        if rule is None or rule.get("min_units") != units:
+            wrong.append((stem, label, rule and rule.get("min_units")))
+    check("a heading's units are the list's minimum", not wrong, wrong)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
         ucm_parser = build_prereqs.make_parser(json.load(f)["courses"])
     test_readings(ucm_parser)
     test_labels(ucm_parser)
+    test_unit_headings()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
