@@ -587,6 +587,15 @@ def test_suggested_double_count():
           {c for i in shared[0]["items"] for c in ([i.get("code")] + [j.get("code") for j in i.get("items") or []])}, shared)
 
 
+def test_two_more_from_lists():
+    """Design AB: 'Choose two from list A, B, or C that have not been
+    previously counted', and List B includes 'One from the following approved
+    list may count': those courses are options of the two, one at most."""
+    two = [n for n in in_program("design-ab", "CDM 100") if n.get("count") == 2]
+    check("two more: Design's last two may include one approved non-DES course",
+          len(two) == 1 and any(l.get("most") == 1 and "DRA 124A" in l["codes"] for l in two[0].get("limits", [])), two[:1])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -612,5 +621,6 @@ if __name__ == "__main__":
     test_focus_area_math()
     test_competencies_share()
     test_suggested_double_count()
+    test_two_more_from_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
