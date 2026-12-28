@@ -1,6 +1,85 @@
 {
  "about": "Hand corrections to UC Riverside program files, from audits against the catalog pages. Keyed by file stem. 'replace': a section or a labeled group replaced by a node written from the page; 'remove': sections that are not requirements; 'edits': Berkeley-style edits. Each has 'why'.",
  "programs": {
+  "business-administration-finance-minor": {
+   "replace": [
+    {
+     "section": "Upper-division courses (four courses, 16 units)",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "BUS 133, or both BUS 106 and BUS 132, then other finance courses to make four",
+      "items": [
+       {
+        "type": "all",
+        "label": "With BUS 133",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUS 133"
+         },
+         {
+          "type": "choose",
+          "count": 3,
+          "label": "Additional upper-division finance courses",
+          "notes": "BUS 134 and BUS 136 are highly recommended",
+          "items": [
+           "BUAS 101",
+           "BUS 131",
+           "BUS 134",
+           "BUS 135",
+           "BUS 136",
+           "BUS 137",
+           "BUS 138",
+           "BUS 139",
+           "BUS 140E",
+           "BUS 141",
+           "BUS 142",
+           "BUS 147"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "With BUS 106 and BUS 132",
+        "items": [
+         {
+          "type": "course",
+          "code": "BUS 106"
+         },
+         {
+          "type": "course",
+          "code": "BUS 132"
+         },
+         {
+          "type": "choose",
+          "count": 2,
+          "label": "Additional upper-division finance courses",
+          "notes": "BUS 134 and BUS 136 are highly recommended",
+          "items": [
+           "BUAS 101",
+           "BUS 131",
+           "BUS 134",
+           "BUS 135",
+           "BUS 136",
+           "BUS 137",
+           "BUS 138",
+           "BUS 139",
+           "BUS 140E",
+           "BUS 141",
+           "BUS 142",
+           "BUS 147"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Page (p. 185): 'Required: Either BUS 133 or BUS 106, BUS 132', then additional finance courses 'to meet 4-course minor requirement'. BUS 133 earns no credit beside BUS 132 or BUS 106, so the choice is BUS 133 or the pair."
+    }
+   ]
+  },
   "anthropology-b-a-black-and-black-diaspora-studies-concentration": {
    "replace": [
     {

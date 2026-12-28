@@ -229,6 +229,19 @@ def test_notes_say_no_row_or_list_entry():
           and "so it meets this requirement and the one above" in text, notes)
 
 
+def test_finance_minor_two_routes():
+    """Finance minor (p. 185): BUS 133 and three electives, or BUS 106, BUS 132
+    and two; BUS 133 earns no credit beside the other two."""
+    section = program_node("business-administration-finance-minor", "Upper-division")
+    routes = []
+    for route in section.get("items", []):
+        routes.append(([i["code"] for i in route["items"] if i["type"] == "course"],
+                       [(i["count"], len(i["items"])) for i in route["items"] if i["type"] == "choose"]))
+    check("Riverside Finance minor: BUS 133 and three, or BUS 106 with BUS 132 and two",
+          (section.get("type"), section.get("count"), routes) ==
+          ("choose", 1, [(["BUS 133"], [(3, 12)]), (["BUS 106", "BUS 132"], [(2, 12)])]), routes)
+
+
 def test_units_are_not_course_numbers():
     """The course reader took a course number for units: "ECON 060
     Engineering ECON 060 Engineering Economics 4" (the code printed twice)
@@ -449,6 +462,7 @@ if __name__ == "__main__":
     test_math_005c_fills_two_rows()
     test_either_or_in_unit_lists()
     test_notes_say_no_row_or_list_entry()
+    test_finance_minor_two_routes()
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
