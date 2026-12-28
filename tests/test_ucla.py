@@ -334,7 +334,41 @@ def test_older_open_points():
           sorted(have & {"EPS SCI M187", "EPS SCI 199", "EPS SCI 136A", "EPS SCI M171"}))
 
 
+# "Each course must be at least 4 units": each_units on the lists the rule covers
+# that have a smaller (or variable-unit) course: program, list, section, inside.
+EACH_UNITS = [
+    ("applied-mathematics-bs", "Electives", "The Major", None),
+    ("asian-american-studies-ba", "Elective Courses", "The Major", None),
+    ("digital-humanities-ba", "Upper-Division Elective Courses", "The Major", None),
+    ("ecology-behavior-and-evolution-bs", "Coursework", "The Major", None),
+    ("ecology-behavior-and-evolution-bs", "Microbiology", "The Major", None),
+    ("marine-biology-bs", "Mentored research", "The Major", None),
+    ("education-and-social-transformation-ba", "Community Engagement Course", "The Major", None),
+    ("english-ba", "(3) Elective Courses", "The Major", None),
+    ("environmental-science-bs", "Additional Courses", "The Major", "Atmospheric and Oceanic Sciences Minor"),
+    ("american-literature-and-culture-ba", "American Culture Courses from Other Departments", "The Major", None),
+    ("african-american-studies-ba", "Additional Upper-Division Electives", "The Major", None),
+    # (Two 2-unit courses count as one only by department exception.)
+    ("jewish-studies-ba", "Hebrew", "The Major", None),
+    ("middle-eastern-studies-ba", "Required Elective Courses", "The Major", None),
+    ("ancient-near-east-and-egyptology-ba", "Required Elective Courses", "The Major", None),
+]
+
+
+def test_each_units():
+    for program, label, section, inside in EACH_UNITS:
+        node = group(program, label, inside, section_name=section)
+        check("%s: each course of %r is at least 4 units" % (program, label), node.get("each_units") == 4, node.get("each_units"))
+    # (Only where the rule reaches: the applied electives, not the computing lists.)
+    check("applied-mathematics-bs: the computing electives have no unit minimum",
+          "each_units" not in group("applied-mathematics-bs", "Program in Computing Electives"))
+    # (A variable-unit course stays in the list: it counts with enough units.)
+    check("english-ba: ENGL 199 stays an elective", "ENGL 199" in codes(group("english-ba", "(3) Elective Courses")))
+    check("english-ba: the 5-unit maximum is shown", "4 or 5 units" in group("english-ba", "(3) Elective Courses").get("notes", ""))
+
+
 if __name__ == "__main__":
+    test_each_units()
     test_older_open_points()
     test_substitutes_in_a_choice()
     test_together()

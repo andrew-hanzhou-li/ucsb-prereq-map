@@ -304,7 +304,7 @@ def with_edit(result, section, edit, catalog):
         own = dict(edit["apart"], type="units", items=[resolved({"type": "course", "code": c}, catalog) for c in course_codes(rule)])
         node.clear()
         node.update(type="all", label=label, items=[dict(rule, label=label + ": courses"), own])
-    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times"):
+    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times") and not node.get("open"):
         print("WARNING: %s: %r asks for %d of %d" % (result["name"], node.get("label"), node["count"], len(node["items"])))
 
 
