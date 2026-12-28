@@ -229,6 +229,11 @@ def test_programs():
     check("chicano/latino studies: lower-division AFAM and ASIANAM count for C",
           {"AFAM 40A", "ASIANAM 50", "AFAM 111A", "CHC/LAT 183"} <= set(codes_in(node)) and node["count"] == 1)
 
+    # Psychology E: "seven additional four-unit COGS lecture courses": no COGS 112L laboratories.
+    node = next(s["requirement"] for s in program("psychology-b-s")["sections"] if s["name"].startswith("E."))
+    check("psychology: no laboratories among the lecture electives",
+          not any(c.startswith("COGS 112L") for c in codes_in(node)) and {"COGS 112A", "COGS 199"} <= set(codes_in(node)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
