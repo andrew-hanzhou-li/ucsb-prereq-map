@@ -5712,7 +5712,7 @@
       "type": "choose",
       "count": 2,
       "label": "C. Upper-Division Biology Electives",
-      "notes": "Select two upper-division, four-unit courses. Psychology/Biological Sciences double majors may also use PSYCH 112A-PSYCH 112C.",
+      "notes": "Select two upper-division, four-unit courses. Courses of fewer than 4 units (seminars, 1-unit labs, research for fewer units) don't count; 5-unit lecture-laboratory courses do. Psychology/Biological Sciences double majors may also use PSYCH 112A-PSYCH 112C.",
       "items": [
        {
         "type": "range",
@@ -5748,9 +5748,10 @@
        "PHRMSCI 173",
        "PHRMSCI 174",
        "PHRMSCI 177"
-      ]
+      ],
+      "each_units": 4
      },
-     "why": "'Select two upper-division, four-unit courses from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190' and six PHRMSCI courses: the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+     "why": "'Select two upper-division, four-unit courses from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190' and six PHRMSCI courses: the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count. 'Four-unit courses': each course needs 4 units or more (D113 and D114, 1 unit each, finished the list); the page names no 5-unit exception, so 5-unit courses count."
     }
    ]
   },
@@ -5816,11 +5817,12 @@
           ]
          }
         ],
-        "notes": "One 4-unit course from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)."
+        "notes": "One 4-unit course from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C). Courses of fewer than 4 units don't count; 5-unit lecture-laboratory courses do.",
+        "each_units": 4
        }
       ]
      },
-     "why": "'Select one 4-unit course from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)': the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+     "why": "'Select one 4-unit course from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)': the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count. 'One 4-unit course': a course of fewer than 4 units (BIO SCI D113, E107, N123L) doesn't count; the page names no 5-unit exception, so 5-unit courses count."
     }
    ]
   },

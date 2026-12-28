@@ -253,6 +253,11 @@ def test_programs():
     check("physiology and exercise science: the elective ranges are lettered courses only, without N120A-C",
           node is not None and not unlettered & set(codes_in(node)) and "BIO SCI N120A" not in codes_in(node) and
           {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N110"} <= set(codes_in(node)))
+    # "Four-unit courses": BIO SCI D113 and D114 (1 unit each) don't finish them.
+    for stem, section, label in (("human-biology-b-s", "Major Requirements for the B.S. in Human Biology", "C. Upper-Division Biology Electives"),
+                                 ("physiology-and-exercise-science-b-s", "B. Upper-Division Electives", "Select one 4-unit course")):
+        node = labelled(stem, section, label)
+        check("%s: each elective has 4 units or more" % stem, node is not None and node.get("each_units") == 4)
 
     # Environmental and Earth System Science: the Geosciences Education concentration (a
     # teaching credential, not planned) is shown in words, as an optional section.
