@@ -117,18 +117,28 @@ function examUsed(code, counted, choices) {
     { codes: ["BILD 10"], after: ["BILD 1"] }     BILD 10 earns nothing after
                                                   BILD 1; before it, both count
     { codes: ["ECE 109"], after: [...], units: 1 }     1 unit then: only a note
+    { codes: [...], outside: true }               some are only prerequisites of the
+                                                  program: Auto-fill plans one, and
+                                                  the count leaves it alone
+    { codes: [...], major_only: true }            the second counts for units, not for
+                                                  the major
     withoutCredit()   the course among `others` that leaves this one without
-                      credit, or null
-    besidePlan()      the same, among everything done or planned
+                      credit, or null (`forUnits`: without units toward the degree).
+                      An exam takes no credit away: with PHYS 2A from AP Physics C
+                      and PHYS 40A taken, the exam gives way
+    besidePlan()      the same, among everything done or planned (`examToo`: also an
+                      exam whose credit this course would take the place of)
+    earnsNothingAfter()   does this course earn nothing once the other one was taken?
+                      (for two courses that need not be planned yet)
 */
-function withoutCredit(code, others) {
+function withoutCredit(code, others, forUnits) {
   const own = codesOf(code);
   for (const rule of graph.one_credit || []) {
-    if (rule.units || !rule.codes.some(c => own.includes(c))) continue;
+    if (rule.units || rule.outside || (forUnits && rule.major_only) || !rule.codes.some(c => own.includes(c))) continue;
     // (After a course: whether or not that one counts for this program.)
     const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other))
-                             : rule.codes.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other) && !withoutCredit(other, [])) ||
-                               others.find(other => !own.includes(other) && codesOf(other).some(c => rule.codes.includes(c)));
+                             : rule.codes.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other) && !withoutCredit(other, [], forUnits)) ||
+                               others.find(other => !own.includes(other) && !examOnly(other) && codesOf(other).some(c => rule.codes.includes(c)));
     if (rival) return rival;
   }
   return null;
@@ -136,9 +146,9 @@ function withoutCredit(code, others) {
 
 // (For a course that isn't planned yet, so before its quarter is known: "not after
 // BILD 1" keeps BILD 10 out beside a planned BILD 1, and BILD 1 beside a planned BILD 10.)
-function besidePlan(code) {
+function besidePlan(code, examToo) {
   const own = codesOf(code);
-  const there = codes => codes.find(c => !own.includes(c) && inPlanOrDone(c));
+  const there = codes => codes.find(c => !own.includes(c) && inPlanOrDone(c) && (examToo || !examOnly(c)));
   for (const rule of graph.one_credit || []) {
     if (rule.units) continue;
     const rival = rule.codes.some(c => own.includes(c)) ? there(rule.after || rule.codes)
@@ -148,13 +158,22 @@ function besidePlan(code) {
   return null;
 }
 
+function earnsNothingAfter(code, first) {
+  const own = codesOf(code), before = codesOf(first);
+  return !own.includes(first) && (graph.one_credit || []).some(rule => !rule.units &&
+    rule.codes.some(c => own.includes(c)) && (rule.after || rule.codes).some(c => before.includes(c)));
+}
+
 // Is `code` taken after `other`? (Without quarters for both, nobody can say: no.
 // Nor for a course that is done only because a later one needs it: MATH 170A,
 // when 170B has a grade.)
 function comesAfter(code, other) {
   const at = c => plannedAs(c) ? slotIndex(plan.placed[plannedAs(c)]) : -1;
-  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || doneDirectly(other));
+  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || (doneDirectly(other) && !examOnly(other)));
 }
+
+// Is a course done through an exam alone, and not planned?
+const examOnly = code => hasCredit(code) && !plannedAs(code) && onlyFromExam(code);
 
 // For a course's panel: "Only one of CSE 151A and COGS 188 earns credit."
 function oneCreditNote(code) {

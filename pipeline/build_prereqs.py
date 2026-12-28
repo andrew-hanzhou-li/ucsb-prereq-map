@@ -22,7 +22,7 @@ Each entry in prereqs.json looks like:
 import json
 import sys
 
-from notation import from_notation
+from overrides import apply_override, read_overrides
 from parser import Parser, all_courses, subject_of
 from extra_courses import with_extra_courses
 
@@ -32,8 +32,7 @@ def main():
     sys.stdout.reconfigure(errors="replace")
     with open("data/raw_courses.json", encoding="utf-8") as f:
         courses = with_extra_courses(json.load(f)["courses"])
-    with open("data/overrides.json", encoding="utf-8") as f:
-        overrides = json.load(f)["overrides"]
+    overrides = read_overrides("data/overrides.json")
 
     subjects = {subject_of(c["code"]) for c in courses}
     subjects.discard(None)
@@ -55,18 +54,10 @@ def main():
             "unparsed": parsed["unparsed"],
         }
 
-        override = overrides.get(course["code"])
-        if override:
-            if override["for_text"] == text:
-                entry["requires"] = from_notation(override["requires"])
-                entry["source"] = "override"
-                entry["ambiguous"] = False
-                entry["unparsed"] = []
-                used_overrides += 1
-            else:
-                # The catalog changed since the override was written: don't
-                # apply an old answer to new text. Re-check it by hand.
-                stale_overrides.append(course["code"])
+        result = apply_override(entry, overrides)
+        used_overrides += result == "used"
+        if result == "stale":
+            stale_overrides.append(course["code"])
 
         results.append(entry)
 

@@ -127,6 +127,19 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def test_hand_corrections():
+    """BUS 133 gives the credit of BUS 106 and BUS 132 together, so nobody has it beside them."""
+    with open(os.path.join("data", "ucr", "prereqs.json"), encoding="utf-8") as f:
+        courses = {c["code"]: c for c in json.load(f)["courses"]}
+    overrides = build_prereqs.read_overrides(build_prereqs.OVERRIDES)
+    check("every hand correction fits the catalog's present words",
+          all(fix["for_text"] == courses[code]["prereq_text"] and courses[code]["source"] == "override" for code, fix in overrides.items()))
+    got = to_notation(courses["BUS 131"]["requires"])
+    check("BUS 131: BUS 133, or BUS 132 with BUS 106 or ECON 134", same(got, "(BUS 132 & (BUS 106 | ECON 134)) | BUS 133"), got)
+    entry = {"code": "BUS 131", "prereq_text": "other words", "requires": None}
+    check("a correction isn't used for other words", build_prereqs.apply_override(entry, overrides) == "stale" and entry["requires"] is None)
+
+
 def test_links():
     """Every course and program links to the catalog PDF the site names (the
     registrar once put a corrected edition under a new name, and 232 programs
@@ -433,6 +446,7 @@ if __name__ == "__main__":
         ucr_parser = build_prereqs.make_parser(json.load(f)["courses"])
     test_readings(ucr_parser)
     test_labels(ucr_parser)
+    test_hand_corrections()
     test_links()
     test_programs_without_subject()
     test_math_005c_fills_two_rows()

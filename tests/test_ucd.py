@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, "pipeline")
 
 from measure import without_repeats              # noqa: E402
-from notation import to_notation                  # noqa: E402
+from notation import from_notation, to_notation   # noqa: E402
 
 # (Loaded by its path: the other campuses have a build_prereqs module too.)
 _spec = importlib.util.spec_from_file_location(
@@ -113,6 +113,30 @@ SCORE_FLOOR = {
     ("heldout", "random"): 67, ("heldout", "major"): 33,
     ("final", "random"): 67, ("final", "major"): 33,
 }
+
+
+def test_replaced_courses():
+    """BIO 1, 2 and 3 took the place of BIS 2B, 2A and 2C: a prerequisite takes either."""
+    replaced = {"BIS 002A": "BIO 002", "BIS 002B": "BIO 001", "BIS 002C": "BIO 003"}
+
+    def text(node):      # (as written, with the options in their order)
+        return node["code"] if node["type"] == "course" else "(" + (" & " if node["type"] == "and" else " | ").join(map(text, node["items"])) + ")"
+    cases = [
+        ("BIS 002A", "(BIO 002 | BIS 002A)"),
+        ("BIS 002A | BIO 002", "(BIO 002 | BIS 002A)"),
+        ("BIS 002A & CHE 002B", "((BIO 002 | BIS 002A) & CHE 002B)"),
+        ("(BIS 002A & BIS 002B) | (BIO 001 & BIO 002)", "((BIO 001 & BIO 002) | (BIS 002A & BIS 002B))"),
+        ("PLS 002 | BIS 002C", "(PLS 002 | BIO 003 | BIS 002C)"),
+        ("BIS 002A | BIS 010", "(BIS 010 | BIO 002 | BIS 002A)"),
+        ("CHE 002A | CHE 002B", "(CHE 002A | CHE 002B)"),
+    ]
+    for before, after in cases:
+        got = text(build_prereqs.with_replacements(from_notation(before), replaced, {"BIS 002A": "BIS 010"}))
+        check("replaced course: %s" % before, got == after, got)
+    with open(os.path.join("data", "ucd", "prereqs.json"), encoding="utf-8") as f:
+        requires = {c["code"]: c["requires"] for c in json.load(f)["courses"]}
+    check("PLB 111 takes the new biology series and the old one", text(requires["PLB 111"]).startswith("((BIO 002 | BIS 002A) & (BIO 001 | BIS 002B) & (BIO 003 | BIS 002C)"), text(requires["PLB 111"]))
+    check("BIO 002 doesn't ask for itself", "BIO 002" not in text(requires["BIO 002"]), text(requires["BIO 002"]))
 
 
 def test_labels(parser):
@@ -619,6 +643,7 @@ if __name__ == "__main__":
     test_recommendations()
     test_readings(ucd_parser)
     test_labels(ucd_parser)
+    test_replaced_courses()
     test_printed_units()
     test_retired_codes()
     test_missing_courses()

@@ -89,7 +89,8 @@ CAMPUS_PATHS = {
             "renumbered": os.path.join("data", "ucb", "renumbered_courses.json"), "twins": True},
     "ucd": {"programs": os.path.join("data", "ucd", "programs"), "prereqs": os.path.join("data", "ucd", "prereqs.json"),
             "courses": os.path.join("data", "ucd", "raw_courses.json"), "offering_overrides": None, "twins": True,
-            "other_codes": os.path.join("data", "ucd", "other_codes.json")},
+            "other_codes": os.path.join("data", "ucd", "other_codes.json"),
+            "replaced": os.path.join("data", "ucd", "replaced_courses.json")},
     "ucsc": {"programs": os.path.join("data", "ucsc", "programs"), "prereqs": os.path.join("data", "ucsc", "prereqs.json"),
              "courses": os.path.join("data", "ucsc", "raw_courses.json"), "offering_overrides": None, "twins": True},
     "ucr": {"programs": os.path.join("data", "ucr", "programs"), "prereqs": os.path.join("data", "ucr", "prereqs.json"),
@@ -154,29 +155,37 @@ def one_credit(major, on_map=()):
     BILD 10 after BILD 1" is written {"codes": ["BILD 10"], "after": ["BILD 1"]}, and
     with "units": 2 it earns 2 units then. (A department's list shows every course it
     has and asks for all of them, so it gets no rules.) For "no credit after MATH 10B"
-    it is enough that MATH 10B is `on_map`, as another course's prerequisite. A program that itself asks for
-    two of a rule's courses knows better: the rule isn't used there (San Diego's
-    Environmental Anthropology takes CSE 6R with CSE 8A)."""
+    it is enough that MATH 10B is `on_map`, as another course's prerequisite. (With "no
+    credit for both", such a rule is marked "outside" and only Auto-fill reads it:
+    Riverside's MATH 9HC, a prerequisite, isn't planned beside MATH 5C.) A program that
+    itself asks for two of a rule's courses knows better: the rule isn't used there (San
+    Diego's Environmental Anthropology takes CSE 6R with CSE 8A). A rule about the
+    major alone, like UCSB's "they will only receive major credit for one course", is
+    marked "major_only": both courses give units toward the degree."""
     stem = major["id"].removeprefix("UCSD-MAJOR-").removeprefix("UCSD-MINOR-")
     if not ONE_CREDIT or major["kind"] == "department":
         return []
     named = codes_named(major)
     named |= {other for code in named for other in SAME_COURSES.get(code, [])}
-    rules, after, together = [], {}, asked_together(major)
+    rules, outside, after, together = [], [], {}, asked_together(major)
+    different = lambda codes: len({min([code] + SAME_COURSES.get(code, [])) for code in codes})
     for rule in ONE_CREDIT:
         if rule.get("programs") and stem not in rule["programs"]:
             continue
         codes = [code for code in rule["codes"] if code in named or (code == rule.get("first") and code in on_map)]
-        if len({min([code] + SAME_COURSES.get(code, [])) for code in codes}) < 2:
+        if rule["kind"] == "one_of" and not any(len(asked & set(codes)) > 1 for asked in together):
+            if different(codes) > 1:
+                rules.append({"codes": codes, **({"major_only": True} if rule.get("programs") or "major credit" in rule.get("quote", "") else {})})
+            more = [code for code in rule["codes"] if code in named or code in on_map]
+            if codes and different(more) > max(different(codes), 1):
+                outside.append({"codes": more, "outside": True})
+        if different(codes) < 2:
             continue
-        if rule["kind"] == "one_of":
-            if not any(len(asked & set(codes)) > 1 for asked in together):
-                rules.append({"codes": codes})
-        elif rule["first"] in codes:
+        if rule["kind"] != "one_of" and rule["first"] in codes:
             for code in codes:
                 if code != rule["first"]:
                     after.setdefault((code, rule.get("units", 0)), []).append(rule["first"])
-    return rules + [{"codes": [code], "after": first, **({"units": units} if units else {})} for (code, units), first in after.items()]
+    return rules + [{"codes": [code], "after": first, **({"units": units} if units else {})} for (code, units), first in after.items()] + outside
 
 
 def collect_major_courses(major):
@@ -395,6 +404,7 @@ class ColumnFinder:
 # ===========================================================================
 
 QUARTER_ORDER = ["Fall", "Winter", "Spring", "Summer"]
+REPLACED = {}                # {"BIS 002A": "BIO 002"}, from replaced_courses.json: Auto-fill plans the new course
 OFFERING_OVERRIDES = {}      # filled from offering_overrides.json in main()
 OLD_COURSES = {}            # retired courses from earlier catalogs (old_catalogs.py), filled in main()
 ONE_CREDIT = []             # courses of which only one earns credit (no_double_credit.json), filled in main()
@@ -467,6 +477,7 @@ def build_major(major, prereqs, catalog):
             # (Only where earlier catalogs were read: a course the program
             # names that the current catalog doesn't list can't be taken now.)
             **({"retired": True} if RETIRED_KNOWN and not info else {}),
+            **({"replaced_by": REPLACED[code]} if code in REPLACED else {}),
             # The course's other codes (cross-listed, or from before a department's new name).
             **({"same_as": SAME_COURSES[code]} if SAME_COURSES.get(code) else {}),
             # (A topics course taken under two of its codes can be two courses.)
@@ -707,6 +718,9 @@ def main():
         with open(paths["other_codes"], encoding="utf-8") as f:
             more += json.load(f)["pairs"]
     SAME_COURSES.update(same_courses(catalog, more))
+    if paths.get("replaced"):
+        with open(paths["replaced"], encoding="utf-8") as f:
+            REPLACED.update(json.load(f)["replaced"])
     # (Two files a campus may have: courses of which only one earns credit, and
     # courses its catalog marks as repeatable in a field and not in the text.)
     for name, take in (("no_double_credit.json", lambda found: ONE_CREDIT.extend(found["rules"])),

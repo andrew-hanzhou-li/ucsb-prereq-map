@@ -1,0 +1,50 @@
+{
+ "about": "Hand corrections for Riverside, used instead of the parser's answer: the same as UCSB's data/overrides.json (see there).",
+ "overrides": {
+  "BUS 131": {
+   "for_text": "BUS 133 or BUS 132; BUS 106 or ECON 134",
+   "requires": "(BUS 132 & (BUS 106 | ECON 134)) | BUS 133",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 134": {
+   "for_text": "BUS 133 with a grade of C- or better; 2 of the following: ECON 134, BUS 106, BUS 132",
+   "requires": "(BUS 132 & (BUS 106 | ECON 134)) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 135": {
+   "for_text": "BUS 133 with a grade of C- or better or BUS 132 with a grade of C- or better; BUS 106 with a grade of C- or better or ECON 134 with a grade of C- or better",
+   "requires": "(BUS 132[C-] & (BUS 106[C-] | ECON 134[C-])) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 136": {
+   "for_text": "BUS 133 with a grade of C- or better; 2 of the following: BUS 106, ECON 134, BUS 132",
+   "requires": "(BUS 132 & (BUS 106 | ECON 134)) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 137": {
+   "for_text": "BUS 133 with a grade of C- or better or BUS 132 with a grade of C- or better; BUS 106 with a grade of C- or better or ECON 134 with a grade of C- or better",
+   "requires": "(BUS 132[C-] & (BUS 106[C-] | ECON 134[C-])) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 138": {
+   "for_text": "BUS 133 with a grade of C- or better or BUS 132 with a grade of C- or better; BUS 106 or ECON 134",
+   "requires": "(BUS 132[C-] & (BUS 106 | ECON 134)) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 139": {
+   "for_text": "BUS 133 or BUS 132; BUS 106 or ECON 134",
+   "requires": "(BUS 132 & (BUS 106 | ECON 134)) | BUS 133",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 141": {
+   "for_text": "BUS 133, BUS 136 or BUS 132, BUS 136, BUS 106 or ECON 134",
+   "requires": "BUS 136 & ((BUS 132 & (BUS 106 | ECON 134)) | BUS 133)",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  },
+  "BUS 147": {
+   "for_text": "BUS 133 with a grade of C- or better or BUS 132 with a grade of C- or better; BUS 106 with a grade of C- or better or ECON 134 with a grade of C- or better",
+   "requires": "(BUS 132[C-] & (BUS 106[C-] | ECON 134[C-])) | BUS 133[C-]",
+   "why": "BUS 133 gives the credit of BUS 106 (ECON 134) and BUS 132 together: 'Credit is awarded for one of the following BUS 133, BUS 106, BUS 132, or ECON 134.' So nobody can have it beside them. The catalog's own route: 'BUS 133 (or BUS 106 and BUS 132)' (Actuarial Science), 'If BUS 106 was taken: BUS 132, BUS 134, BUS 136 ...; if BUS 133 was taken: BUS 134, BUS 136 ...' (Business Administration, Finance)."
+  }
+ }
+}

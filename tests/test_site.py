@@ -5177,6 +5177,58 @@ def check_plans_one_credit(page):
     open_empty_plan(page, "ucsd", "mathematics-bs")
     got = page.evaluate("""() => { autoFill(true); return [Object.keys(plan.placed).filter(c => withoutCredit(c, Object.keys(plan.placed))), everyRequirementPlanned()]; }""")
     check("one credit: Auto-fill plans no course without credit", got == [[], True], got)
+    # Auto-fill also chooses between options so that every course earns its credit.
+    fill = """codes => { taken = new Set(); plan = emptyPlan(); doneChanged(); autoFill(true); const all = Object.keys(plan.placed);
+      return [all.filter(c => withoutCredit(c, all.filter(x => x !== c))), everyRequirementPlanned(), codes.filter(c => plan.placed[c])]; }"""
+    cases = [  # (campus, program, courses to look for, those planned, why)
+        ("ucr", "mathematics-b-s-applied-mathematics-physics-option", ["MATH 005C", "MATH 009C"], ["MATH 009C"], "PHYS 130A needs 009C"),
+        ("ucr", "business-administration-finance-minor", ["BUS 106", "BUS 132", "BUS 133"], ["BUS 106", "BUS 132"], "a required course"),
+        ("ucr", "actuarial-science-b-s", ["BUS 133", "BUS 106", "ECON 134"], ["BUS 133"], "a prerequisite that takes either"),
+        ("ucd", "applied-chemistry-bs", ["CHE 118A", "CHE 128A"], ["CHE 128A"], "CHE 129A in the same concentration needs it"),
+        ("ucd", "sustainable-agriculture-food-systems-bs", ["ARE 100A", "ECN 100A"], ["ECN 100A"], "a prerequisite of an option"),
+        ("ucd", "biological-sciences-bs", ["BIO 002", "BIS 002A"], ["BIO 002"], "the new series, not the old one too"),
+        ("ucm", "data-science-and-analytics-b-a", ["MATH 011", "MATH 021"], ["MATH 011"], "one prerequisite is enough"),
+        ("ucsb", "mechanical-engineering-bs", ["MATRL 100B", "MATRL 101"], ["MATRL 101"], "nothing planned needs 100B"),
+    ]
+    for campus, program, codes, planned, why in cases:
+        open_empty_plan(page, campus, program)
+        got = page.evaluate(fill, codes)
+        check("one credit: Auto-fill in %s plans %s (%s)" % (program, " and ".join(planned), why), got == [[], True, planned], got)
+    # A course the student has already stays, whatever the rest of the plan needs.
+    open_empty_plan(page, "ucr", "mathematics-b-s-applied-mathematics-physics-option")
+    got = page.evaluate("""() => { taken = new Set(['MATH 005A', 'MATH 005B', 'MATH 005C']); plan = emptyPlan(); doneChanged(); autoFill(true);
+      return ['MATH 007A', 'MATH 007B', 'MATH 009A', 'MATH 009B', 'MATH 009C'].filter(c => plan.placed[c]).concat(everyRequirementPlanned()); }""")
+    check("one credit: with MATH 005A-C taken, Auto-fill plans none of the courses that give the same credit", got == [True], got)
+    # An exam takes no credit away: with PHYS 2A from AP Physics C, a planned PHYS 40A still earns its credit.
+    open_empty_plan(page, "ucr", "chemistry-b-a")
+    got = page.evaluate("""() => { const have = () => { const c = allocateCourses(); return graph.major.sections.reduce((sum, s, i) => sum + progressWith(s.requirement, 's' + i, c).have, 0); };
+      taken = new Set(); plan = emptyPlan(); plan.placed = { 'PHYS 040A': '1-F', 'PHYS 040B': '1-W', 'PHYS 040C': '1-S' }; doneChanged(); planChanged();
+      const before = [have(), unitTotals().planned];
+      credit = { ap: { 'Physics C: Mechanics': 5 }, transfer: [] }; creditChanged(); doneChanged(); planChanged();
+      const after = [have(), unitTotals().planned, withoutCredit('PHYS 040A', []), besidePlan('PHYS 040A')]; autoFill(true);
+      return [hasCredit('PHYS 002A'), before[0] > 0 && after[0] >= before[0], before[1] === after[1], after[2], after[3], everyRequirementPlanned()]; }""")
+    check("one credit: an exam takes no credit away from a course taken here", got == [True, True, True, None, None, True], got)
+    page.evaluate("() => { credit = { ap: {}, transfer: [] }; creditChanged(); }")
+    # "Elective credit for only one of MATH 174, MAE 107" is about the major: both give units toward the degree.
+    open_empty_plan(page, "ucsd", "computer-engineering-bs")
+    got = page.evaluate("""() => { taken = new Set(); plan = emptyPlan(); plan.placed = { 'MATH 174': '1-F', 'MAE 107': '1-W' }; doneChanged(); planChanged();
+      return [withoutCredit('MAE 107', []), unitTotals().planned === unitsOf('MATH 174') + unitsOf('MAE 107')]; }""")
+    check("one credit: a rule about the major leaves the units", got == ["MATH 174", True], got)
+    # A second program after Auto-fill: MATH 103A needs MATH 23B, which needs MATH 23A.
+    open_empty_plan(page, "ucsc", "computer-engineering-b-s")
+    page.evaluate("autoFill(true)")
+    open_page(page, "#ucsc/plan/computer-engineering-b-s+mathematics-b-s")
+    got = page.evaluate("""() => { autoFill(true); const at = c => plan.placed[c] ? slotIndex(plan.placed[c]) : -1;
+      return [graph.major.programs.length, at('MATH 23A') >= 0, at('MATH 23A') < at('MATH 23B'), at('MATH 23B') < at('MATH 103A')]; }""")
+    check("Auto-fill after adding a program: a prerequisite brings its own", got == [2, True, True, True], got)
+    # "3 general education slots didn't fit" isn't followed by "Every requirement is planned".
+    open_empty_plan(page, "ucsb", "mechanical-engineering-bs")
+    page.evaluate("autoFill()")
+    page.wait_for_timeout(300)
+    page.evaluate("planChanged()")
+    said = page.evaluate("planEl.message.textContent")
+    check("Auto-fill's message: general education that didn't fit isn't 'every requirement'",
+          ("didn't fit" in said) != ("Every requirement is planned" in said), said)
     page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
 
 

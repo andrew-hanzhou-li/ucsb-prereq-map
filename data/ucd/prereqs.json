@@ -2938,10 +2938,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -3013,22 +3024,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -3370,10 +3414,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -3436,6 +3491,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -3479,10 +3540,21 @@
    "code": "ANS 107",
    "prereq_text": "BIS 002B",
    "requires": {
-    "type": "course",
-    "code": "BIS 002B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -3502,6 +3574,12 @@
    "requires": {
     "type": "or",
     "items": [
+     {
+      "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "BIS 002B",
@@ -3634,10 +3712,21 @@
    "code": "ANS 119",
    "prereq_text": "BIS 002B",
    "requires": {
-    "type": "course",
-    "code": "BIS 002B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -3944,16 +4033,38 @@
         "type": "and",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 002",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 001",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
        }
@@ -4096,7 +4207,19 @@
       "items": [
        {
         "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
        },
@@ -4306,22 +4429,55 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -4381,22 +4537,55 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -4819,6 +5008,12 @@
      {
       "type": "course",
       "code": "ANS 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
@@ -6346,6 +6541,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -6706,16 +6907,38 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -11747,16 +11970,38 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -11771,16 +12016,38 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -11794,6 +12061,12 @@
    "requires": {
     "type": "or",
     "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "BIS 002A",
@@ -11818,16 +12091,38 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -11842,16 +12137,38 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -12236,10 +12553,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -12486,10 +12814,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -12707,10 +13046,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": "C-"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": "C-"
+       }
+      ]
      },
      {
       "type": "course",
@@ -12754,10 +13104,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": "C-"
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": "C-"
+       }
+      ]
      },
      {
       "type": "course",
@@ -12899,10 +13260,21 @@
    "code": "BIM 140",
    "prereq_text": "BIS 002A",
    "requires": {
-    "type": "course",
-    "code": "BIS 002A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -12999,10 +13371,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -13231,10 +13614,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -13278,10 +13672,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -13431,10 +13836,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -14068,6 +14484,12 @@
        },
        {
         "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": "C-"
+       },
+       {
+        "type": "course",
         "code": "BIS 002B",
         "concurrent": false,
         "min_grade": "C-"
@@ -14174,6 +14596,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": "C-"
@@ -14188,10 +14616,21 @@
    "code": "BIS 002D",
    "prereq_text": "BIS 002A C- or better",
    "requires": {
-    "type": "course",
-    "code": "BIS 002A",
-    "concurrent": false,
-    "min_grade": "C-"
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": "C-"
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -14631,13 +15070,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": "C-"
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": "C-"
        }
@@ -14648,13 +15087,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002B",
+        "code": "BIO 001",
         "concurrent": false,
         "min_grade": "C-"
        },
        {
         "type": "course",
-        "code": "BIO 001",
+        "code": "BIS 002B",
         "concurrent": false,
         "min_grade": "C-"
        }
@@ -14775,13 +15214,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": "C-"
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": "C-"
        }
@@ -14792,13 +15231,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002B",
+        "code": "BIO 001",
         "concurrent": false,
         "min_grade": "C-"
        },
        {
         "type": "course",
-        "code": "BIO 001",
+        "code": "BIS 002B",
         "concurrent": false,
         "min_grade": "C-"
        }
@@ -14885,13 +15324,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -14937,13 +15376,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -15071,13 +15510,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -15264,22 +15703,55 @@
         "type": "and",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 002",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 001",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002C",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 003",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002C",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
        }
@@ -15444,6 +15916,12 @@
       "items": [
        {
         "type": "course",
+        "code": "BIS 010",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 001A",
         "concurrent": false,
         "min_grade": null
@@ -15462,7 +15940,19 @@
        },
        {
         "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
        },
@@ -15474,13 +15964,13 @@
        },
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIS 010",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -16026,13 +16516,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
+          "code": "BIO 002",
           "concurrent": false,
           "min_grade": "C-"
          },
          {
           "type": "course",
-          "code": "BIO 002",
+          "code": "BIS 002A",
           "concurrent": false,
           "min_grade": "C-"
          }
@@ -17761,10 +18251,21 @@
    "code": "CHA 101",
    "prereq_text": "BIS 002A ; concurrent enrollment in EXB 106L or CHA 101L strongly recommended",
    "requires": {
-    "type": "course",
-    "code": "BIS 002A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -17777,10 +18278,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -32317,10 +32829,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -32464,10 +32987,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -40629,6 +41163,12 @@
       "items": [
        {
         "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
@@ -40726,6 +41266,12 @@
      {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "BIS 002A",
@@ -47880,6 +48426,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -47949,10 +48501,21 @@
         "min_grade": null
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      },
@@ -52946,6 +53509,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -53042,6 +53611,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": true,
       "min_grade": null
@@ -53077,6 +53652,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -53102,6 +53683,12 @@
      {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "BIS 002C",
@@ -53211,10 +53798,21 @@
         ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        }
       ]
      },
@@ -53239,10 +53837,21 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": "C-"
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": "C-"
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": "C-"
+         }
+        ]
        },
        {
         "type": "course",
@@ -53307,6 +53916,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": "C-"
@@ -53329,10 +53944,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -53394,16 +54020,38 @@
         "type": "and",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 002",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 001",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
        },
@@ -53454,6 +54102,12 @@
    "requires": {
     "type": "or",
     "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "BIS 002A",
@@ -54463,19 +55117,25 @@
      },
      {
       "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002A",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -55482,6 +56142,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002A",
       "concurrent": false,
       "min_grade": null
@@ -55943,6 +56609,12 @@
      {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "BIS 002A",
@@ -57369,6 +58041,12 @@
       "items": [
        {
         "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
@@ -57386,7 +58064,19 @@
       "items": [
        {
         "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
@@ -57424,6 +58114,12 @@
      {
       "type": "course",
       "code": "BIS 001C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 003",
       "concurrent": false,
       "min_grade": null
      },
@@ -57747,22 +58443,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -57960,10 +58689,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -58249,16 +58989,38 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -59020,10 +59782,21 @@
       ]
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -59218,10 +59991,21 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
         "type": "course",
@@ -59402,6 +60186,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 002",
+      "concurrent": true,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002A",
       "concurrent": true,
       "min_grade": null
@@ -59447,10 +60237,21 @@
    "code": "ETX 150",
    "prereq_text": "BIS 002B",
    "requires": {
-    "type": "course",
-    "code": "BIS 002B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -59854,29 +60655,6 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "BIS 002C",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
-       },
-       {
-        "type": "and",
-        "items": [
-         {
-          "type": "course",
           "code": "BIO 001",
           "concurrent": false,
           "min_grade": null
@@ -59890,6 +60668,29 @@
          {
           "type": "course",
           "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
          }
@@ -59975,29 +60776,6 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
-         },
-         {
-          "type": "course",
-          "code": "BIS 002C",
-          "concurrent": false,
-          "min_grade": null
-         }
-        ]
-       },
-       {
-        "type": "and",
-        "items": [
-         {
-          "type": "course",
           "code": "BIO 001",
           "concurrent": false,
           "min_grade": null
@@ -60011,6 +60789,29 @@
          {
           "type": "course",
           "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
+       },
+       {
+        "type": "and",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
          }
@@ -60041,29 +60842,6 @@
           "items": [
            {
             "type": "course",
-            "code": "BIS 002A",
-            "concurrent": false,
-            "min_grade": null
-           },
-           {
-            "type": "course",
-            "code": "BIS 002B",
-            "concurrent": false,
-            "min_grade": null
-           },
-           {
-            "type": "course",
-            "code": "BIS 002C",
-            "concurrent": false,
-            "min_grade": null
-           }
-          ]
-         },
-         {
-          "type": "and",
-          "items": [
-           {
-            "type": "course",
             "code": "BIO 001",
             "concurrent": false,
             "min_grade": null
@@ -60077,6 +60855,29 @@
            {
             "type": "course",
             "code": "BIO 003",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
+         },
+         {
+          "type": "and",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002C",
             "concurrent": false,
             "min_grade": null
            }
@@ -60253,13 +61054,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -60277,13 +61078,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -60313,13 +61114,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -60348,16 +61149,38 @@
         "type": "and",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 001",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002C",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 003",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002C",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
        }
@@ -60399,6 +61222,11 @@
       ]
      },
      {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     },
+     {
       "type": "and",
       "items": [
        {
@@ -60414,11 +61242,6 @@
         "min_grade": null
        }
       ]
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
      }
     ]
    },
@@ -60435,6 +61258,12 @@
      {
       "type": "or",
       "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
        {
         "type": "course",
         "code": "BIS 002B",
@@ -60492,6 +61321,12 @@
        },
        {
         "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002B",
         "concurrent": false,
         "min_grade": null
@@ -60541,12 +61376,6 @@
      },
      {
       "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
       "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
@@ -60555,6 +61384,12 @@
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
+     },
+     {
+      "type": "course",
+      "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -60595,22 +61430,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -60653,22 +61521,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -60719,10 +61620,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -60765,6 +61677,12 @@
    "requires": {
     "type": "or",
     "items": [
+     {
+      "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "BIS 002C",
@@ -60814,6 +61732,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -60838,13 +61762,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -60860,29 +61784,6 @@
    "requires": {
     "type": "or",
     "items": [
-     {
-      "type": "and",
-      "items": [
-       {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
-       }
-      ]
-     },
      {
       "type": "and",
       "items": [
@@ -60910,6 +61811,29 @@
       "type": "condition",
       "kind": "other",
       "text": "equivalent"
+     },
+     {
+      "type": "and",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -61041,13 +61965,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -61371,10 +62295,21 @@
    "code": "EXB 106",
    "prereq_text": "BIS 002A ; concurrent enrollment in EXB 106L or CHA 101L strongly recommended",
    "requires": {
-    "type": "course",
-    "code": "BIS 002A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -61387,10 +62322,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -63834,10 +64780,21 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": true,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": true,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": true,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -64212,13 +65169,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -64485,10 +65442,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -64675,10 +65643,21 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -64873,22 +65852,55 @@
       "min_grade": null
      },
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -64953,12 +65965,6 @@
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
         "type": "and",
         "items": [
          {
@@ -64974,18 +65980,18 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "and",
         "items": [
@@ -65002,6 +66008,12 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -65010,13 +66022,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -65047,22 +66059,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -67620,13 +68665,19 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIS 010",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIS 010",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        },
@@ -67708,13 +68759,19 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIS 010",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIS 010",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        },
@@ -73123,6 +74180,12 @@
          },
          {
           "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
           "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
@@ -73146,6 +74209,12 @@
          },
          {
           "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
           "code": "BIS 002B",
           "concurrent": false,
           "min_grade": null
@@ -73162,6 +74231,12 @@
      {
       "type": "course",
       "code": "PLS 150",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
@@ -77634,10 +78709,21 @@
    "code": "LED 050",
    "prereq_text": "BIS 002B",
    "requires": {
-    "type": "course",
-    "code": "BIS 002B",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -81948,13 +83034,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002A",
+      "code": "BIO 002",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 002",
+      "code": "BIS 002A",
       "concurrent": false,
       "min_grade": null
      }
@@ -83746,12 +84832,6 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
       "code": "BIO 002",
       "concurrent": false,
       "min_grade": null
@@ -83760,6 +84840,12 @@
       "type": "condition",
       "kind": "other",
       "text": "equivalent"
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -83808,13 +84894,13 @@
        },
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -83849,13 +84935,13 @@
        },
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -84412,12 +85498,6 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
       "code": "BIO 002",
       "concurrent": false,
       "min_grade": null
@@ -84426,6 +85506,12 @@
       "type": "condition",
       "kind": "other",
       "text": "equivalent"
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -90039,6 +91125,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
@@ -90325,10 +91417,21 @@
    "code": "NPB 100",
    "prereq_text": "BIS 002A ; PHY 009A , PHY 009B or PHY 007A , PHY 007B recommended",
    "requires": {
-    "type": "course",
-    "code": "BIS 002A",
-    "concurrent": false,
-    "min_grade": null
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
+     }
+    ]
    },
    "source": "parser",
    "ambiguous": false,
@@ -90573,22 +91676,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -90791,13 +91927,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
+          "code": "BIO 001",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIS 002B",
+          "code": "BIO 002",
           "concurrent": false,
           "min_grade": null
          }
@@ -90808,13 +91944,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIO 001",
+          "code": "BIS 002A",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIO 002",
+          "code": "BIS 002B",
           "concurrent": false,
           "min_grade": null
          }
@@ -90961,6 +92097,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 002",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
       "code": "BIS 002A",
       "concurrent": false,
       "min_grade": "C-"
@@ -90989,16 +92131,38 @@
         "type": "and",
         "items": [
          {
-          "type": "course",
-          "code": "BIS 002A",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 002",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
+          "type": "or",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIO 001",
+            "concurrent": false,
+            "min_grade": null
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
+           }
+          ]
          }
         ]
        },
@@ -91112,7 +92276,25 @@
         "items": [
          {
           "type": "course",
+          "code": "BIS 010",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
           "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIO 001",
           "concurrent": false,
           "min_grade": null
          },
@@ -91124,13 +92306,13 @@
          },
          {
           "type": "course",
-          "code": "BIS 002C",
+          "code": "BIO 003",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIS 010",
+          "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
          }
@@ -91261,16 +92443,38 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -91409,12 +92613,6 @@
      },
      {
       "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
-     },
-     {
-      "type": "course",
       "code": "BIO 002",
       "concurrent": false,
       "min_grade": null
@@ -91423,6 +92621,12 @@
       "type": "condition",
       "kind": "consent",
       "text": "consent of instructor"
+     },
+     {
+      "type": "course",
+      "code": "BIS 002A",
+      "concurrent": false,
+      "min_grade": null
      }
     ]
    },
@@ -92314,13 +93518,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
+          "code": "BIO 002",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIO 002",
+          "code": "BIS 002A",
           "concurrent": false,
           "min_grade": null
          }
@@ -98663,6 +99867,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -98685,22 +99895,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -98751,22 +99994,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -98828,22 +100104,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -98898,10 +100207,21 @@
       "text": "e.g"
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -98948,22 +100268,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -99006,22 +100359,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -99038,10 +100424,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -99098,6 +100495,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -99151,6 +100554,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -99171,12 +100580,6 @@
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
         "type": "and",
         "items": [
          {
@@ -99192,18 +100595,18 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "and",
         "items": [
@@ -99220,6 +100623,12 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -99228,13 +100637,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -99262,12 +100671,6 @@
           "type": "or",
           "items": [
            {
-            "type": "course",
-            "code": "BIS 002A",
-            "concurrent": false,
-            "min_grade": null
-           },
-           {
             "type": "and",
             "items": [
              {
@@ -99283,18 +100686,18 @@
               "min_grade": null
              }
             ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 002A",
+            "concurrent": false,
+            "min_grade": null
            }
           ]
          },
          {
           "type": "or",
           "items": [
-           {
-            "type": "course",
-            "code": "BIS 002B",
-            "concurrent": false,
-            "min_grade": null
-           },
            {
             "type": "and",
             "items": [
@@ -99311,6 +100714,12 @@
               "min_grade": null
              }
             ]
+           },
+           {
+            "type": "course",
+            "code": "BIS 002B",
+            "concurrent": false,
+            "min_grade": null
            }
           ]
          },
@@ -99319,13 +100728,13 @@
           "items": [
            {
             "type": "course",
-            "code": "BIS 002C",
+            "code": "BIO 003",
             "concurrent": false,
             "min_grade": null
            },
            {
             "type": "course",
-            "code": "BIO 003",
+            "code": "BIS 002C",
             "concurrent": false,
             "min_grade": null
            }
@@ -99474,13 +100883,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -99497,13 +100906,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002B",
+        "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 001",
+        "code": "BIS 002B",
         "concurrent": false,
         "min_grade": null
        }
@@ -99520,13 +100929,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -99544,6 +100953,12 @@
    "requires": {
     "type": "or",
     "items": [
+     {
+      "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
      {
       "type": "course",
       "code": "BIS 002C",
@@ -99568,10 +100983,21 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "or",
@@ -99606,22 +101032,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": true,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": true,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": true,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": true,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": true,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": true,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": true,
+          "min_grade": null
+         }
+        ]
        }
       ]
      },
@@ -99646,12 +101105,6 @@
       "type": "or",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
-       },
-       {
         "type": "and",
         "items": [
          {
@@ -99667,18 +101120,18 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "and",
         "items": [
@@ -99695,6 +101148,12 @@
           "min_grade": null
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -99703,13 +101162,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -99962,6 +101421,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100128,7 +101593,19 @@
        },
        {
         "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
@@ -100162,22 +101639,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -100203,22 +101713,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      }
@@ -100243,6 +101786,12 @@
      {
       "type": "course",
       "code": "BIS 001C",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 003",
       "concurrent": false,
       "min_grade": null
      },
@@ -100283,6 +101832,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100318,6 +101873,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100345,10 +101906,21 @@
       "text": "e.g"
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
       "type": "course",
@@ -100510,6 +102082,12 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100560,7 +102138,19 @@
        },
        {
         "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
@@ -100596,7 +102186,19 @@
     "items": [
      {
       "type": "course",
+      "code": "BIO 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002B",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 003",
       "concurrent": false,
       "min_grade": null
      },
@@ -100667,6 +102269,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100697,6 +102305,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -100716,6 +102330,12 @@
      {
       "type": "course",
       "code": "PLS 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 003",
       "concurrent": false,
       "min_grade": null
      },
@@ -100743,6 +102363,12 @@
        {
         "type": "course",
         "code": "PLS 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
@@ -100853,6 +102479,12 @@
        },
        {
         "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
         "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
@@ -100874,6 +102506,12 @@
      {
       "type": "course",
       "code": "BIS 001A",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 002",
       "concurrent": false,
       "min_grade": null
      },
@@ -101033,6 +102671,12 @@
          },
          {
           "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
           "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
@@ -101056,6 +102700,12 @@
          },
          {
           "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
           "code": "BIS 002B",
           "concurrent": false,
           "min_grade": null
@@ -101072,6 +102722,12 @@
      {
       "type": "course",
       "code": "PLS 150",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
@@ -101102,6 +102758,12 @@
      {
       "type": "course",
       "code": "ESP 110",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": "C-"
      },
@@ -101273,6 +102935,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -101297,6 +102965,12 @@
      {
       "type": "course",
       "code": "PLS 002",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 003",
       "concurrent": false,
       "min_grade": null
      },
@@ -101337,6 +103011,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -101357,10 +103037,21 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
         "type": "course",
@@ -101401,6 +103092,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -101436,6 +103133,12 @@
      },
      {
       "type": "course",
+      "code": "BIO 003",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
       "code": "BIS 002C",
       "concurrent": false,
       "min_grade": null
@@ -101464,6 +103167,12 @@
        {
         "type": "course",
         "code": "BIS 001C",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
@@ -110014,22 +111723,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -121977,10 +123719,21 @@
         ]
        },
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
         "type": "or",
@@ -122863,22 +124616,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      },
@@ -123086,13 +124872,13 @@
     "items": [
      {
       "type": "course",
-      "code": "BIS 002B",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
      {
       "type": "course",
-      "code": "BIO 001",
+      "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
      }
@@ -123243,13 +125029,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -123258,17 +125044,17 @@
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -123277,13 +125063,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -123329,13 +125115,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -123344,17 +125130,17 @@
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -123363,13 +125149,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -123444,13 +125230,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -123459,17 +125245,17 @@
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -123478,13 +125264,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -123716,15 +125502,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
      }
     ]
    },
@@ -123741,6 +125527,12 @@
      {
       "type": "course",
       "code": "BIS 001",
+      "concurrent": false,
+      "min_grade": null
+     },
+     {
+      "type": "course",
+      "code": "BIO 001",
       "concurrent": false,
       "min_grade": null
      },
@@ -123774,15 +125566,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
      }
     ]
    },
@@ -123801,13 +125593,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002A",
+        "code": "BIO 002",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 002",
+        "code": "BIS 002A",
         "concurrent": false,
         "min_grade": null
        }
@@ -123816,17 +125608,17 @@
      {
       "type": "or",
       "items": [
-       {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
-       },
        {
         "type": "course",
         "code": "BIO 001",
         "concurrent": false,
         "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
        }
       ]
      },
@@ -123835,13 +125627,13 @@
       "items": [
        {
         "type": "course",
-        "code": "BIS 002C",
+        "code": "BIO 003",
         "concurrent": false,
         "min_grade": null
        },
        {
         "type": "course",
-        "code": "BIO 003",
+        "code": "BIS 002C",
         "concurrent": false,
         "min_grade": null
        }
@@ -123889,15 +125681,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
      }
     ]
    },
@@ -123993,13 +125785,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002A",
+          "code": "BIO 002",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIO 002",
+          "code": "BIS 002A",
           "concurrent": false,
           "min_grade": null
          }
@@ -124008,17 +125800,17 @@
        {
         "type": "or",
         "items": [
-         {
-          "type": "course",
-          "code": "BIS 002B",
-          "concurrent": false,
-          "min_grade": null
-         },
          {
           "type": "course",
           "code": "BIO 001",
           "concurrent": false,
           "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
          }
         ]
        },
@@ -124027,13 +125819,13 @@
         "items": [
          {
           "type": "course",
-          "code": "BIS 002C",
+          "code": "BIO 003",
           "concurrent": false,
           "min_grade": null
          },
          {
           "type": "course",
-          "code": "BIO 003",
+          "code": "BIS 002C",
           "concurrent": false,
           "min_grade": null
          }
@@ -124074,22 +125866,55 @@
       "type": "and",
       "items": [
        {
-        "type": "course",
-        "code": "BIS 002A",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 002",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002A",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002B",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 001",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002B",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "BIS 002C",
-        "concurrent": false,
-        "min_grade": null
+        "type": "or",
+        "items": [
+         {
+          "type": "course",
+          "code": "BIO 003",
+          "concurrent": false,
+          "min_grade": null
+         },
+         {
+          "type": "course",
+          "code": "BIS 002C",
+          "concurrent": false,
+          "min_grade": null
+         }
+        ]
        }
       ]
      },
@@ -124117,15 +125942,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "equivalent"
      }
     ]
    },
@@ -124146,15 +125971,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "other",
+      "text": "equivalent"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "equivalent"
      }
     ]
    },
@@ -124197,15 +126022,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "other",
+      "text": "the equivalent"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "other",
-      "text": "the equivalent"
      }
     ]
    },
@@ -124372,22 +126197,55 @@
     "type": "and",
     "items": [
      {
-      "type": "course",
-      "code": "BIS 002A",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 002",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002A",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002B",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 001",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002B",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      },
      {
-      "type": "course",
-      "code": "BIS 002C",
-      "concurrent": false,
-      "min_grade": null
+      "type": "or",
+      "items": [
+       {
+        "type": "course",
+        "code": "BIO 003",
+        "concurrent": false,
+        "min_grade": null
+       },
+       {
+        "type": "course",
+        "code": "BIS 002C",
+        "concurrent": false,
+        "min_grade": null
+       }
+      ]
      }
     ]
    },
@@ -124408,15 +126266,15 @@
       "min_grade": null
      },
      {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     },
+     {
       "type": "course",
       "code": "BIS 002B",
       "concurrent": false,
       "min_grade": null
-     },
-     {
-      "type": "condition",
-      "kind": "consent",
-      "text": "consent of instructor"
      }
     ]
    },

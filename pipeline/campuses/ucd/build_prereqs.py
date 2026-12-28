@@ -4,6 +4,7 @@ build_prereqs.py (UC Davis): read every course's prerequisite text into a tree.
     python pipeline/campuses/ucd/build_prereqs.py
 
 Reads   data/ucd/raw_courses.json   (from extract.py)
+        data/ucd/replaced_courses.json   (old courses, and the one that took each one's place)
 Writes  data/ucd/prereqs.json       the same shape as UCSB's data/prereqs.json
 
 The parser is shared with the other campuses (pipeline/parser.py). Davis
@@ -31,6 +32,7 @@ sys.path.insert(0, PIPELINE)
 from parser import Parser   # noqa: E402  (pipeline/parser.py, found through PIPELINE)
 
 INPUT = os.path.join("data", "ucd", "raw_courses.json")
+REPLACED = os.path.join("data", "ucd", "replaced_courses.json")
 OUTPUT = os.path.join("data", "ucd", "prereqs.json")
 
 # Other ways the catalog writes a subject before a course number.
@@ -328,10 +330,46 @@ def parse(parser, prereq_text, code=None):
     return {"requires": requires, "unparsed": reader.unparsed, "ambiguous": reader.ambiguous}
 
 
+def courses_in(node):
+    if not node or node["type"] == "condition":
+        return set()
+    return {node["code"]} if node["type"] == "course" else set().union(*map(courses_in, node["items"]))
+
+
+def with_replacements(node, replaced, rather=None):
+    """A prerequisite that names a replaced course is met by the new one too:
+    "BIS 002A" -> "BIO 002 or BIS 002A". The new one comes first, also where the
+    catalog names both, because the first is the one Auto-fill plans; `rather` has
+    the courses that go before it ("BIS 002A or BIS 010": BIS 010 is one course,
+    BIO 002 needs BIO 001 and its lab too)."""
+    if not node or node["type"] == "condition":
+        return node
+    if node["type"] == "course":
+        new = replaced.get(node["code"])
+        return {"type": "or", "items": [dict(node, code=new), node]} if new else node
+    if node["type"] == "and":
+        return dict(node, items=[with_replacements(item, replaced, rather) for item in node["items"]])
+
+    def beside_new(item):       # does another option have the new courses for all its old ones?
+        new = {replaced[code] for code in courses_in(item) if code in replaced}
+        return bool(new) and any(new <= courses_in(other) for other in node["items"] if other is not item)
+
+    old = [item for item in node["items"] if beside_new(item)]
+    items = []
+    for item in node["items"]:
+        if not any(item is o for o in old):
+            changed = with_replacements(item, replaced, rather)
+            items += changed["items"] if changed is not item and item["type"] == "course" else [changed]
+    first = {(rather or {}).get(item.get("code")) for item in old + items}
+    return dict(node, items=sorted(items + old, key=lambda item: item["type"] != "course" or item["code"] not in first))
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     with open(INPUT, encoding="utf-8") as f:
         courses = json.load(f)["courses"]
+    with open(REPLACED, encoding="utf-8") as f:
+        replacements = json.load(f)
     parser = make_parser(courses)
     results = []
     for course in courses:
@@ -339,6 +377,7 @@ def main():
         requires = parsed["requires"]
         for twin in course.get("cross_listed") or []:
             requires = without_course(requires, twin)
+        requires = without_course(with_replacements(requires, replacements["replaced"], replacements["rather"]), course["code"])
         results.append({
             "code": course["code"],
             "prereq_text": course["prereq_text"],

@@ -926,16 +926,19 @@ def test_one_credit():
         {"codes": ["A 1", "B 1", "Z 1"], "kind": "one_of"}, {"codes": ["A 1", "Z 1"], "kind": "one_of"},
         {"codes": ["C 1", "A 1"], "kind": "not_after", "first": "A 1"}, {"codes": ["C 1", "B 1"], "kind": "not_after", "first": "B 1"},
         {"codes": ["D 1", "A 1"], "kind": "partial", "first": "A 1", "units": 2}, {"codes": ["D 1", "E 1"], "kind": "one_of", "programs": ["y"]},
-        {"codes": ["E 1", "E 2"], "kind": "one_of"}])
+        {"codes": ["E 1", "E 2"], "kind": "one_of"}, {"codes": ["C 1", "D 1"], "kind": "one_of", "quote": "... only receive major credit for one course."}])
     SAME_COURSES.update({"E 1": ["E 2"], "E 2": ["E 1"]})
     got, department = one_credit(major), one_credit(dict(major, kind="department"))
     beside = one_credit(dict(major, sections=[{"name": "C", "requirement": req_course("C 1")}]), {"B 1", "C 1"})
     both = {"type": "all", "items": [req_course("A 1"), req_course("B 1")]}
     asks = one_credit(dict(major, sections=major["sections"] + [{"name": "Both", "requirement": both}]))
+    outside = one_credit(major, {"A 1", "Z 1"})
     ONE_CREDIT.clear()
     SAME_COURSES.clear()
+    check("one credit: with Z 1 as a prerequisite, its rules are marked for Auto-fill only",
+          outside == got + [{"codes": ["A 1", "B 1", "Z 1"], "outside": True}, {"codes": ["A 1", "Z 1"], "outside": True}], outside)
     check("one credit: the rules with two courses of the program", got == [
-        {"codes": ["A 1", "B 1"]}, {"codes": ["C 1"], "after": ["A 1", "B 1"]}, {"codes": ["D 1"], "after": ["A 1"], "units": 2}], got)
+        {"codes": ["A 1", "B 1"]}, {"codes": ["C 1", "D 1"], "major_only": True}, {"codes": ["C 1"], "after": ["A 1", "B 1"]}, {"codes": ["D 1"], "after": ["A 1"], "units": 2}], got)
     check("one credit: a department's list has none", department == [])
     check("one credit: 'not after B 1' where B 1 is only a prerequisite", beside == [{"codes": ["C 1"], "after": ["B 1"]}], beside)
     check("one credit: no rule against two courses the program asks for", asks == got[1:], asks)

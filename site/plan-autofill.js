@@ -73,8 +73,12 @@ function fillPlan(quiet) {
   // (But where a list shares its courses, one choice does for both: Santa Cruz's
   // ESCI 191 or 195 is the capstone and the writing course.)
   const doesForBoth = (set, option) => set.required && option.length > 0 && option.every(code => chosenElsewhere(set, code, true)) ? 1 : 0;
+  const inSets = new Set(sets.flatMap(set => set.options.flat()));
+  const withoutCreditIn = creditClashes(needed, new Set(sets.flatMap(set => set.options.concat(set.others || []).flat())), choices);
   for (const set of sets) {
     const options = set.options;
+    const clashes = new Map(options.map(option => [option, withoutCreditIn(set, option)]));
+    const onlyWords = option => leftOpen(set, option) >= 10 ? 1 : 0;
     const offered = option => leftOpen(set, option) < Infinity && option.every(code => nodesById[code] && nodesById[code].status === "active");
     // Prefer an option already started (a course done or planned); then one
     // that isn't honors; then the one with the fewest courses still to take
@@ -86,8 +90,10 @@ function fillPlan(quiet) {
     const started = option => option.some(code => inPlanOrDone(code)) || Boolean(set.begun && set.begun[options.indexOf(option)]);
     const honors = option => option.filter(isHonors).length;
     // (And one taught in Fall, Winter or Spring: UCSD's POLI 30 ran only in
-    // summer lately, while POLI 30D runs all year.)
+    // summer lately, while POLI 30D runs all year. Nor one whose place another
+    // course has taken: Davis's BIS 2A, now BIO 2.)
     const regular = option => option.every(code => {
+      if ((nodesById[code] || {}).replaced_by) return false;
       const quarters = (nodesById[code] || {}).offered || [];
       return !quarters.length || quarters.some(q => q !== "Summer");
     });
@@ -97,8 +103,10 @@ function fillPlan(quiet) {
       .filter(c => !inPlanOrDone(c) && !needed.has(c) && !option.includes(c) && !retired(c)).length, 0);
     // (Honors before readiness: with "CHEM 20B or 20BH" as a choice, the regular
     // course is the plan, even if its own requisites aren't chosen yet. And first
-    // of all an option that is only courses by name, with no list left to fill.)
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || (doesForBoth(set, b) - doesForBoth(set, a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
+    // of all an option that is only courses by name, with no list left to fill.
+    // Before that, one whose courses all earn credit beside the rest of the plan.)
+    const byCredit = (a, b) => clashes.get(a) === clashes.get(b) ? 0 : (onlyWords(a) - onlyWords(b)) || (clashes.get(a) - clashes.get(b));
+    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || byCredit(a, b) || (doesForBoth(set, b) - doesForBoth(set, a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
                                                   (alsoChosen(set, a) - alsoChosen(set, b)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
                                                   (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
@@ -109,7 +117,6 @@ function fillPlan(quiet) {
   const requiredBefore = code => andCourses(nodesById[code] && nodesById[code].requires);
   // (Required courses count too: DESMA 28 needs DESMA 25, so the "one of"
   // studio list takes DESMA 25.)
-  const inSets = new Set(sets.flatMap(set => set.options.flat()));
   const requiredNeeds = new Set();
   const requiredMayNeed = [];
   needed.forEach(code => {
@@ -152,13 +159,17 @@ function fillPlan(quiet) {
         return 0;
       };
       const better = (a, b) => score(a) - score(b) || maybe(a, b);
-      const fits = set.options.filter(option => option !== choices.get(set) && better(option, choices.get(set)) > 0 &&
-                                                leftOpen(set, option) <= leftOpen(set, choices.get(set)) &&
-                                                doesForBoth(set, option) >= doesForBoth(set, choices.get(set)) &&
-                                                alsoChosen(set, option) <= alsoChosen(set, choices.get(set)))
-        .sort((a, b) => better(b, a))[0];
-      // (An option the student already started stays.)
+      // (An option whose courses all earn credit beside the other choices comes first.)
       const chosen = choices.get(set);
+      const clashes = new Map(set.options.map(option => [option, withoutCreditIn(set, option)]));
+      const fits = set.options.filter(option => option !== chosen && (
+          clashes.get(option) < clashes.get(chosen) ? leftOpen(set, option) < 10
+                                                    : clashes.get(option) === clashes.get(chosen) && better(option, chosen) > 0 &&
+                                                      leftOpen(set, option) <= leftOpen(set, chosen) &&
+                                                      doesForBoth(set, option) >= doesForBoth(set, chosen) &&
+                                                      alsoChosen(set, option) <= alsoChosen(set, chosen)))
+        .sort((a, b) => clashes.get(a) - clashes.get(b) || better(b, a))[0];
+      // (An option the student already started stays.)
       if (fits && !chosen.some(code => inPlanOrDone(code)) && !(set.begun && set.begun[set.options.indexOf(chosen)])) choices.set(set, fits);
     }
   }
@@ -206,21 +217,12 @@ function fillPlan(quiet) {
     else if (stillToTake(code)) besideExam.add(code);
   }
   besideExam.forEach(code => needed.add(code));
-  // An outside course is kept only if a course still wanted needs it: MATH 32B
-  // was added for the Physics 1 series, but with the Physics 5 series chosen
-  // instead nothing needs it.
+  // A course that is only a prerequisite is kept only if a course still wanted
+  // needs it: MATH 32B was added for the Physics 1 series, but with the Physics 5
+  // series chosen instead nothing needs it.
   const wanted = new Set(Array.from(needed).filter(code => !skip.has(code)));
-  const reached = new Set(Array.from(wanted).filter(code => nodesById[code] && nodesById[code].in_major));
-  const toVisit = Array.from(reached);
-  while (toVisit.length) {
-    const code = toVisit.pop();
-    for (const prereq of coursesIn(nodesById[code] && nodesById[code].requires)) {
-      if (wanted.has(prereq) && !reached.has(prereq)) {
-        reached.add(prereq);
-        toVisit.push(prereq);
-      }
-    }
-  }
+  const reached = withPrerequisites(Array.from(wanted).filter(code => nodesById[code] &&
+    (byName.has(code) || (nodesById[code].in_major && nodesById[code].role !== "elective"))), wanted);
   const list = prerequisiteOrder(Array.from(reached)
     .filter(code => (!inPlanOrDone(code) || besideExam.has(code)) && nodesById[code] && nodesById[code].status === "active"));
   let placed = 0;
@@ -358,10 +360,13 @@ function fillPlan(quiet) {
   }
   // Courses placed for a list (DESMA 28 from a "choose" list) bring the
   // prerequisites they need (DESMA 25), a few rounds deep.
+  const broughtOutright = new Set();
   for (let round = 0; round < 3; round++) {
     const missing = new Set();
+    const free = freeOfClashes(Object.keys(plan.placed).filter(code => nodesById[code] && nodesById[code].in_major));
     // (`outright`: the course is needed by a course the major requires, with
-    // no "one of" between them.)
+    // no "one of" between them. And so on: Santa Cruz's MATH 103A needs 23B,
+    // which needs 23A.)
     let outright = false;
     const want = function walk(node) {
       if (!node) return;
@@ -372,9 +377,12 @@ function fillPlan(quiet) {
         // flagged for the student to choose. But a required course's own
         // prerequisite is added: Irvine's Dance Choreography requires DANCE
         // 164, which needs DANCE 163, an option of a list it chose 164 for.)
+        // (Nor one that would cost a course of the major its credit: Davis's BIS 2A
+        // before BIO 2. The course that asks for it stays flagged.)
         if (!inPlanOrDone(node.code) && info && info.status === "active" && !retired(node.code) &&
-            (!skip.has(node.code) || outright)) {
+            (!skip.has(node.code) || outright) && free(node)) {
           missing.add(node.code);
+          if (outright) broughtOutright.add(node.code);
         }
       } else if (node.type === "and") {
         node.items.forEach(walk);
@@ -392,7 +400,7 @@ function fillPlan(quiet) {
         // lists CHE 150, a new course, first; it brought the whole Chemical
         // Engineering chain to Electrical Engineering plans. Options with a
         // course Auto-fill chose against are left: they add nothing.)
-        const usable = options.filter(o => coursesIn(o).every(c => nodesById[c] && nodesById[c].status === "active"));
+        const usable = options.filter(o => canBeMet(o, c => nodesById[c] && nodesById[c].status === "active") && free(o));
         let pick = usable[0];
         if (pick && addsUnscheduled(pick, 0, skip)) {
           let best = Infinity;
@@ -410,7 +418,7 @@ function fillPlan(quiet) {
     };
     // (A course already passed needs nothing more: CMPSC 16 passed means no CMPSC 8.)
     Object.keys(plan.placed).filter(code => !isDone(code)).forEach(code => {
-      outright = !!nodesById[code] && nodesById[code].role === "required";
+      outright = broughtOutright.has(code) || (!!nodesById[code] && nodesById[code].role === "required");
       want(nodesById[code] && nodesById[code].requires);
     });
     if (!missing.size) break;
@@ -450,6 +458,126 @@ function fillPlan(quiet) {
     planEl.message.textContent = text;       // (the end again, with its button)
     sayFinished(finished);
   }
+}
+
+/*
+  Of some courses only one earns credit (student.js, besidePlan). These four keep
+  Auto-fill from planning two of them:
+    clashesBeside()      how many courses of an option earn nothing beside others, or would
+                         cost one of those its credit? Riverside's MATH 5C does for "MATH
+                         5C or 9B", when Physics needs MATH 9C.
+    creditClashes()      the same for a "one of" beside the courses the plan needs anyway
+                         and the options chosen for the other lists
+    freeOfClashes()      for a prerequisite: can it be met without costing one of
+                         `planned` its credit? (It comes first, and needs no credit itself.)
+    withPrerequisites()  `start` and the prerequisites it needs, of those in `wanted`
+*/
+let ruledCache = { graph: null, codes: new Set() };
+function ruledCourses() {
+  if (ruledCache.graph !== graph) {
+    const rules = (graph.one_credit || []).filter(rule => !rule.units);
+    ruledCache = { graph: graph, codes: new Set(rules.flatMap(rule => rule.codes.concat(rule.after || [])).flatMap(codesOf)) };
+  }
+  return ruledCache.codes;
+}
+
+// What a credit rule can touch when `codes` are planned:
+//   { courses: [[code, is it planned for its own sake?], ...], with what they need outright,
+//     oneOf: [the "one of" prerequisites of all of these] }
+function ruledWithNeeds(codes) {
+  const ruled = ruledCourses();
+  if (!ruled.size) return { courses: [], oneOf: [] };
+  const found = new Map(codes.map(code => [code, true]));
+  const oneOf = [];
+  const toVisit = codes.slice();
+  const visit = function (node) {
+    if (!node || node.type === "condition") return;
+    if (node.type === "and") return node.items.forEach(visit);
+    if (node.type === "or") {
+      if (!hasPlacementOption(node) && !canBeMet(node, inPlanOrDone) && coursesIn(node).some(code => ruled.has(code))) oneOf.push(node);
+      return;
+    }
+    if (found.has(node.code) || inPlanOrDone(node.code) || !nodesById[node.code] || nodesById[node.code].status !== "active") return;
+    found.set(node.code, false);
+    toVisit.push(node.code);
+  };
+  while (toVisit.length) visit((nodesById[toVisit.pop()] || {}).requires);
+  return { courses: Array.from(found).filter(([code]) => ruled.has(code)), oneOf: oneOf };
+}
+
+// ("No credit for SPAN 50 after SPAN 190" is no clash: 190 needs 50, so it comes after.)
+const clash = ([a, countsA], [b, countsB]) =>
+  (countsA && earnsNothingAfter(a, b) && !comesBefore(a, b)) || (countsB && earnsNothingAfter(b, a) && !comesBefore(b, a));
+const comesBefore = (a, b) => coursesIn((nodesById[b] || {}).requires).includes(a) && !earnsNothingAfter(b, a);
+
+function clashesBeside(option, others) {
+  const own = ruledWithNeeds(option);
+  const beside = others.courses.filter(([code]) => !own.courses.some(([c]) => c === code));
+  const forCredit = courses => courses.filter(([, counts]) => counts).map(([code]) => code);
+  // (A "one of" prerequisite clashes when each of its options does: STAT 155 needs
+  // MATH 9C or 9HC, and neither goes with MATH 5C.)
+  const stuck = (oneOf, courses) => oneOf.filter(node => !freeOfClashes(forCredit(courses))(node)).length;
+  return own.courses.filter(course => !inPlanOrDone(course[0]) && ((course[1] && besidePlan(course[0])) ||
+    beside.some(other => clash(course, other)))).length + stuck(others.oneOf, own.courses) + stuck(own.oneOf, beside);
+}
+
+function creditClashes(needed, inSets, choices) {
+  if (!ruledCourses().size) return () => 0;
+  const certain = ruledWithNeeds(Array.from(needed).filter(code => !inSets.has(code) && nodesById[code].in_major && nodesById[code].role !== "elective"));
+  return function (set, option) {
+    const all = [certain].concat(Array.from(choices).filter(([other, chosen]) => other !== set && (other.required || chosen.some(code => needed.has(code)))).map(([, chosen]) => ruledWithNeeds(chosen)));
+    return clashesBeside(option, { courses: all.flatMap(part => part.courses), oneOf: all.flatMap(part => part.oneOf) });
+  };
+}
+
+function freeOfClashes(planned) {
+  // (Nor a course that earns nothing after one the student has: MATH 9C after MATH 5C.
+  // What asks for it stays flagged.)
+  const had = Array.from(ruledCourses()).filter(code => doneDirectly(code) && !examOnly(code));
+  return function free(node) {
+    if (!node || node.type === "condition") return true;
+    if (node.type === "course") return inPlanOrDone(node.code) || !had.some(code => earnsNothingAfter(node.code, code)) && !planned.some(code => earnsNothingAfter(code, node.code) && !comesBefore(code, node.code));
+    return node.type === "and" ? node.items.every(free) : node.items.filter(hasCourses).some(free);
+  };
+}
+
+function withPrerequisites(start, wanted) {
+  const reached = new Set(start);
+  const free = freeOfClashes(start);
+  let choicesLeft = [];         // the "one of" prerequisites, looked at once all the others are in
+  const meets = (node, have) => node.type === "course" ? have(node.code)
+    : node.type === "and" ? node.items.filter(hasCourses).every(item => meets(item, have))
+    : node.items.filter(hasCourses).some(item => meets(item, have));
+  const inPlace = code => reached.has(code) || inPlanOrDone(code);
+  function visit(node) {
+    if (!node) return;
+    if (node.type === "course") {
+      if (!wanted.has(node.code) || reached.has(node.code) || !free(node)) return;
+      reached.add(node.code);
+      visit(nodesById[node.code].requires);
+    } else if (node.type === "and") {
+      node.items.forEach(visit);
+    } else if (node.type === "or" && hasCourses(node)) {
+      choicesLeft.push(node);
+    }
+  }
+  start.forEach(code => visit(nodesById[code].requires));
+  // Of each, the first option that can be met whole (an honors course last); and
+  // first those that leave no choice.
+  const honors = item => coursesIn(item).filter(isHonors).length;
+  const optionsOf = function (node) {
+    const some = node.items.filter(hasCourses).filter(item => free(item) && coursesIn(item).some(code => wanted.has(code)));
+    const whole = some.filter(item => meets(item, code => inPlace(code) || wanted.has(code)));
+    return (whole.length ? whole : some).sort((a, b) => honors(a) - honors(b));
+  };
+  while (choicesLeft.length) {
+    choicesLeft = choicesLeft.filter(node => !meets(node, inPlace) && optionsOf(node).length);
+    const next = choicesLeft.find(node => optionsOf(node).length === 1) || choicesLeft[0];
+    if (!next) break;
+    choicesLeft = choicesLeft.filter(node => node !== next);
+    visit(optionsOf(next)[0]);
+  }
+  return reached;
 }
 
 /*
@@ -616,6 +744,7 @@ function pickCourses(node, key, there) {
   const small = option => totalUnits(option) < each;
   const usable = options.concat(withTwo).filter(option => option.every(code => nodesById[code] && nodesById[code].status === "active") && most(option) >= each);
   const regular = option => option.every(code => {
+    if ((nodesById[code] || {}).replaced_by) return false;
     const quarters = (nodesById[code] || {}).offered || [];
     return !quarters.length || quarters.some(q => q !== "Summer");
   });
@@ -624,7 +753,10 @@ function pickCourses(node, key, there) {
     if (!requires || hasPlacementOption(requires) || plannable(requires)) return n;
     return n + 1;
   }, 0);
-  const ranked = usable.slice().sort((a, b) =>
+  // (A course that earns no credit beside the plan's isn't an option. One that would
+  // make an exam's credit give way comes last.)
+  const beside = (option, examToo) => option.some(code => !there(code) && besidePlan(code, examToo)) ? 1 : 0;
+  const ranked = usable.slice().sort((a, b) => (beside(a, true) - beside(b, true)) ||
     (withTwo.includes(a) - withTwo.includes(b)) || (b.every(there) - a.every(there)) || (regular(b) - regular(a)) || (small(a) - small(b)) || (missing(a) - missing(b)));
   // How many courses count inside this list. ("Choose three, at least 12
   // units": the first course doesn't raise the count of places filled, but
@@ -638,7 +770,7 @@ function pickCourses(node, key, there) {
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
-    if (option.every(there) || option.some(code => !there(code) && besidePlan(code))) continue;
+    if (option.every(there) || beside(option)) continue;
     const countedBefore = node.min_units ? countedHere() : 0;
     const forUnits = option.length === 1 && small(option) && !there(option[0]) ? option[0] : null;
     if (forUnits) plan.units[forUnits] = each;
@@ -902,15 +1034,21 @@ const isSmallExtra = (node, item) => node.type === "choose" && node.count === 1 
   node.items.some(other => other.min_units > unitsOf(item.code));
 
 // An option's courses by name, { codes, open }. A "one of" inside it counts as
-// one choice: one the student has, else the first the catalog still offers.
-function optionParts(item) {
+// one choice: one the student has, else the first the catalog still offers. (Of
+// Davis's CHE 118A-C or 128A-C the second, when CHE 129A-B stand `beside` it in
+// the option: those need 128A-B, and only one of the two series earns credit.)
+function optionParts(item, beside) {
   if (item.type === "course" && item.code) return { codes: [item.code], open: 0 };
   if (item.items && isAllOf(item)) {
-    const parts = item.items.map(optionParts);
+    const named = ruledWithNeeds(item.items.filter(i => !(i.items && isShortOneOf(i))).flatMap(i => optionParts(i).codes));
+    const parts = item.items.map(i => optionParts(i, named));
     return { codes: parts.flatMap(p => p.codes), open: parts.reduce((n, p) => n + p.open, 0) };
   }
   if (item.items && isShortOneOf(item)) {
-    const parts = item.items.map(optionParts).filter(p => p.codes.length);
+    const clashes = new Map();
+    const parts = item.items.map(i => optionParts(i)).filter(p => p.codes.length);
+    parts.forEach(p => clashes.set(p, beside ? clashesBeside(p.codes, beside) : 0));
+    parts.sort((a, b) => clashes.get(a) - clashes.get(b));
     const offered = p => p.codes.every(code => nodesById[code] && nodesById[code].status === "active");
     return parts.find(p => p.codes.every(inPlanOrDone)) || parts.find(p => p.codes.some(inPlanOrDone)) ||
       parts.find(p => offered(p) && !p.open) || parts.find(offered) || parts[0] || { codes: [], open: 1 };
@@ -937,7 +1075,7 @@ function pickOneSets() {
     if (item.type === "all") {
       const parts = item.items.map(function (i) {
         if (i.type === "course") return i.code ? [i.code] : null;
-        if (i.type === "choose" && i.count === 1 && i.items.every(c => c.type === "course" && c.code)) {
+        if (i.type === "choose" && i.count === 1 && i.items.length && i.items.every(c => c.type === "course" && c.code)) {
           const first = i.items.find(c => nodesById[c.code] && nodesById[c.code].status === "active") || i.items[0];
           return [first.code];
         }
@@ -966,7 +1104,7 @@ function pickOneSets() {
           sets.push({ options: options, others: others, required: required, share: shared });
           continue;
         }
-        const parts = node.items.map(optionParts);
+        const parts = node.items.map(item => optionParts(item));
         node.items.forEach((item, i) => { if (isSmallExtra(node, item)) parts[i].open += 2; });
         if (required && node.items.length <= 4 && parts.some(p => p.codes.length)) {
           sets.push({ node: node, options: parts.map(p => p.codes), required: true, share: shared,

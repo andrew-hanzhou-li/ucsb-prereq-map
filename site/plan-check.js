@@ -134,6 +134,9 @@ function finishedHtml(finished) {
 
 function sayFinished(finished) {
   checkOpen = true;
+  // (Nothing to say after "3 general education slots didn't fit": and an empty end
+  // would be filled in by refreshFinished, "Every requirement is planned".)
+  if (!finished.words && !finished.toRead) return;
   planEl.message.insertAdjacentHTML("beforeend", '<span class="plan-finished" data-program="' + escapeHtml(graph.major.id) + '" data-notes="' +
                                     finished.notes + '">' + finishedHtml(finished) + "</span>");
 }

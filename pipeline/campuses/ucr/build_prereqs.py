@@ -4,6 +4,7 @@ build_prereqs.py (UC Riverside): read every course's prerequisite text into a tr
     python pipeline/campuses/ucr/build_prereqs.py
 
 Reads   data/ucr/raw_courses.json   (from extract.py)
+        data/ucr/overrides.json     (hand corrections for text the parser gets wrong)
 Writes  data/ucr/prereqs.json       the same shape as UCSB's data/prereqs.json
 
 The reader is the one written for UC Santa Cruz (pipeline/campuses/ucsc),
@@ -37,9 +38,11 @@ import sys
 PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
-from parser import Parser   # noqa: E402  (pipeline/parser.py, found through PIPELINE)
+from overrides import apply_override, read_overrides   # noqa: E402  (pipeline/overrides.py, found through PIPELINE)
+from parser import Parser   # noqa: E402
 
 INPUT = os.path.join("data", "ucr", "raw_courses.json")
+OVERRIDES = os.path.join("data", "ucr", "overrides.json")
 OUTPUT = os.path.join("data", "ucr", "prereqs.json")
 
 # Riverside writes subjects only as codes ("CS 010A"), never as names.
@@ -674,6 +677,7 @@ def main():
         courses = json.load(f)["courses"]
     parser = make_parser(courses)
     topics = {c["code"] for c in courses if c.get("topics")}
+    overrides, stale = read_overrides(OVERRIDES), []
     results = []
     for course in courses:
         parsed = parse(parser, course["prereq_text"], course["code"])
@@ -689,6 +693,10 @@ def main():
             "ambiguous": parsed["ambiguous"],
             "unparsed": parsed["unparsed"],
         })
+        if apply_override(results[-1], overrides) == "stale":
+            stale.append(course["code"])
+    if stale:
+        print("STALE overrides (catalog text changed, re-check): " + ", ".join(stale))
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump({"courses": results}, f, indent=1, ensure_ascii=False)
     print("Wrote %s: %d courses, %d with requisites, %d with leftover words, %d ambiguous" % (
