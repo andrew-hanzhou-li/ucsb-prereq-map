@@ -555,6 +555,14 @@
         "notes": "Choose from courses GEL 130-GEL 194 or pre-selected non-GEL courses. Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit. Pre-selected non-GEL courses in related fields: CHE 100 , ECI 171 / ECI 171L , ECI 175 , ESM 100 , ESM 186 , ESP 152 , HYD 144 , HYD 146, LDA 150/ ABT 150 , SSC 100 , WFC 102 . Other courses in related fields must be approved in advance by the major advisor. No more than 3 units of upper division elective credit for courses GEL 115- GEL 120 . No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB . Students who receive approval to do a senior thesis for part of the capstone requirement may not use GEL 194A - GEL 194B or GEL 194HA - GEL 194HB for the upper division elective courses.",
         "limits": [
          {
+          "most": 3,
+          "units": true,
+          "codes": [
+           "EPS 116",
+           "EPS 120"
+          ]
+         },
+         {
           "most": 1,
           "codes": [
            "GEL 181",
@@ -563,8 +571,8 @@
            "EDU 183",
            "GEL 185A",
            "GEL 185B",
-           "EPS 186",
-           "GEL 186"
+           "GEL 186",
+           "EPS 186"
           ]
          },
          {
@@ -575,14 +583,25 @@
            "EPS 192",
            "EPS 194A",
            "EPS 194B",
-           "EPS 194HA",
-           "EPS 194HB",
            "GEL 194HA",
-           "GEL 194HB"
+           "EPS 194HA",
+           "GEL 194HB",
+           "EPS 194HB"
           ]
          }
         ],
+        "label": "Upper Division Electives",
         "items": [
+         {
+          "type": "course",
+          "code": "EPS 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EPS 120",
+          "status": "active"
+         },
          {
           "type": "course",
           "code": "GEL 130",
@@ -989,7 +1008,8 @@
  ],
  "overrides_applied": [
   "The page says 'Choose two summer field courses. A senior thesis may only be substituted for one of the summer field courses'.",
-  "The page says 'Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit' and 'No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB'; the file kept both limits only in the note."
+  "The page says 'Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit' and 'No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB'; the file kept both limits only in the note.",
+  "The page's elective rule: 'Choose from courses GEL 130-194 or pre-selected non-GEL courses' (the pre-selected list names ECI 175), 'No more than 3 units of upper division elective credit for courses GEL 115-GEL 120' (EPS 116 and EPS 120 in the course list), only one of GEL/EDU 181, 183, 185A, 185B or 186, and no more than 6 units of GEL 192 or 194A-B or 194HA-HB."
  ],
  "courses": [
   {
@@ -1124,6 +1144,16 @@
   },
   {
    "code": "EPS 110C",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "EPS 116",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "EPS 120",
    "status": "active",
    "section": "Depth Subject Matter"
   },

@@ -284,6 +284,53 @@ def test_retired_codes():
     check("retired: no course a hand rule excludes is its option (%d rules)" % seen, seen > 0 and not wrong, wrong)
 
 
+def test_missing_courses():
+    """A course the page's own words put in a list is an option there, with
+    the page's limit on it (course-missing-from-list)."""
+    def limit_on(lists, code, most, units=False):
+        return any(l.get("most") == most and bool(l.get("units")) == units and code in l["codes"]
+                   for n in lists for l in n.get("limits") or [])
+
+    # (Each: program, course the page names, a list it must be in found by
+    # another course there.)
+    cases = [
+        ("biological-systems-engineering-bs", "EAE 130A", "BIM 102"),
+        ("biological-systems-engineering-bs", "ECS 198", "BIM 102"),
+        ("classical-civilization-ab", "CLA 104", "CLA 101A"),
+        ("classical-civilization-ab", "LAT 124", "LAT 111"),
+        ("classical-civilization-ab", "GRK 199", "GRK 100"),
+        ("comparative-literature-ab", "COM 001", "COM 005"),
+        ("east-asian-studies-ab", "RST 170", "EAS 190"),
+        ("geology-ab", "ECI 175", "ECI 171"),
+        ("geology-ab", "EPS 116", "ECI 171"),
+        ("geology-bs", "EPS 120", "ECI 171"),
+        ("german-ab", "ECN 160B", "ECN 162"),
+        ("viticulture-enology-bs", "ITA 021", "FRE 021"),
+        ("viticulture-enology-bs", "POR 022", "FRE 021"),
+    ]
+    for stem, code, beside in cases:
+        lists = [n for n in in_program(stem, code) if any(i.get("code") == beside for i in n["items"])]
+        check("missing: %s lists %s beside %s" % (stem, code, beside), lists, in_program(stem, code)[:1])
+
+    check("missing: classical civilization keeps CLA 194HA/HB out",
+          not in_program("classical-civilization-ab", "CLA 194HA") and not in_program("classical-civilization-ab", "CLA 194HB"))
+    check("missing: at most 4 units of CLA 197TC",
+          limit_on(in_program("classical-civilization-ab", "CLA 197TC"), "CLA 197TC", 4, True))
+    for stem in ("geology-ab", "geology-bs"):
+        check("missing: %s caps GEL 115-120 at 3 units" % stem, limit_on(in_program(stem, "EPS 116"), "EPS 120", 3, True))
+    check("missing: Viticulture's language area is at most 12 units",
+          limit_on(in_program("viticulture-enology-bs", "SPA 021"), "ITA 021", 12, True))
+    # ("Upper division Microbiology courses": any MMG course numbered 100 and
+    # up, with at most 3 units of 192, 198 and 199.)
+    extra = [n for s in program("molecular-medical-microbiology-ab")["sections"] for n in lists_with(s["requirement"], "BIS 104")]
+    check("missing: MMG's additional units take any upper division MMG course",
+          any(i.get("code") == "MMG 111" for n in extra for i in n["items"]), extra[:1])
+    check("missing: at most 3 units of MMG 192/198/199", limit_on(extra, "MMG 199", 3, True))
+    eas = program("east-asian-studies-ab")["sections"][0]["requirement"]["items"]
+    check("missing: East Asian Studies takes another East Asian language",
+          any(i.get("type") == "text" and "East Asian language" in i["text"] for n in eas for i in n.get("items") or []))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -294,5 +341,6 @@ if __name__ == "__main__":
     test_labels(ucd_parser)
     test_printed_units()
     test_retired_codes()
+    test_missing_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

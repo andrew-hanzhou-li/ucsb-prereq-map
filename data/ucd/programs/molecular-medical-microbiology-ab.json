@@ -507,7 +507,18 @@
         "type": "units",
         "units": 6,
         "label": "Additional units",
-        "notes": "Choose at least 6 additional units from the list below: upper division Microbiology courses not used in satisfaction of any other requirement.",
+        "notes": "Choose at least 6 additional units from the list below: upper division Microbiology courses not used in satisfaction of any other requirement. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category.",
+        "limits": [
+         {
+          "most": 3,
+          "units": true,
+          "codes": [
+           "MMG 192",
+           "MMG 198",
+           "MMG 199"
+          ]
+         }
+        ],
         "items": [
          {
           "type": "course",
@@ -653,6 +664,96 @@
           "type": "course",
           "code": "VEN 114",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 102V",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 103L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 107L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 111",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 115",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 170",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 180",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 181L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 190C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 191",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 192",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 194H",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 197T",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 198",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MMG 199",
+          "status": "active"
          }
         ]
        }
@@ -665,7 +766,7 @@
  "overrides_applied": [
   "The page has two separate rules: 'Choose the 002 series or 004 series' (10 units) and 'Choose the 008 series or 118 series'; the file lets the 002 series alone or the 118 series alone count.",
   "The page says 'BIS 105 or (BIS 102 OR BIS 102V) & BIS 103'; the file offers BIS 103 alone.",
-  "The page says 'Choose at least one course from each of the areas of study' (Microbial Genetics; Virology or Immunology); the file also lists those courses as all required."
+  "The page says 'Choose at least one course from each of the areas of study' (Microbial Genetics; Virology or Immunology); the file also lists those courses as all required. The additional units also take 'Upper division Microbiology courses not used in satisfaction of any other requirement' (any upper division MMG course), with no more than 3 units of courses numbered 192, 198 or 199."
  ],
  "courses": [
   {
@@ -924,6 +1025,16 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "MMG 102V",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 103L",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "MMG 107L",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -935,6 +1046,11 @@
   },
   {
    "code": "MMG 115",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 120",
    "status": "active",
    "section": "Depth Subject Matter"
   },
@@ -965,6 +1081,41 @@
   },
   {
    "code": "MMG 181L",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 190C",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 191",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 192",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 194H",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 197T",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 198",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MMG 199",
    "status": "active",
    "section": "Depth Subject Matter"
   },
