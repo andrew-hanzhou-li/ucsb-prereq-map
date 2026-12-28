@@ -218,6 +218,17 @@ def test_either_or_in_unit_lists():
           "only together with BCH 110B" in ensc["notes"], ensc.get("limits"))
 
 
+def test_notes_say_no_row_or_list_entry():
+    """Notes say what a student does, not "this row" or "list entries"."""
+    notes = [program_node("environmental-sciences-b-a-b-s", "2. Upper-division electives").get("notes", "")]
+    rows = program_node("mathematics-b-s-applied-mathematics-physics-option", "Lower-division requirements")
+    notes += [item.get("notes", "") for item in rows["items"]]
+    text = " ".join(notes)
+    check("Riverside notes: no 'row' or 'list entries'; MATH 005C's note names what it meets",
+          "list entries" not in text and "this row" not in text and "one of each" in text.lower()
+          and "so it meets this requirement and the one above" in text, notes)
+
+
 def test_units_are_not_course_numbers():
     """The course reader took a course number for units: "ECON 060
     Engineering ECON 060 Engineering Economics 4" (the code printed twice)
@@ -437,6 +448,7 @@ if __name__ == "__main__":
     test_programs_without_subject()
     test_math_005c_fills_two_rows()
     test_either_or_in_unit_lists()
+    test_notes_say_no_row_or_list_entry()
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
