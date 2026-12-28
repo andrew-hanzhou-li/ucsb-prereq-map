@@ -1224,7 +1224,18 @@
           ],
           "count": 1,
           "label": "Research project-based course",
-          "notes": "One research project-based upper-division EEB course, as determined by the undergraduate curriculum committee."
+          "notes": "One research project-based upper-division EEB course, as determined by the undergraduate curriculum committee.",
+          "limits": [
+           {
+            "most": 8,
+            "units": true,
+            "codes": [
+             "EE BIOL 198C",
+             "EE BIOL 198D"
+            ]
+           }
+          ],
+          "each_units": 4
          },
          {
           "type": "units",
@@ -1236,7 +1247,17 @@
            }
           ],
           "units": 4,
-          "label": "Mentored research"
+          "label": "Mentored research",
+          "limits": [
+           {
+            "most": 4,
+            "units": true,
+            "codes": [
+             "EE BIOL 199"
+            ]
+           }
+          ],
+          "each_units": 4
          }
         ],
         "label": "Project",
@@ -1789,7 +1810,27 @@
         "count": 3,
         "label": "Coursework",
         "notes": "minimum 12 units; specific options set by course plan petition to the undergraduate curriculum committee",
-        "min_units": 12
+        "min_units": 12,
+        "limits": [
+         {
+          "most": 8,
+          "units": true,
+          "codes": [
+           "EE BIOL 198A",
+           "EE BIOL 198B",
+           "EE BIOL 198C",
+           "EE BIOL 198D"
+          ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "EE BIOL 199"
+          ]
+         }
+        ],
+        "each_units": 4
        }
       ],
       "count": 1,
@@ -2145,7 +2186,8 @@
         ],
         "count": 1,
         "label": "Chemistry",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Chemistry 188SA through 199; Chemistry 153A and 153L strongly recommended"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Chemistry 188SA through 199; Chemistry 153A and 153L strongly recommended",
+        "each_units": 4
        },
        {
         "type": "choose",
@@ -2373,7 +2415,8 @@
         ],
         "count": 1,
         "label": "Earth, Planetary, and Space Sciences",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; geology only; except 188 through 199"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; geology only; except 188 through 199",
+        "each_units": 4
        },
        {
         "type": "choose",
@@ -2846,7 +2889,27 @@
         ],
         "count": 1,
         "label": "Ecology and Evolutionary Biology",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Ecology and Evolutionary Biology 188SA through 196"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Ecology and Evolutionary Biology 188SA through 196",
+        "limits": [
+         {
+          "most": 8,
+          "units": true,
+          "codes": [
+           "EE BIOL 198A",
+           "EE BIOL 198B",
+           "EE BIOL 198C",
+           "EE BIOL 198D"
+          ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "EE BIOL 199"
+          ]
+         }
+        ],
+        "each_units": 4
        },
        {
         "type": "choose",
@@ -3199,7 +3262,8 @@
         ],
         "count": 1,
         "label": "Geography",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Geography 188SA through 199"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Geography 188SA through 199",
+        "each_units": 4
        },
        {
         "type": "course",
@@ -3517,7 +3581,8 @@
         ],
         "count": 1,
         "label": "Mathematics",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Mathematics 105A, 105B, 105C, 106, 188SA through 199"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Mathematics 105A, 105B, 105C, 106, 188SA through 199",
+        "each_units": 4
        },
        {
         "type": "choose",
@@ -3695,7 +3760,8 @@
         ],
         "count": 1,
         "label": "Microbiology",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Microbiology 193A through 199; Microbiology taken as MIMG"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Microbiology 193A through 199; Microbiology taken as MIMG",
+        "each_units": 4
        },
        {
         "type": "course",
@@ -3939,7 +4005,7 @@
      }
     ],
     "label": "The Major",
-    "notes": "Complete the following courses (36 to 44 units) as follows: 4 units of morphology and systematics, 4 units of physiology, 12 units of ecology, behavior, and evolution, 8 to 16 culminating experience units, and 8 units of electives."
+    "notes": "Complete the following courses (36 to 44 units) as follows: 4 units of morphology and systematics, 4 units of physiology, 12 units of ecology, behavior, and evolution, 8 to 16 culminating experience units, and 8 units of electives. A maximum of 8 units of the Ecology and Evolutionary Biology 198 series or 4 units of Ecology and Evolutionary Biology 199 may be applied toward the major."
    }
   },
   {
@@ -4119,5 +4185,10 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'A maximum of 8 units of the Ecology and Evolutionary Biology 198 series or 4 units of Ecology and Evolutionary Biology 199 may be applied toward the major.'",
+  "The limit holds for the whole major; each list counts it alone, so the sentence is also shown.",
+  "'Courses applied to upper-division major requirements must have a minimum of 4 units.' (the major's upper-division requirements)"
+ ]
 }

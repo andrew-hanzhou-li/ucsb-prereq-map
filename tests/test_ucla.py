@@ -121,6 +121,12 @@ NOTES = [
     ("molecular-cell-and-developmental-biology-bs", "Electives", "The Major", "138, C141, and 143"),
     ("molecular-cell-and-developmental-biology-bs", "Electives", "The Major", "4 units of approved seminar"),
     ("biology-bs", "The Major", "The Major", "only one of each pair counts toward the major"),
+    ("african-american-studies-ba", "The Major", "The Major", "No more than 8 graded units of African American Studies 195"),
+    ("asian-american-studies-ba", "The Major", "The Major", "No more than 12 graded units of courses numbered 195, 197, 198, and 199"),
+    ("molecular-cell-and-developmental-biology-bs", "The Major", "The Major", "A maximum of 12 units of upper-division independent research courses"),
+    ("african-and-middle-eastern-studies-ba", "Area Studies", "The Major", "2-unit courses must either be taken twice"),
+    ("asian-studies-ba", "Area Studies", "The Major", "2-unit courses must either be taken twice"),
+    ("latin-american-studies-ba", "Area Studies", "The Major", "2-unit courses must either be taken twice"),
     ("neuroscience-bs", "The Major", "The Major", "No more than eight courses may be from any one department"),
     ("public-affairs-ba", "Upper-Division Electives", "The Major", "one honors contract course"),
     ("spanish-ba", "Upper-Division Electives", "The Major", "up to three 4-unit Spanish 197 or 199"),
@@ -148,6 +154,15 @@ LIMITS = [
     ("biology-bs", "Systems", "The Major", {"most": 8, "units": True}, ["EE BIOL 198A", "EE BIOL 198D"]),
     ("biology-bs", "Systems", "The Major", {"most": 4, "units": True}, ["EE BIOL 199"]),
     ("european-languages-and-transcultural-studies-with-italian-ba", "Additional Electives", "The Major", {"most": 4, "units": True}, ["ELTS 195"]),
+    # Unit caps for the whole major, on each list that has those courses.
+    ("african-american-studies-ba", "Areas of Concentration", "The Major", {"most": 8, "units": True}, ["AF AMER 195"]),
+    ("african-american-studies-ba", "Additional Upper-Division Electives", "The Major", {"most": 8, "units": True}, ["AF AMER 198A", "AF AMER 199"]),
+    ("asian-american-studies-ba", "Elective Courses", "The Major", {"most": 4, "units": True}, ["ASIA AM 192", "ASIA AM 196"]),
+    ("asian-american-studies-ba", "Elective Courses", "The Major", {"most": 12, "units": True}, ["ASIA AM 195", "ASIA AM 199"]),
+    ("asian-american-studies-ba", "Additional Upper-Division Courses", "The Major", {"most": 12, "units": True}, ["ASIA AM 199"]),
+    ("ecology-behavior-and-evolution-bs", "Coursework", "The Major", {"most": 8, "units": True}, ["EE BIOL 198A", "EE BIOL 198D"]),
+    ("ecology-behavior-and-evolution-bs", "Coursework", "The Major", {"most": 4, "units": True}, ["EE BIOL 199"]),
+    ("molecular-cell-and-developmental-biology-bs", "Molecular, Cell, and Developmental Biology Upper-Division", "The Major", {"most": 12, "units": True}, ["MCD BIO 196A"]),
     # (The limit the list had already stays beside the new one.)
     ("spanish-and-portuguese-ba", "Upper-Division Elective Courses", "The Major", {"least": 2}, ["SPAN 100A"]),
 ]
@@ -322,7 +337,41 @@ def test_older_open_points():
           sorted(have & {"EPS SCI M187", "EPS SCI 199", "EPS SCI 136A", "EPS SCI M171"}))
 
 
+# "Each course must be at least 4 units": each_units on the lists the rule covers
+# that have a smaller (or variable-unit) course: program, list, section, inside.
+EACH_UNITS = [
+    ("applied-mathematics-bs", "Electives", "The Major", None),
+    ("asian-american-studies-ba", "Elective Courses", "The Major", None),
+    ("digital-humanities-ba", "Upper-Division Elective Courses", "The Major", None),
+    ("ecology-behavior-and-evolution-bs", "Coursework", "The Major", None),
+    ("ecology-behavior-and-evolution-bs", "Microbiology", "The Major", None),
+    ("marine-biology-bs", "Mentored research", "The Major", None),
+    ("education-and-social-transformation-ba", "Community Engagement Course", "The Major", None),
+    ("english-ba", "(3) Elective Courses", "The Major", None),
+    ("environmental-science-bs", "Additional Courses", "The Major", "Atmospheric and Oceanic Sciences Minor"),
+    ("american-literature-and-culture-ba", "American Culture Courses from Other Departments", "The Major", None),
+    ("african-american-studies-ba", "Additional Upper-Division Electives", "The Major", None),
+    # (Two 2-unit courses count as one only by department exception.)
+    ("jewish-studies-ba", "Hebrew", "The Major", None),
+    ("middle-eastern-studies-ba", "Required Elective Courses", "The Major", None),
+    ("ancient-near-east-and-egyptology-ba", "Required Elective Courses", "The Major", None),
+]
+
+
+def test_each_units():
+    for program, label, section, inside in EACH_UNITS:
+        node = group(program, label, inside, section_name=section)
+        check("%s: each course of %r is at least 4 units" % (program, label), node.get("each_units") == 4, node.get("each_units"))
+    # (Only where the rule reaches: the applied electives, not the computing lists.)
+    check("applied-mathematics-bs: the computing electives have no unit minimum",
+          "each_units" not in group("applied-mathematics-bs", "Program in Computing Electives"))
+    # (A variable-unit course stays in the list: it counts with enough units.)
+    check("english-ba: ENGL 199 stays an elective", "ENGL 199" in codes(group("english-ba", "(3) Elective Courses")))
+    check("english-ba: the 5-unit maximum is shown", "4 or 5 units" in group("english-ba", "(3) Elective Courses").get("notes", ""))
+
+
 if __name__ == "__main__":
+    test_each_units()
     test_older_open_points()
     test_substitutes_in_a_choice()
     test_together()

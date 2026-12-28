@@ -268,6 +268,28 @@ def with_edit(result, section, edit, catalog):
         # (A limit beside the ones the list has: "up to three Spanish 197 or 199
         # courses" beside "two of which must be in Spanish".)
         node["limits"] = node.get("limits", []) + edit["add_limits"]
+    if edit.get("in_lists"):
+        # (A rule for every list of the rule or section: "each course applied toward
+        # the major must be at least 4 units" is `each_units` on each list that has a
+        # course of fewer units; "no more than 8 units of 195 and 199 may be applied
+        # toward the major" is a limit on each list that has one of those courses.)
+        def fewest_units(code):
+            found = re.findall(r"\d+(?:\.\d+)?", str((catalog or {}).get(code, {}).get("units") or ""))
+            return float(found[0]) if found else None
+        wanted = edit["in_lists"]
+        for part in shared.walk(node):
+            if part.get("type") not in ("choose", "units") or part.get("optional"):
+                continue
+            mine = [i["code"] for i in part["items"] if i.get("type") == "course" and i.get("code")]
+            if not mine:
+                continue
+            if "each_units" in wanted and any((fewest_units(c) or wanted["each_units"]) < wanted["each_units"] for c in mine):
+                part["each_units"] = wanted["each_units"]
+            for limit in wanted.get("add_limits") or []:
+                # (Each list's limit names the courses it has.)
+                here = dict(limit, codes=[c for c in limit["codes"] if c in course_codes(part)])
+                if set(here["codes"]) & set(mine) and here not in part.get("limits", []):
+                    part["limits"] = part.get("limits", []) + [here]
     for key in ("optional", "may_share", "open"):
         if edit.get(key):
             node[key] = True
@@ -282,7 +304,7 @@ def with_edit(result, section, edit, catalog):
         own = dict(edit["apart"], type="units", items=[resolved({"type": "course", "code": c}, catalog) for c in course_codes(rule)])
         node.clear()
         node.update(type="all", label=label, items=[dict(rule, label=label + ": courses"), own])
-    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times"):
+    if node.get("type") == "choose" and node["count"] > len(node.get("items", [])) and not edit.get("times") and not node.get("open"):
         print("WARNING: %s: %r asks for %d of %d" % (result["name"], node.get("label"), node["count"], len(node["items"])))
 
 
