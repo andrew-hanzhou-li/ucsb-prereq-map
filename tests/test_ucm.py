@@ -339,6 +339,19 @@ def test_nsed_constitution_note():
           any(t.startswith("Completion of the US Constitution requirement for the California Teaching credential") for t in texts), texts)
 
 
+def test_cse_175_as_cogs_125():
+    """Data Science and Analytics (Behavioral Modeling Analytics): the page
+    reads "CSE 175 ... or COGS 125". COGS 125 is not in the catalog's course
+    list, but CSE 175's catalog entry names it as the same course, so the
+    graph gives CSE 175 that other code and the planner counts a student's
+    COGS 125 there (codesOf() in site/map-marks.js)."""
+    with open(os.path.join("site", "data", "ucm", "data-science-and-analytics-b-a-behavioral-modeling-analytics-emphasis.json"),
+              encoding="utf-8") as f:
+        nodes = {n["id"]: n for n in json.load(f)["nodes"]}
+    check("CSE 175 is also COGS 125 in Behavioral Modeling Analytics",
+          "COGS 125" in (nodes.get("CSE 175") or {}).get("same_as", []), nodes.get("CSE 175", {}).get("same_as"))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -353,5 +366,6 @@ if __name__ == "__main__":
     test_philosophy_additional_courses()
     test_catalog_typo_his_123()
     test_nsed_constitution_note()
+    test_cse_175_as_cogs_125()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
