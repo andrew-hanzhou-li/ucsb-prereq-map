@@ -410,6 +410,22 @@ def test_law_and_society_two_per_department():
     check("Riverside Law and Society minor: its lists stay apart (no department cap on its page)",
           [i.get("count") for i in minor["items"]] == [None, 3, 2], [i.get("count") for i in minor["items"]])
 
+def test_creative_writing_minor_languages():
+    """Creative Writing minor 2.a: "Any upper-division course in English,
+    Comparative Literature and Foreign Languages, or Theatre (except ...
+    SPN 101A ...)" (p. 285): the exceptions name Spanish, so every foreign
+    language counts, not only French, German, Russian and Spanish; the
+    catalog's exceptions stay out."""
+    def codes(n):
+        return [n["code"]] if n.get("type") == "course" else [c for i in n.get("items") or [] for c in codes(i)]
+    node = program_node("creative-writing-minor", "2. Upper-division", 0)
+    have = set(codes(node))
+    wanted = {"CHN 101A", "JPN 116", "ITAL 139", "ARBC 101A", "KOR 110", "LATN 107", "GRK 107", "VNM 166", "PORT 101A", "SPN 110", "FREN 132"}
+    left_out = {"ENGL 101", "FREN 100", "GER 103A", "RUSN 103"}
+    check("Riverside Creative Writing minor: any foreign language's upper-division course counts, the listed exceptions don't",
+          node["type"] == "units" and node["units"] == 4 and wanted <= have and not (left_out & have) and "Every foreign language counts" in node["notes"],
+          (sorted(wanted - have), sorted(left_out & have)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
@@ -431,5 +447,6 @@ if __name__ == "__main__":
     test_japanese_mcs_134_misprint()
     test_anthropology_concentration_units()
     test_law_and_society_two_per_department()
+    test_creative_writing_minor_languages()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
