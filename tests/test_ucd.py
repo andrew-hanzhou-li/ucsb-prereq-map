@@ -432,6 +432,42 @@ def test_page_replacements():
               any(any(i.get("code") == beside for i in n["items"]) for n in in_program(stem, "PLS 127")))
 
 
+def test_lists_can_be_filled():
+    """A list counted in units can be filled from its own courses (at their
+    most units), or says why not: Agricultural & Environmental Education's
+    Applied Biological Systems Technology area asks 16 units from courses the
+    page lists at 14."""
+    with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
+        catalog = {c["code"]: c for c in json.load(f)["courses"]}
+
+    def most(code):
+        found = re.findall(r"\d+(?:\.\d+)?", str((catalog.get(code) or {}).get("units") or ""))
+        return float(found[-1]) if found else None
+
+    short = []
+    for path in sorted(glob.glob(os.path.join("data", "ucd", "programs", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            found = json.load(f)
+        stack = [s["requirement"] for s in found.get("sections") or []]
+        while stack:
+            node = stack.pop()
+            stack.extend(node.get("items") or [])
+            if node.get("type") != "units" or any(i.get("type") in ("text", "any", "range") for i in node["items"]):
+                continue
+            codes, todo = [], list(node["items"])
+            while todo:
+                item = todo.pop()
+                codes += [item["code"]] if item.get("type") == "course" else []
+                todo += item.get("items") or []
+            units = [most(c) for c in set(codes)]
+            if None not in units and sum(units) < node["units"] and "page lists only" not in (node.get("notes") or ""):
+                short.append((os.path.basename(path), node.get("label"), node["units"], sum(units)))
+    check("filled: every unit list can be filled or says why not", not short, short)
+    abt = [n for n in in_program("agricultural-environmental-education-bs", "ABT 161") if n.get("units") == 16]
+    check("filled: Agricultural & Environmental Education's ABT area says the page lists only 14 units",
+          len(abt) == 1 and "only 14 units" in abt[0].get("notes", ""), abt)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -446,5 +482,6 @@ if __name__ == "__main__":
     test_unit_caps()
     test_bulleted_lists()
     test_page_replacements()
+    test_lists_can_be_filled()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
