@@ -269,6 +269,24 @@ def test_limits():
     check("Transnational Italian Studies minor: 5 electives and at least 20 units", node.get("count") == 5 and node.get("min_units") == 20)
 
 
+def test_sharing():
+    # English: "If one of your English courses is being used to satisfy more than
+    # one requirement, please make sure you have at least twelve courses for the
+    # major" (ucb/english-ba/1, /2).
+    for label in ("Pre-1800", "Literatures in English"):
+        check("English %s may share a course" % label, labelled("english-ba", label)[0].get("may_share"))
+    total = labelled("english-ba", "At least twelve courses for the major")
+    every = {c["code"] for c in program("english-ba")["courses"]}
+    check("English: twelve courses in all, seven upper division", total and total[0]["count"] == 12 and total[0].get("may_share")
+          and set(courses(total[0])) == every and total[0]["limits"][0]["least"] == 7)
+    # Engineering Physics: the 15 engineering and 14 physics units are totals of
+    # upper-division coursework; the required upper-division courses are in them
+    # (ucb/engineering-physics-bs/3, /4).
+    for label, required in (("Engineering", {"MECENG 104", "MECENG 106", "ELENG 143", "MATSCI 111"}), ("Physics", {"PHYSICS 137A", "PHYSICS 137B", "PHYSICS 110A"})):
+        node = labelled("engineering-physics-bs", label, "Upper Division Electives")[0]
+        check("Engineering Physics %s units: shared, with the required courses" % label, node.get("may_share") and required <= set(courses(node)))
+
+
 def test_pairs():
     # "EECS C191A and C191B" in a list of upper-division courses, with no "must
     # take both": each is an option (ucb/electrical-and-computer-engineering-bs/1).
@@ -310,6 +328,7 @@ def main():
     test_rule_notes_shown()
     test_limits()
     test_pairs()
+    test_sharing()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
