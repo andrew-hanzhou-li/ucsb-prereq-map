@@ -322,6 +322,18 @@ def test_catalog_corrections():
     upper = [s["requirement"] for s in built_program("global-and-community-health-b-a")["sections"] if s["name"] == "Upper-Division Courses"]
     notes = upper[0].get("notes") or "" if upper else ""
     check("Global and Community Health B.A.: the notes tell of the UC Online substitutes", "UC Online" in notes and "advisor" in notes, notes)
+    # "Thesis (2-3 quarters): ... (POLI 195A, POLI 195B, POLI 195C)": the third quarter is optional.
+    thesis = []
+
+    def find_thesis(node):
+        if node.get("label") == "Thesis (2-3 quarters)":
+            thesis.append(node)
+        for item in node.get("items") or []:
+            find_thesis(item)
+    for part in built_program("politics-b-a")["sections"]:
+        find_thesis(part["requirement"])
+    needed = [i["code"] for i in thesis[0]["items"] if not i.get("optional")] if thesis else []
+    check("Politics B.A.: a thesis of two quarters is enough", needed == ["POLI 195A", "POLI 195B"] and "POLI 195C" in codes_in(thesis[0]), needed)
 
 
 if __name__ == "__main__":
