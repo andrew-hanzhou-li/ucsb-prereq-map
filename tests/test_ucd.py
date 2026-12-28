@@ -596,6 +596,21 @@ def test_two_more_from_lists():
           len(two) == 1 and any(l.get("most") == 1 and "DRA 124A" in l["codes"] for l in two[0].get("limits", [])), two[:1])
 
 
+def test_technical_electives_counted():
+    """Biochemical Engineering's technical electives were words only, so no
+    course could count: now 8 units of upper division engineering or science
+    courses, at least 3 of them engineering, at most 4 of ECH 192/198/199."""
+    lists = [n for n in in_program("biochemical-engineering-bs", "ECH 155") if n.get("units") == 8]
+    limits = lists[0].get("limits", []) if lists else []
+    check("technical: Biochemical Engineering counts 8 units of technical electives",
+          len(lists) == 1 and any(i.get("code") == "MCB 120L" or i.get("code") == "STA 108" for i in lists[0]["items"]), len(lists))
+    check("technical: at least 3 engineering units, at most 4 of ECH 192/198/199",
+          any(l.get("least") == 3 and l.get("units") and "ECH 155" in l["codes"] and "STA 108" not in l["codes"] for l in limits) and
+          {"most": 4, "units": True, "codes": ["ECH 192", "ECH 198", "ECH 199"]} in limits, limits[:0])
+    check("technical: no 190C, and no outside 192/198/199",
+          lists and not any(i.get("code") in ("ECH 190C", "ECS 199", "BIS 192", "MAT 198") for i in lists[0]["items"]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -622,5 +637,6 @@ if __name__ == "__main__":
     test_competencies_share()
     test_suggested_double_count()
     test_two_more_from_lists()
+    test_technical_electives_counted()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
