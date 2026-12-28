@@ -178,6 +178,15 @@ def test_upper_division_only():
           not [c for c in have if c.startswith("BIOENG ") and int("".join(filter(str.isdigit, c))) < 100] and "BIOENG 101" in have,
           [c for c in have if c.startswith("BIOENG")][:8])
 
+    # History of Art: "upper division lecture or seminar" courses only, no
+    # research, internship, group or independent study (ucb/history-of-art-ba/2, history-of-art-minor/2).
+    for stem in ("history-of-art-ba", "history-of-art-minor"):
+        node = [n for s in program(stem)["sections"] for n in nodes(s["requirement"]) if n["type"] in ("units", "choose")
+                and "HISTART 141A" in courses(n)][0]
+        have = courses(node)
+        check("%s: no independent or group study in the upper division" % stem,
+              not {"HISTART 198", "HISTART 199", "HISTART N199", "HISTART 194", "HISTART 189"} & set(have) and "HISTART 192A" in have)
+
 
 def main():
     test_retired_courses_kept()
