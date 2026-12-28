@@ -298,6 +298,12 @@ def test_catalog_corrections():
         notes = dc[0].get("notes") or "" if dc else ""
         check("%s: the DC notes tell of the half DC credit" % stem, "California Ecology and Conservation" in notes and "1/2 DC credit" in notes, notes[-200:])
         check("%s: BIOL 188 is no DC course" % stem, bool(dc) and "BIOL 188" not in codes_in(dc[0]))
+    # "FMST 193, 198, and 199 do not count toward this five-course minimum" (of FMST courses):
+    # they are still electives ("Courses may be chosen from FMST 100-199").
+    found = lists_with(built_program("feminist-studies-b-a"), "Requirements", "FMST 100")
+    found = [n for n in found if n.get("label") == "Upper-division electives"]
+    got = options_of(found[0]) if found else []
+    check("Feminist Studies: FMST 193, 198 and 199 are electives", all(c in got for c in ("FMST 193", "FMST 198", "FMST 199")), got[-5:])
 
 
 if __name__ == "__main__":
