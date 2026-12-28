@@ -2977,7 +2977,7 @@
        {
         "type": "choose",
         "count": 3,
-        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. MATH 105LA, 105LB and 107L are 1-unit laboratories taken with MATH 105A, 105B and 107; the page doesn't say whether a laboratory alone counts as one of the three.",
+        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. The electives are four-unit courses (the major: 'five additional coherently related four-unit courses'), so the 1-unit laboratories MATH 105LA, 105LB and 107L, taken with their lectures, don't count by themselves.",
         "items": [
          {
           "type": "course",
@@ -2989,19 +2989,7 @@
          },
          {
           "type": "course",
-          "code": "MATH 105LA"
-         },
-         {
-          "type": "course",
-          "code": "MATH 105LB"
-         },
-         {
-          "type": "course",
           "code": "MATH 107"
-         },
-         {
-          "type": "course",
-          "code": "MATH 107L"
          },
          {
           "type": "course",
@@ -3015,7 +3003,8 @@
           "type": "course",
           "code": "ENGRMAE 185"
          }
-        ]
+        ],
+        "each_units": 4
        },
        {
         "type": "choose",
@@ -3042,10 +3031,7 @@
          "ENGRCEE 11",
          "MATH 105A",
          "MATH 105B",
-         "MATH 105LA",
-         "MATH 105LB",
          "MATH 107",
-         "MATH 107L",
          "EARTHSS 116",
          "COMPSCI 166",
          "ENGRMAE 185"
@@ -3089,7 +3075,7 @@
        }
       ]
      },
-     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course."
+     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course. The major asks for 'five additional coherently related four-unit courses', so the 1-unit laboratories MATH 105LA, 105LB and 107L (taken with their lectures) are not electives by themselves."
     }
    ],
    "edits": [
@@ -3098,7 +3084,7 @@
      "drop": [
       "PHYSICS 53"
      ],
-     "why": "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
+     "why": "The major lists 'PHYSICS 53 (or another programming course)'; the concentration's programming list takes its place (see the next fix), so PHYSICS 53 isn't required by itself."
     },
     {
      "section": "Departmental Requirements",

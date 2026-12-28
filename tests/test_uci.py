@@ -225,6 +225,12 @@ def test_programs():
                 for i in s["requirement"]["items"] if i.get("count") == 3)
     check("computational physics: three upper-division courses, MATH 105A, 105B and 107 one by one",
           singly(node, ["MATH 105A", "MATH 105B", "MATH 107", "COMPSCI 166"]))
+    # "Five additional coherently related four-unit courses": the 1-unit laboratories
+    # MATH 105LA, 105LB and 107L are taken with their lectures and are no electives alone.
+    labs = {"MATH 105LA", "MATH 105LB", "MATH 107L"}
+    upper = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives")
+    check("computational physics: no 1-unit laboratory counts as an elective",
+          not labs & set(codes_in(upper)) and node.get("each_units") == 4)
 
     # Chicano/Latino Studies C: "one comparative ethnic studies course selected from African
     # American Studies, Asian American Studies, or CHC/LAT 183" sets no level.

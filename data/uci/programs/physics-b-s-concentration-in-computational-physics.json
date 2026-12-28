@@ -405,7 +405,8 @@
      {
       "type": "choose",
       "count": 3,
-      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. MATH 105LA, 105LB and 107L are 1-unit laboratories taken with MATH 105A, 105B and 107; the page doesn't say whether a laboratory alone counts as one of the three.",
+      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. The electives are four-unit courses (the major: 'five additional coherently related four-unit courses'), so the 1-unit laboratories MATH 105LA, 105LB and 107L, taken with their lectures, don't count by themselves.",
+      "each_units": 4,
       "items": [
        {
         "type": "course",
@@ -419,22 +420,7 @@
        },
        {
         "type": "course",
-        "code": "MATH 105LA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 105LB",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 107L",
         "status": "active"
        },
        {
@@ -597,22 +583,7 @@
        },
        {
         "type": "course",
-        "code": "MATH 105LA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 105LB",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "MATH 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 107L",
         "status": "active"
        },
        {
@@ -637,8 +608,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course.",
-  "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course.",
+  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course. The major asks for 'five additional coherently related four-unit courses', so the 1-unit laboratories MATH 105LA, 105LB and 107L (taken with their lectures) are not electives by themselves.",
+  "The major lists 'PHYSICS 53 (or another programming course)'; the concentration's programming list takes its place (see the next fix), so PHYSICS 53 isn't required by itself.",
   "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
  ],
  "courses": [
@@ -768,22 +739,7 @@
    "section": "Computational Physics: upper-division electives"
   },
   {
-   "code": "MATH 105LA",
-   "status": "active",
-   "section": "Computational Physics: upper-division electives"
-  },
-  {
-   "code": "MATH 105LB",
-   "status": "active",
-   "section": "Computational Physics: upper-division electives"
-  },
-  {
    "code": "MATH 107",
-   "status": "active",
-   "section": "Computational Physics: upper-division electives"
-  },
-  {
-   "code": "MATH 107L",
    "status": "active",
    "section": "Computational Physics: upper-division electives"
   },
