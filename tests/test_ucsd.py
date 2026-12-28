@@ -282,6 +282,16 @@ def test_series_read_as_choices():
           shapes == [("all", None, ("CHEM 126A", "CHEM 126B")), ("choose", 2, ("CHEM 130", "CHEM 131", "CHEM 132"))], shapes)
 
 
+def test_four_bieb_courses():
+    """Ecology, Behavior, and Evolution: "Four upper-division BIEB courses (at
+    least four units each)" is four courses, not 16 units that a two-unit
+    BIEB 194 could help fill."""
+    four = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "Four upper-division BIEB courses")[0]
+    check("EBE: four BIEB courses", four["type"] == "choose" and four["count"] == 4, (four["type"], four.get("count")))
+    check("EBE: no BIEB 194, 102 or 150 among them", not {"BIEB 194", "BIEB 102", "BIEB 150"} & codes_in(four)
+          and "BIEB 121" in codes_in(four))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -298,5 +308,6 @@ if __name__ == "__main__":
     test_retired_code_soc_117()
     test_physics_biophysics_electives()
     test_series_read_as_choices()
+    test_four_bieb_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
