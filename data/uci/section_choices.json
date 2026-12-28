@@ -5677,6 +5677,23 @@
       "MUSIC 158C"
      ],
      "why": "'D. Select four additional courses ... or courses from the following': the list prints CHINESE 100A-100C, JAPANSE 100A-100B and MUSIC 158A-158C as series rows, but the rule counts courses, so each course of them is one of the four."
+    },
+    {
+     "section": "Additional Miscellaneous",
+     "label": "D. Select four",
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "LSCI 195A",
+        "LSCI 195B",
+        "LSCI 195C",
+        "LSCI 199"
+       ]
+      }
+     ],
+     "note": "No more than two courses numbered LSCI 195A, 195B, 195C or 199 count toward the major: one here and one in C.",
+     "why": "'No more than two courses numbered LSCI 195A, LSCI 195B, LSCI 195C, or 199 may be counted toward the major.' A limit holds inside one list only; C takes one of LSCI 195A-C (one place), so D takes at most one of them or LSCI 199, and the two lists together take at most two."
     }
    ]
   },

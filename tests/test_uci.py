@@ -215,6 +215,14 @@ def test_programs():
     node = labelled("language-science-b-a", "Additional Miscellaneous", "D. Select four")
     check("language science: CHINESE 100A-C, JAPANSE 100A-B and MUSIC 158A-C count one by one",
           singly(node, ["CHINESE 100A", "CHINESE 100C", "JAPANSE 100B", "MUSIC 158A", "MUSIC 158C"]) and node["count"] == 4)
+    # "No more than two courses numbered LSCI 195A, LSCI 195B, LSCI 195C, or 199 may be counted
+    # toward the major": C takes one of 195A-C (one place), D at most one of them or 199.
+    research = ["LSCI 195A", "LSCI 195B", "LSCI 195C", "LSCI 199"]
+    c = labelled("language-science-b-a", "Research Frontier", "C. Select any four")
+    in_c = [i for i in (c or {}).get("items", []) if set(codes_in(i)) & set(research)]
+    check("language science: at most two of LSCI 195A-C and 199 in C and D together",
+          node is not None and {"most": 1, "codes": research} in node.get("limits", []) and
+          len(in_c) == 1 and in_c[0].get("count") == 1)
     stem = "physics-b-s-concentration-in-physics-education"
     node = next(i for s in program(stem)["sections"] if s["name"] == "Physics Education: Requirements"
                 for i in s["requirement"]["items"] if i.get("type") == "choose")
