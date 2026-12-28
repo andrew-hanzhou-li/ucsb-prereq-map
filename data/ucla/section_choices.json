@@ -2151,6 +2151,59 @@
     },
     {
      "section": "The Major",
+     "inside": "Conservation Biology Minor",
+     "label": "Additional Courses",
+     "add": [
+      {
+       "type": "course",
+       "code": "EE BIOL 113B"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 124A"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 124B"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL C126"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 132"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 151B"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 102"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 106"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 123A"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 123B"
+      },
+      {
+       "type": "course",
+       "code": "EE BIOL 148"
+      }
+     ],
+     "note": "The courses of the Field Biology Quarter (Ecology and Evolutionary Biology 113B, 114B, 124A, 124B, C126, 132, 151B) and of the Marine Biology Quarter (102, 106, 123A, 123B, 148), as the Ecology and Evolutionary Biology department lists them, count here; an approved equivalent needs the department's approval.",
+     "why": "'Select four to six courses from the following list or any courses associated with the Field Biology Quarter or the Marine Biology Quarter or approved equivalent.' The quarters' courses are listed under Field Biology on the Biology B.S. and Marine Biology B.S. pages."
+    },
+    {
+     "section": "The Major",
      "label": "Conservation Biology Minor",
      "apart": {
       "units": 20,
@@ -3112,6 +3165,63 @@
      ],
      "note": "Students may apply no more than 4 units of European Languages and Transcultural Studies 195, 197, and 199 as a substitution for one elective course. (The current catalog has no ELTS 197 or 199.)",
      "why": "'Students may apply no more than 4 units of European Languages and Transcultural Studies 195, 197, and 199 as a substitution for one elective course.' ELTS 195 (4 units) is the only one of the three in the course list."
+    }
+   ]
+  },
+  "latin-american-studies-ba": {
+   "replace": [
+    {
+     "section": "Preparation for the Major",
+     "label": "Foreign Language",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "Foreign Language",
+      "open": true,
+      "items": [
+       {
+        "type": "course",
+        "code": "PORTGSE 3"
+       },
+       {
+        "type": "course",
+        "code": "PORTGSE 11B"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 5"
+       },
+       {
+        "type": "course",
+        "code": "SPAN 7A"
+       }
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "PORTGSE 3",
+         "PORTGSE 11B"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "SPAN 5",
+         "SPAN 7A"
+        ]
+       }
+      ],
+      "notes": "Complete two area-related foreign language sequences through the intermediate level such as the following examples or an indigenous language of Latin America such as Nahuatl, Quechua, or Zapotec. The language requirement can also be fulfilled in part or in total by taking a placement examination given through the appropriate language department. Each sequence is counted by its last course: the catalog's examples are Portuguese through 3 (or 11B) and Spanish through 5 (or 7A, for heritage speakers). For another language, such as Nahuatl, Quechua or Zapotec, use an elective slot; a placement examination counts as credit for the courses it places you past."
+     },
+     "why": "'Complete two area-related foreign language sequences through the intermediate level such as the following examples [Portuguese 3, 11B, Spanish 5, 7A] or an indigenous language of Latin America ...': the plan counted no language at all (the rule was only words)."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Preparation for the Major",
+     "remove_item": 4,
+     "why": "The same rule's words, which the counted 'Foreign Language' list now holds as its notes."
     }
    ]
   }
