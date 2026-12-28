@@ -304,6 +304,19 @@ def test_catalog_corrections():
     found = [n for n in found if n.get("label") == "Upper-division electives"]
     got = options_of(found[0]) if found else []
     check("Feminist Studies: FMST 193, 198 and 199 are electives", all(c in got for c in ("FMST 193", "FMST 198", "FMST 199")), got[-5:])
+    # "One thesis individual study course may also count toward both the thesis requirement as
+    # well as one of the upper-division elective courses": one of SOCY 195A-C is in the list,
+    # and the thesis (comprehensive) section shares its courses.
+    thesis = ["SOCY 195A", "SOCY 195B", "SOCY 195C"]
+    for stem in ("sociology-b-a-general-sociology-major", "sociology-b-a-sociology-major-with-intensive-concentration-in-djs"):
+        program = built_program(stem)
+        found = [n for n in lists_with(program, "Upper-Division Courses", "SOCY 111") if n.get("count") == 5]
+        got = options_of(found[0]) if found else []
+        limits = found[0].get("limits") or [] if found else []
+        check("%s: a thesis course may be an elective" % stem, all(c in got for c in thesis), got[-4:])
+        check("%s: ... only one" % stem, any(l.get("most") == 1 and set(l["codes"]) == set(thesis) for l in limits), limits)
+        exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
+        check("%s: ... and counts for the thesis too" % stem, bool(exit_part) and exit_part[0].get("may_share") is True)
 
 
 if __name__ == "__main__":
