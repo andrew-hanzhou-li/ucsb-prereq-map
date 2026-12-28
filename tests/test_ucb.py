@@ -212,7 +212,16 @@ def test_limits():
           (4, None, {"CHMENG 90", "CIVENG 11"}, True) in limits_of("chemical-engineering-bs", "Engineering Course"))
     node = [n for s in program("electrical-engineering-and-computer-sciences-bs")["sections"] for n in nodes(s["requirement"])
             if n.get("catalog_rule_id") == "KitXFTJo"][0]
-    check("EECS: not both EECS 151LA and 151LB", any(l.get("most") == 1 and set(l["codes"]) == {"EECS 151LA", "EECS 151LB"} for l in node["limits"]))
+    check("EECS: not both EECS 151LA and 151LB", any(l.get("most") == 1 and set(l["codes"]) == {"EECS 151LA", "EECS 151LB"}
+                                                     for n in nodes(node) for l in n.get("limits") or []))
+    # The design course: "151 and 151LA (must take both), 151 and 151LB (must take
+    # both)" are two options; it is one of the 20 units, so it may count there too
+    # (ucb/electrical-engineering-and-computer-sciences-bs/1).
+    design = [n for n in nodes(node) if n.get("label") == "Design course"]
+    pairs = [sorted(courses(i)) for i in design[0]["items"] if i["type"] == "all"] if design else []
+    check("EECS design course: EECS 151 only with 151LA or 151LB", design and design[0].get("may_share")
+          and pairs == [["EECS 151", "EECS 151LA"], ["EECS 151", "EECS 151LB"]]
+          and not [i for i in design[0]["items"] if i["type"] == "course" and i["code"].startswith("EECS 151")], pairs)
     check("Civil Engineering: at most 3 units of CIVENG H194 in CEE Extensions",
           (3, None, {"CIVENG H194"}, True) in limits_of("civil-engineering-bs", "CEE Extensions"))
     got = limits_of("statistics-ba", "Approved Cluster Courses")

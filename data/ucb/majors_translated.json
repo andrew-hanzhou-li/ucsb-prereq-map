@@ -2196,109 +2196,219 @@
   "major": "Electrical Engineering and Computer Sciences - BS",
   "title": "EECS Upper Division Requirement",
   "node": {
-   "type": "units",
-   "units": 20,
+   "type": "all",
+   "label": "EECS Upper Division Requirement",
+   "notes": "Courses cross-listed with the listed courses also count. COMPSCI 194 range is kept; only Section 100 is excluded (sections cannot be expressed). Graduate courses (COMPSCI 270, C280, 285, 288, 294; ELENG 229A; INFO 213) left out. At least one course of the 20 units must come from the second list (the design course, which may count in the 20 units too); EECS 151 counts there only with 151LA or with 151LB. Codes not in the 2026-27 catalog, left out: COMPSCI 169, 182/L182/W182, W169A, W186, ELENG C128 (EECS C128 and COMPSCI C182 used).",
    "items": [
     {
-     "type": "range",
-     "subject": "EECS",
-     "from": 100,
-     "to": 191
+     "type": "units",
+     "units": 20,
+     "items": [
+      {
+       "type": "range",
+       "subject": "EECS",
+       "from": 100,
+       "to": 191
+      },
+      {
+       "type": "range",
+       "subject": "ELENG",
+       "from": 100,
+       "to": 194
+      },
+      {
+       "type": "range",
+       "subject": "COMPSCI",
+       "from": 100,
+       "to": 194
+      },
+      {
+       "type": "course",
+       "code": "INFO 153A"
+      },
+      {
+       "type": "course",
+       "code": "INFO 159"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C128"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI L182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W186"
+      }
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "EECS 151LA",
+        "EECS 151LB"
+       ]
+      }
+     ],
+     "label": "Upper division units"
     },
     {
-     "type": "range",
-     "subject": "ELENG",
-     "from": 100,
-     "to": 194
-    },
-    {
-     "type": "range",
-     "subject": "COMPSCI",
-     "from": 100,
-     "to": 194
-    },
-    {
-     "type": "course",
-     "code": "INFO 153A"
-    },
-    {
-     "type": "course",
-     "code": "INFO 159"
-    },
-    {
-     "type": "course",
-     "code": "ELENG C128"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI 169"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI W169A"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI 182"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI L182"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI W182"
-    },
-    {
-     "type": "course",
-     "code": "COMPSCI W186"
-    }
-   ],
-   "limits": [
-    {
-     "least": 1,
-     "codes": [
-      "ELENG 113B",
-      "EECS C128",
-      "ELENG 130",
-      "ELENG 140",
-      "ELENG 143",
-      "ELENG 192",
-      "COMPSCI 160",
-      "COMPSCI 161",
-      "COMPSCI 162",
-      "COMPSCI 164",
-      "COMPSCI 169A",
-      "COMPSCI 169L",
-      "COMPSCI 180",
-      "COMPSCI C182",
-      "COMPSCI 184",
-      "COMPSCI 186",
-      "EECS C106A",
-      "EECS C106B",
-      "EECS 149",
-      "EECS 151",
-      "EECS 151LA",
-      "EECS 151LB",
-      "ELENG C128",
-      "COMPSCI 169",
-      "COMPSCI W169A",
-      "COMPSCI 182",
-      "COMPSCI L182",
-      "COMPSCI W182",
-      "COMPSCI W186"
+     "type": "choose",
+     "count": 1,
+     "label": "Design course",
+     "may_share": true,
+     "items": [
+      {
+       "type": "course",
+       "code": "ELENG 113B"
+      },
+      {
+       "type": "course",
+       "code": "EECS C128"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 130"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 140"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 143"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 192"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 160"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 161"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 162"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 164"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169L"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 180"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 184"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 186"
+      },
+      {
+       "type": "course",
+       "code": "EECS C106A"
+      },
+      {
+       "type": "course",
+       "code": "EECS C106B"
+      },
+      {
+       "type": "course",
+       "code": "EECS 149"
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "EECS 151"
+        },
+        {
+         "type": "course",
+         "code": "EECS 151LA"
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "EECS 151"
+        },
+        {
+         "type": "course",
+         "code": "EECS 151LB"
+        }
+       ]
+      },
+      {
+       "type": "course",
+       "code": "ELENG C128"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI L182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W186"
+      }
      ]
-    },
-    {
-     "most": 1,
-     "codes": [
-      "EECS 151LA",
-      "EECS 151LB"
-     ]
     }
-   ],
-   "label": "EECS Upper Division Requirement",
-   "notes": "Courses cross-listed with the listed courses also count. COMPSCI 194 range is kept; only Section 100 is excluded (sections cannot be expressed). Graduate courses (COMPSCI 270, C280, 285, 288, 294; ELENG 229A; INFO 213) left out. At least one course must come from the second list (limits); EECS 151 needs both 151LA and 151LB. Codes not in the 2026-27 catalog, left out: COMPSCI 169, 182/L182/W182, W169A, W186, ELENG C128 (EECS C128 and COMPSCI C182 used)."
+   ]
   },
   "checked": "two translations disagreed; settled (edited: A, but COMPSCI 194 stays in range (text excludes only Section 100) and note updated)"
  },
