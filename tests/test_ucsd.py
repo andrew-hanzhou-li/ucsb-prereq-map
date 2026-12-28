@@ -248,6 +248,14 @@ def test_world_literature_language_shared():
     check("world literature: LTFR 2C in both lists", "LTFR 2C" in codes_in(terminal) and "LTFR 2C" in codes_in(lower))
 
 
+def test_retired_code_soc_117():
+    """Linguistics, Speech and Language Sciences: the page's SOC 117 is now
+    SOCI 117 (same as EDS 117); the retired code alone matched nothing."""
+    stem = "linguistics-ba-speech-and-language-sciences"
+    codes = set().union(*[codes_in(s["requirement"]) for s in program(stem)["sections"]])
+    check("SOC 117 replaced by SOCI 117 and EDS 117", "SOC 117" not in codes and {"SOCI 117", "EDS 117"} <= codes)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -261,5 +269,6 @@ if __name__ == "__main__":
     test_bisp_lab_or_elective()
     test_philosophy_emphasis_shares_core()
     test_world_literature_language_shared()
+    test_retired_code_soc_117()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
