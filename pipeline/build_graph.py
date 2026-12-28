@@ -147,12 +147,13 @@ def asked_together(major):
     return sets + [set().union(*whole)]
 
 
-def one_credit(major):
+def one_credit(major, on_map=()):
     """The rules "no credit for both CSE 151A and COGS 188" that this program can
     meet: at least two different courses of the rule are in its tree. "No credit for
     BILD 10 after BILD 1" is written {"codes": ["BILD 10"], "after": ["BILD 1"]}, and
     with "units": 2 it earns 2 units then. (A department's list shows every course it
-    has and asks for all of them, so it gets no rules.) A program that itself asks for
+    has and asks for all of them, so it gets no rules.) For "no credit after MATH 10B"
+    it is enough that MATH 10B is `on_map`, as another course's prerequisite. A program that itself asks for
     two of a rule's courses knows better: the rule isn't used there (San Diego's
     Environmental Anthropology takes CSE 6R with CSE 8A)."""
     stem = major["id"].removeprefix("UCSD-MAJOR-").removeprefix("UCSD-MINOR-")
@@ -164,7 +165,7 @@ def one_credit(major):
     for rule in ONE_CREDIT:
         if rule.get("programs") and stem not in rule["programs"]:
             continue
-        codes = [code for code in rule["codes"] if code in named]
+        codes = [code for code in rule["codes"] if code in named or (code == rule.get("first") and code in on_map)]
         if len({min([code] + SAME_COURSES.get(code, [])) for code in codes}) < 2:
             continue
         if rule["kind"] == "one_of":
@@ -521,7 +522,7 @@ def build_major(major, prereqs, catalog):
         **({"same_as": only_in_pools} if only_in_pools else {}),
         **({"repeats": again} if (again := [c for c in only_in_pools if repeats(catalog.get(c, {}))]) else {}),
         # Courses of which only one earns credit.
-        **({"one_credit": rules} if (rules := one_credit(major)) else {}),
+        **({"one_credit": rules} if (rules := one_credit(major, {n["id"] for n in nodes})) else {}),
         "loops": real_cycles(finder.cycles, prereqs),
         "stats": {
             "courses_in_major": len(major_courses),

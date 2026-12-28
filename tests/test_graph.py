@@ -869,6 +869,7 @@ def test_one_credit():
         {"codes": ["E 1", "E 2"], "kind": "one_of"}])
     SAME_COURSES.update({"E 1": ["E 2"], "E 2": ["E 1"]})
     got, department = one_credit(major), one_credit(dict(major, kind="department"))
+    beside = one_credit(dict(major, sections=[{"name": "C", "requirement": req_course("C 1")}]), {"B 1", "C 1"})
     both = {"type": "all", "items": [req_course("A 1"), req_course("B 1")]}
     asks = one_credit(dict(major, sections=major["sections"] + [{"name": "Both", "requirement": both}]))
     ONE_CREDIT.clear()
@@ -876,6 +877,7 @@ def test_one_credit():
     check("one credit: the rules with two courses of the program", got == [
         {"codes": ["A 1", "B 1"]}, {"codes": ["C 1"], "after": ["A 1", "B 1"]}, {"codes": ["D 1"], "after": ["A 1"], "units": 2}], got)
     check("one credit: a department's list has none", department == [])
+    check("one credit: 'not after B 1' where B 1 is only a prerequisite", beside == [{"codes": ["C 1"], "after": ["B 1"]}], beside)
     check("one credit: no rule against two courses the program asks for", asks == got[1:], asks)
 
 

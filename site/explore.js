@@ -62,6 +62,7 @@ function unitTotals() {
   for (const code of Object.keys(plan.placed)) {
     if (failedCourse(code)) continue;      // (no units for a failed course)
     if (counted.has(ownName(code))) continue;     // (nor for the same course again)
+    if (withoutCredit(code, [])) continue;        // (nor for one that earns none after another)
     counted.add(ownName(code));
     const units = unitsOf(code);
     planned += units;

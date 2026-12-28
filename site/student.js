@@ -112,7 +112,8 @@ function examUsed(code, counted, choices) {
   "Students may not receive credit for both CSE 151A and COGS 188": they are two
   courses, but only one of them earns credit, so only one can count. The rules
   are in the graph's `one_credit` (build_graph.py):
-    { codes: ["CSE 151A", "COGS 188"] }           whichever counts first
+    { codes: ["CSE 151A", "COGS 188"] }           the one taken first; without
+                                                  quarters, whichever counts first
     { codes: ["BILD 10"], after: ["BILD 1"] }     BILD 10 earns nothing after
                                                   BILD 1; before it, both count
     { codes: ["ECE 109"], after: [...], units: 1 }     1 unit then: only a note
@@ -126,7 +127,8 @@ function withoutCredit(code, others) {
     if (rule.units || !rule.codes.some(c => own.includes(c))) continue;
     // (After a course: whether or not that one counts for this program.)
     const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other))
-                             : others.find(other => !own.includes(other) && codesOf(other).some(c => rule.codes.includes(c)));
+                             : rule.codes.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other) && !withoutCredit(other, [])) ||
+                               others.find(other => !own.includes(other) && codesOf(other).some(c => rule.codes.includes(c)));
     if (rival) return rival;
   }
   return null;
@@ -146,10 +148,12 @@ function besidePlan(code) {
   return null;
 }
 
-// Is `code` taken after `other`? (Without quarters for both, nobody can say: no.)
+// Is `code` taken after `other`? (Without quarters for both, nobody can say: no.
+// Nor for a course that is done only because a later one needs it: MATH 170A,
+// when 170B has a grade.)
 function comesAfter(code, other) {
   const at = c => plannedAs(c) ? slotIndex(plan.placed[plannedAs(c)]) : -1;
-  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || isDone(other));
+  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || doneDirectly(other));
 }
 
 // For a course's panel: "Only one of CSE 151A and COGS 188 earns credit."

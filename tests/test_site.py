@@ -5110,6 +5110,7 @@ def check_plans_one_credit(page):
         ("experimental-psychology-bs", "BILD 10", "BILD 1", True),
         ("computer-engineering-bs", "MATH 174", "MAE 107", False),       # (only the CSE majors have this rule)
         ("astrophysical-sciences-bs", "MATH 174", "MAE 107", True),
+        ("geosciences-bs", "MATH 10B", "MATH 20A", False),      # (MATH 10B isn't in the program's lists)
     ]
     for program, first, second, both in cases:
         open_empty_plan(page, "ucsd", program)
@@ -5119,6 +5120,17 @@ def check_plans_one_credit(page):
     got = page.evaluate("""() => { plan.placed = { 'CSE 151A': '2-F', 'COGS 188': '2-W' }; planChanged(); showPlanCourse('COGS 188');
       return [requirementCourse('COGS 188').includes('no credit beside CSE 151A'), document.getElementById('panel-body').textContent.includes('Only one of COGS 188 and CSE 151A earns credit.')]; }""")
     check("one credit: the row and the panel say it", got == [True, True], got)
+    # The course taken first keeps the credit, whichever the lists name first, and the other adds no units.
+    first = """([a, b]) => { taken = new Set(); plan = emptyPlan(); plan.placed[a] = '1-F'; plan.placed[b] = '1-W'; planChanged(); doneChanged();
+      return [withoutCredit(a, []), withoutCredit(b, []), unitTotals().planned === unitsOf(a)]; }"""
+    open_empty_plan(page, "ucsd", "data-science-bs")
+    got = [page.evaluate(first, pair) for pair in (["CSE 158", "DSC 148"], ["DSC 148", "CSE 158"])]
+    check("one credit: the course taken first keeps it", got == [[None, "CSE 158", True], [None, "DSC 148", True]], got)
+    # MATH 170A is done only because 170B needs it: nobody knows that it came before MATH 174.
+    open_empty_plan(page, "ucsd", "mathematics-computer-science-bs")
+    got = page.evaluate("""() => { plan.placed = { 'MATH 174': '1-F', 'MATH 170B': '1-W' }; plan.grades = { 'MATH 174': 'A', 'MATH 170B': 'A' }; planChanged(); doneChanged();
+      return [isDone('MATH 170A'), doneDirectly('MATH 170A'), withoutCredit('MATH 174', [])]; }""")
+    check("one credit: a course done only by implication takes no credit away", got == [True, False, None], got)
     open_empty_plan(page, "ucsd", "mathematics-bs")
     got = page.evaluate("""() => { autoFill(true); return [Object.keys(plan.placed).filter(c => withoutCredit(c, Object.keys(plan.placed))), everyRequirementPlanned()]; }""")
     check("one credit: Auto-fill plans no course without credit", got == [[], True], got)
