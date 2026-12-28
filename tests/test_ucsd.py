@@ -267,6 +267,21 @@ def test_physics_biophysics_electives():
     check("physics: no BI** words left", not any(n.get("type") == "text" and "BI**" in n["text"] for n in walk(electives)))
 
 
+def test_series_read_as_choices():
+    """A series named in a list of single courses is a choice of its parts:
+    ICAM "Choose one interdisciplinary course: ... MUS 174A-C", and
+    Pharmacological Chemistry "Two quarters of physical chemistry (CHEM
+    126A-B recommended; CHEM 130, 131, and 132 acceptable)"."""
+    interdisciplinary = program_nodes("interdisciplinary-computing-and-the-arts-ba",
+                                      lambda n: n.get("label") == "Interdisciplinary" and "MUS 174A" in codes_in(n))[0]
+    check("ICAM: MUS 174A, B, C each one option", interdisciplinary["count"] == 1 and
+          {"MUS 174A", "MUS 174B", "MUS 174C"} <= {i.get("code") for i in interdisciplinary["items"]})
+    physical = program_nodes("pharmacological-chemistry-bs", lambda n: n.get("label") == "Physical chemistry")[0]
+    shapes = sorted((i["type"], i.get("count"), tuple(sorted(codes_in(i)))) for i in physical["items"])
+    check("pharmacological chemistry: 126A-B, or two of 130-132",
+          shapes == [("all", None, ("CHEM 126A", "CHEM 126B")), ("choose", 2, ("CHEM 130", "CHEM 131", "CHEM 132"))], shapes)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -282,5 +297,6 @@ if __name__ == "__main__":
     test_world_literature_language_shared()
     test_retired_code_soc_117()
     test_physics_biophysics_electives()
+    test_series_read_as_choices()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
