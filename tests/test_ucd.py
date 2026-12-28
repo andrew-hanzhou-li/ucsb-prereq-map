@@ -531,6 +531,15 @@ def test_emphasis_totals():
           any("9 more units" in n.get("notes", "") for n in extra), [n.get("notes") for n in extra])
 
 
+def test_waivers():
+    """Applied Physics' Physical Oceanography: 'Physics 102 is waived for
+    students who take Physics 104B': PHY 102 or PHY 104B, shared with the
+    Additional Electives that list PHY 104B."""
+    waiver = [n for n in in_program("applied-physics-bs", "PHY 102") if n.get("may_share")]
+    check("waivers: Physical Oceanography takes PHY 102 or PHY 104B, shared",
+          len(waiver) == 1 and [i["code"] for i in waiver[0]["items"]] == ["PHY 102", "PHY 104B"], waiver)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -551,5 +560,6 @@ if __name__ == "__main__":
     test_course_in_two_categories()
     test_one_row_across_groups()
     test_emphasis_totals()
+    test_waivers()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
