@@ -244,6 +244,40 @@ def test_units_are_not_course_numbers():
     check("Riverside: no course's units are a course number", not wrong, wrong)
 
 
+def test_courses_the_catalog_allows_are_in_lists():
+    """Courses the catalog's words allow, which a list had left out: movement
+    practice courses (at most 4 units) in Dance Making's electives, MATH 190-199
+    (at most 4 units) in the Mathematics minor, the Neuroscience Core's BCH
+    courses in the Third Tier, POSC 142L and 142M (inside the cap of two) in
+    Political Science, ENGR 180W and STAT 155 in the Computer Science minor."""
+    def codes(node):
+        return [node["code"]] if node.get("type") == "course" else [c for i in node.get("items") or [] for c in codes(i)]
+
+    def limit_of(node, code):
+        return [limit for limit in node.get("limits") or [] if code in limit["codes"]]
+    dance = program_node("dance-b-a-dance-making-emphasis", "Dance Making Emphasis", 0)
+    check("Riverside Dance Making electives take movement practice courses, 4 units at most",
+          {"DNCE 066A", "DNCE 075B", "DNCE 081"} <= set(codes(dance)) and
+          [(l["most"], l.get("units")) for l in limit_of(dance, "DNCE 066A")] == [(4, True)], limit_of(dance, "DNCE 066A"))
+    math = program_node("mathematics-minor", "2. Upper-division")
+    check("Riverside Mathematics minor takes MATH 190-199, 4 units at most",
+          {"MATH 190", "MATH 194", "MATH 197", "MATH 198I"} <= set(codes(math)) and
+          [(l["most"], l.get("units")) for l in limit_of(math, "MATH 197")] == [(4, True)], limit_of(math, "MATH 197"))
+    for stem in ("neuroscience-b-a", "neuroscience-b-s"):
+        third = program_node(stem, "3. Upper-division", 2)
+        check("Riverside %s: the Third Tier takes the Core's BCH courses" % stem,
+              third["label"].startswith("Third Tier") and {"BCH 100", "BCH 100H", "BCH 110A", "BCH 110HA"} <= set(codes(third)), third["label"])
+    for stem, section in (("political-science-b-a", "Upper-division"), ("political-science-law-and-society-b-a", "Political Science requirements (60 units): Upper")):
+        five = program_node(stem, section, 1)
+        check("Riverside %s: POSC 142L and 142M count, inside the cap of two with the 190 series" % stem,
+              five["label"].startswith("b) Five") and {"POSC 142L", "POSC 142M"} <= set(codes(five)) and
+              [l["most"] for l in limit_of(five, "POSC 142L")] == [2] and limit_of(five, "POSC 142L") == limit_of(five, "POSC 199"), five.get("limits"))
+    electives = program_node("computer-science-minor", "Requirements", 2)
+    check("Riverside Computer Science minor electives take ENGR 180W and STAT 155; at least two are CS courses",
+          {"ENGR 180W", "STAT 155"} <= set(codes(electives)) and
+          [l.get("least") for l in limit_of(electives, "CS 141")] == [2] and not limit_of(electives, "ENGR 180W"), electives.get("limits"))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -255,5 +289,6 @@ if __name__ == "__main__":
     test_math_005c_fills_two_rows()
     test_either_or_in_unit_lists()
     test_units_are_not_course_numbers()
+    test_courses_the_catalog_allows_are_in_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

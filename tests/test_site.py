@@ -1003,6 +1003,16 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
         const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[1], 's0.1')); return [p.have, p.need]; })""")
     check("ucr: Education minor counts EDUC 171 or 172 once, and 177 or 178 once", got == [[8, 16], [16, 16]], got)
     ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # Dance Making electives: movement practice courses past the 12 units of
+    # requirement 4 count, at most 4 units of them.
+    ucr_open("dance-b-a-dance-making-emphasis")
+    got = ucsd.evaluate("""() => [['DNCE 066A', 'DNCE 066B', 'DNCE 067A', 'DNCE 067B', 'DNCE 067C', 'DNCE 068', 'DNCE 069A', 'DNCE 167'],
+                                  ['DNCE 066A', 'DNCE 066B', 'DNCE 067A', 'DNCE 067B', 'DNCE 067C', 'DNCE 068', 'DNCE 069A', 'DNCE 069B', 'DNCE 070A', 'DNCE 070B']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, (1 + Math.floor(i / 3)) + '-' + 'FWS'[i % 3]]));
+        const i = graph.major.sections.findIndex(s => s.name === 'Dance Making Emphasis');
+        const p = withAllocation(() => progress(graph.major.sections[i].requirement.items[0], 's' + i + '.0')); return [p.have, p.need]; })""")
+    check("ucr: Dance Making electives take movement practice courses, 4 units at most", got == [[4, 8], [4, 8]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
     # A retired course (the program names it; the current catalog doesn't
     # list it): never planned, marked "Retired" with the last catalog that
     # listed it, and a student who took it can mark it taken, and it counts.
