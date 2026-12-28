@@ -263,6 +263,20 @@ def lists_with(program, section, code):
     return found
 
 
+def labelled_in(program):
+    """Each label of a built program, with the first node that has it."""
+    found = {}
+
+    def visit(node):
+        if node.get("label"):
+            found.setdefault(node["label"], node)
+        for item in node.get("items") or []:
+            visit(item)
+    for part in program["sections"]:
+        visit(part["requirement"])
+    return found
+
+
 def options_of(node):
     return ["+".join(codes_in(item)) for item in node.get("items") or []]
 
@@ -346,6 +360,11 @@ def test_catalog_corrections():
     found = lists_with(built_program("robotics-engineering-b-s"), "Electives", "CSE 140")
     got = options_of(found[0]) if found else []
     check("Robotics Engineering B.S.: CSE 131 is an elective", "CSE 131" in got, got[-6:])
+    # "Advanced Robotics Elective. One of the following: ECE 215 ... ECE 263": graduate courses the
+    # course data lacks, so an open list of one keeps the required course's place.
+    advanced = labelled_in(built_program("robotics-engineering-b-s")).get("Advanced Robotics Elective") or {}
+    check("Robotics Engineering B.S.: the Advanced Robotics Elective is counted",
+          advanced.get("type") == "choose" and advanced.get("count") == 1 and advanced.get("open") is True and "ECE 215" in (advanced.get("notes") or ""), advanced)
     # Western Music: "an additional MUSC 105-series course, not already taken, or ... MUSC 120":
     # the comprehensive course can't also be the history elective, so nothing in it may share.
     program = built_program("music-b-a-western-music-concentration")
