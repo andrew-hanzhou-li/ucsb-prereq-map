@@ -356,6 +356,18 @@ def test_latin_american_minor_old_codes():
           [c for c in codes(node) if c.startswith("FVC")])
 
 
+def test_japanese_mcs_134_misprint():
+    """Japanese B.A.: the catalog prints "CPLT 134/GER 134/JPN 134/MCS 134"
+    (p. 260), but the course listed with JPN 134 is MCS 114 (p. 261 and the
+    course list); MCS 134 (Transmedia) doesn't count for Japanese literature."""
+    def codes(n):
+        return [n["code"]] if n.get("type") == "course" else [c for i in n.get("items") or [] for c in codes(i)]
+    node = program_node("japanese-b-a", "2. Upper-division", 1)
+    check("Riverside Japanese B.A.: MCS 134 is not in Japanese literature and culture; JPN 134 is",
+          node["label"] == "Japanese literature and culture" and "MCS 134" not in codes(node) and "JPN 134" in codes(node) and
+          "MCS 114" in node["notes"], node["label"])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -373,5 +385,6 @@ if __name__ == "__main__":
     test_biomedical_math_grouping()
     test_tfdp_minor_production_units()
     test_latin_american_minor_old_codes()
+    test_japanese_mcs_134_misprint()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
