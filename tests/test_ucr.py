@@ -340,6 +340,22 @@ def test_tfdp_minor_production_units():
           [i["code"] for i in node["items"]] == ["TFDP 170", "TFDP 171", "TFDP 172", "TFDP 173", "TFDP 174", "TFDP 175"], node)
 
 
+def test_latin_american_minor_old_codes():
+    """The Latin American Studies minor prints FVC 125, 171, 179 and 185 (catalog
+    p. 448), old codes of MCS courses; no FVC course exists. The list names
+    their SPN and LNST twins, which are the same courses as the MCS ones,
+    and a note names the MCS codes."""
+    node = program_node("latin-american-studies-minor", "Requirements")
+    def codes(n):
+        return [n["code"]] if n.get("type") == "course" else [c for i in n.get("items") or [] for c in codes(i)]
+    with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
+        same = {c["code"]: c["cross_listed"] for c in json.load(f)["courses"]}
+    check("Riverside Latin American Studies minor: no FVC codes; MCS 125/171/179 are the same courses as listed ones",
+          not [c for c in codes(node) if c.startswith("FVC")] and {"SPN 125", "SPN 171", "SPN 179"} <= set(codes(node)) and
+          all("MCS %s" % n in same.get("SPN %s" % n, []) for n in ("125", "171", "179")) and "MCS 125" in node["notes"],
+          [c for c in codes(node) if c.startswith("FVC")])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -356,5 +372,6 @@ if __name__ == "__main__":
     test_versions_of_one_course_count_once()
     test_biomedical_math_grouping()
     test_tfdp_minor_production_units()
+    test_latin_american_minor_old_codes()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
