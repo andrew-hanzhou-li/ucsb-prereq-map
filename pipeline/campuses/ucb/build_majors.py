@@ -81,7 +81,8 @@ SUBJECT_WORDS = None
 
 def number_list(line, catalog):
     """"CHMENG 143, 148, 170A" or "Anthropology 1, C100, C103" -> the codes;
-    None unless every number names a course of that subject. Notes in
+    None unless at least half of the numbers name a course of that subject
+    (the others are retired courses, kept). Notes in
     brackets and a "+" ("12B+") are dropped; "1A and 1AL (must take both)"
     lists both courses."""
     global SUBJECT_WORDS
@@ -104,11 +105,13 @@ def number_list(line, catalog):
     codes = [subject + " " + n for n in numbers]
     # (Graduate courses, 200 and up, aren't in the undergraduate list; they're left out.)
     codes = [c for c in codes if int(re.search(r"\d+", c.rsplit(" ", 1)[1]).group(0)) < 200]
-    # (A course no longer in the catalog is left out, as long as most are there.)
+    # (A course no longer in the catalog stays, as long as most are there: a
+    # student who took it before it was retired still has it. The caller
+    # marks it inactive, so Auto-fill doesn't plan it.)
     known = [c for c in codes if c in catalog]
     if not known or len(known) * 2 < len(codes):
         return None
-    return known
+    return codes
 
 
 def translated(text, catalog):
@@ -165,6 +168,9 @@ def translated(text, catalog):
         if not re.search(r"\d", line) and re.search(r"(?i)\b(?:pass/fail|letter\s+grade|not\s+be\s+accepted|approval)\b", line):
             continue
         return None
+    # ("H195 ... excluded" where the catalog has H195A and H195B, a course of
+    # two terms: both parts are excluded.)
+    skip |= {c for s in skip if s not in catalog for c in catalog if re.fullmatch(re.escape(s) + r"[A-Z]", c)}
     codes = [c for c in dict.fromkeys(codes) if c not in skip]
     if not codes:
         return None
@@ -184,13 +190,21 @@ def with_translations(node, catalog, hand, misses):
         return node
     if node.get("type") == "text":
         rule = node.get("catalog_rule_id")
+        # (The rule's own notes, under its list, "A maximum of 4 units of lower
+        # division coursework total ...", stay with its words.)
+        # (So do the rule's description, when its words are elsewhere: the lists
+        # "List A ... List B ..." of a rule whose words are one sentence.)
+        words = node.get("text") or ""
+        for other in (node.get("description"), node.get("notes")):
+            more = [line for line in (other or "").split("\n") if line.strip() and line.strip() not in words]
+            words = "\n".join([words] + more).strip()
         if rule and rule in hand:
             made = resolved(hand[rule]["node"], catalog)
             return dict(made, label=node.get("label") or made.get("label"),
-                        notes=node.get("text"), catalog_rule_id=rule)
+                        notes=words, catalog_rule_id=rule)
         made = translated(node.get("text") or "", catalog)
         if made:
-            return dict(made, label=node.get("label"), notes=node.get("text"), catalog_rule_id=rule)
+            return dict(made, label=node.get("label"), notes=words, catalog_rule_id=rule)
         misses.append(node)
         return node
     if node.get("items"):

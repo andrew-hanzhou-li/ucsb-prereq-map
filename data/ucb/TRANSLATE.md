@@ -4,6 +4,8 @@ Most of each Berkeley program comes from the catalog as structured lists. Some r
 
 Work only from the rule's text (and the program page, if you need context). Don't invent courses or numbers.
 
+Keep every course the rule names, also one that is no longer in the current course list (retired): a student who took it before still has it. The converter marks it inactive, and Auto-fill doesn't plan it. A course the rule excludes ("not X", "excluding X", "X will not be accepted", a list under "Exclusions") is never an option. `pipeline/campuses/ucb/check_translations.py` lists retired codes a rule's words name that its node lacks.
+
 ## Node format
 
 | Node | Meaning |

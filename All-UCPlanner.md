@@ -104,7 +104,7 @@ Any node may have `label`, `description`, `notes`, `optional`, `may_share`; a se
 
 ```bash
 # Python suites (CI runs these)
-python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py; python3 tests/test_ucla.py
+python3 tests/test_graph.py; python3 tests/test_parser.py; python3 tests/test_pipeline.py; python3 tests/test_ucsd.py; python3 tests/test_ucd.py; python3 tests/test_ucsc.py; python3 tests/test_ucr.py; python3 tests/test_uci.py; python3 tests/test_ucm.py; python3 tests/test_ucla.py; python3 tests/test_ucb.py
 # Site suite (Playwright; server on port 8765)
 python3 -m http.server 8765 -d site &
 python3 tests/test_site.py 8765          # about 1850 checks as of 2026-12-05, about 3 minutes

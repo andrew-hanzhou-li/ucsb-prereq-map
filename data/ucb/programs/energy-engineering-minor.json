@@ -223,11 +223,25 @@
       "type": "course",
       "code": "POLECON 101",
       "status": "active"
+     },
+     {
+      "type": "course",
+      "code": "STAT 134",
+      "status": "active"
      }
     ],
     "catalog_rule_id": "kN3dsLa3",
     "label": "Electives",
-    "notes": "Students can not use both INDENG 172 and STAT 134 to fulfill this requirement."
+    "notes": "Students can not use both INDENG 172 and STAT 134 to fulfill this requirement.",
+    "limits": [
+     {
+      "most": 1,
+      "codes": [
+       "INDENG 172",
+       "STAT 134"
+      ]
+     }
+    ]
    }
   }
  ],
@@ -378,6 +392,14 @@
    "code": "PUBPOL W184",
    "status": "inactive",
    "section": "Requirements"
+  },
+  {
+   "code": "STAT 134",
+   "status": "active",
+   "section": "Electives"
   }
+ ],
+ "overrides_applied": [
+  "'Students can not use both INDENG 172 and STAT 134 to fulfill this requirement.'"
  ]
 }

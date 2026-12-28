@@ -231,17 +231,70 @@
      },
      {
       "type": "choose",
-      "count": 3,
+      "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "ASTRON 7A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ASTRON 7B",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ASTRON 7A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ASTRON 7B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4B",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "MECENG C85",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CIVENG C30",
+            "status": "active"
+           }
+          ],
+          "count": 1
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 70",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ELENG 64",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ELENG 66",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATSCI 45",
+          "status": "active"
+         }
+        ],
+        "count": 3,
+        "label": "Three courses"
        },
        {
         "type": "all",
@@ -255,81 +308,164 @@
           "type": "course",
           "code": "BIOLOGY 1AL",
           "status": "active"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ASTRON 7A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ASTRON 7B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "MECENG C85",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CIVENG C30",
+              "status": "active"
+             }
+            ],
+            "count": 1
+           },
+           {
+            "type": "course",
+            "code": "COMPSCI 70",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 64",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 66",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATSCI 45",
+            "status": "active"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 3A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 3AL",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "count": 1
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": null,
-        "status": "unresolved",
-        "catalog_id": "D7rEkL7TKrohPksQ1ZRD"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 1B",
-        "status": "active"
+        ],
+        "label": "BIOLOGY 1A & 1AL plus one additional course"
        },
        {
         "type": "all",
         "items": [
          {
           "type": "course",
-          "code": null,
-          "status": "unresolved",
-          "catalog_id": "a5cR4rvgawmn2J66U5VS"
+          "code": "CHEM 3A",
+          "status": "active"
          },
          {
           "type": "course",
           "code": "CHEM 3AL",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "CHEM 3AL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 4B",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MECENG C85",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CIVENG C30",
-          "status": "active"
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ASTRON 7A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ASTRON 7B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "MECENG C85",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CIVENG C30",
+              "status": "active"
+             }
+            ],
+            "count": 1
+           },
+           {
+            "type": "course",
+            "code": "COMPSCI 70",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 64",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 66",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATSCI 45",
+            "status": "active"
+           }
+          ],
+          "count": 1
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 70",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ELENG 64",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ELENG 66",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATSCI 45",
-        "status": "active"
+        ],
+        "label": "CHEM 3A & 3AL plus one additional course"
        }
       ],
       "catalog_rule_id": "hfDAZ3co",
@@ -843,161 +979,6 @@
        {
         "type": "course",
         "code": "BIOENG C176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 102",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 103",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 104",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 130",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 142",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 148",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 150A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 150B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 154",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 160",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 161S",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 170A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 170B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 171",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 176",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 179",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 180",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 182",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 183",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 186",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 187",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 188",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG 189",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG C170L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG C178",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHMENG H193",
         "status": "active"
        },
        {
@@ -1628,11 +1609,6 @@
        {
         "type": "course",
         "code": "ENGIN 189",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ENGIN C183F",
         "status": "active"
        },
        {
@@ -2394,7 +2370,8 @@
       "units": 15,
       "label": "Engineering",
       "notes": "Students must complete a minimum of 15 units of upper division coursework in the College of Engineering.\nComplete any College of Engineering 100-193 course, excluding:\n- BIOENG 100, 153\n- COMPSCI 194-100\n- DESINV courses (except 190E)\n- ENGIN 125, 157AC, 170 series, 180, 183 series, 184, 185, 187, 188, 195 series\n- INDENG 185, 186, 190 series, 191, 192, 195\n- MECENG 190K, 191K.",
-      "catalog_rule_id": "LgEVxFPp"
+      "catalog_rule_id": "LgEVxFPp",
+      "may_share": true
      },
      {
       "type": "units",
@@ -2538,7 +2515,8 @@
       "units": 14,
       "label": "Physics",
       "notes": "Students must complete a minimum of 14 units of upper division coursework in Physics.\nComplete any PHYSICS 100-193 course.",
-      "catalog_rule_id": "mffnroUO"
+      "catalog_rule_id": "mffnroUO",
+      "may_share": true
      },
      {
       "type": "text",
@@ -2587,18 +2565,6 @@
    "status": "unresolved",
    "section": "Lower Division Electives",
    "catalog_id": "MQabCGBMqbX8npJVFfBw"
-  },
-  {
-   "code": null,
-   "status": "unresolved",
-   "section": "Lower Division Electives",
-   "catalog_id": "D7rEkL7TKrohPksQ1ZRD"
-  },
-  {
-   "code": null,
-   "status": "unresolved",
-   "section": "Lower Division Electives",
-   "catalog_id": "a5cR4rvgawmn2J66U5VS"
   },
   {
    "code": "AEROENG 100",
@@ -2931,6 +2897,11 @@
    "section": "Lower Division Electives"
   },
   {
+   "code": "CHEM 3A",
+   "status": "active",
+   "section": "Lower Division Electives"
+  },
+  {
    "code": "CHEM 3AL",
    "status": "active",
    "section": "Lower Division Electives"
@@ -2944,161 +2915,6 @@
    "code": "CHEM 4B",
    "status": "active",
    "section": "Lower Division Electives"
-  },
-  {
-   "code": "CHMENG 101",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 102",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 103",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 104",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 130",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 140",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 141",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 142",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 143",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 148",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 150A",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 150B",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 154",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 160",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 161S",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 162",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 170A",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 170B",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 171",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 176",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 179",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 180",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 182",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 183",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 186",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 187",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 188",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG 189",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG C170L",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG C178",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "CHMENG H193",
-   "status": "active",
-   "section": "Upper Division Electives"
   },
   {
    "code": "CIVENG 100",
@@ -3777,11 +3593,6 @@
   },
   {
    "code": "ENGIN 189",
-   "status": "active",
-   "section": "Upper Division Electives"
-  },
-  {
-   "code": "ENGIN C183F",
    "status": "active",
    "section": "Upper Division Electives"
   },
@@ -4755,5 +4566,10 @@
    "status": "active",
    "section": "Lower Division Requirements"
   }
+ ],
+ "overrides_applied": [
+  "Note: 'May be satisfied with BIOLOGY 1A & 1AL or CHEM 3A & 3AL plus one additional course.' A pair is two of the three courses. CHEM 3AL alone (also in the record) is the pair's lab, and one catalog id names no course in the course data; both left out.",
+  "'Students must complete a minimum of 15 units of upper division coursework in the College of Engineering' is a total: with the page's 'minimum of 40 units of upper division coursework in technical subjects', required upper-division courses count in it (about 40 units of them are required). Every required upper-division engineering course is in the list.",
+  "'Students must complete a minimum of 14 units of upper division coursework in Physics' is a total: with the page's 'minimum of 40 units of upper division coursework in technical subjects', required upper-division courses count in it (about 40 units of them are required). Every required upper-division physics course is in the list."
  ]
 }

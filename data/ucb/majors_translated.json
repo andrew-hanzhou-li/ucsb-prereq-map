@@ -520,6 +520,19 @@
            "code": "MATH 10B"
           }
          ]
+        },
+        {
+         "type": "all",
+         "items": [
+          {
+           "type": "course",
+           "code": "MATH 1A"
+          },
+          {
+           "type": "course",
+           "code": "MATH 1B"
+          }
+         ]
         }
        ],
        "label": "Calculus",
@@ -1093,6 +1106,26 @@
           {
            "type": "course",
            "code": "ESPM 186"
+          },
+          {
+           "type": "course",
+           "code": "EPS 117"
+          },
+          {
+           "type": "course",
+           "code": "CIVENG C103N"
+          },
+          {
+           "type": "course",
+           "code": "ENVECON C175"
+          },
+          {
+           "type": "course",
+           "code": "ENVECON 153"
+          },
+          {
+           "type": "course",
+           "code": "ESPM 160AC"
           }
          ],
          "limits": [
@@ -1868,6 +1901,110 @@
     {
      "type": "course",
      "code": "NUCENG 180"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 113"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C125"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C125B"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 132"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 143"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 144"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 144L"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C145M"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 151"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 164"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C181"
+    },
+    {
+     "type": "course",
+     "code": "CHMENG C195A"
+    },
+    {
+     "type": "course",
+     "code": "CHEM C138"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 101"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 103"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 121"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 122L"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 122N"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 123L"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 123N"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 130N"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 156"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C106A"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C106B"
+    },
+    {
+     "type": "course",
+     "code": "MECENG C176C"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C124"
     }
    ],
    "label": "Engineering Elective",
@@ -2079,67 +2216,219 @@
   "major": "Electrical Engineering and Computer Sciences - BS",
   "title": "EECS Upper Division Requirement",
   "node": {
-   "type": "units",
-   "units": 20,
+   "type": "all",
+   "label": "EECS Upper Division Requirement",
+   "notes": "Courses cross-listed with the listed courses also count. COMPSCI 194 range is kept; only Section 100 is excluded (sections cannot be expressed). Graduate courses (COMPSCI 270, C280, 285, 288, 294; ELENG 229A; INFO 213) left out. At least one course of the 20 units must come from the second list (the design course, which may count in the 20 units too); EECS 151 counts there only with 151LA or with 151LB. Codes not in the 2026-27 catalog, left out: COMPSCI 169, 182/L182/W182, W169A, W186, ELENG C128 (EECS C128 and COMPSCI C182 used).",
    "items": [
     {
-     "type": "range",
-     "subject": "EECS",
-     "from": 100,
-     "to": 191
+     "type": "units",
+     "units": 20,
+     "items": [
+      {
+       "type": "range",
+       "subject": "EECS",
+       "from": 100,
+       "to": 191
+      },
+      {
+       "type": "range",
+       "subject": "ELENG",
+       "from": 100,
+       "to": 194
+      },
+      {
+       "type": "range",
+       "subject": "COMPSCI",
+       "from": 100,
+       "to": 194
+      },
+      {
+       "type": "course",
+       "code": "INFO 153A"
+      },
+      {
+       "type": "course",
+       "code": "INFO 159"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C128"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI L182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W186"
+      }
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "EECS 151LA",
+        "EECS 151LB"
+       ]
+      }
+     ],
+     "label": "Upper division units"
     },
     {
-     "type": "range",
-     "subject": "ELENG",
-     "from": 100,
-     "to": 194
-    },
-    {
-     "type": "range",
-     "subject": "COMPSCI",
-     "from": 100,
-     "to": 194
-    },
-    {
-     "type": "course",
-     "code": "INFO 153A"
-    },
-    {
-     "type": "course",
-     "code": "INFO 159"
-    }
-   ],
-   "limits": [
-    {
-     "least": 1,
-     "codes": [
-      "ELENG 113B",
-      "EECS C128",
-      "ELENG 130",
-      "ELENG 140",
-      "ELENG 143",
-      "ELENG 192",
-      "COMPSCI 160",
-      "COMPSCI 161",
-      "COMPSCI 162",
-      "COMPSCI 164",
-      "COMPSCI 169A",
-      "COMPSCI 169L",
-      "COMPSCI 180",
-      "COMPSCI C182",
-      "COMPSCI 184",
-      "COMPSCI 186",
-      "EECS C106A",
-      "EECS C106B",
-      "EECS 149",
-      "EECS 151",
-      "EECS 151LA",
-      "EECS 151LB"
+     "type": "choose",
+     "count": 1,
+     "label": "Design course",
+     "may_share": true,
+     "items": [
+      {
+       "type": "course",
+       "code": "ELENG 113B"
+      },
+      {
+       "type": "course",
+       "code": "EECS C128"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 130"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 140"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 143"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 192"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 160"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 161"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 162"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 164"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169L"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 180"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 184"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 186"
+      },
+      {
+       "type": "course",
+       "code": "EECS C106A"
+      },
+      {
+       "type": "course",
+       "code": "EECS C106B"
+      },
+      {
+       "type": "course",
+       "code": "EECS 149"
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "EECS 151"
+        },
+        {
+         "type": "course",
+         "code": "EECS 151LA"
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "items": [
+        {
+         "type": "course",
+         "code": "EECS 151"
+        },
+        {
+         "type": "course",
+         "code": "EECS 151LB"
+        }
+       ]
+      },
+      {
+       "type": "course",
+       "code": "ELENG C128"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W169A"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI L182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W182"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI W186"
+      }
      ]
     }
-   ],
-   "label": "EECS Upper Division Requirement",
-   "notes": "Courses cross-listed with the listed courses also count. COMPSCI 194 range is kept; only Section 100 is excluded (sections cannot be expressed). Graduate courses (COMPSCI 270, C280, 285, 288, 294; ELENG 229A; INFO 213) left out. At least one course must come from the second list (limits); EECS 151 needs both 151LA and 151LB. Codes not in the 2026-27 catalog, left out: COMPSCI 169, 182/L182/W182, W169A, W186, ELENG C128 (EECS C128 and COMPSCI C182 used)."
+   ]
   },
   "checked": "two translations disagreed; settled (edited: A, but COMPSCI 194 stays in range (text excludes only Section 100) and note updated)"
  },
@@ -2748,6 +3037,34 @@
     {
      "type": "course",
      "code": "STAT 159"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 121"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 130N"
+    },
+    {
+     "type": "course",
+     "code": "ELENG 126"
+    },
+    {
+     "type": "course",
+     "code": "ELENG 144"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C149"
+    },
+    {
+     "type": "course",
+     "code": "MECENG 134"
+    },
+    {
+     "type": "course",
+     "code": "MATH W128A"
     }
    ],
    "label": "Quantitative Science",
@@ -3162,6 +3479,26 @@
       {
        "type": "course",
        "code": "MELC 199"
+      },
+      {
+       "type": "course",
+       "code": "MELC 114"
+      },
+      {
+       "type": "course",
+       "code": "MELC 117"
+      },
+      {
+       "type": "course",
+       "code": "MELC 122"
+      },
+      {
+       "type": "course",
+       "code": "MELC 127"
+      },
+      {
+       "type": "course",
+       "code": "MELC 128"
       }
      ],
      "limits": [
@@ -4285,6 +4622,30 @@
     {
      "type": "course",
      "code": "VISSTD 187B"
+    },
+    {
+     "type": "course",
+     "code": "ENERES 160"
+    },
+    {
+     "type": "course",
+     "code": "ENERES W100"
+    },
+    {
+     "type": "course",
+     "code": "EPS C141"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C141"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 10"
+    },
+    {
+     "type": "course",
+     "code": "PUBPOL W184"
     }
    ],
    "label": "Electives",
@@ -4462,6 +4823,14 @@
       {
        "type": "course",
        "code": "UGIS C155"
+      },
+      {
+       "type": "course",
+       "code": "NESTUD 146A"
+      },
+      {
+       "type": "course",
+       "code": "NESTUD 146B"
       }
      ]
     }
@@ -4592,6 +4961,38 @@
       {
        "type": "course",
        "code": "SPANISH 163"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 100"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 151"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 158"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 166"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 167"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 171"
+      },
+      {
+       "type": "course",
+       "code": "ITALIAN 103"
+      },
+      {
+       "type": "course",
+       "code": "ITALIAN 130"
       }
      ]
     }
@@ -4870,6 +5271,46 @@
       {
        "type": "course",
        "code": "SEASIAN 160"
+      },
+      {
+       "type": "course",
+       "code": "CHINESE 112"
+      },
+      {
+       "type": "course",
+       "code": "CHINESE C184"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY N119A"
+      },
+      {
+       "type": "course",
+       "code": "LEGALST 153"
+      },
+      {
+       "type": "course",
+       "code": "MUSIC 131A"
+      },
+      {
+       "type": "course",
+       "code": "MUSIC 134A"
+      },
+      {
+       "type": "course",
+       "code": "MUSIC 134B"
+      },
+      {
+       "type": "course",
+       "code": "MUSIC C134C"
+      },
+      {
+       "type": "course",
+       "code": "POLSCI 143D"
+      },
+      {
+       "type": "course",
+       "code": "RELIGST C166"
       }
      ]
     }
@@ -4972,6 +5413,14 @@
       {
        "type": "course",
        "code": "SPANISH 104B"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 100"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 159AC"
       }
      ]
     }
@@ -5042,6 +5491,18 @@
       {
        "type": "course",
        "code": "PSYCH C64"
+      },
+      {
+       "type": "course",
+       "code": "ANTHRO N1"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C61"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI C64"
       }
      ],
      "label": "Option 1"
@@ -5195,7 +5656,18 @@
       {
        "type": "any",
        "subject": "HISTART",
-       "level": "upper"
+       "level": "upper",
+       "except": [
+        "HISTART 189",
+        "HISTART 193",
+        "HISTART 194",
+        "HISTART 198",
+        "HISTART 199",
+        "HISTART N199",
+        "HISTART H195",
+        "HISTART C196B",
+        "HISTART C196W"
+       ]
       }
      ],
      "notes": "At least three of the five courses must be taken in the History of Art Department at Berkeley."
@@ -5210,7 +5682,8 @@
      "optional": true
     }
    ],
-   "label": "Minor Requirements"
+   "label": "Minor Requirements",
+   "notes": "Upper division: lecture courses and seminars only, so research, internship, honors study, group and independent study (193, 194, 198, 199, N199, H195, C196B, C196W) and the 1-unit 189 are left out."
   },
   "checked": "two translations disagreed; settled (edited: B, but the text node quotes the catalog instead of inventing that the other two courses may come from other departments)"
  },
@@ -5707,6 +6180,42 @@
       {
        "type": "course",
        "code": "RHETOR 104"
+      },
+      {
+       "type": "course",
+       "code": "INFO 103"
+      },
+      {
+       "type": "course",
+       "code": "POLECON W160A"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 183A"
+      },
+      {
+       "type": "course",
+       "code": "UGIS 110"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 108"
+      },
+      {
+       "type": "course",
+       "code": "LEGALST 152AC"
+      },
+      {
+       "type": "course",
+       "code": "AFRICAM 181AC"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 182A"
+      },
+      {
+       "type": "course",
+       "code": "ENERES W100"
       }
      ],
      "label": "Upper-division STS electives",
@@ -6336,6 +6845,26 @@
     {
      "type": "course",
      "code": "UGBA 161"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI 169"
+    },
+    {
+     "type": "course",
+     "code": "CPH C146"
+    },
+    {
+     "type": "course",
+     "code": "INFO 154"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 121"
+    },
+    {
+     "type": "course",
+     "code": "PBHLTH 145"
     }
    ],
    "label": "Electives",
@@ -6877,6 +7406,26 @@
       {
        "type": "course",
        "code": "STAT C100"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI 169"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 126"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C128"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI 164"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 185"
       }
      ]
     }
@@ -7033,6 +7582,10 @@
       {
        "type": "course",
        "code": "EPS 50"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 1"
       }
      ]
     },
@@ -7978,6 +8531,162 @@
     {
      "type": "course",
      "code": "ENERES 102"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C100"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C103"
+    },
+    {
+     "type": "course",
+     "code": "COGSCI C102"
+    },
+    {
+     "type": "course",
+     "code": "EPS C146"
+    },
+    {
+     "type": "course",
+     "code": "EPS C171"
+    },
+    {
+     "type": "course",
+     "code": "EPS 181"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 110"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 119"
+    },
+    {
+     "type": "course",
+     "code": "ESPM C149"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 35"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C145"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 106A"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 115"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C142L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C143B"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C149"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 152"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 158LF"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 164"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 168"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 183L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C185L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 187"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI C61"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI C62"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 130"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 160L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 163L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 166"
+    },
+    {
+     "type": "course",
+     "code": "MBN 10S"
+    },
+    {
+     "type": "course",
+     "code": "MBN 11"
+    },
+    {
+     "type": "course",
+     "code": "MBN 110"
+    },
+    {
+     "type": "course",
+     "code": "MBN 171"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 10"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 180"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH 122"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH C129"
     }
    ],
    "label": "Physical & Biological Science Elective",
@@ -8024,7 +8733,7 @@
     {
      "type": "range",
      "subject": "BIOENG",
-     "from": 1,
+     "from": 100,
      "to": 199,
      "except": [
       "BIOENG 100",
@@ -8446,10 +9155,38 @@
     {
      "type": "course",
      "code": "STAT 150"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C128"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 163"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 164"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 130"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 166"
+    },
+    {
+     "type": "course",
+     "code": "MECENG C108"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 185"
     }
    ],
    "label": "Technical Topics",
-   "notes": "Any BIOENG course except 100, 153 or Pass/Fail courses (the two BIOENG lines are combined); plus listed courses. COMPSCI 70 does not count toward the 48 Engineering units. 'CHEM 120A, 120B, C130 135' read as 120A, 120B, C130, 135. BIOENG 253 (graduate) left out. Codes not in the 2026-27 catalog, left out: ELENG C128, INTEGBI 163, INTEGBI 164, MCELLBI 130, MCELLBI 166, MECENG C108, PLANTBI 185."
+   "notes": "Any BIOENG 100-level course except 100, 153 or Pass/Fail courses (the two BIOENG lines are combined); plus listed courses. COMPSCI 70 does not count toward the 48 Engineering units. 'CHEM 120A, 120B, C130 135' read as 120A, 120B, C130, 135. BIOENG 253 (graduate) left out. Codes not in the 2026-27 catalog, left out: ELENG C128, INTEGBI 163, INTEGBI 164, MCELLBI 130, MCELLBI 166, MECENG C108, PLANTBI 185."
   },
   "checked": "two translations disagreed; settled (edited: A, which lost CHEM C130 and CHEM 135; B lost the COMPSCI and MCELLBI lists)"
  },
@@ -8545,6 +9282,7 @@
       "ENGIN 183C",
       "ENGIN 183D",
       "ENGIN 183E",
+      "ENGIN C183F",
       "ENGIN 183G",
       "ENGIN 185",
       "ENGIN 187",
@@ -8679,6 +9417,7 @@
       "ENGIN 183C",
       "ENGIN 183D",
       "ENGIN 183E",
+      "ENGIN C183F",
       "ENGIN 183G",
       "ENGIN 185",
       "ENGIN 187",
@@ -8740,6 +9479,10 @@
     {
      "type": "course",
      "code": "COMPSCI 61B"
+    },
+    {
+     "type": "course",
+     "code": "DESINV 190E"
     }
    ],
    "label": "Upper Division Engineering Electives",
@@ -9169,6 +9912,10 @@
       {
        "type": "course",
        "code": "MELC 199"
+      },
+      {
+       "type": "course",
+       "code": "MELC 141"
       }
      ]
     }
@@ -9502,6 +10249,10 @@
       {
        "type": "course",
        "code": "INTEGBI 184L"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI C160"
       }
      ]
     }
@@ -9702,7 +10453,18 @@
        "type": "range",
        "subject": "HISTART",
        "from": 102,
-       "to": 199
+       "to": 199,
+       "except": [
+        "HISTART 189",
+        "HISTART 193",
+        "HISTART 194",
+        "HISTART 198",
+        "HISTART 199",
+        "HISTART N199",
+        "HISTART H195",
+        "HISTART C196B",
+        "HISTART C196W"
+       ]
       }
      ]
     },
@@ -9726,7 +10488,7 @@
     }
    ],
    "label": "Major Requirements",
-   "notes": "Lower division: three History of Art courses (9-12 units), including one Western and one non-Western. Upper division total 26-28 units. All courses letter graded with C- or higher (art practice may be P/NP)."
+   "notes": "Lower division: three History of Art courses (9-12 units), including one Western and one non-Western. Upper division total 26-28 units. All courses letter graded with C- or higher (art practice may be P/NP). Upper division: lecture courses and seminars only, so research, internship, honors study, group and independent study (193, 194, 198, 199, N199, H195, C196B, C196W) and the 1-unit 189 are left out."
   },
   "checked": "two translations disagreed; settled (A)"
  },
@@ -9880,6 +10642,34 @@
     {
      "type": "course",
      "code": "VIETNMS 100B"
+    },
+    {
+     "type": "course",
+     "code": "CHINESE 10"
+    },
+    {
+     "type": "course",
+     "code": "CHINESE 100YA"
+    },
+    {
+     "type": "course",
+     "code": "CHINESE 100YB"
+    },
+    {
+     "type": "course",
+     "code": "CHINESE 10BX"
+    },
+    {
+     "type": "course",
+     "code": "CHINESE 10Y"
+    },
+    {
+     "type": "course",
+     "code": "JAPAN 10"
+    },
+    {
+     "type": "course",
+     "code": "KOREAN 10"
     }
    ],
    "label": "Foreign Language",
@@ -10028,6 +10818,26 @@
       {
        "type": "course",
        "code": "UGIS C155"
+      },
+      {
+       "type": "course",
+       "code": "GEOG C152"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 163B"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY C176"
+      },
+      {
+       "type": "course",
+       "code": "ISF C145"
+      },
+      {
+       "type": "course",
+       "code": "LEGALST 171"
       }
      ]
     }
@@ -10173,6 +10983,18 @@
       {
        "type": "course",
        "code": "SEASIAN 160"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY N119A"
+      },
+      {
+       "type": "course",
+       "code": "POLSCI 143D"
+      },
+      {
+       "type": "course",
+       "code": "RELIGST C166"
       }
      ]
     }
@@ -10290,6 +11112,14 @@
       {
        "type": "course",
        "code": "POLSCI 157B"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 100"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 159AC"
       }
      ]
     }
@@ -10335,6 +11165,10 @@
       {
        "type": "course",
        "code": "POLSCI 146A"
+      },
+      {
+       "type": "course",
+       "code": "POLSCI 146B"
       }
      ]
     }
@@ -10634,6 +11468,22 @@
     {
      "type": "course",
      "code": "EECS 151"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI 182"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI W182"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI W186"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C128"
     }
    ],
    "label": "Design",
@@ -12215,6 +13065,114 @@
       {
        "type": "course",
        "code": "UGBA 101B"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C105B"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C125"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG C145M"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 121"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 156"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169A"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169B"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169C"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 172"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C149"
+      },
+      {
+       "type": "course",
+       "code": "EECS 16B"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 126"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C106A"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C145M"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C149"
+      },
+      {
+       "type": "course",
+       "code": "ENGIN 15"
+      },
+      {
+       "type": "course",
+       "code": "ENGIN 45"
+      },
+      {
+       "type": "course",
+       "code": "INDENG 131"
+      },
+      {
+       "type": "course",
+       "code": "MECENG 144"
+      },
+      {
+       "type": "course",
+       "code": "MECENG 166"
+      },
+      {
+       "type": "course",
+       "code": "MECENG 171"
+      },
+      {
+       "type": "course",
+       "code": "MECENG 190A"
+      },
+      {
+       "type": "course",
+       "code": "MECENG C105B"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH C143"
+      },
+      {
+       "type": "course",
+       "code": "STAT 131B"
+      },
+      {
+       "type": "course",
+       "code": "STAT 131F"
+      },
+      {
+       "type": "course",
+       "code": "STAT C143"
       }
      ],
      "limits": [
@@ -12254,7 +13212,10 @@
         "STAT 20",
         "STAT 21",
         "STAT C8",
-        "STAT W21"
+        "STAT W21",
+        "EECS 16B",
+        "ENGIN 15",
+        "ENGIN 45"
        ],
        "units": true
       },
@@ -12456,6 +13417,22 @@
       {
        "type": "course",
        "code": "NWMEDIA C166"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 156"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169A"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169B"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 169C"
       }
      ],
      "label": "Technical Design",
@@ -12742,6 +13719,26 @@
       {
        "type": "course",
        "code": "STAT C140"
+      },
+      {
+       "type": "course",
+       "code": "CIVENG 121"
+      },
+      {
+       "type": "course",
+       "code": "COMPSCI C149"
+      },
+      {
+       "type": "course",
+       "code": "ELENG 126"
+      },
+      {
+       "type": "course",
+       "code": "ELENG C149"
+      },
+      {
+       "type": "course",
+       "code": "INDENG 131"
       }
      ],
      "label": "Quantitative Science",
@@ -13058,6 +14055,10 @@
       {
        "type": "course",
        "code": "PHYSICS C180"
+      },
+      {
+       "type": "course",
+       "code": "MECENG 144"
       }
      ],
      "limits": [
@@ -13151,6 +14152,19 @@
           {
            "type": "course",
            "code": "MATH 10B"
+          }
+         ]
+        },
+        {
+         "type": "all",
+         "items": [
+          {
+           "type": "course",
+           "code": "MATH 1A"
+          },
+          {
+           "type": "course",
+           "code": "MATH 1B"
           }
          ]
         }
@@ -13719,6 +14733,14 @@
           {
            "type": "course",
            "code": "ESPM 186"
+          },
+          {
+           "type": "course",
+           "code": "EPS 117"
+          },
+          {
+           "type": "course",
+           "code": "CIVENG C103N"
           }
          ],
          "limits": [
@@ -13753,7 +14775,9 @@
             "ESPM 173",
             "ESPM 174A",
             "GEOG 180",
-            "GEOG C188"
+            "GEOG C188",
+            "ESPM 102B",
+            "ESPM 102BL"
            ]
           },
           {
@@ -14075,6 +15099,26 @@
          "code": "PLANTBI 120L"
         }
        ]
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI C160"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C109"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 113"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 180"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 185"
       }
      ],
      "label": "A course from Plant Diversity & Evolution concentration"
@@ -14292,6 +15336,38 @@
       {
        "type": "course",
        "code": "PLANTBI C116"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C124"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 180"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 185"
+      },
+      {
+       "type": "course",
+       "code": "BIOENG 144"
+      },
+      {
+       "type": "course",
+       "code": "MCELLBI 130"
+      },
+      {
+       "type": "course",
+       "code": "INTEGBI C160"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI C109"
+      },
+      {
+       "type": "course",
+       "code": "PLANTBI 113"
       }
      ],
      "min_units": 14,
@@ -15100,6 +16176,162 @@
     {
      "type": "course",
      "code": "PBHLTH 162A"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C100"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C103"
+    },
+    {
+     "type": "course",
+     "code": "COGSCI C102"
+    },
+    {
+     "type": "course",
+     "code": "EPS C146"
+    },
+    {
+     "type": "course",
+     "code": "EPS C171"
+    },
+    {
+     "type": "course",
+     "code": "EPS 181"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 110"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 119"
+    },
+    {
+     "type": "course",
+     "code": "ESPM C149"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 35"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C145"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 106A"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 115"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C142L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C143B"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C149"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 152"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 158LF"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 164"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 168"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 183L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C185L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 187"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI C61"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI C62"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 130"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 160L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 163L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 166"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 10"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 108A"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 160"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 171"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 10"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 180"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH 122"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH C129"
     }
    ],
    "label": "Physical & Biological Sciences Elective",
@@ -15217,10 +16449,24 @@
     {
      "type": "course",
      "code": "NUCENG 180"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 106"
     }
    ],
    "label": "Engineering Course",
-   "notes": "CHMENG 195/295 (Carbon Sequestration, Energy from Biomass, or other approved topics); CHMENG 295 is graduate and left out."
+   "notes": "CHMENG 195/295 (Carbon Sequestration, Energy from Biomass, or other approved topics); CHMENG 295 is graduate and left out.",
+   "limits": [
+    {
+     "most": 4,
+     "codes": [
+      "CHMENG 90",
+      "CIVENG 11"
+     ],
+     "units": true
+    }
+   ]
   },
   "checked": "two independent translations; agreed"
  },
@@ -15378,7 +16624,16 @@
     }
    ],
    "label": "CEE Extensions",
-   "notes": "Not Pass/Fail. CIVENG 200-295 graduate courses may also count but are left out here."
+   "notes": "Not Pass/Fail. CIVENG 200-295 graduate courses may also count but are left out here.",
+   "limits": [
+    {
+     "most": 3,
+     "codes": [
+      "CIVENG H194"
+     ],
+     "units": true
+    }
+   ]
   },
   "checked": "two independent translations; agreed"
  },
@@ -15436,12 +16691,6 @@
     },
     {
      "type": "range",
-     "subject": "CHMENG",
-     "from": 100,
-     "to": 193
-    },
-    {
-     "type": "range",
      "subject": "CIVENG",
      "from": 100,
      "to": 193
@@ -15486,6 +16735,7 @@
       "ENGIN 183C",
       "ENGIN 183D",
       "ENGIN 183E",
+      "ENGIN C183F",
       "ENGIN 183G",
       "ENGIN 184",
       "ENGIN 185",
@@ -15539,7 +16789,7 @@
     }
    ],
    "label": "Engineering",
-   "notes": "Upper division units in the College of Engineering (department list taken from the Nuclear Engineering rule); DESINV courses count only for 190E."
+   "notes": "Upper division units in the College of Engineering (department list taken from the Nuclear Engineering rule); DESINV courses count only for 190E. CHMENG left out: the Nuclear Engineering page lists it apart from its College of Engineering departments."
   },
   "checked": "two independent translations; agreed"
  },
@@ -15902,17 +17152,12 @@
      ]
     },
     {
-     "type": "all",
-     "items": [
-      {
-       "type": "course",
-       "code": "EECS C191A"
-      },
-      {
-       "type": "course",
-       "code": "EECS C191B"
-      }
-     ]
+     "type": "course",
+     "code": "EECS C191A"
+    },
+    {
+     "type": "course",
+     "code": "EECS C191B"
     },
     {
      "type": "any",
@@ -15965,7 +17210,7 @@
     }
    ],
    "label": "Science Elective Option (One Course)",
-   "notes": "One course. Upper division options must be 3 units or more. Pairs such as BIOLOGY 1A and 1AL must both be taken."
+   "notes": "One course. Upper division options must be 3 units or more. Pairs such as BIOLOGY 1A and 1AL must both be taken. 'EECS C191A and C191B' is in the list of upper-division courses (no 'must take both'), so each is an option."
   },
   "checked": "two independent translations; agreed"
  },
@@ -16037,6 +17282,7 @@
       "ENGIN 170A",
       "ENGIN 170F",
       "ENGIN 183E",
+      "ENGIN C183F",
       "ENGIN 183D",
       "ENGIN 183C",
       "ENGIN 183",
@@ -16053,6 +17299,7 @@
      "from": 100,
      "to": 196,
      "except": [
+      "INDENG 171",
       "INDENG 190",
       "INDENG 190B",
       "INDENG 190C",
@@ -16323,6 +17570,34 @@
     {
      "type": "course",
      "code": "STAT 21"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG W30"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI W61A"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI W61B"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI 61CL"
+    },
+    {
+     "type": "course",
+     "code": "EECS 16B"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 32"
+    },
+    {
+     "type": "course",
+     "code": "MECENG W85"
     }
    ],
    "limits": [
@@ -16363,7 +17638,14 @@
       "PHYSICS 89",
       "PHYSICS W89",
       "STAT 20",
-      "STAT 21"
+      "STAT 21",
+      "CIVENG W30",
+      "COMPSCI W61A",
+      "COMPSCI W61B",
+      "COMPSCI 61CL",
+      "MECENG W85",
+      "EECS 16B",
+      "INTEGBI 32"
      ],
      "units": true
     },
@@ -16418,7 +17700,7 @@
     }
    ],
    "label": "Technical Electives",
-   "notes": "Frosh-entry: 29 technical elective units incl. at least 17 upper division NUCENG units; transfer students: 26 units incl. at least 14 upper division NUCENG units. 12 units outside NUCENG must be engineering/science with at least 9 upper division. Up to 3 units of lower division options and 3 units of graded research (H194 or 196) count. Excluded: P/NP, H/SS courses, courses numbered 24, 39, 84, 88, and the listed exclusions. Modeled for frosh-entry (29 units, 17 NE); transfer students need 26 units with 14 NE. INDENG 171 only if taken before Sp23 (not enforced)."
+   "notes": "Frosh-entry: 29 technical elective units incl. at least 17 upper division NUCENG units; transfer students: 26 units incl. at least 14 upper division NUCENG units. 12 units outside NUCENG must be engineering/science with at least 9 upper division. Up to 3 units of lower division options and 3 units of graded research (H194 or 196) count. Excluded: P/NP, H/SS courses, courses numbered 24, 39, 84, 88, and the listed exclusions. Modeled for frosh-entry (29 units, 17 NE); transfer students need 26 units with 14 NE. INDENG 171 counts only if taken before Spring 2023, so the plan leaves it out; a student who took it earlier can count it."
   },
   "checked": "two translations disagreed; settled (edited: B, plus INDENG 185/186/191/192/195 exclusions and the 3-unit H194/196 research limit; NUCENG list widened to every upper division NUCENG course)"
  },
@@ -17388,6 +18670,22 @@
     {
      "type": "course",
      "code": "UGBA C172"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C152"
+    },
+    {
+     "type": "course",
+     "code": "HISTORY C176"
+    },
+    {
+     "type": "course",
+     "code": "INFO 103"
+    },
+    {
+     "type": "course",
+     "code": "ISF C145"
     }
    ],
    "label": "Additional Electives",
@@ -17986,6 +19284,22 @@
       {
        "type": "course",
        "code": "SOCIOL 145L"
+      },
+      {
+       "type": "course",
+       "code": "CHICANO C161"
+      },
+      {
+       "type": "course",
+       "code": "GEOG 159AC"
+      },
+      {
+       "type": "course",
+       "code": "GEOG C157"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 130B"
       }
      ]
     }
@@ -18701,6 +20015,38 @@
       {
        "type": "course",
        "code": "THEATER C108"
+      },
+      {
+       "type": "course",
+       "code": "GEOG C152"
+      },
+      {
+       "type": "course",
+       "code": "GERMAN 123"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 163A"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 163B"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY 166A"
+      },
+      {
+       "type": "course",
+       "code": "HISTORY C176"
+      },
+      {
+       "type": "course",
+       "code": "ISF C145"
+      },
+      {
+       "type": "course",
+       "code": "LEGALST 171"
       }
      ]
     }
@@ -19948,6 +21294,34 @@
     {
      "type": "course",
      "code": "UGIS C136"
+    },
+    {
+     "type": "course",
+     "code": "ENERES 160"
+    },
+    {
+     "type": "course",
+     "code": "ENERES W100"
+    },
+    {
+     "type": "course",
+     "code": "EPS C141"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C141"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 158LF"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 10"
+    },
+    {
+     "type": "course",
+     "code": "PUBPOL W184"
     }
    ],
    "label": "Electives",
@@ -19993,6 +21367,10 @@
     {
      "type": "course",
      "code": "THEATER 20U"
+    },
+    {
+     "type": "course",
+     "code": "HISTORY 15"
     }
    ],
    "label": "International Area Studies",
@@ -21958,6 +23336,318 @@
     {
      "type": "course",
      "code": "BIOENG C137"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C103"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C124C"
+    },
+    {
+     "type": "course",
+     "code": "ANTHRO C129D"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C125"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C125B"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG 144"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C145M"
+    },
+    {
+     "type": "course",
+     "code": "BIOENG C181"
+    },
+    {
+     "type": "course",
+     "code": "CHMENG C195A"
+    },
+    {
+     "type": "course",
+     "code": "CHEM C138"
+    },
+    {
+     "type": "course",
+     "code": "CIVENG 103"
+    },
+    {
+     "type": "course",
+     "code": "COGSCI C101"
+    },
+    {
+     "type": "course",
+     "code": "COGSCI C102"
+    },
+    {
+     "type": "course",
+     "code": "COGSCI C147"
+    },
+    {
+     "type": "course",
+     "code": "DATA 101"
+    },
+    {
+     "type": "course",
+     "code": "EPS C146"
+    },
+    {
+     "type": "course",
+     "code": "ELENG 100"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C106A"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C106B"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C128"
+    },
+    {
+     "type": "course",
+     "code": "ELENG 129"
+    },
+    {
+     "type": "course",
+     "code": "ELENG 144"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C145M"
+    },
+    {
+     "type": "course",
+     "code": "ELENG C149"
+    },
+    {
+     "type": "course",
+     "code": "ENGIN 115"
+    },
+    {
+     "type": "course",
+     "code": "GEOG C145"
+    },
+    {
+     "type": "course",
+     "code": "GEOG 148"
+    },
+    {
+     "type": "course",
+     "code": "INFO 154"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 106A"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C109"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 115"
+    },
+    {
+     "type": "course",
+     "code": "LINGUIS C105"
+    },
+    {
+     "type": "course",
+     "code": "LINGUIS C147"
+    },
+    {
+     "type": "course",
+     "code": "MECENG 102A"
+    },
+    {
+     "type": "course",
+     "code": "MECENG 107"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 130"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 160"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 160L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 161"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 163L"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 165"
+    },
+    {
+     "type": "course",
+     "code": "MCELLBI 166"
+    },
+    {
+     "type": "course",
+     "code": "MUSIC 109M"
+    },
+    {
+     "type": "course",
+     "code": "NEU C129"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 103"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX 121"
+    },
+    {
+     "type": "course",
+     "code": "NUSCTX C159"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C107L"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C109"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 113"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH 122"
+    },
+    {
+     "type": "course",
+     "code": "PSYCH C129"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI C149"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI 169"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 102A"
+    },
+    {
+     "type": "course",
+     "code": "ESPM C149"
+    },
+    {
+     "type": "course",
+     "code": "ESPM C159"
+    },
+    {
+     "type": "course",
+     "code": "ESPM 166"
+    },
+    {
+     "type": "course",
+     "code": "INDENG 131"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 119"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C142L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C143B"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C149"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 152"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C155"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 158LF"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 164"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 166"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI 183L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C185L"
+    },
+    {
+     "type": "course",
+     "code": "INTEGBI C187"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI C124"
+    },
+    {
+     "type": "course",
+     "code": "PLANTBI 185"
+    },
+    {
+     "type": "course",
+     "code": "PBHLTH C129"
+    },
+    {
+     "type": "course",
+     "code": "PBHLTH C170B"
+    },
+    {
+     "type": "course",
+     "code": "COMPSCI W186"
+    },
+    {
+     "type": "course",
+     "code": "UGBA 119"
     }
    ],
    "label": "Approved Cluster Courses",
