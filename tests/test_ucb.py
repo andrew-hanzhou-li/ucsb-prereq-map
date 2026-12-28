@@ -260,6 +260,18 @@ def test_pairs():
     node = labelled("engineering-physics-bs", "Technical Electives", "Lower Division Electives")[0]
     check("Engineering Physics: CHEM 3A is in its technical electives", courses(node).get("CHEM 3A") == "active")
 
+    # Engineering Physics: "May be satisfied with BIOLOGY 1A & 1AL or CHEM 3A &
+    # 3AL plus one additional course": a pair is two of the three
+    # (ucb/engineering-physics-bs/1).
+    node = labelled("engineering-physics-bs", "Technical Electives", "Lower Division Electives")[0]
+    options = {i.get("label"): i for i in node["items"]}
+    bio = options.get("BIOLOGY 1A & 1AL plus one additional course")
+    check("Engineering Physics: three courses, or a pair and one more",
+          node["type"] == "choose" and node["count"] == 1 and options.get("Three courses", {}).get("count") == 3
+          and bio and {"BIOLOGY 1A", "BIOLOGY 1AL"} <= {i.get("code") for i in bio["items"]}
+          and courses(options.get("CHEM 3A & 3AL plus one additional course", {})).get("CHEM 3A") == "active", sorted(options))
+    check("Engineering Physics: no unnamed course left", all(n.get("code") for n in nodes(node) if n["type"] == "course"))
+
 
 def main():
     test_retired_courses_kept()

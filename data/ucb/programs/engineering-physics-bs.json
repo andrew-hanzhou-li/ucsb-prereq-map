@@ -231,17 +231,70 @@
      },
      {
       "type": "choose",
-      "count": 3,
+      "count": 1,
       "items": [
        {
-        "type": "course",
-        "code": "ASTRON 7A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ASTRON 7B",
-        "status": "active"
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "ASTRON 7A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ASTRON 7B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 1B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHEM 4B",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "MECENG C85",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CIVENG C30",
+            "status": "active"
+           }
+          ],
+          "count": 1
+         },
+         {
+          "type": "course",
+          "code": "COMPSCI 70",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ELENG 64",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ELENG 66",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MATSCI 45",
+          "status": "active"
+         }
+        ],
+        "count": 3,
+        "label": "Three courses"
        },
        {
         "type": "all",
@@ -255,19 +308,86 @@
           "type": "course",
           "code": "BIOLOGY 1AL",
           "status": "active"
+         },
+         {
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ASTRON 7A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ASTRON 7B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "MECENG C85",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CIVENG C30",
+              "status": "active"
+             }
+            ],
+            "count": 1
+           },
+           {
+            "type": "course",
+            "code": "COMPSCI 70",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 64",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 66",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATSCI 45",
+            "status": "active"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 3A",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 3AL",
+              "status": "active"
+             }
+            ]
+           }
+          ],
+          "count": 1
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": null,
-        "status": "unresolved",
-        "catalog_id": "D7rEkL7TKrohPksQ1ZRD"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 1B",
-        "status": "active"
+        ],
+        "label": "BIOLOGY 1A & 1AL plus one additional course"
        },
        {
         "type": "all",
@@ -281,54 +401,71 @@
           "type": "course",
           "code": "CHEM 3AL",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "CHEM 3AL",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHEM 4B",
-        "status": "active"
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "MECENG C85",
-          "status": "active"
          },
          {
-          "type": "course",
-          "code": "CIVENG C30",
-          "status": "active"
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "ASTRON 7A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ASTRON 7B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 1B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 4B",
+            "status": "active"
+           },
+           {
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "MECENG C85",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "CIVENG C30",
+              "status": "active"
+             }
+            ],
+            "count": 1
+           },
+           {
+            "type": "course",
+            "code": "COMPSCI 70",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 64",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "ELENG 66",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MATSCI 45",
+            "status": "active"
+           }
+          ],
+          "count": 1
          }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "COMPSCI 70",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ELENG 64",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ELENG 66",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATSCI 45",
-        "status": "active"
+        ],
+        "label": "CHEM 3A & 3AL plus one additional course"
        }
       ],
       "catalog_rule_id": "hfDAZ3co",
@@ -2428,12 +2565,6 @@
    "catalog_id": "MQabCGBMqbX8npJVFfBw"
   },
   {
-   "code": null,
-   "status": "unresolved",
-   "section": "Lower Division Electives",
-   "catalog_id": "D7rEkL7TKrohPksQ1ZRD"
-  },
-  {
    "code": "AEROENG 100",
    "status": "active",
    "section": "Upper Division Electives"
@@ -4433,5 +4564,8 @@
    "status": "active",
    "section": "Lower Division Requirements"
   }
+ ],
+ "overrides_applied": [
+  "Note: 'May be satisfied with BIOLOGY 1A & 1AL or CHEM 3A & 3AL plus one additional course.' A pair is two of the three courses. CHEM 3AL alone (also in the record) is the pair's lab, and one catalog id names no course in the course data; both left out."
  ]
 }
