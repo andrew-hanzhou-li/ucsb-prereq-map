@@ -79,6 +79,8 @@ def named_codes(text, subjects, words):
     text = re.sub(r"\s*\(or\s+([^)]*)\)", r", \1", text.replace("\u2013", "-"))
     # (The old catalog's "ENE,RES W100" is ENERES W100.)
     text = text.replace("ENE,RES ", "ENERES ")
+    # ("103*": a mark for a footnote.)
+    text = re.sub(r"(\d[A-Z]*)\*+", r"\1", text)
     # ("the Physics 7 series" names a series, not a course PHYSICS 7.)
     text = re.sub(r"\b[A-Z]{0,2}\d+[A-Z]*\s+series\b", "series", text)
     # (Other words in brackets are a note: "MCELLBI C100A (It is strongly
