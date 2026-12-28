@@ -372,6 +372,17 @@ def test_catalog_corrections():
     advanced = labelled_in(built_program("robotics-engineering-b-s")).get("Advanced Robotics Elective") or {}
     check("Robotics Engineering B.S.: the Advanced Robotics Elective is counted",
           advanced.get("type") == "choose" and advanced.get("count") == 1 and advanced.get("open") is True and "ECE 215" in (advanced.get("notes") or ""), advanced)
+    # Computer Science B.S.: "At most two courses can be from applied mathematics, statistics or mathematics,
+    # of which at most one may be substituted with two physics classes" from four pairs.
+    electives = labelled_in(built_program("computer-science-b-s")).get("List of B.S. electives:") or {}
+    pairs = [o for o in options_of(electives) if o.startswith("PHYS")]
+    physics = {"PHYS 6A", "PHYS 6B", "PHYS 6C", "PHYS 5A", "PHYS 15A", "PHYS 5B", "PHYS 5C", "PHYS 15C"}
+    caps = [(l.get("most"), set(l["codes"])) for l in electives.get("limits") or [] if l.get("most")]
+    check("Computer Science B.S.: two physics classes can be one elective, within the math limit, once",
+          sorted(pairs) == sorted(["PHYS 6A+PHYS 6C", "PHYS 6A+PHYS 6B", "PHYS 5A+PHYS 5C", "PHYS 5A+PHYS 15C", "PHYS 15A+PHYS 5C",
+                                   "PHYS 15A+PHYS 15C", "PHYS 5A+PHYS 5B", "PHYS 15A+PHYS 5B"])
+          and any(most == 2 and physics <= codes and "MATH 110" in codes for most, codes in caps)
+          and any(most == 1 and codes == physics for most, codes in caps), (pairs, [(m, len(c)) for m, c in caps]))
     # East Asian Studies minor: six courses, "five of which must be 5-credit upper-division courses";
     # "Additional lower-division coursework in Chinese or Japanese language may be needed": the language
     # series is shown from the student's placement, not counted.
