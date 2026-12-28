@@ -190,13 +190,18 @@ def with_translations(node, catalog, hand, misses):
         return node
     if node.get("type") == "text":
         rule = node.get("catalog_rule_id")
+        # (The rule's own notes, under its list, "A maximum of 4 units of lower
+        # division coursework total ...", stay with its words.)
+        words = node.get("text") or ""
+        if node.get("notes") and node["notes"] not in words:
+            words = (words + "\n" + node["notes"]).strip()
         if rule and rule in hand:
             made = resolved(hand[rule]["node"], catalog)
             return dict(made, label=node.get("label") or made.get("label"),
-                        notes=node.get("text"), catalog_rule_id=rule)
+                        notes=words, catalog_rule_id=rule)
         made = translated(node.get("text") or "", catalog)
         if made:
-            return dict(made, label=node.get("label"), notes=node.get("text"), catalog_rule_id=rule)
+            return dict(made, label=node.get("label"), notes=words, catalog_rule_id=rule)
         misses.append(node)
         return node
     if node.get("items"):

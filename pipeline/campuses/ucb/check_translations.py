@@ -79,6 +79,8 @@ def named_codes(text, subjects, words):
     text = re.sub(r"\s*\(or\s+([^)]*)\)", r", \1", text.replace("\u2013", "-"))
     # (The old catalog's "ENE,RES W100" is ENERES W100.)
     text = text.replace("ENE,RES ", "ENERES ")
+    # ("the Physics 7 series" names a series, not a course PHYSICS 7.)
+    text = re.sub(r"\b[A-Z]{0,2}\d+[A-Z]*\s+series\b", "series", text)
     # (Other words in brackets are a note: "MCELLBI C100A (It is strongly
     # preferred ...), 100B, 102" goes on after it.)
     text = re.sub(r"[ \t]*\([^)\n]*\)", "", text)
@@ -134,7 +136,8 @@ def excluded_codes(text, subjects, words):
         # (Sentence by sentence: "Public Health: C102, 112 ... Not 141, 142"
         # keeps C102 and 112.)
         for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", bare):
-            if EXCLUSION.search(sentence):
+            # ("may not use both CIV ENG 106 and EPS C180": either counts, not both.)
+            if EXCLUSION.search(sentence) and not re.search(r"(?i)\bnot\s+(?:\w+\s+)?both\b", sentence):
                 out |= {code for code, _ in named_codes(sentence, subjects, words)}
         for inside in re.findall(r"\([^)]*\)", line):
             if EXCLUSION.search(inside):

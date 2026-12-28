@@ -188,12 +188,26 @@ def test_upper_division_only():
               not {"HISTART 198", "HISTART 199", "HISTART N199", "HISTART 194", "HISTART 189"} & set(have) and "HISTART 192A" in have)
 
 
+
+def test_rule_notes_shown():
+    # A rule's own notes, under its list, stay with a translated rule's words
+    # (ucb/chemical-engineering-bs/16, electrical-engineering-and-computer-sciences-bs/2).
+    node = labelled("chemical-engineering-bs", "Engineering Course")
+    check("Chemical Engineering: the 4-unit lower-division cap is shown",
+          any("A maximum of 4 units of lower division coursework total" in (n.get("notes") or "") for n in node))
+    node = [n for s in program("electrical-engineering-and-computer-sciences-bs")["sections"] for n in nodes(s["requirement"])
+            if n.get("catalog_rule_id") == "KitXFTJo"]
+    check("EECS: 'may not use both EECS 151LA and 151LB' is shown",
+          node and "may not use both EECS 151LA and 151LB" in node[0].get("notes", ""))
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
     test_exclusions_stay_out()
     test_excluded_courses()
     test_upper_division_only()
+    test_rule_notes_shown()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
