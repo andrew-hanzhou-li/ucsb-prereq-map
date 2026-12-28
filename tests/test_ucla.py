@@ -103,6 +103,15 @@ NOTES = [
     ("african-and-middle-eastern-studies-ba", "Capstone", "The Major", "travel-abroad program"),
     # A list of examples.
     ("asian-humanities-ba", "Asian 30, Civilization, Introduction to Religions, or Culture", "Preparation for the Major", "are examples"),
+    # Limits the plan can't count (across lists, by department, unnamed courses).
+    ("computer-science-and-engineering-bs", "Computer Science Elective", "The Major", "Computer Science 170A and Electrical and Computer Engineering 133A"),
+    ("computer-science-and-engineering-bs", "Electrical and Computer Engineering Elective", "The Major", "Computer Science 170A and Electrical and Computer Engineering 133A"),
+    ("molecular-cell-and-developmental-biology-bs", "Electives", "The Major", "138, C141, and 143"),
+    ("molecular-cell-and-developmental-biology-bs", "Electives", "The Major", "4 units of approved seminar"),
+    ("neuroscience-bs", "The Major", "The Major", "No more than eight courses may be from any one department"),
+    ("public-affairs-ba", "Upper-Division Electives", "The Major", "one honors contract course"),
+    ("spanish-ba", "Upper-Division Electives", "The Major", "up to three 4-unit Spanish 197 or 199"),
+    ("spanish-and-portuguese-ba", "Upper-Division Elective Courses", "The Major", "up to three 4-unit Portuguese 197"),
     # Courses that count only on some topics.
     ("american-literature-and-culture-ba", "American Literature English Courses", "The Major", "only when they treat American topics"),
     ("american-literature-and-culture-ba", "Seminar", "The Major", "M191D and M191E count only when they treat American topics"),
@@ -112,6 +121,11 @@ NOTES = [
 # courses), some of its courses.
 LIMITS = [
     ("theater-ba", "Additional Electives", "The Major", {"most": 8, "units": True}, ["FILM TV 101A", "FILM TV 199"]),
+    ("applied-linguistics-ba", "Upper-Division Linguistics Electives", "The Major", {"most": 1}, ["LING 197", "LING 198A", "LING 199"]),
+    ("spanish-ba", "Upper-Division Electives", "The Major", {"most": 3}, ["SPAN 197", "SPAN 199"]),
+    ("spanish-and-portuguese-ba", "Upper-Division Elective Courses", "The Major", {"most": 3}, ["PORTGSE 197", "SPAN 199"]),
+    # (The limit the list had already stays beside the new one.)
+    ("spanish-and-portuguese-ba", "Upper-Division Elective Courses", "The Major", {"least": 2}, ["SPAN 100A"]),
 ]
 
 

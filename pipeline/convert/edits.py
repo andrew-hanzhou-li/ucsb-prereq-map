@@ -264,6 +264,10 @@ def with_edit(result, section, edit, catalog):
     for key in ("limits", "min_units"):
         if key in edit:
             node[key] = edit[key]
+    if edit.get("add_limits"):
+        # (A limit beside the ones the list has: "up to three Spanish 197 or 199
+        # courses" beside "two of which must be in Spanish".)
+        node["limits"] = node.get("limits", []) + edit["add_limits"]
     for key in ("optional", "may_share", "open"):
         if edit.get(key):
             node[key] = True
