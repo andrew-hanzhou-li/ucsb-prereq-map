@@ -521,6 +521,10 @@ CORRECTED_RULES = [
     ("astronomy-and-planetary-science-minor", "TvcYZzyF", "units 10 (most 5 units)"),
     ("biopsychology-bs", "lF1lsTE1", "choose 6 (most 3)"),
     ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
+    ("biochemistry-bs", "euAfQhUG", "units 5 (most 1)"),
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "units 10 (least 1)"),
+    # A course and its online version, printed as both required.
+    ("geography-ba", "C8n4xQp8", "all: course, course, course, choose 1"),
 ]
 
 # Courses a program's notes say don't count.
@@ -545,6 +549,10 @@ RULED_OUT = {
     "history-minor": ["HIST 174Q", "HIST 196SJ"],
     "economics-ba": ["ECON 199RA"],
     "economics-and-accounting-ba": ["ECON 199RA"],
+    "comparative-literature-ba-interdisciplinary-emphasis": ["C LIT 193"],
+    "comparative-literature-minor": ["C LIT 193"],
+    "sociocultural-linguistics-minor": ["LING 191", "LING 192"],
+    "chicana-and-chicano-studies-ba": ["CH ST 197HA", "CH ST 197HB", "CH ST 197HC"],
 }
 
 # Courses that a list lacked though its words allow them: program, rule, one of them.
@@ -561,6 +569,66 @@ ADDED = [
     ("english-minor", "iEZDHqdS", "ENGL 10"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "GREEK 110"),
     ("classics-ba-ancient-greek-and-roman-philosophy-emphasis", "X5Q98aqu", "LATIN 102"),
+    # Courses newer than the catalog's copy of a list, which its rule takes.
+    ("anthropology-ba", "oQQ8ule5", "ANTH 104AH"),
+    ("anthropology-ba-biological-emphasis", "Ez7xsLEM", "ANTH 119R"),
+    ("professional-writing-minor", "JJAScDXO", "WRIT 105AI"),
+    ("professional-writing-minor", "JJAScDXO", "WRIT 105DS"),
+    ("russian-and-east-european-studies-ba", "vEiorVS6", "SLAV 175C"),
+    ("russian-minor", "vOgB7jKR", "SLAV 183"),
+    ("english-minor", "MtP8TVH7", "ENGL 134RN"),
+    ("history-ba", "VmGABvol", "HIST 110R"),
+    # "Any upper division History course with the letter R": the catalog's list stops at 189.
+    ("history-ba", "VmGABvol", "HIST 192R"),
+    ("history-of-policy-law-and-governance-ba", "MSDw4ixb", "HIST 192R"),
+    # Topics series a note names ("- 171AA-ZZ", "PORT 128AA-ZZ", "MUS A34 through A70AA-ZZ").
+    ("asian-american-studies-minor", "yBCvO2kB", "AS AM 171BB"),
+    ("asian-american-studies-minor", "x9wje3Hj", "AS AM 170"),
+    ("global-studies-ba", "kciAVKUT", "PORT 128"),
+    ("music-studies-ba", "ddOw0CsX", "MUS A 34"),
+    ("music-studies-ba", "ddOw0CsX", "MUS A 70T"),
+    # Courses a list's own words name ("FEMST 70 also qualifies").
+    ("chicana-and-chicano-studies-ba", "q3R6VCaX", "WRIT 109CS"),
+    ("feminist-studies-ba", "a9g6fXx6", "FEMST 70"),
+    ("feminist-studies-minor", "MUjrEsue", "FEMST 70"),
+    ("feminist-studies-minor", "tHX5B1wn", "FEMST 147Q"),
+    ("music-bm-composition-emphasis", "FxEpGZfE", "MUS 109LD"),
+    ("music-bm-composition-emphasis", "wrbr3xHg", "MUS 4C"),
+    ("spanish-minor", "zJPE5ZNN", "SPAN 133E"),
+    ("theater-minor", "eWwPT1an", "THTR 180G"),
+    ("political-science-ba", "q5Eh7buk", "POL S 158"),
+    ("political-science-ba", "q5Eh7buk", "POL SW 157"),
+    ("portuguese-ba", "TAegytII", "SPAN 149E"),
+    # "From C above, or the following" and "from Area B above or from the additional list".
+    ("biochemistry-bs", "euAfQhUG", "CHEM 141"),
+    ("feminist-studies-ba", "aPb1X3VS", "FEMST 120"),
+    # Electives from other departments that the words name.
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "MATH 104A"),
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "ECE 130A"),
+    ("physics-ba", "v5sqvmOd", "ME 151A"),
+    ("physics-ba", "v5sqvmOd", "GEOG 115A"),
+    # A course the catalog names only by an internal ID it can't resolve.
+    ("theater-ba", "nl0gr3jW", "THTR 135"),
+    ("theater-production-and-design-minor", "GRNIbT09", "THTR 135"),
+    # "Or any courses from area B ... not used in that area".
+    ("language-culture-and-society-ba", "xvkTDAHb", "LING 129"),
+]
+
+# Rules the plan can't check, told in the list's notes (program, rule, words).
+NOTED = [
+    ("zoology-bs", "imKmcNlk", "EARTH 121 and MCDB 101A count toward the 48 units only when they fill area A"),
+    ("latin-american-iberian-studies-minor", "w8b2bDI5", "LAIS 100 and 100S count toward the 20 units only as your list A course"),
+]
+
+# "At least 14 courses and at least 56 units": the units too (program, rule, units).
+MIN_UNITS = [
+    ("computer-science-bs", "uTi3hqSv", 56),
+]
+
+# "At least 6 of the following" ensembles, where a list of six means six quarters,
+# not every ensemble once: a count larger than the list (program, rule, count).
+REPEATED = [
+    ("music-bm-percussion-emphasis", "sgDyhyek", 6),
 ]
 
 # Two concentrations or plans, of which a student takes one.
@@ -643,6 +711,25 @@ def test_ucsb_corrections():
         check("%s: courses its notes rule out are in no list" % program, not listed & set(courses), listed & set(courses))
     for program, rule_id, course_code in ADDED:
         check("%s: %s has %s" % (program, rule_id, course_code), course_code in codes(rule(program, rule_id)))
+    # Classics, Greek and Roman Culture: Greek and Latin courses are among the three Classics courses.
+    node = rule("classics-ba-greek-and-roman-culture-emphasis", "CHEMwjGV")
+    least = [limit for limit in node.get("limits", []) if limit.get("least") == 3]
+    check("classics-ba-greek-and-roman-culture-emphasis: GREEK and LATIN count toward the three Classics courses",
+          least and {"GREEK", "LATIN", "CLASS"} <= {code.rsplit(" ", 1)[0] for code in least[0]["codes"]}, least)
+    # Dance B.A.: DANCE 173 and 174 are area C courses only, so the 36 units count at most C's 10 of them.
+    total = [node for node in nodes(rule("dance-ba", "n7Sh55fB")) if node.get("may_share")]
+    check("dance-ba: the 36 units count at most 10 units of DANCE 173 and 174",
+          total and {"most": 10, "units": True, "codes": ["DANCE 173", "DANCE 174"]} in total[0].get("limits", []), total and total[0].get("limits"))
+    for program, rule_id, words in NOTED:
+        check("%s: %s tells the student '%s'" % (program, rule_id, words), words in (rule(program, rule_id).get("notes") or ""))
+    for program, rule_id, units in MIN_UNITS:
+        node = rule(program, rule_id)
+        check("%s: %s asks for at least %d units" % (program, rule_id, units), node.get("min_units") == units, node.get("min_units"))
+    for program, rule_id, count in REPEATED:
+        node = rule(program, rule_id)
+        listed = [item for item in node.get("items", []) if item.get("code")]
+        check("%s: %s is %d quarters of %d courses, which may be taken again" % (program, rule_id, count, len(listed)),
+              node["type"] == "choose" and node.get("count") == count and 0 < len(listed) < count, (node["type"], node.get("count"), len(listed)))
     for program, name in ONE_OF_SECTIONS:
         ways = [section["requirement"] for section in read(program) if section["name"] == name]
         check("%s: one of two ways through" % program,
@@ -687,6 +774,27 @@ def test_ucsb_corrections():
             # A course that fills another section would count in both.
             elsewhere = set().union(*[codes(other) for other in tops if other is not top]) & codes(node)
             check("%s: no course of the %d units also fills another section" % (program, total), not elsewhere, sorted(elsewhere)[:8])
+
+
+def test_ucsb_lists_once():
+    """No list of a UCSB program names one course twice. (The catalog names some
+    twice: by code and by an internal ID for it, PHIL 125 in Philosophy.)"""
+    import glob
+    def lists(node):
+        yield node
+        for item in node.get("items", []):
+            yield from lists(item)
+    twice = []
+    for path in sorted(glob.glob(os.path.join("data", "majors", "*.json"))):
+        if path.endswith("index.json"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            program = json.load(f)
+        for section in program["sections"]:
+            for node in lists(section["requirement"]):
+                listed = [item["code"] for item in node.get("items", []) if item["type"] == "course" and item.get("code")]
+                twice += ["%s: %s" % (os.path.basename(path), code) for code in sorted(set(listed)) if listed.count(code) > 1]
+    check("UCSB: no list names a course twice", not twice, twice[:10])
 
 
 def test_other_codes():
@@ -820,6 +928,7 @@ if __name__ == "__main__":
     test_condition_text(os.path.join("data", "prereqs.json"))
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
     test_ucsb_corrections()
+    test_ucsb_lists_once()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()

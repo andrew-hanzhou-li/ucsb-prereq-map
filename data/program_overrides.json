@@ -333,6 +333,12 @@
    }
   },
   "BAPOLS": {
+   "add": {
+    "q5Eh7buk": {
+     "courses": ["POL SW 157", "POL S 158"],
+     "why": "American Politics' note: \"Also includes POL S W 157 and POL S 158.\" Neither is in the current course list; a student who took one gets it counted (POL S 158 also among the electives)."
+    }
+   },
    "change": {
     "D3Anbiq6": {
      "node": {
@@ -356,7 +362,7 @@
             "label": "More electives",
             "type": "units",
             "units": 28,
-            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121", "POL SW 157"],
             "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
            },
            {
@@ -364,7 +370,7 @@
             "may_share": true,
             "type": "units",
             "units": 40,
-            "items": [{"numbered": "POL S 100-199"}, "POL SW 121"],
+            "items": [{"numbered": "POL S 100-199"}, "POL SW 121", "POL SW 157"],
             "limits": [{"most": 4, "units": true, "codes": ["POL S 192"]}]
            }
           ]
@@ -381,9 +387,10 @@
    "change": {
     "uTi3hqSv": {
      "node": {
+      "min_units": 56,
       "limits": [{"least": 7, "codes": [{"numbered": "CMPSC 100-199"}]}, {"most": 1, "codes": ["CMPSC 192", "CMPSC 196"]}]
      },
-     "why": "\"14 courses selected from the following list (at least 7 courses must be CMPSC courses)\" and \"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 14 courses."
+     "why": "\"14 courses selected from the following list (at least 7 courses must be CMPSC courses)\" and \"Four units maximum from CMPSC 192 and 196 combined\": four units are one of the 14 courses. \"Complete at least 14 courses and at least 56 units of the following\": the 56 units are asked for too (min_units), so 14 courses of fewer units don't finish the list."
     }
    }
   },
@@ -1035,6 +1042,12 @@
    }
   },
   "BAHIST": {
+   "add": {
+    "VmGABvol": {
+     "courses": ["HIST 192R"],
+     "why": "\"One Undergraduate Research Seminar (any upper division History course with the letter R after its course number)\". The catalog's list stops at 189 and leaves out HIST 192R, Undergraduate Research Seminar in Public History."
+    }
+   },
    "exclude": {
     "courses": [
      "HIST 174Q",
@@ -1098,6 +1111,10 @@
   },
   "BAGEOG": {
    "change": {
+    "C8n4xQp8": {
+     "node": {"items": ["GEOG 3", "GEOG 4", "GEOG 5", {"type": "choose", "count": 1, "items": ["GEOG 12", "GEOG W 12"]}]},
+     "why": "The catalog prints \"GEOG 12 AND GEOG W 12\", but GEOG W 12 is the online version of GEOG 12 (one title, units and description), and the plan counts one course once, so both could never be met. The Geographic Information Science emphasis has \"GEOG 12 or GEOG W 12\" in the same place."
+    },
     "GXMXK5AH": {
      "node": {"type": "units", "units": 4, "items": [{"courses_of": ["uriPb6YE", "pKgGOSFm"]}]},
      "why": "\"4 additional units from either A1 or A2 above\". The catalog has these words and no course list, so nothing was counted."
@@ -1223,6 +1240,7 @@
        {"rule": "HniHiPv5"}
       ]
      },
+     "note": "LAIS 100 and 100S count toward the 20 units only as your list A course: they are in none of the three areas (the plan also counts one taken beside another list A course).",
      "why": "\"16 UD units with at least one course in each of the following\" three areas. The catalog stores one area, and Area A as every course on its list. A course can be on list A and on an area's list, and it counts once, so the units are asked for over all four lists: 20, the minor's \"20 UD units are required\"."
     }
    }
@@ -1252,6 +1270,12 @@
    }
   },
   "BAGLOBL": {
+   "add": {
+    "kciAVKUT": {
+     "courses": ["PORT 128"],
+     "why": "Latin America's note: \"- PORT 115AA-ZZ / - PORT 128AA-ZZ\". The current course of the PORT 128 series is PORT 128 itself (Luso-Brazilian Cinema), which has no letters, so the note's series wasn't added."
+    }
+   },
    "change": {
     "vHBI6lCy": {
      "node": {
@@ -1513,7 +1537,7 @@
             "EEMB 102H", "EEMB 111H", "EEMB 120AL", "EEMB 120BL", {"numbered": "EEMB 125"}, "EEMB 137L",
             "EEMB 142AL", "EEMB 142B", "EEMB 142BL", "EEMB 142C", "EEMB 142CL", {"numbered": "EEMB 155-157"},
             {"numbered": "EEMB 165-167"}, {"numbered": "EEMB 170"}, "EEMB 179H", {"numbered": "EEMB 185-199"}, "EEMB W 146",
-            {"courses_of": ["enXL9yjC"]}
+            "EEMB 132", "EEMB 158L", {"courses_of": ["enXL9yjC"]}
           ],
           "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
          },
@@ -1541,7 +1565,7 @@
           "limits": [
            {"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]},
            {"least": 32, "units": true, "codes": [
-            {"numbered": "EEMB 100-131"}, {"numbered": "EEMB 133-157"}, "EEMB 158", {"numbered": "EEMB 159-199"}, "EEMB W 146",
+            {"numbered": "EEMB 100-199"}, "EEMB W 146",
             "ENV S 111", "ENV S 119", "ENV S 128", "ENV S 133", "ENV S 152", "ENV S 171", "EARTH 111", "EARTH 111L", "EARTH 141", "EARTH 148"
            ]}
           ]
@@ -1600,7 +1624,8 @@
             {"numbered": "EEMB 165-167"}, {"numbered": "EEMB 170"}, "EEMB 179H", {"numbered": "EEMB 185-199"}, "EEMB W 146",
             "MCDB 101AH", "MCDB 101B", "MCDB 101BH", "MCDB 101L", {"numbered": "MCDB 103-161"}, {"numbered": "MCDB 187-192"},
             "MCDB 194", "MCDB 194BG", "MCDB 194CE", "MCDB 194CM", "MCDB 194DV", "MCDB 194JS", "MCDB 194M", "MCDB 194NC",
-            "MCDB 194RF", "MCDB 194SK", "MCDB 194SM", "MCDB 194ZM", {"numbered": "MCDB 197-199"}, "MCDB W 108A", "MCDB W 111", "MCDB W 138"
+            "MCDB 194RF", "MCDB 194SK", "MCDB 194SM", "MCDB 194ZM", {"numbered": "MCDB 197-199"}, "MCDB W 108A", "MCDB W 111", "MCDB W 138",
+            "EEMB 132", "EEMB 158L", "MCDB 173", "MCDB 194JV"
           ],
           "limits": [{"most": 8, "units": true, "codes": [{"numbered": "EEMB 185-199"}]}]
          },
@@ -1766,7 +1791,7 @@
        }
       ]
      },
-     "note": "The catalog: electives to bring the total to 48 units. 3 units of electives are always enough, and the second list counts all your upper-division courses together.",
+     "note": "The catalog: electives to bring the total to 48 units. 3 units of electives are always enough, and the second list counts all your upper-division courses together. EARTH 121 and MCDB 101A count toward the 48 units only when they fill area A (the plan counts them also when you take EEMB 131 or EEMB 129 for it).",
      "why": "\"Additional UD courses offered in EEMB, or from Areas C and D above, or from any of the following to bring the total UD units in the major to 48\". The catalog stores one course. \"no more than 8 units of the following courses combined will apply: EEMB 185-199\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 3 units of electives, the most anyone needs, or 48 units over all the upper-division lists. The other departments' courses of Areas C and D and of the note (\"ANTH 121 ... MCDB 170\") are added, in a group of their own."
     }
    }
@@ -2153,6 +2178,12 @@
    }
   },
   "BAHISPL": {
+   "add": {
+    "MSDw4ixb": {
+     "courses": ["HIST 192R"],
+     "why": "\"One History Undergraduate Research Seminar (R course ...)\". The catalog's list stops at 189 and leaves out HIST 192R, Undergraduate Research Seminar in Public History."
+    }
+   },
    "change": {
     "bwONV6Bt": {
      "node": {
@@ -2228,7 +2259,8 @@
              "THTR 183",
              "THTR 184"
             ]
-           }
+           },
+           {"most": 10, "units": true, "codes": ["DANCE 173", "DANCE 174"]}
           ]
          }
         ]
@@ -2236,7 +2268,7 @@
       ]
      },
      "note": "The catalog: electives to bring the total to 36 units. 6 units of electives are always enough, and the second list counts all your upper-division courses together.",
-     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 6 units of electives, the most anyone needs, or 36 units over all the upper-division lists. These Theater courses count only for area F (one course), so at most 4 units of them are in the 36."
+     "why": "\"UD elective units selected from the following to bring the total UD units to a minimum of 36\". The catalog marks the whole list \"complete all\". How many units that leaves depends on the units of the student's other courses, so there are two ways: 6 units of electives, the most anyone needs, or 36 units over all the upper-division lists. These Theater courses count only for area F (one course), so at most 4 units of them are in the 36. DANCE 173 and 174 are only area C courses (10 units), not electives, so the 36 units count at most 10 units of them."
     }
    }
   },
@@ -2533,7 +2565,7 @@
       "count": 5,
       "items": [{"courses_of": ["CHEMwjGV"]}, {"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}],
       "limits": [
-       {"least": 3, "codes": [{"numbered": "CLASS 100-199"}]},
+       {"least": 3, "codes": [{"numbered": "CLASS 100-199"}, {"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}]},
        {"most": 3, "codes": [{"numbered": "GREEK 100-199"}, {"numbered": "LATIN 100-199"}]},
        {"most": 4, "codes": [{"courses_of": ["zx7ftBPQ"]}]},
        {"most": 4, "codes": [{"courses_of": ["YwDCQbQ4"]}]},
@@ -2541,7 +2573,7 @@
        {"most": 4, "codes": [{"courses_of": ["s5TpGcnv"]}]}
       ]
      },
-     "why": "\"Five courses in at least two areas, of which at least three courses must be Classics courses\" and \"Up to 3 upper-division courses in Latin or Greek may be applied\". The catalog asks for 8 of the 4 areas, which nobody can finish. At most four from one area leaves one for a second."
+     "why": "\"Five courses in at least two areas, of which at least three courses must be Classics courses\" and \"Up to 3 upper-division courses in Latin or Greek may be applied\". The catalog asks for 8 of the 4 areas, which nobody can finish. At most four from one area leaves one for a second. Greek and Latin courses are Classics courses (the department teaches them): if only CLASS courses counted toward the three, no more than two Greek or Latin courses could ever be applied."
     }
    }
   },
@@ -2556,6 +2588,10 @@
   },
   "BALC&S": {
    "change": {
+    "xvkTDAHb": {
+     "node": {"items": [{"items_of": "xvkTDAHb"}, {"courses_of": ["kAIfq7UP"]}]},
+     "why": "C's words: \"Or any courses from area B, sociocultural core, not used in that area\". The catalog stores only C's own list. A course counts in one area only, so an area B course counts here only when B has its three without it."
+    },
     "Rr4fmkub": {
      "node": {"type": "choose", "count": 2, "items": [{"courses_of": ["hJDZgPpN", "CQ1MtgiX"]}], "limits": [{"most": 1, "codes": ["LING 191", "LING 192"]}]},
      "note": "Any two courses: upper-division linguistics courses not used in the areas above, or courses of other departments in this list.",
@@ -2586,6 +2622,10 @@
   },
   "BATHTR": {
    "change": {
+    "nl0gr3jW": {
+     "node": {"items": ["THTR 122", "THTR 123", "THTR 124", "THTR 125", "THTR 119", "THTR 127", "THTR 129", "THTR 130", "THTR 131A", "THTR 132", "THTR 133A", "THTR 133B", "THTR 134", "THTR 134P", "THTR 135", "THTR 152A", "THTR 153P", "THTR 190", "THTR 194D", "THTR 195P", "THTR 199"]},
+     "why": "The catalog stores one course of this list by an internal ID (bnBVM7PRAghvH4Mu0rsh) that its course list doesn't have. The words list \"... 134, 134P, 135, 152A ...\", and the ID stands between THTR 134P and 152A, so it is THTR 135."
+    },
     "fpQqhfUm": {
      "node": {"items": [{"items_of": "fpQqhfUm"}, "THTR 183", "THTR 184"]},
      "why": "The nine courses of area C are lettered THTR 183 and 184 courses that the catalog no longer offers. The current catalog has them as THTR 183 (Asian Theater and Performance) and THTR 184 (African and Caribbean Performance)."
@@ -2598,6 +2638,10 @@
   },
   "BAMUSST": {
    "change": {
+    "ddOw0CsX": {
+     "node": {"items": [{"items_of": "ddOw0CsX"}, {"numbered": "MUS A 34-70"}]},
+     "why": "The list's note: \"- MUS A34 through A70AA-ZZ\": the lower-division ensembles count among the three courses too (the catalog's list is called \"Music 8, 20-33, 88, A34 through A70AA-ZZ\"). The catalog stores only the MUS courses."
+    },
     "tATFPTjs": {
      "node": {"type": "choose", "count": 1, "items": [{"label": "Electives", "type": "units", "units": 25, "items": [{"items_of": "tATFPTjs"}]}, {"label": "Or 38 upper-division units in all, counting the courses of every area", "may_share": true, "type": "units", "units": 38, "items": [{"courses_of": ["NJlyJCja", "RMZUl7RR", "z09icOTU", "oYkdthqT", "tATFPTjs"]}]}]},
      "note": "The catalog: electives to bring the total to 38 units. 25 units of electives are always enough, and the second list counts all your upper-division music courses together.",
@@ -2633,6 +2677,16 @@
    }
   },
   "BMMUSICCOMPOSTN": {
+   "add": {
+    "wrbr3xHg": {
+     "courses": ["MUS 4C"],
+     "why": "The catalog lists MUS 4A, 4B, 4D, 4D, 4E, 4F: 4D twice and no 4C. The Music 4 series \"must be taken consecutively\" (its course entries), and the other B.M. emphases ask for 4A-4F, so the second 4D is read as 4C."
+    },
+    "FxEpGZfE": {
+     "courses": ["MUS 109LD"],
+     "why": "C's words: \"Also required: MUS 109LD.\" It is not in the current course list, so the plan holds its place."
+    }
+   },
    "change": {
     "s9pwHL1o": {
      "node": {"type": "units", "units": 12},
@@ -2702,6 +2756,16 @@
    }
   },
   "BACHAST": {
+   "exclude": {
+    "courses": ["CH ST 197HA", "CH ST 197HB", "CH ST 197HC"],
+    "why": "VI: \"Upper-division Chicana/o Studies courses (excluding 197HA-HB-HC)\". No other list has them (V takes them only by petition, which the plan cannot show)."
+   },
+   "add": {
+    "q3R6VCaX": {
+     "courses": ["WRIT 109CS"],
+     "why": "VI's note: \"Writing 109CS can be counted as an elective but is optional and not mandatory.\""
+    }
+   },
    "change": {
     "Q6Mt0MR4": {
      "node": {"type": "units", "units": 8, "items": [{"courses_of": ["Q6Mt0MR4"]}]},
@@ -2718,6 +2782,128 @@
     "h6uKiRO5": {
      "node": {"type": "choose", "count": 1},
      "why": "\"Physics Course Options\". The catalog stores PHYS 6A-C with laboratories and one of the other two series as both required. The three other Earth Science emphases ask for one series."
+    }
+   }
+  },
+  "BMMUSICPERCUSSN": {
+   "change": {
+    "sgDyhyek": {
+     "node": {"type": "choose", "count": 6, "items": ["MUS A 149", "MUS A 140", "MUS A 143", "MUS A 144", "MUS A 145"]},
+     "note": "Six quarters of these ensembles; an ensemble may be taken again. MUS A 146 is no longer in the course list.",
+     "why": "\"Complete at least 6 of the following: MUS A 140, 143, 144, 145, 146, 149\". The catalog stores 6 of exactly six courses, so every ensemble was asked for, also MUS A 146, which is no longer taught. Area D beside it (6 of MUS A 134 and A 142) shows that 6 means quarters, with repeats. The Percussion Ensemble comes first, so Auto-fill takes it again."
+    }
+   }
+  },
+  "ScOPB2IWbUnIRzvRleMq": {
+   "add": {
+    "x9wje3Hj": {
+     "courses": ["AS AM 170"],
+     "why": "Area B's note: \"- 170AA-ZZ\", the Asian American Studies topics series in arts and humanities. Its current course is AS AM 170."
+    },
+    "yBCvO2kB": {
+     "courses": ["AS AM 171", "AS AM 171AA", "AS AM 171BB"],
+     "why": "Area A's note: \"- 171AA-ZZ\", the Asian American Studies topics series in social science and history. These are its current courses: AS AM 171 and the lettered 171AA and 171BB."
+    }
+   }
+  },
+  "BAFEMST": {
+   "change": {
+    "aPb1X3VS": {
+     "node": {"items": [{"items_of": "aPb1X3VS"}, {"courses_of": ["Irgjwvbm"]}]},
+     "note": "Area B is read as the Feminist Studies Electives above (the upper-division list); ask the department if unsure.",
+     "why": "\"Four more courses from Area B above or from the additional list below\". The catalog stores only the additional list. The upper-division part lists the Tool Kit Series and then the Feminist Studies Electives, so Area B is read as the latter: four upper-division courses can't come from the lower-division Area B of the preparation."
+    }
+   },
+   "add": {
+    "a9g6fXx6": {
+     "courses": ["FEMST 70"],
+     "why": "Area C's note: \"FEMST 70 also qualifies.\""
+    }
+   }
+  },
+  "EK5TKmYnukwvbarMYnkv": {
+   "add": {
+    "tHX5B1wn": {
+     "courses": ["FEMST 117C", "FEMST 124A", "FEMST 147Q", "FEMST 163A"],
+     "why": "C's note: \"Also include Feminist Studies 117C, 124A, 147Q, 163A.\" None is in the current course list; a student who took one gets it counted."
+    },
+    "MUjrEsue": {
+     "courses": ["FEMST 70"],
+     "why": "Area C's note: \"FEMST 70 also acceptable.\""
+    }
+   }
+  },
+  "c6N2E3aQxD7OvvrKFdED": {
+   "add": {
+    "zJPE5ZNN": {
+     "courses": ["SPAN 133E"],
+     "why": "C's note: \"Courses taught in English: Spanish 126E, 132E, 133E, 142A, 149E, 153E, 181E\". The list has the others but not SPAN 133E, a current course."
+    }
+   }
+  },
+  "pfWK2EPxmqo8cGj7TKMc": {
+   "add": {
+    "eWwPT1an": {
+     "courses": ["THTR 180G"],
+     "why": "C's note: \"- Theater 180G\": one more course of area C."
+    }
+   }
+  },
+  "BAPORT": {
+   "add": {
+    "TAegytII": {
+     "courses": ["SPAN 120A", "SPAN 120B", "SPAN 149E"],
+     "why": "E.2's note lists the courses taught in English: SPAN 120A, 120B, 126E, 149E, 153E, 181, 183AA-ZZ. The list has the others; these three, no longer in the course list, are added so a student who took one gets it counted."
+    }
+   }
+  },
+  "BACLITINTERDIS": {
+   "exclude": {
+    "courses": ["C LIT 193"],
+    "why": "\"Comparative Literature 193 cannot be applied to the major.\""
+   }
+  },
+  "G6p9MJv0pDXsRUZXe8vw": {
+   "exclude": {
+    "courses": ["C LIT 193"],
+    "why": "\"Note: Comparative Literature 193 is not applicable to the minor.\""
+   }
+  },
+  "NLTsDYuNyLY7au8k23hy": {
+   "exclude": {
+    "courses": ["LING 191", "LING 192"],
+    "why": "B: \"Two additional upper-division courses in Linguistics (excluding 191 and 192)\". No other list of the minor has them."
+   }
+  },
+  "BSBCHEM": {
+   "change": {
+    "euAfQhUG": {
+     "node": {"items": [{"items_of": "euAfQhUG"}, {"courses_of": ["oSRMfgKl"]}], "limits": [{"most": 1, "codes": ["CHEM 110", "CHEM 123"]}]},
+     "why": "D: \"Five additional units from C above, or the following, with no more than one course from Chemistry 110 and 123\". The catalog stores only the following list, without C's courses or the limit."
+    }
+   }
+  },
+  "BSEARTHGEOPHYS": {
+   "change": {
+    "v60p7TDq": {
+     "node": {"items": [{"items_of": "v60p7TDq"}, {"numbered": "MATH 100-199"}, {"numbered": "PHYS 100-199"}, {"numbered": "BIOE 100-199"}, {"numbered": "CH E 100-199"}, {"numbered": "ECE 100-199"}, {"numbered": "ENGR 100-199"}, {"numbered": "MATRL 100-199"}, {"numbered": "ME 100-199"}], "limits": [{"least": 1, "codes": [{"numbered": "MATH 100-199"}, {"numbered": "PHYS 100-199"}, {"numbered": "BIOE 100-199"}, {"numbered": "CH E 100-199"}, {"numbered": "ECE 100-199"}, {"numbered": "ENGR 100-199"}, {"numbered": "MATRL 100-199"}, {"numbered": "ME 100-199"}]}]},
+     "why": "C: \"Additional upper-division courses in Earth Science, Math, Physics, or Engineering to bring the total units in the major to 48, with at least one course outside of the Earth Science department.\" The catalog stores only the Earth Science list. Engineering is read as the College of Engineering departments named for it (Bioengineering, Chemical, Electrical and Computer, Mechanical Engineering, Materials, and ENGR)."
+    }
+   }
+  },
+  "BAPHYS": {
+   "change": {
+    "v5sqvmOd": {
+     "node": {"items": [{"items_of": "v5sqvmOd"}, {"numbered": "BIOE 100-199"}, {"numbered": "CH E 100-199"}, {"numbered": "ECE 100-199"}, {"numbered": "ENGR 100-199"}, {"numbered": "MATRL 100-199"}, {"numbered": "ME 100-199"}, {"numbered": "GEOG 100-199"}]},
+     "why": "C: \"10 units of UD Chemistry, EEMB, Engineering, Geography, Earth Science, Mathematics, MCDB, and Physics electives chosen in consultation with a faculty advisor.\" The catalog stores the other departments' lists but none for Engineering or Geography. Engineering is read as the College of Engineering departments named for it (Bioengineering, Chemical, Electrical and Computer, Mechanical Engineering, Materials, and ENGR)."
+    }
+   }
+  },
+  "6fk4UKjpKspAWZO8zMdq": {
+   "change": {
+    "GRNIbT09": {
+     "node": {"items": ["THTR 119", "THTR 127", "THTR 129", "THTR 130", "THTR 131A", "THTR 132", "THTR 133A", "THTR 133B", "THTR 134", "THTR 134P", "THTR 135", "THTR 152A", "THTR 153P", "THTR 190", "THTR 194D", "THTR 195P", "THTR 199"]},
+     "why": "The catalog stores one course of this list by an internal ID (bnBVM7PRAghvH4Mu0rsh) that its course list doesn't have. It stands between THTR 134P and 152A, as THTR 135 does in the Theater B.A.'s words for the same list, so it is THTR 135."
     }
    }
   }

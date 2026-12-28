@@ -36,7 +36,8 @@
         "status": "active"
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
          {
           "type": "course",
@@ -881,11 +882,6 @@
        },
        {
         "type": "course",
-        "code": "GEOG 192",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "GEOG 194",
         "status": "active"
        }
@@ -1282,6 +1278,7 @@
   }
  ],
  "overrides_applied": [
+  "The catalog prints \"GEOG 12 AND GEOG W 12\", but GEOG W 12 is the online version of GEOG 12 (one title, units and description), and the plan counts one course once, so both could never be met. The Geographic Information Science emphasis has \"GEOG 12 or GEOG W 12\" in the same place.",
   "\"4 additional units from either A1 or A2 above\". The catalog has these words and no course list, so nothing was counted.",
   "\"12 Additional units from areas A-C to bring total UD units to 40\". The catalog has these words and no course list, so nothing was counted."
  ],
