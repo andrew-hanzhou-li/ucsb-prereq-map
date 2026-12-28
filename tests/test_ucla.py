@@ -83,8 +83,38 @@ def test_allowed_courses():
           "advising office" in group("cognitive-science-bs", "Upper-Division Electives").get("notes", ""))
 
 
+# Rules the site can't count, shown to students in a group's notes: program,
+# group, the section it is in (or None), words the note must have.
+NOTES = [
+    ("ethnomusicology-ba", "Performance Ensembles", "The Major", "outside the Ethnomusicology Department"),
+    ("ethnomusicology-ba", "Ensembles: World Music Performance Organizations, Private Instruction in Music, and World Music Specializations",
+     "Preparation for the Major", "outside the Ethnomusicology Department"),
+    ("linguistics-ba", "Upper-Division Electives", "The Major", "from another department"),
+    ("theater-ba", "Additional Electives", "The Major", "Film, Television, and Digital Media"),
+]
+
+# Limits inside a list: program, group, section, the limit (most N, units or
+# courses), some of its courses.
+LIMITS = [
+    ("theater-ba", "Additional Electives", "The Major", {"most": 8, "units": True}, ["FILM TV 101A", "FILM TV 199"]),
+]
+
+
+def test_notes_and_limits():
+    for program, label, section, words in NOTES:
+        node = group(program, label, section_name=section)
+        check("%s: %r shows %r" % (program, label, words), words in node.get("notes", ""), node.get("notes"))
+    for program, label, section, limit, some in LIMITS:
+        node = group(program, label, section_name=section)
+        found = [l for l in node.get("limits", []) if all(l.get(k) == v for k, v in limit.items()) and set(some) <= set(l["codes"])]
+        check("%s: %r has the limit %s on %s" % (program, label, limit, ", ".join(some)), found, node.get("limits"))
+        for l in node.get("limits", []):
+            check("%s: %r: a limit names courses of its list" % (program, label), set(l["codes"]) <= codes(node), sorted(set(l["codes"]) - codes(node))[:5])
+
+
 if __name__ == "__main__":
     test_allowed_courses()
+    test_notes_and_limits()
     print("%d checks passed, %d failed" % (passed, failed))
     if failed:
         raise SystemExit(1)
