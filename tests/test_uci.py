@@ -201,6 +201,28 @@ def test_programs():
     node = labelled(stem, "B-D. Track and electives", "Poverty track electives")
     check("civic engagement: the Poverty track still chooses four", node is not None and node["count"] == 4)
 
+    # Rules that count courses, over series rows ("CHEM 1A - CHEM 1B - CHEM 1C"): each
+    # course is one of the count, not the whole series.
+    def singly(node, codes):
+        return node is not None and all(any(i.get("code") == c for i in node["items"]) for c in codes)
+    node = labelled("chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science",
+                    "Concentration in Theoretical and Computational Chemistry and Quantum Science", "Further courses")
+    check("theoretical chemistry: PHYSICS 111A-112B count one by one",
+          singly(node, ["PHYSICS 111A", "PHYSICS 111B", "PHYSICS 112A", "PHYSICS 112B"]))
+    node = labelled("language-science-b-a", "Additional Miscellaneous", "D. Select four")
+    check("language science: CHINESE 100A-C, JAPANSE 100A-B and MUSIC 158A-C count one by one",
+          singly(node, ["CHINESE 100A", "CHINESE 100C", "JAPANSE 100B", "MUSIC 158A", "MUSIC 158C"]) and node["count"] == 4)
+    stem = "physics-b-s-concentration-in-physics-education"
+    node = next(i for s in program(stem)["sections"] if s["name"] == "Physics Education: Requirements"
+                for i in s["requirement"]["items"] if i.get("type") == "choose")
+    check("physics education: four general science courses, CHEM 1A-1C and PHYSICS 20A-20B one by one",
+          singly(node, ["CHEM 1A", "CHEM 1B", "CHEM 1C", "PHYSICS 20A", "PHYSICS 20B", "BIO SCI 93"]) and node["count"] == 4)
+    stem = "physics-b-s-concentration-in-computational-physics"
+    node = next(i for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives"
+                for i in s["requirement"]["items"] if i.get("count") == 3)
+    check("computational physics: three upper-division courses, MATH 105A, 105B and 107 one by one",
+          singly(node, ["MATH 105A", "MATH 105B", "MATH 107", "COMPSCI 166"]))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")

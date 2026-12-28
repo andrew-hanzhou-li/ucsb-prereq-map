@@ -764,7 +764,7 @@
       "CHEM H180B",
       "CHEM H180C"
      ],
-     "why": "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives. The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts.",
+     "why": "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives. The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts. List B names PHYSICS 111A, 111B, 112A and 112B one by one, and the nine are courses, so each counts by itself here (the major's elective list writes them as pairs).",
      "limits": [
       {
        "most": 1,
@@ -776,7 +776,13 @@
        ]
       }
      ],
-     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all."
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "drop": [
+      "PHYSICS 111A",
+      "PHYSICS 111B",
+      "PHYSICS 112A",
+      "PHYSICS 112B"
+     ]
     }
    ]
   },
@@ -3014,46 +3020,31 @@
        {
         "type": "choose",
         "count": 3,
-        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required.",
+        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. MATH 105LA, 105LB and 107L are 1-unit laboratories taken with MATH 105A, 105B and 107; the page doesn't say whether a laboratory alone counts as one of the three.",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 105A"
-           },
-           {
-            "type": "course",
-            "code": "MATH 105B"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105A"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 105LA"
-           },
-           {
-            "type": "course",
-            "code": "MATH 105LB"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105B"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 107"
-           },
-           {
-            "type": "course",
-            "code": "MATH 107L"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105LA"
+         },
+         {
+          "type": "course",
+          "code": "MATH 105LB"
+         },
+         {
+          "type": "course",
+          "code": "MATH 107"
+         },
+         {
+          "type": "course",
+          "code": "MATH 107L"
          },
          {
           "type": "course",
@@ -3141,7 +3132,7 @@
        }
       ]
      },
-     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division."
+     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course."
     }
    ],
    "edits": [
@@ -5445,6 +5436,58 @@
       "UNI STU 110"
      ],
      "why": "Part D: 'For students in the Poverty track, select four of the following. ... For all other students, select five elective courses ... from the following:' and the list that follows has six themes, the last 'Leadership and Public Policy'. The Poverty track and other students' lists lacked that theme."
+    }
+   ]
+  },
+  "language-science-b-a": {
+   "edits": [
+    {
+     "section": "Additional Miscellaneous",
+     "label": "D. Select four",
+     "drop": [
+      "CHINESE 100A",
+      "CHINESE 100B",
+      "CHINESE 100C",
+      "JAPANSE 100A",
+      "JAPANSE 100B",
+      "MUSIC 158A",
+      "MUSIC 158B",
+      "MUSIC 158C"
+     ],
+     "add": [
+      "CHINESE 100A",
+      "CHINESE 100B",
+      "CHINESE 100C",
+      "JAPANSE 100A",
+      "JAPANSE 100B",
+      "MUSIC 158A",
+      "MUSIC 158B",
+      "MUSIC 158C"
+     ],
+     "why": "'D. Select four additional courses ... or courses from the following': the list prints CHINESE 100A-100C, JAPANSE 100A-100B and MUSIC 158A-158C as series rows, but the rule counts courses, so each course of them is one of the four."
+    }
+   ]
+  },
+  "physics-b-s-concentration-in-physics-education": {
+   "edits": [
+    {
+     "section": "Physics Education: Requirements",
+     "item": 4,
+     "drop": [
+      "CHEM 1A",
+      "CHEM 1B",
+      "CHEM 1C",
+      "PHYSICS 20A",
+      "PHYSICS 20B"
+     ],
+     "add": [
+      "CHEM 1A",
+      "CHEM 1B",
+      "CHEM 1C",
+      "PHYSICS 20A",
+      "PHYSICS 20B"
+     ],
+     "why": "'An Education course, four general science courses, a research methods course, ...' and 'Select four courses from the following': CHEM 1A-1C and PHYSICS 20A-20B are printed as series rows, but each is a general science course of its own."
     }
    ]
   }

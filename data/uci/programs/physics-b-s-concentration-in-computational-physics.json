@@ -405,52 +405,37 @@
      {
       "type": "choose",
       "count": 3,
-      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required.",
+      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. MATH 105LA, 105LB and 107L are 1-unit laboratories taken with MATH 105A, 105B and 107; the page doesn't say whether a laboratory alone counts as one of the three.",
       "items": [
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MATH 105A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 105B",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MATH 105A",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MATH 105LA",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 105LB",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MATH 105B",
+        "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "MATH 107",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 107L",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "MATH 105LA",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 105LB",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 107",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 107L",
+        "status": "active"
        },
        {
         "type": "course",
@@ -652,7 +637,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division.",
+  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course.",
   "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course.",
   "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
  ],
