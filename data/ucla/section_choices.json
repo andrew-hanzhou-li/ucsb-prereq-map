@@ -3224,6 +3224,52 @@
      "why": "The same rule's words, which the counted 'Foreign Language' list now holds as its notes."
     }
    ]
+  },
+  "dance-ba": {
+   "edits": [
+    {
+     "section": "The Major",
+     "label": "Group 2",
+     "add_from": [
+      "Group 1"
+     ],
+     "note": "Group 2 courses are a choice, not a requirement: the other 10 of the 40 units may also be more Group 1 courses.",
+     "why": "'Complete a total of 40 units of practice courses.' 'Select 30 of the total 40 units from [Group 1].' 'Ten of the total 40 units may be selected from [Group 2]': at most 10 units from Group 2, so 40 units of Group 1 also finish it."
+    }
+   ]
+  },
+  "geophysics-bs": {
+   "replace": [
+    {
+     "section": "The Major",
+     "label": "Area Requirement",
+     "node": {
+      "type": "choose",
+      "count": 3,
+      "items": [
+       {
+        "type": "range",
+        "subject": "EPS SCI",
+        "from": 100,
+        "to": 188,
+        "except": [
+         "EPS SCI M187",
+         "EPS SCI 136A",
+         "EPS SCI 136C",
+         "EPS SCI M140",
+         "EPS SCI M171"
+        ]
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS M122"
+       }
+      ],
+      "notes": "Three additional 100-level Earth, Planetary, and Space Sciences courses are required, other than M187, 189-199. Students may opt for one of the suggested groups of courses: Applied Geophysics (111, 112, C122, 136B, 150, 152); Earth and Planetary Exploration (150, 153, 155, M156); Physics of the Earth (119, C122, 136B, 150, 152); Space Physics (136B, 155, M156, Physics M122)."
+     },
+     "why": "'Three additional 100-level Earth, Planetary, and Space Sciences courses are required from below, other than M187, 189-199. Students may opt for one of the suggested grouped courses below': the groups are suggestions, and the exclusion of M187 and 189-199 means other 100-level courses count (catalog check in triage/unclear-settled.json). The core's own courses are left out; PHYSICS M122 is in the Space Physics group."
+    }
+   ]
   }
  }
 }

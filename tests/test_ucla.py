@@ -309,6 +309,18 @@ def test_older_open_points():
     apart = group("environmental-science-bs", "At least 20 units of the minor that do not count toward the major", "Conservation Biology Minor", section_name="The Major")
     check("environmental-science-bs: the minor's 20 units apart take them too", {"EE BIOL 124A", "EE BIOL 148"} <= codes(apart))
 
+    # Dance: at most 10 of the 40 units from Group 2, so all 40 may be Group 1.
+    node = group("dance-ba", "Group 2", section_name="The Major")
+    check("dance-ba: the last 10 units may be Group 1 courses too",
+          node.get("units") == 10 and codes(group("dance-ba", "Group 1", section_name="The Major")) <= codes(node))
+    # Geophysics: the grouped courses are only suggestions.
+    node = group("geophysics-bs", "Area Requirement", section_name="The Major")
+    have = codes(node)
+    check("geophysics-bs: any 100-level EPS SCI course but M187, 189-199 and the core",
+          node.get("count") == 3 and {"EPS SCI 101", "EPS SCI 119", "EPS SCI 188", "PHYSICS M122"} <= have
+          and not have & {"EPS SCI M187", "EPS SCI 199", "EPS SCI 136A", "EPS SCI M171"} and len(node["items"]) == len(have),
+          sorted(have & {"EPS SCI M187", "EPS SCI 199", "EPS SCI 136A", "EPS SCI M171"}))
+
 
 if __name__ == "__main__":
     test_older_open_points()
