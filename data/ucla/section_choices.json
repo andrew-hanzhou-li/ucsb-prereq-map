@@ -2547,18 +2547,18 @@
     {
      "section": "The Major",
      "label": "Upper-Division Electives",
-     "count": 3,
-     "min_units": 12,
-     "why": "Three of the five electives here; the other two belong to the PSYCH 115 option (M117A-C gives credit for them).",
-     "note": "Three of the five electives are counted here; the other two are counted under Psychology 115, and Psychology M117A, M117B and M117C give credit for them."
-    },
-    {
-     "section": "The Major",
-     "label": "Two more upper-division electives",
-     "add_from": [
-      "Upper-Division Electives"
+     "add": [
+      {
+       "type": "course",
+       "code": "PSYCH M117B"
+      },
+      {
+       "type": "course",
+       "code": "PSYCH M117C"
+      }
      ],
-     "why": "The two electives that M117A-C gives credit for come from the same list."
+     "note": "Psychology M117B and M117C count as two of the five electives only for a student who completes all of M117A, M117B and M117C (they also stand for Psychology 115).",
+     "why": "'Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives. All three courses must be completed to receive cognitive science elective credit.'"
     }
    ],
    "replace": [
@@ -2569,25 +2569,12 @@
       "type": "choose",
       "count": 1,
       "label": "Psychology 115",
-      "notes": "Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives.",
+      "may_share": true,
+      "notes": "Psychology 115 may be substituted with Psychology M117A, M117B, M117C. Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives. All three courses must be completed to receive cognitive science elective credit.",
       "items": [
        {
-        "type": "all",
-        "label": "Psychology 115, and two more upper-division electives",
-        "items": [
-         {
-          "type": "course",
-          "code": "PSYCH 115"
-         },
-         {
-          "type": "choose",
-          "count": 2,
-          "min_units": 8,
-          "label": "Two more upper-division electives",
-          "items": [],
-          "notes": "With Psychology 115 you take five upper-division electives in all; with M117A, M117B and M117C, three."
-         }
-        ]
+        "type": "course",
+        "code": "PSYCH 115"
        },
        {
         "type": "all",
@@ -2609,7 +2596,7 @@
        }
       ]
      },
-     "why": "'Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives': three electives with M117A-C, five with PSYCH 115 (as in Neuroscience)."
+     "why": "'Psychology 115 may be substituted with Psychology M117A, M117B, M117C. Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division cognitive science electives. All three courses must be completed to receive cognitive science elective credit.' The series stands for Psychology 115 here (may_share: it doesn't use up M117B and M117C), and M117B and M117C are two of the five electives, so a student with the series takes three more electives and one with Psychology 115 takes five."
     }
    ]
   },

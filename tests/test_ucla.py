@@ -206,19 +206,23 @@ def test_one_of_groups():
 
 
 def test_equivalent_credit():
-    """Cognitive Science: M117A-C give credit for PSYCH 115 and two electives, so
-    PSYCH 115 brings two more electives and the M117 series doesn't."""
+    """Cognitive Science: M117A-C stand for PSYCH 115, and M117B and M117C are two
+    of the five electives, so Auto-fill plans PSYCH 115 (one course, not a series
+    with its own prerequisites) and a student with the series takes three more."""
+    slot = group("cognitive-science-bs", "Psychology 115")
+    options = slot.get("items", [])
+    check("cognitive-science-bs: PSYCH 115 or the whole M117 series, which also counts as electives",
+          slot.get("count") == 1 and slot.get("may_share") and len(options) == 2
+          and options[0].get("code") == "PSYCH 115"
+          and codes(options[1]) == {"PSYCH M117A", "PSYCH M117B", "PSYCH M117C"} and options[1]["type"] == "all"
+          and "equivalent credit for course 115 and two upper-division" in slot.get("notes", ""), slot)
     electives = group("cognitive-science-bs", "Upper-Division Electives")
-    check("cognitive-science-bs: three electives (12 units) beside either option",
-          electives.get("count") == 3 and electives.get("min_units") == 12, (electives.get("count"), electives.get("min_units")))
-    options = group("cognitive-science-bs", "Psychology 115").get("items", [])
-    first = [i for i in options if "PSYCH 115" in codes(i)]
-    more = group("cognitive-science-bs", "Two more upper-division electives")
-    check("cognitive-science-bs: PSYCH 115 comes with two more electives from the same list",
-          len(options) == 2 and first and more.get("count") == 2 and more.get("min_units") == 8
-          and codes(more) == codes(electives) and more in first[0]["items"])
-    check("cognitive-science-bs: the M117 series is an option by itself",
-          any(codes(i) == {"PSYCH M117A", "PSYCH M117B", "PSYCH M117C"} for i in options))
+    check("cognitive-science-bs: five electives (20 units), M117B and M117C among them",
+          electives.get("count") == 5 and electives.get("min_units") == 20
+          and {"PSYCH M117B", "PSYCH M117C"} <= codes(electives) and "PSYCH M117A" not in codes(electives)
+          and "all of M117A, M117B and M117C" in electives.get("notes", ""), (electives.get("count"), electives.get("min_units")))
+    check("cognitive-science-bs: no separate list of two more electives",
+          not any(n.get("label") == "Two more upper-division electives" for section in read("cognitive-science-bs") for n in nodes(section["requirement"])))
 
 
 # Courses the catalog's words rule out of a program, in no list (honors sections aside).
