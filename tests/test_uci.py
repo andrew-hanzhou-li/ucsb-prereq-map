@@ -179,6 +179,17 @@ def test_programs():
         check("%s: the PHRMSCI H199 condition is shown" % stem,
               node is not None and "PHRMSCI H199" in codes_in(node) and "at least 12 units of PHRMSCI 199" in (node.get("notes") or ""))
 
+    # Courses the page names for a list that the list lacked.
+    # Applied Physics: "PHYSICS 20" is PHYSICS 20A, 20B, 20D and 20E in the catalogue.
+    p20 = ["PHYSICS 20A", "PHYSICS 20B", "PHYSICS 20D", "PHYSICS 20E"]
+    node = next(s["requirement"] for s in program("applied-physics-b-s")["sections"] if s["name"].startswith("H."))
+    check("applied physics: section H takes PHYSICS 20A-20E, in the eight lower-division units",
+          set(p20) <= set(codes_in(node)) and "PHYSICS 20" not in codes_in(node) and
+          any(set(p20) <= set(l["codes"]) and l.get("most") == 8 for l in node.get("limits") or []))
+    # Social Ecology: "A maximum of one PSY 196 course [and one CRM/LAW C196] may be counted toward the major."
+    node = next(s["requirement"] for s in program("social-ecology-b-a")["sections"] if s["name"].startswith("B."))
+    check("social ecology: list B takes PSY 196 and CRM/LAW C196", {"PSY 196", "CRM/LAW C196"} <= set(codes_in(node)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
