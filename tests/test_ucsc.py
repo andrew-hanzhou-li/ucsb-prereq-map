@@ -334,6 +334,10 @@ def test_catalog_corrections():
         find_thesis(part["requirement"])
     needed = [i["code"] for i in thesis[0]["items"] if not i.get("optional")] if thesis else []
     check("Politics B.A.: a thesis of two quarters is enough", needed == ["POLI 195A", "POLI 195B"] and "POLI 195C" in codes_in(thesis[0]), needed)
+    # CSE 131 is in the page's table, though not in the course list: a student who took it may use it.
+    found = lists_with(built_program("robotics-engineering-b-s"), "Electives", "CSE 140")
+    got = options_of(found[0]) if found else []
+    check("Robotics Engineering B.S.: CSE 131 is an elective", "CSE 131" in got, got[-6:])
 
 
 if __name__ == "__main__":
