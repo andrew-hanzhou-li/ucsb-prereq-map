@@ -220,6 +220,13 @@ def test_programs():
                 for i in s["requirement"]["items"] if i.get("type") == "choose")
     check("physics education: four general science courses, CHEM 1A-1C and PHYSICS 20A-20B one by one",
           singly(node, ["CHEM 1A", "CHEM 1B", "CHEM 1C", "PHYSICS 20A", "PHYSICS 20B", "BIO SCI 93"]) and node["count"] == 4)
+    # "Successful completion of EDUC 143AW - EDUC 143BW and EDUC 148 will be accepted in lieu
+    # of PHYSICS 125A and PHYSICS 194 for Cal Teach students."
+    top = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Departmental Requirements")
+    options = [sorted(codes_in(o)) for i in top["items"] if i.get("type") == "choose" and "PHYSICS 125A" in codes_in(i) for o in i["items"]]
+    check("physics education: PHYSICS 125A and 194, or EDUC 143AW, 143BW and 148",
+          options == [["PHYSICS 125A", "PHYSICS 194"], ["EDUC 143AW", "EDUC 143BW", "EDUC 148"]] and
+          not any(i.get("code") in ("PHYSICS 125A", "PHYSICS 194") for i in top["items"]))
     stem = "physics-b-s-concentration-in-computational-physics"
     node = next(i for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives"
                 for i in s["requirement"]["items"] if i.get("count") == 3)
