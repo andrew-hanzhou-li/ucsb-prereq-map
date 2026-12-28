@@ -367,14 +367,14 @@ def site_graph(stem):
 
 
 def test_bisp_lab_or_elective_counted():
-    """The BISP lab-or-elective rule (BIOL-ug) is counted now: in the six
-    majors whose lab takes BISP 196, 197 or 199, only one of them earns
-    credit (data/ucsd/no_double_credit.json)."""
+    """The BISP lab-or-elective sentence (BIOL-ug) only limits how a later
+    BISP course is used; the lists' own "at most one BISP" limit counts it.
+    So no rule takes the credit of BISP 197 after BISP 196 (review/code-3.md
+    M2), and the sentence stays in the electives' notes."""
     for stem in BIOLOGY_BS:
         rules = site_graph(stem).get("one_credit", [])
-        check("one BISP 196/197/199 in %s" % stem, {"codes": ["BISP 196", "BISP 197", "BISP 199"]} in rules)
-    check("no BISP lab rule outside those majors",
-          not any("BISP 196" in r["codes"] for r in site_graph("biology-bs-bioinformatics").get("one_credit", [])))
+        check("no one-credit rule for BISP 196/197/199 in %s" % stem,
+              not any("BISP 196" in r["codes"] for r in rules))
 
 
 def test_shm_capstone_elective_counted():
@@ -435,6 +435,15 @@ def test_se_notes_read_well():
         check("SE notes read well in %s" % stem, "TE SE 199" not in notes and notes.count("restrictive conditions") == 1, notes)
 
 
+def test_biology_lab_notes_say_elective_slot():
+    """The lab notes name the thing the site has, an "elective slot"."""
+    for stem in ["ecology-behavior-and-evolution-bs", "general-biology-bs", "human-biology-bs", "microbiology-bs",
+                 "molecular-and-cell-biology-bs", "neurobiology-bs"]:
+        notes = [n.get("notes") or "" for n in program_nodes(stem)]
+        check("lab notes say elective slot in %s" % stem, any("elective slot" in t for t in notes)
+              and not any("elective place" in t or "keeps no list" in t for t in notes))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -464,5 +473,6 @@ if __name__ == "__main__":
     test_cogs_107c_or_psyc_108()
     test_ecology_electives_by_lab()
     test_se_notes_read_well()
+    test_biology_lab_notes_say_elective_slot()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
