@@ -705,6 +705,10 @@ def test_ucsb_corrections():
     least = [limit for limit in node.get("limits", []) if limit.get("least") == 3]
     check("classics-ba-greek-and-roman-culture-emphasis: GREEK and LATIN count toward the three Classics courses",
           least and {"GREEK", "LATIN", "CLASS"} <= {code.rsplit(" ", 1)[0] for code in least[0]["codes"]}, least)
+    # Dance B.A.: DANCE 173 and 174 are area C courses only, so the 36 units count at most C's 10 of them.
+    total = [node for node in nodes(rule("dance-ba", "n7Sh55fB")) if node.get("may_share")]
+    check("dance-ba: the 36 units count at most 10 units of DANCE 173 and 174",
+          total and {"most": 10, "units": True, "codes": ["DANCE 173", "DANCE 174"]} in total[0].get("limits", []), total and total[0].get("limits"))
     for program, rule_id, units in MIN_UNITS:
         node = rule(program, rule_id)
         check("%s: %s asks for at least %d units" % (program, rule_id, units), node.get("min_units") == units, node.get("min_units"))
