@@ -505,6 +505,19 @@ Three rules the audit found in many programs at once.
   - A variable-unit course marked as taken outside the plan counts its fewest units. In a list that asks for units its row says so, with a button to set them (`unitsNotSetHtml()`).
   - Left as they are, because the page prints no units or asks for one: Biotechnology's internship and Civil Engineering's career competency.
 
+## 8za. UCLA catalog corrections (2026-12-28, branch `site/ucla`)
+
+The 80 open UCLA rows of the outside audit, each read again with the catalog's words: 42 fixed, 18 shown as notes, and 20 left to the per-course unit rules (`research/ucla_unit_rules.json`). Also fixed: two rows that a catalog check opened later (Dance's Group 2 is at most 10 units; Geophysics' area groups are only suggestions), and two older points (Latin American Studies' languages, the Conservation Biology minor's field quarter). `tests/test_ucla.py` is new and runs in CI.
+- **New key of `edits`** (`pipeline/convert/edits.py`, every campus): `add_limits`, a list of limits added beside the ones the list already has. `limits` replaces them. Spanish and Portuguese needs both: "at least two in Spanish" and "at most three 197 or 199".
+- **`drop`** also takes the dropped codes out of the limits under the edited rule, and removes a limit that has no codes left.
+- **UCLA converter** (`pipeline/campuses/ucla/build_majors.py`):
+  - a rule's line becomes its notes if it says more than the bare rule (`says_more()`: over 40 characters after the first clause, without "(or ...)" asides). This changed the notes of 53 programs;
+  - an "all" that holds only one list gives that list its notes;
+  - "N units from one of the following groups" is one of the groups, each with N units (Computer Engineering);
+  - "X and Y must be taken together" makes the pair one option of each list that has both (`taken_together()`). A pair is not joined into the lists beside it;
+  - a substitution group inside a choice stays optional, so `with_substitutes()` makes the substitute an option of its course. Before, the substitute counted as one more course of the choice (Engineering Geology's three of EPS SCI 1, 51, 61, M71). This applies only to "may be substituted" sentences.
+- **Judgements:** Jewish Studies' "two 197 or 199 courses" includes HEBREW 197 and 199, because its electives take the whole Hebrew subject area. Latin American Studies counts each language sequence by its last course, and an elective slot can stand for another language.
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.
