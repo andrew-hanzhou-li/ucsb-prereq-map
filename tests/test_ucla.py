@@ -101,6 +101,8 @@ NOTES = [
     ("mechanical-engineering-bs", "Departmental Breadth Courses", "The Major", "replacement upper-division course"),
     ("european-languages-and-transcultural-studies-ba", "Language (Beginner Level)", "Preparation for the Major", "Danish, Dutch, Finnish"),
     ("african-and-middle-eastern-studies-ba", "Capstone", "The Major", "travel-abroad program"),
+    # A list of examples.
+    ("asian-humanities-ba", "Asian 30, Civilization, Introduction to Religions, or Culture", "Preparation for the Major", "are examples"),
     # Courses that count only on some topics.
     ("american-literature-and-culture-ba", "American Literature English Courses", "The Major", "only when they treat American topics"),
     ("american-literature-and-culture-ba", "Seminar", "The Major", "M191D and M191E count only when they treat American topics"),
@@ -113,7 +115,15 @@ LIMITS = [
 ]
 
 
+# Lists the department keeps (examples, or courses it approves): program, group, section.
+OPEN = [
+    ("asian-humanities-ba", "Asian 30, Civilization, Introduction to Religions, or Culture", "Preparation for the Major"),
+]
+
+
 def test_notes_and_limits():
+    for program, label, section in OPEN:
+        check("%s: %r is an open list" % (program, label), group(program, label, section_name=section).get("open") is True)
     english = [n.get("text", "") for section in read("english-ba") for n in nodes(section["requirement"]) if n["type"] == "text"]
     check("english-ba: the IGETC way to the language requirement is shown", any("IGETC" in t for t in english))
     for program, label, section, words in NOTES:
