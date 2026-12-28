@@ -329,6 +329,16 @@ def test_catalog_typo_his_123():
           "HIST 123" in rule_codes(rule) and '"HIS 123"' not in text, rule_codes(rule))
 
 
+def test_nsed_constitution_note():
+    """Natural Sciences Education minor with credential: the page's note on
+    the US Constitution requirement is shown with Stage One (text, not
+    counted)."""
+    rule = program_rule("natural-sciences-education-minor-with-teaching-credential", "Stage One")
+    texts = [i["text"] for i in rule["items"] if i["type"] == "text"]
+    check("the NSED minor shows the US Constitution note",
+          any(t.startswith("Completion of the US Constitution requirement for the California Teaching credential") for t in texts), texts)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -342,5 +352,6 @@ if __name__ == "__main__":
     test_statics_either_code()
     test_philosophy_additional_courses()
     test_catalog_typo_his_123()
+    test_nsed_constitution_note()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
