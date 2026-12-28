@@ -5182,7 +5182,7 @@ def check_plans_one_credit(page):
       return [all.filter(c => withoutCredit(c, all.filter(x => x !== c))), everyRequirementPlanned(), codes.filter(c => plan.placed[c])]; }"""
     cases = [  # (campus, program, courses to look for, those planned, why)
         ("ucr", "mathematics-b-s-applied-mathematics-physics-option", ["MATH 005C", "MATH 009C"], ["MATH 009C"], "PHYS 130A needs 009C"),
-        ("ucr", "business-administration-finance-minor", ["BUS 106", "BUS 132", "BUS 133"], ["BUS 106", "BUS 132"], "a required course"),
+        ("ucr", "business-administration-finance-minor", ["BUS 106", "BUS 132", "BUS 133"], ["BUS 133"], "it takes the place of the other two"),
         ("ucr", "actuarial-science-b-s", ["BUS 133", "BUS 106", "ECON 134"], ["BUS 133"], "a prerequisite that takes either"),
         ("ucd", "applied-chemistry-bs", ["CHE 118A", "CHE 128A"], ["CHE 128A"], "CHE 129A in the same concentration needs it"),
         ("ucd", "sustainable-agriculture-food-systems-bs", ["ARE 100A", "ECN 100A"], ["ECN 100A"], "a prerequisite of an option"),
