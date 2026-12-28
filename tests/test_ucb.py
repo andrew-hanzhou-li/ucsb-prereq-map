@@ -161,6 +161,13 @@ def test_excluded_courses():
     have = courses(labelled("nuclear-engineering-bs", "Technical Electives")[0])
     check("Nuclear Engineering: INDENG 171 isn't a technical elective", "INDENG 171" not in have and "INDENG 160" in have)
 
+    # "Any College of Engineering 100-193 course": the departments are the ones
+    # the Nuclear Engineering page lists as engineering; CHMENG is not among them
+    # (ucb/engineering-physics-bs/5).
+    have = courses(labelled("engineering-physics-bs", "Engineering")[0])
+    check("Engineering Physics: CHMENG courses aren't College of Engineering electives",
+          not [c for c in have if c.startswith("CHMENG")] and "MECENG 104" in have)
+
 
 def main():
     test_retired_courses_kept()
