@@ -192,6 +192,8 @@ def test_programs():
     # Social Ecology: "A maximum of one PSY 196 course [and one CRM/LAW C196] may be counted toward the major."
     node = next(s["requirement"] for s in program("social-ecology-b-a")["sections"] if s["name"].startswith("B."))
     check("social ecology: list B takes PSY 196 and CRM/LAW C196", {"PSY 196", "CRM/LAW C196"} <= set(codes_in(node)))
+    # "Seven additional courses (28 units ...)": SOCECOL 186A and 186B have 2 units each.
+    check("social ecology: list B needs seven courses and 28 units", node["count"] == 7 and node.get("min_units") == 28)
 
     # Civic and Community Engagement minor: part D's list ends with the Leadership and
     # Public Policy theme, which the Poverty track and other students choose from too.
