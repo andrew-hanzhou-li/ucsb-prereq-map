@@ -1772,6 +1772,11 @@
           "type": "course",
           "code": "PHI 120",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 160",
+          "status": "inactive"
          }
         ]
        },
@@ -1794,6 +1799,11 @@
           "type": "course",
           "code": "ARE 176",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ANT 103",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -1824,6 +1834,11 @@
           "type": "course",
           "code": "PHI 120",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "PHY 160",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -1926,9 +1941,20 @@
             "status": "inactive"
            },
            {
-            "type": "course",
-            "code": "EPS 134",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "GEL 134",
+              "status": "inactive"
+             },
+             {
+              "type": "course",
+              "code": "EPS 134",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
@@ -2158,6 +2184,11 @@
             "type": "course",
             "code": "RST 161B",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "RST 170",
+            "status": "inactive"
            },
            {
             "type": "course",
@@ -3185,7 +3216,7 @@
  ],
  "overrides_applied": [
   "The page says 'One of the following series in a single language'; the file lists every language as a separate requirement.",
-  "The page says 'Choose one track' (I-IV); the file left Track I outside the choice, required both Track I focuses and required every course in the group lists and Track III/IV groups.",
+  "The page says 'Choose one track' (I-IV); the file left Track I outside the choice, required both Track I focuses and required every course in the group lists and Track III/IV groups. Courses the page lists as discontinued stay as options, not offered now (ANT 103, PHY 160, RST 170).",
   "The page says 'Choose four' Area Studies courses from the regions; the file required every course in every region."
  ],
  "courses": [
@@ -3282,6 +3313,11 @@
   {
    "code": "ANT 101",
    "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ANT 103",
+   "status": "inactive",
    "section": "Depth Subject Matter"
   },
   {
@@ -3926,6 +3962,11 @@
   },
   {
    "code": "GEL 130",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "GEL 134",
    "status": "inactive",
    "section": "Depth Subject Matter"
   },
@@ -4610,6 +4651,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "PHY 160",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "PLS 101",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -4888,6 +4934,11 @@
    "code": "RST 165",
    "status": "active",
    "section": "Area Studies Requirement"
+  },
+  {
+   "code": "RST 170",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "RUS 001",

@@ -46,7 +46,7 @@ PIPELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
-from convert import edits   # noqa: E402  (pipeline/convert/: code shared by several campuses)
+from convert import edits, rows as shared_rows   # noqa: E402  (pipeline/convert/: code shared by several campuses)
 from convert.rows import REPLACED, course_node, with_replacements, with_translations, without_doubles, without_text_ids, without_text_only_choices   # noqa: E402  (pipeline/convert/)
 
 RAW_DIR = os.path.join("data", "ucd", "raw", "programs")
@@ -88,7 +88,7 @@ def page_parts(tab):
     """The tab as a list of parts, in order:
     ("heading", level, text), ("paragraph", text), ("row", row)."""
     parts = []
-    pattern = r'<h([2-6])[^>]*>(.*?)</h\1>|<table class="sc_courselist".*?</table>|<p\b[^>]*>(.*?)</p>'
+    pattern = r'<h([2-6])[^>]*>(.*?)</h\1>|<table class="sc_courselist".*?</table>|<p\b[^>]*>(.*?)</p>|<[uo]l\b[^>]*>(.*?)</[uo]l>'
     for match in re.finditer(pattern, tab, re.S):
         if match.group(1):
             parts.append(("heading", int(match.group(1)), plain_text(match.group(2))))
@@ -96,6 +96,19 @@ def page_parts(tab):
             text = plain_text(match.group(3))
             if text:
                 parts.append(("paragraph", text))
+        elif match.group(4) is not None:
+            # (A bulleted list, "Successful completion of the minor requires the
+            # following:" then "No more than one course can be counted towards
+            # both the student's major and the minor": one paragraph with the
+            # sentence it follows.)
+            items = [plain_text(i).rstrip(" .;") for i in re.findall(r"<li\b[^>]*>(.*?)</li>", match.group(4), re.S)]
+            text = "; ".join(i for i in items if i)
+            if not text:
+                continue
+            if parts and parts[-1][0] == "paragraph" and parts[-1][1].endswith(":"):
+                parts[-1] = ("paragraph", parts[-1][1] + " " + text + ".")
+            else:
+                parts.append(("paragraph", text + "."))
         else:
             parts.append(("table",))
             for row in table_rows(match.group(0)):
@@ -696,6 +709,135 @@ def with_units_by_hand(result, spec):
 # 7. Programs
 # ---------------------------------------------------------------------------
 
+def with_one_of_limits(node):
+    """In a list counted in units every course counts ("Choose 9 or more
+    units"), so a row "Choose one: PLS 120 or STA 100" inside it would count
+    both: a limit keeps it to one (to N for "choose N"). Only where the row's
+    options are single courses."""
+    for item in node.get("items") or []:
+        with_one_of_limits(item)
+    if node.get("type") != "units":
+        return node
+    for item in node["items"]:
+        if item.get("type") == "choose" and all(i.get("type") == "course" for i in item["items"]):
+            codes = [i["code"] for i in item["items"]]
+            limit = {"most": item.get("count", 1), "codes": codes}
+            # (One course under two codes, "GEL 192 or EPS 192", counts once already.)
+            courses = {one_course(c) for c in codes}
+            if len(courses) > limit["most"] and limit not in node.get("limits", []):
+                node.setdefault("limits", []).append(limit)
+    return node
+
+
+def page_replacements(narrative, catalog):
+    """The page's own sentences "PLS/PLB 102 & PLB/EVE 108 are replaced by
+    PLS/EVE/PLB 127": {old code: the current course}."""
+    found = {}
+    for text in narrative:
+        for match in re.finditer(r"([A-Z][A-Z/0-9 ,&]+?)\s+(?:are |is )?replaced by\s+([A-Z]{2,4}(?:/[A-Z]{2,4})*)\s+(\d{3}[A-Z]*)", text):
+            current = [c for c in (s + " " + match.group(3) for s in match.group(2).split("/")) if c in catalog]
+            if not current:
+                continue
+            for subjects, number in re.findall(r"([A-Z]{2,4}(?:/[A-Z]{2,4})*)\s+(\d{3}[A-Z]*)", match.group(1)):
+                for subject in subjects.split("/"):
+                    found[subject + " " + number] = current[0]
+    return found
+
+
+def with_page_replacements(node, replaced):
+    """Where a list offers a course the page says was replaced, it offers the
+    course that replaced it too (the old one stays, not offered now)."""
+    for item in node.get("items") or []:
+        with_page_replacements(item, replaced)
+    if node.get("type") not in ("choose", "units"):
+        return node
+    have = {i.get("code") for i in node["items"]}
+    for i, item in reversed(list(enumerate(node["items"]))):
+        current = replaced.get(item.get("code"))
+        if current and current not in have:
+            node["items"].insert(i + 1, {"type": "course", "code": current, "status": "active"})
+            have.add(current)
+    return node
+
+
+TOPIC_ONLY = re.compile(r"topics? only|^topic:|^when (?:course covers|topic is)", re.I)
+
+
+def topic_conditions(parts):
+    """The page's words on which offerings of a course count, in its row's
+    title: "ECN 190 Topics in Economics (selected topics only)", "MUS 198
+    (Topic: Mariachi Ensemble only)": {code: the words}."""
+    found = {}
+    for part in parts:
+        if part[0] != "row" or part[1]["kind"] not in ("course", "or"):
+            continue
+        row = part[1]
+        for words in re.findall(r"\(([^()]*)\)", (row.get("title") or "") + " " + row["text"]):
+            words = words.strip().rstrip(".")
+            if not TOPIC_ONLY.search(words):
+                continue
+            for subjects, number in re.findall(r"\b([A-Z]{2,4}(?:/[A-Z]{2,4})*) (\d{3}[A-Z]*)\b", row["text"]):
+                for subject in subjects.split("/"):
+                    found[subject + " " + number] = words[0].upper() + words[1:]
+    return found
+
+
+def with_topic_notes(node, conditions):
+    """A list offering such a course says so in its notes ("ECN 190: selected
+    topics only."): the site counts any offering."""
+    for item in node.get("items") or []:
+        with_topic_notes(item, conditions)
+    if node.get("type") not in ("choose", "units"):
+        return node
+    for item in node["items"]:
+        words = conditions.get(item.get("code"))
+        sentence = "%s: %s." % (item.get("code"), words)
+        if words and sentence.lower() not in (node.get("notes") or "").lower():
+            node["notes"] = ((node.get("notes") or "") + " " + sentence).strip()
+    return node
+
+
+def one_course(code):
+    """A name for the course a code is: the same for an old code and the one
+    that took its place, and for the codes of one row ("GEL/ESP/EPS 150A")."""
+    seen, todo = {code}, [code]
+    while todo:
+        here = todo.pop()
+        for a, b in REPLACED:
+            for other in ((b,) if a == here else (a,) if b == here else ()):
+                if other not in seen:
+                    seen.add(other)
+                    todo.append(other)
+    return min(seen)
+
+
+def with_page_codes(node):
+    """A retired code stays as the page writes it where the page also names the
+    course that took its place in the same list: "MMG 102 or MIC 102" is MMG
+    102, or MIC 102 (inactive), not MMG 102 twice. A student who took MIC 102
+    counts it there; the two are one course (other_codes.json), so it counts
+    once. A retired code by itself still becomes the current course, which
+    can be planned. Takes out the "page_code" marks of course_node()."""
+    if node.get("type") in ("choose", "units"):
+        courses = list(courses_under(node))
+        codes = [c["code"] for c in courses]
+        for course in courses:
+            if course.get("page_code") and codes.count(course["code"]) > 1:
+                codes.remove(course["code"])
+                course["code"], course["status"] = course["page_code"], "inactive"
+    node.pop("page_code", None)
+    for item in node.get("items") or []:
+        with_page_codes(item)
+    return node
+
+
+def courses_under(node):
+    for item in node.get("items") or []:
+        if item.get("type") == "course":
+            yield item
+        yield from courses_under(item)
+
+
 def program_name(page):
     title = re.search(r"<title>(?:General Catalog - )?(.*?)</title>", page, re.S)
     words = plain_text(title.group(1)) if title else ""
@@ -717,6 +859,7 @@ def narrative_of(parts):
 
 def main():
     sys.stdout.reconfigure(errors="replace")
+    shared_rows.MARK_PAGE_CODES = True
     with open(COURSES, encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
     with open(PAGES, encoding="utf-8") as f:
@@ -772,15 +915,17 @@ def main():
         with_replacements(result, choices.get(file_stem), catalog)
         with_section_choices(result, choices.get(file_stem), catalog)
         with_units_by_hand(result, choices.get(file_stem))
+        replaced = page_replacements(result["narrative"], catalog)
+        conditions = topic_conditions(parts)
         kept = []
         for section in result["sections"]:
-            requirement = section["requirement"]
+            requirement = with_topic_notes(with_page_replacements(section["requirement"], replaced), conditions)
             if "items" in requirement and not requirement["items"]:
                 # (A section left with only notes: they go to the program's notes.)
                 if requirement.get("notes"):
                     result["narrative"].append(requirement["notes"])
                 continue
-            requirement = section["requirement"] = with_printed_units(without_doubles(requirement), catalog)
+            requirement = section["requirement"] = with_printed_units(with_one_of_limits(without_doubles(with_page_codes(requirement))), catalog)
             without_text_only_choices({"items": [requirement]})
             without_text_ids(requirement)
             kept.append(section)

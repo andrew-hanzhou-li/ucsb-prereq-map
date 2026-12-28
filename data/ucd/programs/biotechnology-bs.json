@@ -500,9 +500,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Microbiology"
@@ -912,6 +923,15 @@
           "code": "VEN 135",
           "status": "active"
          }
+        ],
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "EVE 100",
+           "EVE 100V"
+          ]
+         }
         ]
        }
       ]
@@ -1117,14 +1137,36 @@
               "status": "active"
              },
              {
-              "type": "course",
-              "code": "MMG 115",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MMG 115",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "MIC 115",
+                "status": "inactive"
+               }
+              ]
              },
              {
-              "type": "course",
-              "code": "MMG 162",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MMG 162",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "MIC 162",
+                "status": "inactive"
+               }
+              ]
              },
              {
               "type": "choose",
@@ -1251,6 +1293,22 @@
               "type": "course",
               "code": "PLS 174",
               "status": "active"
+             }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "EVE 100",
+               "EVE 100V"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "NEM 100",
+               "NEM 110"
+              ]
              }
             ]
            }
@@ -1471,14 +1529,36 @@
               "status": "inactive"
              },
              {
-              "type": "course",
-              "code": "MMG 115",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MMG 115",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "MIC 115",
+                "status": "inactive"
+               }
+              ]
              },
              {
-              "type": "course",
-              "code": "MMG 162",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MMG 162",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "MIC 162",
+                "status": "inactive"
+               }
+              ]
              },
              {
               "type": "course",
@@ -1524,6 +1604,15 @@
               "type": "course",
               "code": "PMI 128",
               "status": "active"
+             }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "EVE 100",
+               "EVE 100V"
+              ]
              }
             ]
            }
@@ -1790,9 +1879,20 @@
               "status": "active"
              },
              {
-              "type": "course",
-              "code": "MMG 115",
-              "status": "active"
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MMG 115",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "MIC 115",
+                "status": "inactive"
+               }
+              ]
              },
              {
               "type": "course",
@@ -1823,6 +1923,15 @@
               "type": "course",
               "code": "STA 141A",
               "status": "active"
+             }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "EVE 100",
+               "EVE 100V"
+              ]
              }
             ]
            }
@@ -2407,6 +2516,11 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "MIC 103L",
    "status": "inactive",
    "section": "Option (choose one)"
@@ -2427,6 +2541,11 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "MIC 115",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
    "code": "MIC 140",
    "status": "inactive",
    "section": "Option (choose one)"
@@ -2438,6 +2557,11 @@
   },
   {
    "code": "MIC 155L",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
+   "code": "MIC 162",
    "status": "inactive",
    "section": "Option (choose one)"
   },

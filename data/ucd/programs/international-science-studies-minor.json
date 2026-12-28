@@ -136,6 +136,11 @@
         "type": "course",
         "code": "SSC 109",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANT 103",
+        "status": "inactive"
        }
       ]
      },
@@ -214,6 +219,11 @@
         "type": "course",
         "code": "IAD 170",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IRE 190",
+        "status": "active"
        }
       ]
      },
@@ -282,6 +292,16 @@
         "type": "course",
         "code": "IAD 160",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ANT 103",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "EVE 138",
+        "status": "inactive"
        }
       ]
      }
@@ -291,9 +311,14 @@
  ],
  "overrides_applied": [
   "The page says 'choose two out of the three courses listed below' (ATM 116, PLS 150, ARE/ECN 115B); the file also lists all three as required.",
-  "The page says 'Choose one of the following tracks' and under each track 'Choose 16-17 units'; the file also lists every track course as required."
+  "The page says 'Choose one of the following tracks' and under each track 'Choose 16-17 units'; the file also lists every track course as required. Courses the page lists as discontinued stay as options, not offered now (ANT 103, EVE 138); IRE 190 (to be discontinued for winter 2027) is listed too."
  ],
  "courses": [
+  {
+   "code": "ANT 103",
+   "status": "inactive",
+   "section": "Track (choose one)"
+  },
   {
    "code": "ARE 115A",
    "status": "active",
@@ -410,6 +435,11 @@
    "section": "Track (choose one)"
   },
   {
+   "code": "EVE 138",
+   "status": "inactive",
+   "section": "Track (choose one)"
+  },
+  {
    "code": "EVE 147",
    "status": "active",
    "section": "Track (choose one)"
@@ -436,6 +466,11 @@
   },
   {
    "code": "IAD 170",
+   "status": "active",
+   "section": "Track (choose one)"
+  },
+  {
+   "code": "IRE 190",
    "status": "active",
    "section": "Track (choose one)"
   },

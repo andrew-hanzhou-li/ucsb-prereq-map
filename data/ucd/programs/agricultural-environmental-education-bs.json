@@ -308,14 +308,36 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "EPS 001",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 001",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 001",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EPS 020",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 020",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 020",
+          "status": "active"
+         }
+        ]
        }
       ],
       "label": "Geology"
@@ -960,6 +982,7 @@
       "type": "units",
       "units": 16,
       "label": "Applied Biological Systems Technology",
+      "notes": "The specialized focus is a minimum of 16 units, but the page lists only 14 units of courses for this area (ABT 121, 142, 161, 165 and 182, and ABT 121 is discontinued). Ask your advisor which course completes the 16 units.",
       "items": [
        {
         "type": "course",
@@ -1186,7 +1209,7 @@
   "The page says: Choose a minimum of 8 units in each area of Animal Science, Applied Biological Systems Technology, Agricultural Business & Economics, Environmental Horticulture, Environmental Science & Natural Resources, and Plant & Soil Science.",
   "The page says: Choose a minimum of 8 units in each area of Animal Science, Applied Biological Systems Technology, Agricultural Business & Economics, Environmental Horticulture, Environmental Science & Natural Resources, and Plant & Soil Science.",
   "The page says: Choose a minimum of 8 units in each area of Animal Science, Applied Biological Systems Technology, Agricultural Business & Economics, Environmental Horticulture, Environmental Science & Natural Resources, and Plant & Soil Science.",
-  "The page says: The specialized focus will consist of a minimum of 16 units in one of the six areas listed below (Agricultural Business & Economics, Animal Science, Applied Biological Systems Technology, Environmental Horticulture, Environmental Science & Natural Resources, Plant & Soil Science)."
+  "The page says: The specialized focus will consist of a minimum of 16 units in one of the six areas listed below (Agricultural Business & Economics, Animal Science, Applied Biological Systems Technology, Environmental Horticulture, Environmental Science & Natural Resources, Plant & Soil Science). The Applied Biological Systems Technology list on the page adds up to only 14 units (ABT 121: 2, ABT 142: 2, ABT 161: 3, ABT 165: 3, ABT 182: 4), so the 16 units can't come from it alone: the page's 16 stays and a note says so."
  ],
  "courses": [
   {
@@ -1888,6 +1911,16 @@
    "code": "FST 109",
    "status": "active",
    "section": "Focused Depth Subject Matter"
+  },
+  {
+   "code": "GEL 001",
+   "status": "inactive",
+   "section": "Science/Math Preparatory"
+  },
+  {
+   "code": "GEL 020",
+   "status": "inactive",
+   "section": "Science/Math Preparatory"
   },
   {
    "code": "HIS 017A",

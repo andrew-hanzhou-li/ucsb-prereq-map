@@ -8,9 +8,11 @@ wrong once. Needs data/ucd/raw_courses.json (from extract.py) for Davis's
 subject codes. The last check scores the reader on tests/ucd_labels.json.
 """
 
+import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, "pipeline")
@@ -171,6 +173,444 @@ def test_printed_units():
     check("units by hand: or for that course only", first["items"][0].get("printed") == "3" and "printed" not in first["items"][1], result)
 
 
+def davis_majors():
+    spec = importlib.util.spec_from_file_location("ucd_build_majors", os.path.join("pipeline", "campuses", "ucd", "build_majors.py"))
+    majors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(majors)
+    return majors
+
+
+def program(stem):
+    with open(os.path.join("data", "ucd", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def lists_with(node, code):
+    """Every choice or unit list whose own options include the course."""
+    if node.get("type") in ("choose", "units") and any(i.get("type") == "course" and i["code"] == code for i in node["items"]):
+        yield node
+    for item in node.get("items") or []:
+        yield from lists_with(item, code)
+
+
+def in_program(stem, code):
+    return [n for s in program(stem)["sections"] for n in lists_with(s["requirement"], code)]
+
+
+def test_retired_codes():
+    """A retired code the page names stays an inactive option (the proposal in
+    review/retired-courses.md); exclusions never become options."""
+    majors = davis_majors()
+    rows = majors.shared_rows
+    catalog = {"MMG 102": {"title": "Introductory Microbiology", "comments": "Not open for credit to students who have taken MIC 102.",
+                           "description": "", "subject": "MMG", "units": "3"},
+               "ANT 101": {"title": "A", "comments": "", "description": "", "subject": "ANT", "units": "4"},
+               "ANT 133": {"title": "B", "comments": "", "description": "", "subject": "ANT", "units": "4"}}
+    rows.MARK_PAGE_CODES = True
+    try:
+        both = majors.with_page_codes({"type": "choose", "count": 1, "items": [rows.course_node("MMG 102", catalog),
+                                                                               rows.course_node("MIC 102", catalog)]})
+        alone = majors.with_page_codes({"type": "all", "items": [rows.course_node("MIC 102", catalog)]})
+        nested = majors.with_page_codes({"type": "units", "units": 10, "items": [
+            {"type": "choose", "count": 1, "items": [rows.course_node("MIC 102", catalog), rows.course_node("MIC 103L", catalog)]},
+            {"type": "choose", "count": 1, "items": [rows.course_node("MMG 102", catalog), rows.course_node("MIC 102", catalog)]}]})
+    finally:
+        rows.MARK_PAGE_CODES = False
+    check("retired: 'MMG 102 or MIC 102' keeps the page's old code, inactive",
+          both == {"type": "choose", "count": 1, "items": [{"type": "course", "code": "MMG 102", "status": "active"},
+                                                         {"type": "course", "code": "MIC 102", "status": "inactive"}]}, both)
+    check("retired: an old code by itself is still the course that replaced it",
+          alone == {"type": "all", "items": [{"type": "course", "code": "MMG 102", "status": "active"}]}, alone)
+    check("retired: the old code stays where the new one is elsewhere in the same list",
+          [c["code"] for c in majors.courses_under(nested)] == ["MIC 102", "MIC 103L", "MMG 102", "MIC 102"], nested)
+    check("retired: no marks are left", "page_code" not in json.dumps([both, alone, nested]))
+    # (Real pages, rebuilt: data/ucd/programs.)
+    got = [[c["code"] + ("" if c["status"] == "active" else "*") for c in n["items"]] for n in in_program("biochemical-engineering-bs", "MIC 102")]
+    check("retired: Biochemical Engineering: MMG 102 or MIC 102 (inactive)", got == [["MMG 102", "MIC 102*"]], got)
+    got = [[c["code"] for c in n["items"]] for n in in_program("sexuality-studies-minor", "WMS 170")]
+    check("retired: Sexuality Studies: WMS 170 or GSW 170, not GSW 170 twice", got == [["WMS 170", "GSW 170"]], got)
+
+    # Discontinued courses the pages list, kept in hand-written rules too
+    # (section_choices.json, majors_translated.json): each is an inactive option.
+    named = {"animal-science-minor": ["NUT 122", "NUT 123", "NUT 123L"], "anthropology-ab": ["ANT 001Y", "ANT 140A", "ANT 140B"],
+             "anthropology-minor": ["ANT 140A", "ANT 140B"], "biological-sciences-ab": ["EVE 105", "EVE 106", "EVE 110", "EVE 140"],
+             "community-regional-development-bs": ["HIS 109B", "ARE 171A", "SOC 154", "SOC 158", "SOC 180B", "HDE 101", "HDE 140L"],
+             "design-ab": ["DES 132B"], "electrical-engineering-bs": ["ENG 160", "PHY 160"],
+             "environmental-horticulture-urban-forestry-bs": ["ENH 150", "ESP 155", "ESP 155L"],
+             "environmental-science-management-bs": ["ESP 155", "EVE 149", "ESP 116N"],
+             "geophysics-minor": ["GEL 130", "GEL 142", "GEL 147", "GEL 149", "GEL 156", "HYD 146"],
+             "international-agricultural-development-bs": ["ENH 150"], "international-relations-ab": ["ANT 103", "PHY 160", "RST 170"],
+             "international-science-studies-minor": ["ANT 103", "EVE 138"], "marine-coastal-science-bs": ["GEL 182", "ESP 155", "ESP 155L", "EVE 106", "GEL 156", "HYD 146"],
+             "nutrition-science-bs": ["EXB 102"], "plant-biology-minor": ["EVE 140"], "psychology-bs": ["EXB 102"],
+             "religious-studies-ab": ["RST 001A", "RST 001D", "RST 001E"], "science-technology-studies-ab": ["STS 161"],
+             "entomology-bs": ["MIC 102", "MIC 162"], "global-disease-biology-minor": ["MIC 162"], "quantitative-biology-bioinformatics-minor": ["MIC 105"],
+             "cell-biology-bs": ["MIC 102", "MIC 170", "MIC 172", "MIC 175"]}
+    missing = [(stem, code) for stem, codes in named.items() for code in codes
+               if not any(c.get("code") == code and c["status"] == "inactive" for n in in_program(stem, code) for c in n["items"])]
+    check("retired: discontinued courses the pages list are inactive options", not missing, missing)
+    got = [[c.get("code") for c in n["items"]] for n in in_program("electrical-engineering-bs", "ENG 190")]
+    check("retired: Electrical Engineering: ENG 160, PHY 160 or ENG 190", ["ENG 160", "PHY 160", "ENG 190"] in got, got[:1])
+    limits = [l["codes"] for n in in_program("plant-biology-minor", "EVE 140") for l in n.get("limits", [])]
+    check("retired: Plant Biology minor: EVE 140 counts for group (a)", any("EVE 140" in l and "PLB 105" in l for l in limits), limits)
+    got = [[c.get("code") for c in n["items"]] for n in in_program("science-technology-studies-ab", "STS 162")]
+    got = [codes for codes in got if ("CRD 140" in codes or "STS 152" in codes) and "STS 100" not in codes]
+    check("retired: Science & Technology Studies: STS 162 in the Law and the Data emphasis lists (options 1-3)", len(got) == 6, len(got))
+
+    # Exclusions: "any upper division ANT course except ANT 101 and ANT 140A".
+    made = rows.resolved({"type": "any", "subject": "ANT", "level": "upper", "except": ["ANT 101", "ANT 140A"]}, catalog)
+    check("retired: an excluded course is never an option", [c["code"] for c in made["items"]] == ["ANT 133"], made)
+    # Every exclusion written by hand (section_choices.json, majors_translated.json):
+    # none of its courses is an option of the same rule.
+    with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
+        real = {c["code"]: c for c in json.load(f)["courses"]}
+    with open(os.path.join("data", "ucd", "section_choices.json"), encoding="utf-8") as f:
+        fixes = json.load(f)["programs"]
+    with open(os.path.join("data", "ucd", "majors_translated.json"), encoding="utf-8") as f:
+        translated = json.load(f)
+
+    def with_except(node):
+        if isinstance(node, dict):
+            if node.get("except"):
+                yield node
+            for value in node.values():
+                yield from with_except(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from with_except(value)
+
+    wrong, seen = [], 0
+    for node in list(with_except(fixes)) + list(with_except(translated)):
+        seen += 1
+        options = {c["code"] for c in majors.courses_under({"items": [rows.resolved(node, real)]})}
+        wrong += sorted(options & set(node["except"]))
+    check("retired: no course a hand rule excludes is its option (%d rules)" % seen, seen > 0 and not wrong, wrong)
+
+
+def test_missing_courses():
+    """A course the page's own words put in a list is an option there, with
+    the page's limit on it (course-missing-from-list)."""
+    def limit_on(lists, code, most, units=False):
+        return any(l.get("most") == most and bool(l.get("units")) == units and code in l["codes"]
+                   for n in lists for l in n.get("limits") or [])
+
+    # (Each: program, course the page names, a list it must be in found by
+    # another course there.)
+    cases = [
+        ("biological-systems-engineering-bs", "EAE 130A", "BIM 102"),
+        ("biological-systems-engineering-bs", "ECS 198", "BIM 102"),
+        ("classical-civilization-ab", "CLA 104", "CLA 101A"),
+        ("classical-civilization-ab", "LAT 124", "LAT 111"),
+        ("classical-civilization-ab", "GRK 199", "GRK 100"),
+        ("comparative-literature-ab", "COM 001", "COM 005"),
+        ("east-asian-studies-ab", "RST 170", "EAS 190"),
+        ("geology-ab", "ECI 175", "ECI 171"),
+        ("geology-ab", "EPS 116", "ECI 171"),
+        ("geology-bs", "EPS 120", "ECI 171"),
+        ("german-ab", "ECN 160B", "ECN 162"),
+        ("viticulture-enology-bs", "ITA 021", "FRE 021"),
+        ("viticulture-enology-bs", "POR 022", "FRE 021"),
+    ]
+    for stem, code, beside in cases:
+        lists = [n for n in in_program(stem, code) if any(i.get("code") == beside for i in n["items"])]
+        check("missing: %s lists %s beside %s" % (stem, code, beside), lists, in_program(stem, code)[:1])
+
+    check("missing: classical civilization keeps CLA 194HA/HB out",
+          not in_program("classical-civilization-ab", "CLA 194HA") and not in_program("classical-civilization-ab", "CLA 194HB"))
+    check("missing: at most 4 units of CLA 197TC",
+          limit_on(in_program("classical-civilization-ab", "CLA 197TC"), "CLA 197TC", 4, True))
+    for stem in ("geology-ab", "geology-bs"):
+        check("missing: %s caps GEL 115-120 at 3 units" % stem, limit_on(in_program(stem, "EPS 116"), "EPS 120", 3, True))
+    check("missing: Viticulture's language area is at most 12 units",
+          limit_on(in_program("viticulture-enology-bs", "SPA 021"), "ITA 021", 12, True))
+    # ("Upper division Microbiology courses": any MMG course numbered 100 and
+    # up, with at most 3 units of 192, 198 and 199.)
+    extra = [n for s in program("molecular-medical-microbiology-ab")["sections"] for n in lists_with(s["requirement"], "BIS 104")]
+    check("missing: MMG's additional units take any upper division MMG course",
+          any(i.get("code") == "MMG 111" for n in extra for i in n["items"]), extra[:1])
+    check("missing: at most 3 units of MMG 192/198/199", limit_on(extra, "MMG 199", 3, True))
+    eas = program("east-asian-studies-ab")["sections"][0]["requirement"]["items"]
+    check("missing: East Asian Studies takes another East Asian language",
+          any(i.get("type") == "text" and "East Asian language" in i["text"] for n in eas for i in n.get("items") or []))
+
+
+def test_unit_caps():
+    """A page's cap in units ("Only 4 units from JPN 192, 197T, 198, 199") is
+    a limit in units, not one course; "Choose one: PLS 120 or STA 100" inside
+    a list counted in units counts one of them; "Two quarters" of a course is
+    two of it."""
+    majors = davis_majors()
+    one = lambda code: {"type": "course", "code": code}
+    made = majors.with_one_of_limits({"type": "units", "units": 9, "items": [
+        one("PLS 100C"), {"type": "choose", "count": 1, "items": [one("PLS 120"), one("STA 100")]},
+        {"type": "choose", "count": 1, "items": [{"type": "all", "items": [one("A 1"), one("A 2")]}, one("B 1")]}]})
+    check("caps: a one-of row in a unit list gets a one-course limit",
+          made.get("limits") == [{"most": 1, "codes": ["PLS 120", "STA 100"]}], made.get("limits"))
+    made = majors.with_one_of_limits({"type": "choose", "count": 2, "items": [
+        {"type": "choose", "count": 1, "items": [one("PLS 120"), one("STA 100")]}, one("SSC 109")]})
+    check("caps: not in a list counted in courses", "limits" not in made, made)
+
+    def limits_on(stem, code):
+        found = []
+        for section in program(stem)["sections"]:
+            stack = [section["requirement"]]
+            while stack:
+                node = stack.pop()
+                stack.extend(node.get("items") or [])
+                found += [l for l in node.get("limits") or [] if code in l["codes"]]
+        return found
+
+    check("caps: Precision Agriculture counts PLS 120 or STA 100",
+          {"most": 1, "codes": ["PLS 120", "STA 100"]} in limits_on("precision-agriculture-minor", "PLS 120"))
+    check("caps: Genetics & Genomics counts BIS 027A or 027B",
+          any(l.get("most") == 1 and set(l["codes"]) == {"BIS 027A", "BIS 027B"} for l in limits_on("genetics-genomics-bs", "BIS 027A")))
+    for stem, code, most in [("japanese-minor", "JPN 192", 4), ("japanese-ab", "JPN 198", 4), ("japanese-ab", "JPN 194H", 4),
+                             ("chinese-minor", "CHN 192", 4), ("biological-systems-engineering-bs", "EBS 192", 4),
+                             ("biomedical-engineering-bs", "BIM 192", 4), ("molecular-medical-microbiology-bs", "MMG 199", 3),
+                             ("spanish-ab", "SPA 199", 6), ("materials-science-engineering-bs", "ENG 035", 5),
+                             ("materials-science-engineering-bs", "EMS 199", 4), ("education-minor", "EDU 199", 4)]:
+        check("caps: %s: at most %d units of %s" % (stem, most, code),
+              any(l.get("most") == most and l.get("units") is True for l in limits_on(stem, code)), limits_on(stem, code))
+    led = [n for n in in_program("landscape-architecture-bs", "LED 190")]
+    check("caps: Landscape Architecture asks two quarters of LED 190",
+          len(led) == 1 and led[0]["type"] == "choose" and led[0]["count"] == 2, led)
+
+    # (No limit in courses where the list's own words give the cap in units.)
+    cap = re.compile(r"\b(?:only|up to|no more than|a maximum of|max)\s+(\d+)\s+units?\b", re.I)
+    wrong = []
+    for path in sorted(glob.glob(os.path.join("data", "ucd", "programs", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            found = json.load(f)
+        stack = [s["requirement"] for s in found.get("sections") or []]
+        while stack:
+            node = stack.pop()
+            stack.extend(node.get("items") or [])
+            for limit in node.get("limits") or []:
+                for sentence in re.split(r"[.;]", node.get("notes") or ""):
+                    counted = any(l.get("units") and set(limit["codes"]) & set(l["codes"]) for l in node["limits"])
+                    if not limit.get("units") and not counted and cap.search(sentence) and \
+                            any(re.search(r"\b%s\b" % re.escape(c.split()[1]), sentence) for c in limit["codes"]):
+                        wrong.append((os.path.basename(path), limit["codes"][:3], sentence.strip()[:80]))
+    check("caps: no cap in units written as a cap in courses", not wrong, wrong)
+
+
+def test_bulleted_lists():
+    """A bulleted list on the Requirements tab is read with the sentence it
+    follows ("Successful completion of the minor requires the following:"),
+    not dropped."""
+    majors = davis_majors()
+    parts = majors.page_parts('<p>Successful completion of the minor requires the following:</p>'
+                              '<ul><li>All courses must be taken for a letter grade.</li>'
+                              '<li>No more than one course can be counted towards both the major and the minor.</li></ul>'
+                              '<ul><li>Alone.</li></ul>')
+    check("lists: bullets join the sentence they follow", parts == [
+        ("paragraph", "Successful completion of the minor requires the following: All courses must be taken for a letter grade; "
+                      "No more than one course can be counted towards both the major and the minor."),
+        ("paragraph", "Alone.")], parts)
+    for stem in ("agricultural-systems-environment-minor", "biomedical-engineering-minor",
+                 "environmental-horticulture-minor", "landscape-restoration-minor"):
+        check("lists: %s shows its major/minor overlap rule" % stem,
+              any("counted towards both" in n for n in program(stem)["narrative"]))
+    check("lists: Plant Biology shows its organic chemistry combinations",
+          any("CHE 128A - CHE 128B - CHE 129A - CHE 118C" in n for n in program("plant-biology-bs")["narrative"]))
+
+
+def test_page_replacements():
+    """The page's own "PLS/PLB 102 & PLB/EVE 108 are replaced by PLS/EVE/PLB
+    127": where a list offers the old course it offers PLS 127 too."""
+    majors = davis_majors()
+    catalog = {"PLS 127": {}, "EVE 127": {}, "PLB 127": {}}
+    replaced = majors.page_replacements(["PLS/PLB 102 & PLB/EVE 108 are replaced by PLS/EVE/PLB 127."], catalog)
+    check("replaced: the page's sentence is read",
+          replaced == {"PLS 102": "PLS 127", "PLB 102": "PLS 127", "PLB 108": "PLS 127", "EVE 108": "PLS 127"}, replaced)
+    one = lambda code: {"type": "course", "code": code}
+    made = majors.with_page_replacements({"type": "choose", "count": 1, "items": [one("PLS 102"), one("PLB 108"), one("PLS 116")]}, replaced)
+    check("replaced: the new course once, after the old ones",
+          [i["code"] for i in made["items"]] == ["PLS 102", "PLB 108", "PLS 127", "PLS 116"], made)
+    for stem, beside in [("ecological-management-restoration-bs", "PLS 116"), ("environmental-horticulture-urban-forestry-bs", "PLB 117"),
+                         ("environmental-horticulture-urban-forestry-bs", "ESM 141")]:
+        check("replaced: %s offers PLS 127 beside %s" % (stem, beside),
+              any(any(i.get("code") == beside for i in n["items"]) for n in in_program(stem, "PLS 127")))
+
+
+def test_lists_can_be_filled():
+    """A list counted in units can be filled from its own courses (at their
+    most units), or says why not: Agricultural & Environmental Education's
+    Applied Biological Systems Technology area asks 16 units from courses the
+    page lists at 14."""
+    with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
+        catalog = {c["code"]: c for c in json.load(f)["courses"]}
+
+    def most(code):
+        found = re.findall(r"\d+(?:\.\d+)?", str((catalog.get(code) or {}).get("units") or ""))
+        return float(found[-1]) if found else None
+
+    short = []
+    for path in sorted(glob.glob(os.path.join("data", "ucd", "programs", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            found = json.load(f)
+        stack = [s["requirement"] for s in found.get("sections") or []]
+        while stack:
+            node = stack.pop()
+            stack.extend(node.get("items") or [])
+            if node.get("type") != "units" or any(i.get("type") in ("text", "any", "range") for i in node["items"]):
+                continue
+            codes, todo = [], list(node["items"])
+            while todo:
+                item = todo.pop()
+                codes += [item["code"]] if item.get("type") == "course" else []
+                todo += item.get("items") or []
+            units = [most(c) for c in set(codes)]
+            if None not in units and sum(units) < node["units"] and "page lists only" not in (node.get("notes") or ""):
+                short.append((os.path.basename(path), node.get("label"), node["units"], sum(units)))
+    check("filled: every unit list can be filled or says why not", not short, short)
+    abt = [n for n in in_program("agricultural-environmental-education-bs", "ABT 161") if n.get("units") == 16]
+    check("filled: Agricultural & Environmental Education's ABT area says the page lists only 14 units",
+          len(abt) == 1 and "only 14 units" in abt[0].get("notes", ""), abt)
+
+
+def test_topic_conditions():
+    """A row's words on which offerings count, "ECN 190 Topics in Economics
+    (selected topics only)", reach the student as a note on the list."""
+    majors = davis_majors()
+    parts = [("row", {"kind": "course", "text": "ECN 190", "title": "Topics in Economics (selected topics only)", "units": ""}),
+             ("row", {"kind": "course", "text": "MUS 198", "title": "Directed Group Study (Topic: Mariachi Ensemble only)", "units": ""}),
+             ("row", {"kind": "course", "text": "UWP 001", "title": "Introduction to Academic Literacies (recommended)", "units": ""})]
+    found = majors.topic_conditions(parts)
+    check("topics: the row's words are read (and only topic words)",
+          found == {"ECN 190": "Selected topics only", "MUS 198": "Topic: Mariachi Ensemble only"}, found)
+
+    def notes_with(stem, code):
+        return [n.get("notes") or "" for n in in_program(stem, code)]
+
+    check("topics: Economics says ECN 190 counts for selected topics only",
+          notes_with("economics-ab", "ECN 190") and all("ECN 190: Selected topics only." in n for n in notes_with("economics-ab", "ECN 190")))
+    check("topics: Latin American & Hemispheric Studies says MUS 198 is Mariachi Ensemble only",
+          any("MUS 198: Topic: Mariachi Ensemble only." in n for n in notes_with("latin-american-hemispheric-studies-minor", "MUS 198")))
+
+
+def test_excluded_courses():
+    """A course the page excludes from a list isn't an option there:
+    Mathematics BS's enrichment courses are 'MAT 111 - MAT 185B ... excluding
+    MAT 180'; Physics AB's 'fixed-unit upper division Physics course' (3-4
+    units) isn't finished by the 1-unit PHY 190."""
+    enrichment = in_program("mathematics-bs", "MAT 111")
+    check("excluded: Mathematics BS's two enrichment lists leave out MAT 180",
+          len(enrichment) == 2 and not any(i.get("code") == "MAT 180" for n in enrichment for i in n["items"]), len(enrichment))
+    check("excluded: MAT 180 stays a capstone course", in_program("mathematics-bs", "MAT 180"))
+    physics = [n for n in in_program("physics-ab", "PHY 190") if n.get("count") == 1]
+    check("excluded: Physics AB's fixed-unit course needs 3 units", len(physics) == 1 and physics[0].get("min_units") == 3, physics[:1])
+
+
+def test_course_in_two_categories():
+    """A course the page lists in two categories counts against the cap of the
+    one it's used for; a cap that would charge it to both leaves it out."""
+    caps = [l for n in in_program("film-studies-minor", "ART 150") for l in n.get("limits") or []]
+    check("two categories: Film Studies' (e) cap leaves out ART 150, (d) keeps it",
+          any("AMS 130" in l["codes"] and "ART 150" not in l["codes"] for l in caps) and
+          any(l["codes"] == ["ART 117", "ART 150"] for l in caps), caps)
+    fields = [n for n in in_program("political-science-ab", "POL 126") if n.get("count") == 9]
+    check("two categories: Political Science says POL 126 and POL 187 are in two fields",
+          len(fields) == 1 and "POL 126 under both Comparative Politics and International Relations" in fields[0].get("notes", ""), fields[:1])
+
+
+def test_one_row_across_groups():
+    """Psychology AB's Core Group D row 'PSC 140 or ... HDE 100BV' is one
+    course: the site can't limit it across Group D and the second-course list,
+    so both say so."""
+    lists = [n for n in in_program("psychology-ab", "HDE 100A") if n["type"] == "choose"]
+    check("one row: both core lists with HDE 100A say only one of the row counts",
+          len(lists) == 2 and all("only one of them counts in the core groups" in n.get("notes", "") for n in lists), len(lists))
+
+
+def test_emphasis_totals():
+    """Animal Science minor's Animal Biology emphasis is 'additional units to
+    complete the 20-unit total' (printed 8): with ANS 015 the three picks are
+    11 units, so the list says 9 more are needed then."""
+    extra = [n for n in in_program("animal-science-minor", "NUT 115") if n.get("label") == "Additional units to complete the 20-unit total"]
+    check("totals: Animal Biology says how many units complete the 20",
+          any("9 more units" in n.get("notes", "") for n in extra), [n.get("notes") for n in extra])
+
+
+def test_waivers():
+    """Applied Physics' Physical Oceanography: 'Physics 102 is waived for
+    students who take Physics 104B': PHY 102 or PHY 104B, shared with the
+    Additional Electives that list PHY 104B."""
+    waiver = [n for n in in_program("applied-physics-bs", "PHY 102") if n.get("may_share")]
+    check("waivers: Physical Oceanography takes PHY 102 or PHY 104B, shared",
+          len(waiver) == 1 and [i["code"] for i in waiver[0]["items"]] == ["PHY 102", "PHY 104B"], waiver)
+
+
+def test_series_as_courses():
+    """Asian American Studies AB: 'six upper division ASA courses: 24' with
+    the ASA 194 & ASA 195 series on one row: two of the six, not one; at most
+    6 units of ASA 198/199."""
+    six = [n for n in in_program("asian-american-studies-ab", "ASA 194") if n.get("count") == 6]
+    check("series: ASA 194 and ASA 195 are two of the six courses",
+          len(six) == 1 and any(i.get("code") == "ASA 195" for i in six[0]["items"]), six[:1])
+    check("series: at most 6 units of ASA 198/199",
+          six and {"most": 6, "units": True, "codes": ["ASA 198", "ASA 199"]} in six[0].get("limits", []))
+
+
+def test_focus_area_math():
+    """Marine & Coastal Science: 'students in Marine Ecology & Organismal
+    Biology focus area must take MAT 017A-017C or MAT 021A-021B'; the other
+    focus areas need a full series. The internship/research words say 3 units."""
+    found = program("marine-coastal-science-bs")
+    focus = [s for s in found["sections"] if s["name"] == "Focus Area"][0]["requirement"]
+    rules = {o["label"]: [i for i in o["items"] if i.get("label", "").startswith("Mathematics for this focus area")] for o in focus["items"]}
+    meob = rules.get("Marine Ecology & Organismal Biology") or [{}]
+    check("focus math: Marine Ecology takes MAT 017A-C or MAT 021A-B, shared",
+          meob[0].get("may_share") and [[c["code"] for c in i["items"]] for i in meob[0].get("items", [])] ==
+          [["MAT 017A", "MAT 017B", "MAT 017C"], ["MAT 021A", "MAT 021B"]], meob)
+    check("focus math: the other focus areas need a full series",
+          all(len(r) == 1 and ["MAT 021A", "MAT 021B", "MAT 021C"] in [[c["code"] for c in i["items"]] for i in r[0]["items"]]
+              for label, r in rules.items() if label != "Marine Ecology & Organismal Biology") and len(rules) == 3, list(rules))
+    research = [s for s in found["sections"] if s["name"] == "Internship/Research"][0]["requirement"]
+    check("focus math: Internship/Research says 3 units", research.get("text", "").startswith("3 units"), research)
+
+
+def test_competencies_share():
+    """Environmental Engineering: 'you can demonstrate achieving the required
+    competencies, while also meeting your major requirements'."""
+    section = [s for s in program("environmental-engineering-bs")["sections"] if "Competencies" in s["name"]]
+    check("competencies: Environmental Engineering's competencies may share courses",
+          len(section) == 1 and section[0]["requirement"].get("may_share") is True, section[:1])
+
+
+def test_suggested_double_count():
+    """Plant Sciences BS, Applied Plant Ecology Option: 'Suggest selecting one
+    of these to meet the major's Ecology depth requirement' (ENH 160 & 160L,
+    PLB 117, PLS 147 & 147L): one of them counts in both places."""
+    shared = [n for n in in_program("plant-sciences-bs", "PLB 117") if n.get("may_share")]
+    check("suggested: the footnoted Ecology courses may count in the option too",
+          len(shared) == 1 and {"ENH 160", "PLB 117", "PLS 147"} <=
+          {c for i in shared[0]["items"] for c in ([i.get("code")] + [j.get("code") for j in i.get("items") or []])}, shared)
+
+
+def test_two_more_from_lists():
+    """Design AB: 'Choose two from list A, B, or C that have not been
+    previously counted', and List B includes 'One from the following approved
+    list may count': those courses are options of the two, one at most."""
+    two = [n for n in in_program("design-ab", "CDM 100") if n.get("count") == 2]
+    check("two more: Design's last two may include one approved non-DES course",
+          len(two) == 1 and any(l.get("most") == 1 and "DRA 124A" in l["codes"] for l in two[0].get("limits", [])), two[:1])
+
+
+def test_technical_electives_counted():
+    """Biochemical Engineering's technical electives were words only, so no
+    course could count: now 8 units of upper division engineering or science
+    courses, at least 3 of them engineering, at most 4 of ECH 192/198/199."""
+    lists = [n for n in in_program("biochemical-engineering-bs", "ECH 155") if n.get("units") == 8]
+    limits = lists[0].get("limits", []) if lists else []
+    check("technical: Biochemical Engineering counts 8 units of technical electives",
+          len(lists) == 1 and any(i.get("code") == "MCB 120L" or i.get("code") == "STA 108" for i in lists[0]["items"]), len(lists))
+    check("technical: at least 3 engineering units, at most 4 of ECH 192/198/199",
+          any(l.get("least") == 3 and l.get("units") and "ECH 155" in l["codes"] and "STA 108" not in l["codes"] for l in limits) and
+          {"most": 4, "units": True, "codes": ["ECH 192", "ECH 198", "ECH 199"]} in limits, limits[:0])
+    check("technical: no 190C, and no outside 192/198/199",
+          lists and not any(i.get("code") in ("ECH 190C", "ECS 199", "BIS 192", "MAT 198") for i in lists[0]["items"]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -180,5 +620,23 @@ if __name__ == "__main__":
     test_readings(ucd_parser)
     test_labels(ucd_parser)
     test_printed_units()
+    test_retired_codes()
+    test_missing_courses()
+    test_unit_caps()
+    test_bulleted_lists()
+    test_page_replacements()
+    test_lists_can_be_filled()
+    test_topic_conditions()
+    test_excluded_courses()
+    test_course_in_two_categories()
+    test_one_row_across_groups()
+    test_emphasis_totals()
+    test_waivers()
+    test_series_as_courses()
+    test_focus_area_math()
+    test_competencies_share()
+    test_suggested_double_count()
+    test_two_more_from_lists()
+    test_technical_electives_counted()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

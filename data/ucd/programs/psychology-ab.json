@@ -118,6 +118,11 @@
            },
            {
             "type": "course",
+            "code": "ANT 001Y",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
             "code": "MCB 010",
             "status": "active"
            },
@@ -419,13 +424,14 @@
         "code": "PSC 148",
         "status": "active"
        }
-      ]
+      ],
+      "notes": "PSC 140, PSC 140V, PSC 140Y, HDE 100A, HDE 100AV, HDE 100B and HDE 100BV are one row on the page (alternatives for one course): only one of them counts in the core groups."
      },
      {
       "type": "choose",
       "count": 2,
       "label": "Second course from two of the four Core Groups",
-      "notes": "The two extra courses must come from two different Core Groups (two courses each from two groups, one each from the other two).",
+      "notes": "The two extra courses must come from two different Core Groups (two courses each from two groups, one each from the other two). PSC 140, PSC 140V, PSC 140Y, HDE 100A, HDE 100AV, HDE 100B and HDE 100BV are one row on the page (alternatives for one course): only one of them counts in the core groups.",
       "limits": [
        {
         "most": 1,
@@ -1192,9 +1198,11 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Biology; choose an option' with Option 1, Option 2 (BIO 001, or BIO 002/003 if prerequisites are met) and Option 3 (BIS 002A); BIO 001L and 002L are 'Recommended, not required'.",
+  "The page says 'Biology; choose an option' with Option 1, Option 2 (BIO 001, or BIO 002/003 if prerequisites are met) and Option 3 (BIS 002A); BIO 001L and 002L are 'Recommended, not required'. Courses the page lists as discontinued stay as options, not offered now (ANT 001Y).",
   "The page says 'Choose two courses each from two of the following Core Groups and one course each from the remaining two Core Groups.' The two extra courses must come from two different Core Groups (two courses each from two groups, one each from the other two), so at most one extra course per group.",
-  "The page says 'Additional units to achieve a total of 40 units of approved upper division major elective coursework' (subtotal 18 units) from any upper division PSC course except 197T or the listed non-Psychology options."
+  "The page says 'Additional units to achieve a total of 40 units of approved upper division major elective coursework' (subtotal 18 units) from any upper division PSC course except 197T or the listed non-Psychology options.",
+  "The page lists PSC 140 or 140V or 140Y or HDE 100A or 100AV or 100B or 100BV as one row of Core Group D; the site can't limit one choice across Group D and the second-course list, so the rule is a note on both.",
+  "The page lists PSC 140 or 140V or 140Y or HDE 100A or 100AV or 100B or 100BV as one row of Core Group D; the site can't limit one choice across Group D and the second-course list, so the rule is a note on both."
  ],
  "courses": [
   {
@@ -1205,6 +1213,11 @@
   {
    "code": "ANT 001",
    "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "ANT 001Y",
+   "status": "inactive",
    "section": "Preparatory Subject Matter"
   },
   {

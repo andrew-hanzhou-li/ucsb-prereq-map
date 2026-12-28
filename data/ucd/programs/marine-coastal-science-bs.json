@@ -288,6 +288,22 @@
           "status": "active"
          }
         ]
+       },
+       {
+        "type": "all",
+        "label": "MAT 021A-021B (Marine Ecology & Organismal Biology focus area only)",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 021A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021B",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -448,14 +464,46 @@
         ]
        },
        {
-        "type": "course",
-        "code": "EPS 150B",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 150B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150B",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "GEL 150B",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EPS 150C",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 150C",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150C",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "GEL 150C",
+          "status": "inactive"
+         }
+        ]
        }
       ]
      },
@@ -596,97 +644,198 @@
     "notes": "Complete at least four courses from one category, totaling at least 12 units.",
     "items": [
      {
-      "type": "choose",
-      "count": 4,
-      "min_units": 12,
+      "type": "all",
       "label": "Coastal Environmental Processes",
       "items": [
        {
-        "type": "course",
-        "code": "ATM 121A",
-        "status": "active"
+        "type": "choose",
+        "count": 4,
+        "min_units": 12,
+        "label": "Coastal Environmental Processes courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 121A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 121B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ATM 158",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHE 100",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "ETX 101",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 102A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ETX 127",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 140",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 140",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 141",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 143",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "HYD 144",
+          "status": "active"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 156",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "HYD 146",
+            "status": "inactive"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "WFC 153",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 157",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "ATM 121B",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ATM 158",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "CHE 100",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 152",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ETX 101",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ETX 102A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ETX 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ETX 127",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 140",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 134",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 141",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 143",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "HYD 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 153",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 157",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "may_share": true,
+        "label": "Mathematics for this focus area: a full series",
+        "notes": "MAT 017A-017C, MAT 019A-019C or MAT 021A-021C (the courses of Preparatory Mathematics count here too).",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 019A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021C",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ]
      },
      {
       "type": "all",
       "label": "Marine Ecology & Organismal Biology",
-      "notes": "Also required for this focus area: an organic chemistry series, BIS 101, BIS 104, and BIS 105 (or BIS 102 & BIS 103); math must be the MAT 017 or MAT 021 series.",
+      "notes": "Also required for this focus area: an organic chemistry series, BIS 101, BIS 104, and BIS 105 (or BIS 102 & BIS 103).",
       "items": [
        {
         "type": "choose",
@@ -697,6 +846,16 @@
          {
           "type": "course",
           "code": "ANS 131",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 122",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "BIS 122P",
           "status": "active"
          },
          {
@@ -720,6 +879,16 @@
           "status": "active"
          },
          {
+          "type": "course",
+          "code": "ESP 155",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155L",
+          "status": "inactive"
+         },
+         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -739,6 +908,11 @@
           "type": "course",
           "code": "EVE 101",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 106",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -927,104 +1101,253 @@
           ]
          }
         ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "may_share": true,
+        "label": "Mathematics for this focus area: MAT 017A-017C or MAT 021A-021B",
+        "notes": "Students in the Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B (the courses of Preparatory Mathematics count here too).",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ]
      },
      {
-      "type": "choose",
-      "count": 4,
-      "min_units": 12,
+      "type": "all",
       "label": "Oceans & the Earth System",
       "items": [
        {
-        "type": "course",
-        "code": "ATM 116",
-        "status": "active"
+        "type": "choose",
+        "count": 4,
+        "min_units": 12,
+        "label": "Oceans & the Earth System courses",
+        "items": [
+         {
+          "type": "course",
+          "code": "ATM 116",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESM 121",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 110",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 161",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 162",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 166",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 169",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EVE 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 107",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 107",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 107L",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 107L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 108",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 108",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 109",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 109",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 109L",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 109L",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 144",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SAS 120",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 144",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "WFC 154",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "ESM 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESM 121",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 110",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 161",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 162",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 166",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "ESP 169",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EVE 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 107",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 107L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 109",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 109L",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EPS 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SAS 120",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 144",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "WFC 154",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "may_share": true,
+        "label": "Mathematics for this focus area: a full series",
+        "notes": "MAT 017A-017C, MAT 019A-019C or MAT 021A-021C (the courses of Preparatory Mathematics count here too).",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 017A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 017C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 019A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 019C",
+            "status": "active"
+           }
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021C",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -1069,6 +1392,11 @@
         "status": "active"
        },
        {
+        "type": "course",
+        "code": "GEL 182",
+        "status": "inactive"
+       },
+       {
         "type": "choose",
         "count": 1,
         "items": [
@@ -1107,7 +1435,7 @@
   {
    "name": "Internship/Research",
    "requirement": {
-    "text": "A research or internship project under any department’s 192/199 course as long as it’s marine-related, educational, and upper division. ETX 127 / NUT 127 may satisfy both a course and the Research Requirement.",
+    "text": "3 units: a research or internship project under any department’s 192/199 course as long as it’s marine-related, educational, and upper division. ETX 127 / NUT 127 may satisfy both a course and the Research Requirement.",
     "type": "text"
    }
   },
@@ -1139,6 +1467,11 @@
         "type": "course",
         "code": "ESP 152",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ESP 155",
+        "status": "inactive"
        },
        {
         "type": "course",
@@ -1184,6 +1517,16 @@
        },
        {
         "type": "course",
+        "code": "ESP 155",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "EVE 106",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
         "code": "EVE 114",
         "status": "active"
        },
@@ -1226,8 +1569,18 @@
        },
        {
         "type": "course",
+        "code": "GEL 107",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
         "code": "EPS 107",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEL 108",
+        "status": "inactive"
        },
        {
         "type": "course",
@@ -1251,12 +1604,12 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose a series' (017, 019 or 021); the outline joined a MAT 016 choice and the 017 series into one required branch, which blocks the 017 option.",
+  "The page says 'Choose a series' (017, 019 or 021); the outline joined a MAT 016 choice and the 017 series into one required branch, which blocks the 017 option. 'Students in Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B': MAT 021A-021B is enough for that focus area only; each focus area now holds its own math rule.",
   "The page says the organic chemistry series is 'only required for students in the Marine Ecology & Organismal Biology focus area' (0-13 units).",
   "The page labels BIS 101, BIS 104, BIS 105 (or BIS 102 & 103) 'Marine Ecology & Organismal Biology Focus Area Only' (0-13 units).",
-  "The page gives one focus-area requirement (four courses, 12 units, from one category) and marks the organic chemistry and BIS 101/104/105 courses as Marine Ecology & Organismal Biology focus area only.",
-  "The page says to fulfill the field requirement by Bodega Marine Laboratory residence OR by taking two of the listed courses; the outline also required all eight listed courses.",
-  "The page's Breadth Requirement says 'Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units'; the outline has no breadth requirement at all."
+  "The page gives one focus-area requirement (four courses, 12 units, from one category) and marks the organic chemistry and BIS 101/104/105 courses as Marine Ecology & Organismal Biology focus area only. Courses the page lists as discontinued stay as options, not offered now (ESP 155, ESP 155L, EVE 106, GEL 107, GEL 107L, GEL 108, GEL 109, GEL 109L, GEL 140, GEL 144, GEL 156, HYD 146). BIS 122 and BIS 122P (to be discontinued for winter 2027) are listed too. The page's math rule differs by focus area ('students in Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B'), so each focus area checks the series it needs.",
+  "The page says to fulfill the field requirement by Bodega Marine Laboratory residence OR by taking two of the listed courses; the outline also required all eight listed courses. Courses the page lists as discontinued stay as options, not offered now (GEL 182).",
+  "The page's Breadth Requirement says 'Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units'; the outline has no breadth requirement at all. Courses the page lists as discontinued stay as options, not offered now (ESP 155, EVE 106)."
  ],
  "courses": [
   {
@@ -1363,6 +1716,16 @@
    "code": "BIS 105",
    "status": "active",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "BIS 122",
+   "status": "active",
+   "section": "Focus Area"
+  },
+  {
+   "code": "BIS 122P",
+   "status": "active",
+   "section": "Focus Area"
   },
   {
    "code": "BIS 124",
@@ -1560,6 +1923,16 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "ESP 150B",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "ESP 150C",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "ESP 151L",
    "status": "active",
    "section": "Field Requirement"
@@ -1567,6 +1940,16 @@
   {
    "code": "ESP 152",
    "status": "active",
+   "section": "Focus Area"
+  },
+  {
+   "code": "ESP 155",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "ESP 155L",
+   "status": "inactive",
    "section": "Focus Area"
   },
   {
@@ -1630,6 +2013,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "EVE 106",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
    "code": "EVE 111",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -1660,9 +2048,29 @@
    "section": "Focus Area"
   },
   {
+   "code": "GEL 107",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "GEL 107L",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "GEL 108",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "GEL 109",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
    "code": "GEL 109L",
    "status": "inactive",
-   "section": "Field Requirement"
+   "section": "Focus Area"
   },
   {
    "code": "GEL 116N",
@@ -1670,9 +2078,39 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "GEL 140",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "GEL 144",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
    "code": "GEL 150A",
    "status": "inactive",
    "section": "Depth Subject Matter"
+  },
+  {
+   "code": "GEL 150B",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "GEL 150C",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "GEL 156",
+   "status": "inactive",
+   "section": "Focus Area"
+  },
+  {
+   "code": "GEL 182",
+   "status": "inactive",
+   "section": "Field Requirement"
   },
   {
    "code": "HYD 103N",
@@ -1697,6 +2135,11 @@
   {
    "code": "HYD 144",
    "status": "active",
+   "section": "Focus Area"
+  },
+  {
+   "code": "HYD 146",
+   "status": "inactive",
    "section": "Focus Area"
   },
   {

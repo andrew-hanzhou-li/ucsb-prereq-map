@@ -587,7 +587,8 @@
          "DRA 124E",
          "DRA 128",
          "DRA 130",
-         "DRA 170"
+         "DRA 170",
+         "LED 141"
         ]
        }
       ],
@@ -652,6 +653,11 @@
         "type": "course",
         "code": "DES 132A",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DES 132B",
+        "status": "inactive"
        },
        {
         "type": "course",
@@ -910,6 +916,11 @@
        },
        {
         "type": "course",
+        "code": "LED 141",
+        "status": "active"
+       },
+       {
+        "type": "course",
         "code": "DES 154",
         "status": "active"
        },
@@ -944,7 +955,33 @@
       "type": "choose",
       "count": 2,
       "label": "Two more from List A, B or C that have not been previously counted",
-      "notes": "Substitutions may be allowed with prior departmental approval.",
+      "notes": "Substitutions may be allowed with prior departmental approval. One course from List B's approved non-DES list may count here, and only one in all: not if one already counts among the five.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "ART 110A",
+         "ART 110B",
+         "ART 113",
+         "ART 114A",
+         "CDM 100",
+         "CDM 104",
+         "CDM 125",
+         "CDM 130",
+         "CDM 131",
+         "CHI 172",
+         "DRA 124A",
+         "DRA 124B",
+         "DRA 124C",
+         "DRA 124D",
+         "DRA 124E",
+         "DRA 128",
+         "DRA 130",
+         "DRA 170",
+         "LED 141"
+        ]
+       }
+      ],
       "items": [
        {
         "type": "course",
@@ -1386,6 +1423,11 @@
        },
        {
         "type": "course",
+        "code": "DES 132B",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
         "code": "DES 134A",
         "status": "active"
        },
@@ -1578,6 +1620,101 @@
         "type": "course",
         "code": "DES 187",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 110A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 110B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 113",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ART 114A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 100",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 104",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 125",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CDM 131",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "CHI 172",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 124A",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 124B",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 124C",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 124D",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 124E",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 128",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 130",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DRA 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LED 141",
+        "status": "active"
        }
       ]
      }
@@ -1586,7 +1723,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C."
+  "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C. List B's discontinued courses are kept: DES 132B (not offered now) and LDA 141, which is LED 141 now (one of the approved non-DES courses). 'Choose two from list A, B, or C that have not been previously counted': List B includes 'One from the following approved list may count', so the approved non-DES courses are options here too (one at most; the site can't hold the one across both lists, so a note says it)."
  ],
  "courses": [
   {
@@ -2040,6 +2177,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "DES 132B",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "DES 134A",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -2346,6 +2488,11 @@
   },
   {
    "code": "DRA 170",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "LED 141",
    "status": "active",
    "section": "Depth Subject Matter"
   },

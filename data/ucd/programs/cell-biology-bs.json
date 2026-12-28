@@ -582,8 +582,8 @@
           "items": [
            {
             "type": "course",
-            "code": "MMG 102",
-            "status": "active"
+            "code": "MIC 102",
+            "status": "inactive"
            },
            {
             "type": "course",
@@ -593,9 +593,20 @@
           ]
          },
          {
-          "type": "course",
-          "code": "MMG 102",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MMG 102",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MIC 102",
+            "status": "inactive"
+           }
+          ]
          },
          {
           "type": "choose",
@@ -614,19 +625,52 @@
           ]
          },
          {
-          "type": "course",
-          "code": "MMG 170",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MMG 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MIC 170",
+            "status": "inactive"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MMG 172",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MMG 172",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MIC 172",
+            "status": "inactive"
+           }
+          ]
          },
          {
-          "type": "course",
-          "code": "MMG 175",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "MMG 175",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "MIC 175",
+            "status": "inactive"
+           }
+          ]
          },
          {
           "type": "course",
@@ -705,7 +749,51 @@
           "type": "text"
          }
         ],
-        "notes": "No more than 4 units of variable-unit courses (192, 193, 194H, 199) can be used for credit in this category. Note: Although a course might be listed in more than one category, that course may satisfy only one requirement in the entire major."
+        "notes": "No more than 4 units of variable-unit courses (192, 193, 194H, 199) can be used for credit in this category. Note: Although a course might be listed in more than one category, that course may satisfy only one requirement in the entire major.",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "BIS 027A",
+           "BIS 027B"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "EVE 100",
+           "EVE 100V"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "MIC 102",
+           "MIC 103L"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "MMG 103L",
+           "MIC 103L"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "NPB 101",
+           "NPB 101V"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "MMI 188A",
+           "MMI 188B"
+          ]
+         }
+        ]
        }
       ],
       "label": "Restricted Electives"
@@ -1014,7 +1102,27 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "MIC 103L",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MIC 170",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MIC 172",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "MIC 175",
    "status": "inactive",
    "section": "Depth Subject Matter"
   },

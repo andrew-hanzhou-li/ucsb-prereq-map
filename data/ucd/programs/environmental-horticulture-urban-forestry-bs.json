@@ -62,9 +62,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "LED 030",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 030",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 030",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Landscape Architecture"
@@ -446,6 +457,11 @@
          },
          {
           "type": "course",
+          "code": "ENH 150",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
           "code": "EVE 100V",
           "status": "active"
          },
@@ -470,6 +486,11 @@
           "type": "course",
           "code": "ESP 127",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155L",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -542,6 +563,26 @@
           "type": "course",
           "code": "WFC 157",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLB 108",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLS 102",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLS 127",
+          "status": "active"
          }
         ]
        },
@@ -559,6 +600,11 @@
           "type": "course",
           "code": "ESP 127",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155L",
+          "status": "inactive"
          },
          {
           "type": "course",
@@ -624,6 +670,26 @@
           "type": "course",
           "code": "WFC 157",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLB 108",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLS 102",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PLS 127",
+          "status": "active"
          }
         ]
        }
@@ -682,7 +748,7 @@
  ],
  "overrides_applied": [
   "Every course in the page's 'Choose one' group (ENH 105, PLS 102, PLB 108) is discontinued, and the page says 'PLS/PLB 102 & PLB/EVE 108 are replaced by PLS/EVE/PLB 127'.",
-  "The page says '(a) Choose one', '(b) Choose one', and the GIS line is 'LED 150 OR SAS 018 OR LDA 150 OR ABT 150'; the file made (a) and (b) all-required and garbled the Urban Landscape Management list."
+  "The page says '(a) Choose one', '(b) Choose one', and the GIS line is 'LED 150 OR SAS 018 OR LDA 150 OR ABT 150'; the file made (a) and (b) all-required and garbled the Urban Landscape Management list. Courses the page lists as discontinued stay as options, not offered now (ENH 150, ESP 155, ESP 155L, PLB 108, PLS 102)."
  ],
  "courses": [
   {
@@ -766,6 +832,11 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "ENH 150",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
    "code": "ENH 160",
    "status": "active",
    "section": "Option (choose one)"
@@ -806,6 +877,16 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "ESP 155",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
+   "code": "ESP 155L",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
    "code": "EVE 100",
    "status": "active",
    "section": "Option (choose one)"
@@ -814,6 +895,11 @@
    "code": "EVE 100V",
    "status": "active",
    "section": "Option (choose one)"
+  },
+  {
+   "code": "LDA 030",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
   },
   {
    "code": "LED 030",

@@ -202,6 +202,16 @@
           "code": "PLS 049",
           "status": "active"
          }
+        ],
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "NUT 010",
+           "NUT 010V",
+           "NUT 010Y"
+          ]
+         }
         ]
        }
       ],
@@ -975,6 +985,11 @@
          },
          {
           "type": "course",
+          "code": "ENH 150",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
           "code": "ENH 160",
           "status": "active"
          },
@@ -1237,6 +1252,15 @@
               "code": "ECN 160B",
               "status": "active"
              }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "ECN 160A",
+               "ECN 160AY"
+              ]
+             }
             ]
            }
           ]
@@ -1261,7 +1285,7 @@
   }
  ],
  "overrides_applied": [
-  "The page lists ESP 001, a Biology choice, 'Choose 16 units' and Restricted Electives as separate requirements; the file put the 16 units inside the BIS alternative so a student taking BIO 001/002 would skip them."
+  "The page lists ESP 001, a Biology choice, 'Choose 16 units' and Restricted Electives as separate requirements; the file put the 16 units inside the BIS alternative so a student taking BIO 001/002 would skip them. Courses the page lists as discontinued stay as options, not offered now (ENH 150)."
  ],
  "courses": [
   {
@@ -1587,6 +1611,11 @@
   {
    "code": "ENH 133",
    "status": "active",
+   "section": "Option (choose one)"
+  },
+  {
+   "code": "ENH 150",
+   "status": "inactive",
    "section": "Option (choose one)"
   },
   {

@@ -380,9 +380,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "MMG 102",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MMG 102",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "MIC 102",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -732,6 +743,15 @@
               "code": "NUT 199",
               "status": "active"
              }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "NUT 116B",
+               "NUT 116BY"
+              ]
+             }
             ]
            },
            {
@@ -1043,6 +1063,37 @@
               "code": "NUT 199",
               "status": "active"
              }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "HDE 100A",
+               "HDE 100AV"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "HDE 100B",
+               "HDE 100BV"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "UWP 104F",
+               "UWP 104FV",
+               "UWP 104FY"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "NUT 116B",
+               "NUT 116BY"
+              ]
+             }
             ]
            }
           ]
@@ -1337,6 +1388,57 @@
             "code": "SAS 090F",
             "status": "active"
            }
+          ],
+          "limits": [
+           {
+            "most": 1,
+            "codes": [
+             "CHI 010",
+             "CHI 010V"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "ECN 001B",
+             "ECN 001BV"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "FST 010",
+             "FST 010V"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "GSW 050",
+             "GSW 050V"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "HDE 012",
+             "HDE 012V"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "POL 001",
+             "POL 001Y"
+            ]
+           },
+           {
+            "most": 1,
+            "codes": [
+             "SAS 002",
+             "SAS 002V"
+            ]
+           }
           ]
          }
         ]
@@ -1439,6 +1541,15 @@
               "type": "course",
               "code": "NUT 199",
               "status": "active"
+             }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "NUT 116B",
+               "NUT 116BY"
+              ]
              }
             ]
            },
@@ -1579,6 +1690,11 @@
               "type": "course",
               "code": "EXB 101",
               "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "EXB 102",
+              "status": "inactive"
              },
              {
               "type": "course",
@@ -1748,6 +1864,50 @@
               "code": "NUT 199",
               "status": "active"
              }
+            ],
+            "limits": [
+             {
+              "most": 1,
+              "codes": [
+               "EDU 120",
+               "EDU 120V"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "HDE 135",
+               "HDE 135V"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "CMN 136",
+               "CMN 136V"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "HDE 100A",
+               "HDE 100AV"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "HDE 100B",
+               "HDE 100BV"
+              ]
+             },
+             {
+              "most": 1,
+              "codes": [
+               "NUT 116B",
+               "NUT 116BY"
+              ]
+             }
             ]
            }
           ]
@@ -1762,7 +1922,7 @@
  ],
  "overrides_applied": [
   "The page lists BIO 001 & 001L (or BIS 002B), BIO 002 & 002L (or BIS 002A) and BIO 003 (or BIS 002C), all required; the file made them three alternatives.",
-  "The page gives two options, each with its own preparatory and depth courses and restricted electives ('Choose at least 9 units from Nutrition', balance from the other list); the file made the four pieces alternatives and required every balance course."
+  "The page gives two options, each with its own preparatory and depth courses and restricted electives ('Choose at least 9 units from Nutrition', balance from the other list); the file made the four pieces alternatives and required every balance course. Courses the page lists as discontinued stay as options, not offered now (EXB 102)."
  ],
  "courses": [
   {
@@ -2081,6 +2241,11 @@
    "section": "Option (choose one)"
   },
   {
+   "code": "EXB 102",
+   "status": "inactive",
+   "section": "Option (choose one)"
+  },
+  {
    "code": "EXB 110",
    "status": "active",
    "section": "Option (choose one)"
@@ -2229,6 +2394,11 @@
    "code": "MCB 162",
    "status": "active",
    "section": "Option (choose one)"
+  },
+  {
+   "code": "MIC 102",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
   },
   {
    "code": "MIC 103L",

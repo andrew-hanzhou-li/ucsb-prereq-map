@@ -1410,6 +1410,11 @@
              },
              {
               "type": "course",
+              "code": "GEL 163",
+              "status": "inactive"
+             },
+             {
+              "type": "course",
               "code": "EPS 146",
               "status": "active"
              }
@@ -1699,9 +1704,11 @@
       "items": [
        {
         "type": "all",
+        "label": "Preparatory Subject Matter",
         "items": [
          {
           "type": "all",
+          "label": "Physics",
           "items": [
            {
             "type": "choose",
@@ -1769,11 +1776,11 @@
             "code": "PHY 040",
             "status": "active"
            }
-          ],
-          "label": "Physics"
+          ]
          },
          {
           "type": "all",
+          "label": "Mathematics",
           "items": [
            {
             "type": "course",
@@ -1805,22 +1812,37 @@
             "code": "MAT 022B",
             "status": "active"
            }
-          ],
-          "label": "Mathematics"
+          ]
          }
-        ],
-        "label": "Preparatory Subject Matter"
+        ]
        },
        {
         "type": "all",
+        "label": "Depth Subject Matter",
+        "notes": "Similar courses from other departments may be substituted for courses in the depth subject matter requirements by obtaining prior written permission from the Undergraduate Curriculum Committee Chairperson.",
         "items": [
          {
           "type": "all",
+          "label": "Physics",
           "items": [
            {
-            "type": "course",
-            "code": "PHY 102",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "may_share": true,
+            "label": "PHY 102, or PHY 104B instead",
+            "notes": "Physics 102 is waived for students who take Physics 104B (one of the Additional Electives): PHY 104B counts here and as the elective.",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHY 102",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "PHY 104B",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
@@ -1857,11 +1879,11 @@
             "code": "PHY 116B",
             "status": "active"
            }
-          ],
-          "label": "Physics"
+          ]
          },
          {
           "type": "all",
+          "label": "Laboratory Requirement",
           "items": [
            {
             "type": "choose",
@@ -1884,11 +1906,11 @@
              }
             ]
            }
-          ],
-          "label": "Laboratory Requirement"
+          ]
          },
          {
           "type": "all",
+          "label": "Geology",
           "items": [
            {
             "type": "choose",
@@ -1911,11 +1933,11 @@
             "code": "ESP 150A",
             "status": "active"
            }
-          ],
-          "label": "Geology"
+          ]
          },
          {
           "type": "all",
+          "label": "Concentration Courses",
           "items": [
            {
             "type": "course",
@@ -1937,11 +1959,11 @@
             "code": "ATM 121B",
             "status": "active"
            }
-          ],
-          "label": "Concentration Courses"
+          ]
          },
          {
           "type": "all",
+          "label": "Additional Electives",
           "items": [
            {
             "type": "choose",
@@ -1980,12 +2002,9 @@
              }
             ]
            }
-          ],
-          "label": "Additional Electives"
+          ]
          }
-        ],
-        "label": "Depth Subject Matter",
-        "notes": "Similar courses from other departments may be substituted for courses in the depth subject matter requirements by obtaining prior written permission from the Undergraduate Curriculum Committee Chairperson."
+        ]
        }
       ]
      }
@@ -1995,7 +2014,8 @@
  ],
  "overrides_applied": [
   "The page says 'Choose one each from Computer Science (ECS), Mathematics (MAT), and Physics (PHY)' (12 units); the file also required every course in all three lists.",
-  "The page says 'Choose three' with three 'Choose one' groups (11 units); the file repeated each group a second time, doubling the electives."
+  "The page says 'Choose three' with three 'Choose one' groups (11 units); the file repeated each group a second time, doubling the electives.",
+  "Physical Oceanography's Additional Electives row says 'PHY 104B (Substitutions: Physics 102 is waived for students who take Physics 104B.)': PHY 102 or PHY 104B, and PHY 104B also counts as the elective."
  ],
  "courses": [
   {
@@ -2155,6 +2175,11 @@
   },
   {
    "code": "GEL 116N",
+   "status": "inactive",
+   "section": "Concentration (choose one)"
+  },
+  {
+   "code": "GEL 163",
    "status": "inactive",
    "section": "Concentration (choose one)"
   },

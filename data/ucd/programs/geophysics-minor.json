@@ -23,9 +23,20 @@
       "label": "Choose four",
       "items": [
        {
-        "type": "course",
-        "code": "EPS 131",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 131",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 131",
+          "status": "active"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -44,19 +55,52 @@
         ]
        },
        {
-        "type": "course",
-        "code": "EPS 161",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 161",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 161",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EPS 162",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 162",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 162",
+          "status": "active"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "EPS 163",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "GEL 163",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "EPS 163",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -146,9 +190,20 @@
         ]
        },
        {
-        "type": "course",
-        "code": "EPS 134",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 134",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "GEL 134",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "course",
@@ -159,6 +214,36 @@
         "type": "course",
         "code": "HYD 144",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "GEL 130",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GEL 142",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GEL 147",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GEL 149",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "GEL 156",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
+        "code": "HYD 146",
+        "status": "inactive"
        },
        {
         "type": "choose",
@@ -176,6 +261,29 @@
          }
         ]
        }
+      ],
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "EPS 160",
+         "GEL 160"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "EPS 102",
+         "GEL 101"
+        ]
+       },
+       {
+        "most": 1,
+        "codes": [
+         "EPS 116",
+         "GEL 116N"
+        ]
+       }
       ]
      }
     ]
@@ -183,7 +291,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course. The four courses are 14 or 15 of the 18 units, and 6 more were asked for."
+  "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course. The four courses are 14 or 15 of the 18 units, and 6 more were asked for. Courses the page lists as discontinued stay as options, not offered now (GEL 130, GEL 142, GEL 147, GEL 149, GEL 156, HYD 146)."
  ],
  "courses": [
   {
@@ -262,13 +370,68 @@
    "section": "Requirements"
   },
   {
+   "code": "GEL 130",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 131",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 134",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 142",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 147",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 149",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 156",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
    "code": "GEL 160",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 161",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 162",
+   "status": "inactive",
+   "section": "Requirements"
+  },
+  {
+   "code": "GEL 163",
    "status": "inactive",
    "section": "Requirements"
   },
   {
    "code": "HYD 144",
    "status": "active",
+   "section": "Requirements"
+  },
+  {
+   "code": "HYD 146",
+   "status": "inactive",
    "section": "Requirements"
   }
  ]

@@ -1222,6 +1222,16 @@
            "CHN 011",
            "CHN 050"
           ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "CHN 192",
+           "CHN 197T",
+           "CHN 198",
+           "CHN 199"
+          ]
          }
         ],
         "notes": "All upper division CHN courses (language and literature in translation) count; one approved lower division course (CHN 009, 010, 011 or 050) may also be used. Only 4 units from CHN 192, 197T, 198, 199 may be applied to the minor. For details, consult the undergraduate advisor."
@@ -1244,7 +1254,7 @@
        }
       ]
      },
-     "why": "The page says 20 units of upper division CHN courses, 'One approved lower division course may also be used', and proficiency 'normally through completion of' CHN 003BL or CHN 006; only 4 units from CHN 192/197T/198/199 count."
+     "why": "The page says 20 units of upper division CHN courses, 'One approved lower division course may also be used', and proficiency 'normally through completion of' CHN 003BL or CHN 006; only 4 units from CHN 192/197T/198/199 count. 'Only 4 units from CHN 192, 197T, 198, 199' is now counted, as a cap in units."
     }
    ]
   },
@@ -4894,6 +4904,12 @@
        },
        {
         "type": "range",
+        "subject": "EAE",
+        "from": 100,
+        "to": 189
+       },
+       {
+        "type": "range",
         "subject": "EBS",
         "from": 100,
         "to": 189
@@ -4965,6 +4981,66 @@
         "to": 189
        },
        {
+        "type": "range",
+        "subject": "BIM",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "EAE",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "EBS",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "ECH",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "ECI",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "ECS",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "EEC",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "EME",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "EMS",
+        "from": 198,
+        "to": 198
+       },
+       {
+        "type": "range",
+        "subject": "ENG",
+        "from": 198,
+        "to": 198
+       },
+       {
         "type": "course",
         "code": "ENG 190"
        },
@@ -4980,16 +5056,17 @@
       "label": "Engineering Electives",
       "limits": [
        {
-        "most": 1,
+        "most": 4,
+        "units": true,
         "codes": [
          "EBS 192",
          "EBS 199"
         ]
        }
       ],
-      "notes": "Upper division College of Engineering courses numbered 100-189, except ECI 123, ECS 188, ENG 103 and ENG 160; ENG 190 may be taken for 2 units; with approval of the lead undergraduate faculty advisor, up to 4 units of EBS 192 or EBS 199 may count."
+      "notes": "Upper division College of Engineering courses (BIM, EAE, EBS, ECH, ECI, ECS, EEC, EME, EMS, ENG), except ECI 123, ECS 188, ENG 103, ENG 160 and courses numbered 190-197 and 199; ENG 190 may be taken for 2 units; with approval of the lead undergraduate faculty advisor, up to 4 units of EBS 192 or EBS 199 may count."
      },
-     "why": "The page says: choose a minimum of 8 units; all upper division College of Engineering courses count except ECI 123, ECS 188, ENG 103, ENG 160 and courses 190-197 and 199 (except ENG 190); up to 4 units of EBS 192/199 with approval."
+     "why": "The page says: choose a minimum of 8 units; all upper division College of Engineering courses count except ECI 123, ECS 188, ENG 103, ENG 160 and courses 190-197 and 199 (except ENG 190); up to 4 units of EBS 192/199 with approval. Aerospace (EAE) courses and courses numbered 198 are College of Engineering courses the page does not except. 'Up to 4 units of EBS 192 or EBS 199' is a cap in units, not one course."
     },
     {
      "section": "Upper Division Required Courses",
@@ -5258,7 +5335,8 @@
       "label": "Science Electives",
       "limits": [
        {
-        "most": 1,
+        "most": 4,
+        "units": true,
         "codes": [
          "BIM 192",
          "BIM 199"
@@ -5535,7 +5613,8 @@
       "label": "Engineering Electives",
       "limits": [
        {
-        "most": 1,
+        "most": 4,
+        "units": true,
         "codes": [
          "BIM 192",
          "BIM 199"
@@ -5552,7 +5631,7 @@
       ],
       "notes": "Any letter graded upper division Biomedical Engineering course that is not required (not BIM 102, 161A, 161L, 099, 189A-C, 192, 199), or a course from the list; no more than 4 units from lower division coursework; with committee approval 4 units of BIM 192 or 199 may count."
      },
-     "why": "The page says: Engineering Electives, 20 units: any letter graded upper division BIM course not required, plus the listed courses (choose from them, not all required); no more than 4 units lower division."
+     "why": "The page says: Engineering Electives, 20 units: any letter graded upper division BIM course not required, plus the listed courses (choose from them, not all required); no more than 4 units lower division. '4 units of BIM 192 or BIM 199 may count' is a cap in units, not one course."
     }
    ]
   },
@@ -5712,7 +5791,15 @@
          },
          {
           "type": "course",
+          "code": "MIC 102"
+         },
+         {
+          "type": "course",
           "code": "MMG 162"
+         },
+         {
+          "type": "course",
+          "code": "MIC 162"
          },
          {
           "type": "course",
@@ -5824,7 +5911,7 @@
       ],
       "label": "Evolution & Ecology"
      },
-     "why": "The page lists under Evolution & Ecology: EVE 100, choose one microbiology/pathology course, choose one ecology course, choose BIS 105 or a series (BIS 102 & 103 / ABI 102 & 103), and at least 3 units from ENT 103-NEM 110; the 'OR's apply only to the BIS 105 / series row."
+     "why": "The page lists under Evolution & Ecology: EVE 100, choose one microbiology/pathology course, choose one ecology course, choose BIS 105 or a series (BIS 102 & 103 / ABI 102 & 103), and at least 3 units from ENT 103-NEM 110; the 'OR's apply only to the BIS 105 / series row. Courses the page lists as discontinued stay as options, not offered now (MIC 102, MIC 162)."
     }
    ]
   },
@@ -6027,7 +6114,8 @@
       "label": "Focused Electives",
       "limits": [
        {
-        "most": 1,
+        "most": 5,
+        "units": true,
         "codes": [
          "BIM 020",
          "BIO 002",
@@ -6037,11 +6125,21 @@
          "ENG 017V",
          "ENG 035"
         ]
+       },
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "EMS 190C",
+         "EMS 192",
+         "EMS 197T",
+         "EMS 199"
+        ]
        }
       ],
       "notes": "12 units. Courses used to satisfy degree requirements are not eligible. Up to 5 units from the lower division courses BIM 020, BIO 002/BIS 002A, EBS 075, ENG 017, ENG 035; remaining units from the upper division list or any upper division EMS course (max 4 units combined in EMS 190-197 or 199)."
      },
-     "why": "The page says: Focused Electives, 12 units; up to 5 units from the listed lower division courses, remaining units from the second list OR any upper division EMS courses (max 4 units in EMS 190-197, 199)."
+     "why": "The page says: Focused Electives, 12 units; up to 5 units from the listed lower division courses, remaining units from the second list OR any upper division EMS courses (max 4 units in EMS 190-197, 199). 'Up to 5 units from the lower division courses' and 'max 4 units combined in EMS 190-197 or 199' are caps in units, not one course."
     },
     {
      "section": "Upper Division Composition Requirement",
@@ -11799,6 +11897,10 @@
              },
              {
               "type": "course",
+              "code": "ANT 001Y"
+             },
+             {
+              "type": "course",
               "code": "MCB 010"
              },
              {
@@ -11853,7 +11955,7 @@
        }
       ]
      },
-     "why": "The page says 'Biology; choose an option' with Option 1, Option 2 (BIO 001, or BIO 002/003 if prerequisites are met) and Option 3 (BIS 002A); BIO 001L and 002L are 'Recommended, not required'."
+     "why": "The page says 'Biology; choose an option' with Option 1, Option 2 (BIO 001, or BIO 002/003 if prerequisites are met) and Option 3 (BIS 002A); BIO 001L and 002L are 'Recommended, not required'. Courses the page lists as discontinued stay as options, not offered now (ANT 001Y)."
     },
     {
      "section": "Depth Subject Matter",
@@ -12421,6 +12523,20 @@
       "notes": "Additional units to achieve a total of 40 units of approved upper division major elective coursework. Each course may only be used to satisfy one Psychology major requirement; the same course cannot be used for multiple requirements."
      },
      "why": "The page says 'Additional units to achieve a total of 40 units of approved upper division major elective coursework' (subtotal 18 units) from any upper division PSC course except 197T or the listed non-Psychology options."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Depth Subject Matter",
+     "label": "Core Group D: Developmental",
+     "note": "PSC 140, PSC 140V, PSC 140Y, HDE 100A, HDE 100AV, HDE 100B and HDE 100BV are one row on the page (alternatives for one course): only one of them counts in the core groups.",
+     "why": "The page lists PSC 140 or 140V or 140Y or HDE 100A or 100AV or 100B or 100BV as one row of Core Group D; the site can't limit one choice across Group D and the second-course list, so the rule is a note on both."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "label": "Second course from two of the four Core Groups",
+     "note": "PSC 140, PSC 140V, PSC 140Y, HDE 100A, HDE 100AV, HDE 100B and HDE 100BV are one row on the page (alternatives for one course): only one of them counts in the core groups.",
+     "why": "The page lists PSC 140 or 140V or 140Y or HDE 100A or 100AV or 100B or 100BV as one row of Core Group D; the site can't limit one choice across Group D and the second-course list, so the rule is a note on both."
     }
    ]
   },
@@ -14268,6 +14384,281 @@
       "label": "Applied Physics—Geophysics Concentration"
      },
      "why": "The page says 'Choose three' with three 'Choose one' groups (11 units); the file repeated each group a second time, doubling the electives."
+    },
+    {
+     "section": "Concentration (choose one)",
+     "label": "Applied Physics—Physical Oceanography Concentration",
+     "node": {
+      "type": "all",
+      "label": "Applied Physics—Physical Oceanography Concentration",
+      "items": [
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "PHY 009A"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009B"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009C"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009D"
+               }
+              ]
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "PHY 009HA"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009HB"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009HC"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009HD"
+               },
+               {
+                "type": "course",
+                "code": "PHY 009HE"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "PHY 040"
+           }
+          ],
+          "label": "Physics"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "MAT 021A"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021B"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021C"
+           },
+           {
+            "type": "course",
+            "code": "MAT 021D"
+           },
+           {
+            "type": "course",
+            "code": "MAT 022A"
+           },
+           {
+            "type": "course",
+            "code": "MAT 022B"
+           }
+          ],
+          "label": "Mathematics"
+         }
+        ],
+        "label": "Preparatory Subject Matter"
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "may_share": true,
+            "label": "PHY 102, or PHY 104B instead",
+            "notes": "Physics 102 is waived for students who take Physics 104B (one of the Additional Electives): PHY 104B counts here and as the elective.",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHY 102"
+             },
+             {
+              "type": "course",
+              "code": "PHY 104B"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "PHY 104A"
+           },
+           {
+            "type": "course",
+            "code": "PHY 105A"
+           },
+           {
+            "type": "course",
+            "code": "PHY 110A"
+           },
+           {
+            "type": "course",
+            "code": "PHY 110B"
+           },
+           {
+            "type": "course",
+            "code": "PHY 115A"
+           },
+           {
+            "type": "course",
+            "code": "PHY 116A"
+           },
+           {
+            "type": "course",
+            "code": "PHY 116B"
+           }
+          ],
+          "label": "Physics"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHY 116C"
+             },
+             {
+              "type": "course",
+              "code": "PHY 122A"
+             },
+             {
+              "type": "course",
+              "code": "PHY 122B"
+             }
+            ]
+           }
+          ],
+          "label": "Laboratory Requirement"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "GEL 116N"
+             },
+             {
+              "type": "course",
+              "code": "EPS 116"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "ESP 150A"
+           }
+          ],
+          "label": "Geology"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "course",
+            "code": "PHY 105C"
+           },
+           {
+            "type": "course",
+            "code": "ATM 120"
+           },
+           {
+            "type": "course",
+            "code": "ATM 121A"
+           },
+           {
+            "type": "course",
+            "code": "ATM 121B"
+           }
+          ],
+          "label": "Concentration Courses"
+         },
+         {
+          "type": "all",
+          "items": [
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "PHY 104B"
+             },
+             {
+              "type": "course",
+              "code": "PHY 112"
+             },
+             {
+              "type": "course",
+              "code": "PHY 116C"
+             },
+             {
+              "type": "choose",
+              "count": 1,
+              "items": [
+               {
+                "type": "course",
+                "code": "MAT 118A"
+               },
+               {
+                "type": "course",
+                "code": "MAT 118B"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "label": "Additional Electives"
+         }
+        ],
+        "label": "Depth Subject Matter",
+        "notes": "Similar courses from other departments may be substituted for courses in the depth subject matter requirements by obtaining prior written permission from the Undergraduate Curriculum Committee Chairperson."
+       }
+      ]
+     },
+     "why": "Physical Oceanography's Additional Electives row says 'PHY 104B (Substitutions: Physics 102 is waived for students who take Physics 104B.)': PHY 102 or PHY 104B, and PHY 104B also counts as the elective."
     }
    ]
   },
@@ -15321,7 +15712,8 @@
           ]
          },
          {
-          "most": 1,
+          "most": 4,
+          "units": true,
           "codes": [
            "JPN 192",
            "JPN 197T",
@@ -15342,7 +15734,7 @@
        }
       ]
      },
-     "why": "The page asks for 20 units of upper division JPN, 'One approved lower division course may also be used' and 'Only 4 units from' JPN 192/197T/198/199; the file required JPN 010, 025, 050, 192, 197T, 198 and 199 outright."
+     "why": "The page asks for 20 units of upper division JPN, 'One approved lower division course may also be used' and 'Only 4 units from' JPN 192/197T/198/199; the file required JPN 010, 025, 050, 192, 197T, 198 and 199 outright. 'Only 4 units from' JPN 192/197T/198/199 is a cap in units, not one course."
     }
    ]
   },
@@ -16780,38 +17172,47 @@
           "type": "choose",
           "items": [
            {
-            "type": "all",
+            "type": "choose",
+            "count": 1,
+            "may_share": true,
+            "label": "ENH 160 & 160L, PLB 117 or PLS 147 & 147L",
+            "notes": "Suggest selecting one of these to meet the major’s Ecology depth requirement: in the Applied Plant Ecology Option, the one you take there counts here too.",
             "items": [
              {
-              "type": "course",
-              "code": "ENH 160"
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "ENH 160"
+               },
+               {
+                "type": "course",
+                "code": "ENH 160L"
+               }
+              ]
              },
              {
               "type": "course",
-              "code": "ENH 160L"
+              "code": "PLB 117"
+             },
+             {
+              "type": "all",
+              "items": [
+               {
+                "type": "course",
+                "code": "PLS 147"
+               },
+               {
+                "type": "course",
+                "code": "PLS 147L"
+               }
+              ]
              }
             ]
-           },
-           {
-            "type": "course",
-            "code": "PLB 117"
            },
            {
             "type": "course",
             "code": "PLS 136Y"
-           },
-           {
-            "type": "all",
-            "items": [
-             {
-              "type": "course",
-              "code": "PLS 147"
-             },
-             {
-              "type": "course",
-              "code": "PLS 147L"
-             }
-            ]
            },
            {
             "type": "course",
@@ -16859,7 +17260,7 @@
        }
       ]
      },
-     "why": "The page says 'Restricted electives; choose at least two from two different categories' (7-10 units); the file required every course in all three categories."
+     "why": "The page says 'Restricted electives; choose at least two from two different categories' (7-10 units); the file required every course in all three categories. The Applied Plant Ecology Option's footnote on ENH 160 & 160L, PLB 117 and PLS 147 & 147L says 'Suggest selecting one of these to meet the major’s Ecology depth requirement': one of them counts for both."
     },
     {
      "section": "Option (choose one)",
@@ -18169,7 +18570,7 @@
           ]
          }
         ],
-        "notes": "Fields: American Politics, Comparative Politics, International Relations, Political Theory. Take 4 courses in one field, 3 in a second and 2 in a third."
+        "notes": "Fields: American Politics, Comparative Politics, International Relations, Political Theory. Take 4 courses in one field, 3 in a second and 2 in a third. POL 187 is listed under both American Politics and Political Theory, and POL 126 under both Comparative Politics and International Relations: each counts in the field you use it for, so it is under neither field's cap here."
        },
        {
         "type": "choose",
@@ -18189,7 +18590,7 @@
        }
       ]
      },
-     "why": "The page says 'Four courses in one of the fields... Three courses in another... Two courses in another' plus two other upper division POL courses; the file turned each field's whole list into a separate all-required section."
+     "why": "The page says 'Four courses in one of the fields... Three courses in another... Two courses in another' plus two other upper division POL courses; the file turned each field's whole list into a separate all-required section. POL 187 (American Politics and Political Theory) and POL 126 (Comparative Politics and International Relations) are each listed in two fields, so neither field's at-most-4 cap holds them; a note says which fields they belong to."
     }
    ],
    "remove": [
@@ -19042,6 +19443,178 @@
          },
          {
           "type": "course",
+          "code": "FRE 002"
+         },
+         {
+          "type": "course",
+          "code": "FRE 002Y"
+         },
+         {
+          "type": "course",
+          "code": "FRE 003"
+         },
+         {
+          "type": "course",
+          "code": "FRE 003Y"
+         },
+         {
+          "type": "course",
+          "code": "GER 002"
+         },
+         {
+          "type": "course",
+          "code": "GER 002Y"
+         },
+         {
+          "type": "course",
+          "code": "GER 003"
+         },
+         {
+          "type": "course",
+          "code": "GER 003Y"
+         },
+         {
+          "type": "course",
+          "code": "ITA 002"
+         },
+         {
+          "type": "course",
+          "code": "ITA 002S"
+         },
+         {
+          "type": "course",
+          "code": "ITA 002Y"
+         },
+         {
+          "type": "course",
+          "code": "ITA 003"
+         },
+         {
+          "type": "course",
+          "code": "ITA 003S"
+         },
+         {
+          "type": "course",
+          "code": "ITA 003Y"
+         },
+         {
+          "type": "course",
+          "code": "ITA 008A"
+         },
+         {
+          "type": "course",
+          "code": "ITA 008AS"
+         },
+         {
+          "type": "course",
+          "code": "ITA 008B"
+         },
+         {
+          "type": "course",
+          "code": "ITA 008BS"
+         },
+         {
+          "type": "course",
+          "code": "ITA 021"
+         },
+         {
+          "type": "course",
+          "code": "ITA 021S"
+         },
+         {
+          "type": "course",
+          "code": "ITA 021Y"
+         },
+         {
+          "type": "course",
+          "code": "ITA 022"
+         },
+         {
+          "type": "course",
+          "code": "ITA 022S"
+         },
+         {
+          "type": "course",
+          "code": "ITA 022Y"
+         },
+         {
+          "type": "course",
+          "code": "ITA 023"
+         },
+         {
+          "type": "course",
+          "code": "ITA 023S"
+         },
+         {
+          "type": "course",
+          "code": "ITA 023Y"
+         },
+         {
+          "type": "course",
+          "code": "POR 002"
+         },
+         {
+          "type": "course",
+          "code": "POR 003"
+         },
+         {
+          "type": "course",
+          "code": "POR 008"
+         },
+         {
+          "type": "course",
+          "code": "POR 021"
+         },
+         {
+          "type": "course",
+          "code": "POR 022"
+         },
+         {
+          "type": "course",
+          "code": "POR 023"
+         },
+         {
+          "type": "course",
+          "code": "POR 028"
+         },
+         {
+          "type": "course",
+          "code": "POR 031"
+         },
+         {
+          "type": "course",
+          "code": "SPA 002"
+         },
+         {
+          "type": "course",
+          "code": "SPA 002V"
+         },
+         {
+          "type": "course",
+          "code": "SPA 002Y"
+         },
+         {
+          "type": "course",
+          "code": "SPA 003"
+         },
+         {
+          "type": "course",
+          "code": "SPA 003V"
+         },
+         {
+          "type": "course",
+          "code": "SPA 003Y"
+         },
+         {
+          "type": "course",
+          "code": "SPA 023"
+         },
+         {
+          "type": "course",
+          "code": "SPA 024"
+         },
+         {
+          "type": "course",
           "code": "VEN 190X"
          },
          {
@@ -19059,11 +19632,82 @@
         ],
         "units": 28,
         "label": "Restricted Electives",
-        "notes": "In consultation with advisor, choose 28 units from five areas: (A) Plant Science, (B) Food Science & Microbiology, (C) Economics & Business, (D) Language, (E) Internship."
+        "notes": "In consultation with advisor, choose 28 units from five areas: (A) Plant Science, (B) Food Science & Microbiology, (C) Economics & Business, (D) Language, (E) Internship.",
+        "limits": [
+         {
+          "most": 12,
+          "units": true,
+          "codes": [
+           "FRE 021",
+           "FRE 021Y",
+           "FRE 022",
+           "FRE 022Y",
+           "FRE 023",
+           "FRE 023Y",
+           "GER 011",
+           "GER 020",
+           "GER 021",
+           "GER 022",
+           "SPA 021",
+           "SPA 021V",
+           "SPA 021Y",
+           "SPA 022",
+           "SPA 022V",
+           "SPA 022Y",
+           "SPA 031",
+           "SPA 032",
+           "SPA 033",
+           "SPA 033V",
+           "FRE 002",
+           "FRE 002Y",
+           "FRE 003",
+           "FRE 003Y",
+           "GER 002",
+           "GER 002Y",
+           "GER 003",
+           "GER 003Y",
+           "ITA 002",
+           "ITA 002S",
+           "ITA 002Y",
+           "ITA 003",
+           "ITA 003S",
+           "ITA 003Y",
+           "ITA 008A",
+           "ITA 008AS",
+           "ITA 008B",
+           "ITA 008BS",
+           "ITA 021",
+           "ITA 021S",
+           "ITA 021Y",
+           "ITA 022",
+           "ITA 022S",
+           "ITA 022Y",
+           "ITA 023",
+           "ITA 023S",
+           "ITA 023Y",
+           "POR 002",
+           "POR 003",
+           "POR 008",
+           "POR 021",
+           "POR 022",
+           "POR 023",
+           "POR 028",
+           "POR 031",
+           "SPA 002",
+           "SPA 002V",
+           "SPA 002Y",
+           "SPA 003",
+           "SPA 003V",
+           "SPA 003Y",
+           "SPA 023",
+           "SPA 024"
+          ]
+         }
+        ]
        }
       ]
      },
-     "why": "The page says 'choose 28 units from the following five areas'; the file turned each area's list into an all-required section."
+     "why": "The page says 'choose 28 units from the following five areas'; the file turned each area's list into an all-required section. The language area is 'Maximum 12 units, not counting course 001, of one of the following languages: French, German, Italian, Portuguese or Spanish': the elementary, intermediate and conversation courses of all five languages count, at most 12 units in all (the page lists only the qualifying intermediate courses; which upper division courses are taught in English it doesn't say, so those stay in the note)."
     },
     {
      "section": "Preparatory Subject Matter",
@@ -19354,6 +19998,14 @@
          },
          {
           "type": "course",
+          "code": "EVE 110"
+         },
+         {
+          "type": "course",
+          "code": "EVE 140"
+         },
+         {
+          "type": "course",
           "code": "EVE 180B"
          },
          {
@@ -19402,6 +20054,14 @@
          {
           "type": "course",
           "code": "BIS 180L"
+         },
+         {
+          "type": "course",
+          "code": "EVE 105"
+         },
+         {
+          "type": "course",
+          "code": "EVE 106"
          },
          {
           "type": "course",
@@ -19455,7 +20115,7 @@
       "notes": "A minimum of six hours/week of laboratory or field work. A course may fulfill both the lab and a depth topic requirement. Other courses with approval of the faculty advisor.",
       "may_share": true
      },
-     "why": "The page says choose two courses with three hours of lab/field work a week, or one with six hours; the listed courses are the choices, not all required. The page also says 'a course may fulfill both the lab and a depth topic requirement', so the group is marked may_share."
+     "why": "The page says choose two courses with three hours of lab/field work a week, or one with six hours; the listed courses are the choices, not all required. The page also says 'a course may fulfill both the lab and a depth topic requirement', so the group is marked may_share. Courses the page lists as discontinued stay as options, not offered now (EVE 105, EVE 106, EVE 110, EVE 140)."
     },
     {
      "section": "Depth Subject Matter",
@@ -19829,6 +20489,14 @@
          {
           "type": "course",
           "code": "SAS 121"
+         },
+         {
+          "type": "course",
+          "code": "WMS 102"
+         },
+         {
+          "type": "course",
+          "code": "HIS 109B"
          }
         ],
         "label": "Global Communities Option",
@@ -20031,6 +20699,18 @@
          {
           "type": "course",
           "code": "SOC 180A"
+         },
+         {
+          "type": "course",
+          "code": "ARE 171A"
+         },
+         {
+          "type": "course",
+          "code": "SOC 158"
+         },
+         {
+          "type": "course",
+          "code": "SOC 180B"
          }
         ],
         "label": "Organization & Management Option",
@@ -20508,6 +21188,50 @@
          {
           "type": "course",
           "code": "SOC 152"
+         },
+         {
+          "type": "course",
+          "code": "ESP 165N"
+         },
+         {
+          "type": "course",
+          "code": "SOC 154"
+         },
+         {
+          "type": "course",
+          "code": "HIS 109B"
+         },
+         {
+          "type": "course",
+          "code": "ESP 164"
+         },
+         {
+          "type": "course",
+          "code": "ESP 166N"
+         },
+         {
+          "type": "course",
+          "code": "SOC 102"
+         },
+         {
+          "type": "course",
+          "code": "HDE 101"
+         },
+         {
+          "type": "course",
+          "code": "HDE 102"
+         },
+         {
+          "type": "course",
+          "code": "HDE 103"
+         },
+         {
+          "type": "course",
+          "code": "HDE 140L"
+         },
+         {
+          "type": "course",
+          "code": "SOC 134"
          }
         ],
         "label": "Policy, Planning, & Social Services Option",
@@ -20545,7 +21269,7 @@
       "label": "Area of Specialization (choose one)",
       "notes": "Students may consult a faculty advisor to identify an emphasis within the option and select suitable courses."
      },
-     "why": "The page says 'Choose one area of specialization from three options listed below for 24 units, including at least one CRD course from the option'; the topic headings inside an option are suggested emphases, not all-required lists."
+     "why": "The page says 'Choose one area of specialization from three options listed below for 24 units, including at least one CRD course from the option'; the topic headings inside an option are suggested emphases, not all-required lists. Courses the page lists as discontinued stay as options, not offered now (ARE 171A, ESP 164, ESP 165N, ESP 166N, HDE 101, HDE 102, HDE 103, HDE 140L, HIS 109B, SOC 102, SOC 134, SOC 154, SOC 158, SOC 180B, WMS 102)."
     },
     {
      "section": "Community & Regional Development English Coursework Requirement",
@@ -22059,6 +22783,10 @@
            },
            {
             "type": "course",
+            "code": "ENH 150"
+           },
+           {
+            "type": "course",
             "code": "EVE 100V"
            },
            {
@@ -22078,6 +22806,10 @@
            {
             "type": "course",
             "code": "ESP 127"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155L"
            },
            {
             "type": "course",
@@ -22138,6 +22870,18 @@
            {
             "type": "course",
             "code": "WFC 157"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155"
+           },
+           {
+            "type": "course",
+            "code": "PLB 108"
+           },
+           {
+            "type": "course",
+            "code": "PLS 102"
            }
           ],
           "label": "(b) Choose one"
@@ -22153,6 +22897,10 @@
            {
             "type": "course",
             "code": "ESP 127"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155L"
            },
            {
             "type": "course",
@@ -22206,6 +22954,18 @@
            {
             "type": "course",
             "code": "WFC 157"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155"
+           },
+           {
+            "type": "course",
+            "code": "PLB 108"
+           },
+           {
+            "type": "course",
+            "code": "PLS 102"
            }
           ],
           "label": "(c) One additional class from section a or b"
@@ -22257,7 +23017,7 @@
       "label": "Area of Specialization (choose one)",
       "notes": "No course may be used to satisfy more than one requirement."
      },
-     "why": "The page says '(a) Choose one', '(b) Choose one', and the GIS line is 'LED 150 OR SAS 018 OR LDA 150 OR ABT 150'; the file made (a) and (b) all-required and garbled the Urban Landscape Management list."
+     "why": "The page says '(a) Choose one', '(b) Choose one', and the GIS line is 'LED 150 OR SAS 018 OR LDA 150 OR ABT 150'; the file made (a) and (b) all-required and garbled the Urban Landscape Management list. Courses the page lists as discontinued stay as options, not offered now (ENH 150, ESP 155, ESP 155L, PLB 108, PLS 102)."
     }
    ],
    "remove": [
@@ -22955,6 +23715,10 @@
          },
          {
           "type": "course",
+          "code": "ENH 150"
+         },
+         {
+          "type": "course",
           "code": "ENH 160"
          },
          {
@@ -22977,7 +23741,7 @@
       ],
       "label": "Environmental Issues Option"
      },
-     "why": "The page lists ESP 001, a Biology choice, 'Choose 16 units' and Restricted Electives as separate requirements; the file put the 16 units inside the BIS alternative so a student taking BIO 001/002 would skip them."
+     "why": "The page lists ESP 001, a Biology choice, 'Choose 16 units' and Restricted Electives as separate requirements; the file put the 16 units inside the BIS alternative so a student taking BIO 001/002 would skip them. Courses the page lists as discontinued stay as options, not offered now (ENH 150)."
     }
    ]
   },
@@ -23086,6 +23850,10 @@
          {
           "type": "course",
           "code": "SSC 109"
+         },
+         {
+          "type": "course",
+          "code": "ANT 103"
          }
         ],
         "label": "(1) Ecological, Environmental, & Energy Studies Track",
@@ -23150,6 +23918,10 @@
          {
           "type": "course",
           "code": "IAD 170"
+         },
+         {
+          "type": "course",
+          "code": "IRE 190"
          }
         ],
         "label": "(2) Policy & Management Focus Track",
@@ -23206,6 +23978,14 @@
          {
           "type": "course",
           "code": "IAD 160"
+         },
+         {
+          "type": "course",
+          "code": "ANT 103"
+         },
+         {
+          "type": "course",
+          "code": "EVE 138"
          }
         ],
         "label": "(3) Agriculture, Food, & Fiber Systems Track",
@@ -23214,7 +23994,7 @@
       ],
       "label": "Track (choose one)"
      },
-     "why": "The page says 'Choose one of the following tracks' and under each track 'Choose 16-17 units'; the file also lists every track course as required."
+     "why": "The page says 'Choose one of the following tracks' and under each track 'Choose 16-17 units'; the file also lists every track course as required. Courses the page lists as discontinued stay as options, not offered now (ANT 103, EVE 138); IRE 190 (to be discontinued for winter 2027) is listed too."
     }
    ]
   },
@@ -24209,6 +24989,10 @@
            {
             "type": "course",
             "code": "ANT 001"
+           },
+           {
+            "type": "course",
+            "code": "ANT 001Y"
            }
           ]
          },
@@ -24275,6 +25059,14 @@
            },
            {
             "type": "course",
+            "code": "ANT 140A"
+           },
+           {
+            "type": "course",
+            "code": "ANT 140B"
+           },
+           {
+            "type": "course",
             "code": "ANT 141"
            },
            {
@@ -24328,7 +25120,7 @@
       ],
       "label": "A.B. Anthropology―Sociocultural Emphasis"
      },
-     "why": "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it."
+     "why": "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it. Courses the page lists as discontinued stay as options, not offered now (ANT 001Y, ANT 140A, ANT 140B)."
     }
    ],
    "units": [
@@ -26573,6 +27365,10 @@
                },
                {
                 "type": "course",
+                "code": "EXB 102"
+               },
+               {
+                "type": "course",
                 "code": "EXB 110"
                },
                {
@@ -26725,7 +27521,7 @@
       "label": "Major option (choose one)",
       "notes": "The remaining preparatory and depth subject matter depends on the option chosen."
      },
-     "why": "The page gives two options, each with its own preparatory and depth courses and restricted electives ('Choose at least 9 units from Nutrition', balance from the other list); the file made the four pieces alternatives and required every balance course."
+     "why": "The page gives two options, each with its own preparatory and depth courses and restricted electives ('Choose at least 9 units from Nutrition', balance from the other list); the file made the four pieces alternatives and required every balance course. Courses the page lists as discontinued stay as options, not offered now (EXB 102)."
     }
    ]
   },
@@ -27268,8 +28064,18 @@
         "code": "EVE 175"
        },
        {
-        "type": "course",
-        "code": "MMG 180"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "MIC 105"
+         },
+         {
+          "type": "course",
+          "code": "MMG 180"
+         }
+        ]
        },
        {
         "type": "course",
@@ -27302,7 +28108,7 @@
       ],
       "notes": "Complete two or more from this list (5-10 units) to bring the minor to 18-26 units total. ECS 124 and ECS 129 may not count both here and as the Bioinformatics core."
      },
-     "why": "The page says 'Complete two or more from the following list to achieve a total of 18-26 units' (the minor total); the file required 18 units from the electives alone."
+     "why": "The page says 'Complete two or more from the following list to achieve a total of 18-26 units' (the minor total); the file required 18 units from the electives alone. Courses the page lists as discontinued stay as options, not offered now (MIC 105)."
     }
    ]
   },
@@ -30408,10 +31214,22 @@
            {
             "type": "course",
             "code": "NUT 115"
+           },
+           {
+            "type": "course",
+            "code": "NUT 122"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123L"
            }
           ],
           "label": "Additional units to complete the 20-unit total",
-          "notes": "Upper division ANS courses, ANG courses, NPB 121, NPB 121L, NUT 115."
+          "notes": "Upper division ANS courses, ANG courses, NPB 121, NPB 121L, NUT 115. The emphasis is 20 units in all: count your three courses above, then add the rest here. With ANS 015 (3 units), ANS 103 or 104 and ANS 123 or 124 that is 9 more units, not 8."
          }
         ],
         "label": "Animal Science - Animal Biology",
@@ -30522,6 +31340,18 @@
            {
             "type": "course",
             "code": "NUT 115"
+           },
+           {
+            "type": "course",
+            "code": "NUT 122"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123L"
            }
           ],
           "label": "Additional Upper Division Courses",
@@ -30683,6 +31513,18 @@
            {
             "type": "course",
             "code": "NUT 115"
+           },
+           {
+            "type": "course",
+            "code": "NUT 122"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123L"
            }
           ],
           "limits": [
@@ -30783,6 +31625,18 @@
            {
             "type": "course",
             "code": "NUT 115"
+           },
+           {
+            "type": "course",
+            "code": "NUT 122"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123"
+           },
+           {
+            "type": "course",
+            "code": "NUT 123L"
            }
           ],
           "label": "Additional units to complete the 20-unit total",
@@ -30796,7 +31650,7 @@
       "label": "Emphasis (choose one)",
       "notes": "The page gives five alternative emphases, each totalling about 20 units."
      },
-     "why": "The page lists five emphases (Animal Biology, Animal Genetics, Aquaculture, Dairy/Livestock, Equine), each with its own total; the outline made five separate sections that all apply and mangled the 'additional units' lists."
+     "why": "The page lists five emphases (Animal Biology, Animal Genetics, Aquaculture, Dairy/Livestock, Equine), each with its own total; the outline made five separate sections that all apply and mangled the 'additional units' lists. Courses the page lists as discontinued stay as options, not offered now (NUT 122, NUT 123, NUT 123L). 'Choose additional units to complete the 20-unit total' (printed 8): with ANS 015 (3 units) and two 4-unit courses the three picks are 11 units, so 8 more leaves 19; the site can't count a total across the emphasis's rules, so a note says it."
     }
    ]
   },
@@ -31265,6 +32119,10 @@
        },
        {
         "type": "course",
+        "code": "RST 170"
+       },
+       {
+        "type": "course",
         "code": "RST 171"
        },
        {
@@ -31291,7 +32149,21 @@
       "label": "Choose 16 units",
       "notes": "Any EAS special course (EAS 190, 192, 194H, 196A-196B, 198; maximum 12 units from this list); any CHN or JPN upper division course; any Depth Subject Matter course; any upper division EAP course focusing on East Asia or Southeast Asia (EAP courses not listed here; ask your advisor)."
      },
-     "why": "The page says 'Choose 16 units' from any EAS special course, any CHN or JPN upper division course, any Depth Subject Matter course, or EAP courses on East Asia; the outline kept it as uncounted text."
+     "why": "The page says 'Choose 16 units' from any EAS special course, any CHN or JPN upper division course, any Depth Subject Matter course, or EAP courses on East Asia; the outline kept it as uncounted text. RST 170, discontinued, is a Depth Subject Matter course on the page, so it counts here too (not offered now)."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Preparatory Subject Matter",
+     "item": 2,
+     "add": [
+      {
+       "type": "text",
+       "text": "Two quarters of another East Asian language, or the equivalent"
+      }
+     ],
+     "note": "Choose two (or the equivalent) of Chinese, Japanese, or other East Asian language study.",
+     "why": "The page says 'Choose two (or the equivalent) of Chinese, Japanese, or other East Asian language study'; the file allowed only CHN 001-002 or JPN 001-002."
     }
    ]
   },
@@ -31475,6 +32347,10 @@
        },
        {
         "type": "course",
+        "code": "MIC 162"
+       },
+       {
+        "type": "course",
         "code": "PLP 120"
        },
        {
@@ -31488,7 +32364,7 @@
       ],
       "label": "Pathogen/Disease Course; choose one:"
      },
-     "why": "The page says 'Pathogen/Disease Course; choose one' (3-4 units) over seven listed courses; the outline made all seven required."
+     "why": "The page says 'Pathogen/Disease Course; choose one' (3-4 units) over seven listed courses; the outline made all seven required. Courses the page lists as discontinued stay as options, not offered now (MIC 162)."
     }
    ]
   },
@@ -32123,7 +32999,7 @@
         ],
         "min_units": 12,
         "label": "Choose three; at least 12 units",
-        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor. (JPN 198/199: up to 4 units; one of them counts here.)",
+        "notes": "Up to two (8 units) upper division Chinese courses (excluding CHN 111, 112, 113, 120, 150, 192, 194H, 197T, 198, 199) and the related courses listed (AHI 164, COM 112, ECN 171, HIS 194A-D, POL 148B, RST 172) may count; JPN 194H and JPN 198/199 up to 4 units; or other advanced literature and culture courses chosen with the undergraduate advisor.",
         "limits": [
          {
           "most": 2,
@@ -32160,10 +33036,18 @@
           ]
          },
          {
-          "most": 1,
+          "most": 4,
+          "units": true,
           "codes": [
            "JPN 198",
            "JPN 199"
+          ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "JPN 194H"
           ]
          }
         ]
@@ -32171,7 +33055,7 @@
       ],
       "notes": "Grading: Students may take up to two and no more than two (regular, letter-graded) courses for the major on a P/NP basis."
      },
-     "why": "The page requires seven named courses (28 units) plus 'Choose three; at least 12 units' from the JPN list, where up to two Chinese courses and the related courses are allowed among the options; they are not all required. It also says 'Up to two (8 units) upper division Chinese courses', so at most two CHN courses may count among the three."
+     "why": "The page requires seven named courses (28 units) plus 'Choose three; at least 12 units' from the JPN list, where up to two Chinese courses and the related courses are allowed among the options; they are not all required. It also says 'Up to two (8 units) upper division Chinese courses', so at most two CHN courses may count among the three. The page's 'Up to 4 units: JPN 194H' and 'Up to 4 units: JPN 198 & JPN 199' are caps in units, not one course."
     }
    ]
   },
@@ -33199,12 +34083,26 @@
           "code": "MAT 021C"
          }
         ]
+       },
+       {
+        "type": "all",
+        "items": [
+         {
+          "type": "course",
+          "code": "MAT 021A"
+         },
+         {
+          "type": "course",
+          "code": "MAT 021B"
+         }
+        ],
+        "label": "MAT 021A-021B (Marine Ecology & Organismal Biology focus area only)"
        }
       ],
       "label": "Mathematics",
       "notes": "Choose a series. Students in the Marine Ecology & Organismal Biology focus area must take MAT 017A-017B-017C or MAT 021A-021B(-021C). The MAT 016 series is discontinued."
      },
-     "why": "The page says 'Choose a series' (017, 019 or 021); the outline joined a MAT 016 choice and the 017 series into one required branch, which blocks the 017 option."
+     "why": "The page says 'Choose a series' (017, 019 or 021); the outline joined a MAT 016 choice and the 017 series into one required branch, which blocks the 017 option. 'Students in Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B': MAT 021A-021B is enough for that focus area only; each focus area now holds its own math rule."
     },
     {
      "section": "Preparatory Subject Matter",
@@ -33353,76 +34251,164 @@
       "count": 1,
       "items": [
        {
-        "type": "choose",
-        "count": 4,
+        "type": "all",
+        "label": "Coastal Environmental Processes",
         "items": [
          {
-          "type": "course",
-          "code": "ATM 121A"
+          "type": "choose",
+          "count": 4,
+          "items": [
+           {
+            "type": "course",
+            "code": "ATM 121A"
+           },
+           {
+            "type": "course",
+            "code": "ATM 121B"
+           },
+           {
+            "type": "course",
+            "code": "ATM 158"
+           },
+           {
+            "type": "course",
+            "code": "CHE 100"
+           },
+           {
+            "type": "course",
+            "code": "ESP 152"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155"
+           },
+           {
+            "type": "course",
+            "code": "ETX 101"
+           },
+           {
+            "type": "course",
+            "code": "ETX 102A"
+           },
+           {
+            "type": "course",
+            "code": "ETX 120"
+           },
+           {
+            "type": "course",
+            "code": "ETX 127"
+           },
+           {
+            "type": "course",
+            "code": "GEL 140"
+           },
+           {
+            "type": "course",
+            "code": "EPS 140"
+           },
+           {
+            "type": "course",
+            "code": "HYD 134"
+           },
+           {
+            "type": "course",
+            "code": "HYD 141"
+           },
+           {
+            "type": "course",
+            "code": "HYD 143"
+           },
+           {
+            "type": "course",
+            "code": "HYD 144"
+           },
+           {
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "GEL 156"
+             },
+             {
+              "type": "course",
+              "code": "HYD 146"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "WFC 153"
+           },
+           {
+            "type": "course",
+            "code": "WFC 157"
+           }
+          ],
+          "min_units": 12,
+          "label": "Coastal Environmental Processes courses"
          },
          {
-          "type": "course",
-          "code": "ATM 121B"
-         },
-         {
-          "type": "course",
-          "code": "ATM 158"
-         },
-         {
-          "type": "course",
-          "code": "CHE 100"
-         },
-         {
-          "type": "course",
-          "code": "ESP 152"
-         },
-         {
-          "type": "course",
-          "code": "ETX 101"
-         },
-         {
-          "type": "course",
-          "code": "ETX 102A"
-         },
-         {
-          "type": "course",
-          "code": "ETX 120"
-         },
-         {
-          "type": "course",
-          "code": "ETX 127"
-         },
-         {
-          "type": "course",
-          "code": "EPS 140"
-         },
-         {
-          "type": "course",
-          "code": "HYD 134"
-         },
-         {
-          "type": "course",
-          "code": "HYD 141"
-         },
-         {
-          "type": "course",
-          "code": "HYD 143"
-         },
-         {
-          "type": "course",
-          "code": "HYD 144"
-         },
-         {
-          "type": "course",
-          "code": "WFC 153"
-         },
-         {
-          "type": "course",
-          "code": "WFC 157"
+          "type": "choose",
+          "count": 1,
+          "may_share": true,
+          "label": "Mathematics for this focus area: a full series",
+          "notes": "MAT 017A-017C, MAT 019A-019C or MAT 021A-021C (the courses of Preparatory Mathematics count here too).",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 019A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C"
+             }
+            ]
+           }
+          ]
          }
-        ],
-        "min_units": 12,
-        "label": "Coastal Environmental Processes"
+        ]
        },
        {
         "type": "all",
@@ -33434,6 +34420,14 @@
            {
             "type": "course",
             "code": "ANS 131"
+           },
+           {
+            "type": "course",
+            "code": "BIS 122"
+           },
+           {
+            "type": "course",
+            "code": "BIS 122P"
            },
            {
             "type": "course",
@@ -33452,6 +34446,14 @@
             "code": "ESP 124"
            },
            {
+            "type": "course",
+            "code": "ESP 155"
+           },
+           {
+            "type": "course",
+            "code": "ESP 155L"
+           },
+           {
             "type": "choose",
             "count": 1,
             "items": [
@@ -33468,6 +34470,10 @@
            {
             "type": "course",
             "code": "EVE 101"
+           },
+           {
+            "type": "course",
+            "code": "EVE 106"
            },
            {
             "type": "course",
@@ -33630,96 +34636,225 @@
            }
           ],
           "label": "BIS 105, or BIS 102 & BIS 103"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "may_share": true,
+          "label": "Mathematics for this focus area: MAT 017A-017C or MAT 021A-021B",
+          "notes": "Students in the Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B (the courses of Preparatory Mathematics count here too).",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             }
+            ]
+           }
+          ]
          }
         ],
         "label": "Marine Ecology & Organismal Biology",
-        "notes": "Also required for this focus area: an organic chemistry series, BIS 101, BIS 104, and BIS 105 (or BIS 102 & BIS 103); math must be the MAT 017 or MAT 021 series."
+        "notes": "Also required for this focus area: an organic chemistry series, BIS 101, BIS 104, and BIS 105 (or BIS 102 & BIS 103)."
        },
        {
-        "type": "choose",
-        "count": 4,
+        "type": "all",
+        "label": "Oceans & the Earth System",
         "items": [
          {
-          "type": "course",
-          "code": "ATM 116"
+          "type": "choose",
+          "count": 4,
+          "items": [
+           {
+            "type": "course",
+            "code": "ATM 116"
+           },
+           {
+            "type": "course",
+            "code": "ESM 120"
+           },
+           {
+            "type": "course",
+            "code": "ESM 121"
+           },
+           {
+            "type": "course",
+            "code": "ESP 110"
+           },
+           {
+            "type": "course",
+            "code": "ESP 161"
+           },
+           {
+            "type": "course",
+            "code": "ESP 162"
+           },
+           {
+            "type": "course",
+            "code": "ESP 166"
+           },
+           {
+            "type": "course",
+            "code": "ESP 169"
+           },
+           {
+            "type": "course",
+            "code": "EVE 120"
+           },
+           {
+            "type": "course",
+            "code": "GEL 107"
+           },
+           {
+            "type": "course",
+            "code": "EPS 107"
+           },
+           {
+            "type": "course",
+            "code": "GEL 107L"
+           },
+           {
+            "type": "course",
+            "code": "EPS 107L"
+           },
+           {
+            "type": "course",
+            "code": "GEL 108"
+           },
+           {
+            "type": "course",
+            "code": "EPS 108"
+           },
+           {
+            "type": "course",
+            "code": "GEL 109"
+           },
+           {
+            "type": "course",
+            "code": "EPS 109"
+           },
+           {
+            "type": "course",
+            "code": "GEL 109L"
+           },
+           {
+            "type": "course",
+            "code": "EPS 109L"
+           },
+           {
+            "type": "course",
+            "code": "GEL 144"
+           },
+           {
+            "type": "course",
+            "code": "EPS 144"
+           },
+           {
+            "type": "course",
+            "code": "SAS 120"
+           },
+           {
+            "type": "course",
+            "code": "WFC 144"
+           },
+           {
+            "type": "course",
+            "code": "WFC 154"
+           }
+          ],
+          "min_units": 12,
+          "label": "Oceans & the Earth System courses"
          },
          {
-          "type": "course",
-          "code": "ESM 120"
-         },
-         {
-          "type": "course",
-          "code": "ESM 121"
-         },
-         {
-          "type": "course",
-          "code": "ESP 110"
-         },
-         {
-          "type": "course",
-          "code": "ESP 161"
-         },
-         {
-          "type": "course",
-          "code": "ESP 162"
-         },
-         {
-          "type": "course",
-          "code": "ESP 166"
-         },
-         {
-          "type": "course",
-          "code": "ESP 169"
-         },
-         {
-          "type": "course",
-          "code": "EVE 120"
-         },
-         {
-          "type": "course",
-          "code": "EPS 107"
-         },
-         {
-          "type": "course",
-          "code": "EPS 107L"
-         },
-         {
-          "type": "course",
-          "code": "EPS 108"
-         },
-         {
-          "type": "course",
-          "code": "EPS 109"
-         },
-         {
-          "type": "course",
-          "code": "EPS 109L"
-         },
-         {
-          "type": "course",
-          "code": "EPS 144"
-         },
-         {
-          "type": "course",
-          "code": "SAS 120"
-         },
-         {
-          "type": "course",
-          "code": "WFC 144"
-         },
-         {
-          "type": "course",
-          "code": "WFC 154"
+          "type": "choose",
+          "count": 1,
+          "may_share": true,
+          "label": "Mathematics for this focus area: a full series",
+          "notes": "MAT 017A-017C, MAT 019A-019C or MAT 021A-021C (the courses of Preparatory Mathematics count here too).",
+          "items": [
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 017A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 017C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 019A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 019C"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "MAT 021A"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021B"
+             },
+             {
+              "type": "course",
+              "code": "MAT 021C"
+             }
+            ]
+           }
+          ]
          }
-        ],
-        "min_units": 12,
-        "label": "Oceans & the Earth System"
+        ]
        }
       ],
       "label": "Focus Area",
       "notes": "Complete at least four courses from one category, totaling at least 12 units."
      },
-     "why": "The page gives one focus-area requirement (four courses, 12 units, from one category) and marks the organic chemistry and BIS 101/104/105 courses as Marine Ecology & Organismal Biology focus area only."
+     "why": "The page gives one focus-area requirement (four courses, 12 units, from one category) and marks the organic chemistry and BIS 101/104/105 courses as Marine Ecology & Organismal Biology focus area only. Courses the page lists as discontinued stay as options, not offered now (ESP 155, ESP 155L, EVE 106, GEL 107, GEL 107L, GEL 108, GEL 109, GEL 109L, GEL 140, GEL 144, GEL 156, HYD 146). BIS 122 and BIS 122P (to be discontinued for winter 2027) are listed too. The page's math rule differs by focus area ('students in Marine Ecology & Organismal Biology focus area must take MAT 017A-MAT 017B-MAT 017C or MAT 021A-MAT 021B'), so each focus area checks the series it needs."
     },
     {
      "section": "Field Requirement",
@@ -33750,6 +34885,10 @@
          {
           "type": "course",
           "code": "EVE 115"
+         },
+         {
+          "type": "course",
+          "code": "GEL 182"
          },
          {
           "type": "choose",
@@ -33784,7 +34923,7 @@
       ],
       "label": "Field Requirement"
      },
-     "why": "The page says to fulfill the field requirement by Bodega Marine Laboratory residence OR by taking two of the listed courses; the outline also required all eight listed courses."
+     "why": "The page says to fulfill the field requirement by Bodega Marine Laboratory residence OR by taking two of the listed courses; the outline also required all eight listed courses. Courses the page lists as discontinued stay as options, not offered now (GEL 182)."
     },
     {
      "section": "Breadth Requirement",
@@ -33812,6 +34951,10 @@
          {
           "type": "course",
           "code": "ESP 152"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155"
          },
          {
           "type": "course",
@@ -33847,6 +34990,14 @@
          {
           "type": "course",
           "code": "ESP 124"
+         },
+         {
+          "type": "course",
+          "code": "ESP 155"
+         },
+         {
+          "type": "course",
+          "code": "EVE 106"
          },
          {
           "type": "course",
@@ -33911,7 +35062,7 @@
        }
       ]
      },
-     "why": "The page's Breadth Requirement says 'Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units'; the outline has no breadth requirement at all."
+     "why": "The page's Breadth Requirement says 'Complete one course from each category below, that is not the student's chosen Focus Area, totaling at least 6 units'; the outline has no breadth requirement at all. Courses the page lists as discontinued stay as options, not offered now (ESP 155, EVE 106)."
     }
    ]
   },
@@ -34680,6 +35831,10 @@
              },
              {
               "type": "course",
+              "code": "EXB 102"
+             },
+             {
+              "type": "course",
               "code": "HDE 100A"
              },
              {
@@ -34946,6 +36101,10 @@
                  {
                   "type": "course",
                   "code": "NPB 010"
+                 },
+                 {
+                  "type": "course",
+                  "code": "ANT 001Y"
                  }
                 ]
                }
@@ -35315,6 +36474,10 @@
              },
              {
               "type": "course",
+              "code": "EXB 102"
+             },
+             {
+              "type": "course",
               "code": "HDE 100A"
              },
              {
@@ -35386,7 +36549,7 @@
       ],
       "label": "Emphasis (choose one)"
      },
-     "why": "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required. Biological Emphasis electives are 14 units on the page (not 12). Quantitative Biology Option 2 is BIO 001 OR (if prerequisites are met) BIO 002 or BIO 003, one course, not BIO 001 plus another."
+     "why": "The page gives the Biological and Quantitative emphases; Core Groups A-D say 'choose two/three/one', Biological Science and Biology say 'choose an option', and Approved Major Electives are a pool for the remaining units, not all required. Biological Emphasis electives are 14 units on the page (not 12). Quantitative Biology Option 2 is BIO 001 OR (if prerequisites are met) BIO 002 or BIO 003, one course, not BIO 001 plus another. Courses the page lists as discontinued stay as options, not offered now (ANT 001Y, EXB 102)."
     }
    ]
   },
@@ -37797,11 +38960,25 @@
          "MAT 197TC",
          "UWP 197TC"
         ]
+       },
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "EDU 192",
+         "CHI 192",
+         "BIS 195A",
+         "BIS 195B",
+         "MAT 197TC",
+         "UWP 197TC",
+         "EDU 198",
+         "EDU 199"
+        ]
        }
       ],
       "notes": "Not all courses in the list are 4 units. Includes the approved courses outside of Education. EDU 181 and EDU 183 (4 units) or AED 100 (3 units) may substitute for EDU 100; if EDU 100 is taken, EDU 181, EDU 183 and/or AED 100 may not be taken as electives. Internship (192, 195A or B, 195TC, 197TC), Group Study (198) and Independent Study (199), or a combination, may not exceed 4 units total; elective courses may include only one internship."
      },
-     "why": "The page says 'Remaining 8 units may be:' followed by the course list (and the Approved Courses Outside of Education, subtotal 0 units), i.e. 8 units chosen from the lists."
+     "why": "The page says 'Remaining 8 units may be:' followed by the course list (and the Approved Courses Outside of Education, subtotal 0 units), i.e. 8 units chosen from the lists. 'Internship (192, 195A or B, 195TC, 197TC), Group Study (198) and Independent Study (199), or a combination, may not exceed 4 units total' is counted in units; 'only one internship' stays a one-course limit."
     }
    ],
    "remove": [
@@ -38504,18 +39681,17 @@
            "AMS 130",
            "AMS 139",
            "GSW 139",
-           "ART 150",
            "CMN 140",
            "POL 165",
            "POL 165V"
           ]
          }
         ],
-        "notes": "Choose no more than two from any one category. No more than two courses from a single department or program may be offered in satisfaction of the minor requirements."
+        "notes": "Choose no more than two from any one category. No more than two courses from a single department or program may be offered in satisfaction of the minor requirements. ART 150 is listed in both (d) and (e); it counts against the cap of the category it's used for."
        }
       ]
      },
-     "why": "The page gives CDM 001 plus 20 units (five courses) from categories (a)-(e), 'Choose no more than two from any one category'; the file requires every course in every category."
+     "why": "The page gives CDM 001 plus 20 units (five courses) from categories (a)-(e), 'Choose no more than two from any one category'; the file requires every course in every category. ART 150 is in both (d) Film/Video Production and (e) Popular & Visual Culture; (d) has only ART 117 and ART 150, so it is left out of (e)'s cap, which would otherwise charge it to both."
     }
    ]
   },
@@ -39822,16 +40998,32 @@
          {
           "type": "course",
           "code": "VEN 114"
+         },
+         {
+          "type": "any",
+          "subject": "MMG",
+          "level": "upper"
          }
         ],
         "label": "Additional units",
-        "notes": "Choose at least 6 additional units from the list below: upper division Microbiology courses not used in satisfaction of any other requirement."
+        "notes": "Choose at least 6 additional units from the list below: upper division Microbiology courses not used in satisfaction of any other requirement. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category.",
+        "limits": [
+         {
+          "most": 3,
+          "units": true,
+          "codes": [
+           "MMG 192",
+           "MMG 198",
+           "MMG 199"
+          ]
+         }
+        ]
        }
       ],
       "label": "Areas of Study",
       "notes": "Choose at least one course from each of the areas of study. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
      },
-     "why": "The page says 'Choose at least one course from each of the areas of study' (Microbial Genetics; Virology or Immunology); the file also lists those courses as all required."
+     "why": "The page says 'Choose at least one course from each of the areas of study' (Microbial Genetics; Virology or Immunology); the file also lists those courses as all required. The additional units also take 'Upper division Microbiology courses not used in satisfaction of any other requirement' (any upper division MMG course), with no more than 3 units of courses numbered 192, 198 or 199."
     }
    ]
   },
@@ -40694,7 +41886,8 @@
           "code": "ABT 182"
          }
         ],
-        "label": "Applied Biological Systems Technology"
+        "label": "Applied Biological Systems Technology",
+        "notes": "The specialized focus is a minimum of 16 units, but the page lists only 14 units of courses for this area (ABT 121, 142, 161, 165 and 182, and ABT 121 is discontinued). Ask your advisor which course completes the 16 units."
        },
        {
         "type": "units",
@@ -40849,7 +42042,7 @@
       "label": "Focused Depth (one of six areas)",
       "notes": "The specialized focus consists of a minimum of 16 units in one of the six areas."
      },
-     "why": "The page says: The specialized focus will consist of a minimum of 16 units in one of the six areas listed below (Agricultural Business & Economics, Animal Science, Applied Biological Systems Technology, Environmental Horticulture, Environmental Science & Natural Resources, Plant & Soil Science)."
+     "why": "The page says: The specialized focus will consist of a minimum of 16 units in one of the six areas listed below (Agricultural Business & Economics, Animal Science, Applied Biological Systems Technology, Environmental Horticulture, Environmental Science & Natural Resources, Plant & Soil Science). The Applied Biological Systems Technology list on the page adds up to only 14 units (ABT 121: 2, ABT 142: 2, ABT 161: 3, ABT 165: 3, ABT 182: 4), so the 16 units can't come from it alone: the page's 16 stays and a note says so."
     }
    ],
    "remove": [
@@ -42409,6 +43602,13 @@
       "notes": "Choose one; a grade of C- or better is required."
      },
      "why": "The page says: Lower Division Composition/Writing; choose one; a grade of a C- or better is required."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Environmental Engineering Required Competencies",
+     "may_share": true,
+     "why": "The page says 'Unlike other major requirements, you can demonstrate achieving the required competencies, while also meeting your major requirements': a course used for another requirement (ECI 198/199, an ECI 191 elective) also meets the competency."
     }
    ]
   },
@@ -47068,6 +48268,22 @@
         "items": [
          {
           "type": "course",
+          "code": "COM 001"
+         },
+         {
+          "type": "course",
+          "code": "COM 002"
+         },
+         {
+          "type": "course",
+          "code": "COM 003"
+         },
+         {
+          "type": "course",
+          "code": "COM 004"
+         },
+         {
+          "type": "course",
           "code": "COM 005"
          },
          {
@@ -47152,11 +48368,11 @@
          }
         ],
         "label": "Two other lower division Comparative Literature courses",
-        "notes": "Selected from COM 001-053C excluding the COM 010 series; cannot include the two required courses in the COM 001-004 series."
+        "notes": "Selected from COM 001-053C excluding the COM 010 series; cannot include the two required courses in the COM 001-004 series. Any of COM 001-COM 004 not used for the two required courses can count here."
        }
       ]
      },
-     "why": "The page says 'Two other lower division courses in Comparative Literature'; the file also listed every course of that list as a separate requirement."
+     "why": "The page says 'Two other lower division courses in Comparative Literature'; the file also listed every course of that list as a separate requirement. The two other courses are 'selected from COM 001-COM 053C excluding the COM 010 series', so COM 001-004 count there too, except the two used above."
     },
     {
      "section": "Depth Subject Matter",
@@ -47777,6 +48993,10 @@
          },
          {
           "type": "course",
+          "code": "DES 132B"
+         },
+         {
+          "type": "course",
           "code": "DES 134A"
          },
          {
@@ -47981,6 +49201,10 @@
          },
          {
           "type": "course",
+          "code": "LED 141"
+         },
+         {
+          "type": "course",
           "code": "DES 154"
          },
          {
@@ -48026,7 +49250,8 @@
            "DRA 124E",
            "DRA 128",
            "DRA 130",
-           "DRA 170"
+           "DRA 170",
+           "LED 141"
           ]
          }
         ],
@@ -48392,6 +49617,10 @@
          },
          {
           "type": "course",
+          "code": "DES 132B"
+         },
+         {
+          "type": "course",
           "code": "DES 134A"
          },
          {
@@ -48545,14 +49774,116 @@
          {
           "type": "course",
           "code": "DES 187"
+         },
+         {
+          "type": "course",
+          "code": "ART 110A"
+         },
+         {
+          "type": "course",
+          "code": "ART 110B"
+         },
+         {
+          "type": "course",
+          "code": "ART 113"
+         },
+         {
+          "type": "course",
+          "code": "ART 114A"
+         },
+         {
+          "type": "course",
+          "code": "CDM 100"
+         },
+         {
+          "type": "course",
+          "code": "CDM 104"
+         },
+         {
+          "type": "course",
+          "code": "CDM 125"
+         },
+         {
+          "type": "course",
+          "code": "CDM 130"
+         },
+         {
+          "type": "course",
+          "code": "CDM 131"
+         },
+         {
+          "type": "course",
+          "code": "CHI 172"
+         },
+         {
+          "type": "course",
+          "code": "DRA 124A"
+         },
+         {
+          "type": "course",
+          "code": "DRA 124B"
+         },
+         {
+          "type": "course",
+          "code": "DRA 124C"
+         },
+         {
+          "type": "course",
+          "code": "DRA 124D"
+         },
+         {
+          "type": "course",
+          "code": "DRA 124E"
+         },
+         {
+          "type": "course",
+          "code": "DRA 128"
+         },
+         {
+          "type": "course",
+          "code": "DRA 130"
+         },
+         {
+          "type": "course",
+          "code": "DRA 170"
+         },
+         {
+          "type": "course",
+          "code": "LED 141"
          }
         ],
         "label": "Two more from List A, B or C that have not been previously counted",
-        "notes": "Substitutions may be allowed with prior departmental approval."
+        "notes": "Substitutions may be allowed with prior departmental approval. One course from List B's approved non-DES list may count here, and only one in all: not if one already counts among the five.",
+        "limits": [
+         {
+          "most": 1,
+          "codes": [
+           "ART 110A",
+           "ART 110B",
+           "ART 113",
+           "ART 114A",
+           "CDM 100",
+           "CDM 104",
+           "CDM 125",
+           "CDM 130",
+           "CDM 131",
+           "CHI 172",
+           "DRA 124A",
+           "DRA 124B",
+           "DRA 124C",
+           "DRA 124D",
+           "DRA 124E",
+           "DRA 128",
+           "DRA 130",
+           "DRA 170",
+           "LED 141"
+          ]
+         }
+        ]
        }
       ]
      },
-     "why": "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C."
+     "why": "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C. List B's discontinued courses are kept: DES 132B (not offered now) and LDA 141, which is LED 141 now (one of the approved non-DES courses). 'Choose two from list A, B, or C that have not been previously counted': List B includes 'One from the following approved list may count', so the approved non-DES courses are options here too (one at most; the site can't hold the one across both lists, so a note says it)."
     }
    ]
   },
@@ -48609,14 +49940,28 @@
         "notes": "Take all of these courses."
        },
        {
-        "type": "course",
-        "code": "ENG 190"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ENG 160"
+         },
+         {
+          "type": "course",
+          "code": "PHY 160"
+         },
+         {
+          "type": "course",
+          "code": "ENG 190"
+         }
+        ]
        }
       ],
       "label": "Electrical & Computer Engineering",
-      "notes": "The page says 'Choose one' of ENG 160/PHY 160 (discontinued winter 2026) or ENG 190; ENG 190 is the only current option."
+      "notes": "The page says 'Choose one' of ENG 160/PHY 160 (discontinued for winter 2026, not offered now) or ENG 190."
      },
-     "why": "The page says 'Choose one' (3 units): ENG 160/PHY 160 (discontinued) or ENG 190; the file required both."
+     "why": "The page says 'Choose one' (3 units): ENG 160/PHY 160 (discontinued) or ENG 190; the file required both. ENG 160/PHY 160 is kept as the other choice: a student who took it before it was discontinued has the requirement done."
     },
     {
      "section": "Upper Division Required Courses",
@@ -49276,6 +50621,30 @@
           "code": "HYD 144"
          },
          {
+          "type": "course",
+          "code": "GEL 130"
+         },
+         {
+          "type": "course",
+          "code": "GEL 142"
+         },
+         {
+          "type": "course",
+          "code": "GEL 147"
+         },
+         {
+          "type": "course",
+          "code": "GEL 149"
+         },
+         {
+          "type": "course",
+          "code": "GEL 156"
+         },
+         {
+          "type": "course",
+          "code": "HYD 146"
+         },
+         {
           "type": "choose",
           "count": 1,
           "items": [
@@ -49296,7 +50665,7 @@
        }
       ]
      },
-     "why": "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course. The four courses are 14 or 15 of the 18 units, and 6 more were asked for."
+     "why": "The page says 'Choose additional courses from above and/or from the following list to reach at least 18 total units'; the file required every listed course. The four courses are 14 or 15 of the 18 units, and 6 more were asked for. Courses the page lists as discontinued stay as options, not offered now (GEL 130, GEL 142, GEL 147, GEL 149, GEL 156, HYD 146)."
     }
    ]
   },
@@ -50690,6 +52059,10 @@
            {
             "type": "course",
             "code": "PHI 120"
+           },
+           {
+            "type": "course",
+            "code": "PHY 160"
            }
           ]
          },
@@ -50708,6 +52081,10 @@
            {
             "type": "course",
             "code": "ARE 176"
+           },
+           {
+            "type": "course",
+            "code": "ANT 103"
            },
            {
             "type": "course",
@@ -50732,6 +52109,10 @@
            {
             "type": "course",
             "code": "PHI 120"
+           },
+           {
+            "type": "course",
+            "code": "PHY 160"
            },
            {
             "type": "course",
@@ -51025,6 +52406,10 @@
              },
              {
               "type": "course",
+              "code": "RST 170"
+             },
+             {
+              "type": "course",
               "code": "SOC 146"
              }
             ],
@@ -51084,7 +52469,7 @@
       "label": "Choose one track",
       "notes": "Tracks I, II & III: twelve upper division courses. Track IV: nine upper division courses. Each track includes the four Area Studies courses below."
      },
-     "why": "The page says 'Choose one track' (I-IV); the file left Track I outside the choice, required both Track I focuses and required every course in the group lists and Track III/IV groups."
+     "why": "The page says 'Choose one track' (I-IV); the file left Track I outside the choice, required both Track I focuses and required every course in the group lists and Track III/IV groups. Courses the page lists as discontinued stay as options, not offered now (ANT 103, PHY 160, RST 170)."
     },
     {
      "section": "Area Studies Requirement",
@@ -52323,6 +53708,10 @@
        },
        {
         "type": "course",
+        "code": "EVE 140"
+       },
+       {
+        "type": "course",
         "code": "PLB 111"
        },
        {
@@ -52390,6 +53779,7 @@
        {
         "least": 1,
         "codes": [
+         "EVE 140",
          "PLB 105",
          "PLB 116"
         ]
@@ -52429,7 +53819,7 @@
       "label": "Upper division units",
       "notes": "At least one course from each of (a) Anatomy & Morphology, (b) Physiology & Development, (c) Evolution & Ecology, (d) Biochemistry & Molecular Genetics. Only one course used for the minor may be applied toward the major."
      },
-     "why": "The page says 18 upper division units 'including at least one course from each of the following four groups'; the file also required every course in groups (a)-(d)."
+     "why": "The page says 18 upper division units 'including at least one course from each of the following four groups'; the file also required every course in groups (a)-(d). Courses the page lists as discontinued stay as options, not offered now (EVE 140)."
     }
    ]
   },
@@ -52450,11 +53840,23 @@
          },
          {
           "type": "course",
+          "code": "RST 001A"
+         },
+         {
+          "type": "course",
           "code": "RST 001B"
          },
          {
           "type": "course",
           "code": "RST 001C"
+         },
+         {
+          "type": "course",
+          "code": "RST 001D"
+         },
+         {
+          "type": "course",
+          "code": "RST 001E"
          },
          {
           "type": "course",
@@ -52604,7 +54006,7 @@
        }
       ]
      },
-     "why": "The page says '(A) Choose one from the RST 001 series' and '(B) Choose four from other lower division RST offerings'; the file also required every course in both lists."
+     "why": "The page says '(A) Choose one from the RST 001 series' and '(B) Choose four from other lower division RST offerings'; the file also required every course in both lists. Courses the page lists as discontinued stay as options, not offered now (RST 001A, RST 001D, RST 001E)."
     }
    ]
   },
@@ -52892,7 +54294,15 @@
        },
        {
         "type": "course",
+        "code": "CLA 104"
+       },
+       {
+        "type": "course",
         "code": "CLA 105"
+       },
+       {
+        "type": "course",
+        "code": "CLA 106"
        },
        {
         "type": "course",
@@ -52929,6 +54339,14 @@
        {
         "type": "course",
         "code": "CLA 150"
+       },
+       {
+        "type": "course",
+        "code": "CLA 156"
+       },
+       {
+        "type": "course",
+        "code": "CLA 160"
        },
        {
         "type": "course",
@@ -52971,6 +54389,22 @@
        {
         "type": "course",
         "code": "CLA 176"
+       },
+       {
+        "type": "course",
+        "code": "CLA 180"
+       },
+       {
+        "type": "course",
+        "code": "CLA 197TC"
+       },
+       {
+        "type": "course",
+        "code": "CLA 198"
+       },
+       {
+        "type": "course",
+        "code": "CLA 199"
        },
        {
         "type": "course",
@@ -53046,6 +54480,18 @@
        },
        {
         "type": "course",
+        "code": "GRK 197T"
+       },
+       {
+        "type": "course",
+        "code": "GRK 198"
+       },
+       {
+        "type": "course",
+        "code": "GRK 199"
+       },
+       {
+        "type": "course",
         "code": "LAT 100"
        },
        {
@@ -53086,6 +54532,10 @@
        },
        {
         "type": "course",
+        "code": "LAT 111"
+       },
+       {
+        "type": "course",
         "code": "LAT 112"
        },
        {
@@ -53118,6 +54568,10 @@
        },
        {
         "type": "course",
+        "code": "LAT 124"
+       },
+       {
+        "type": "course",
         "code": "LAT 125"
        },
        {
@@ -53127,6 +54581,18 @@
        {
         "type": "course",
         "code": "LAT 135"
+       },
+       {
+        "type": "course",
+        "code": "LAT 197T"
+       },
+       {
+        "type": "course",
+        "code": "LAT 198"
+       },
+       {
+        "type": "course",
+        "code": "LAT 199"
        },
        {
         "type": "course",
@@ -53205,11 +54671,18 @@
          "RST 141B",
          "RST 141C"
         ]
+       },
+       {
+        "most": 4,
+        "units": true,
+        "codes": [
+         "CLA 197TC"
+        ]
        }
       ],
       "notes": "(a) Upper division courses in CLA/GRK/LAT; (b) relevant courses in other departments. Of these 24 units at least 12 must be in LAT, GRK, or CLA (so at most three courses from group (b)). CLA 001-CLA 004 can only be used once, in Area 1 or Area 2."
      },
-     "why": "The page says 'Six Additional Upper Division Courses Chosen from the Following Groups' (24 units, at least 12 in LAT/GRK/CLA), not every course in groups (a) and (b)."
+     "why": "The page says 'Six Additional Upper Division Courses Chosen from the Following Groups' (24 units, at least 12 in LAT/GRK/CLA), not every course in groups (a) and (b). Group (a) is every LAT and GRK course numbered 100 and above and every CLA course from CLA 101A up, except CLA 194HA and CLA 194HB, with no more than 4 units of CLA 197TC (the page's footnote)."
     },
     {
      "section": "Track (choose one)",
@@ -53368,6 +54841,18 @@
            },
            {
             "type": "course",
+            "code": "GRK 197T"
+           },
+           {
+            "type": "course",
+            "code": "GRK 198"
+           },
+           {
+            "type": "course",
+            "code": "GRK 199"
+           },
+           {
+            "type": "course",
             "code": "LAT 100"
            },
            {
@@ -53408,6 +54893,10 @@
            },
            {
             "type": "course",
+            "code": "LAT 111"
+           },
+           {
+            "type": "course",
             "code": "LAT 112"
            },
            {
@@ -53440,6 +54929,10 @@
            },
            {
             "type": "course",
+            "code": "LAT 124"
+           },
+           {
+            "type": "course",
             "code": "LAT 125"
            },
            {
@@ -53449,6 +54942,18 @@
            {
             "type": "course",
             "code": "LAT 135"
+           },
+           {
+            "type": "course",
+            "code": "LAT 197T"
+           },
+           {
+            "type": "course",
+            "code": "LAT 198"
+           },
+           {
+            "type": "course",
+            "code": "LAT 199"
            }
           ],
           "label": "Six upper division language courses",
@@ -53466,6 +54971,7 @@
              "LAT 108",
              "LAT 109",
              "LAT 110",
+             "LAT 111",
              "LAT 112",
              "LAT 115",
              "LAT 116",
@@ -53474,9 +54980,13 @@
              "LAT 120",
              "LAT 121",
              "LAT 122",
+             "LAT 124",
              "LAT 125",
              "LAT 130",
-             "LAT 135"
+             "LAT 135",
+             "LAT 197T",
+             "LAT 198",
+             "LAT 199"
             ]
            },
            {
@@ -53499,7 +55009,10 @@
              "GRK 116",
              "GRK 121",
              "GRK 130",
-             "GRK 131"
+             "GRK 131",
+             "GRK 197T",
+             "GRK 198",
+             "GRK 199"
             ]
            }
           ],
@@ -53543,7 +55056,15 @@
            },
            {
             "type": "course",
+            "code": "CLA 104"
+           },
+           {
+            "type": "course",
             "code": "CLA 105"
+           },
+           {
+            "type": "course",
+            "code": "CLA 106"
            },
            {
             "type": "course",
@@ -53583,6 +55104,18 @@
            },
            {
             "type": "course",
+            "code": "CLA 156"
+           },
+           {
+            "type": "course",
+            "code": "CLA 160"
+           },
+           {
+            "type": "course",
+            "code": "CLA 170"
+           },
+           {
+            "type": "course",
             "code": "CLA 171"
            },
            {
@@ -53602,12 +55135,38 @@
             "code": "CLA 174"
            },
            {
-            "type": "course",
-            "code": "CLA 175"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "CLA 175"
+             },
+             {
+              "type": "course",
+              "code": "AHI 175"
+             }
+            ]
            },
            {
             "type": "course",
             "code": "CLA 176"
+           },
+           {
+            "type": "course",
+            "code": "CLA 180"
+           },
+           {
+            "type": "course",
+            "code": "CLA 197TC"
+           },
+           {
+            "type": "course",
+            "code": "CLA 198"
+           },
+           {
+            "type": "course",
+            "code": "CLA 199"
            },
            {
             "type": "course",
@@ -53683,6 +55242,18 @@
            },
            {
             "type": "course",
+            "code": "GRK 197T"
+           },
+           {
+            "type": "course",
+            "code": "GRK 198"
+           },
+           {
+            "type": "course",
+            "code": "GRK 199"
+           },
+           {
+            "type": "course",
             "code": "LAT 100"
            },
            {
@@ -53723,6 +55294,10 @@
            },
            {
             "type": "course",
+            "code": "LAT 111"
+           },
+           {
+            "type": "course",
             "code": "LAT 112"
            },
            {
@@ -53755,6 +55330,10 @@
            },
            {
             "type": "course",
+            "code": "LAT 124"
+           },
+           {
+            "type": "course",
             "code": "LAT 125"
            },
            {
@@ -53764,6 +55343,18 @@
            {
             "type": "course",
             "code": "LAT 135"
+           },
+           {
+            "type": "course",
+            "code": "LAT 197T"
+           },
+           {
+            "type": "course",
+            "code": "LAT 198"
+           },
+           {
+            "type": "course",
+            "code": "LAT 199"
            },
            {
             "type": "course",
@@ -53823,7 +55414,16 @@
            }
           ],
           "label": "Choose two from either of the following groups",
-          "notes": "(a) Additional upper division courses in Latin or Greek or Classics; (b) relevant courses in other departments such as the listed ones."
+          "notes": "(a) Additional upper division courses in Latin or Greek or Classics; (b) relevant courses in other departments such as the listed ones.",
+          "limits": [
+           {
+            "most": 4,
+            "units": true,
+            "codes": [
+             "CLA 197TC"
+            ]
+           }
+          ]
          }
         ],
         "label": "Depth Subject Matter"
@@ -53832,7 +55432,30 @@
       "label": "Classical Languages & Literatures Track",
       "notes": "In LAT or GRK (100 & above), or CLA 101A-101E and above, except CLA 194HA, 194HB; no more than 4 units from CLA 197TC."
      },
-     "why": "The page says six upper division language courses with at least two in each language, then 'Choose two from either of the following groups' (8 units), not every listed course."
+     "why": "The page says six upper division language courses with at least two in each language, then 'Choose two from either of the following groups' (8 units), not every listed course. Group (a) and the language courses take every upper division LAT/GRK course (and CLA from 101A up, except CLA 194HA/HB; at most 4 units of CLA 197TC), as the page's footnote says."
+    }
+   ],
+   "units": [
+    {
+     "section": "Track (choose one)",
+     "with": "CLA 101A",
+     "count": 6,
+     "units": 24,
+     "why": "Units on the page: six additional upper division courses, 24 units (12 + 12)."
+    },
+    {
+     "section": "Track (choose one)",
+     "with": "LAT 111",
+     "count": 6,
+     "units": 24,
+     "why": "Units on the page: six upper division language courses: 24."
+    },
+    {
+     "section": "Track (choose one)",
+     "with": "CLA 101A",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: choose two from either of the following groups: 8."
     }
    ]
   },
@@ -54182,7 +55805,7 @@
      "label": "A—Physical",
      "node": {
       "type": "text",
-      "text": "A—Physical (choose from these for the three environmental science courses; at least one from A and one from B): ESM 100, ESM 121, ESP 116N/EPS 116, ESP 152, HYD 141, HYD 143, SSC 100."
+      "text": "A—Physical (choose from these for the three environmental science courses; at least one from A and one from B): ESM 100, ESM 121, ESP 116N (not offered now)/EPS 116, ESP 152, HYD 141, HYD 143, SSC 100."
      },
      "why": "The page says 'Choose three environmental science courses, must select at least one from section A and one from section B'; sections A and B are pools, not all-required lists (the choose-three group above already holds them)."
     },
@@ -54191,7 +55814,7 @@
      "label": "B—Biomes",
      "node": {
       "type": "text",
-      "text": "B—Biomes (choose from these for the three environmental science courses; at least one from A and one from B): ENH 160, ESM 141, ESM 144, ESP 124, ESP 150C/EPS 150C, ESP 151, EVE 115, EVE 117, EVE 147, EPS 136, PLS 101, PLS 130, PLS 162, WFC 168."
+      "text": "B—Biomes (choose from these for the three environmental science courses; at least one from A and one from B): ENH 160, ESM 141, ESM 144, ESP 124, ESP 150C/EPS 150C, ESP 151, ESP 155 (not offered now), EVE 115, EVE 117, EVE 147, EVE 149 (not offered now), GEL 136/EPS 136, PLS 101, PLS 130, PLS 162, WFC 168."
      },
      "why": "Same: section B is a pool for the 'choose three' rule, not a list of all-required courses."
     },
@@ -55114,7 +56737,8 @@
         "notes": "Choose at least 8 additional units from the list below, or other upper division Microbiology (MMG) courses not used in satisfaction of any other requirement. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may count.",
         "limits": [
          {
-          "most": 1,
+          "most": 3,
+          "units": true,
           "codes": [
            "MMG 192",
            "MMG 198",
@@ -55127,7 +56751,7 @@
       "label": "Areas of Study",
       "notes": "Choose at least one course from each of the areas of study. No more than 3 units of variable-unit courses (numbered 192, 198, or 199) may be used for credit in this category. Although a course may be listed in more than one category, that course may satisfy only one requirement in the entire major."
      },
-     "why": "The page says 'Choose at least one course from each of the areas of study' (not every course), and the 8 additional units may be 'Upper division Microbiology courses not used in satisfaction of any other requirement' as well as the listed courses."
+     "why": "The page says 'Choose at least one course from each of the areas of study' (not every course), and the 8 additional units may be 'Upper division Microbiology courses not used in satisfaction of any other requirement' as well as the listed courses. 'No more than 3 units of variable-unit courses (numbered 192, 198, or 199)' is a cap in units, not one course."
     }
    ]
   },
@@ -56765,7 +58389,8 @@
           ]
          },
          {
-          "most": 1,
+          "most": 6,
+          "units": true,
           "codes": [
            "SPA 199"
           ]
@@ -56775,7 +58400,7 @@
        }
       ]
      },
-     "why": "The page says 'Choose one in each of the following five areas' and, separately, 'Choose six electives' (22-24 units, up to two outside the department); the six electives are a counted group, not a note."
+     "why": "The page says 'Choose one in each of the following five areas' and, separately, 'Choose six electives' (22-24 units, up to two outside the department); the six electives are a counted group, not a note. 'A maximum of 6 units of SPA 199' is a cap in units, not one course."
     }
    ],
    "remove": [
@@ -57893,6 +59518,38 @@
      "units": 8,
      "why": "Units on the page: At least two lower division courses: 8."
     }
+   ],
+   "edits": [
+    {
+     "section": "Depth Subject Matter",
+     "item": 1,
+     "drop": [
+      "ASA 194",
+      "ASA 195"
+     ],
+     "add": [
+      {
+       "type": "course",
+       "code": "ASA 194"
+      },
+      {
+       "type": "course",
+       "code": "ASA 195"
+      }
+     ],
+     "limits": [
+      {
+       "most": 6,
+       "units": true,
+       "codes": [
+        "ASA 198",
+        "ASA 199"
+       ]
+      }
+     ],
+     "note": "ASA 194 & ASA 195 is a series taken in two consecutive quarters: two of the six courses. Up to 6 units in ASA 198 and/or ASA 199 can count.",
+     "why": "'Choose at least six upper division ASA courses: 24' lists the ASA 194 & ASA 195 series (two 4-unit courses) as one row, which filled only one of the six places; the page also says 'Up to 6 units in ASA 198 and/or ASA 199 can be used'."
+    }
    ]
   },
   "landscape-architecture-bs": {
@@ -57976,7 +59633,7 @@
        },
        {
         "type": "choose",
-        "count": 1,
+        "count": 2,
         "items": [
          {
           "type": "course",
@@ -57986,11 +59643,13 @@
           "type": "course",
           "code": "LDA 190"
          }
-        ]
+        ],
+        "label": "LED 190, two quarters",
+        "notes": "Proseminar in Landscape Architecture & Environmental Design: two quarters for 2 units total (1 unit a quarter). A quarter taken as LDA 190 counts as one of them."
        }
       ]
      },
-     "why": "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161. 'or ABT/LED 150' beside LED 120: both numbers of the course count."
+     "why": "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161. 'or ABT/LED 150' beside LED 120: both numbers of the course count. The page asks for LED 190 'Two quarters for 2 units total' (1 unit a quarter): two of it, not one."
     }
    ],
    "edits": [
@@ -58684,6 +60343,346 @@
       ]
      },
      "why": "The page says 'Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit' and 'No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB'; the file kept both limits only in the note."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "label": "Upper Division Electives",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Electives",
+      "items": [
+       {
+        "type": "units",
+        "units": 18,
+        "notes": "Choose from courses GEL 130-GEL 194 or pre-selected non-GEL courses. Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit. Pre-selected non-GEL courses in related fields: CHE 100 , ECI 171 / ECI 171L , ECI 175 , ESM 100 , ESM 186 , ESP 152 , HYD 144 , HYD 146, LDA 150/ ABT 150 , SSC 100 , WFC 102 . Other courses in related fields must be approved in advance by the major advisor. No more than 3 units of upper division elective credit for courses GEL 115- GEL 120 . No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB . Students who receive approval to do a senior thesis for part of the capstone requirement may not use GEL 194A - GEL 194B or GEL 194HA - GEL 194HB for the upper division elective courses.",
+        "limits": [
+         {
+          "most": 3,
+          "units": true,
+          "codes": [
+           "EPS 116",
+           "EPS 120"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "GEL 181",
+           "EDU 181",
+           "GEL 183",
+           "EDU 183",
+           "GEL 185A",
+           "GEL 185B",
+           "GEL 186",
+           "EPS 186"
+          ]
+         },
+         {
+          "most": 6,
+          "units": true,
+          "codes": [
+           "GEL 192",
+           "EPS 192",
+           "EPS 194A",
+           "EPS 194B",
+           "GEL 194HA",
+           "EPS 194HA",
+           "GEL 194HB",
+           "EPS 194HB"
+          ]
+         }
+        ],
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 116"
+         },
+         {
+          "type": "course",
+          "code": "EPS 120"
+         },
+         {
+          "type": "course",
+          "code": "GEL 130"
+         },
+         {
+          "type": "course",
+          "code": "EPS 131"
+         },
+         {
+          "type": "course",
+          "code": "EPS 132"
+         },
+         {
+          "type": "course",
+          "code": "EPS 133"
+         },
+         {
+          "type": "course",
+          "code": "EPS 134"
+         },
+         {
+          "type": "course",
+          "code": "EPS 136"
+         },
+         {
+          "type": "course",
+          "code": "EPS 138"
+         },
+         {
+          "type": "course",
+          "code": "GEL 139"
+         },
+         {
+          "type": "course",
+          "code": "EPS 140"
+         },
+         {
+          "type": "course",
+          "code": "EPS 141"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 142"
+           },
+           {
+            "type": "course",
+            "code": "EPS 142"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 143"
+         },
+         {
+          "type": "course",
+          "code": "EPS 144"
+         },
+         {
+          "type": "course",
+          "code": "GEL 145"
+         },
+         {
+          "type": "course",
+          "code": "EPS 146"
+         },
+         {
+          "type": "course",
+          "code": "GEL 147"
+         },
+         {
+          "type": "course",
+          "code": "EPS 148"
+         },
+         {
+          "type": "course",
+          "code": "GEL 149"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A"
+         },
+         {
+          "type": "course",
+          "code": "EPS 150B"
+         },
+         {
+          "type": "course",
+          "code": "EPS 150C"
+         },
+         {
+          "type": "course",
+          "code": "GEL 152"
+         },
+         {
+          "type": "course",
+          "code": "GEL 156"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 160"
+           },
+           {
+            "type": "course",
+            "code": "EPS 160"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "EPS 161"
+         },
+         {
+          "type": "course",
+          "code": "EPS 162"
+         },
+         {
+          "type": "course",
+          "code": "EPS 163"
+         },
+         {
+          "type": "course",
+          "code": "EPS 175"
+         },
+         {
+          "type": "course",
+          "code": "GEL 181"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 182"
+           },
+           {
+            "type": "course",
+            "code": "EPS 176"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 183"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185A"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185B"
+         },
+         {
+          "type": "course",
+          "code": "EPS 186"
+         },
+         {
+          "type": "course",
+          "code": "GEL 190"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 192"
+           },
+           {
+            "type": "course",
+            "code": "EPS 192"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "EPS 194A"
+         },
+         {
+          "type": "course",
+          "code": "EPS 194B"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HA"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HA"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HB"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HB"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHE 100"
+         },
+         {
+          "type": "course",
+          "code": "EDU 181"
+         },
+         {
+          "type": "course",
+          "code": "EDU 183"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171L"
+         },
+         {
+          "type": "course",
+          "code": "ECI 175"
+         },
+         {
+          "type": "course",
+          "code": "ESM 100"
+         },
+         {
+          "type": "course",
+          "code": "ESM 186"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152"
+         },
+         {
+          "type": "course",
+          "code": "HYD 144"
+         },
+         {
+          "type": "course",
+          "code": "HYD 146"
+         },
+         {
+          "type": "course",
+          "code": "LED 150"
+         },
+         {
+          "type": "course",
+          "code": "SSC 100"
+         },
+         {
+          "type": "course",
+          "code": "WFC 102"
+         }
+        ],
+        "label": "Upper Division Electives"
+       }
+      ]
+     },
+     "why": "The page's elective rule: 'Choose from courses GEL 130-194 or pre-selected non-GEL courses' (the pre-selected list names ECI 175), 'No more than 3 units of upper division elective credit for courses GEL 115-GEL 120' (EPS 116 and EPS 120 in the course list), only one of GEL/EDU 181, 183, 185A, 185B or 186, and no more than 6 units of GEL 192 or 194A-B or 194HA-HB."
     }
    ]
   },
@@ -59045,6 +61044,10 @@
          },
          {
           "type": "course",
+          "code": "ECN 160B"
+         },
+         {
+          "type": "course",
           "code": "ECN 162"
          },
          {
@@ -59137,7 +61140,7 @@
       "label": "Electives",
       "notes": "The 40 upper division total units may include units earned in the Education Abroad Program."
      },
-     "why": "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two."
+     "why": "The page says 'Choose two additional courses from above (a) or from the list below', so the first elective list also counts for these two. The row 'ECN 160A or ECN 160AY AND ECN 160B' also names ECN 160B."
     },
     {
      "section": "Preparatory Subject Matter",
@@ -62080,6 +64083,547 @@
      "count": 1,
      "units": 4,
      "why": "Units on the page: One additional upper division course in Classics, Latin, or Greek: 4."
+    }
+   ]
+  },
+  "geology-ab": {
+   "replace": [
+    {
+     "section": "Depth Subject Matter",
+     "label": "Upper Division Electives",
+     "node": {
+      "type": "all",
+      "label": "Upper Division Electives",
+      "items": [
+       {
+        "type": "units",
+        "units": 14,
+        "items": [
+         {
+          "type": "course",
+          "code": "EPS 116"
+         },
+         {
+          "type": "course",
+          "code": "EPS 120"
+         },
+         {
+          "type": "course",
+          "code": "GEL 130"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 131"
+           },
+           {
+            "type": "course",
+            "code": "EPS 131"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "EPS 132"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 133"
+           },
+           {
+            "type": "course",
+            "code": "EPS 133"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 134"
+           },
+           {
+            "type": "course",
+            "code": "EPS 134"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 136"
+           },
+           {
+            "type": "course",
+            "code": "EPS 136"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 138"
+           },
+           {
+            "type": "course",
+            "code": "EPS 138"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 139"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 140"
+           },
+           {
+            "type": "course",
+            "code": "EPS 140"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 141"
+           },
+           {
+            "type": "course",
+            "code": "EPS 141"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 142"
+           },
+           {
+            "type": "course",
+            "code": "EPS 142"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 143"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 144"
+           },
+           {
+            "type": "course",
+            "code": "EPS 144"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 145"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 146"
+           },
+           {
+            "type": "course",
+            "code": "EPS 146"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 147"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 148"
+           },
+           {
+            "type": "course",
+            "code": "EPS 148"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 149"
+         },
+         {
+          "type": "course",
+          "code": "ESP 150A"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 150B"
+           },
+           {
+            "type": "course",
+            "code": "EPS 150B"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 150C"
+           },
+           {
+            "type": "course",
+            "code": "EPS 150C"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 152"
+         },
+         {
+          "type": "course",
+          "code": "GEL 156"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 160"
+           },
+           {
+            "type": "course",
+            "code": "EPS 160"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 161"
+           },
+           {
+            "type": "course",
+            "code": "EPS 161"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 162"
+           },
+           {
+            "type": "course",
+            "code": "EPS 162"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 163"
+           },
+           {
+            "type": "course",
+            "code": "EPS 163"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 175"
+           },
+           {
+            "type": "course",
+            "code": "EPS 175"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 181"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 182"
+           },
+           {
+            "type": "course",
+            "code": "EPS 176"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 183"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185A"
+         },
+         {
+          "type": "course",
+          "code": "GEL 185B"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 186"
+           },
+           {
+            "type": "course",
+            "code": "EPS 186"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "GEL 190"
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 192"
+           },
+           {
+            "type": "course",
+            "code": "EPS 192"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194A"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194A"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194B"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194B"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HA"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HA"
+           }
+          ]
+         },
+         {
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "GEL 194HB"
+           },
+           {
+            "type": "course",
+            "code": "EPS 194HB"
+           }
+          ]
+         },
+         {
+          "type": "course",
+          "code": "CHE 100"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171"
+         },
+         {
+          "type": "course",
+          "code": "ECI 171L"
+         },
+         {
+          "type": "course",
+          "code": "ECI 175"
+         },
+         {
+          "type": "course",
+          "code": "ESM 100"
+         },
+         {
+          "type": "course",
+          "code": "ESM 186"
+         },
+         {
+          "type": "course",
+          "code": "ESP 152"
+         },
+         {
+          "type": "course",
+          "code": "HYD 144"
+         },
+         {
+          "type": "course",
+          "code": "HYD 146"
+         },
+         {
+          "type": "course",
+          "code": "LED 150"
+         },
+         {
+          "type": "course",
+          "code": "SSC 100"
+         },
+         {
+          "type": "course",
+          "code": "WFC 102"
+         },
+         {
+          "type": "course",
+          "code": "WFC 102L"
+         }
+        ],
+        "notes": "Choose from courses GEL 130-194 or pre-selected non-GEL courses. Only one of GEL 181 / EDU 181 or GEL 183 / EDU 183 or GEL 185A or 185B or 186 may be applied toward elective credit. Pre-selected non-GEL courses in related fields: CHE 100 , ECI 171 / ECI 171L , ECI 175 , ESM 100 , ESM 186 , ESP 152 , HYD 144 , HYD 146, LED 150 /LDA 150/ ABT 150 , SSC 100 , WFC 102 . Other courses in related fields must be approved in advance by the major advisor. No more than 3 units of upper division elective credit for courses GEL 115- GEL 120 . No more than 6 units of upper division elective credit for GEL 192 or GEL 194A - GEL 194B or GEL 194HA - GEL 194HB . Students who receive approval to do a senior thesis for part of the capstone requirement may not use GEL 194A - GEL 194B or GEL 194HA - GEL 194HB for the upper division elective courses.",
+        "limits": [
+         {
+          "most": 3,
+          "units": true,
+          "codes": [
+           "EPS 116",
+           "EPS 120"
+          ]
+         },
+         {
+          "most": 1,
+          "codes": [
+           "GEL 181",
+           "GEL 183",
+           "GEL 185A",
+           "GEL 185B",
+           "GEL 186",
+           "EPS 186"
+          ]
+         },
+         {
+          "most": 6,
+          "units": true,
+          "codes": [
+           "GEL 192",
+           "EPS 192",
+           "GEL 194A",
+           "EPS 194A",
+           "GEL 194B",
+           "EPS 194B",
+           "GEL 194HA",
+           "EPS 194HA",
+           "GEL 194HB",
+           "EPS 194HB"
+          ]
+         }
+        ],
+        "label": "Upper Division Electives"
+       }
+      ]
+     },
+     "why": "The page's elective rule: 'Choose from courses GEL 130-194 or pre-selected non-GEL courses' (the pre-selected list names ECI 175), 'No more than 3 units of upper division elective credit for courses GEL 115-GEL 120' (EPS 116 and EPS 120 in the course list), only one of GEL/EDU 181, 183, 185A, 185B or 186, and no more than 6 units of GEL 192 or 194A-B or 194HA-HB."
+    }
+   ]
+  },
+  "physics-ab": {
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "PHY 194HA",
+     "count": 1,
+     "units": 3,
+     "why": "'Choose at least one additional fixed-unit upper division Physics course' is printed '3-4': a 3- or 4-unit course, so the 1-unit PHY 190 doesn't finish it (PHY 160 and the variable-unit courses are left out already)."
     }
    ]
   }

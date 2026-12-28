@@ -164,9 +164,20 @@
           ]
          },
          {
-          "type": "course",
-          "code": "GSW 104",
-          "status": "active"
+          "type": "choose",
+          "count": 1,
+          "items": [
+           {
+            "type": "course",
+            "code": "WMS 104",
+            "status": "inactive"
+           },
+           {
+            "type": "course",
+            "code": "GSW 104",
+            "status": "active"
+           }
+          ]
          }
         ]
        }
@@ -494,7 +505,7 @@
      {
       "type": "choose",
       "count": 6,
-      "notes": "Choose at least six upper division Asian American Studies (ASA) courses:",
+      "notes": "Choose at least six upper division Asian American Studies (ASA) courses: ASA 194 & ASA 195 is a series taken in two consecutive quarters: two of the six courses. Up to 6 units in ASA 198 and/or ASA 199 can count.",
       "items": [
        {
         "type": "course",
@@ -637,21 +648,6 @@
         "status": "active"
        },
        {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "ASA 194",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "ASA 195",
-          "status": "active"
-         }
-        ]
-       },
-       {
         "type": "course",
         "code": "ASA 198",
         "status": "active"
@@ -660,6 +656,26 @@
         "type": "course",
         "code": "ASA 199",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 194",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ASA 195",
+        "status": "active"
+       }
+      ],
+      "limits": [
+       {
+        "most": 6,
+        "units": true,
+        "codes": [
+         "ASA 198",
+         "ASA 199"
+        ]
        }
       ],
       "min_units": 24
@@ -675,6 +691,7 @@
  ],
  "overrides_applied": [
   "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units) and 'All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099'; the any-lower-division lists also included courses of fewer than 4 units (AMS 004, AMS 018Y, AMS 095, GSW 090X, MSA 002Y, NAS 005A, NAS 050), which the page does not accept.",
+  "'Choose at least six upper division ASA courses: 24' lists the ASA 194 & ASA 195 series (two 4-unit courses) as one row, which filled only one of the six places; the page also says 'Up to 6 units in ASA 198 and/or ASA 199 can be used'.",
   "Units on the page: At least two lower division courses: 8."
  ],
  "courses": [
@@ -1246,6 +1263,11 @@
   {
    "code": "WMS 060",
    "status": "active",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "WMS 104",
+   "status": "inactive",
    "section": "Preparatory Subject Matter"
   }
  ]

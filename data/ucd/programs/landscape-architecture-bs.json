@@ -146,9 +146,20 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "LED 001",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 001",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 001",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -167,29 +178,84 @@
         ]
        },
        {
-        "type": "course",
-        "code": "LED 003",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 003",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 003",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "LED 021",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 021",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 021",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "LED 030",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 030",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 030",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "LED 050",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 050",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 050",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "LED 060",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "LED 060",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "LDA 060",
+          "status": "inactive"
+         }
+        ]
        },
        {
         "type": "choose",
@@ -509,7 +575,9 @@
        },
        {
         "type": "choose",
-        "count": 1,
+        "count": 2,
+        "label": "LED 190, two quarters",
+        "notes": "Proseminar in Landscape Architecture & Environmental Design: two quarters for 2 units total (1 unit a quarter). A quarter taken as LDA 190 counts as one of them.",
         "items": [
          {
           "type": "course",
@@ -549,7 +617,7 @@
   }
  ],
  "overrides_applied": [
-  "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161. 'or ABT/LED 150' beside LED 120: both numbers of the course count.",
+  "The page lists LED 160 (Design & Build Studio, 6 units) and LED 161 (Professional Practice & Construction Documents, 4 units) as two separate required courses; the 'or LDA 161' under LED 160 is a typo for the retired LDA 160, not LED 161. 'or ABT/LED 150' beside LED 120: both numbers of the course count. The page asks for LED 190 'Two quarters for 2 units total' (1 unit a quarter): two of it, not one.",
   "The page has 'or LDA 161', 'or LDA 170', 171, 182 and 184 beside the LED courses. Those numbers left the course list, and the converter reads each as its LED successor; the student was not told."
  ],
  "courses": [
@@ -619,7 +687,37 @@
    "section": "Preparatory Subject Matter"
   },
   {
+   "code": "LDA 001",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
    "code": "LDA 002",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "LDA 003",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "LDA 021",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "LDA 030",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "LDA 050",
+   "status": "inactive",
+   "section": "Preparatory Subject Matter"
+  },
+  {
+   "code": "LDA 060",
    "status": "inactive",
    "section": "Preparatory Subject Matter"
   },

@@ -307,14 +307,36 @@
       "type": "all",
       "items": [
        {
-        "type": "course",
-        "code": "SAF 191A",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "SAF 191A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 191A",
+          "status": "inactive"
+         }
+        ]
        },
        {
-        "type": "course",
-        "code": "SAF 191B",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "SAF 191B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ESP 191B",
+          "status": "inactive"
+         }
+        ]
        }
       ],
       "label": "Environmental Science & Policy"
@@ -2198,6 +2220,16 @@
    "code": "ESP 179",
    "status": "active",
    "section": "Track (choose one)"
+  },
+  {
+   "code": "ESP 191A",
+   "status": "inactive",
+   "section": "Core Courses"
+  },
+  {
+   "code": "ESP 191B",
+   "status": "inactive",
+   "section": "Core Courses"
   },
   {
    "code": "FST 001",
