@@ -303,6 +303,18 @@ def test_at_most_four_194_seminars():
             for n in electives))
 
 
+def test_se_199_four_units_shown():
+    """Structural Engineering: SE 199 is a technical elective only when taken
+    for four units with a petition (SE-ug). The planner can't count that
+    condition, so the technical electives show it."""
+    for stem in ["structural-engineering-bs", "structural-engineering-bs-aerospace-structures",
+                 "structural-engineering-bs-civil-structures", "structural-engineering-bs-geotechnical-engineering",
+                 "structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Technical Electives (three courses)")
+        check("SE 199 condition shown in %s" % stem, len(electives) == 1 and "SE 199" in codes_in(electives[0])
+              and "total of four units" in electives[0].get("notes", ""))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -321,5 +333,6 @@ if __name__ == "__main__":
     test_series_read_as_choices()
     test_four_bieb_courses()
     test_at_most_four_194_seminars()
+    test_se_199_four_units_shown()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
