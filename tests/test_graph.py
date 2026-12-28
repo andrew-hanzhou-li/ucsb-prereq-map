@@ -545,6 +545,10 @@ RULED_OUT = {
     "history-minor": ["HIST 174Q", "HIST 196SJ"],
     "economics-ba": ["ECON 199RA"],
     "economics-and-accounting-ba": ["ECON 199RA"],
+    "comparative-literature-ba-interdisciplinary-emphasis": ["C LIT 193"],
+    "comparative-literature-minor": ["C LIT 193"],
+    "sociocultural-linguistics-minor": ["LING 191", "LING 192"],
+    "chicana-and-chicano-studies-ba": ["CH ST 197HA", "CH ST 197HB", "CH ST 197HC"],
 }
 
 # Courses that a list lacked though its words allow them: program, rule, one of them.
