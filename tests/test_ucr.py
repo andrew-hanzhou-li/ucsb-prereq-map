@@ -9,6 +9,7 @@ The last check scores the reader on tests/ucr_labels.json.
 """
 
 import importlib.util
+import glob
 import json
 import os
 import re
@@ -242,6 +243,19 @@ def test_finance_minor_two_routes():
           ("choose", 1, [(["BUS 133"], [(3, 12)]), (["BUS 106", "BUS 132"], [(2, 12)])]), routes)
 
 
+def test_no_bare_lettered_series_heading():
+    """"LWSO 175 (E-Z)" heads the lettered series (p. 452): no program lists
+    LWSO 175 itself beside its lettered courses."""
+    def codes(node):
+        return {node.get("code")}.union(*[codes(i) for i in node.get("items", [])])
+    both = []
+    for path in glob.glob(os.path.join("data", "ucr", "programs", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            sections = json.load(f).get("sections", [])
+        both += [path for s in sections if "LWSO 175" in codes(s["requirement"])]
+    check("Riverside: no program lists bare LWSO 175", not both, both)
+
+
 def test_units_are_not_course_numbers():
     """The course reader took a course number for units: "ECON 060
     Engineering ECON 060 Engineering Economics 4" (the code printed twice)
@@ -429,7 +443,7 @@ def test_law_and_society_two_per_department():
         limits = both[0].get("limits", []) if len(both) == 1 else []
         got = (sorted(len(l["codes"]) for l in limits if l.get("least")), [set(l["codes"]) for l in limits if l.get("most") == 2],
                {l["least"] for l in limits if set(l["codes"]) == d})
-        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 13], caps, {3}), got)
+        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 12], caps, {3}), got)
     minor = program_node("law-and-society-minor", "Upper Division")
     check("Riverside Law and Society minor: its lists stay apart (no department cap on its page)",
           [i.get("count") for i in minor["items"]] == [None, 3, 2], [i.get("count") for i in minor["items"]])
@@ -463,6 +477,7 @@ if __name__ == "__main__":
     test_either_or_in_unit_lists()
     test_notes_say_no_row_or_list_entry()
     test_finance_minor_two_routes()
+    test_no_bare_lettered_series_heading()
     test_units_are_not_course_numbers()
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
