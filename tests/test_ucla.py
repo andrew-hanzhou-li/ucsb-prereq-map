@@ -101,6 +101,9 @@ NOTES = [
     ("mechanical-engineering-bs", "Departmental Breadth Courses", "The Major", "replacement upper-division course"),
     ("european-languages-and-transcultural-studies-ba", "Language (Beginner Level)", "Preparation for the Major", "Danish, Dutch, Finnish"),
     ("african-and-middle-eastern-studies-ba", "Capstone", "The Major", "travel-abroad program"),
+    # Courses that count only on some topics.
+    ("american-literature-and-culture-ba", "American Literature English Courses", "The Major", "only when they treat American topics"),
+    ("american-literature-and-culture-ba", "Seminar", "The Major", "M191D and M191E count only when they treat American topics"),
 ]
 
 # Limits inside a list: program, group, section, the limit (most N, units or
