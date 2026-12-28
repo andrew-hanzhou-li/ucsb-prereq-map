@@ -52,11 +52,47 @@ function isHonors(code) {
 function autoFill(quiet) {
   if (onlyDepartmentMaps()) return;
   autoFilling = true;       // (planner.js, countsInPlan)
-  try { fillPlan(quiet); } finally { autoFilling = false; }
+  try { fillAgain(quiet); } finally { autoFilling = false; }
   planChanged();
 }
 
-function fillPlan(quiet) {
+/*
+  Auto-fill keeps the courses it planned before, like the student's own. But of
+  two series only one earns credit: with MATH 5A-5B planned for an Irvine biology
+  major, a Chemistry major or a Statistics minor added later still needs MATH
+  2A-2B. So when the filled plan has a gap, it's filled once more without
+  Auto-fill's own earlier picks, and the plan with fewer gaps stays. What the
+  student added, moved or graded stays in both.
+*/
+function fillAgain(quiet) {
+  const copy = () => JSON.parse(JSON.stringify(plan));
+  const before = copy();
+  const picks = Object.keys(plan.placed).filter(code => (plan.auto || {})[code] && !plan.grades[code] && !(plan.added || {})[code] && !isDone(code));
+  fillPlan(quiet);
+  if (!picks.length) return;
+  const gaps = planGaps();
+  if (!gaps) return;
+  const first = copy(), said = planEl.message.innerHTML;
+  plan = before;
+  for (const code of picks) for (const kept of [plan.placed, plan.auto, plan.units || {}]) delete kept[code];
+  fillPlan(quiet, picks);
+  if (planGaps() < gaps) return;
+  plan = first;
+  if (!quiet) planEl.message.innerHTML = said;
+}
+
+// What a filled plan still lacks: requirements, prerequisites, and courses that earn no credit.
+function planGaps() {
+  const counted = allocateCourses();
+  const placed = Object.keys(plan.placed);
+  return graph.major.sections.reduce(function (sum, section, i) {
+    const p = progressWith(section.requirement, "s" + i, counted);
+    return sum + (section.optional ? 0 : Math.max(0, p.need - p.have));
+  }, 0) + placed.filter(code => missingPrereqs(code).length).length + placed.filter(code => withoutCredit(code, [])).length;
+}
+
+// (`dropped`: picks of an earlier Auto-fill, taken out to choose again.)
+function fillPlan(quiet, dropped) {
   const needed = chooseShown({ electives: false, everyOutside: false, inactive: false, skipDone: true });
   const skip = new Set();
   // "Take one of": keep an option already done or planned, else the first
@@ -125,6 +161,21 @@ function fillPlan(quiet) {
     const named = anyCourses(nodesById[code].requires);
     if (named.length) requiredMayNeed.push(new Set(named));
   });
+  // How many of an option's courses have prerequisites that only a series can meet
+  // which the student isn't on? With AP Calculus BC, UCLA Biology goes on with MATH
+  // 32A, so PHYSICS 5A (after LIFESCI 30A-B or MATH 3A-C) can't be taken, and PHYSICS
+  // 1A can. (Only beside a series the student has begun: other choices can still change.)
+  const stuckIn = function (set, option) {
+    const leftOut = new Set();
+    for (const [other, chosen] of choices) {
+      if (other !== set && chosen.some(inPlanOrDone)) other.options.flat().forEach(c => { if (!chosen.includes(c)) leftOut.add(c); });
+    }
+    if (!leftOut.size) return 0;
+    const comes = c => inPlanOrDone(c) || option.includes(c) || (!!nodesById[c] && nodesById[c].status === "active" &&
+      (!leftOut.has(c) || nodesById[c].role === "required"));
+    return option.filter(code => !inPlanOrDone(code) && nodesById[code] && nodesById[code].requires &&
+      !hasPlacementOption(nodesById[code].requires) && !canBeMet(nodesById[code].requires, comes)).length;
+  };
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
       const needs = new Set(requiredNeeds);
@@ -162,13 +213,16 @@ function fillPlan(quiet) {
       // (An option whose courses all earn credit beside the other choices comes first.)
       const chosen = choices.get(set);
       const clashes = new Map(set.options.map(option => [option, withoutCreditIn(set, option)]));
+      // (Then one whose prerequisites the other choices bring.)
+      const stuck = new Map(set.options.map(option => [option, stuckIn(set, option)]));
       const fits = set.options.filter(option => option !== chosen && (
           clashes.get(option) < clashes.get(chosen) ? leftOpen(set, option) < 10
-                                                    : clashes.get(option) === clashes.get(chosen) && better(option, chosen) > 0 &&
+          : clashes.get(option) === clashes.get(chosen) && stuck.get(option) < stuck.get(chosen) ? leftOpen(set, option) < 10 && honorsIn(option) <= honorsIn(chosen)
+                                                    : clashes.get(option) === clashes.get(chosen) && stuck.get(option) === stuck.get(chosen) && better(option, chosen) > 0 &&
                                                       leftOpen(set, option) <= leftOpen(set, chosen) &&
                                                       doesForBoth(set, option) >= doesForBoth(set, chosen) &&
                                                       alsoChosen(set, option) <= alsoChosen(set, chosen)))
-        .sort((a, b) => clashes.get(a) - clashes.get(b) || better(b, a))[0];
+        .sort((a, b) => clashes.get(a) - clashes.get(b) || stuck.get(a) - stuck.get(b) || better(b, a))[0];
       // (An option the student already started stays.)
       if (fits && !chosen.some(code => inPlanOrDone(code)) && !(set.begun && set.begun[set.options.indexOf(chosen)])) choices.set(set, fits);
     }
@@ -450,13 +504,16 @@ function fillPlan(quiet) {
     const holds = held.length ? " " + held.join(", ") + (held.length === 1 ? " isn't" : " aren't") +
       " in the current catalog: the plan holds " + (held.length === 1 ? "its place" : "their places") +
       " (dashed). Ask your department which course to take instead." : "";
-    const parts = [howMany(placed + held.length, "course")];
+    const replanned = (dropped || []).filter(code => plan.placed[code]).length;
+    const out = (dropped || []).filter(code => !plan.placed[code]);
+    const parts = [howMany(placed + held.length - replanned, "course")];
     if (slots) parts.push(howMany(slots, "elective slot"));
     if (ge.added) parts.push(howMany(ge.added, "general education slot"));
     const last = parts.pop();
     const text = "Auto-fill placed " + (parts.length ? parts.join(", ") + " and " : "") + last + "." +
         (slots || ge.added ? " Click a slot to choose its course." : "") +
-        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") + holds + again;
+        (ge.left ? " " + howMany(ge.left, "general education slot") + " didn't fit." : "") +
+        (out.length ? " It changed an earlier choice of its own: " + out.join(", ") + (out.length === 1 ? " is" : " are") + " out." : "") + holds + again;
     say(text + finished.words + finished.toRead);
     planEl.message.textContent = text;       // (the end again, with its button)
     sayFinished(finished);
@@ -526,7 +583,10 @@ function clashesBeside(option, others) {
 
 function creditClashes(needed, inSets, choices) {
   if (!ruledCourses().size) return () => 0;
-  const certain = ruledWithNeeds(Array.from(needed).filter(code => !inSets.has(code) && nodesById[code].in_major && nodesById[code].role !== "elective"));
+  // (A course required by name is certain, also when a "one of" names it too: Irvine's
+  // Chemistry B.S. requires MATH 2A, one of the two series of a biology major.)
+  const certain = ruledWithNeeds(Array.from(needed).filter(code => nodesById[code].in_major &&
+    (nodesById[code].role === "required" || (!inSets.has(code) && nodesById[code].role !== "elective"))));
   return function (set, option) {
     const all = [certain].concat(Array.from(choices).filter(([other, chosen]) => other !== set && (other.required || chosen.some(code => needed.has(code)))).map(([, chosen]) => ruledWithNeeds(chosen)));
     return clashesBeside(option, { courses: all.flatMap(part => part.courses), oneOf: all.flatMap(part => part.oneOf) });
@@ -564,7 +624,8 @@ function withPrerequisites(start, wanted) {
       choicesLeft.push(node);
     }
   }
-  start.forEach(code => visit(nodesById[code].requires));
+  // (A course the student has needs nothing more: with MATH 31A from AP Calculus, no MATH 1.)
+  start.filter(code => !isDone(code) || stillToTake(code)).forEach(code => visit(nodesById[code].requires));
   // Of each, the first option that can be met whole (an honors course last); and
   // first those that leave no choice.
   const honors = item => coursesIn(item).filter(isHonors).length;

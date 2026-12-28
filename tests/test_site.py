@@ -4292,6 +4292,7 @@ def check_plans(p):
     check_plans_second_attempt(page)
     check_plans_repeatable(page)
     check_plans_one_credit(page)
+    check_plans_second_program(page)
     check_plans_shared_limits(page)
     check_plans_units_each(page)
     check_plans_davis_retired(page)
@@ -5265,6 +5266,42 @@ def check_plans_shared_limits(page):
     open_empty_plan(page, "ucla", "english-ba")
     got = page.evaluate("() => { graph.pool_units = { 'ENGL 188SC': '2' }; plan.info = { 'ENGL 188SC': { units: '4', title: 'x' } }; return [unitRange('ENGL 188SC'), courseInfo('ENGL 188SC').title]; }")
     check("pool units: a 2-unit course of a long list has 2", got == [[2, 2], "x"], got)
+
+
+def check_plans_second_program(page):
+    """A second program that needs the other of two series: Auto-fill changes its own earlier
+    choice, and nothing the student chose."""
+    state = """() => { const P = Object.keys(plan.placed); return { calculus: P.filter(c => /^MATH (2|5)[AB]$/.test(c)).sort(),
+      labs: P.filter(c => /^CHEM (1L[CD]|M2L[AB]|51L[BC]|M52L[AB])$/.test(c)).sort(), all: everyRequirementPlanned(),
+      nothing: P.filter(c => withoutCredit(c, [])), lacks: P.filter(c => missingPrereqs(c).length),
+      said: planEl.message.textContent.includes("changed an earlier choice of its own") }; }"""
+    clean = dict(calculus=["MATH 2A", "MATH 2B"], labs=["CHEM M2LA", "CHEM M2LB", "CHEM M52LA", "CHEM M52LB"], all=True, nothing=[], lacks=[])
+    open_empty_plan(page, "uci", "biological-sciences-b-s+chemistry-b-s")
+    page.evaluate("autoFill(false)")
+    got = page.evaluate(state)
+    check("two programs: a series that one requires outright is the choice of the other", got == dict(clean, said=False), got)
+    open_empty_plan(page, "uci", "biological-sciences-b-s")
+    page.evaluate("autoFill(false)")
+    first = page.evaluate(state)
+    open_page(page, "#uci/plan/biological-sciences-b-s+chemistry-b-s")
+    page.evaluate("autoFill(false)")
+    got = page.evaluate(state)
+    check("second program: Auto-fill changes its own earlier choice of a series",
+          first["calculus"] == ["MATH 5A", "MATH 5B"] and first["all"] and got == dict(clean, said=True), [first, got])
+    # What the student chose or graded stays.
+    open_empty_plan(page, "uci", "biological-sciences-b-s")
+    page.evaluate("autoFill(false); delete plan.auto['MATH 5A']; plan.grades['MATH 5B'] = 'B'; planChanged()")
+    open_page(page, "#uci/plan/biological-sciences-b-s+chemistry-b-s")
+    page.evaluate("autoFill(false)")
+    got = page.evaluate("['MATH 5A', 'MATH 5B'].filter(c => plan.placed[c])")
+    check("second program: courses the student chose or graded stay", got == ["MATH 5A", "MATH 5B"], got)
+    # With calculus from AP, UCLA Biology goes on with MATH 32A: Physics 5 needs another series.
+    open_empty_plan(page, "ucla", "biology-bs")
+    page.evaluate("credit = { ap: { 'Calculus BC': 5 }, transfer: [] }; creditChanged(); doneChanged(); planChanged(); autoFill(false)")
+    got = page.evaluate("""() => { const P = Object.keys(plan.placed); return [['MATH 1', 'MATH 32A', 'PHYSICS 1A', 'PHYSICS 5A', 'STATS 13', 'LIFESCI 40'].filter(c => plan.placed[c]),
+      P.filter(c => missingPrereqs(c).length), everyRequirementPlanned()]; }""")
+    check("AP Calculus at UCLA: a physics series the calculus fits, and no MATH 1", got == [["MATH 32A", "PHYSICS 1A", "STATS 13"], [], True], got)
+    page.evaluate("credit = { ap: {}, transfer: [] }; creditChanged(); doneChanged(); planChanged()")
 
 
 def check_plans_davis_units(page):
