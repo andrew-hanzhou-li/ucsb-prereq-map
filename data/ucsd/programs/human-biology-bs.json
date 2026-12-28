@@ -496,8 +496,23 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Complete one upper-division six-unit lab (for example BIPN 105)."
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIPN 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIPN 105",
+            "status": "active"
+           }
+          ],
+          "count": 1,
+          "label": "Six-unit lab course",
+          "notes": "\"Complete one upper-division six-unit lab.\" BIPN 103 and BIPN 105 are the six-unit lab courses in the catalog; another one counts too: add it with an elective place.",
+          "open": true
          },
          {
           "type": "units",
@@ -1171,8 +1186,118 @@
             "count": 1
            },
            {
-            "type": "text",
-            "text": "The other lab can be any other upper-division lab course offered by the UC San Diego School of Biological Sciences or BISP 196/197/199 (at least four units)."
+            "type": "choose",
+            "items": [
+             {
+              "type": "course",
+              "code": "BIBC 103",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BICD 101",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BICD 123",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BICD 145",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIEB 121",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIEB 123",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIEB 135",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIEB 141",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIEB 159",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 101",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 121",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 143",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 143R",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 170",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIMM 185",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIPN 103",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIPN 105",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BIPN 145",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BISP 196",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BISP 197",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "BISP 199",
+              "status": "active"
+             }
+            ],
+            "count": 1,
+            "label": "The other lab course",
+            "notes": "\"The other lab can be any other upper-division lab course offered by the UC San Diego School of Biological Sciences or BISP 196/197/199 (at least four units).\" The catalog keeps no list of lab courses: the courses here are the School of Biological Sciences courses its course descriptions call laboratory courses. Another lab course the school offers counts too: add it with an elective place.",
+            "open": true
            }
           ],
           "notes": "Complete two upper-division lab courses (at least four units each). The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\""

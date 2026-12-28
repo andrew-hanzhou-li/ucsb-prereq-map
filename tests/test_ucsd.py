@@ -327,6 +327,28 @@ def test_business_psychology_open_elective_units():
               and {"PSYC 101", "PSYC 195P", "AIP 197"} <= codes_in(elective[0]))
 
 
+def test_biology_labs_counted():
+    """The biology majors' lab requirements are lists the planner counts
+    (open, since the catalog keeps no list), not words that never need a
+    course (branch review, points 1 and 5)."""
+    for stem in BIOLOGY_BS:
+        texts = program_nodes(stem, lambda n: n.get("type") == "text")
+        check("labs counted in %s: no lab left as words" % stem, not texts, [t["text"][:40] for t in texts])
+        six = program_nodes(stem, lambda n: n.get("label") == "Six-unit lab course")
+        labs = program_nodes(stem, lambda n: n.get("type") == "choose" and
+                             {"BIBC 103", "BIPN 145"} <= {i.get("code") for i in n["items"]})
+        check("labs counted in %s: lab lists" % stem, labs and all(n.get("open") for n in labs + six))
+        if stem != "ecology-behavior-and-evolution-bs":
+            check("labs counted in %s: six-unit lab option" % stem,
+                  len(six) == 1 and codes_in(six[0]) == {"BIPN 103", "BIPN 105"})
+    two = program_nodes("general-biology-bs", lambda n: n.get("label") == "Two upper-division lab courses")
+    check("general biology: two labs, at most one BISP", len(two) == 1 and two[0]["count"] == 2 and
+          two[0]["limits"] == [{"most": 1, "codes": ["BISP 196", "BISP 197", "BISP 199"]}])
+    bieb = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "BIEB lab or field course")
+    check("ecology: BIEB lab counted", len(bieb) == 1 and "BIEB 121" in codes_in(bieb[0]) and
+          all(c.startswith("BIEB") for c in codes_in(bieb[0])))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -347,5 +369,6 @@ if __name__ == "__main__":
     test_at_most_four_194_seminars()
     test_se_199_four_units_shown()
     test_business_psychology_open_elective_units()
+    test_biology_labs_counted()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

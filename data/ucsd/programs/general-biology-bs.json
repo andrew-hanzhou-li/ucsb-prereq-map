@@ -421,8 +421,23 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Complete one upper-division six-unit lab (for example BIPN 105)."
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIPN 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIPN 105",
+            "status": "active"
+           }
+          ],
+          "count": 1,
+          "label": "Six-unit lab course",
+          "notes": "\"Complete one upper-division six-unit lab.\" BIPN 103 and BIPN 105 are the six-unit lab courses in the catalog; another one counts too: add it with an elective place.",
+          "open": true
          },
          {
           "type": "units",
@@ -1062,8 +1077,128 @@
         "type": "all",
         "items": [
          {
-          "type": "text",
-          "text": "Complete two upper-division lab courses (at least four units each) offered by the UC San Diego School of Biological Sciences. One BISP 196/197/199 (at least four units) may count toward this requirement."
+          "type": "choose",
+          "items": [
+           {
+            "type": "course",
+            "code": "BIBC 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BICD 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BICD 123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BICD 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIEB 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIEB 123",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIEB 135",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIEB 141",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIEB 159",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 101",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 121",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 143",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 143R",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 170",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIMM 185",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIPN 103",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIPN 105",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BIPN 145",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BISP 196",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BISP 197",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "BISP 199",
+            "status": "active"
+           }
+          ],
+          "count": 2,
+          "label": "Two upper-division lab courses",
+          "notes": "\"Complete two upper-division lab courses (at least four units each) offered by the UC San Diego School of Biological Sciences. One BISP 196/197/199 (at least four units) may count toward this requirement.\" The catalog keeps no list of lab courses: the courses here are the School of Biological Sciences courses its course descriptions call laboratory courses. Another lab course the school offers counts too: add it with an elective place.",
+          "limits": [
+           {
+            "most": 1,
+            "codes": [
+             "BISP 196",
+             "BISP 197",
+             "BISP 199"
+            ]
+           }
+          ],
+          "open": true
          },
          {
           "type": "units",
