@@ -5522,6 +5522,127 @@
      "why": "'An Education course, four general science courses, a research methods course, ...' and 'Select four courses from the following': CHEM 1A-1C and PHYSICS 20A-20B are printed as series rows, but each is a general science course of its own."
     }
    ]
+  },
+  "human-biology-b-s": {
+   "replace": [
+    {
+     "section": "Major Requirements for the B.S. in Human Biology",
+     "label": "C. Upper-Division Biology Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "C. Upper-Division Biology Electives",
+      "notes": "Select two upper-division, four-unit courses. Psychology/Biological Sciences double majors may also use PSYCH 112A-PSYCH 112C.",
+      "items": [
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 103,
+        "to": 190,
+        "prefix": "D"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 106,
+        "to": 190,
+        "prefix": "E"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 114,
+        "to": 190,
+        "prefix": "M"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 110,
+        "to": 190,
+        "prefix": "N"
+       },
+       "PHRMSCI 170A",
+       "PHRMSCI 170B",
+       "PHRMSCI 171",
+       "PHRMSCI 173",
+       "PHRMSCI 174",
+       "PHRMSCI 177"
+      ]
+     },
+     "why": "'Select two upper-division, four-unit courses from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190' and six PHRMSCI courses: the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+    }
+   ]
+  },
+  "physiology-and-exercise-science-b-s": {
+   "replace": [
+    {
+     "section": "B. Upper-Division Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Select three",
+        "items": [
+         "BIO SCI D170",
+         "BIO SCI E136",
+         "BIO SCI E138",
+         "BIO SCI E139",
+         "BIO SCI E152",
+         "BIO SCI E147",
+         "BIO SCI E155",
+         "BIO SCI E187",
+         "BIO SCI N110"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Select one 4-unit course",
+        "items": [
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 103,
+          "to": 190,
+          "prefix": "D"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 106,
+          "to": 190,
+          "prefix": "E"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 114,
+          "to": 190,
+          "prefix": "M"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 110,
+          "to": 190,
+          "prefix": "N",
+          "except": [
+           "BIO SCI N120A",
+           "BIO SCI N120B",
+           "BIO SCI N120C"
+          ]
+         }
+        ],
+        "notes": "One 4-unit course from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)."
+       }
+      ]
+     },
+     "why": "'Select one 4-unit course from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)': the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+    }
+   ]
   }
  }
 }

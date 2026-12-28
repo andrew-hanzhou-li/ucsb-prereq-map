@@ -64,6 +64,7 @@
      {
       "type": "choose",
       "count": 3,
+      "label": "Select three",
       "items": [
        {
         "type": "course",
@@ -115,23 +116,9 @@
      {
       "type": "choose",
       "count": 1,
+      "label": "Select one 4-unit course",
       "notes": "One 4-unit course from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C).",
       "items": [
-       {
-        "type": "course",
-        "code": "BIO SCI 105",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO SCI 108",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO SCI 190",
-        "status": "active"
-       },
        {
         "type": "course",
         "code": "BIO SCI D103",
@@ -425,11 +412,6 @@
        {
         "type": "course",
         "code": "BIO SCI E190",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "BIO SCI M112",
         "status": "active"
        },
        {
@@ -797,22 +779,10 @@
    }
   }
  ],
+ "overrides_applied": [
+  "'Select one 4-unit course from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)': the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+ ],
  "courses": [
-  {
-   "code": "BIO SCI 105",
-   "status": "active",
-   "section": "B. Upper-Division Electives"
-  },
-  {
-   "code": "BIO SCI 108",
-   "status": "active",
-   "section": "B. Upper-Division Electives"
-  },
-  {
-   "code": "BIO SCI 190",
-   "status": "active",
-   "section": "B. Upper-Division Electives"
-  },
   {
    "code": "BIO SCI D103",
    "status": "active",
@@ -1105,11 +1075,6 @@
   },
   {
    "code": "BIO SCI E190",
-   "status": "active",
-   "section": "B. Upper-Division Electives"
-  },
-  {
-   "code": "BIO SCI M112",
    "status": "active",
    "section": "B. Upper-Division Electives"
   },

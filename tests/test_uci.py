@@ -234,6 +234,17 @@ def test_programs():
     check("psychology: no laboratories among the lecture electives",
           not any(c.startswith("COGS 112L") for c in codes_in(node)) and {"COGS 112A", "COGS 199"} <= set(codes_in(node)))
 
+    # "BIO SCI D103-D190, E106-E190, M114-M190, N110-N190" are lettered courses only.
+    unlettered = {"BIO SCI 105", "BIO SCI 108", "BIO SCI M112", "BIO SCI 190"}
+    node = labelled("human-biology-b-s", "Major Requirements for the B.S. in Human Biology", "C. Upper-Division Biology Electives")
+    check("human biology: the elective ranges are lettered courses only",
+          node is not None and not unlettered & set(codes_in(node)) and
+          {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N190", "PHRMSCI 177"} <= set(codes_in(node)))
+    node = labelled("physiology-and-exercise-science-b-s", "B. Upper-Division Electives", "Select one 4-unit course")
+    check("physiology and exercise science: the elective ranges are lettered courses only, without N120A-C",
+          node is not None and not unlettered & set(codes_in(node)) and "BIO SCI N120A" not in codes_in(node) and
+          {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N110"} <= set(codes_in(node)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
