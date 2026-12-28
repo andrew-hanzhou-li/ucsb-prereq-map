@@ -255,6 +255,11 @@ def test_pairs():
     check("ECE science elective: EECS C191A and C191B each alone",
           {"EECS C191A", "EECS C191B"} <= {i.get("code") for i in node["items"]})
 
+    # Engineering Physics' CHEM pair: the catalog id of CHEM 3A, mapped in
+    # old_course_ids.json (ucb/engineering-physics-bs/2).
+    node = labelled("engineering-physics-bs", "Technical Electives", "Lower Division Electives")[0]
+    check("Engineering Physics: CHEM 3A is in its technical electives", courses(node).get("CHEM 3A") == "active")
+
 
 def main():
     test_retired_courses_kept()
