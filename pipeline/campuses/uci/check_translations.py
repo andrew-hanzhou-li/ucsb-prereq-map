@@ -17,7 +17,7 @@ import sys
 COURSES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "uci", "raw_courses.json")
 CODE = re.compile(r"^[A-Z][A-Z0-9&/ ]* [A-Z]{0,2}\d+[A-Z]*$")
 TYPES = {"BA", "BS", "BFA", "BMus", "Minor"}
-NODE_KEYS = {"type", "items", "count", "units", "text", "code", "label", "notes", "limits", "min_units",
+NODE_KEYS = {"type", "items", "count", "units", "text", "code", "label", "notes", "limits", "min_units", "each_units",
              "optional", "may_share", "subject", "level", "from", "to", "except", "prefix"}
 
 
