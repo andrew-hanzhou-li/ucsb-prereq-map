@@ -164,20 +164,9 @@
           ]
          },
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "GSW 104",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GSW 104",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "GSW 104",
+          "status": "active"
          }
         ]
        }
@@ -480,7 +469,8 @@
         "code": "WMS 060",
         "status": "active"
        }
-      ]
+      ],
+      "min_units": 8
      }
     ]
    }
@@ -491,9 +481,15 @@
     "type": "all",
     "items": [
      {
-      "type": "course",
-      "code": "ASA 192",
-      "status": "active"
+      "type": "units",
+      "units": 4,
+      "items": [
+       {
+        "type": "course",
+        "code": "ASA 192",
+        "status": "active"
+       }
+      ]
      },
      {
       "type": "choose",
@@ -665,7 +661,8 @@
         "code": "ASA 199",
         "status": "active"
        }
-      ]
+      ],
+      "min_units": 24
      },
      {
       "text": "At least two upper division elective courses from other departments or programs that relate to chosen emphasis.",
@@ -677,7 +674,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units) and 'All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099'; the any-lower-division lists also included courses of fewer than 4 units (AMS 004, AMS 018Y, AMS 095, GSW 090X, MSA 002Y, NAS 005A, NAS 050), which the page does not accept."
+  "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units) and 'All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099'; the any-lower-division lists also included courses of fewer than 4 units (AMS 004, AMS 018Y, AMS 095, GSW 090X, MSA 002Y, NAS 005A, NAS 050), which the page does not accept.",
+  "Units on the page: At least two lower division courses: 8."
  ],
  "courses": [
   {

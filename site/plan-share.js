@@ -290,7 +290,7 @@ planEl.area.addEventListener("click", function (event) {
 // "I took it" on a retired course: the same mark as the map's "I've taken
 // this course" box, so it counts toward the requirements.
 function markRetiredTaken(code) {
-  if (taken.has(code)) taken.delete(code); else taken.add(code);
+  switchTaken(code);
   // (Taken already: the place held for its substitute goes.)
   if (taken.has(code)) {
     delete plan.placed[code];

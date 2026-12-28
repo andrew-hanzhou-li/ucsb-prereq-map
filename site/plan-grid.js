@@ -131,6 +131,7 @@ function showPlanCourse(code) {
   } else {
     html += '<p class="facts">' + unitsOf(code) + " units</p>";
   }
+  html += otherCodesNote(code);
   if (isRetired(code)) {
     html += retiredNote(code);
   } else if (cannotTakeNow(code)) {
@@ -170,6 +171,9 @@ function showPlanCourse(code) {
             ' <button type="button" class="text-button" data-plan-remove>remove from plan</button>' +
             (cannotTakeNow(code) ? ' <button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) +
                                    '">I took this course</button>' : "") + "</p>";
+  } else if (plannedAs(code)) {
+    const as = plannedAs(code);
+    html += "<p>Planned as <strong>" + escapeHtml(as) + "</strong> for <strong>" + escapeHtml(slotName(plan.placed[as])) + "</strong>.</p>";
   } else if (isRetired(code)) {
     html += '<p class="plan-actions"><button type="button" class="text-button" data-plan-taken="' + escapeHtml(code) + '">' +
             (taken.has(code) ? "I didn't take it after all" : "I took this course before it was retired") + "</button></p>";
@@ -381,7 +385,9 @@ function rebuildAfterTranscript(fromTranscript) {
   let hadAuto = false;
   for (const code of Object.keys(plan.placed)) {
     if (fromTranscript.has(code) || plan.grades[code]) continue;
-    if ((plan.auto || {})[code]) hadAuto = true; else chosen.push(code);
+    if ((plan.auto || {})[code]) hadAuto = true;
+    // (Not one the transcript has under another of its codes.)
+    else if (!codesOf(code).some(c => fromTranscript.has(c) && !failedCourse(c))) chosen.push(code);
     delete plan.placed[code];
   }
   plan.auto = {};

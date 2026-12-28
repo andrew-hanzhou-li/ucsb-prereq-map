@@ -4211,6 +4211,8 @@ def check_plans(p):
     check_plans_link_units(page)
     check_plans_add_year(page)
     check_plans_davis_online(page)
+    check_plans_one_course(page)
+    check_plans_davis_units(page)
     check_plans_older_slots(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
@@ -4886,6 +4888,148 @@ def check_plans_davis_online(page):
     open_empty_plan(page, "ucd", "managerial-economics-minor")
     got = page.evaluate("() => { autoFill(true); return [plan.placed['ARE 100B'] || null, everyRequirementPlanned()]; }")
     check("plans: a planned course does for its online version in a prerequisite (Davis ARE 100B)", got[0] is not None and got[1], got)
+
+
+def check_plans_one_course(page):
+    """A course with several codes is one course: it counts under any of them, and once."""
+    # What the sections count ("1/5") with these courses marked as taken.
+    counts = """codes => { taken = new Set(codes); doneChanged(); const c = allocateCourses();
+      return graph.major.sections.map((s, i) => { const p = progressWith(s.requirement, 's' + i, c); return p.have + '/' + p.need; }).join(' '); }"""
+    cases = [  # (campus, program, the code in the program, the course's other codes, what it is)
+        ("ucb", "american-studies-ba", "ENVDES C169A", ["AMERSTD C112A"], "two departments, both in one list"),
+        ("ucd", "human-development-minor", "HDE 117", ["ENT 117"], "listed by another department"),
+        ("ucd", "marine-coastal-science-bs", "EPS 107", ["GEL 107"], "the code from before the department's new name"),
+        ("ucr", "history-b-a", "HISA 119", None, "a course of a list too long for the map"),
+        ("ucla", "ancient-near-east-and-egyptology-ba", "AN N EA CM169", None, "the catalog says it in words"),
+        ("ucm", "liberal-studies-b-a", "CRES 039", ["HIST 039"], "an 'or' inside a long list"),
+        ("ucb", "cognitive-science-ba", "DATA C104", ["HISTORY C184D", "STS C104D"], "three departments, three numbers"),
+        ("ucb", "environmental-engineering-bs", "DATA C101", ["COMPSCI C187"], "two numbers, both in one list"),
+        ("ucd", "asian-american-studies-ab", "GSW 020", ["WMS 020"], "the department's old and new code, both in the catalog"),
+        ("ucsd", "data-science", "DSC 10", None, "a department's map names both codes"),
+    ]
+    for campus, program, code, others, why in cases:
+        open_empty_plan(page, campus, program)
+        named = page.evaluate("code => codesOf(code).filter(c => c !== code)", code)
+        if others is not None:
+            check("one course: %s has its other codes (%s)" % (code, why), set(others) <= set(named), named)
+        none, one = page.evaluate(counts, []), page.evaluate(counts, [code])
+        check("one course: %s counts in %s" % (code, program), named and none != one, [named, none, one])
+        for other in named:
+            check("one course: %s counts for %s (%s)" % (other, code, why), page.evaluate(counts, [other]) == one, [one, page.evaluate(counts, [other])])
+        check("one course: under all its codes %s counts once" % code, page.evaluate(counts, [code] + named) == one, page.evaluate(counts, [code] + named))
+
+    # Every code Berkeley's course has in one list, marked at once: still one course.
+    open_empty_plan(page, "ucb", "applied-mathematics-ba")
+    got = page.evaluate("codesOf('COMPSCI C100')")
+    check("one course: three departments' codes are one course", got == ["COMPSCI C100", "DATA C100", "STAT C100"], got)
+
+    # A limit is about the code the student has: GEOG M125 (also ENVIRON M125) and GEOG M127 are
+    # two Geography courses, and this list takes one from each department.
+    have = "([key, codes]) => { taken = new Set(codes); doneChanged(); return progressWith(nodeForKey(key), key, allocateCourses()).have; }"
+    open_empty_plan(page, "ucla", "international-development-studies-ba")
+    got = [page.evaluate(have, ["s1.3", codes]) for codes in (["GEOG M125", "GEOG M127"], ["ENVIRON M125", "GEOG M127"])]
+    check("one course: 'one from each department' isn't passed with a course's other code", got == [1, 2], got)
+    open_empty_plan(page, "ucb", "political-economy-minor")
+    got = [page.evaluate(have, ["s2.1.1", [code, "ECON 121", "ECON 123"]]) for code in ("ECON C102", "ENVECON C102")]
+    check("one course: 'at most two ECON courses' holds with ECON C102, which is also ENVECON C102", got == [2, 3], got)
+    open_empty_plan(page, "ucm", "cognitive-science-b-a")
+    got = [page.evaluate(have, ["s6", codes]) for codes in (["PHIL 110A", "CSE 173"], ["PHIL 101", "PHIL 102"])]
+    check("one course: two Cognitive Science courses taken under other codes both count, two Philosophy courses don't", got == [2, 1], got)
+    # "At least three EPS courses": ESPM C129 is EPS C129.
+    open_empty_plan(page, "ucb", "climate-science-minor")
+    got = page.evaluate("""() => { let found = null; (function visit(node, key) { for (const limit of node.limits || []) if (limit.least !== undefined && limit.codes.includes('EPS C129')) found = [node, key, limit];
+        (node.items || []).forEach((item, i) => visit(item, key + '.' + i)); }).call(null, { items: graph.major.sections.map(s => s.requirement) }, '');
+      const [node, dotted, limit] = found, key = 's' + dotted.slice(1);
+      return ['EPS C129', 'ESPM C129'].map(code => { taken = new Set([code]); doneChanged(); return countedInLimit(node, key, limit, allocateCourses()); }); }""")
+    check("one course: 'at least three EPS courses' counts EPS C129 under its ESPM code too", got == [1, 1], got)
+
+    # The units, and what a plan is told when the course is added under its other code.
+    open_empty_plan(page, "ucd", "human-development-minor")
+    got = page.evaluate("""() => { const out = [], total = () => { planChanged(); doneChanged(); const t = unitTotals(); return t.earned + t.planned; };
+      taken = new Set(['ENT 117']); out.push(total());
+      taken = new Set(['ENT 117', 'HDE 117']); out.push(total());
+      taken = new Set(['ENT 117']); plan.placed = { 'HDE 117': '1-F' }; out.push(total());
+      taken = new Set(); plan.placed = { 'ENT 117': '1-F' }; addCourse('HDE 117'); out.push(total(), Object.keys(plan.placed).join());
+      return out; }""")
+    check("one course: its units count once, under two codes too", got == [got[0]] * 4 + ["ENT 117"] and got[0] > 0, got)
+    got = page.evaluate("""() => { taken = new Set(); plan.placed = { 'ENT 117': '1-F' }; plan.grades = { 'ENT 117': 'F' }; doneChanged();
+      const text = transferState('HDE 117').text; plan.grades = {}; doneChanged(); return [text, transferState('HDE 117').text]; }""")
+    check("one course: the Transfer view says it's failed, under the other code too", "(failed)" in got[0] and "(failed)" not in got[1], got)
+    # "You're close to" and "Compare with": programs that aren't on screen name other codes.
+    got = page.evaluate("""() => { const index = { courses: { 'A 1': [4, 'l'], 'B 1': [4, 'l'] }, same: { 'B 1': 'A 1' } };
+      const program = { req: [{ c: 2, i: ['A 1', 'B 1', 'C 1'] }] };
+      return [programLeft(program, new Set(), index), programLeft(program, new Set(['A 1']), index)]; }""")
+    check("one course: another program's list counts it once", got == [["A 1", "C 1"], ["C 1"]], got)
+
+    # Two courses that a catalog lists together but that aren't one: teaching science, teaching mathematics.
+    open_empty_plan(page, "ucm", "biological-sciences-b-s-education-emphasis")
+    check("one course: Merced's Teaching Science isn't its Teaching Mathematics", page.evaluate("codesOf('NSED 023')") == ["NSED 023"])
+
+    # The row says under which code the student has it, and unmarking either code unmarks the course.
+    open_empty_plan(page, "ucd", "human-development-minor")
+    row = "code => { const b = document.querySelector('#plan-reqs [data-plan-show=\"' + code + '\"]'); return b ? b.closest('li').textContent.replace(/\\s+/g, ' ') : null; }"
+    page.evaluate("() => { taken = new Set(['ENT 117']); doneChanged(); openArea = 's0'; planChanged(); }")
+    got = page.evaluate(row, "HDE 117")
+    check("one course: taken under its other code, the row says so", got and "taken as ENT 117" in got, got)
+    page.evaluate("() => { taken = new Set(); doneChanged(); plan.placed['ENT 117'] = '1-F'; planChanged(); }")
+    got = page.evaluate(row, "HDE 117")
+    check("one course: planned under its other code, the row says so", got and "as ENT 117" in got, got)
+    got = page.evaluate("() => { plan.placed = {}; planChanged(); taken = new Set(['ENT 117']); doneChanged(); toggleTaken('HDE 117'); return [...taken]; }")
+    check("one course: unmarking it under its other code unmarks it", got == [], got)
+
+    # Auto-fill plans it under one code only.
+    open_empty_plan(page, "ucb", "applied-mathematics-ba")
+    got = page.evaluate("""() => { autoFill(true); const codes = Object.keys(plan.placed);
+      return [codes.filter(c => codesOf(c).some(o => o !== c && plan.placed[o])), everyRequirementPlanned()]; }""")
+    check("one course: Auto-fill never plans two codes of a course", got == [[], True], got)
+    page.evaluate("() => { taken = new Set(); credit.ap = {}; plan = emptyPlan(); planChanged(); doneChanged(); }")
+
+
+def check_plans_davis_units(page):
+    """Davis prints the units beside a choice: an internship or a special study taken for one unit doesn't finish it."""
+    done = """([codes, course, units]) => { taken = new Set(); plan = emptyPlan(); codes.concat(course || []).forEach((c, i) => { plan.placed[c] = '1-' + 'FWS'[i % 3]; });
+      if (units) plan.units[course] = units; planChanged(); doneChanged(); const c = allocateCourses();
+      return graph.major.sections.map((s, i) => { const p = progressWith(s.requirement, 's' + i, c); return p.have + '/' + p.need; }).join(' '); }"""
+    cases = [  # (program, other courses in the plan, the course, too few units, enough)
+        ("african-american-african-studies-minor", ["AAS 100", "AAS 107A", "AAS 110", "AAS 123"], "AAS 198", 1, 4),
+        ("computer-science-minor", [], "ECS 199", 1, 4),
+    ]
+    for program, others, course, few, enough in cases:
+        open_empty_plan(page, "ucd", program)
+        without, little, whole = [page.evaluate(done, [others] + more) for more in ([None, None], [course, few], [course, enough])]
+        check("Davis units: %s for %d unit doesn't finish it, for %d it does (%s)" % (course, few, enough, program), little == without and whole != without, [without, little, whole])
+    # A required internship of 2 units: one unit is half of it.
+    open_empty_plan(page, "ucd", "community-nutrition-minor")
+    got = [page.evaluate(done, [[], "NUT 192", units]).split()[0].split("/")[0] for units in (1, 2)]
+    check("Davis units: NUT 192 counts by its units", got == ["1", "2"], got)
+    # "CHE 199 (for a minimum 3 units) or CHE 194HA": the honors course is enough with its 2 units.
+    open_empty_plan(page, "ucd", "medicinal-chemistry-drug-design-bs")
+    got = [page.evaluate(done, [[], course, units]) for course, units in [("CHE 199", 1), ("CHE 199", 3), ("CHE 194HA", None)]]
+    check("Davis units: CHE 194HA does as it is, CHE 199 needs 3 units", got[0] != got[1] == got[2], got)
+    # Marked as taken outside the plan, it counts its fewest units until the student sets them: the row says so.
+    open_empty_plan(page, "ucd", "contemporary-leadership-minor")
+    row = "[...document.querySelectorAll('#plan-area li')].find(li => !li.querySelector('li') && li.textContent.includes('SAS 190X'))"
+    count = "(() => { const p = progress(nodeForKey('s0.2'), 's0.2'); return p.have + '/' + p.need; })()"
+    page.evaluate("taken = new Set(['SAS 190X']); doneChanged(); planChanged()")
+    before = [page.evaluate(count), page.evaluate(row + ".textContent")]
+    page.evaluate(row + ".querySelector('.req-elsewhere button').click()")
+    page.select_option("[data-plan-units]", "2")
+    after = [page.evaluate(count), page.evaluate(row + ".textContent")]
+    check("Davis units: a course marked as taken says how many units it counts, and they can be set",
+          before[0] == "1/2" and "counted as 1 unit: set your units" in before[1] and after[0] == "2/2" and "set your units" not in after[1], [before, after])
+    # "Choose one: 4 units" with a 1-unit colloquium named in the list: enough by itself, but not what Auto-fill plans.
+    open_empty_plan(page, "ucd", "native-american-studies-ab")
+    got = page.evaluate("""() => { const need = codes => { taken = new Set(codes); doneChanged(); return progress(graph.major.sections[0].requirement, 's0').have; };
+      const out = [need(['NAS 050']) - need([])]; taken = new Set(); doneChanged(); autoFill(true); return out.concat('NAS 050' in plan.placed, everyRequirementPlanned()); }""")
+    check("Davis units: NAS 050 counts, and Auto-fill leaves a slot for a 4-unit course", got == [1, False, True], got)
+    # Auto-fill plans such a course for the units its rule asks for, and doesn't take a second one.
+    open_empty_plan(page, "ucd", "plant-sciences-bs")
+    got = page.evaluate("""() => { autoFill(true); return [everyRequirementPlanned(), unitsOf('PLS 199'), unitsOf('PLS 192'), plan.electives.filter(e => e.repeat).length]; }""")
+    check("Davis units: Auto-fill plans 3 units of PLS 199 and 2 of PLS 192", got == [True, 3, 2, 0], got)
+    open_empty_plan(page, "ucd", "atmospheric-science-bs")
+    got = page.evaluate("""() => { autoFill(true); return [everyRequirementPlanned(), unitsOf('ATM 192'), 'ATM 199' in plan.placed]; }""")
+    check("Davis units: ATM 192 for 2 units is enough, without ATM 199", got == [True, 2, False], got)
+    page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
 
 
 def check_plans_older_slots(page):

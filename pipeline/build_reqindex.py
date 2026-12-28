@@ -16,7 +16,8 @@ after changing this file. It writes:
 
   site/data/<campus>/requirements.json
     {"programs": [{"file", "name", "kind", "department", "req": [...], "text": N}],
-     "courses": {"MATH 3A": [units, "l" or "u"], ...}}   (only the courses named)
+     "courses": {"MATH 3A": [units, "l" or "u"], ...},   (only the courses named)
+     "same": {"STAT C100": "COMPSCI C100", ...}}         (one code for a course that has several)
 
 A requirement is written short, because the file is downloaded whole:
     "MATH 3A"                   a course
@@ -51,8 +52,10 @@ def first_number(text):
     return float(match.group()) if match else None
 
 
-def compact(node, counts):
-    """The short form of a requirement node, or None when it holds no course."""
+def compact(node, counts, most=None):
+    """The short form of a requirement node, or None when it holds no course.
+    `most`: {code: the most units the course can be taken for}."""
+    most = most or {}
     if not node or node.get("optional"):
         return None
     kind = node.get("type")
@@ -61,7 +64,7 @@ def compact(node, counts):
     if kind == "text":
         counts["text"] += 1
         return None
-    items = [c for c in (compact(i, counts) for i in node.get("items") or []) if c is not None]
+    items = [c for c in (compact(i, counts, most) for i in node.get("items") or []) if c is not None]
     if not items:
         return None
     if kind == "all":
@@ -72,6 +75,9 @@ def compact(node, counts):
             return {"a": items}
         return {"c": count, "i": items}
     if kind == "units":
+        # ("SAS 192, 2 units", a course taken for 1 to 12 units: it's one course.)
+        if len(items) == 1 and isinstance(items[0], str) and most.get(items[0], 0) >= (node.get("units") or 0):
+            return items[0]
         return {"u": node.get("units") or 0, "i": items}
     return None
 
@@ -83,11 +89,19 @@ def course_facts(graph, facts):
         facts.setdefault(n["id"], [units if units is not None else DEFAULT_UNITS, level])
 
 
+# {code: the first of its codes}, from the graphs' `same_as` (same_courses.py).
+def one_code(graph, same):
+    groups = [(n["id"], n["same_as"]) for n in graph.get("nodes", []) if n.get("same_as")]
+    for code, others in groups + list((graph.get("same_as") or {}).items()):
+        codes = sorted([code] + others)
+        same.update({c: codes[0] for c in codes[1:]})
+
+
 def build_index(campus):
     folder = os.path.join(DATA, campus)
     with open(os.path.join(folder, "majors.json")) as f:
         listing = json.load(f)["majors"]
-    programs, facts = [], {}
+    programs, facts, same = [], {}, {}
     for entry in listing:
         if entry.get("kind") not in ("major", "minor"):
             continue      # UCSD's department course maps aren't programs
@@ -97,8 +111,11 @@ def build_index(campus):
         with open(path, encoding="utf-8") as f:
             graph = json.load(f)
         counts = {"text": 0}
-        req = [c for c in (compact(s.get("requirement"), counts) for s in graph["major"].get("sections", [])) if c is not None]
+        most = {n["id"]: float(re.findall(r"\d+(?:\.\d+)?", str(n.get("units") or "0"))[-1]) for n in graph.get("nodes", [])
+                if re.search(r"\d", str(n.get("units") or ""))}
+        req = [c for c in (compact(s.get("requirement"), counts, most) for s in graph["major"].get("sections", [])) if c is not None]
         course_facts(graph, facts)
+        one_code(graph, same)
         programs.append({"file": entry["file"], "name": entry["name"], "kind": entry["kind"],
                          "department": entry.get("department", ""), "req": req, "text": counts["text"]})
     named = set()
@@ -111,31 +128,45 @@ def build_index(campus):
     for program in programs:
         for node in program["req"]:
             codes(node)
-    return {"programs": programs, "courses": {c: facts[c] for c in sorted(named) if c in facts}}
+    firsts = {same.get(c, c) for c in named}
+    same = {c: first for c, first in sorted(same.items()) if first in firsts}
+    for code in sorted(named):      # (units are looked up by the first code too)
+        if code in same and code in facts:
+            facts.setdefault(same[code], facts[code])
+    return {"programs": programs, "courses": {c: facts[c] for c in sorted(named | firsts) if c in facts}, "same": same}
+
+
+# An option of a list whose courses all count already, here or in another list.
+def used_up(node, used, same):
+    if isinstance(node, str):
+        return same.get(node, node) in used
+    return all(used_up(item, used, same) for item in node.get("a") or node["i"])
 
 
 # The same "fewest courses" rule as site/explore.js (remaining()), so the
 # comparison table and the site agree. Each course counts toward one list
-# only (`used`), but a course required outright in two places is taken once.
-# Returns the courses picked.
-def fewest(node, facts, used):
+# only (`used`, one code for each course), but a course required outright in two
+# places is taken once. Returns the courses picked.
+def fewest(node, facts, used, same):
     if isinstance(node, str):
-        if node in used:
+        if same.get(node, node) in used:
             return []
-        used.add(node)
+        used.add(same.get(node, node))
         return [node]
     if "a" in node:
-        return [c for item in node["a"] for c in fewest(item, facts, used)]
-    items = [i for i in node["i"] if not (isinstance(i, str) and i in used)]
+        return [c for item in node["a"] for c in fewest(item, facts, used, same)]
+    items = [i for i in node["i"] if not used_up(i, used, same)]
     # Cheapest options first: a single course before a group of several.
-    costs = sorted(((len(fewest(i, facts, set(used))), n) for n, i in enumerate(items)))
+    costs = sorted(((len(fewest(i, facts, set(used), same)), n) for n, i in enumerate(items)))
     picked, units = [], 0
     for _, n in costs:
         if "c" in node and len(picked) >= node["c"]:
             break
         if "u" in node and units >= node["u"]:
             break
-        got = fewest(items[n], facts, used)
+        if used_up(items[n], used, same):
+            continue        # (by an option just taken)
+        got = fewest(items[n], facts, used, same)
         picked.append(got)
         units += sum(units_of(c, facts) for c in got)
     flat = [c for g in picked for c in g]
@@ -155,7 +186,7 @@ def summary(index):
     rows = []
     for p in index["programs"]:
         used = set()
-        picked = [c for node in p["req"] for c in fewest(node, index["courses"], used)]
+        picked = [c for node in p["req"] for c in fewest(node, index["courses"], used, index["same"])]
         lower = sum(1 for c in picked if index["courses"].get(c, [0, "l"])[1] == "l")
         units = sum(units_of(c, index["courses"]) for c in picked)
         rows.append({"file": p["file"], "name": p["name"], "kind": p["kind"], "courses": len(picked),

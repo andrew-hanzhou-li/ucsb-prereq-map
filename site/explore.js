@@ -28,7 +28,8 @@
 
 // Units already earned: courses marked taken, college credit, and one
 // course for each AP exam (an exam that counts as "MATH 2A, 3A or 34A"
-// earns the units once). A course both done and in the plan counts once.
+// earns the units once). A course both done and in the plan counts once, and
+// so does one marked under two of its codes.
 function earnedCodes() {
   const codes = new Set(taken);
   for (const code of credit.transfer) codes.add(code);
@@ -36,8 +37,9 @@ function earnedCodes() {
     const row = apRow(examName, credit.ap[examName]);
     if (row && row.equivalents.length) codes.add(row.equivalents[0]);
   }
-  for (const code of Object.keys(plan.placed)) codes.delete(code);
-  return Array.from(codes);
+  const once = new Set();
+  for (const code of codes) if (!plannedAs(code) && !codesOf(code).some(c => once.has(c))) once.add(code);
+  return Array.from(once);
 }
 
 // UC numbering: 100-199 is upper division at every campus ("ECS 140A",
@@ -51,8 +53,11 @@ function isUpperDivision(code) {
 
 function unitTotals() {
   let planned = 0, earned = 0, upper = 0;
+  const counted = new Set();
   for (const code of Object.keys(plan.placed)) {
     if (failedCourse(code)) continue;      // (no units for a failed course)
+    if (codesOf(code).some(c => counted.has(c))) continue;     // (nor for the same course again)
+    counted.add(code);
     const units = unitsOf(code);
     planned += units;
     if (isUpperDivision(code)) upper += units;
@@ -132,7 +137,8 @@ function nextTermCourses(term) {
   // Courses planned for this term or earlier are under way, not next (a failed one is over).
   const names = planSlots().map(x => slotName(x.id));
   const nextAt = names.indexOf(term.name);
-  const before = code => plan.placed[code] && !failedCourse(code) && nextAt >= 0 && names.indexOf(slotName(plan.placed[code])) < nextAt;
+  const before = code => plannedAs(code) && !failedCourse(plannedAs(code)) && nextAt >= 0 &&
+                         names.indexOf(slotName(plan.placed[plannedAs(code)])) < nextAt;
   return graph.nodes.filter(function (n) {
     if (isDone(n.id) || n.status !== "active" || skip.has(n.id) || before(n.id)) return false;
     // Prerequisites done, or planned before that term (the plan's own order).
@@ -140,14 +146,14 @@ function nextTermCourses(term) {
     if (n.role === "elective" && !canTakeNext(n)) return false;
     // A course outside the program (a prerequisite's option) only when the
     // plan takes it: most are other ways to meet a prerequisite.
-    if (!n.in_major && !plan.placed[n.id]) return false;
+    if (!n.in_major && !plannedAs(n.id)) return false;
     if (term.key === "U") return plan.summer;
     return offeredList(n.id).includes(season);
   }).sort(function (a, b) {
     return (rank[a.role] - rank[b.role]) ||
            ((typeof chainAfter === "function" ? chainAfter(b.id) - chainAfter(a.id) : 0)) ||
            a.id.localeCompare(b.id);
-  });
+  }).filter((n, i, all) => all.findIndex(m => codesOf(n.id).includes(m.id)) === i);     // (a course under two codes once)
 }
 
 /*
@@ -157,7 +163,7 @@ function nextTermCourses(term) {
 */
 function optionsNotNeeded() {
   const skip = new Set();
-  const have = code => isDone(code) || Boolean(plan.placed[code] && !failedCourse(code));
+  const have = code => isDone(code) || Boolean(plannedAs(code) && !failedCourse(plannedAs(code)));
   function codes(node) {
     if (!node) return [];
     if (node.type === "course") return node.code ? [node.code] : [];
@@ -196,7 +202,8 @@ function nextTermHtml() {
   let html = foldStart("explore-next", "You can take in " + term.name, list.length);
   if (!list.length) return html + "<p>Nothing in this " + escapeHtml(thisProgram()) + " is open to you then.</p></details>";
   html += "<ul class=\"course-list\">" + list.slice(0, NEXT_SHOWN).map(function (n) {
-    const where = plan.placed[n.id] ? ' <span class="note">' + (failedCourse(n.id) ? "failed in " : "in your plan, ") + escapeHtml(slotName(plan.placed[n.id])) + "</span>" : "";
+    const as = plannedAs(n.id);
+    const where = as ? ' <span class="note">' + (failedCourse(as) ? "failed in " : "in your plan, ") + escapeHtml(slotName(plan.placed[as])) + "</span>" : "";
     return '<li><button type="button" class="link-button" data-explore-course="' + escapeHtml(n.id) + '">' +
            escapeHtml(n.id) + "</button> " + escapeHtml(n.title || "") + where + "</li>";
   }).join("") + "</ul>";
@@ -255,8 +262,9 @@ function earliestIndex(node, pos) {
   if (!node) return null;
   if (node.type === "course") {
     if (isDone(node.code)) return -1;
-    if (pos[node.code] === undefined) return null;
-    return node.concurrent ? pos[node.code] : pos[node.code] + 1;
+    const at = pos[codesOf(node.code).find(c => pos[c] !== undefined)];
+    if (at === undefined) return null;
+    return node.concurrent ? at : at + 1;
   }
   if (node.type === "condition") return null;
   const values = node.items.map(i => earliestIndex(i, pos)).filter(v => v !== null);
@@ -377,27 +385,41 @@ function loadRequirementIndex() {
   build_reqindex.py), choosing the options with the fewest courses left.
   Each course counts toward one list only (`used`); a course required
   outright in two places is taken once. The same rule as fewest() there.
+  `used` and `have` hold one code for each course, whatever codes it has
+  (index.same, for the courses of programs that aren't on screen).
 */
+function oneCode(index, code) {
+  return (index.same || {})[code] || code;
+}
+
 const MAX_UNITS = 12;
 function indexUnits(index, code) {
   const units = (index.courses[code] || [4])[0];
   return units > 0 && units <= MAX_UNITS ? units : 4;
 }
 
+// An option of a list whose courses all count already, here or in another list.
+function usedUp(node, used, index) {
+  if (typeof node === "string") return used.has(oneCode(index, node));
+  return (node.a || node.i).every(item => usedUp(item, used, index));
+}
+
 function remaining(node, have, used, index) {
   if (typeof node === "string") {
-    if (used.has(node)) return [];
-    used.add(node);
-    return have.has(node) ? [] : [node];
+    const course = oneCode(index, node);
+    if (used.has(course)) return [];
+    used.add(course);
+    return have.has(course) ? [] : [node];
   }
   if (node.a) return node.a.flatMap(item => remaining(item, have, used, index));
-  const items = node.i.filter(i => !(typeof i === "string" && used.has(i)));
+  const items = node.i.filter(i => !usedUp(i, used, index));
   const order = items.map((item, n) => [remaining(item, have, new Set(used), index).length, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const missing = [];
   let groups = 0, units = 0;
   for (const [, n] of order) {
     if (node.c && groups >= node.c) break;
     if (node.u && units >= node.u) break;
+    if (usedUp(items[n], used, index)) continue;     // (by an option just taken)
     const counted = new Set(used);
     const left = remaining(items[n], have, used, index);
     for (const code of used) if (!counted.has(code)) units += indexUnits(index, code);
@@ -419,8 +441,8 @@ function programLeft(program, have, index) {
 
 // Done and planned courses, the starting point for both parts.
 function haveSet(index) {
-  const have = new Set(Object.keys(plan.placed).filter(code => !failedCourse(code)));
-  for (const code of Object.keys(index.courses)) if (isDone(code)) have.add(code);
+  const have = new Set(Object.keys(plan.placed).filter(code => !failedCourse(code)).map(code => oneCode(index, code)));
+  for (const code of Object.keys(index.courses).concat(Object.keys(index.same || {}))) if (isDone(code)) have.add(oneCode(index, code));
   return have;
 }
 

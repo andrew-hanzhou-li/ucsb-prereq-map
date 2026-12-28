@@ -13,12 +13,18 @@
 // ===========================================================================
 
 function toggleTaken(code) {
-  if (taken.has(code)) taken.delete(code); else taken.add(code);
+  switchTaken(code);
   doneChanged();
   saveTaken();
   updateTakenStatus();
   applyProgress();
   if (selected) showDetails(selected);
+}
+
+// Mark a course taken, or take the mark away (whichever of its codes has it).
+function switchTaken(code) {
+  const marked = codesOf(code).filter(c => taken.has(c));
+  if (marked.length) marked.forEach(c => taken.delete(c)); else taken.add(code);
 }
 
 // A retired course: the program names it, but the current catalog no longer
@@ -82,7 +88,7 @@ function isDone(code) {
 }
 
 function doneDirectly(code) {
-  return [code, onlineTwin(code), onlineBase(code)].some(c => c && (taken.has(c) || hasCredit(c) || passedCourse(c)));
+  return codesOf(code).some(c => taken.has(c) || hasCredit(c) || passedCourse(c));
 }
 
 /*
@@ -95,6 +101,52 @@ function doneDirectly(code) {
     onlineTwin("PSTAT 120A")  -> "PSTATW 120A"  (null if it has none)
 */
 let twinOfBase = {};
+
+/*
+  One course, several codes. Departments list a course together (COMPSCI C100,
+  DATA C100 and STAT C100), and a department that changes its name gives its
+  courses new codes (Davis's GEL 150A is EPS 150A now). The catalog says so, and
+  build_graph.py writes the other codes into a course's `same_as`. It's one
+  course: a student has it under one of its codes, it counts for a
+  requirement that names another, and a list that names two counts it once.
+    codesOf("DATA C100") -> ["COMPSCI C100", "DATA C100", "STAT C100"]
+  The course's own code is among them, and so is its online twin.
+*/
+let codesOfCourse = {};
+
+function codesOf(code) {
+  return codesOfCourse[code] || [code];
+}
+
+// The other code a student has this course under, taken or planned; null if
+// it's there under this one, or not at all.
+function heldAs(code) {
+  const has = c => Boolean(taken.has(c) || hasCredit(c) || plan.placed[c]);
+  return has(code) ? null : codesOf(code).find(has) || null;
+}
+
+// The code this course has in the plan: this one or another of its codes; null
+// if it isn't planned.
+function plannedAs(code) {
+  return plan.placed[code] ? code : codesOf(code).find(c => plan.placed[c]) || null;
+}
+
+// "Same course as DATA C100 and STAT C100", for a course's panel. (Its online
+// twin has its own line on the map.)
+function otherCodesNote(code) {
+  const others = codesOf(code).filter(c => c !== code && c !== onlineTwin(code) && c !== onlineBase(code));
+  if (!others.length) return "";
+  const names = others.length > 1 ? others.slice(0, -1).join(", ") + " and " + others[others.length - 1] : others[0];
+  return '<p class="note">Same course as ' + escapeHtml(names) + ". It counts once, whichever code you took it under.</p>";
+}
+
+// (The codes joined so far are one array, shared by all of them.)
+function joinSameCourse(a, b) {
+  const one = codesOf(a), other = codesOf(b);
+  if (one === other || a === b) return;
+  const all = one.concat(other).sort();
+  all.forEach(c => { codesOfCourse[c] = all; });
+}
 
 function onlineBase(code) {
   const match = String(code).match(CAMPUS === "ucd" ? /^(\S+) (\S+)V$/ : /^(.+?)\s?W (\S+)$/);
@@ -109,10 +161,17 @@ function onlineTwin(code) {
 
 function findTwins() {
   twinOfBase = {};
+  codesOfCourse = {};
   for (const code of Object.keys(nodesById)) {
     const base = onlineBase(code);
-    if (base) twinOfBase[base] = code;
+    if (base) {
+      twinOfBase[base] = code;
+      joinSameCourse(base, code);
+    }
+    (nodesById[code].same_as || []).forEach(other => joinSameCourse(code, other));
   }
+  // (Courses of a long list have no node: their other codes are in the graph's own table.)
+  for (const [code, others] of Object.entries(graph.same_as || {})) others.forEach(other => joinSameCourse(code, other));
 }
 
 /*
@@ -157,7 +216,7 @@ function impliedDone() {
 
 // Is a course done through an AP score alone (not passed here or at a college)?
 function onlyFromExam(code) {
-  return ![code, onlineTwin(code), onlineBase(code)].some(c => c && (taken.has(c) || passedCourse(c) || credit.transfer.includes(c)));
+  return !codesOf(code).some(c => taken.has(c) || passedCourse(c) || credit.transfer.includes(c));
 }
 
 // Call after taken marks, credit, grades or the programs change.

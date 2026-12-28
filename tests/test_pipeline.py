@@ -13,6 +13,7 @@ test_pipeline.py: checks for the smaller pipeline scripts, on made-up data.
 - convert/edits.py, convert/prose.py: hand fixes that add a group, repeat a
   course or borrow another group's list.
 - campuses/ucr/build_majors.py: "ANTH 115E-Z" means every lettered course.
+- same_courses.py: which codes are one course, and which only look like it.
 - .github/workflows/claude.yml: who can start the Claude workflow.
 
 Nothing here reads data/ or the network.
@@ -33,7 +34,8 @@ import build_credit
 import build_majors
 import fetch
 from build_majors import Converter
-from convert import edits, prose
+from convert import edits, prose, rows
+from same_courses import same_courses
 
 passed = 0
 failed = 0
@@ -517,6 +519,85 @@ def test_lettered_courses():
           required["items"][0]["type"] == "choose" and required["items"][0]["count"] == 1 and codes(required["items"][0]) == ["ANTH 115", "ANTH 115E", "ANTH 115M"], required)
 
 
+def test_same_courses():
+    def course(code, title, units="4", listed=(), **more):
+        subject, number = code.rsplit(" ", 1)
+        return code, dict({"code": code, "subject": subject, "number": number, "title": title, "units": units, "cross_listed": list(listed)}, **more)
+
+    got = same_courses(dict([course("DATA C100", "Data Science", listed=["STAT C100"]), course("STAT C100", "Data Science"),
+                             course("INFO C100", "Data Science", listed=["DATA C100"]), course("MATH 1", "Calculus")]))
+    check("same course: every code of a group knows the others", got == {
+        "DATA C100": ["INFO C100", "STAT C100"], "INFO C100": ["DATA C100", "STAT C100"], "STAT C100": ["DATA C100", "INFO C100"]}, got)
+
+    got = same_courses(dict([course("CH ST 168A", "History of the Chicano", comments="Same course as History 168A."),
+                             course("HIST 168A", "History of the Chicanos"), course("ART 168A", "Drawing")]))
+    check("same course: said in words, found by number and title", got == {"CH ST 168A": ["HIST 168A"], "HIST 168A": ["CH ST 168A"]}, got)
+
+    words = "ANTH 134A, LAIS 101, and SPAN 107 are the same course. LAIS 101S is a legal repeat."
+    got = same_courses(dict([course("ANTH 134A", "Iberia", comments=words), course("LAIS 101", "Iberia", comments=words), course("SPAN 107", "Iberia", comments=words)]))
+    check("same course: 'A, B, and C are the same course'", sorted(got) == ["ANTH 134A", "LAIS 101", "SPAN 107"] and got["LAIS 101"] == ["ANTH 134A", "SPAN 107"], got)
+    got = same_courses(dict([course("ANAR 164", "Archaeology", description="(Cross-listed with SIO 164.) Digs."), course("SIO 164", "Archaeology")]))
+    check("same course: '(Cross-listed with SIO 164.)'", got == {"ANAR 164": ["SIO 164"], "SIO 164": ["ANAR 164"]}, got)
+    prose = [course("ETHN 172", "Afro-American Prose", description="(Cross-listed with LTEN 183.) Students discuss the novel."),
+             course("LTEN 183", "African American Prose", description="(Cross-listed with ETHN 172.) Analysis of the novel and the essay.")]
+    check("same course: two that name each other by code, under two titles", same_courses(dict(prose)) == {"ETHN 172": ["LTEN 183"], "LTEN 183": ["ETHN 172"]})
+    prose[1][1]["description"] = "Analysis of the novel and the essay."
+    check("same course: under two titles, one naming the other isn't enough", same_courses(dict(prose)) == {})
+    got = same_courses(dict([course("CHEM 596", "Directed Reading", comments="Same course as BMB 596."), course("EARTH 596", "Directed Reading"), course("HIST 596", "Directed Reading")]))
+    check("same course: every department's 'Directed Reading' 596 stays its own", got == {}, got)
+
+    # The catalog says nothing, but prints one course in two departments.
+    text = "This course explores how data are made, who makes them, and what follows from it for the people they describe."
+    got = same_courses(dict([course("DATA C104", "Human Contexts", description=text), course("HISTORY C184D", "Human Contexts", description=text),
+                             course("ENGLISH 104", "Human Contexts", description="Another text about something else, long enough to be compared with the first one.")]))
+    check("same course: one title and one description in two departments", got == {"DATA C104": ["HISTORY C184D"], "HISTORY C184D": ["DATA C104"]}, got)
+    got = same_courses(dict([course("CSE 170", "Interaction Design", description=text), course("COGS 120", "Interaction Design", description=text.replace("how data are", "how the new data are"))]))
+    check("same course: the description may have a word more", got == {"CSE 170": ["COGS 120"], "COGS 120": ["CSE 170"]}, got)
+    longer = " ".join("word%d" % i for i in range(60))
+    got = same_courses(dict([course("BIOL 100", "Biochemistry", description=text + " " + longer),
+                             course("CHEM 103", "Biochemistry", description=text + " " + longer.replace("word", "other"))]))
+    check("same course: two descriptions that only begin alike are two courses", got == {}, got)
+    got = same_courses(dict([course("GRAD 280", "Writing", description=text), course("WRIT 280AA", "Writing", description=text),
+                             course("WRIT 280", "Writing", description=text.replace("how data are", "how the data are"))]))
+    check("same course: a course has one twin in a department, the one to the letter", got == {"GRAD 280": ["WRIT 280AA"], "WRIT 280AA": ["GRAD 280"]}, got)
+    for one, other in (("Organic Chemistry", "Inorganic Chemistry"), ("Microeconomic Theory", "Macroeconomic Theory"), ("Modern Art II", "Modern Art III")):
+        got = same_courses(dict([course("A 1", one, listed=["B 1"]), course("B 1", other)]))
+        check("same course: %s isn't %s" % (one, other), got == {}, got)
+    got = same_courses(dict([course("A 10A", "Statistics", description=text), course("A 10B", "Statistics", description=text),
+                             course("B 10A", "Statistics", description=text), course("B 10B", "Statistics", description=text)]))
+    check("same course: a series with one description, part by part", got == {"A 10A": ["B 10A"], "B 10A": ["A 10A"], "A 10B": ["B 10B"], "B 10B": ["A 10B"]}, got)
+    check("same course: not the lower-division version of an upper-division course",
+          same_courses(dict([course("BICD 136", "AIDS", description=text), course("BILD 36", "AIDS", description=text)])) == {})
+    got = same_courses(dict([course("EARTH 137", "Geomorphology", description=text), course("GEOG 137", "Geomorphology", description=text),
+                             course("EARTH 237", "Geomorphology", description=text)]))
+    check("same course: a graduate version with the same text stays apart", got == {"EARTH 137": ["GEOG 137"], "GEOG 137": ["EARTH 137"]}, got)
+    check("same course: not a title every department has",
+          same_courses(dict([course("A 98", "Special Topics", description=text), course("B 98", "Special Topics", description=text)])) == {})
+
+    apart = [course("A 1", "Teaching Science", listed=["B 1"], description="Teaching science in schools."),
+             course("B 1", "Teaching Mathematics", listed=["A 1"], description="Teaching mathematics in schools.")]
+    check("same course: one other word can make another course", same_courses(dict(apart)) == {})
+    check("same course: other units, another course", same_courses(dict([course("A 1", "Film", listed=["B 1"]), course("B 1", "Film", units="5")])) == {})
+    renamed = [course("A 1", "Nature Writing", listed=["B 1"], description="Reads poems about the natural world."),
+               course("B 1", "Environmental Literature", listed=["A 1"], description="Reads poems about the natural world.")]
+    check("same course: another title over the same description is one course", same_courses(dict(renamed)) == {"A 1": ["B 1"], "B 1": ["A 1"]})
+    topics = [course("SOC 183W", "Social Mobility", listed=["SEHE 170"]), course("SOC 183P", "Poverty", listed=["SEHE 170"])]
+    check("same course: a code the catalog lacks, named by two courses, joins neither", same_courses(dict(topics)) == {})
+    got = same_courses(dict([course("EPS 1", "The Earth")]), [["GEL 1", "EPS 1"]])
+    check("same course: an old code a campus found is one more", got == {"EPS 1": ["GEL 1"], "GEL 1": ["EPS 1"]}, got)
+
+
+def test_without_doubles():
+    def choose(count, *names, **more):
+        return dict({"type": "choose", "count": count, "items": [one(c) for c in names]}, **more)
+
+    check("doubles: 'GEL 108 or EPS 108' is EPS 108", rows.without_doubles(choose(1, "EPS 108", "EPS 108")) == one("EPS 108"))
+    check("doubles: a list has each course once", codes(rows.without_doubles(choose(2, "A 1", "A 2", "A 1", "A 3"))) == ["A 1", "A 2", "A 3"])
+    check("doubles: a list never gets shorter than its count", len(rows.without_doubles(choose(2, "A 1", "A 1"))["items"]) == 2)
+    kept = rows.without_doubles(choose(1, "A 1", "A 1", label="Geology"))
+    check("doubles: a labeled choice keeps its label", kept.get("label") == "Geology" and codes(kept) == ["A 1"], kept)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_build_majors()
@@ -528,5 +609,7 @@ if __name__ == "__main__":
     test_claude_workflow()
     test_hand_fixes()
     test_lettered_courses()
+    test_same_courses()
+    test_without_doubles()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

@@ -73,8 +73,9 @@ function transferCourses() {
 // Where a course stands: done, planned at the college, planned at the UC, or not yet.
 function transferState(code) {
   if (isDone(code)) return { kind: "done", text: creditFor(code) ? "✓ credit" : "✓ taken" };
-  const slot = plan.placed[code];
-  const when = slot ? slotName(slot) + (failedCourse(code) ? " (failed)" : "") : "";
+  const as = plannedAs(code);     // (this code, or another of the course's codes)
+  const slot = plan.placed[as];
+  const when = slot ? slotName(slot) + (failedCourse(as) ? " (failed)" : "") : "";
   if (slot && atCollege(slot)) return { kind: "college", text: "at " + plan.college + ", " + when };
   if (slot) return { kind: "uc", text: "at " + campusName() + ", " + when };
   return { kind: "none", text: "" };
@@ -86,7 +87,7 @@ function drawTransfer() {
   const college = plan.college || "";
   const courses = transferCourses();
   const done = courses.filter(c => isDone(c)).length;
-  const atCollegeCount = courses.filter(c => plan.placed[c] && atCollege(plan.placed[c])).length;
+  const atCollegeCount = courses.filter(c => plannedAs(c) && atCollege(plan.placed[plannedAs(c)])).length;
 
   let html = '<div class="transfer-page">';
   html += "<h2>Transferring to " + escapeHtml(short) + "</h2>";
@@ -223,13 +224,13 @@ if (transferEl.area) {
     const untake = button.dataset.transferUntake;
     if (took) {
       if (!credit.transfer.includes(took)) credit.transfer.push(took);
-      delete plan.placed[took];
+      codesOf(took).forEach(c => { delete plan.placed[c]; });
       creditUpdated();
     } else if (untake) {
       credit.transfer = credit.transfer.filter(c => c !== untake);
       creditUpdated();
     } else if (planIt) {
-      delete plan.placed[planIt];
+      codesOf(planIt).forEach(c => { delete plan.placed[c]; });
       const slot = earliestSlot(planIt, 0, []);
       if (slot && atCollege(slot)) {
         plan.placed[planIt] = slot;

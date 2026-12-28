@@ -94,8 +94,8 @@ function examChoices() {
 
 function examSpent(code, counted, choices) {
   // (Also done or planned as a course of its own: then it doesn't need the exam.)
-  const ownCourse = taken.has(code) || credit.transfer.includes(code) ||
-                    (plan.placed[code] && !["F", "NP"].includes(plan.grades[code]));
+  const ownCourse = codesOf(code).some(c => taken.has(c) || credit.transfer.includes(c) ||
+                                            (plan.placed[c] && !["F", "NP"].includes(plan.grades[c])));
   return !ownCourse && examUsed(code, counted, choices);
 }
 

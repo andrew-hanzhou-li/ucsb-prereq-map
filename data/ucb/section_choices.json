@@ -9583,6 +9583,41 @@
      "label": "Mathematics Options",
      "count": 1,
      "why": "The catalog note says 'Students must complete either MATH 1A and 1B or MATH 16A and 16B', so one sequence, not both."
+    },
+    {
+     "section": "Lower Division Prerequisites",
+     "label": "Phyics and Engineering",
+     "drop": [
+      "CIVENG C30",
+      "CIVENG W30",
+      "MECENG C85",
+      "MECENG W85"
+     ],
+     "add": [
+      {
+       "type": "choose",
+       "count": 1,
+       "items": [
+        {
+         "type": "course",
+         "code": "CIVENG C30"
+        },
+        {
+         "type": "course",
+         "code": "MECENG C85"
+        },
+        {
+         "type": "course",
+         "code": "CIVENG W30"
+        },
+        {
+         "type": "course",
+         "code": "MECENG W85"
+        }
+       ]
+      }
+     ],
+     "why": "CIVENG C30 and MECENG C85 are one cross-listed course (and W30 and W85 its online version). The record writes them as two rules, 'CIVENG C30 or W30' and 'MECENG C85 or W85'."
     }
    ]
   },

@@ -1,5 +1,5 @@
 {
- "about": "Hand corrections to UC Davis program files, from audits against the catalog pages. Keyed by file stem. 'replace': a section or a labeled group replaced by a node written from the page; 'remove': sections that are not requirements; 'edits': Berkeley-style edits. Each has 'why'.",
+ "about": "Hand corrections to UC Davis program files, from audits against the catalog pages. Keyed by file stem. 'replace': a section or a labeled group replaced by a node written from the page; 'remove': sections that are not requirements; 'edits': Berkeley-style edits; 'units': the units the page prints beside a rule that is written by hand here (its 'with' names a course in it). Each has 'why'.",
  "programs": {
   "applied-mathematics-bs": {
    "replace": [
@@ -656,6 +656,22 @@
       ]
      },
      "why": "The page says: four upper division ATM courses, OR three upper division ATM courses AND ESM 131 (12-16 units), excluding ATM 192 and ATM 199."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "ATM 198",
+     "count": 4,
+     "units": "12-16",
+     "why": "Units on the page: Four upper division courses: 12-16."
+    },
+    {
+     "section": "Requirements",
+     "with": "ATM 198",
+     "count": 3,
+     "units": 9,
+     "why": "Units on the page: Four upper division courses: 12-16, one of them from outside."
     }
    ]
   },
@@ -1745,6 +1761,15 @@
       ]
      },
      "why": "The page says 'Choose 8 units' across the Chemistry, Engineering, Mathematics, Physics, Statistics, Biological Sciences, Economics and Management lists; the file also requires CHE 002A-C, ENG 035, 045, all BIS, ECN and MGT courses listed. 'Any upper division engineering course not used in satisfaction of core degree requirements', with 'a maximum of 6 units' of courses numbered 190C, 192, 198 and 199: only the ENG and ECS courses counted. 'Except MAT 135A, MAT 197TC', and five courses 'restricted to 1 unit of technical elective': the first two counted, and the five gave no unit at all."
+    }
+   ],
+   "units": [
+    {
+     "section": "Upper Division Electives",
+     "with": "EEC 189A",
+     "count": 4,
+     "units": "12-16",
+     "why": "Units on the page: Upper Division EEC or ECS Electives: 12-16."
     }
    ]
   },
@@ -3299,6 +3324,22 @@
       ]
      },
      "why": "The page says 'Choose one lower division Native American Studies course' and 'Choose five upper division Native American Studies courses'; the file's single combined list cannot supply 1 + 5 distinct lower/upper courses."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "NAS 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One lower division Native American Studies course: 4."
+    },
+    {
+     "section": "Requirements",
+     "with": "NAS 192",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Five upper division Native American Studies courses: 20."
     }
    ]
   },
@@ -8010,6 +8051,31 @@
      },
      "why": "The page lists these as: required core courses; 'Choose 4 units from MUS 121 or MUS 122' (one course); 'MUS 131 Lessons (three quarters)' 6 units chosen from the 131 list; ensembles and electives by units. Plus two quarters of MUS 194H (194HA and 194HB, at least 6 units). The page's MUS 131 list for this track starts at MUS 131B (no MUS 131A)."
     }
+   ],
+   "units": [
+    {
+     "section": "Track (choose one)",
+     "with": "MUS 194HA",
+     "count": 2,
+     "units": "6-8",
+     "why": "Units on the page: Two quarters of Music 194H for a total of at least 6 units."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Track (choose one)",
+     "inside": "Composition Honors Track",
+     "label": "Two quarters of MUS 194H",
+     "count": 2,
+     "why": "\"Two quarters of Music 194H for a total of at least 6 units\": both courses, for 6 units together."
+    },
+    {
+     "section": "Track (choose one)",
+     "inside": "Music History, Theory & Ethnomusicology Honors Track",
+     "label": "Two quarters of MUS 194H",
+     "count": 2,
+     "why": "\"Two quarters of Music 194H for a total of at least 6 units\": both courses, for 6 units together."
+    }
    ]
   },
   "nutrition-science-minor": {
@@ -10936,6 +11002,15 @@
      },
      "why": "The page says 'Choose any five upper division courses from the Depth Subject Matter list for the major, or from the following list'; the major's depth courses (listed in the East Asian Studies major file) count, not just CHN/JPN/EAS."
     }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "CHN 192",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Any five upper division courses: 20."
+    }
    ]
   },
   "global-disease-biology-bs": {
@@ -11622,6 +11697,16 @@
       ]
      },
      "why": "The page says 'Choose 118 series or 128 & 129 series', 'Choose two' from BIS 102/CHE 131/CHE 150, and 'Choose at least four; not used to satisfy the above requirement' from the list."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "CHE 199",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: CHE 199: for a minimum 3 units.",
+     "only": true
     }
    ]
   },
@@ -12605,6 +12690,22 @@
   "science-technology-studies-ab": {
    "remove": [
     "Emphasis (choose one)"
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "STS 199",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: STS General Emphasis, any five upper division STS courses: 20-24."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "with": "STS 199",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: four courses from one emphasis list and one additional upper division STS course: 20-24."
+    }
    ]
   },
   "theatre-dance-ab": {
@@ -15022,6 +15123,22 @@
      },
      "why": "The page says 'Choose any two upper division ECS courses or any upper division course in MAT' (excluding MAT 111) with a list of other allowed courses; the file offered only the list."
     }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "ECS 189A",
+     "count": 3,
+     "units": "11-12",
+     "why": "Units on the page: Any three upper division ECS courses: 11-12."
+    },
+    {
+     "section": "Requirements",
+     "with": "ECS 189A",
+     "count": 2,
+     "units": "8-10",
+     "why": "Units on the page: Any two upper division ECS courses, or MAT: 8-10."
+    }
    ]
   },
   "construction-engineering-management-minor": {
@@ -16107,6 +16224,15 @@
       ]
      },
      "why": "The page footnote on the enrichment choice says 'Excluding MAT 180, core courses, and courses being used as a capstone'; the file's enrichment pools listed MAT 180 and the plan's core courses."
+    }
+   ],
+   "units": [
+    {
+     "section": "Plan (choose one)",
+     "with": "MAT 192",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: MAT 192: must take 3 units."
     }
    ]
   },
@@ -17559,6 +17685,21 @@
      ],
      "why": "'Required Major Electives; not included in AOS unit count': these are restricted electives of the major that this option names, so they count there too; two more were asked for on top."
     }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "PLS 199",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: Plant Science: 25 units, 22 of them in the other courses."
+    },
+    {
+     "section": "Option (choose one)",
+     "with": "PLS 192",
+     "units": 2,
+     "why": "Units on the page: Internship: 2."
+    }
    ]
   },
   "political-science-ab": {
@@ -18053,6 +18194,15 @@
    ],
    "remove": [
     "Requirements"
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "POL 197T",
+     "count": 2,
+     "units": "8-9",
+     "why": "Units on the page: Two other upper division courses in Political Science: 8-9."
+    }
    ]
   },
   "political-science-public-service-ab": {
@@ -18476,6 +18626,15 @@
       ]
      },
      "why": "The page says 'Choose one lower division RST course' and 'Choose 16 units of upper division RST courses'; the file offered all RST courses for the first and allowed only one course toward the 16 units."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "RST 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One lower division RST course: 4."
     }
    ]
   },
@@ -21685,6 +21844,29 @@
      },
      "why": "The page says 'Choose a minimum of seven courses, including at least one Mathematics (MAT) or Statistics (STA) course. A minimum of four electives must be (ECS) courses' and 'No course can count as both a required course and a Computer Science elective'."
     }
+   ],
+   "units": [
+    {
+     "section": "Upper Division Composition Requirement",
+     "with": "ECS 199",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: One approved 3-5 unit course from ECS 192, 197T, 199 or 199FB."
+    },
+    {
+     "section": "Upper Division Composition Requirement",
+     "with": "ECS 189A",
+     "count": 4,
+     "units": 16,
+     "why": "Units on the page: Seven electives for 26-31 units, so about 4 units each."
+    },
+    {
+     "section": "Upper Division Composition Requirement",
+     "with": "ECS 189A",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Seven electives for 26-31 units, so about 4 units each."
+    }
    ]
   },
   "environmental-horticulture-urban-forestry-bs": {
@@ -22454,6 +22636,22 @@
       ]
      },
      "why": "The page says 'Three upper division courses in Greek (GRK)' (12 units) plus one additional upper division Classics, Greek or Latin course; the file dropped the three Greek courses."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "GRK 198",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Three upper division courses in Greek: 12."
+    },
+    {
+     "section": "Requirements",
+     "with": "CLA 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One additional upper division course in Classics, Greek, or Latin: 4."
     }
    ]
   },
@@ -23248,6 +23446,22 @@
       ]
      },
      "why": "The page says 'Choose two additional upper division courses' and 'Choose five other upper division (100 or higher) Italian courses'; the file asks for three expanded courses and offers a single choice for the five electives."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "ITA 198",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Two additional upper division courses taught in Italian: 8."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "with": "ITA 198",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Five other upper division Italian courses: 20."
     }
    ]
   },
@@ -24116,6 +24330,15 @@
      },
      "why": "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it."
     }
+   ],
+   "units": [
+    {
+     "section": "Emphasis (choose one)",
+     "with": "ANT 197T",
+     "count": 8,
+     "units": 32,
+     "why": "Units on the page: Sociocultural: eight additional upper division anthropology courses: 32."
+    }
    ]
   },
   "art-history-ab": {
@@ -24595,6 +24818,22 @@
    ],
    "remove": [
     "Emphasis (choose one)"
+   ],
+   "units": [
+    {
+     "section": "Preparatory Subject Matter",
+     "with": "ART 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: Any lower division Art Studio (ART) course except ART 030: 4."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "with": "AHI 198",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Any three additional AHI upper division courses or seminars: 12."
+    }
    ]
   },
   "business-bs": {
@@ -25303,6 +25542,15 @@
       ]
      },
      "why": "The page says the emphasis is 'Choose one' of two emphases (OR between them); the file required both."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "MAT 192",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: MAT 192: must take 3 units."
     }
    ]
   },
@@ -26504,6 +26752,15 @@
      },
      "why": "The page says 'Choose at least six upper division courses in Physics; excluding:' PHY 160, 197T, 199; the file made the excluded courses the choices."
     }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "PHY 198",
+     "count": 6,
+     "units": 24,
+     "why": "Units on the page: At least six upper division courses in Physics: 24."
+    }
    ]
   },
   "political-science-minor": {
@@ -26528,6 +26785,15 @@
       "notes": "Six upper division Political Science (POL) courses from any field. POL 193, 198, 199 may not count; only 5 units of POL 192 series courses may count."
      },
      "why": "The page says 'Choose six upper division Political Science (POL) courses from any field'; the file's group could not supply six courses."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "POL 197T",
+     "count": 6,
+     "units": 24,
+     "why": "Units on the page: Six upper division Political Science (POL) courses: 24."
     }
    ]
   },
@@ -29690,6 +29956,15 @@
    ],
    "remove": [
     "Track (choose one)"
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "SOC 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One additional elective upper division Sociology course: 4."
+    }
    ]
   },
   "animal-science-bs": {
@@ -31081,6 +31356,14 @@
      },
      "why": "The page says 'In addition to the required coursework listed above, students might consider taking some of the following courses', so ENT 107, HYD 124, GIS, PLS 141, 158, 162, SAS 018, SSC 109 are suggestions, not requirements."
     }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "PLS 192",
+     "units": 2,
+     "why": "Units on the page: PLS 192 Internship: 2."
+    }
    ]
   },
   "energy-efficiency-minor": {
@@ -31483,6 +31766,15 @@
       "notes": "The Upper Division Composition Exam does not satisfy the requirement."
      },
      "why": "The page says 'Choose three courses in English Composition; at least one must be upper division' (12 units); the outline requires three lower-division courses plus one more upper-division course (four)."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "HDE 198",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Three courses within the track: 12."
     }
    ]
   },
@@ -35268,6 +35560,15 @@
       "notes": "Consult a departmental advisor if any of these courses are to be taken abroad."
      },
      "why": "The page says 'Choose one in each of the following five areas' (Groups 1-5) plus 'One upper division Spanish (SPA) elective'; the outline requires every course in Groups 1-4 and most of Group 5."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "SPA 197T",
+     "count": 1,
+     "units": 3,
+     "why": "Units on the page: Total Units: 23-24, for six courses."
     }
    ]
   },
@@ -40057,6 +40358,48 @@
      },
      "why": "The page lists 8 units: 'Choose one' course, 'AND one course selected from the courses not selected above, or' CMN 001/001V, COM 001-004, NAS 005."
     }
+   ],
+   "units": [
+    {
+     "section": "Area Requirements (one 4-unit course in each)",
+     "with": "STA 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One 4-unit course from each area.",
+     "exact": true
+    },
+    {
+     "section": "Area Requirements (one 4-unit course in each)",
+     "with": "ECN 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One 4-unit course from each area.",
+     "exact": true
+    },
+    {
+     "section": "Area Requirements (one 4-unit course in each)",
+     "with": "POL 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One 4-unit course from each area.",
+     "exact": true
+    },
+    {
+     "section": "Area Requirements (one 4-unit course in each)",
+     "with": "SOC 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One 4-unit course from each area.",
+     "exact": true
+    },
+    {
+     "section": "Area Requirements (one 4-unit course in each)",
+     "with": "CHE 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One 4-unit course from each area.",
+     "exact": true
+    }
    ]
   },
   "agricultural-environmental-education-bs": {
@@ -43294,6 +43637,15 @@
    "remove": [
     "Preparatory Subject Matter",
     "Depth Subject Matter"
+   ],
+   "units": [
+    {
+     "section": "Emphasis (choose one)",
+     "with": "PHY 199",
+     "count": 2,
+     "units": "6-12",
+     "why": "Units on the page: Choose two: 6-12; PHY 198 and PHY 199 must be taken for at least 3 units."
+    }
    ]
   },
   "plant-biology-bs": {
@@ -44317,6 +44669,50 @@
      },
      "why": "The page says: Choose one upper division course from five of the following six groups to total 20 units."
     }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "AAS 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    },
+    {
+     "section": "Requirements",
+     "with": "ASA 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    },
+    {
+     "section": "Requirements",
+     "with": "CHI 192",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    },
+    {
+     "section": "Requirements",
+     "with": "GSW 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    },
+    {
+     "section": "Requirements",
+     "with": "NAS 192",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    },
+    {
+     "section": "Requirements",
+     "with": "AMS 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course from five of the six groups to total 20 units."
+    }
    ]
   },
   "sociology-ab": {
@@ -45179,6 +45575,15 @@
      },
      "why": "The page says: Regional Focus - Choose three from one of the following groups (Africa; Latin America; Middle East; Asia-China & Japan; Southeast Asia/Pacific)."
     }
+   ],
+   "units": [
+    {
+     "section": "Emphasis (choose one)",
+     "with": "SOC 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One additional elective upper division Sociology course: 4."
+    }
    ]
   },
   "war-peace-studies-minor": {
@@ -45680,6 +46085,15 @@
      },
      "why": "The page lists three 'choose one' electives (Astronautics, Aeronautics, Technical; 12 units); the file's third choice contained only uncounted text. 'Any upper division engineering course including any engineering 192 or 199' except 'ENG 160, ECS 188 or any 197T course': only the ENG courses counted."
     }
+   ],
+   "units": [
+    {
+     "section": "Upper Division Required Courses",
+     "with": "ENG 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: Technical Electives: 12 units, for three electives."
+    }
    ]
   },
   "african-american-african-studies-ab": {
@@ -45767,6 +46181,15 @@
      },
      "why": "The page says 'Select any five upper division courses offered in African American & African Studies (AAS)'; the file nests a single choose-one group under choose-five."
     }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "AAS 198",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Select any five upper division courses offered in African American & African Studies: 20."
+    }
    ]
   },
   "art-studio-ab": {
@@ -45824,6 +46247,15 @@
       ]
      },
      "why": "The page lists Art History, Cinema & Digital Media, Design, Music and Theatre & Dance for the upper division theory/history course; the file has no Music courses."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "AHI 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: Any one upper division theory or history course: 4."
     }
    ]
   },
@@ -46583,6 +47015,15 @@
       ]
      },
      "why": "The page says 32 upper division units from Core Groups A-C (12 in one area, 8 in each of the other two) plus at least 4 units from Group D; the file requires every course in all four groups."
+    }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "AAS 198",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Two upper division courses from any of these areas: 8."
     }
    ]
   },
@@ -53964,17 +54405,6 @@
      "label": "Honors Thesis",
      "optional": true,
      "why": "The page heads this group 'Honors Thesis; Optional' (ESM 194H, 0-3 units)."
-    },
-    {
-     "section": "Core Subject Matter",
-     "label": "Environmental Data Science",
-     "add": [
-      {
-       "type": "course",
-       "code": "LED 150"
-      }
-     ],
-     "why": "'ABT/LED 150': the course under its other number."
     }
    ]
   },
@@ -54066,6 +54496,25 @@
       }
      ],
      "why": "The page says 'choose four upper division Gender, Sexuality, & Women's Studies courses (WMS) and two elective courses' (24 units); only the two electives were counted, the four GSW courses were left as text."
+    }
+   ],
+   "units": [
+    {
+     "section": "Preparatory Subject Matter",
+     "with": "GSW 098",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One additional lower division GSW/WMS course: 4. The page names GSW 090X in the list, so it is enough.",
+     "enough": [
+      "GSW 090X"
+     ]
+    },
+    {
+     "section": "Depth Subject Matter",
+     "with": "GSW 198",
+     "count": 4,
+     "units": 16,
+     "why": "Units on the page: Four upper division GSW courses and two electives: 24."
     }
    ]
   },
@@ -54322,6 +54771,15 @@
       "notes": "Choose one from the suggested or other electives, or seek the approval of the program advisor for an unlisted course that treats a human rights related topic."
      },
      "why": "The page says 'Choose one' elective (4 units); the Suggested and Other Electives lists are the choices, not all required."
+    }
+   ],
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "HMR 198",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Choose three: 12."
     }
    ]
   },
@@ -55599,6 +56057,18 @@
      },
      "why": "The page says 'Upper Division Courses | 20' units from the list and 'Honors Courses | 0-8'; the file requires every listed course and the honors courses."
     }
+   ],
+   "units": [
+    {
+     "section": "Preparatory Subject Matter",
+     "with": "NAS 099",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: Choose one: 4. The page names NAS 050 in the list, so it is enough.",
+     "enough": [
+      "NAS 050"
+     ]
+    }
    ]
   },
   "sexuality-studies-minor": {
@@ -56318,6 +56788,15 @@
     "History",
     "Linguistics",
     "Native American Studies"
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "SPA 197T",
+     "count": 6,
+     "units": "22-24",
+     "why": "Units on the page: Six electives: 22-24."
+    }
    ]
   },
   "wildlife-fish-conservation-biology-bs": {
@@ -57112,6 +57591,15 @@
      },
      "why": "The page says 'Only one of STA 141B or STA 141C can be used as an elective' and 'one of STA 194HA or STA 194HB or STA 199 may be used as an elective'."
     }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "STA 199",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Choose three: 12; STA 199 must be taken for four units."
+    }
    ]
   },
   "jewish-studies-minor": {
@@ -57395,6 +57883,15 @@
       "notes": "Choose at least two lower division courses (8 units) from AAS, AMS, CHI, GSW, MSA, NAS or WMS. All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099. MSA courses need departmental approval. Courses under 4 units (AMS 004, 018Y, 095; GSW 090X; MSA 002Y; NAS 005A, 050) do not count."
      },
      "why": "The page says 'Choose at least two lower division courses from the following departments or programs' (8 units) and 'All lower division courses of at least 4 units are acceptable except those numbered 092, 097T, 098, 099'; the any-lower-division lists also included courses of fewer than 4 units (AMS 004, AMS 018Y, AMS 095, GSW 090X, MSA 002Y, NAS 005A, NAS 050), which the page does not accept."
+    }
+   ],
+   "units": [
+    {
+     "section": "Preparatory Subject Matter",
+     "with": "NAS 093",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: At least two lower division courses: 8."
     }
    ]
   },
@@ -59456,6 +59953,15 @@
      },
      "why": "The page's depth requirement is four groups: 'Choose one' (4-5 units), 'Choose two or more for a total of 8 units', 'Choose two for a total of 8 units', and 'Choose four additional courses ... at least 16 units' (subtotal 36-37); the file kept only the last group, so it showed depth done after 4 courses."
     }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "CDM 198",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Choose two for a total of 8 units."
+    }
    ]
   },
   "materials-science-minor": {
@@ -60905,6 +61411,22 @@
      },
      "why": "Page: 'Only one of STA 141B or STA 141C can be used as an elective' (Applied and General tracks) and 'one of STA 194HA or STA 194HB or STA 199 may be used' (all tracks) are limits the file left as notes; the Applied track's 'Domain Emphasis: Choose four upper division courses outside of statistics' (12-16 units) was kept only in a note, not as a requirement."
     }
+   ],
+   "units": [
+    {
+     "section": "Track (choose one)",
+     "with": "STA 199",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Choose three: 12; STA 199 must be taken for four units."
+    },
+    {
+     "section": "Track (choose one)",
+     "with": "STA 199",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Choose two: 8; STA 199 must be taken for four units."
+    }
    ]
   },
   "middle-east-south-asia-studies-minor": {
@@ -61352,6 +61874,22 @@
      "text": "15 units: coordinated group of courses (informal minor area) to be chosen with advisor's approval from mathematics, computer science, environmental studies, communication, resource management, or a physical or biological science (at least 10 upper division units)",
      "why": "The row's '15' units were not shown."
     }
+   ],
+   "units": [
+    {
+     "section": "Depth Subject Matter",
+     "with": "ATM 199",
+     "count": 1,
+     "units": 2,
+     "why": "Units on the page: 2 units from ATM 192 or ATM 199."
+    },
+    {
+     "section": "Depth Subject Matter",
+     "with": "ATM 198",
+     "count": 2,
+     "units": 7,
+     "why": "Units on the page: Two upper division Atmospheric Science (ATM) courses: 7."
+    }
    ]
   },
   "medieval-early-modern-studies-minor": {
@@ -61452,6 +61990,96 @@
       ]
      },
      "why": "'ABT/LED 150': the course under its other number counts too."
+    }
+   ]
+  },
+  "american-studies-minor": {
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "AMS 198",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Five upper division American Studies (AMS) courses: 20."
+    }
+   ]
+  },
+  "chemical-engineering-bs": {
+   "units": [
+    {
+     "section": "Upper Division Required Courses",
+     "with": "BIM 189A",
+     "count": 1,
+     "units": "3-4",
+     "why": "Units on the page: One upper division engineering course (3-4 units)."
+    }
+   ]
+  },
+  "classical-civilization-minor": {
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "LAT 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One upper division course: 4."
+    },
+    {
+     "section": "Requirements",
+     "with": "CLA 198",
+     "count": 2,
+     "units": 8,
+     "why": "Units on the page: Two additional upper division courses: 8."
+    }
+   ]
+  },
+  "data-in-society-minor": {
+   "units": [
+    {
+     "section": "Elective Courses",
+     "with": "STS 192",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: Elective Courses: 4."
+    }
+   ]
+  },
+  "gender-sexuality-women-s-studies-minor": {
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "GSW 198",
+     "count": 5,
+     "units": 20,
+     "why": "Units on the page: Any five upper division Gender, Sexuality & Women's Studies (GSW) courses: 20."
+    }
+   ]
+  },
+  "landscape-restoration-minor": {
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "PLS 192",
+     "units": 3,
+     "why": "Units on the page: Internship; 3 units required."
+    }
+   ]
+  },
+  "latin-minor": {
+   "units": [
+    {
+     "section": "Requirements",
+     "with": "LAT 198",
+     "count": 3,
+     "units": 12,
+     "why": "Units on the page: Three upper division courses in Latin: 12."
+    },
+    {
+     "section": "Requirements",
+     "with": "CLA 198",
+     "count": 1,
+     "units": 4,
+     "why": "Units on the page: One additional upper division course in Classics, Latin, or Greek: 4."
     }
    ]
   }

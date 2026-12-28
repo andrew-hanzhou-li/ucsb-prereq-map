@@ -221,10 +221,18 @@ function currentQuarterName(now) {
   (plan.info) and uses them when the course isn't in the current graph.
 */
 function courseInfo(code) {
-  const node = nodesById[code];
-  if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level, url: node.url };
   // (A GE course outside the major: its facts from ge.json, ge.js.)
-  const saved = (plan.info || {})[code] || (typeof geCourseInfo === "function" && geCourseInfo(code)) || {};
+  const savedFor = c => (plan.info || {})[c] || (typeof geCourseInfo === "function" && geCourseInfo(c)) || null;
+  let node = nodesById[code];
+  let saved = node ? null : savedFor(code);
+  // (Nothing known under this code, one the map doesn't have or an old one:
+  // what's known under another of its codes. HUM GEN CM113 is SOC GEN M113, 2 units.)
+  if (!saved && !(node && node.title)) {
+    const others = codesOf(code).filter(c => c !== code);
+    node = others.map(c => nodesById[c]).find(n => n && n.title) || node;
+    if (!node) saved = others.map(savedFor).find(Boolean) || {};
+  }
+  if (node) return { title: node.title, units: node.units, offered: node.offered || [], requires: node.requires, level: node.level, url: node.url };
   return { title: saved.title || "", units: saved.units || "4", offered: saved.offered || [], requires: null, level: "" };
 }
 
@@ -243,8 +251,10 @@ function unitRange(code) {
 // even if the catalog has changed them since.
 function unitsOf(code) {
   const range = unitRange(code);
-  const chosen = plan.units[code];
-  if (plan.grades[code] && chosen !== undefined) return chosen;
+  // (Planned under another of its codes: the units chosen there.)
+  const planned = plannedAs(code) || code;
+  const chosen = plan.units[planned];
+  if (plan.grades[planned] && chosen !== undefined) return chosen;
   if (chosen >= range[0] && chosen <= range[1]) return chosen;
   return range[0];
 }
@@ -293,23 +303,23 @@ function quarterUnits(slotId, except) {
 // app.js); or planned for an earlier quarter (the same one, if concurrent).
 function readyBy(code, index, concurrent) {
   if (isDone(code)) return true;
-  // (Its online twin does as well, as in inPlanOrDone below.)
-  return [code, onlineTwin(code), onlineBase(code)].some(function (c) {
-    if (!c || !plan.placed[c] || failedCourse(c)) return false;
+  // (Its other codes do as well, as in inPlanOrDone below.)
+  return codesOf(code).some(function (c) {
+    if (!plan.placed[c] || failedCourse(c)) return false;
     const at = slotIndex(plan.placed[c]);
     return at >= 0 && (concurrent ? at <= index : at < index);
   });
 }
 
 function inPlanOrDone(code) {
-  return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c]);
+  return isDone(code) || codesOf(code).some(c => plan.placed[c]);
 }
 
 // Done, or done once the plan is followed: a failed course (F or NP) is in
 // the plan but meets nothing. (inPlanOrDone still says it's there, so
 // Auto-fill and the pick lists don't place it again, which would move it.)
 function willBeDone(code) {
-  return isDone(code) || [code, onlineTwin(code), onlineBase(code)].some(c => c && plan.placed[c] && !failedCourse(c));
+  return isDone(code) || codesOf(code).some(c => plan.placed[c] && !failedCourse(c));
 }
 
 // Does a course count toward a requirement? While Auto-fill works, a failed
@@ -443,9 +453,10 @@ function missingPrereqs(code) {
   }
   if (metAt(requires, index, code, false)) return missing;
   function why(c) {
-    if (!plan.placed[c]) return c + " (not in your plan)";
-    if (failedCourse(c)) return c + " (failed, take it again)";
-    return c + " (planned for " + slotName(plan.placed[c]) + ")";
+    const as = plannedAs(c);
+    if (!as) return c + " (not in your plan)";
+    if (failedCourse(as)) return c + " (failed, take it again)";
+    return c + " (planned " + (as === c ? "" : "as " + as + " ") + "for " + slotName(plan.placed[as]) + ")";
   }
   function collect(node) {
     if (!node || node.type === "condition") return;

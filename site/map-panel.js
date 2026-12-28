@@ -118,7 +118,7 @@ function showDetails(id) {
 function showCourse(course) {
   const unlockList = Array.from(shown).filter(other => (other !== course.id) &&
     JSON.stringify(nodesById[other].requires || null).includes('"code":"' + course.id + '"')).sort(bySortKey);
-  const isTaken = taken.has(course.id);
+  const isTaken = codesOf(course.id).some(c => taken.has(c));
   const fromCredit = creditFor(course.id);
 
   let html = panelNav();
@@ -128,6 +128,7 @@ function showCourse(course) {
   if (course.units) facts.push(escapeHtml(course.units) + (String(course.units) === "1" ? " unit" : " units"));
   if (stepOf[course.id]) facts.push(stepName(stepOf[course.id]).toLowerCase() + " on this map");
   if (facts.length) html += '<p class="facts">' + facts.join(", ") + "</p>";
+  html += otherCodesNote(course.id);
   if (isRetired(course.id)) html += retiredNote(course.id);
 
   if (fromCredit) {

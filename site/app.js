@@ -600,6 +600,7 @@ function combine(entries, graphs) {
     },
     nodes: nodes,
     pools: pools,
+    same_as: Object.assign({}, ...graphs.map(g => g.same_as || {})),
     stats: { courses_in_major: nodes.filter(n => n.in_major).length },
   };
 }

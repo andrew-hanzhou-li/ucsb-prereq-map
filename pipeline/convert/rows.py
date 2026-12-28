@@ -11,11 +11,19 @@ import re
 import build_majors as shared   # pipeline/build_majors.py: file names, summaries
 
 
+# {(old code, current code)}: what course_node() replaced, for the site: a
+# student who took GEL 108 has EPS 108 (same_courses.py).
+REPLACED = set()
+
+
 def course_node(code, catalog, title=""):
     """A course; a code the catalog no longer has is replaced by the course
     that took its place, if one did (GEL 108 -> EPS 108)."""
     if code not in catalog:
-        code = successor(code, title, catalog) or code
+        current = successor(code, title, catalog)
+        if current:
+            REPLACED.add((code, current))
+            code = current
     return {"type": "course", "code": code, "status": "active" if code in catalog else "inactive"}
 
 
@@ -38,6 +46,28 @@ def successor(code, title, catalog):
     if len(named) == 1:
         return named[0]
     return None
+
+
+def without_doubles(node):
+    """In a list to choose from, each course once: "GEL 108 or EPS 108" is EPS
+    108 twice when the old code is replaced. (Not where the list would get
+    shorter than its count.)"""
+    if "items" not in node:
+        return node
+    node["items"] = [without_doubles(i) for i in node["items"]]
+    if node.get("type") not in ("choose", "units"):
+        return node
+    seen, items = set(), []
+    for item in node["items"]:
+        if item.get("type") == "course" and item["code"] in seen:
+            continue
+        seen.add(item.get("code"))
+        items.append(item)
+    if node["type"] == "units" or len(items) >= node.get("count", 1):
+        node["items"] = items
+    if node["type"] == "choose" and node.get("count") == 1 and len(node["items"]) == 1 and set(node) == {"type", "count", "items"}:
+        return node["items"][0]
+    return node
 
 
 def number_of(code):
@@ -94,6 +124,11 @@ def with_translations(node, catalog, hand, misses):
             out = resolved(made["node"], catalog)
             if made["node"].get("type") != "text":
                 out.setdefault("notes", node["text"])
+                if node.get("printed"):
+                    # (The units beside the words: Davis. "any": the words name
+                    # a range of courses, not the courses themselves.)
+                    out["printed"] = node["printed"]
+                    out["printed_for"] = "any" if any(i.get("type") == "any" for i in made["node"].get("items") or []) else "named"
             return out
         misses.append({"text_id": node.get("text_id"), "text": node["text"]})
         return node

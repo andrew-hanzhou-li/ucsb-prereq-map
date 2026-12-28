@@ -164,6 +164,7 @@ python3 pipeline/build_graph.py --campus ucm
   - `replace`: `{section, label?, node, why, new?, position?}`. A label matches by prefix, or by the part before ";"/":". A label that is not found in an "all" section adds the node.
   - `remove`: drops every section of that name. `replace` runs before `remove`.
   - Berkeley-style `edits` also work (their keys: section 8x).
+  - `units`: the units the page prints beside a rule written by hand (section 8z).
   - Hand-written course nodes keep `label`/`notes`/`optional`.
 - **Audits:**
 
@@ -480,12 +481,36 @@ The audit's 139 serious findings of the next weight, each read again on the cata
 - **A judgement:** UCSB's Earth Science B.S. in Geology asks for one physics series. The catalog's record stores PHYS 6 *and* one of two other series, under the name "Physics Course Options"; the other Earth Science emphases ask for one.
 - **A second reading** by checkers who hadn't written the fixes compared all changed programs with the catalog. What they found is corrected too, among it five courses of 1 unit at most in Davis's engineering electives, discussion sections in Biological Sciences, and the major's own courses in Riverside's Administrative Studies lists.
 
+## 8z. One course with several codes, and Davis's units (2026-12-27)
+
+Three rules the audit found in many programs at once.
+- **One course, several codes.** Berkeley's COMPSCI C100, DATA C100 and STAT C100 are one course. The site knew only online versions, so a course counted once per code, and a list refused it under a code it didn't name (Davis's HDE 117 taken as ENT 117).
+  - `pipeline/same_courses.py` finds the codes in three ways: `cross_listed` in the catalogs; their words ("Same course as History 168A", "ANTH 113 and CH ST 109 are the same course", "(Cross-listed with SIO 164.)"); and one title, number of units and description printed by two to six departments (Berkeley's DATA C104, HISTORY C184D and STS C104D, which its catalog doesn't link). Two descriptions are one if they begin alike (the first 200 characters, but for a word or two) and at least 78% of all their words are the same: the least alike of the real pairs read by hand have 80%, while Santa Cruz's BIOL 100 and CHEM 103, two courses called "Biochemistry" that only begin alike, have 71%.
+  - Two codes stay apart when their units differ, or their titles and descriptions do (Merced's catalog links Teaching Science with Teaching Mathematics). Under different titles they are one course only if the words of each name the other by its full code, or both catalog entries link each other and have one description (San Diego's ETHN 172 "Afro-American Prose" and LTEN 183 "African American Prose"). Without words in the catalog, also: titles every department has ("Special Topics"), the parts of a series (10A, 10B), and a lower-division, an upper-division and a graduate version.
+  - The first version read only the first two words above and missed 92 groups at Berkeley alone. A check that tries only the pairs already joined can't see that: `test_other_codes_read_by_hand` (tests/test_graph.py) names pairs read from the catalogs.
+  - `build_graph.py` writes them into each course's `same_as`. Courses that are only in a pool have no node: theirs are in the graph's own `same_as`.
+  - A requisite that writes a course with other zeros than the catalog (Riverside's "CHEM 01HLA" for CHEM 1HLA, Davis's "MAT 27A") names the catalog's course (`with_catalog_zeros()`). Before, the map had a second box for it, marked "retired".
+  - `codesOf(code)` in `site/map-marks.js` gives all codes of a course, with its online version. **Use it for every question about a course a student has** (done, planned, failed, counted, its units); `taken.has(code)` and `plan.placed[code]` alone see one code. `courseInfo(code)` gives the facts of the other code when the map doesn't have this one.
+  - **Limits.** "At most two ECON courses" is about the code the student has: with ENVECON C102 it isn't an ECON course, with ECON C102 it is, though they are one course. So a list that names both counts the course at the student's own code (`asTaken()` in `site/plan-requirements.js`), and at another one only if it doesn't name that. "At least three EPS courses" takes a course listed together with EPS under any of its codes (`isOfLimit()`); that's a judgement, the catalogs don't say it.
+  - `plannedAs(code)` gives the code a course is planned under. Unit totals, "You can take next", the Transfer view and the messages use it.
+  - San Diego's department maps list a course under each of its codes, as an "all" list; the count takes it once (`progressWith()`).
+  - Programs that aren't on screen ("You're close to", "Compare with"): `requirements.json` has one code for each course that has several, in `same`. An option whose courses all count already isn't free there any more, and "2 units of SAS 192" is one course.
+  - The row says which code it is ("taken as ENT 117"), and the course's panel names the others.
+  - **One course written as two required rules** can't be met any more, since it counts once. Two programs' requirements had that: Berkeley's Structural Engineering minor ("CIVENG C30 or W30" and "MECENG C85 or W85") and Davis's Environmental Science and Management (a hand fix that had added LED 150 beside ABT 150). Don't add a course's other code to a list by hand; it isn't needed.
+- **Davis's old codes.** `data/ucd/other_codes.json`, written by the converter, has the codes its pages give one course ("GEL/ESP/EPS 150A") and old codes with the course that took their place (GEL 108 is EPS 108). A list that named both had the course twice; `without_doubles()` in `convert/rows.py` keeps one.
+- **Davis's units.** The pages print the units beside a choice ("Select any five upper division courses: 20"), and the converter read them but didn't use them: AAS 198 taken for one unit finished a requirement. `with_printed_units()` in Davis's `build_majors.py` now makes them the choice's `min_units`, where its courses could come to fewer; "MAT 192 (must take 3 units)" is 3 units of MAT 192.
+  - A course the page *names* with fewer units is enough by itself. In "any upper division course" only a course of 3 units or more is.
+  - Rules written by hand have their units in `section_choices.json`, key `units`: `{section, with, count?, units, only?, enough?, exact?, why}`. `with` is a course in the rule; `only` means the units are for that course and not for the whole choice; `enough` lists smaller courses that the page names, so each is enough by itself (NAS 050, one unit, under "Choose one: 4"); `exact` means no smaller course is enough ("one 4-unit course").
+  - Auto-fill plans a variable-unit course for the units its rule still misses (`giveMissingUnits()` in `site/plan-autofill.js`).
+  - A variable-unit course marked as taken outside the plan counts its fewest units. In a list that asks for units its row says so, with a button to set them (`unitsNotSetHtml()`).
+  - Left as they are, because the page prints no units or asks for one: Biotechnology's internship and Civil Engineering's career competency.
+
 ## 9. Earlier campuses: short notes
 
 - **UCSB:** the original site, moved under `/ucsb/`. It has its own labels and 1,563+ site checks, and is the source of the one-file copy.
 - **UCSD:** catalog plus department maps, offerings and an AP chart. Prose majors were translated twice and reconciled.
 - **UCLA:** CourseLoop JSON. Majors have limits ("only one of PSYCH 127A-C"), substitutions, unit rules and series weights (JAPAN 100S counts as 3). There were full audits plus verification passes. Known gaps: Psychobiology M117A-C, CS BS count beside its units, Environmental Science A&O SCI 186.
-- **Berkeley:** Coursedog. Renumbered courses are accepted in requisites (`data/ucb/renumbered_courses.json`). Cross-listed twins come from the catalog's equivalent-course groups. Hand fixes use `inside`/`remove_item` edits. "Choose N of N" counts as required in Auto-fill.
+- **Berkeley:** Coursedog. Renumbered courses are accepted in requisites (`data/ucb/renumbered_courses.json`). Cross-listed twins come from the catalog's equivalent-course groups, and `same_courses.py` finds the ones it doesn't link. Hand fixes use `inside`/`remove_item` edits. "Choose N of N" counts as required in Auto-fill.
 
 ## 10. Scratch tools (session-only; lost when the container goes)
 

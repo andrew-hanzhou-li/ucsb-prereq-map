@@ -10,6 +10,7 @@ Reads   data/ucd/raw/programs/*.html          (from fetch.py)
 Writes  data/ucd/programs/<name>.json         e.g. computer-science-bs.json
         data/ucd/programs/index.json
         data/ucd/majors_prose.json            text rows still to translate
+        data/ucd/other_codes.json             the other codes the pages give a course, and old ones
 
 Davis's catalog (CourseLeaf) shows a program's requirements as tables of
 rows, on the page's "Requirements" tab:
@@ -46,7 +47,7 @@ sys.path.insert(0, PIPELINE)
 
 import build_majors as shared   # noqa: E402  (pipeline/build_majors.py: file names, summaries)
 from convert import edits   # noqa: E402  (pipeline/convert/: code shared by several campuses)
-from convert.rows import course_node, with_replacements, with_translations, without_text_ids, without_text_only_choices   # noqa: E402  (pipeline/convert/)
+from convert.rows import REPLACED, course_node, with_replacements, with_translations, without_doubles, without_text_ids, without_text_only_choices   # noqa: E402  (pipeline/convert/)
 
 RAW_DIR = os.path.join("data", "ucd", "raw", "programs")
 PAGES = os.path.join("data", "ucd", "raw", "pages.json")
@@ -54,6 +55,7 @@ COURSES = os.path.join("data", "ucd", "raw_courses.json")
 TRANSLATED = os.path.join("data", "ucd", "majors_translated.json")
 SECTION_CHOICES = os.path.join("data", "ucd", "section_choices.json")
 PROSE_OUT = os.path.join("data", "ucd", "majors_prose.json")
+OTHER_CODES = os.path.join("data", "ucd", "other_codes.json")
 OUTPUT_DIR = os.path.join("data", "ucd", "programs")
 CATALOG_YEAR = "2026-27"
 
@@ -155,6 +157,8 @@ def courses_of_cell(text, catalog, title=""):
             current = [s for s in subjects if s + " " + match.group(2) in catalog]
             subject = (current or subjects)[0]
             codes.append(subject + " " + match.group(2))
+            if current:
+                REPLACED.update((s + " " + match.group(2), codes[-1]) for s in subjects if s != subject)
             continue
         number = re.match(r"^(\d{3}[A-Z]{0,3})\b", piece)
         if number and subject:
@@ -371,10 +375,12 @@ def sections_of(rows, catalog, prose, where):
     state = {"section": None, "groups": [], "group": None, "choice": None, "each": None,
              "each_indented": False, "each_from": None, "parent": None, "outer": None}
 
-    def add_text(block, words):
+    def add_text(block, words, units=""):
         """Words: a text node, kept for a hand translation (by its words and where it is)."""
         node = {"type": "text", "text": words,
                 "text_id": "%s | %s | %s" % (where, state["section"] or "", words)}
+        if units:
+            node["printed"] = units
         prose.append(node)
         block.add(node)
 
@@ -467,6 +473,8 @@ def sections_of(rows, catalog, prose, where):
                 # (The indented areas of "one in each of the following" have ended.)
                 state["each"], state["each_indented"] = None, False
             state["group"] = group_of(text)
+            if state["group"].choice and row["units"]:
+                state["group"].choice["printed"] = row["units"]
             continue
         # A row not indented ends a choice made of indented rows (a labeled
         # list ends at the next comment instead).
@@ -477,14 +485,13 @@ def sections_of(rows, catalog, prose, where):
             elif not open_block.until_comment and not row["indent"]:
                 close_choice()
         block = state["choice"] if state["choice"] is not None else target()
-        if kind == "or":
+        if kind in ("or", "course"):
             node = courses_of_cell(text, catalog, row["title"])
-            if node:
+            if node and row["units"]:
+                node["printed"] = row["units"]
+            if node and kind == "or":
                 block.alternative_to_last(node)
-            continue
-        if kind == "course":
-            node = courses_of_cell(text, catalog, row["title"])
-            if node:
+            elif node:
                 block.add(node)
             continue
         # Comments.
@@ -501,6 +508,8 @@ def sections_of(rows, catalog, prose, where):
                 # (It applies to the groups after this row, not the one it is in.)
                 state["each"], state["each_from"] = choice["count"], state["group"]
                 continue
+            if row["units"]:
+                choice["printed"] = row["units"]
             state["choice"] = Block(choice=choice, indent=row["indent"])
             state["choice"].source = plain
             continue
@@ -518,7 +527,7 @@ def sections_of(rows, catalog, prose, where):
                 state["choice"] = Block(label=plain.rstrip(":"), choice={"type": "all"},
                                         indent=row["indent"], until_comment=True)
             continue
-        add_text(block, plain)
+        add_text(block, plain, row["units"])
     close_section()
     return sections
 
@@ -569,12 +578,122 @@ def option_sections(parts, catalog, prose, where):
 
 
 # ---------------------------------------------------------------------------
-# 5. Hand translations and corrections
+# 5. Units
+# ---------------------------------------------------------------------------
+
+def units_range(text):
+    """"4" -> (4, 4), "1-5" -> (1, 5); None without a number."""
+    found = re.match(r"^\s*(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*$", str(text or ""))
+    if not found:
+        return None
+    low, high = float(found.group(1)), float(found.group(2) or found.group(1))
+    return (int(low) if low == int(low) else low, int(high) if high == int(high) else high)
+
+
+def with_printed_units(node, catalog):
+    """The page prints the units beside a row ("Select any five upper division
+    courses: 20", "MAT 192 Internship: 3"), and an internship or a special
+    study can be taken for one unit. So where the row's courses could come to
+    fewer units than printed:
+      - a choice gets the printed units as its unit minimum ("min_units");
+      - a required course is that many units of it.
+    A course the page itself names with fewer units is enough: "Choose one: 4"
+    over a list with a 3-unit course asks for 3. In "any upper division course"
+    ("printed_for": "any") that holds for a whole course only, not for a
+    seminar of one or two units; and in "any six: 22-24" the page has already
+    counted the smaller ones. "exact": the page says "one 4-unit course"."""
+    if "items" in node:
+        node["items"] = [with_printed_units(i, catalog) for i in node["items"]]
+    printed_for = node.pop("printed_for", "named")
+    named = printed_for == "named"
+    printed = units_range(node.pop("printed", ""))
+    if not printed or not printed[0]:
+        return node
+    wanted = printed[0]
+
+    def least(item):
+        """(The fewest units an option can have, the fewest the page means.)"""
+        if item.get("type") == "course":
+            units = units_range((catalog.get(item["code"]) or {}).get("units"))
+            return (units[0], units[1]) if units else None
+        parts = [least(i) for i in item.get("items") or []]
+        if not parts or None in parts:
+            return None
+        if item["type"] == "all":
+            return (sum(p[0] for p in parts), sum(p[1] for p in parts))
+        if item["type"] == "choose":
+            count = item.get("count", 1)
+            return (sum(sorted(p[0] for p in parts)[:count]), sum(sorted(p[1] for p in parts)[:count]))
+        return None
+
+    if node["type"] == "course":
+        units = units_range((catalog.get(node["code"]) or {}).get("units"))
+        if units and units[0] < wanted <= units[1]:
+            kept = {k: node.pop(k) for k in ("label", "notes", "optional") if k in node}
+            return dict({"type": "units", "units": wanted, "items": [node]}, **kept)
+        return node
+    if node["type"] == "choose" and not node.get("min_units"):
+        # (Only where the options are courses, or a few together: in "choose one
+        # of these four programs of study: 20" the options have their own rules.)
+        plain = all(i.get("type") == "course" or all(c.get("type") == "course" for c in i.get("items") or [])
+                    for i in node["items"])
+        fewest = [f for f in (least(i) for i in node["items"]) if f]
+        count = node.get("count", 1)
+        if plain and len(fewest) >= count:
+            whole = sorted(f[1] for f in fewest if named or f[1] >= 3)
+            asked = wanted
+            if printed_for != "exact" and (named or printed[0] == printed[1]) and len(whole) >= count:
+                asked = min(wanted, sum(whole[:count]))
+            if sum(sorted(f[0] for f in fewest)[:count]) < asked:
+                node["min_units"] = asked
+    return node
+
+
+def with_units_by_hand(result, spec):
+    """The printed units of rules written by hand (section_choices.json,
+    "units"): {"section", "with": a course directly in the rule, "count" (when
+    the course is in several), "units", "why"}; "only": the units are for that
+    course, not for the whole choice ("CHE 199, for a minimum 3 units");
+    "enough": smaller courses of a "one of" that the page names, so each is
+    enough by itself (NAS 050, one unit, under "Choose one: 4"); "exact": no
+    smaller course is enough ("one 4-unit course")."""
+    for fix in (spec or {}).get("units") or []:
+        found = []
+
+        def look(node):
+            items = node.get("items") or []
+            if node["type"] == "choose" and node.get("count") == fix.get("count", node.get("count")) and \
+                    any(i.get("code") == fix["with"] for i in items):
+                found.extend([i for i in items if i.get("code") == fix["with"]] if fix.get("only") else [node])
+            elif node["type"] != "choose":
+                found.extend(i for i in items if i.get("code") == fix["with"] and "count" not in fix)
+            for item in items:
+                look(item)
+
+        for section in result["sections"]:
+            if section["name"] == fix["section"]:
+                look({"type": "all", "items": [section["requirement"]]})
+        if not found:
+            print("WARNING: %s: no rule with %s in %r" % (result["name"], fix["with"], fix["section"]))
+        for node in found:
+            if fix.get("enough"):
+                small = [i for i in node["items"] if i.get("code") in fix["enough"]]
+                words = [i for i in node["items"] if i["type"] == "text"]
+                rest = {"type": "choose", "count": 1, "items": [i for i in node["items"] if i not in small + words]}
+                node["items"] = [rest] + small + words
+                node = rest
+            node.update(printed=str(fix["units"]), printed_for="exact" if fix.get("exact") else "any")
+        if found and fix.get("why"):
+            result.setdefault("overrides_applied", []).append(fix["why"])
+
+
+# ---------------------------------------------------------------------------
+# 6. Hand translations and corrections
 # ---------------------------------------------------------------------------
 
 
 # ---------------------------------------------------------------------------
-# 6. Programs
+# 7. Programs
 # ---------------------------------------------------------------------------
 
 def program_name(page):
@@ -652,6 +771,7 @@ def main():
         result["sections"] = kept
         with_replacements(result, choices.get(file_stem), catalog)
         with_section_choices(result, choices.get(file_stem), catalog)
+        with_units_by_hand(result, choices.get(file_stem))
         kept = []
         for section in result["sections"]:
             requirement = section["requirement"]
@@ -660,10 +780,12 @@ def main():
                 if requirement.get("notes"):
                     result["narrative"].append(requirement["notes"])
                 continue
+            requirement = section["requirement"] = with_printed_units(without_doubles(requirement), catalog)
             without_text_only_choices({"items": [requirement]})
             without_text_ids(requirement)
             kept.append(section)
         result["sections"] = kept
+        result["narrative"] = list(dict.fromkeys(result["narrative"]))      # (a footnote under several tables: once)
         result["courses"] = shared.course_summary(result)
         statuses = [c["status"] for c in result["courses"]]
         entry = {
@@ -677,6 +799,10 @@ def main():
 
     with open(PROSE_OUT, "w", encoding="utf-8") as f:
         json.dump(misses, f, indent=1, ensure_ascii=False)
+    with open(OTHER_CODES, "w", encoding="utf-8") as f:
+        json.dump({"about": "Codes that the program pages give one course ('GEL/ESP/EPS 150A'), and old codes with the course that "
+                            "took their place. Written by build_majors.py; the site counts a course under any of them (same_courses.py).",
+                   "pairs": sorted(REPLACED)}, f, indent=1, ensure_ascii=False)
     index.sort(key=lambda e: e["name"])
     with open(os.path.join(OUTPUT_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"catalog_year": CATALOG_YEAR, "majors": index}, f, indent=1, ensure_ascii=False)

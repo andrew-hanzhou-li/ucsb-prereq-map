@@ -24,6 +24,9 @@ edges   one arrow per prerequisite: from the course you take first to the
         course it unlocks.
 pools   very large elective lists ("any upper-division L&S course") shown as
         one box instead of thousands of courses.
+same_as the other codes of a course ("DATA C100" is also "STAT C100"), from
+        same_courses.py. Each node has its own; the graph's table has those of
+        the courses that are only in a pool, which have no node.
 
 How "column" is computed (the earliest quarter you could take a course)
 -----------------------------------------------------------------------
@@ -68,6 +71,7 @@ import sys
 from collections import Counter
 
 from parser import all_courses
+from same_courses import same_courses
 
 # Where each campus's inputs and output are. UCSB's came first, so its
 # inputs sit at the top of data/.
@@ -83,7 +87,8 @@ CAMPUS_PATHS = {
             "courses": os.path.join("data", "ucb", "raw_courses.json"), "offering_overrides": None,
             "renumbered": os.path.join("data", "ucb", "renumbered_courses.json"), "twins": True},
     "ucd": {"programs": os.path.join("data", "ucd", "programs"), "prereqs": os.path.join("data", "ucd", "prereqs.json"),
-            "courses": os.path.join("data", "ucd", "raw_courses.json"), "offering_overrides": None, "twins": True},
+            "courses": os.path.join("data", "ucd", "raw_courses.json"), "offering_overrides": None, "twins": True,
+            "other_codes": os.path.join("data", "ucd", "other_codes.json")},
     "ucsc": {"programs": os.path.join("data", "ucsc", "programs"), "prereqs": os.path.join("data", "ucsc", "prereqs.json"),
              "courses": os.path.join("data", "ucsc", "raw_courses.json"), "offering_overrides": None, "twins": True},
     "ucr": {"programs": os.path.join("data", "ucr", "programs"), "prereqs": os.path.join("data", "ucr", "prereqs.json"),
@@ -110,6 +115,17 @@ KEEP_IN_DATA = {"credit.json", "ge.json", "past-grades.json"}    # (build_ge.py,
 # ===========================================================================
 # Step 1: the major's own courses
 # ===========================================================================
+
+def codes_named(major):
+    """Every course code the major's requirement tree names."""
+    codes, waiting = set(), [s["requirement"] for s in major["sections"]]
+    while waiting:
+        node = waiting.pop()
+        if node.get("code"):   # (a course outside the catalog can have none)
+            codes.add(node["code"])
+        waiting.extend(node.get("items") or [])
+    return codes
+
 
 def collect_major_courses(major):
     """Walk the major's requirement tree. Returns (courses, pools).
@@ -329,6 +345,7 @@ class ColumnFinder:
 QUARTER_ORDER = ["Fall", "Winter", "Spring", "Summer"]
 OFFERING_OVERRIDES = {}      # filled from offering_overrides.json in main()
 OLD_COURSES = {}            # retired courses from earlier catalogs (old_catalogs.py), filled in main()
+SAME_COURSES = {}           # code -> the other codes of that course (same_courses.py), filled in main()
 RETIRED_KNOWN = False       # True where old_courses.json exists: courses not in the catalog are retired
 
 
@@ -397,6 +414,8 @@ def build_major(major, prereqs, catalog):
             # (Only where earlier catalogs were read: a course the program
             # names that the current catalog doesn't list can't be taken now.)
             **({"retired": True} if RETIRED_KNOWN and not info else {}),
+            # The course's other codes (cross-listed, or from before a department's new name).
+            **({"same_as": SAME_COURSES[code]} if SAME_COURSES.get(code) else {}),
         })
         edges.extend(make_edges(code, entry.get("requires")))
 
@@ -422,6 +441,11 @@ def build_major(major, prereqs, catalog):
 
     # Columns start at the major's first course: if every course is at least
     # column 1 (e.g. all need an outside course), shift left.
+    with_node = {n["id"] for n in nodes}
+    # (From the whole tree: a long list can have an "X or Y" in it.)
+    only_in_pools = {code: SAME_COURSES[code] for code in sorted(codes_named(major))
+                     if code not in with_node and SAME_COURSES.get(code)}
+
     lowest = min((n["column"] for n in nodes), default=0)
     for node in nodes:
         node["column"] -= lowest
@@ -440,6 +464,8 @@ def build_major(major, prereqs, catalog):
         "nodes": nodes,
         "edges": edges,
         "pools": pools,
+        # The other codes of the courses that are only in a pool (they have no node).
+        **({"same_as": only_in_pools} if only_in_pools else {}),
         "loops": real_cycles(finder.cycles, prereqs),
         "stats": {
             "courses_in_major": len(major_courses),
@@ -512,6 +538,23 @@ def real_cycles(cycles, prereqs):
     return found
 
 
+def without_zeros(code):
+    return re.sub(r"\b0+(?=\d)", "", code)
+
+
+def with_catalog_zeros(node, catalog, written):
+    """A requisite that writes a course with other zeros than the catalog
+    (Riverside's "CHEM 01HLA" is CHEM 1HLA) names the catalog's course.
+    `written`: {the code without its zeros: the catalog's code}."""
+    if not node:
+        return node
+    if node["type"] == "course" and node["code"] not in catalog:
+        return dict(node, code=written.get(without_zeros(node["code"]), node["code"]))
+    if node.get("items"):
+        return dict(node, items=[with_catalog_zeros(i, catalog, written) for i in node["items"]])
+    return node
+
+
 def with_new_numbers(node, renumbered, catalog):
     """A requisite naming a course by its old number ("MATH 1A", now MATH 51)
     accepts the new one too: "MATH 1A" -> "MATH 1A or MATH 51"."""
@@ -572,6 +615,9 @@ def main():
         prereqs = {c["code"]: c for c in json.load(f)["courses"]}
     with open(paths["courses"], encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    written = {without_zeros(code): code for code in catalog}
+    for course in prereqs.values():
+        course["requires"] = with_catalog_zeros(course.get("requires"), catalog, written)
     if paths.get("renumbered"):
         with open(paths["renumbered"], encoding="utf-8") as f:
             renumbered = json.load(f)["courses"]
@@ -585,6 +631,11 @@ def main():
             OLD_COURSES.update({c["code"]: c for c in json.load(f)["courses"]})
         global RETIRED_KNOWN
         RETIRED_KNOWN = True
+    more = []
+    if paths.get("other_codes"):
+        with open(paths["other_codes"], encoding="utf-8") as f:
+            more = json.load(f)["pairs"]
+    SAME_COURSES.update(same_courses(catalog, more))
     if paths["offering_overrides"]:
         with open(paths["offering_overrides"], encoding="utf-8") as f:
             OFFERING_OVERRIDES.update(json.load(f)["courses"])

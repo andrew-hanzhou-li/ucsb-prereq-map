@@ -58,56 +58,52 @@
           "count": 1,
           "items": [
            {
-            "type": "course",
-            "code": "GSW 020",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "WMS 020",
-            "status": "active"
-           }
-          ]
-         },
-         {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "GSW 025",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "items": [
+             {
+              "type": "course",
+              "code": "GSW 020",
+              "status": "active"
+             },
+             {
+              "type": "course",
+              "code": "WMS 020",
+              "status": "active"
+             }
+            ]
            },
            {
             "type": "course",
             "code": "GSW 025",
             "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GSW 075",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GSW 080",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GSW 098",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "GSW 099",
+            "status": "active"
            }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "GSW 075",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 080",
-          "status": "active"
+          ],
+          "min_units": 4
          },
          {
           "type": "course",
           "code": "GSW 090X",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 098",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 099",
           "status": "active"
          }
         ]
@@ -382,36 +378,14 @@
         "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GSW 104",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 104",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "GSW 104",
+        "status": "active"
        },
        {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
-          "code": "GSW 170",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "GSW 170",
-          "status": "active"
-         }
-        ]
+        "type": "course",
+        "code": "GSW 170",
+        "status": "active"
        },
        {
         "type": "course",
@@ -1021,7 +995,8 @@
          }
         ],
         "count": 4,
-        "label": "Four upper division GSW/WMS courses"
+        "label": "Four upper division GSW/WMS courses",
+        "min_units": 16
        }
       ],
       "label": "Thematic Track"
@@ -1032,7 +1007,9 @@
  ],
  "overrides_applied": [
   "The page says 'One additional lower division GSW/WMS course' (4 units); the file requires GSW 090X, GSW 098, GSW 099 and GSW 025 all. The rows 'GSW courses' and 'WMS courses' take any lower division course of the two subjects.",
-  "The page says 'choose four upper division Gender, Sexuality, & Women's Studies courses (WMS) and two elective courses' (24 units); only the two electives were counted, the four GSW courses were left as text."
+  "The page says 'choose four upper division Gender, Sexuality, & Women's Studies courses (WMS) and two elective courses' (24 units); only the two electives were counted, the four GSW courses were left as text.",
+  "Units on the page: One additional lower division GSW/WMS course: 4. The page names GSW 090X in the list, so it is enough.",
+  "Units on the page: Four upper division GSW courses and two electives: 24."
  ],
  "courses": [
   {

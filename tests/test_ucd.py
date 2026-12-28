@@ -126,6 +126,51 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def test_printed_units():
+    """The units the program pages print beside a choice (build_majors.py)."""
+    spec = importlib.util.spec_from_file_location("ucd_build_majors", os.path.join("pipeline", "campuses", "ucd", "build_majors.py"))
+    majors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(majors)
+    catalog = {"AAS 100": {"units": "4"}, "AAS 101": {"units": "4"}, "AAS 102": {"units": "3"}, "AAS 190": {"units": "2"},
+               "AAS 198": {"units": "1-5"}, "AAS 191": {"units": "1"}}
+
+    def one(code, **more):
+        return dict({"type": "course", "code": code}, **more)
+
+    def choice(count, codes, printed, **more):
+        return majors.with_printed_units(dict({"type": "choose", "count": count, "items": [one(c) for c in codes], "printed": printed}, **more), catalog)
+
+    check("units: a list with a 1-5 unit course gets the printed units", choice(2, ["AAS 100", "AAS 101", "AAS 198"], "8").get("min_units") == 8)
+    check("units: a list of whole courses needs no minimum", "min_units" not in choice(2, ["AAS 100", "AAS 101"], "8"))
+    check("units: a named 3-unit course is enough where 4 are printed", choice(1, ["AAS 100", "AAS 102", "AAS 198"], "4").get("min_units") == 3)
+    check("units: so is a named 2-unit course", choice(1, ["AAS 100", "AAS 190", "AAS 198"], "4").get("min_units") == 2)
+    check("units: in 'any upper division course' a 2-unit seminar isn't", choice(1, ["AAS 100", "AAS 102", "AAS 190", "AAS 198"], "4", printed_for="any").get("min_units") == 3)
+    check("units: where the page says 'one 4-unit course', 3 units aren't enough", choice(1, ["AAS 100", "AAS 102", "AAS 198"], "4", printed_for="exact").get("min_units") == 4)
+    check("units: a printed range has counted its smaller courses", choice(2, ["AAS 100", "AAS 102", "AAS 198"], "8-9", printed_for="any").get("min_units") == 8)
+    check("units: nothing printed, nothing asked", "min_units" not in majors.with_printed_units(
+        {"type": "choose", "count": 1, "items": [one("AAS 100"), one("AAS 198")]}, catalog))
+    got = majors.with_printed_units(one("AAS 198", printed="3", label="Internship"), catalog)
+    check("units: a required internship is that many units of it", got == {"type": "units", "units": 3, "items": [one("AAS 198")], "label": "Internship"}, got)
+    check("units: a required course with fixed units stays a course", majors.with_printed_units(one("AAS 100", printed="4"), catalog) == one("AAS 100"))
+    programs = {"type": "choose", "count": 1, "printed": "20", "items": [
+        {"type": "choose", "count": 5, "items": [one("AAS 100"), one("AAS 198")]}, {"type": "all", "items": [{"type": "choose", "count": 1, "items": [one("AAS 198")]}]}]}
+    check("units: a choice between whole programs of study keeps their own rules", "min_units" not in majors.with_printed_units(programs, catalog))
+
+    result = {"name": "Test", "sections": [{"name": "Depth", "requirement": {"type": "all", "items": [
+        {"type": "choose", "count": 1, "items": [one("AAS 198"), one("AAS 190")]}, {"type": "choose", "count": 3, "items": [one("AAS 198"), one("AAS 100")]}]}}]}
+    majors.with_units_by_hand(result, {"units": [{"section": "Depth", "with": "AAS 198", "count": 3, "units": 12},
+                                                 {"section": "Depth", "with": "AAS 198", "count": 1, "units": 3, "only": True}]})
+    first, second = result["sections"][0]["requirement"]["items"]
+    check("units by hand: found by a course and the count", second.get("printed") == "12" and "printed" not in first, result)
+    small = {"name": "Test", "sections": [{"name": "Core", "requirement": {"type": "choose", "count": 1, "items": [
+        one("AAS 100"), one("AAS 191"), one("AAS 198"), {"type": "text", "text": "or another course"}]}}]}
+    majors.with_units_by_hand(small, {"units": [{"section": "Core", "with": "AAS 198", "units": 4, "enough": ["AAS 191"]}]})
+    got = majors.with_printed_units(small["sections"][0]["requirement"], catalog)
+    check("units by hand: a small course the page names is enough, the others keep the minimum", got == {"type": "choose", "count": 1, "items": [
+        {"type": "choose", "count": 1, "items": [one("AAS 100"), one("AAS 198")], "min_units": 4}, one("AAS 191"), {"type": "text", "text": "or another course"}]}, got)
+    check("units by hand: or for that course only", first["items"][0].get("printed") == "3" and "printed" not in first["items"][1], result)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -134,5 +179,6 @@ if __name__ == "__main__":
     test_recommendations()
     test_readings(ucd_parser)
     test_labels(ucd_parser)
+    test_printed_units()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

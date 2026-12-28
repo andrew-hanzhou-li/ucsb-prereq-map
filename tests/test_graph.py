@@ -15,16 +15,22 @@ Two kinds of tests:
    - courses you know come in the right order (MATH 3A before 3B before 4A,
      PSTAT 120A before 120B before 120C, ...)
    - Santa Barbara's hand corrections (program_overrides.json) are in them
+   - every course with other codes (cross-listed) has them, on all campuses
+
+Also here, because it needs no browser: no name is declared in two of the
+site's scripts.
 """
 
 import glob
 import json
 import os
+import re
 import sys
 
 # build_graph.py lives in pipeline/; tell Python to look there for it.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
-from build_graph import (OFFERING_OVERRIDES, POOL_LIMIT, ColumnFinder, add_outside_prerequisites, build_major,
+from build_graph import (CAMPUS_PATHS, OFFERING_OVERRIDES, POOL_LIMIT, SAME_COURSES, ColumnFinder,
+                         add_outside_prerequisites, build_major, with_catalog_zeros,
                          collect_major_courses, describe_rule, is_upper_division, make_edges, offered_for,
                          real_cycles, sort_key, upper_division_floor)
 
@@ -683,6 +689,106 @@ def test_ucsb_corrections():
             check("%s: no course of the %d units also fills another section" % (program, total), not elsewhere, sorted(elsewhere)[:8])
 
 
+def test_other_codes():
+    """One course, several codes: build_graph.py writes them into `same_as`."""
+    catalog = {"CHEM 1HLA": {}, "CHEM 001A": {}}
+    tree = AND(course("CHEM 01HLA", concurrent=True), OR(course("CHEM 001A"), course("CHEM 1B")))
+    got = with_catalog_zeros(tree, catalog, {"CHEM 1HLA": "CHEM 1HLA", "CHEM 1A": "CHEM 001A"})
+    check("zeros: a requisite's CHEM 01HLA is the catalog's CHEM 1HLA; other codes stay",
+          got == AND(course("CHEM 1HLA", concurrent=True), OR(course("CHEM 001A"), course("CHEM 1B"))), got)
+
+    long_list = [req_course("E %d" % n) for n in range(POOL_LIMIT + 1)] + [
+        {"type": "choose", "count": 1, "items": [req_course("P 1"), req_course("Q 1")]}]
+    major = {"id": "m", "name": "M", "kind": "major", "catalog_year": "2026-27", "source": "s", "narrative": [], "sections": [
+        {"name": "Core", "requirement": {"type": "all", "items": [req_course("M 1")]}},
+        {"name": "Electives", "requirement": {"type": "units", "units": 8, "items": long_list}}]}
+    SAME_COURSES.update({"M 1": ["N 1"], "E 5": ["F 5"], "P 1": ["Q 1"], "Q 1": ["P 1"], "Z 9": ["Z 10"]})
+    graph = build_major(major, {}, {})
+    SAME_COURSES.clear()
+    check("other codes: a course on the map has its own", [n.get("same_as") for n in graph["nodes"] if n["id"] == "M 1"] == [["N 1"]])
+    check("other codes: those of a long list, and of an 'or' in it, are in the graph's table",
+          graph.get("same_as") == {"E 5": ["F 5"], "P 1": ["Q 1"], "Q 1": ["P 1"]}, graph.get("same_as"))
+
+
+def test_other_codes_read_by_hand():
+    """Courses that the catalogs list under several codes (read by hand, one of each
+    way a catalog says it), and pairs that look alike and aren't one course."""
+    together = {
+        "ucb": [["COMPSCI C100", "DATA C100", "STAT C100"], ["DATA C104", "HISTORY C184D", "STS C104D"], ["EPS C181", "GEOG C139"],
+                ["COMPSCI C187", "DATA C101"], ["ENERES C100", "PUBPOL C184"], ["AEROENG C184", "CIVENG C138", "MECENG C184"]],
+        "ucd": [["ENT 117", "HDE 117"], ["EPS 107", "GEL 107"], ["GSW 020", "WMS 020"]],
+        "ucsd": [["ANAR 164", "SIO 164"], ["ECON 5", "POLI 5D"], ["CENG 15", "NANO 15"], ["COGS 120", "CSE 170"], ["ETHN 172", "LTEN 183"]],
+        "ucsb": [["ANTH 113", "CH ST 109"], ["CMPSC 181", "ECE 181"], ["EEMB 128", "ENV S 128"], ["MATH 170", "PSTAT 170"]],
+        "ucla": [["AN N EA CM169", "ANTHRO CM110Q"]],
+    }
+    apart = {
+        "ucm": [["NSED 023", "NSED 033"], ["ENG 115", "SPAN 115"]],         # (science, mathematics; two courses of one title)
+        "ucsd": [["BICD 136", "BILD 36"], ["CGS 119", "LTCS 119GS"]],       # (upper and lower division; the one taught abroad)
+        "ucsc": [["BIOL 100", "CHEM 103"], ["LIT 157A", "THEA 161Y"]],      # (the descriptions only begin alike)
+        "ucb": [["GWS 80", "LS C180Y"]],
+        "ucla": [["HIST 146A", "LBR STD M105"], ["ETHNMUS M6B", "MUSC M6C"]],     # (M105 is HIST M146B; two parts of a series)
+        "ucd": [["ENT 180A", "EVE 180B"], ["GER 116", "JST 112"]],
+        "ucsb": [["ARTHI 134C", "CHIN 134CA"]],
+    }
+    for campus in sorted(together.keys() | apart.keys()):
+        known, named = {}, set()
+        for path in glob.glob(os.path.join("site", "data", campus, "*.json")):
+            with open(path, encoding="utf-8") as f:
+                graph = json.load(f)
+            if isinstance(graph, dict) and "nodes" in graph:
+                named |= {n["id"] for n in graph["nodes"]} | set(graph.get("same_as") or {})
+                known.update({n["id"]: n["same_as"] for n in graph["nodes"] if n.get("same_as")})
+                known.update(graph.get("same_as") or {})
+        for codes in together.get(campus, []):
+            here = [c for c in codes if c in named]
+            check("%s: %s are one course" % (campus, " = ".join(codes)),
+                  here and all(set(codes) - {c} <= set(known.get(c) or []) for c in here), [(c, known.get(c)) for c in codes])
+        for one, other in apart.get(campus, []):
+            check("%s: %s and %s are two courses" % (campus, one, other), other not in (known.get(one) or []) and one not in (known.get(other) or []))
+
+
+def test_other_codes_everywhere():
+    """In the site's data: two codes that name each other do so in every program."""
+    for campus in sorted(CAMPUS_PATHS):
+        known, missing = {}, []
+        graphs = []
+        for path in glob.glob(os.path.join("site", "data", campus, "*.json")):
+            with open(path, encoding="utf-8") as f:
+                graph = json.load(f)
+            if isinstance(graph, dict) and "nodes" in graph:
+                graphs.append((os.path.basename(path), graph))
+                known.update({n["id"]: n["same_as"] for n in graph["nodes"] if n.get("same_as")})
+                known.update(graph.get("same_as") or {})
+        for name, graph in graphs:
+            here = {n["id"] for n in graph["nodes"] if n.get("same_as")} | set(graph.get("same_as") or {})
+            named = set()
+            for section in graph["major"]["sections"]:
+                waiting = [section["requirement"]]
+                while waiting:
+                    node = waiting.pop()
+                    named.add(node.get("code"))
+                    waiting.extend(node.get("items") or [])
+            missing += [(name, code) for code in named if code in known and code not in here]
+        check("%s: some courses have other codes" % campus, len(known) > 0)
+        check("%s: every program knows the other codes of its courses" % campus, not missing, missing[:5])
+        wrong = [(a, b) for a, others in known.items() for b in others if b in known and a not in known[b]]
+        check("%s: the codes of a course name each other" % campus, not wrong, wrong[:5])
+
+
+def test_site_names():
+    """The site's scripts share one global scope: a second function with a name
+    silently replaces the first."""
+    declared = {}
+    for path in glob.glob(os.path.join("site", "*.js")):
+        if path.endswith("sw.js"):
+            continue        # (The service worker runs on its own.)
+        with open(path, encoding="utf-8") as f:
+            for kind, name in re.findall(r"^(?:async )?(function|const|let|var|class) (\w+)", f.read(), re.M):
+                declared.setdefault(name, []).append(os.path.basename(path))
+    twice = {name: files for name, files in declared.items() if len(files) > 1}
+    check("site scripts: no name is declared twice", len(declared) > 100 and not twice, twice)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     test_rules()
@@ -696,5 +802,9 @@ if __name__ == "__main__":
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()
+    test_other_codes()
+    test_other_codes_read_by_hand()
+    test_other_codes_everywhere()
+    test_site_names()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

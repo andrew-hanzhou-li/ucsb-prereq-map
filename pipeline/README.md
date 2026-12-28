@@ -5,6 +5,7 @@ Python scripts that download each UC campus's catalog and build the data the web
 ## Shared scripts (this folder)
 
 - **Build the site's data:** `build_graph.py --campus <c>` writes one graph per program to `site/data/<c>/` and then runs `build_reqindex.py`, which writes the indexes the Explore features use (`requirements.json` and `site/data/campuses.json`).
+- **Courses with several codes:** `same_courses.py` finds the codes of one course (cross-listed in the catalog, or printed by several departments with one title and one description, or from before a department's new name) for `build_graph.py`, which writes them into the site's `same_as`.
 - **Credit, GE and past grades:** `build_credit.py --campus <c>` (AP charts), `build_ge.py` (general education), and `fetch_past_grades.py` with `build_past_grades.py` (UCSB and Irvine).
 - **Check converters:** `check_converters.py --only <campus>` reruns every campus's converter on a copy and fails if a campus not named changes. Converter code that several campuses share is in `convert/`.
 - **Score a prerequisite reader:** `measure.py --campus <c>` scores it on `tests/<c>_labels.json`, using the label notation in `notation.py`.

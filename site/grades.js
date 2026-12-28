@@ -39,14 +39,14 @@ function passedCourse(code) {
   return grade in GRADE_POINTS && grade !== "F";
 }
 
-// Failed, and not done another way (ticked, credit, or its online twin passed).
+// Failed, and not done another way (ticked, credit, or passed under another code).
 function failedCourse(code) {
   return ["F", "NP"].includes(plan.grades[code]) && !isDone(code);
 }
 
-// Does a course, or its online twin, have an F or NP?
+// Does a course have an F or NP, under any of its codes?
 function failingGrade(code) {
-  return [code, onlineTwin(code), onlineBase(code)].some(c => c && ["F", "NP"].includes(plan.grades[c]));
+  return codesOf(code).some(c => ["F", "NP"].includes(plan.grades[c]));
 }
 
 /*

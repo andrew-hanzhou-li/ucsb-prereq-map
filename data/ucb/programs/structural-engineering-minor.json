@@ -77,7 +77,6 @@
        },
        {
         "type": "choose",
-        "count": 1,
         "items": [
          {
           "type": "course",
@@ -86,26 +85,21 @@
          },
          {
           "type": "course",
-          "code": "CIVENG W30",
-          "status": "inactive"
-         }
-        ]
-       },
-       {
-        "type": "choose",
-        "count": 1,
-        "items": [
-         {
-          "type": "course",
           "code": "MECENG C85",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CIVENG W30",
+          "status": "inactive"
          },
          {
           "type": "course",
           "code": "MECENG W85",
           "status": "inactive"
          }
-        ]
+        ],
+        "count": 1
        }
       ],
       "catalog_rule_id": "zo2EBePf",
@@ -280,6 +274,7 @@
   }
  ],
  "overrides_applied": [
-  "The catalog note says 'Students must complete either MATH 1A and 1B or MATH 16A and 16B', so one sequence, not both."
+  "The catalog note says 'Students must complete either MATH 1A and 1B or MATH 16A and 16B', so one sequence, not both.",
+  "CIVENG C30 and MECENG C85 are one cross-listed course (and W30 and W85 its online version). The record writes them as two rules, 'CIVENG C30 or W30' and 'MECENG C85 or W85'."
  ]
 }

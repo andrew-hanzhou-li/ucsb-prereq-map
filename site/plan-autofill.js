@@ -17,6 +17,12 @@ function addCourse(code) {
     say(code + " is already done (taken or credit).");
     return;
   }
+  const as = plannedAs(code);
+  if (as && as !== code && !failedCourse(as)) {
+    say(code + " is the same course as " + as + ", which is in your plan.");
+    showPlanCourse(as);
+    return;
+  }
   const slot = placeCourse(code);
   if (slot) plan.added[code] = true;
   if (slot) say(code + " goes in " + slotName(slot) + ".");
@@ -238,11 +244,13 @@ function fillPlan(quiet) {
       // (A written rule in the list, such as "or another approved course",
       // doesn't stop slots: the courses listed are still the choices.)
       const leafList = (node.type === "choose" || node.type === "units") &&
-        (node.items.some(item => item.type !== "text") || node.open) &&
+        (node.items.some(item => item.type !== "text") || node.open) && !node.items.some(item => isSmallExtra(node, item)) &&
         node.items.every(item => item.type === "course" || item.type === "text" ||
                                  ((item.type === "all" || item.count === 1) && item.items.every(c => c.type === "course" ||
                                    // ("both BCH 110A/110HA and BCH 110B/110HB": a pair of "one of"s.)
                                    (item.type === "all" && oneOfCourses(c)) ||
+                                   // ("CHE 199, for 3 units, or CHE 194HA".)
+                                   (c.type === "units" && c.items.length === 1 && c.items[0].type === "course") ||
                                    // ("PHYSICS 3A-3C or PHYSICS 7C-7E" as one item of a list: a choice of series.)
                                    (item.type === "choose" && c.type === "all" && c.items.every(d => d.type === "course")))));
       // (A choice between lists, "one of two 6-course concentrations", isn't
@@ -531,6 +539,32 @@ function repeatSlots(node, key) {
 }
 
 /*
+  "One of PLS 192 and PLS 199, at least 3 units", or "2 units of PLS 192": once
+  a list's places are filled, the variable-unit courses Auto-fill planned for it
+  get the units still missing, if they can have that many. (Left alone, each
+  counts with its fewest units, and the list would take a second course.)
+*/
+function giveMissingUnits(node, key) {
+  const inUnits = node.type === "units";
+  if (!inUnits && !node.min_units) return;
+  const counted = allocateCourses();
+  const places = inUnits ? [] : filledPlaces(node, key, counted);
+  if (!inUnits && places.length < node.count) return;
+  const codes = inUnits ? counted[key] || [] : places.flatMap(place => place.codes);
+  const spare = code => plan.auto[code] && plan.placed[code] && !plan.grades[code] ? unitRange(code)[1] - unitsOf(code) : 0;
+  let missing = inUnits ? node.units - progressWith(node, key, counted).have : node.min_units - totalUnits(codes);
+  if (missing <= 0 || codes.reduce((sum, code) => sum + spare(code), 0) < missing) return;
+  for (const code of codes) {
+    const more = Math.min(missing, spare(code));
+    if (more <= 0) continue;
+    plan.units[code] = unitsOf(code) + more;
+    missing -= more;
+    // (With more units its quarter can go over the limit: then it goes to the first one with room.)
+    if (quarterUnits(plan.placed[code]) > plan.cap && placeCourse(code)) plan.auto[code] = true;
+  }
+}
+
+/*
   Courses for a list that doesn't take elective slots, until it's met. The
   best choices first:
     - one already done or planned (it may count here);
@@ -581,6 +615,7 @@ function pickCourses(node, key, there) {
     return Object.keys(counted).filter(k => (k === key || k.startsWith(key + ".")) && counted[k] === true).length;
   };
   let placed = 0;
+  giveMissingUnits(node, key);     // (Its courses can be in the plan already, for another list.)
   for (const option of ranked) {
     const before = progress(node, key);
     if (before.have >= before.need) break;
@@ -600,6 +635,7 @@ function pickCourses(node, key, there) {
         if (plan.units[code] && quarterUnits(plan.placed[code]) > plan.cap && placeCourse(code)) plan.auto[code] = true;
       });
     }
+    giveMissingUnits(node, key);
     // A course that only counts elsewhere doesn't help this list: take it back.
     if (progress(node, key).have <= before.have && !(node.min_units && countedHere() > countedBefore)) {
       added.forEach(code => { delete plan.units[code]; });
@@ -731,7 +767,10 @@ function pullLateCourses() {
   // of "CHEM 5 or MATH 3A and a programming course").
   function blockingCourses(node, i, self) {
     if (!node || metAt(node, i, self, true)) return [];
-    if (node.type === "course") return node.code !== self && plan.placed[node.code] && !isDone(node.code) ? [node.code] : [];
+    if (node.type === "course") {
+      const as = plannedAs(node.code);
+      return as && as !== self && !isDone(as) ? [as] : [];
+    }
     if (node.type === "and") return node.items.flatMap(item => blockingCourses(item, i, self));
     if (node.type === "or") {
       const planned = node.items.find(o => hasCourses(o) && plannable(o));
@@ -792,8 +831,8 @@ function lacksOnlyEachOther(code) {
   const index = slotIndex(plan.placed[code]);
   const requires = courseInfo(code).requires;
   const ready = (c, concurrent) => readyBy(c, index, concurrent);
-  const needsThis = c => plan.placed[c] && plannable(courseInfo(c).requires) &&
-                         !canBeMet(courseInfo(c).requires, other => other !== code && inPlanOrDone(other));
+  const needsThis = c => plannedAs(c) && plannable(courseInfo(c).requires) &&
+                         !canBeMet(courseInfo(c).requires, other => !codesOf(code).includes(other) && inPlanOrDone(other));
   // (A lab that may be taken with its lecture, Riverside's CHEM 08LB, can still move to the lecture's term.)
   if (canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (concurrent && needsThis(c)))) return false;
   return canBeMet(requires, (c, concurrent) => ready(c, concurrent) || (!concurrent && needsThis(c)));
@@ -834,6 +873,11 @@ function repairOrder() {
 const isShortOneOf = node => node.type === "choose" && node.count === 1 && node.items.length <= 4;
 const isAllOf = node => node.type === "all" ||
   (node.type === "choose" && node.count >= node.items.filter(i => i.type !== "text").length);
+
+// "Choose one: 4 units", where the page also names a 1-unit colloquium (Davis's
+// NAS 050): that course is enough, but Auto-fill plans one from the list beside it.
+const isSmallExtra = (node, item) => node.type === "choose" && node.count === 1 && item.type === "course" && Boolean(item.code) &&
+  node.items.some(other => other.min_units > unitsOf(item.code));
 
 // An option's courses by name, { codes, open }. A "one of" inside it counts as
 // one choice: one the student has, else the first the catalog still offers.
@@ -901,6 +945,7 @@ function pickOneSets() {
           continue;
         }
         const parts = node.items.map(optionParts);
+        node.items.forEach((item, i) => { if (isSmallExtra(node, item)) parts[i].open += 2; });
         if (required && node.items.length <= 4 && parts.some(p => p.codes.length)) {
           sets.push({ node: node, options: parts.map(p => p.codes), required: true, share: shared,
                       open: parts.map((p, i) => p.codes.length ? p.open : coursesInRequirement(node.items[i]).length ? 0 : Infinity),

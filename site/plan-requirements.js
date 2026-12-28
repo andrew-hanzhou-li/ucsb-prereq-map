@@ -94,7 +94,7 @@ function allocateWith(first) {
     result.somewhere.forEach(code => somewhere.add(code));
     result.sameExam.forEach(code => {
       sameExam.add(code);
-      if (!result.somewhere.has(code) && !plan.placed[code]) toTake.add(code);
+      if (!result.somewhere.has(code) && !plannedAs(code)) toTake.add(code);
     });
   }
   return counted;
@@ -130,11 +130,11 @@ function countProgram(sections, first) {
   // (Worked out once: the lists below are filled many times.)
   const codes = lists.groups.flatMap(g => g.options).flatMap(o => [o].concat(o.with || [])).map(o => o.code);
   lists.planned = new Set(codes.filter(countsInPlan));
-  lists.sameAs = new Map(codes.map(code => [code, onlineBase(code) || code]));
+  lists.sameAs = new Map(codes.map(code => [code, codesOf(code)[0]]));
   lists.slotsIn = new Map(lists.groups.map(g => [g, slotsOf(g.key)]));
   // (Only what's done or planned matters from here on: a list can name 300 courses.)
   for (const group of lists.groups) {
-    if (group.kind !== "course") group.options = group.options.filter(option => lists.planned.has(option.code));
+    if (group.kind !== "course") group.options = asTaken(group.options.filter(option => lists.planned.has(option.code)));
   }
   const tops = listsInside(sections.filter(([key]) => !graph.major.sections[Number(key.slice(1))].optional));
   let best = fillGroups(lists, first, []);
@@ -156,6 +156,14 @@ function countProgram(sections, first) {
     });
   }
   return best;
+}
+
+// A list that names a course under two codes counts it under the one the student
+// has: GEOG M125 is also ENVIRON M125, but with GEOG M127 it's a second Geography
+// course, and UCLA's International Development Studies takes one from each department.
+function asTaken(options) {
+  const own = new Set(options.map(o => o.code).filter(code => !heldAs(code)));
+  return options.filter(option => own.has(option.code) || !codesOf(option.code).some(code => own.has(code)));
 }
 
 // The lists (and required courses) reached through "all of" only: of a
@@ -388,7 +396,7 @@ function fillGroups(lists, first, kept) {
   const choices = examChoices();
   const sameExam = new Set();
   const usedAt = {};      // course -> the places it already counts, [key, code]
-  const same = code => lists.sameAs.get(code);     // a course and its online twin are one course
+  const same = code => lists.sameAs.get(code);     // (all codes of a course are one course)
   // Two places in different options of one "one of" choice can share a
   // course: MATH 20D is in both "MATH 20A-E" and "honors MATH 31AH-CH +
   // 20D", and a student takes only one of the two.
@@ -414,10 +422,10 @@ function fillGroups(lists, first, kept) {
   // Is a course one of a limit's? (Merced's PHIL 110A is also COGS 110A, so
   // it can count as that one, and "at most one Philosophy course" leaves it out.)
   const inLimit = (limit, option) => limit.most !== undefined && option.names ? option.names.every(code => limit.codes.includes(code))
-                                                                              : coursesOf(option).some(c => limit.codes.includes(c.code));
+                                                                              : coursesOf(option).some(c => isOfLimit(limit, c.code));
   // How much a course adds to a limit: units for "up to 8 units of CS 188",
   // else one course (or the series it stands for).
-  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => c.code).filter(code => limit.codes.includes(code)))
+  const measure = (limit, option) => limit.units ? totalUnits(coursesOf(option).map(c => c.code).filter(code => isOfLimit(limit, code)))
                                                  : (option.weight || 1);
   // A list is full at its count, or past it while a unit minimum ("six courses,
   // 24 units") isn't met yet, or an "at least" (which slots can't meet).
@@ -636,12 +644,19 @@ function filledPlaces(node, key, counted) {
   });
 }
 
+// Is a course one of a limit's? "At least three EPS courses" takes one listed
+// together with EPS under any of its codes (ESPM C129 is EPS C129). "At most two
+// ECON courses" is about the code the student has (see asTaken).
+function isOfLimit(limit, code) {
+  return limit.codes.includes(code) || (limit.least !== undefined && codesOf(code).some(c => limit.codes.includes(c)));
+}
+
 // How much the courses counted in a list have of one of its limits: places,
 // or units for a limit in units.
 function countedInLimit(node, key, limit, counted) {
   const places = node.type === "units" ? (counted[key] || []).map(code => ({ codes: [code], weight: 1 })) : filledPlaces(node, key, counted);
   return places.reduce(function (sum, place) {
-    const inside = place.codes.filter(code => limit.codes.includes(code));
+    const inside = place.codes.filter(code => isOfLimit(limit, code));
     return sum + (!inside.length ? 0 : limit.units ? totalUnits(inside) : place.weight);
   }, 0);
 }
@@ -720,7 +735,12 @@ function progressWith(node, key, counted) {
   const parts = node.items.map((item, i) => progressWith(item, key + "." + i, counted)).filter((p, i) => kept.includes(node.items[i]));
   const slots = keySlots.length;
   if (node.type === "all") {
-    return parts.reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),
+    // (San Diego's department maps list a course under each of its codes: DSC 10
+    // and DSC 10R. It's one course to take.)
+    const courses = node.items.filter(item => kept.includes(item));
+    const again = i => courses[i].type === "course" && courses[i].code &&
+                       courses.slice(0, i).some(c => c.type === "course" && codesOf(courses[i].code).includes(c.code));
+    return parts.filter((p, i) => !again(i)).reduce((sum, p) => ({ have: sum.have + p.have, done: sum.done + p.done, need: sum.need + p.need }),
                         { have: 0, done: 0, need: 0 });
   }
   // choose N
@@ -774,6 +794,21 @@ function progressHtml(p) {
          '</span><span class="visually-hidden">' + escapeHtml(words) + "</span></span>";
 }
 
+// A course of 1 to 5 units marked as taken counts as 1 until the student says how
+// many it was. In a list that asks for units ("3 units of MAT 192") the row says
+// so, with a button to the course's panel, where the units are chosen.
+function unitsNotSetHtml(code, key) {
+  const range = unitRange(code);
+  const parts = key.split(".");
+  const asksUnits = parts.some(function (_, i) {
+    const above = i > 0 && nodeForKey(parts.slice(0, i).join("."));
+    return above && (above.type === "units" || above.min_units);
+  });
+  if (range[0] === range[1] || !asksUnits || !isDone(code) || plannedAs(code) || plan.units[code] !== undefined) return "";
+  return ' <span class="req-elsewhere">counted as ' + range[0] + (range[0] === 1 ? " unit" : " units") +
+         ': <button type="button" class="text-button" data-plan-show="' + escapeHtml(code) + '">set your units</button></span>';
+}
+
 // A requirement tree as nested lists, each course clickable to add it.
 function requirementHtml(node, key, depth, sectionName, insideChoice) {
   if (node.type === "text") {
@@ -785,12 +820,19 @@ function requirementHtml(node, key, depth, sectionName, insideChoice) {
     const parts = key.split(".");
     const inUnitsAbove = parts.some((_, i) => i > 0 && activeAllocation &&
       (activeAllocation[parts.slice(0, i).join(".")] || []).includes?.(node.code));
-    const elsewhere = activeAllocation && !activeAllocation[key] && !inUnitsAbove &&
-                      activeAllocation.somewhere.has(node.code) && !stillToTake(node.code);
+    // (Under any of its codes; but not when this list has counted it under
+    // another one: then the row's "as DATA C100" says it.)
+    const codes = codesOf(node.code);
+    const listKey = parts.slice(0, -1).join(".");
+    const besideIt = codes.length > 1 && listKey && nodeForKey(listKey).items.some((item, i) =>
+      item.type === "course" && item.code !== node.code && codes.includes(item.code) &&
+      (activeAllocation || {})[listKey + "." + i]);
+    const elsewhere = activeAllocation && !activeAllocation[key] && !inUnitsAbove && !besideIt &&
+                      codes.some(c => activeAllocation.somewhere.has(c)) && !stillToTake(node.code);
     const sameExam = activeAllocation && !activeAllocation[key] && !inUnitsAbove && activeAllocation.sameExam.has(node.code);
     return "<li>" + requirementCourse(node.code) +
            (elsewhere ? ' <span class="req-elsewhere">counted under another requirement</span>'
-            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : "") + noteHtml(node, key) + "</li>";
+            : sameExam ? ' <span class="req-elsewhere">same AP exam: counted once</span>' : unitsNotSetHtml(node.code, key)) + noteHtml(node, key) + "</li>";
   }
   const p = progress(node, key);
   let rule = "";
@@ -890,13 +932,15 @@ function requirementCourse(code) {
     state = '<span class="req-retired">retired</span> <button type="button" class="text-button" data-plan-taken="' +
             escapeHtml(code) + '">I took it</button>';
   }
+  const other = heldAs(code);
+  const asOther = other ? " as " + escapeHtml(other) : "";
   if (isDone(code) && !plannedAgain(code, activeAllocation || allocateCourses())) {
-    state = '<span class="req-done">✓ ' + (creditFor(code) ? "credit" : "taken") + "</span>" +
+    state = '<span class="req-done">✓ ' + (creditFor(other || code) ? "credit" : "taken") + asOther + "</span>" +
             (isRetired(code) ? ' <span class="req-retired">retired</span>' : stillToTake(code) ? " " + add : "");
-  } else if (plan.placed[code]) {
-    state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[code])) + "</span>" +
+  } else if (plan.placed[other || code]) {
+    state = '<span class="req-planned">' + escapeHtml(slotName(plan.placed[other || code])) + asOther + "</span>" +
             (isSubstitute(code) ? ' <span class="req-retired">place held: not in the catalog</span>' : "") +
-            (failedCourse(code) ? ' <span class="flag">failed, take it again</span>' : "");
+            (failedCourse(other || code) ? ' <span class="flag">failed, take it again</span>' : "");
   }
   return '<span class="req-course" draggable="true" data-plan-drag="' + escapeHtml(code) + '">' +
          '<button type="button" class="req-code" data-plan-show="' + escapeHtml(code) + '" title="' + escapeHtml(info.title || "") + '">' +
@@ -1016,7 +1060,7 @@ function outsideCourses() {
     .flatMap(code => stillLacked(courseInfo(code).requires)));
   chooseShown(settings).forEach(code => { if (inPlanOrDone(code) || lacked.has(code)) needed.add(code); });
   // (The online version, when that's the one in the plan: ENGR W 3 for ENGR 3.)
-  const asPlanned = code => [code, onlineTwin(code), onlineBase(code)].find(c => c && plan.placed[c] && nodesById[c]) || code;
+  const asPlanned = code => [code].concat(codesOf(code)).find(c => plan.placed[c] && nodesById[c]) || code;
   return Array.from(new Set(Array.from(needed, asPlanned))).filter(code => !nodesById[code].in_major)
     .sort((a, b) => (nodesById[a].column - nodesById[b].column) || bySortKey(a, b));
 }

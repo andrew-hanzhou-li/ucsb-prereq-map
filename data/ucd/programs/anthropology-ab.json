@@ -15,7 +15,6 @@
   "Up to 4 units can be ANT 192 , ANT 194H , ANT 198 , or ANT 199 units.",
   "Course(s) discontinued; see your advisor for course options.",
   "Two courses may be in the evolutionary track; and up to 4 units can be ANT 192 , ANT 194H , ANT 198 , or ANT 199 units.",
-  "Course(s) discontinued; see your advisor for course options.",
   "Up to 4 units of ANT 192, ANT 194H, ANT 198, or ANT 199 units can be used to count for either the Evolutionary electives section OR the Sociocultural Electives section (but not both)."
  ],
  "sections": [
@@ -772,15 +771,9 @@
         "label": "Preparatory Subject Matter",
         "items": [
          {
-          "type": "choose",
-          "count": 1,
-          "items": [
-           {
-            "type": "course",
-            "code": "ANT 001",
-            "status": "active"
-           }
-          ]
+          "type": "course",
+          "code": "ANT 001",
+          "status": "active"
          },
          {
           "type": "course",
@@ -1293,7 +1286,8 @@
             "code": "ANT 199",
             "status": "active"
            }
-          ]
+          ],
+          "min_units": 32
          }
         ]
        }
@@ -2003,7 +1997,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it."
+  "The page says 'Choose one of the following two options' (eight additional upper division anthropology courses, or the combined option); the 'Sociocultural Track Upper Division Courses' list is a reference list, but the file required every course in it.",
+  "Units on the page: Sociocultural: eight additional upper division anthropology courses: 32."
  ],
  "courses": [
   {
