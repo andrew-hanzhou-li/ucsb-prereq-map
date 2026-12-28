@@ -1,5 +1,5 @@
 """
-test_uci.py: checks on UC Irvine's prerequisite reader.
+test_uci.py: checks on UC Irvine's prerequisite reader, and on program rules.
 
     py tests/test_uci.py
 
@@ -116,11 +116,215 @@ def test_labels(parser):
         check("score %s/%s is at least %d" % (key + (floor,)), right.get(key, 0) >= floor, right.get(key, 0))
 
 
+def program(stem):
+    with open(os.path.join("data", "uci", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def nodes_of(node):
+    yield node
+    for item in node.get("items") or []:
+        yield from nodes_of(item)
+
+
+def labelled(stem, section, label):
+    """The first group of a program's section whose label starts with `label`."""
+    for s in program(stem)["sections"]:
+        if s["name"] == section:
+            for node in nodes_of(s["requirement"]):
+                if (node.get("label") or "").startswith(label):
+                    return node
+    return None
+
+
+def codes_in(node):
+    return [n["code"] for n in nodes_of(node or {}) if n.get("type") == "course"]
+
+
+def test_programs():
+    """Program rules from the catalogue's pages that a translation or a
+    hand fix once got wrong."""
+    # Chemistry: "CHEM 180 and CHEM H180 can be counted toward this requirement no
+    # more than once" (the footnote on CHEM 180 in the laboratory list): honors
+    # research counts as a laboratory elective, once.
+    honors = ["CHEM 180", "CHEM H180A", "CHEM H180B", "CHEM H180C"]
+    for stem in ("chemistry-b-s", "chemistry-b-s-american-chemical-society-certification",
+                 "chemistry-b-s-concentration-in-chemical-biology", "chemistry-b-s-concentration-in-chemistry-education",
+                 "chemistry-b-s-specialization-in-environmental-chemistry", "chemistry-b-s-specialization-in-medicinal-chemistry",
+                 "chemistry-b-s-specialization-in-nuclear-and-radiochemistry", "chemistry-b-s-specialization-in-synthetic-chemistry"):
+        for label in ("Laboratories", "One more elective"):
+            node = labelled(stem, "Elective Requirements", label)
+            check("%s %s takes honors research" % (stem, label), node is not None and set(honors) <= set(codes_in(node)))
+            check("%s %s counts CHEM 180 or H180 once" % (stem, label),
+                  node is not None and {"most": 1, "codes": honors} in (node.get("limits") or []))
+    node = labelled("chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science",
+                    "Concentration in Theoretical and Computational Chemistry and Quantum Science", "Further courses")
+    check("theoretical chemistry: further courses take honors research once",
+          node is not None and set(honors) <= set(codes_in(node)) and {"most": 1, "codes": honors} in (node.get("limits") or []))
+
+    # Computational Physics: "Students in the computational track can use one of these
+    # courses [the programming list] to satisfy the major requirement" (PHYSICS 53).
+    stem = "physics-b-s-concentration-in-computational-physics"
+    node = labelled(stem, "Departmental Requirements", "Programming course")
+    check("computational physics: any listed programming course meets the major's PHYSICS 53",
+          node is not None and node["type"] == "choose" and node["count"] == 1 and
+          {"PHYSICS 53", "I&C SCI 31", "EECS 12", "MATH 9"} <= set(codes_in(node)))
+    top = [i for s in program(stem)["sections"] if s["name"] == "Departmental Requirements" for i in s["requirement"]["items"]]
+    check("computational physics: PHYSICS 53 is no longer required outright", not any(i.get("code") == "PHYSICS 53" for i in top))
+
+    # Pharmaceutical Sciences: "To count as an upper division elective, PHRMSCI H199 must be
+    # taken in addition to at least 12 units of PHRMSCI 199 or ..." (no node holds it: a note).
+    for stem in ("pharmaceutical-sciences-b-s", "pharmaceutical-sciences-b-s-medicinal-pharmacology-specialization"):
+        node = labelled(stem, "E. Upper-Division Electives", "Upper-division electives")
+        check("%s: the PHRMSCI H199 condition is shown" % stem,
+              node is not None and "PHRMSCI H199" in codes_in(node) and "at least 12 units of PHRMSCI 199" in (node.get("notes") or ""))
+
+    # Courses the page names for a list that the list lacked.
+    # Applied Physics: "PHYSICS 20" is PHYSICS 20A, 20B, 20D and 20E in the catalogue.
+    p20 = ["PHYSICS 20A", "PHYSICS 20B", "PHYSICS 20D", "PHYSICS 20E"]
+    node = next(s["requirement"] for s in program("applied-physics-b-s")["sections"] if s["name"].startswith("H."))
+    check("applied physics: section H takes PHYSICS 20A-20E, in the eight lower-division units",
+          set(p20) <= set(codes_in(node)) and "PHYSICS 20" not in codes_in(node) and
+          any(set(p20) <= set(l["codes"]) and l.get("most") == 8 for l in node.get("limits") or []))
+    # Social Ecology: "A maximum of one PSY 196 course [and one CRM/LAW C196] may be counted toward the major."
+    node = next(s["requirement"] for s in program("social-ecology-b-a")["sections"] if s["name"].startswith("B."))
+    check("social ecology: list B takes PSY 196 and CRM/LAW C196", {"PSY 196", "CRM/LAW C196"} <= set(codes_in(node)))
+
+    # Civic and Community Engagement minor: part D's list ends with the Leadership and
+    # Public Policy theme, which the Poverty track and other students choose from too.
+    stem = "civic-and-community-engagement-minor"
+    leadership = {"UPPP 109", "MGMT 129", "SOC SCI 181A", "UNI STU 110", "UNI STU 85C", "INTL ST 152A"}
+    for label in ("Poverty track electives", "Other students"):
+        node = labelled(stem, "B-D. Track and electives", label)
+        check("civic engagement: %s take the Leadership and Public Policy theme" % label,
+              node is not None and leadership <= set(codes_in(node)) and "CRM/LAW C127" in codes_in(node))
+    node = labelled(stem, "B-D. Track and electives", "Poverty track electives")
+    check("civic engagement: the Poverty track still chooses four", node is not None and node["count"] == 4)
+
+    # Rules that count courses, over series rows ("CHEM 1A - CHEM 1B - CHEM 1C"): each
+    # course is one of the count, not the whole series.
+    def singly(node, codes):
+        return node is not None and all(any(i.get("code") == c for i in node["items"]) for c in codes)
+    node = labelled("chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science",
+                    "Concentration in Theoretical and Computational Chemistry and Quantum Science", "Further courses")
+    check("theoretical chemistry: PHYSICS 111A-112B count one by one",
+          singly(node, ["PHYSICS 111A", "PHYSICS 111B", "PHYSICS 112A", "PHYSICS 112B"]))
+    node = labelled("language-science-b-a", "Additional Miscellaneous", "D. Select four")
+    check("language science: CHINESE 100A-C, JAPANSE 100A-B and MUSIC 158A-C count one by one",
+          singly(node, ["CHINESE 100A", "CHINESE 100C", "JAPANSE 100B", "MUSIC 158A", "MUSIC 158C"]) and node["count"] == 4)
+    stem = "physics-b-s-concentration-in-physics-education"
+    node = next(i for s in program(stem)["sections"] if s["name"] == "Physics Education: Requirements"
+                for i in s["requirement"]["items"] if i.get("type") == "choose")
+    check("physics education: four general science courses, CHEM 1A-1C and PHYSICS 20A-20B one by one",
+          singly(node, ["CHEM 1A", "CHEM 1B", "CHEM 1C", "PHYSICS 20A", "PHYSICS 20B", "BIO SCI 93"]) and node["count"] == 4)
+    stem = "physics-b-s-concentration-in-computational-physics"
+    node = next(i for s in program(stem)["sections"] if s["name"] == "Computational Physics: upper-division electives"
+                for i in s["requirement"]["items"] if i.get("count") == 3)
+    check("computational physics: three upper-division courses, MATH 105A, 105B and 107 one by one",
+          singly(node, ["MATH 105A", "MATH 105B", "MATH 107", "COMPSCI 166"]))
+
+    # Chicano/Latino Studies C: "one comparative ethnic studies course selected from African
+    # American Studies, Asian American Studies, or CHC/LAT 183" sets no level.
+    node = next(s["requirement"] for s in program("chicano-latino-studies-b-a")["sections"] if s["name"].startswith("C."))
+    check("chicano/latino studies: lower-division AFAM and ASIANAM count for C",
+          {"AFAM 40A", "ASIANAM 50", "AFAM 111A", "CHC/LAT 183"} <= set(codes_in(node)) and node["count"] == 1)
+
+    # Psychology E: "seven additional four-unit COGS lecture courses": no COGS 112L laboratories.
+    node = next(s["requirement"] for s in program("psychology-b-s")["sections"] if s["name"].startswith("E."))
+    check("psychology: no laboratories among the lecture electives",
+          not any(c.startswith("COGS 112L") for c in codes_in(node)) and {"COGS 112A", "COGS 199"} <= set(codes_in(node)))
+
+    # "BIO SCI D103-D190, E106-E190, M114-M190, N110-N190" are lettered courses only.
+    unlettered = {"BIO SCI 105", "BIO SCI 108", "BIO SCI M112", "BIO SCI 190"}
+    node = labelled("human-biology-b-s", "Major Requirements for the B.S. in Human Biology", "C. Upper-Division Biology Electives")
+    check("human biology: the elective ranges are lettered courses only",
+          node is not None and not unlettered & set(codes_in(node)) and
+          {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N190", "PHRMSCI 177"} <= set(codes_in(node)))
+    node = labelled("physiology-and-exercise-science-b-s", "B. Upper-Division Electives", "Select one 4-unit course")
+    check("physiology and exercise science: the elective ranges are lettered courses only, without N120A-C",
+          node is not None and not unlettered & set(codes_in(node)) and "BIO SCI N120A" not in codes_in(node) and
+          {"BIO SCI D103", "BIO SCI E106", "BIO SCI M114", "BIO SCI N110"} <= set(codes_in(node)))
+
+    # Environmental and Earth System Science: the Geosciences Education concentration (a
+    # teaching credential, not planned) is shown in words, as an optional section.
+    section = next((s for s in program("environmental-and-earth-system-science-b-s")["sections"]
+                    if "Geosciences Education" in s["name"]), None)
+    check("earth system science: the Geosciences Education concentration is shown, optional and uncounted",
+          section is not None and section.get("optional") and section["requirement"]["type"] == "text" and
+          "EDUC 158" in section["requirement"]["text"])
+
+    # Chemistry ACS certification C and D: "One course or the lecture/lab pair": CHEM 133,
+    # 150 or 177 alone is enough, and with its laboratory it is still one choice.
+    node = labelled("chemistry-b-s-american-chemical-society-certification", "American Chemical Society Certification", "B, C and D")
+    pairs = [i for i in (node or {}).get("items", []) if i.get("type") != "course"]
+    check("chemistry ACS: each lecture/lab pair is one 'one of', not both required",
+          node is not None and sorted(codes_in(p) for p in pairs) == [["CHEM 133", "CHEM 133L"], ["CHEM 150", "CHEM 150L"], ["CHEM 177", "CHEM 177L"]]
+          and all(p["type"] == "choose" and p["count"] == 1 for p in pairs))
+
+    # Public Health Sciences B: "Three additional upper-division courses with at least two
+    # courses chosen from the Public Health Sciences topic area."
+    stem, section = "public-health-sciences-b-s", "B. Upper-Division Requirements"
+    topic, third = labelled(stem, section, "Public Health Sciences topic area"), labelled(stem, section, "One more upper-division course")
+    check("public health sciences: two from the topic area and one more upper-division course",
+          topic is not None and topic["count"] == 2 and third is not None and third["count"] == 1 and third.get("open")
+          and set(codes_in(topic)) <= set(codes_in(third)))
+
+    # Art History, Americas: "Art History 140" is ART HIS 140A and 140B in the catalogue.
+    node = labelled("art-history-b-a", "Departmental Requirements for the Major", "Americas")
+    check("art history: the Americas region takes ART HIS 140A and 140B",
+          node is not None and {"ART HIS 140A", "ART HIS 140B", "ART HIS 163"} <= set(codes_in(node)) and "ART HIS 140" not in codes_in(node))
+
+    # Classics, Greek Focus: "six upper-division courses in GREEK 100-104, GREEK 120": GREEK 120
+    # isn't in the catalogue, but a student who has it can count it.
+    node = labelled("classics-b-a-emphasis-in-greek-and-latin-language-and-literature", "A. Greek Focus or Latin Focus", "Greek Focus")
+    units = next((i for i in (node or {}).get("items", []) if i.get("type") == "units"), None)
+    check("classics: GREEK 120 counts in the Greek Focus, as a course not in the catalogue",
+          units is not None and {"type": "course", "code": "GREEK 120", "status": "inactive"} in units["items"])
+
+    # Rules in words that students didn't see.
+    def notes_of(stem):
+        return " ".join(n.get("notes") or "" for s in program(stem)["sections"] for n in nodes_of(s["requirement"]))
+    check("biology/education: the U.S. Constitution course or exam is shown",
+          "POL SCI 21A satisfies this requirement" in notes_of("biology-education-b-s"))
+    check("chicano/latino studies: the study abroad in Mexico option is shown",
+          "study abroad program in Mexico" in notes_of("chicano-latino-studies-b-a"))
+    check("global health minor: the capstone symposium is shown",
+          "presented at a symposium" in notes_of("global-health-minor"))
+
+    # Asian Studies minor B: "Three quarters of course work in one Asian language ... beyond the
+    # first-year level": no single course (JAPANSE 104A, KOREAN 104A, CHINESE 115) is enough.
+    node = labelled("asian-studies-minor", "Requirements for the Interdisciplinary Minor in Asian Studies", "B. Three quarters")
+    options = (node or {}).get("items", [])
+    check("asian studies: each language option is three quarters",
+          len(options) == 4 and all(o.get("type") == "choose" and o.get("count") == 3 for o in options))
+    check("asian studies: JAPANSE 104A, KOREAN 104A and CHINESE 115 are quarters of a language, not whole options",
+          all(o.get("type") != "course" for o in options) and
+          {"JAPANSE 104A", "KOREAN 104A", "CHINESE 115", "CHINESE 2C", "CHINESE 103A"} <= set(codes_in(node)))
+
+    # Chemistry Education: EDUC 143AW-143BW and EDUC 148 "in lieu of three electives", and the
+    # remaining two in "any combination" of lectures and laboratories.
+    stem = "chemistry-b-s-concentration-in-chemistry-education"
+    top = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Elective Requirements")
+    cal_teach = next((o for o in top.get("items", []) if (o.get("label") or "").startswith("With the Cal Teach")), None)
+    two = labelled(stem, "Elective Requirements", "Two more electives")
+    check("chemistry education: five electives, or the Cal Teach courses and any two",
+          top["type"] == "choose" and top["count"] == 1 and cal_teach is not None and
+          {"EDUC 143AW", "EDUC 143BW", "EDUC 148"} <= set(codes_in(cal_teach)) and
+          two is not None and two["count"] == 2 and {"CHEM 125", "CHEM 153", "BIO SCI M114L"} <= set(codes_in(two)))
+
+    # Public Health minor: "Seven upper-division courses in Public Health with at least one
+    # course from four of the five areas": the other three may be any upper-division PUBHLTH course.
+    node = labelled("public-health-minor", "Requirements for the Minor", "Three more upper-division Public Health courses")
+    check("public health minor: the three more courses take PUBHLTH 100 and 190-199 too",
+          node is not None and {"PUBHLTH 100", "PUBHLTH 101", "PUBHLTH 189", "PUBHLTH 190", "PUBHLTH 199"} <= set(codes_in(node)))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "uci", "raw_courses.json"), encoding="utf-8") as f:
         uci_parser = build_prereqs.make_parser(json.load(f)["courses"])
     test_readings(uci_parser)
     test_labels(uci_parser)
+    test_programs()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

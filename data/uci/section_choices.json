@@ -248,6 +248,13 @@
      },
      "why": "The page says: select two four-unit courses from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding N120A-C), PHRMSCI 170A/170B/171/173/174 or CHEM 177; the earlier fix made each letter range a pick-one group, so a student could not take two D courses (written as one flat list of courses)."
     }
+   ],
+   "edits": [
+    {
+     "section": "D. Science Teaching Courses",
+     "note": "For the teaching credential you must also complete a college-level course or pass an examination on the U.S. Constitution. POL SCI 21A satisfies this requirement.",
+     "why": "Requirements for the Teaching Credential: 'Complete a college-level course or pass an examination on the U.S. Constitution. POL SCI 21A satisfies this requirement.' An exam can replace the course, so it is a note."
+    }
    ]
   },
   "chemistry-b-s-american-chemical-society-certification": {
@@ -282,7 +289,7 @@
         "type": "choose",
         "count": 3,
         "label": "B, C and D. Three courses",
-        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180, H180A, H180B or H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, or 177 with 177L). D: one more from either list. The catalog also accepts graduate courses, CHEM 201-205 and four-unit CHEM courses numbered 210-269, which this list leaves out.",
+        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180, H180A, H180B or H180C). C: one course or a lecture and lab pair (CHEM 125, 127, 133, 133L, 138, 141, 150, 150L, 177 or 177L; CHEM 133 with 133L, 150 with 150L or 177 with 177L counts as one). D: one more from either list. The catalog also accepts graduate courses, CHEM 201-205 and four-unit CHEM courses numbered 210-269, which this list leaves out.",
         "items": [
          {
           "type": "course",
@@ -321,7 +328,8 @@
           "code": "CHEM 127"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -342,7 +350,8 @@
           "code": "CHEM 141"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -355,7 +364,8 @@
           ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -416,33 +426,309 @@
        }
       ]
      },
-     "why": "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each."
+     "why": "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each. 'C. One course or the lecture/lab pair selected from' and 'D. One course or the lecture/lab pair selected from list B or C': CHEM 133, 150 or 177 alone (or its laboratory alone) is enough, and a lecture with its laboratory counts as one choice, so each pair is a 'one of'."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
     }
    ]
   },
   "chemistry-b-s-concentration-in-chemical-biology": {
    "shared": [
     "Concentration in Chemical Biology"
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
    ]
   },
   "chemistry-b-s-specialization-in-environmental-chemistry": {
    "shared": [
     "Specialization in Environmental Chemistry"
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
    ]
   },
   "chemistry-b-s-specialization-in-medicinal-chemistry": {
    "shared": [
     "Specialization in Medicinal Chemistry"
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
    ]
   },
   "chemistry-b-s-specialization-in-nuclear-and-radiochemistry": {
    "shared": [
     "Specialization in Nuclear and Radiochemistry"
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
    ]
   },
   "chemistry-b-s-specialization-in-synthetic-chemistry": {
    "shared": [
     "Specialization in Synthetic Chemistry"
+   ],
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
    ]
   },
   "chemistry-b-s-concentration-in-theoretical-and-computational-chemistry-and-quantum-science": {
@@ -483,9 +769,30 @@
       "EECS 12",
       "EECS 20",
       "EECS 22",
-      "EECS 22L"
+      "EECS 22L",
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
      ],
-     "why": "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives."
+     "why": "The page says 'Select at least nine courses from the following or the Chemistry major electives': one each from B, C, D plus six more from those lists or the major electives. The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts. List B names PHYSICS 111A, 111B, 112A and 112B one by one, and the nine are courses, so each counts by itself here (the major's elective list writes them as pairs).",
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "drop": [
+      "PHYSICS 111A",
+      "PHYSICS 111B",
+      "PHYSICS 112A",
+      "PHYSICS 112B"
+     ]
     }
    ]
   },
@@ -527,6 +834,30 @@
       ]
      },
      "why": "The page says: select four additional elective courses, three of which must be upper-division, selected from CHC/LAT courses."
+    }
+   ],
+   "edits": [
+    {
+     "section": "C. Comparative ethnic studies",
+     "add": [
+      {
+       "type": "any",
+       "subject": "AFAM",
+       "level": "lower"
+      },
+      {
+       "type": "any",
+       "subject": "ASIANAM",
+       "level": "lower"
+      }
+     ],
+     "why": "'C. Complete one comparative ethnic studies course selected from African American Studies, Asian American Studies, or CHC/LAT 183', with the footnote 'Course must focus on the study of African American or Asian American communities in the United States.' The page sets no level, so lower-division AFAM and ASIANAM courses count too."
+    },
+    {
+     "section": "E. Additional electives",
+     "label": "Additional electives",
+     "note": "You may get credit for one of the three upper-division electives through a study abroad program in Mexico. Ask the Department office.",
+     "why": "The page's footnote on E: 'Students may obtain credit for one of these three upper-division courses through participation in a study abroad program in Mexico. Students must consult with the Department office for additional information regarding this option.'"
     }
    ]
   },
@@ -646,7 +977,8 @@
             "subject": "GREEK",
             "from": 100,
             "to": 104
-           }
+           },
+           "GREEK 120"
           ],
           "notes": "Six upper-division courses in GREEK 100-104, 120 (topics courses may repeat). GREEK 120 is not in the current catalogue. Six courses, 24 units: the catalogue has only GREEK 100, 103 and 104, each repeatable as topics vary; the planner counts a repeated course once, so this list can't be shown complete."
          },
@@ -707,7 +1039,7 @@
        }
       ]
      },
-     "why": "The page says six upper-division courses in GREEK 100-104, 120; GREEK 120 is not in the catalogue, so only the existing GREEK 100-104 courses can be listed. Written as 24 units (six courses), not a count the planner would cut to the three courses that exist."
+     "why": "The page says six upper-division courses in GREEK 100-104, 120; GREEK 120 is not in the catalogue, so it is listed as a course not in the current catalogue, beside GREEK 100-104, for a student who has it. Written as 24 units (six courses), not a count the planner would cut to the three courses that exist."
     }
    ]
   },
@@ -2030,6 +2362,14 @@
      },
      "why": "The page says PHRMSCI 100-196 excluding PHRMSCI courses required for the general major or the Medicinal Pharmacology specialization, and BIO SCI D103-N170 with five exclusions."
     }
+   ],
+   "edits": [
+    {
+     "section": "E. Upper-Division Electives",
+     "label": "Upper-division electives",
+     "note": "PHRMSCI H199 counts here only when you also take at least 12 units of PHRMSCI 199, BIO SCI 199, CHEM 180 or another approved research course. The plan doesn't check this.",
+     "why": "The page's footnote on PHRMSCI H199: 'To count as an upper division elective, PHRMSCI H199 must be taken in addition to at least 12 units of PHRMSCI 199 or BIO SCI 199 or CHEM 180 or other approved research course.' No node can hold that condition, so students see it as a note."
+    }
    ]
   },
   "pharmaceutical-sciences-b-s-medicinal-pharmacology-specialization": {
@@ -2694,6 +3034,14 @@
      },
      "why": "The page says PHRMSCI 100-196 excluding PHRMSCI courses required for the general major or the Medicinal Pharmacology specialization, and BIO SCI D103-N170 with five exclusions."
     }
+   ],
+   "edits": [
+    {
+     "section": "E. Upper-Division Electives",
+     "label": "Upper-division electives",
+     "note": "PHRMSCI H199 counts here only when you also take at least 12 units of PHRMSCI 199, BIO SCI 199, CHEM 180 or another approved research course. The plan doesn't check this.",
+     "why": "The page's footnote on PHRMSCI H199: 'To count as an upper division elective, PHRMSCI H199 must be taken in addition to at least 12 units of PHRMSCI 199 or BIO SCI 199 or CHEM 180 or other approved research course.' No node can hold that condition, so students see it as a note."
+    }
    ]
   },
   "physics-b-s-concentration-in-computational-physics": {
@@ -2707,46 +3055,31 @@
        {
         "type": "choose",
         "count": 3,
-        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. Students in the computational track can use one of these courses to satisfy the major requirement.",
+        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. MATH 105LA, 105LB and 107L are 1-unit laboratories taken with MATH 105A, 105B and 107; the page doesn't say whether a laboratory alone counts as one of the three.",
         "items": [
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 105A"
-           },
-           {
-            "type": "course",
-            "code": "MATH 105B"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105A"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 105LA"
-           },
-           {
-            "type": "course",
-            "code": "MATH 105LB"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105B"
          },
          {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "MATH 107"
-           },
-           {
-            "type": "course",
-            "code": "MATH 107L"
-           }
-          ]
+          "type": "course",
+          "code": "MATH 105LA"
+         },
+         {
+          "type": "course",
+          "code": "MATH 105LB"
+         },
+         {
+          "type": "course",
+          "code": "MATH 107"
+         },
+         {
+          "type": "course",
+          "code": "MATH 107L"
          },
          {
           "type": "course",
@@ -2834,7 +3167,38 @@
        }
       ]
      },
-     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division."
+     "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division. 'Complete at least three courses from the following': each course of the MATH 105A-105B, 105LA-105LB and 107-107L rows counts as one course."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Departmental Requirements",
+     "drop": [
+      "PHYSICS 53"
+     ],
+     "why": "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
+    },
+    {
+     "section": "Departmental Requirements",
+     "new": "Programming course",
+     "position": 9,
+     "add": [
+      "I&C SCI 31",
+      "I&C SCI 32",
+      "I&C SCI H32",
+      "I&C SCI 33",
+      "EECS 10",
+      "EECS 12",
+      "EECS 20",
+      "EECS 22",
+      "ENGRCEE 20",
+      "ENGRCEE 21",
+      "MATH 9",
+      "MATH 10",
+      "PHYSICS 53"
+     ],
+     "note": "PHYSICS 53, or another programming course from the concentration's list. The page: 'Students in the computational track can use one of these courses to satisfy the major requirement.'",
+     "why": "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
     }
    ]
   },
@@ -3507,6 +3871,20 @@
       }
      ],
      "why": "The page says: no more than one of the courses may be numbered 190-199."
+    },
+    {
+     "section": "E. Upper-Division Electives",
+     "drop": [
+      "COGS 112LA",
+      "COGS 112LB",
+      "COGS 112LC",
+      "COGS 112LE",
+      "COGS 112LM",
+      "COGS 112LN",
+      "COGS 112LP",
+      "COGS 112LR"
+     ],
+     "why": "'Select seven additional four-unit COGS lecture courses numbered 100-199': the COGS 112L laboratories (0 or 2 units, each the required laboratory section of a COGS 112 lecture) are no lecture courses. COGS 198 and 199 stay, as the page allows one course numbered 190-199."
     }
    ]
   },
@@ -3864,6 +4242,20 @@
       ]
      },
      "why": "'Two quarters of ART HIS 198' or 'one quarter of ART HIS 196 and ART HIS 198': the first option is two courses."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Departmental Requirements for the Major",
+     "label": "Americas",
+     "drop": [
+      "ART HIS 140"
+     ],
+     "add": [
+      "ART HIS 140A",
+      "ART HIS 140B"
+     ],
+     "why": "'Americas: Art History 140, 156, 163-167': the catalogue has no ART HIS 140, only ART HIS 140A and 140B (which the page lists, and which the Europe region already takes as 'Art History 100, 103-140')."
     }
    ]
   },
@@ -4394,6 +4786,35 @@
      },
      "why": "'Complete six units of lower-division laboratory using any combination of the following courses': the series were shown as if each had to be finished."
     }
+   ],
+   "edits": [
+    {
+     "section": "H. Electives (32 units)",
+     "drop": [
+      "PHYSICS 20"
+     ],
+     "add": [
+      "PHYSICS 20A",
+      "PHYSICS 20B",
+      "PHYSICS 20D",
+      "PHYSICS 20E"
+     ],
+     "limits": [
+      {
+       "most": 8,
+       "codes": [
+        "PHYSICS 20A",
+        "PHYSICS 20B",
+        "PHYSICS 20D",
+        "PHYSICS 20E",
+        "PHYSICS 61B",
+        "PHYSICS H90"
+       ],
+       "units": true
+      }
+     ],
+     "why": "'Up to eight units may be lower-division electives in physics such as PHYSICS 20, PHYSICS 61B, or PHYSICS H90': the catalogue has no PHYSICS 20, only PHYSICS 20A, 20B, 20D and 20E, so those count, within the eight units (as in the Biomedical Physics concentration)."
+    }
    ]
   },
   "applied-physics-b-s-concentration-in-engineering-physics": {
@@ -4635,6 +5056,1025 @@
       }
      ],
      "why": "'Select seven courses from the following list. Up to three courses may also be taken from section B and C': extra courses of those sections did not count."
+    }
+   ]
+  },
+  "chemistry-b-s": {
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
+   ]
+  },
+  "chemistry-b-s-concentration-in-chemistry-education": {
+   "edits": [
+    {
+     "section": "Elective Requirements",
+     "label": "Laboratories",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    },
+    {
+     "section": "Elective Requirements",
+     "label": "One more elective",
+     "add": [
+      "CHEM H180A",
+      "CHEM H180B",
+      "CHEM H180C"
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "CHEM 180",
+        "CHEM H180A",
+        "CHEM H180B",
+        "CHEM H180C"
+       ]
+      }
+     ],
+     "note": "CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts toward the electives, once in all.",
+     "why": "The page's footnote on CHEM 180 in the laboratory list: 'CHEM 180 and CHEM H180 can be counted toward this requirement no more than once.' So honors research (CHEM H180A, H180B or H180C) counts as one laboratory elective, and only one of CHEM 180 and H180 counts."
+    }
+   ],
+   "replace": [
+    {
+     "section": "Elective Requirements",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "notes": "Five electives: at least two lectures and two laboratories, and at least three offered by the Chemistry Department, including one lecture and one laboratory. Or, for Cal Teach students, EDUC 143AW, 143BW and 148 in place of three electives, and any two from the lecture and laboratory lists. A course applied to the Core Requirement cannot be used here. Graduate-level CHEM 201-205 and any four-unit CHEM course numbered 210-269 are listed on the page but left out here. Courses must be taken for a letter grade.",
+      "items": [
+       {
+        "type": "all",
+        "label": "Five electives",
+        "items": [
+         {
+          "type": "choose",
+          "items": [
+           "BIO SCI 98",
+           "BIO SCI 99",
+           "BIO SCI M114",
+           "BIO SCI M116",
+           "BIO SCI M123",
+           "CBE 110",
+           "CBE 130",
+           "CBE 145",
+           "CBE 161",
+           "CBE 181",
+           "CBE 183",
+           "CHEM 100",
+           "CHEM 125",
+           "CHEM 127",
+           "CHEM 128",
+           "CHEM 133",
+           "CHEM 138",
+           "CHEM 141",
+           "CHEM 145A",
+           "CHEM 145B",
+           "CHEM 150",
+           "CHEM 177",
+           "EARTHSS 142",
+           "EARTHSS 144",
+           "ENGRCEE 162",
+           "ENGRMAE 114",
+           "ENGRMAE 164",
+           "MSE 141",
+           "MSE 164",
+           "PHRMSCI 170A",
+           "PHRMSCI 170B",
+           "PHRMSCI 171",
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 111A",
+             "PHYSICS 111B"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 112A",
+             "PHYSICS 112B"
+            ]
+           },
+           "PUBHLTH 171"
+          ],
+          "count": 2,
+          "label": "Lectures"
+         },
+         {
+          "type": "choose",
+          "items": [
+           "BIO SCI M114L",
+           "BIO SCI M116L",
+           "BIO SCI M118L",
+           "CBE 140A",
+           "CBE 140B",
+           "CHEM 128L",
+           "CHEM 133L",
+           "CHEM 150L",
+           "CHEM 153",
+           "CHEM 156",
+           "CHEM 160",
+           "CHEM 177L",
+           "CHEM 180",
+           "CHEM 197",
+           {
+            "type": "choose",
+            "items": [
+             "EARTHSS 114",
+             "EARTHSS 115"
+            ],
+            "count": 1
+           }
+          ],
+          "count": 2,
+          "label": "Laboratories"
+         },
+         {
+          "type": "choose",
+          "items": [
+           "BIO SCI 98",
+           "BIO SCI 99",
+           "BIO SCI M114",
+           "BIO SCI M116",
+           "BIO SCI M123",
+           "CBE 110",
+           "CBE 130",
+           "CBE 145",
+           "CBE 161",
+           "CBE 181",
+           "CBE 183",
+           "CHEM 100",
+           "CHEM 125",
+           "CHEM 127",
+           "CHEM 128",
+           "CHEM 133",
+           "CHEM 138",
+           "CHEM 141",
+           "CHEM 145A",
+           "CHEM 145B",
+           "CHEM 150",
+           "CHEM 177",
+           "EARTHSS 142",
+           "EARTHSS 144",
+           "ENGRCEE 162",
+           "ENGRMAE 114",
+           "ENGRMAE 164",
+           "MSE 141",
+           "MSE 164",
+           "PHRMSCI 170A",
+           "PHRMSCI 170B",
+           "PHRMSCI 171",
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 111A",
+             "PHYSICS 111B"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 112A",
+             "PHYSICS 112B"
+            ]
+           },
+           "PUBHLTH 171",
+           "BIO SCI M114L",
+           "BIO SCI M116L",
+           "BIO SCI M118L",
+           "CBE 140A",
+           "CBE 140B",
+           "CHEM 128L",
+           "CHEM 133L",
+           "CHEM 150L",
+           "CHEM 153",
+           "CHEM 156",
+           "CHEM 160",
+           "CHEM 177L",
+           "CHEM 180",
+           "CHEM 197",
+           "EARTHSS 114",
+           "EARTHSS 115"
+          ],
+          "count": 1,
+          "label": "One more elective from either list"
+         }
+        ]
+       },
+       {
+        "type": "all",
+        "label": "With the Cal Teach courses EDUC 143AW, 143BW and 148 in place of three electives",
+        "notes": "For students in the Cal Teach credential program: EDUC 143AW, EDUC 143BW and EDUC 148 are accepted in lieu of three electives.",
+        "items": [
+         "EDUC 143AW",
+         "EDUC 143BW",
+         "EDUC 148",
+         {
+          "type": "choose",
+          "items": [
+           "BIO SCI 98",
+           "BIO SCI 99",
+           "BIO SCI M114",
+           "BIO SCI M116",
+           "BIO SCI M123",
+           "CBE 110",
+           "CBE 130",
+           "CBE 145",
+           "CBE 161",
+           "CBE 181",
+           "CBE 183",
+           "CHEM 100",
+           "CHEM 125",
+           "CHEM 127",
+           "CHEM 128",
+           "CHEM 133",
+           "CHEM 138",
+           "CHEM 141",
+           "CHEM 145A",
+           "CHEM 145B",
+           "CHEM 150",
+           "CHEM 177",
+           "EARTHSS 142",
+           "EARTHSS 144",
+           "ENGRCEE 162",
+           "ENGRMAE 114",
+           "ENGRMAE 164",
+           "MSE 141",
+           "MSE 164",
+           "PHRMSCI 170A",
+           "PHRMSCI 170B",
+           "PHRMSCI 171",
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 111A",
+             "PHYSICS 111B"
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             "PHYSICS 112A",
+             "PHYSICS 112B"
+            ]
+           },
+           "PUBHLTH 171",
+           "BIO SCI M114L",
+           "BIO SCI M116L",
+           "BIO SCI M118L",
+           "CBE 140A",
+           "CBE 140B",
+           "CHEM 128L",
+           "CHEM 133L",
+           "CHEM 150L",
+           "CHEM 153",
+           "CHEM 156",
+           "CHEM 160",
+           "CHEM 177L",
+           "CHEM 180",
+           "CHEM 197",
+           "EARTHSS 114",
+           "EARTHSS 115",
+           "CHEM H180A",
+           "CHEM H180B",
+           "CHEM H180C"
+          ],
+          "count": 2,
+          "label": "Two more electives, lectures or laboratories",
+          "limits": [
+           {
+            "most": 1,
+            "codes": [
+             "CHEM 180",
+             "CHEM H180A",
+             "CHEM H180B",
+             "CHEM H180C"
+            ]
+           }
+          ],
+          "notes": "Any two from the lecture and laboratory lists, in any combination. CHEM 180 or one quarter of honors research (CHEM H180A, H180B or H180C) counts once."
+         }
+        ]
+       }
+      ]
+     },
+     "why": "'Successful completion of EDUC 143AW - EDUC 143BW and EDUC 148 will be accepted in lieu of three electives ... To complete the remaining electives, students may choose any combination from the approved list of lectures or laboratories, e.g. two laboratories, or two lectures, or one laboratory and one lecture.' So the electives are five as in the major, or those three EDUC courses and any two from the lists."
+    }
+   ]
+  },
+  "social-ecology-b-a": {
+   "edits": [
+    {
+     "section": "B. Seven additional courses",
+     "add": [
+      "PSY 196",
+      "CRM/LAW C196"
+     ],
+     "note": "One PSY 196 and one CRM/LAW C196 may count.",
+     "why": "The page: 'A maximum of one PSY 196 course may be counted toward the major. A maximum of one CRM/LAW C196 course may be counted toward the major.' So one of each counts among the seven additional courses, beside the courses numbered 100-193."
+    }
+   ]
+  },
+  "civic-and-community-engagement-minor": {
+   "replace": [
+    {
+     "section": "B-D. Track and electives",
+     "label": "Poverty track",
+     "why": "Part D: 'For students in the Poverty track, select four of the following. ... For all other students, select five elective courses ... from the following:' and the list that follows has six themes, the last 'Leadership and Public Policy'. The Poverty track and other students' lists lacked that theme.",
+     "node": {
+      "type": "all",
+      "label": "Poverty track",
+      "items": [
+       "UPPP 115",
+       {
+        "type": "choose",
+        "count": 4,
+        "label": "Poverty track electives",
+        "items": [
+         "BIO SCI E150",
+         "BIO SCI E189",
+         {
+          "type": "all",
+          "items": [
+           "BIO SCI 191A",
+           "BIO SCI 191B"
+          ]
+         },
+         {
+          "type": "all",
+          "items": [
+           "EARTHSS 190A",
+           "EARTHSS 190B"
+          ]
+         },
+         "ECON 145E",
+         "UPPP 142",
+         {
+          "type": "all",
+          "items": [
+           "SOCECOL 186A",
+           "SOCECOL 186B"
+          ]
+         },
+         "SOCECOL 186CW",
+         "ANTHRO 20A",
+         "EDUC 104E",
+         "EDUC 124",
+         "EDUC 128",
+         "EDUC 132",
+         "EDUC 150",
+         "EDUC 160",
+         {
+          "type": "choose",
+          "items": [
+           "ANTHRO 128B",
+           "CHC/LAT 176"
+          ],
+          "count": 1
+         },
+         "IN4MATX 171",
+         {
+          "type": "choose",
+          "items": [
+           "INTL ST 122",
+           "PUBHLTH 168",
+           "SOCECOL E127"
+          ],
+          "count": 1
+         },
+         "NUR SCI 171",
+         "PHILOS 131C",
+         {
+          "type": "choose",
+          "items": [
+           "UPPP 112",
+           "PUBHLTH 125"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "UPPP 170",
+           "PUBHLTH 122"
+          ],
+          "count": 1
+         },
+         "PUBHLTH 147",
+         "PUBHLTH 173",
+         "PUBHLTH 60",
+         "GEN&SEX 110D",
+         "PUBHLTH 90",
+         {
+          "type": "choose",
+          "items": [
+           "AFAM 138",
+           "HISTORY 150"
+          ],
+          "count": 1
+         },
+         "ART HIS 140A",
+         "ART HIS 140B",
+         "ART HIS 163",
+         "ART HIS 164A",
+         "ART HIS 164B",
+         "ASIANAM 137",
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 132B",
+           "HISTORY 151B"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 134",
+           "SPANISH 110C"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 135",
+           "HISTORY 151C"
+          ],
+          "count": 1
+         },
+         "COM LIT 100A",
+         "COM LIT 105",
+         "COM LIT 107",
+         "COM LIT 140",
+         "DANCE 110",
+         "DRAMA 103",
+         "DRAMA 122",
+         "ENGLISH 105",
+         "HISTORY 142A",
+         "HISTORY 148B",
+         "HISTORY 152",
+         "MUSIC 148",
+         "REL STD 120",
+         "REL STD 130",
+         {
+          "type": "choose",
+          "items": [
+           "ANTHRO 125X",
+           "CHC/LAT 161"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "ANTHRO 136D",
+           "POL SCI 154G"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 163",
+           "POL SCI 126C"
+          ],
+          "count": 1
+         },
+         "GLBLCLT 191",
+         "POL SCI 121G",
+         "POL SCI 172A",
+         "SOCIOL 177",
+         "ANTHRO 30A",
+         "AFAM 115",
+         "AFAM 128",
+         "ANTHRO 121D",
+         "ASIANAM 138",
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 148",
+           "SOCIOL 167A"
+          ],
+          "count": 1
+         },
+         "COM LIT 130",
+         "CRM/LAW C120",
+         "FLM&MDA 130",
+         "PHILOS 131A",
+         "UPPP 102",
+         "UPPP 113",
+         "GEN&SEX 110A",
+         "GEN&SEX 110B",
+         "GEN&SEX 100D",
+         "UPPP 115",
+         "CRM/LAW C110",
+         "CRM/LAW C114",
+         "CRM/LAW C127",
+         {
+          "type": "choose",
+          "items": [
+           "ASIANAM 132",
+           "CHC/LAT 147"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "ASIANAM 144",
+           "POL SCI 124A"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "CHC/LAT 152A",
+           "CRM/LAW C116"
+          ],
+          "count": 1
+         },
+         "INTL ST 152A",
+         "UPPP 109",
+         "UPPP 110",
+         {
+          "type": "choose",
+          "items": [
+           "UPPP 129",
+           "POL SCI 121G",
+           "PUBHLTH 132",
+           "SOC SCI 152C"
+          ],
+          "count": 1
+         },
+         {
+          "type": "choose",
+          "items": [
+           "UPPP 133",
+           "CRM/LAW C128"
+          ],
+          "count": 1
+         },
+         "UPPP 145",
+         "UPPP 166",
+         "UPPP 167",
+         "PSY 189S",
+         "PUBHLTH 120",
+         "PUBHLTH 170",
+         "SOC SCI 181A",
+         "SOC SCI 184A",
+         "SOC SCI 184B",
+         "CRM/LAW C113",
+         "MGMT 129",
+         "NUR SCI 176",
+         "UNI STU 85A",
+         "UNI STU 85B",
+         "UNI STU 85C",
+         "UNI STU 110"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "edits": [
+    {
+     "section": "B-D. Track and electives",
+     "label": "Other students",
+     "add": [
+      {
+       "type": "choose",
+       "items": [
+        "ASIANAM 132",
+        "CHC/LAT 147"
+       ],
+       "count": 1
+      },
+      {
+       "type": "choose",
+       "items": [
+        "ASIANAM 144",
+        "POL SCI 124A"
+       ],
+       "count": 1
+      },
+      {
+       "type": "choose",
+       "items": [
+        "CHC/LAT 152A",
+        "CRM/LAW C116"
+       ],
+       "count": 1
+      },
+      "INTL ST 152A",
+      "UPPP 109",
+      "UPPP 110",
+      {
+       "type": "choose",
+       "items": [
+        "UPPP 129",
+        "POL SCI 121G",
+        "PUBHLTH 132",
+        "SOC SCI 152C"
+       ],
+       "count": 1
+      },
+      {
+       "type": "choose",
+       "items": [
+        "UPPP 133",
+        "CRM/LAW C128"
+       ],
+       "count": 1
+      },
+      "UPPP 145",
+      "UPPP 166",
+      "UPPP 167",
+      "PSY 189S",
+      "PUBHLTH 120",
+      "PUBHLTH 170",
+      "SOC SCI 181A",
+      "SOC SCI 184A",
+      "SOC SCI 184B",
+      "CRM/LAW C113",
+      "MGMT 129",
+      "NUR SCI 176",
+      "UNI STU 85A",
+      "UNI STU 85B",
+      "UNI STU 85C",
+      "UNI STU 110"
+     ],
+     "why": "Part D: 'For students in the Poverty track, select four of the following. ... For all other students, select five elective courses ... from the following:' and the list that follows has six themes, the last 'Leadership and Public Policy'. The Poverty track and other students' lists lacked that theme."
+    }
+   ]
+  },
+  "language-science-b-a": {
+   "edits": [
+    {
+     "section": "Additional Miscellaneous",
+     "label": "D. Select four",
+     "drop": [
+      "CHINESE 100A",
+      "CHINESE 100B",
+      "CHINESE 100C",
+      "JAPANSE 100A",
+      "JAPANSE 100B",
+      "MUSIC 158A",
+      "MUSIC 158B",
+      "MUSIC 158C"
+     ],
+     "add": [
+      "CHINESE 100A",
+      "CHINESE 100B",
+      "CHINESE 100C",
+      "JAPANSE 100A",
+      "JAPANSE 100B",
+      "MUSIC 158A",
+      "MUSIC 158B",
+      "MUSIC 158C"
+     ],
+     "why": "'D. Select four additional courses ... or courses from the following': the list prints CHINESE 100A-100C, JAPANSE 100A-100B and MUSIC 158A-158C as series rows, but the rule counts courses, so each course of them is one of the four."
+    }
+   ]
+  },
+  "physics-b-s-concentration-in-physics-education": {
+   "edits": [
+    {
+     "section": "Physics Education: Requirements",
+     "item": 4,
+     "drop": [
+      "CHEM 1A",
+      "CHEM 1B",
+      "CHEM 1C",
+      "PHYSICS 20A",
+      "PHYSICS 20B"
+     ],
+     "add": [
+      "CHEM 1A",
+      "CHEM 1B",
+      "CHEM 1C",
+      "PHYSICS 20A",
+      "PHYSICS 20B"
+     ],
+     "why": "'An Education course, four general science courses, a research methods course, ...' and 'Select four courses from the following': CHEM 1A-1C and PHYSICS 20A-20B are printed as series rows, but each is a general science course of its own."
+    }
+   ]
+  },
+  "human-biology-b-s": {
+   "replace": [
+    {
+     "section": "Major Requirements for the B.S. in Human Biology",
+     "label": "C. Upper-Division Biology Electives",
+     "node": {
+      "type": "choose",
+      "count": 2,
+      "label": "C. Upper-Division Biology Electives",
+      "notes": "Select two upper-division, four-unit courses. Psychology/Biological Sciences double majors may also use PSYCH 112A-PSYCH 112C.",
+      "items": [
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 103,
+        "to": 190,
+        "prefix": "D"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 106,
+        "to": 190,
+        "prefix": "E"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 114,
+        "to": 190,
+        "prefix": "M"
+       },
+       {
+        "type": "range",
+        "subject": "BIO SCI",
+        "from": 110,
+        "to": 190,
+        "prefix": "N"
+       },
+       "PHRMSCI 170A",
+       "PHRMSCI 170B",
+       "PHRMSCI 171",
+       "PHRMSCI 173",
+       "PHRMSCI 174",
+       "PHRMSCI 177"
+      ]
+     },
+     "why": "'Select two upper-division, four-unit courses from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190' and six PHRMSCI courses: the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+    }
+   ]
+  },
+  "physiology-and-exercise-science-b-s": {
+   "replace": [
+    {
+     "section": "B. Upper-Division Electives",
+     "node": {
+      "type": "all",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Select three",
+        "items": [
+         "BIO SCI D170",
+         "BIO SCI E136",
+         "BIO SCI E138",
+         "BIO SCI E139",
+         "BIO SCI E152",
+         "BIO SCI E147",
+         "BIO SCI E155",
+         "BIO SCI E187",
+         "BIO SCI N110"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 1,
+        "label": "Select one 4-unit course",
+        "items": [
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 103,
+          "to": 190,
+          "prefix": "D"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 106,
+          "to": 190,
+          "prefix": "E"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 114,
+          "to": 190,
+          "prefix": "M"
+         },
+         {
+          "type": "range",
+          "subject": "BIO SCI",
+          "from": 110,
+          "to": 190,
+          "prefix": "N",
+          "except": [
+           "BIO SCI N120A",
+           "BIO SCI N120B",
+           "BIO SCI N120C"
+          ]
+         }
+        ],
+        "notes": "One 4-unit course from BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)."
+       }
+      ]
+     },
+     "why": "'Select one 4-unit course from the following: BIO SCI D103-D190, E106-E190, M114-M190, N110-N190 (excluding BIO SCI N120A-N120C)': the ranges are of lettered courses only (as in Neurobiology), so BIO SCI 105, 108, M112 and 190 don't count."
+    }
+   ]
+  },
+  "environmental-and-earth-system-science-b-s": {
+   "replace": [
+    {
+     "section": "Optional Concentration in Geosciences Education with Secondary Teaching Certification",
+     "new": true,
+     "node": {
+      "type": "text",
+      "optional": true,
+      "text": "This optional concentration lets you earn a California Preliminary Single Subject Teaching Credential with the B.S. In addition to the major, complete: CHEM 193 or PHYSICS 193; EARTHSS 7 or EARTHSS 140 (EARTHSS 140 may also count in section C); EDUC 55, EDUC 109, EDUC 143AW, EDUC 143BW, EDUC 148 and EDUC 158 (two quarters); LPS 60; PHY SCI 5 and PHY SCI 105; PHYSICS 20A or PHYSICS 20B. The plan doesn't count these courses. Ask the Cal Teach Resource and Advising Center or the Physical Sciences Student Affairs Office."
+     },
+     "why": "The page has a 'Concentration in Geosciences Education with Secondary Teaching Certification' with its own course list. Teaching credentials are left out of the planned programs (TRANSLATE.md), so the concentration and its courses are shown in words."
+    }
+   ],
+   "optional": [
+    "Optional Concentration in Geosciences Education with Secondary Teaching Certification"
+   ]
+  },
+  "public-health-sciences-b-s": {
+   "edits": [
+    {
+     "section": "B. Upper-Division Requirements",
+     "label": "Public Health Sciences topic area",
+     "count": 2,
+     "why": "'Three additional upper-division courses with at least two courses chosen from the Public Health Sciences topic area': two come from the topic area, and the third may be another upper-division course."
+    },
+    {
+     "section": "B. Upper-Division Requirements",
+     "new": "One more upper-division course",
+     "add_from": [
+      "Public Health Sciences topic area"
+     ],
+     "open": true,
+     "note": "The third of the three additional upper-division courses may come from the Public Health Sciences topic area or be another upper-division course.",
+     "why": "'Three additional upper-division courses with at least two courses chosen from the Public Health Sciences topic area': two come from the topic area, and the third may be another upper-division course."
+    }
+   ]
+  },
+  "global-health-minor": {
+   "edits": [
+    {
+     "section": "Requirements for the Minor",
+     "item": 3,
+     "note": "The results from the capstone project will be presented at a symposium at the end of the graduating year.",
+     "why": "D. Capstone Project: 'The results from the capstone project will be presented at a symposium at the end of the graduating year.' No node can count it, so it is a note on PUBHLTH 198."
+    }
+   ]
+  },
+  "asian-studies-minor": {
+   "replace": [
+    {
+     "section": "Requirements for the Interdisciplinary Minor in Asian Studies",
+     "label": "B. Three quarters",
+     "node": {
+      "type": "choose",
+      "count": 1,
+      "label": "B. Three quarters of course work in one Asian language beyond the first-year level",
+      "notes": "Any three quarters of one language beyond the first year: second-, third- or fourth-year language, classical Chinese or Japanese (CHINESE 100A-100B or JAPANSE 100A-100B, plus a third quarter of that language), or literature taught in the original language (CHINESE 115, which may be taken again as topics vary). A student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A and CHINESE 103B. Other sequences in Asian languages as available, and graduate seminars, are not listed here.",
+      "items": [
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Chinese",
+        "items": [
+         "CHINESE 2A",
+         "CHINESE 2B",
+         "CHINESE 2C",
+         "CHINESE 103A",
+         "CHINESE 103B",
+         "CHINESE 103C",
+         "CHINESE 100A",
+         "CHINESE 100B",
+         "CHINESE 115"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Japanese",
+        "items": [
+         "JAPANSE 2A",
+         "JAPANSE 2B",
+         "JAPANSE 2C",
+         "JAPANSE 103A",
+         "JAPANSE 103B",
+         "JAPANSE 103C",
+         "JAPANSE 104A",
+         "JAPANSE 100A",
+         "JAPANSE 100B"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Korean",
+        "items": [
+         "KOREAN 2A",
+         "KOREAN 2B",
+         "KOREAN 2C",
+         "KOREAN 103A",
+         "KOREAN 103B",
+         "KOREAN 103C",
+         "KOREAN 104A"
+        ]
+       },
+       {
+        "type": "choose",
+        "count": 3,
+        "label": "Chinese literature: CHINESE 115 three times, on different topics",
+        "items": [
+         "CHINESE 115"
+        ]
+       }
+      ]
+     },
+     "why": "'B. Three quarters of course work in one Asian language of specialization beyond the first-year level', and the page's example 'a student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A - CHINESE 103B': three quarters of one language, not one series or one course. JAPANSE 104A, KOREAN 104A or CHINESE 115 alone was a whole option; CHINESE 115 may be taken unlimited times as topics vary."
+    }
+   ]
+  },
+  "public-health-minor": {
+   "edits": [
+    {
+     "section": "Requirements for the Minor",
+     "label": "Three more upper-division Public Health courses",
+     "add": [
+      "PUBHLTH 100",
+      {
+       "type": "range",
+       "subject": "PUBHLTH",
+       "from": 190,
+       "to": 199
+      }
+     ],
+     "why": "'B. Seven upper-division courses in Public Health with at least one course from four of the five areas': the five areas run to PUBHLTH 189, but the other three courses may be any upper-division Public Health course, so PUBHLTH 100 (Special Topics) and PUBHLTH 190-199 count there too."
     }
    ]
   }

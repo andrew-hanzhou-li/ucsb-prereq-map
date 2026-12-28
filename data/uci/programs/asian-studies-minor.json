@@ -29,10 +29,12 @@
       "type": "choose",
       "count": 1,
       "label": "B. Three quarters of course work in one Asian language beyond the first-year level",
-      "notes": "Second-, third- or fourth-year language, classical Chinese or Japanese, or literature courses taught in the original language. Other sequences in Asian languages as available. Placement examinations apply; a student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A - CHINESE 103B.",
+      "notes": "Any three quarters of one language beyond the first year: second-, third- or fourth-year language, classical Chinese or Japanese (CHINESE 100A-100B or JAPANSE 100A-100B, plus a third quarter of that language), or literature taught in the original language (CHINESE 115, which may be taken again as topics vary). A student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A and CHINESE 103B. Other sequences in Asian languages as available, and graduate seminars, are not listed here.",
       "items": [
        {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "Chinese",
         "items": [
          {
           "type": "course",
@@ -48,12 +50,7 @@
           "type": "course",
           "code": "CHINESE 2C",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "CHINESE 103A",
@@ -68,11 +65,28 @@
           "type": "course",
           "code": "CHINESE 103C",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHINESE 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHINESE 100B",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "CHINESE 115",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "Japanese",
         "items": [
          {
           "type": "course",
@@ -88,12 +102,7 @@
           "type": "course",
           "code": "JAPANSE 2C",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "JAPANSE 103A",
@@ -108,16 +117,28 @@
           "type": "course",
           "code": "JAPANSE 103C",
           "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "JAPANSE 104A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "JAPANSE 100A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "JAPANSE 100B",
+          "status": "active"
          }
         ]
        },
        {
-        "type": "course",
-        "code": "JAPANSE 104A",
-        "status": "active"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 3,
+        "label": "Korean",
         "items": [
          {
           "type": "course",
@@ -133,12 +154,7 @@
           "type": "course",
           "code": "KOREAN 2C",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "all",
-        "items": [
+         },
          {
           "type": "course",
           "code": "KOREAN 103A",
@@ -153,50 +169,25 @@
           "type": "course",
           "code": "KOREAN 103C",
           "status": "active"
-         }
-        ]
-       },
-       {
-        "type": "course",
-        "code": "KOREAN 104A",
-        "status": "active"
-       },
-       {
-        "type": "all",
-        "notes": "Classical Chinese; plus a third quarter of Chinese language study",
-        "items": [
-         {
-          "type": "course",
-          "code": "CHINESE 100A",
-          "status": "active"
          },
          {
           "type": "course",
-          "code": "CHINESE 100B",
+          "code": "KOREAN 104A",
           "status": "active"
          }
         ]
        },
        {
-        "type": "all",
-        "notes": "Classical Japanese; plus a third quarter of Japanese language study",
+        "type": "choose",
+        "count": 3,
+        "label": "Chinese literature: CHINESE 115 three times, on different topics",
         "items": [
          {
           "type": "course",
-          "code": "JAPANSE 100A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "JAPANSE 100B",
+          "code": "CHINESE 115",
           "status": "active"
          }
         ]
-       },
-       {
-        "type": "course",
-        "code": "CHINESE 115",
-        "status": "active"
        }
       ]
      },
@@ -277,6 +268,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "'B. Three quarters of course work in one Asian language of specialization beyond the first-year level', and the page's example 'a student who places out of CHINESE 2B would take CHINESE 2C, CHINESE 103A - CHINESE 103B': three quarters of one language, not one series or one course. JAPANSE 104A, KOREAN 104A or CHINESE 115 alone was a whole option; CHINESE 115 may be taken unlimited times as topics vary."
  ],
  "courses": [
   {
