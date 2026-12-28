@@ -367,14 +367,14 @@ def site_graph(stem):
 
 
 def test_bisp_lab_or_elective_counted():
-    """The BISP lab-or-elective rule (BIOL-ug) is counted now: in the six
-    majors whose lab takes BISP 196, 197 or 199, only one of them earns
-    credit (data/ucsd/no_double_credit.json)."""
+    """The BISP lab-or-elective sentence (BIOL-ug) only limits how a later
+    BISP course is used; the lists' own "at most one BISP" limit counts it.
+    So no rule takes the credit of BISP 197 after BISP 196 (review/code-3.md
+    M2), and the sentence stays in the electives' notes."""
     for stem in BIOLOGY_BS:
         rules = site_graph(stem).get("one_credit", [])
-        check("one BISP 196/197/199 in %s" % stem, {"codes": ["BISP 196", "BISP 197", "BISP 199"]} in rules)
-    check("no BISP lab rule outside those majors",
-          not any("BISP 196" in r["codes"] for r in site_graph("biology-bs-bioinformatics").get("one_credit", [])))
+        check("no one-credit rule for BISP 196/197/199 in %s" % stem,
+              not any("BISP 196" in r["codes"] for r in rules))
 
 
 def test_shm_capstone_elective_counted():
