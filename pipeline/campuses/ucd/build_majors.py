@@ -760,6 +760,43 @@ def with_page_replacements(node, replaced):
     return node
 
 
+TOPIC_ONLY = re.compile(r"topics? only|^topic:|^when (?:course covers|topic is)", re.I)
+
+
+def topic_conditions(parts):
+    """The page's words on which offerings of a course count, in its row's
+    title: "ECN 190 Topics in Economics (selected topics only)", "MUS 198
+    (Topic: Mariachi Ensemble only)": {code: the words}."""
+    found = {}
+    for part in parts:
+        if part[0] != "row" or part[1]["kind"] not in ("course", "or"):
+            continue
+        row = part[1]
+        for words in re.findall(r"\(([^()]*)\)", (row.get("title") or "") + " " + row["text"]):
+            words = words.strip().rstrip(".")
+            if not TOPIC_ONLY.search(words):
+                continue
+            for subjects, number in re.findall(r"\b([A-Z]{2,4}(?:/[A-Z]{2,4})*) (\d{3}[A-Z]*)\b", row["text"]):
+                for subject in subjects.split("/"):
+                    found[subject + " " + number] = words[0].upper() + words[1:]
+    return found
+
+
+def with_topic_notes(node, conditions):
+    """A list offering such a course says so in its notes ("ECN 190: selected
+    topics only."): the site counts any offering."""
+    for item in node.get("items") or []:
+        with_topic_notes(item, conditions)
+    if node.get("type") not in ("choose", "units"):
+        return node
+    for item in node["items"]:
+        words = conditions.get(item.get("code"))
+        sentence = "%s: %s." % (item.get("code"), words)
+        if words and sentence.lower() not in (node.get("notes") or "").lower():
+            node["notes"] = ((node.get("notes") or "") + " " + sentence).strip()
+    return node
+
+
 def one_course(code):
     """A name for the course a code is: the same for an old code and the one
     that took its place, and for the codes of one row ("GEL/ESP/EPS 150A")."""
@@ -879,9 +916,10 @@ def main():
         with_section_choices(result, choices.get(file_stem), catalog)
         with_units_by_hand(result, choices.get(file_stem))
         replaced = page_replacements(result["narrative"], catalog)
+        conditions = topic_conditions(parts)
         kept = []
         for section in result["sections"]:
-            requirement = with_page_replacements(section["requirement"], replaced)
+            requirement = with_topic_notes(with_page_replacements(section["requirement"], replaced), conditions)
             if "items" in requirement and not requirement["items"]:
                 # (A section left with only notes: they go to the program's notes.)
                 if requirement.get("notes"):

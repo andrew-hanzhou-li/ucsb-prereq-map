@@ -468,6 +468,26 @@ def test_lists_can_be_filled():
           len(abt) == 1 and "only 14 units" in abt[0].get("notes", ""), abt)
 
 
+def test_topic_conditions():
+    """A row's words on which offerings count, "ECN 190 Topics in Economics
+    (selected topics only)", reach the student as a note on the list."""
+    majors = davis_majors()
+    parts = [("row", {"kind": "course", "text": "ECN 190", "title": "Topics in Economics (selected topics only)", "units": ""}),
+             ("row", {"kind": "course", "text": "MUS 198", "title": "Directed Group Study (Topic: Mariachi Ensemble only)", "units": ""}),
+             ("row", {"kind": "course", "text": "UWP 001", "title": "Introduction to Academic Literacies (recommended)", "units": ""})]
+    found = majors.topic_conditions(parts)
+    check("topics: the row's words are read (and only topic words)",
+          found == {"ECN 190": "Selected topics only", "MUS 198": "Topic: Mariachi Ensemble only"}, found)
+
+    def notes_with(stem, code):
+        return [n.get("notes") or "" for n in in_program(stem, code)]
+
+    check("topics: Economics says ECN 190 counts for selected topics only",
+          notes_with("economics-ab", "ECN 190") and all("ECN 190: Selected topics only." in n for n in notes_with("economics-ab", "ECN 190")))
+    check("topics: Latin American & Hemispheric Studies says MUS 198 is Mariachi Ensemble only",
+          any("MUS 198: Topic: Mariachi Ensemble only." in n for n in notes_with("latin-american-hemispheric-studies-minor", "MUS 198")))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -483,5 +503,6 @@ if __name__ == "__main__":
     test_bulleted_lists()
     test_page_replacements()
     test_lists_can_be_filled()
+    test_topic_conditions()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
