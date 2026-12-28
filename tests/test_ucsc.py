@@ -349,13 +349,16 @@ def test_catalog_corrections():
           bool(exit_part) and not shares(exit_part[0]) and "MUSC 120" in codes_in(exit_part[0]) and "MUSC 105A" in codes_in(exit_part[0]))
     # Computer Science B.A.: "CSE 195 can count toward ... upper-division electives ... or completing
     # the DC requirement, but not both": the DC section doesn't share, the senior thesis still does.
-    program = built_program("computer-science-b-a")
-    parts = {s["name"]: s["requirement"] for s in program["sections"]}
-    dc, exit_part = parts.get("Disciplinary Communication (DC) Requirement"), parts.get("Comprehensive Requirement")
-    electives = [n for n in lists_with(program, "Electives", "CSE 195") if n.get("count") == 3]
-    check("Computer Science B.A.: CSE 195 is a DC course or an elective, not both",
-          bool(dc and electives) and "CSE 195" in codes_in(dc) and not shares(dc))
-    check("... and may still be the senior thesis", bool(exit_part) and shares(exit_part) and "CSE 195" in codes_in(exit_part))
+    # (The B.S. page: "Course CSE 195 may be used either as an elective, or to satisfy the DC
+    # requirement, but not for both.")
+    for stem in ("computer-science-b-a", "computer-science-b-s"):
+        program = built_program(stem)
+        parts = {s["name"]: s["requirement"] for s in program["sections"]}
+        dc, exit_part = parts.get("Disciplinary Communication (DC) Requirement"), parts.get("Comprehensive Requirement")
+        electives = lists_with(program, "Electives", "CSE 195")
+        check("%s: CSE 195 is a DC course or an elective, not both" % stem,
+              bool(dc and electives) and "CSE 195" in codes_in(dc) and not shares(dc))
+        check("%s: ... and may still be the senior thesis" % stem, bool(exit_part) and shares(exit_part) and "CSE 195" in codes_in(exit_part))
 
 
 if __name__ == "__main__":
