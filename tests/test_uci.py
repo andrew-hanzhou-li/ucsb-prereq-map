@@ -259,6 +259,14 @@ def test_programs():
         node = labelled(stem, section, label)
         check("%s: each elective has 4 units or more" % stem, node is not None and node.get("each_units") == 4)
 
+    # Environmental and Earth System Science C: "Any 4-unit upper-division EARTHSS courses ...
+    # EARTHSS 199 or one quarter of EARTHSS H199A -B-C may count only once".
+    node = labelled("environmental-and-earth-system-science-b-s", "Major Requirements", "C. Select three additional electives")
+    research = ["EARTHSS 199", "EARTHSS H199A", "EARTHSS H199B", "EARTHSS H199C"]
+    check("earth system science: research counts once in C, and no 1- or 2-unit EARTHSS course counts",
+          node is not None and {"most": 1, "codes": research} in node.get("limits", []) and
+          not {"EARTHSS 190A", "EARTHSS 190B", "EARTHSS 192"} & set(codes_in(node)) and "EARTHSS 190CW" in codes_in(node))
+
     # Environmental and Earth System Science: the Geosciences Education concentration (a
     # teaching credential, not planned) is shown in words, as an optional section.
     section = next((s for s in program("environmental-and-earth-system-science-b-s")["sections"]
