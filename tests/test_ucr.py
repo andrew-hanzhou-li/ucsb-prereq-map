@@ -218,6 +218,32 @@ def test_either_or_in_unit_lists():
           "only together with BCH 110B" in ensc["notes"], ensc.get("limits"))
 
 
+def test_units_are_not_course_numbers():
+    """The course reader took a course number for units: "ECON 060
+    Engineering ECON 060 Engineering Economics 4" (the code printed twice)
+    gave 60 units, and lines of a program's list ("PSYC 112 Neural Mechanisms
+    of Animal Behavior" over "PSYC 117 ...") became entries of 117 units."""
+    spec = importlib.util.spec_from_file_location("ucr_extract", os.path.join("pipeline", "campuses", "ucr", "extract.py"))
+    extract = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extract)
+    lines = ["ECON 060 Engineering ECON", "060 Engineering Economics 4 Lecture, 3", "hours; discussion, 1 hour."]
+    got = extract.head_of(lines, 0)
+    check("Riverside reader: a code printed twice is not units", got == ("ECON 060", "", "Engineering Economics", "4"), got)
+    lines = ["PSYC 112 Neural Mechanisms of Animal", "Behavior", "PSYC 117 Cognitive Neuroscience of", "Memory and Conciousness"]
+    got = extract.head_of(lines, 0)
+    check("Riverside reader: a line of a list of courses is no entry", got is None, got)
+    with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
+        courses = {c["code"]: c for c in json.load(f)["courses"]}
+    got = [(code, courses[code]["title"], courses[code]["units"]) for code in ("ECON 060", "PSYC 112", "ENGL 025")]
+    check("Riverside ECON 060, PSYC 112 and ENGL 025 have their titles and units",
+          got == [("ECON 060", "Engineering Economics", "4"), ("PSYC 112", "Neural Mechanisms of Animal Behavior", "4"),
+                  ("ENGL 025", "Modern and Contemporary Lgbtqi Arts and Media", "5")], got)
+    # (No Riverside course has units equal to its own number, or of three
+    # digits; the largest is GRK 010, "Classical Greek: An Intensive Course", 14.)
+    wrong = [c for c, info in courses.items() if any(len(u) > 2 or u == info["number"] for u in re.findall(r"\d+", info["units"]))]
+    check("Riverside: no course's units are a course number", not wrong, wrong)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -228,5 +254,6 @@ if __name__ == "__main__":
     test_programs_without_subject()
     test_math_005c_fills_two_rows()
     test_either_or_in_unit_lists()
+    test_units_are_not_course_numbers()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

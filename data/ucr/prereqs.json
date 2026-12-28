@@ -43374,7 +43374,7 @@
   },
   {
    "code": "ENGL 025",
-   "prereq_text": "",
+   "prereq_text": "none",
    "requires": null,
    "source": "parser",
    "ambiguous": false,
@@ -92297,8 +92297,29 @@
   },
   {
    "code": "PSYC 112",
-   "prereq_text": "",
-   "requires": null,
+   "prereq_text": "CBNS 106 with a grade of “C-” or better or PSYC 110 with a grade of “C-” or better or consent of instructor",
+   "requires": {
+    "type": "or",
+    "items": [
+     {
+      "type": "course",
+      "code": "CBNS 106",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "course",
+      "code": "PSYC 110",
+      "concurrent": false,
+      "min_grade": "C-"
+     },
+     {
+      "type": "condition",
+      "kind": "consent",
+      "text": "consent of instructor"
+     }
+    ]
+   },
    "source": "parser",
    "ambiguous": false,
    "unparsed": []
