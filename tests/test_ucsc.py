@@ -291,6 +291,13 @@ def test_catalog_corrections():
     # (BIOE 151A-D also count toward the natural sciences course that the ENVS list needs.)
     found = lists_with(built_program("environmental-studies-economics-combined-major-b-a"), "Electives", "BIOE 151A")
     check("BIOE 151A is a natural sciences course", any(l.get("least") == 1 and "BIOE 151A" in l["codes"] for l in found[-1].get("limits") or []))
+    # "NRS/BIOL 188, California Ecology and Conservation course, ... will satisfy 1/2 DC credit":
+    # half a course can't be counted, and today's BIOL 188 is another course, so the words are shown.
+    for stem in ("ecology-and-evolution-b-s", "marine-biology-b-s", "plant-sciences-b-s", "biology-b-a"):
+        dc = [s["requirement"] for s in built_program(stem)["sections"] if s["name"] == "Disciplinary Communication (DC) Requirement"]
+        notes = dc[0].get("notes") or "" if dc else ""
+        check("%s: the DC notes tell of the half DC credit" % stem, "California Ecology and Conservation" in notes and "1/2 DC credit" in notes, notes[-200:])
+        check("%s: BIOL 188 is no DC course" % stem, bool(dc) and "BIOL 188" not in codes_in(dc[0]))
 
 
 if __name__ == "__main__":
