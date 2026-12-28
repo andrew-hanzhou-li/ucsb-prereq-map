@@ -169,11 +169,22 @@ def test_excluded_courses():
           not [c for c in have if c.startswith("CHMENG")] and "MECENG 104" in have)
 
 
+
+def test_upper_division_only():
+    # "Any BIOENG 100-level course" in Bioengineering's upper-division technical
+    # topics: no lower-division BIOENG course (ucb/bioengineering-bs/3).
+    have = courses(labelled("bioengineering-bs", "Technical Topics")[0])
+    check("Bioengineering: lower-division BIOENG courses aren't upper-division technical topics",
+          not [c for c in have if c.startswith("BIOENG ") and int("".join(filter(str.isdigit, c))) < 100] and "BIOENG 101" in have,
+          [c for c in have if c.startswith("BIOENG")][:8])
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
     test_exclusions_stay_out()
     test_excluded_courses()
+    test_upper_division_only()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
