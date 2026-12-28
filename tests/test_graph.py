@@ -434,6 +434,8 @@ CORRECTED_RULES = [
     ("psychological-brain-sciences-bs", "kZfnMTAk", "units 16 (most 12 units, most 8 units)"),
     ("actuarial-science-bs", "sq263rXN", "units 8"),
     ("actuarial-science-bs", "hNCaHO5F", "units 4"),
+    # "Two courses ..., including at least two laboratory courses".
+    ("physiology-bs", "BsJniSOK", "choose 2 (least 2)"),
     ("communication-ba", "ChtyZ6ug", "units 40 (most 8 units, most 16 units, most 12 units, most 8 units)"),
     ("electrical-engineering-bs", "GttsdMau", "units 36 (most 4 units, most 1)"),
     ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
