@@ -679,6 +679,33 @@ def test_without_doubles():
     kept = rows.without_doubles(choose(1, "A 1", "A 1", label="Geology"))
     check("doubles: a labeled choice keeps its label", kept.get("label") == "Geology" and codes(kept) == ["A 1"], kept)
 
+def test_release_notes():
+    """The LAIS minor's LAIS 100 / 100S counts as the list A course and in no
+    area, once; a broken word in ECE 199's prerequisite reads whole."""
+    import json
+
+    def read(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def names(node):
+        found = {node["code"]} if node.get("code") else set()
+        return found.union(*[names(item) for item in node.get("items", [])]) if node.get("items") else found
+
+    minor = read("site/data/ucsb/latin-american-iberian-studies-minor.json")
+    list_a, rest = minor["major"]["sections"][1]["requirement"]["items"]
+    areas = [item for item in rest["items"] if item.get("label", "").startswith("Area ")]
+    both = {"LAIS 100", "LAIS 100S"}
+    check("LAIS minor: 100 and 100S are list A courses", both <= names(list_a), names(list_a))
+    check("LAIS minor: 100 and 100S are in none of the three areas",
+          len(areas) == 3 and not both & set().union(*[names(area) for area in areas]), areas)
+    check("LAIS minor: only one of 100 and 100S counts",
+          any(set(rule["codes"]) == both and "after" not in rule for rule in minor.get("one_credit", [])), minor.get("one_credit"))
+    check("LAIS minor: the note says nothing of the plan over-counting", "the plan also counts" not in rest["notes"], rest["notes"])
+    requires = json.dumps([course["requires"] for course in read("data/prereqs.json")["courses"] if course["code"] == "ECE 199"])
+    check("ECE 199: 'upper-division courses', not 'upper-diviscourse'",
+          "upper-division courses" in requires and "diviscourse" not in requires, requires)
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
@@ -694,5 +721,6 @@ if __name__ == "__main__":
     test_lettered_courses()
     test_same_courses()
     test_without_doubles()
+    test_release_notes()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
