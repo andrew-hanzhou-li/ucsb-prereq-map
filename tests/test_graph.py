@@ -573,6 +573,12 @@ ADDED = [
     # "Any upper division History course with the letter R": the catalog's list stops at 189.
     ("history-ba", "VmGABvol", "HIST 192R"),
     ("history-of-policy-law-and-governance-ba", "MSDw4ixb", "HIST 192R"),
+    # Topics series a note names ("- 171AA-ZZ", "PORT 128AA-ZZ", "MUS A34 through A70AA-ZZ").
+    ("asian-american-studies-minor", "yBCvO2kB", "AS AM 171BB"),
+    ("asian-american-studies-minor", "x9wje3Hj", "AS AM 170"),
+    ("global-studies-ba", "kciAVKUT", "PORT 128"),
+    ("music-studies-ba", "ddOw0CsX", "MUS A 34"),
+    ("music-studies-ba", "ddOw0CsX", "MUS A 70T"),
 ]
 
 # "At least 6 of the following" ensembles, where a list of six means six quarters,
