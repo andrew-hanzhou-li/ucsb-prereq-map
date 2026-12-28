@@ -391,6 +391,17 @@ def test_catalog_corrections():
           bool(dc) and "CSE 195" in codes_in(dc) and not shares(dc) and bool(lists_with(program, "Concentration Courses", "CSE 195")))
     check("... the capstone still shares, and its notes tell of CSE 195 and ECE 118",
           bool(exit_part and capstone) and shares(exit_part) and "CSE 195" in (capstone.get("notes") or "") and "ECE 118" in (capstone.get("notes") or ""))
+    # Global Economics B.A.: "No course may satisfy more than one requirement": ECON 104, the core's
+    # DC course, is also in the fourth elective's ECON 100-189, so the core's DC group doesn't share.
+    program = built_program("global-economics-b-a")
+    groups = {}
+    for part in program["sections"]:
+        if part["name"] == "Upper-Division Courses":
+            labelled_groups(part["requirement"])
+    core_dc = groups.get("Plus one of the following disciplinary communication (DC) courses:")
+    fourth = lists_with(program, "Upper-Division Courses", "CRWN 152")
+    check("Global Economics B.A.: ECON 104 is the DC course or the fourth elective, not both",
+          bool(core_dc and fourth) and "ECON 104" in codes_in(core_dc) and "ECON 104" in codes_in(fourth[-1]) and not shares(core_dc))
 
 
 if __name__ == "__main__":
