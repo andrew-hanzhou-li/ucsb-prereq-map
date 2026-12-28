@@ -282,7 +282,7 @@
         "type": "choose",
         "count": 3,
         "label": "B, C and D. Three courses",
-        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180, H180A, H180B or H180C). C: one course or lecture and lab pair (CHEM 125, 127, 133 with 133L, 138, 141, 150 with 150L, or 177 with 177L). D: one more from either list. The catalog also accepts graduate courses, CHEM 201-205 and four-unit CHEM courses numbered 210-269, which this list leaves out.",
+        "notes": "B: one laboratory course (CHEM 153, 156, 160, 180, H180A, H180B or H180C). C: one course or a lecture and lab pair (CHEM 125, 127, 133, 133L, 138, 141, 150, 150L, 177 or 177L; CHEM 133 with 133L, 150 with 150L or 177 with 177L counts as one). D: one more from either list. The catalog also accepts graduate courses, CHEM 201-205 and four-unit CHEM courses numbered 210-269, which this list leaves out.",
         "items": [
          {
           "type": "course",
@@ -321,7 +321,8 @@
           "code": "CHEM 127"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -342,7 +343,8 @@
           "code": "CHEM 141"
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -355,7 +357,8 @@
           ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 1,
           "items": [
            {
             "type": "course",
@@ -416,7 +419,7 @@
        }
       ]
      },
-     "why": "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each."
+     "why": "'D. One course or the lecture/lab pair selected from list B or C' is one more course. The section shares with the rest of the major, so as three lists the course taken for B or C would fill D too: one list of three, at least one from each. 'C. One course or the lecture/lab pair selected from' and 'D. One course or the lecture/lab pair selected from list B or C': CHEM 133, 150 or 177 alone (or its laboratory alone) is enough, and a lecture with its laboratory counts as one choice, so each pair is a 'one of'."
     }
    ],
    "edits": [

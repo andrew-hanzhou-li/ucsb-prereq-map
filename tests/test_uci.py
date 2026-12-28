@@ -253,6 +253,14 @@ def test_programs():
           section is not None and section.get("optional") and section["requirement"]["type"] == "text" and
           "EDUC 158" in section["requirement"]["text"])
 
+    # Chemistry ACS certification C and D: "One course or the lecture/lab pair": CHEM 133,
+    # 150 or 177 alone is enough, and with its laboratory it is still one choice.
+    node = labelled("chemistry-b-s-american-chemical-society-certification", "American Chemical Society Certification", "B, C and D")
+    pairs = [i for i in (node or {}).get("items", []) if i.get("type") != "course"]
+    check("chemistry ACS: each lecture/lab pair is one 'one of', not both required",
+          node is not None and sorted(codes_in(p) for p in pairs) == [["CHEM 133", "CHEM 133L"], ["CHEM 150", "CHEM 150L"], ["CHEM 177", "CHEM 177L"]]
+          and all(p["type"] == "choose" and p["count"] == 1 for p in pairs))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
