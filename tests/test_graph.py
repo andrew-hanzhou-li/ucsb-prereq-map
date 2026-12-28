@@ -521,6 +521,7 @@ CORRECTED_RULES = [
     ("astronomy-and-planetary-science-minor", "TvcYZzyF", "units 10 (most 5 units)"),
     ("biopsychology-bs", "lF1lsTE1", "choose 6 (most 3)"),
     ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
+    ("biochemistry-bs", "euAfQhUG", "units 5 (most 1)"),
 ]
 
 # Courses a program's notes say don't count.
@@ -595,6 +596,9 @@ ADDED = [
     ("political-science-ba", "q5Eh7buk", "POL S 158"),
     ("political-science-ba", "q5Eh7buk", "POL SW 157"),
     ("portuguese-ba", "TAegytII", "SPAN 149E"),
+    # "From C above, or the following" and "from Area B above or from the additional list".
+    ("biochemistry-bs", "euAfQhUG", "CHEM 141"),
+    ("feminist-studies-ba", "aPb1X3VS", "FEMST 120"),
 ]
 
 # "At least 6 of the following" ensembles, where a list of six means six quarters,
