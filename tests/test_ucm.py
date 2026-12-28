@@ -288,6 +288,20 @@ def test_limits_name_courses_of_their_list():
     check("a limit names only courses of its list", not outside, outside[:10])
 
 
+def test_statics_either_code():
+    """Environmental Engineering: the list names CEE 057, but the page says
+    "ENGR 057 and ENGR 120 are prerequisites for subsequent core courses, and
+    therefore required". Both are Statics and Dynamics (4 units), and the
+    11-unit heading has room for one, so either one meets the rule."""
+    rule = program_rule("environmental-engineering-b-s", "Engineering Fundamentals", "Engineering Fundamentals Requirement")
+    options = [i for i in rule["items"] if i["type"] == "choose"]
+    check("Environmental Engineering takes CEE 057 or ENGR 057",
+          rule["type"] == "all" and len(options) == 1 and options[0]["count"] == 1
+          and sorted(rule_codes(options[0])) == ["CEE 057", "ENGR 057"], rule)
+    check("... and still requires ENGR 120 and ENGR 155",
+          {"ENGR 120", "ENGR 155"} <= {i.get("code") for i in rule["items"]}, rule)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -298,5 +312,6 @@ if __name__ == "__main__":
     test_courses_in_lists()
     test_or_rows_in_units_lists()
     test_limits_name_courses_of_their_list()
+    test_statics_either_code()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

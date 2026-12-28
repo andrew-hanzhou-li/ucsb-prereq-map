@@ -192,11 +192,6 @@
       "items": [
        {
         "type": "course",
-        "code": "CEE 057",
-        "status": "active"
-       },
-       {
-        "type": "course",
         "code": "ENGR 120",
         "status": "active"
        },
@@ -204,6 +199,22 @@
         "type": "course",
         "code": "ENGR 155",
         "status": "active"
+       },
+       {
+        "type": "choose",
+        "items": [
+         {
+          "type": "course",
+          "code": "CEE 057",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "ENGR 057",
+          "status": "active"
+         }
+        ],
+        "count": 1
        }
       ]
      },
@@ -571,7 +582,8 @@
   }
  ],
  "overrides_applied": [
-  "The page says: 'A maximum of 4 Undergraduate Research (ENGR 095 /ENGR 195 ) units may be used as technical elective units.'"
+  "The page says: 'A maximum of 4 Undergraduate Research (ENGR 095 /ENGR 195 ) units may be used as technical elective units.'",
+  "The page says: 'ENGR 057 and ENGR 120 are prerequisites for subsequent core courses, and therefore required'; its list names CEE 057, also Statics and Dynamics."
  ],
  "courses": [
   {
@@ -756,6 +768,11 @@
   },
   {
    "code": "ENGR 045",
+   "status": "active",
+   "section": "Engineering Fundamentals"
+  },
+  {
+   "code": "ENGR 057",
    "status": "active",
    "section": "Engineering Fundamentals"
   },
