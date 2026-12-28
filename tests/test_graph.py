@@ -610,6 +610,8 @@ ADDED = [
     # A course the catalog names only by an internal ID it can't resolve.
     ("theater-ba", "nl0gr3jW", "THTR 135"),
     ("theater-production-and-design-minor", "GRNIbT09", "THTR 135"),
+    # "Or any courses from area B ... not used in that area".
+    ("language-culture-and-society-ba", "xvkTDAHb", "LING 129"),
 ]
 
 # Rules the plan can't check, told in the list's notes (program, rule, words).
