@@ -554,7 +554,7 @@ def test_series_as_courses():
 def test_focus_area_math():
     """Marine & Coastal Science: 'students in Marine Ecology & Organismal
     Biology focus area must take MAT 017A-017C or MAT 021A-021B'; the other
-    focus areas need a full series."""
+    focus areas need a full series. The internship/research words say 3 units."""
     found = program("marine-coastal-science-bs")
     focus = [s for s in found["sections"] if s["name"] == "Focus Area"][0]["requirement"]
     rules = {o["label"]: [i for i in o["items"] if i.get("label", "").startswith("Mathematics for this focus area")] for o in focus["items"]}
@@ -565,6 +565,8 @@ def test_focus_area_math():
     check("focus math: the other focus areas need a full series",
           all(len(r) == 1 and ["MAT 021A", "MAT 021B", "MAT 021C"] in [[c["code"] for c in i["items"]] for i in r[0]["items"]]
               for label, r in rules.items() if label != "Marine Ecology & Organismal Biology") and len(rules) == 3, list(rules))
+    research = [s for s in found["sections"] if s["name"] == "Internship/Research"][0]["requirement"]
+    check("focus math: Internship/Research says 3 units", research.get("text", "").startswith("3 units"), research)
 
 
 if __name__ == "__main__":
