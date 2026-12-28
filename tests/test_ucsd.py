@@ -413,7 +413,7 @@ def test_cogs_107c_or_psyc_108():
     """Linguistics, Speech and Language Sciences: "COGS 107C and PSYC 108 may
     not both be taken for credit toward the major" (LING-ug), across lists."""
     rules = site_graph("linguistics-ba-speech-and-language-sciences").get("one_credit", [])
-    check("linguistics SLS: only one of COGS 107C, PSYC 108", {"codes": ["COGS 107C", "PSYC 108"]} in rules, rules)
+    check("linguistics SLS: only one of COGS 107C, PSYC 108", {"codes": ["COGS 107C", "PSYC 108"], "major_only": True} in rules, rules)
 
 
 def test_ecology_electives_by_lab():

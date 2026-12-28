@@ -512,9 +512,25 @@ Three rules the audit found in many programs at once.
 - **Only one of two courses earns credit.** San Diego: "Students may not receive credit for both CSE 151A and COGS 188". They are two courses, so they aren't joined.
   - All nine campuses have a table. The others say it as "Not open for credit to students who have completed ..." (UCSB, Davis, UCLA), "Credit is awarded for only one of ..." (Riverside), "Cannot also be taken" (Merced), "Overlaps with" (Irvine) or in a field of the course's page (Berkeley, read as `not_after`).
   - "This course and A, B or C" is the course against each of them, not A against B. And a program that asks for two of a rule's courses itself doesn't get the rule (`asked_together`).
-  - The rules are in `data/<campus>/no_double_credit.json`, with the catalog's words: `one_of` (whichever counts first), `not_after` (BILD 10 earns nothing after BILD 1, but both count the other way round) and `partial` (only 2 units after the other one: shown in the course's panel, not counted). `programs` limits a rule to the degrees whose page says it.
+  - The rules are in `data/<campus>/no_double_credit.json`, with the catalog's words: `one_of` (the one taken first; without quarters, whichever counts first), `not_after` (BILD 10 earns nothing after BILD 1, but both count the other way round) and `partial` (only 2 units after the other one: shown in the course's panel, not counted). `programs` limits a rule to the degrees whose page says it.
   - `one_credit()` in `build_graph.py` gives a program the rules it can meet. `withoutCredit()` in `site/student.js` applies them; Auto-fill doesn't plan such a course.
   - A course marked as taken has no quarter, so for `not_after` nobody can say which came first, and both count.
+  - **An exam takes no credit away** (`examOnly()`): with PHYS 2A from AP Physics C, a student who takes Riverside's PHYS 40A gets its credit, and the exam gives way. The campuses' exam charts say so ("may still take BILD 1, 2 and 3 for credit").
+  - A rule in the graph can have two marks. `major_only`: the second course counts for the degree's units, not for the major (UCSB's "major credit for one course", and every rule with `programs`). `outside`: some of its courses are only prerequisites on the map; Auto-fill reads it, the count doesn't.
+- **Auto-fill and credit** (`site/plan-autofill.js`). It plans no course that earns no credit beside the others (all 1,604 programs, 2026-12-28).
+  - `creditClashes()` counts, for each option of a "one of", the courses that earn nothing beside what the plan needs anyway. The option with the fewest wins, also when a required course's own prerequisite would lose its credit (Riverside's Statistics takes MATH 9B, because STAT 155 needs 9C, which earns nothing after 5C).
+  - `withPrerequisites()` plans the prerequisites that the chosen courses ask for, and of a "one of" only one option, honors courses last. Before, it planned every option's courses: 835 units too many in 173 programs.
+  - A prerequisite that would cost a course of the major its credit isn't planned, nor one that earns nothing after a course the student has. The course that asks for it stays flagged.
+- **Courses that took another's place.** Davis's BIS 2A-2B-2C are now BIO 2, 1 and 3 (the biology department's page): `data/ucd/replaced_courses.json`. A requisite that names the old course takes the new one too, and Auto-fill plans the new one (`replaced_by` on the node).
+- **Requisites corrected by hand.** `pipeline/overrides.py` reads a campus's `overrides.json`: the catalog's text it was written for, and the rule. If the text changes, the correction is left out and the build says so. UCSB had this; Riverside has it for nine Business courses ("BUS 106/ECON 134 and BUS 132 or BUS 133").
+- **Known limits of these rules** (from the outside reviews of 2026-12-28):
+  - A list that names one code of a repeatable course counts it once, also after two topics under two codes (Riverside's Media and Cultural Studies minor, Irvine's International Studies "two of INTL ST 183A").
+  - "Concurrently" is read as "after", so two such courses in one quarter both count. In one quarter, or both only marked as taken, two courses of a `one_of` rule also both add their units.
+  - A rule for some programs reaches the other program when two are open together.
+  - `not_after` is left out where the first course isn't on the program's map at all.
+  - A variable-unit course added by hand to an `each_units` list doesn't count until its units are set, and nothing says why. A course from a long list has no units in the graph and is taken for 4.
+  - One cap for the whole major ("no more than 8 units of 195, 198 and 199") is written on each list, so each list allows it once.
+  - "You're close to" and "Compare with" don't know these rules. Davis, Santa Cruz and Merced keep "may be repeated" on pages that aren't saved.
 - **Units for each course.** `each_units: 4` on a list is UCLA's "three electives (minimum 4 units each)". A course with fewer units doesn't count there. One of 1 to 4 units counts when the student sets 4; Auto-fill plans it for 4, and only if the list has nothing else.
 
 ## 8za. Riverside: rules from the catalog check (2026-12-28)
@@ -526,7 +542,7 @@ Rules added while fixing Riverside's audit rows (branch `site/ucr`). Hand fixes 
 - **Two lists with one cap.** A rule over two lists ("for 2.d) and 2.e) combined, not more than two courses may be taken from the same department", the nine Law and Society majors) is one choice of both lists with `least` limits for each list's share and `most` limits per department (edits `remove_item`, then `new`). History is HISA and HISE together.
 - **Courses only in words are counted when the total says so.** Anthropology's "at least 6 courses (24 units)" in a concentration includes two courses in two subdisciplines (four, one in each, for the four field approach). They are a units list of any upper-division ANTH course; the subdiscipline rule stays in the notes.
 
-## 8za. UCLA catalog corrections (2026-12-28, branch `site/ucla`)
+## 8zb. UCLA catalog corrections (2026-12-28, branch `site/ucla`)
 
 The 80 open UCLA rows of the outside audit, each read again with the catalog's words: 42 fixed and 18 shown as notes; the 20 per-course unit rows followed after the `each_units` merge (17 fixed, 3 notes). Also fixed: two rows that a catalog check opened later (Dance's Group 2 is at most 10 units; Geophysics' area groups are only suggestions), and two older points (Latin American Studies' languages, the Conservation Biology minor's field quarter). `tests/test_ucla.py` is new and runs in CI.
 - **New key of `edits`** (`pipeline/convert/edits.py`, every campus): `add_limits`, a list of limits added beside the ones the list already has. `limits` replaces them. Spanish and Portuguese needs both: "at least two in Spanish" and "at most three 197 or 199".
@@ -539,6 +555,10 @@ The 80 open UCLA rows of the outside audit, each read again with the catalog's w
   - "X and Y must be taken together" makes the pair one option of each list that has both (`taken_together()`). A pair is not joined into the lists beside it;
   - a substitution group inside a choice stays optional, so `with_substitutes()` makes the substitute an option of its course. Before, the substitute counted as one more course of the choice (Engineering Geology's three of EPS SCI 1, 51, 61, M71). This applies only to "may be substituted" sentences.
 - **Judgements:** Jewish Studies' "two 197 or 199 courses" includes HEBREW 197 and 199, because its electives take the whole Hebrew subject area. Latin American Studies counts each language sequence by its last course, and an elective slot can stand for another language.
+
+## 8zc. Irvine: the biology school's requirements (2026-12-28)
+
+The ten majors of the School of Biological Sciences say "All students must meet the School Requirements", and that list stands on the school's page, which isn't saved in `data/uci/raw`. So Auto-fill planned none of it and said that every requirement was planned. Each major now has a "School Requirements" section (`data/uci/section_choices.json`), read from the catalogue page on 2026-12-28: core biology, chemistry with its laboratories, mathematics, one of four statistics or mathematics courses, and one of two physics series with its laboratories. Biology/Education leaves out the three courses that its own outline excludes. The page prints honors chemistry as CHEM H2A; our course data still has it as M2A.
 
 ## 9. Earlier campuses: short notes
 

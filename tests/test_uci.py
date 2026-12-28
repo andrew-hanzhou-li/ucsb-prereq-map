@@ -250,7 +250,7 @@ def test_programs():
     with open(os.path.join("site", "data", "uci", stem + ".json"), encoding="utf-8") as f:
         rules = json.load(f).get("one_credit") or []
     check("computational physics: only one of ENGRCEE 20, EECS 10, EECS 12 and I&C SCI 31 counts",
-          {"codes": ["ENGRCEE 20", "EECS 10", "EECS 12", "I&C SCI 31"]} in rules)
+          {"codes": ["ENGRCEE 20", "EECS 10", "EECS 12", "I&C SCI 31"], "major_only": True} in rules)
     # "A total of six elective courses": one programming course, three upper-division, two
     # more; statistics is allowed ("no more than one"), not a list of its own.
     lower = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Computational Physics: lower-division electives")
