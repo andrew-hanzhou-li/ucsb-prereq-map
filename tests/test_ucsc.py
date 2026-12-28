@@ -6,7 +6,8 @@ test_ucsc.py: checks on UC Santa Cruz's prerequisite reader.
 Each case is a real catalog line (or a short made-up one) whose reading went
 wrong once. Needs data/ucsc/raw_courses.json (from extract.py) for Santa
 Cruz's subject codes. One check scores the reader on tests/ucsc_labels.json. The
-last checks are on small courses and labs in lists of electives (whole_courses.py).
+last checks are on small courses and labs in lists of electives (whole_courses.py)
+and on rules of the built programs that an outside audit found missing.
 """
 
 import importlib.util
@@ -242,6 +243,40 @@ def test_not_shared():
     check("... and each one named is on the page", not missing, missing)
 
 
+def built_program(stem):
+    with open(os.path.join("data", "ucsc", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def lists_with(program, section, code):
+    """The lists ("choose" or "units") of a section that offer `code`, alone or in a group."""
+    found = []
+
+    def visit(node):
+        if node.get("type") in ("choose", "units") and code in codes_in(node):
+            found.append(node)
+        for item in node.get("items") or []:
+            visit(item)
+    for part in program["sections"]:
+        if part["name"] == section:
+            visit(part["requirement"])
+    return found
+
+
+def options_of(node):
+    return ["+".join(codes_in(item)) for item in node.get("items") or []]
+
+
+def test_catalog_corrections():
+    """Rules the outside audit found that the files missed (checked against each page)."""
+    # "ENVS 115A and 115L, taken together, are approved as one elective."
+    for stem in ("environmental-sciences-b-s", "earth-sciences-minor"):
+        found = [n for n in lists_with(built_program(stem), "Upper-Division Courses", "ENVS 115A") if n.get("count") == 5]
+        got = options_of(found[0]) if found else []
+        check("%s: ENVS 115A with 115L is one elective" % stem,
+              "ENVS 115A+ENVS 115L" in got and "ENVS 115A" not in got and "ENVS 115L" not in got, got[-3:])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsc", "raw_courses.json"), encoding="utf-8") as f:
@@ -252,5 +287,6 @@ if __name__ == "__main__":
     test_whole_courses()
     test_built_lists()
     test_not_shared()
+    test_catalog_corrections()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
