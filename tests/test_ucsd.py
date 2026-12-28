@@ -435,6 +435,15 @@ def test_se_notes_read_well():
         check("SE notes read well in %s" % stem, "TE SE 199" not in notes and notes.count("restrictive conditions") == 1, notes)
 
 
+def test_biology_lab_notes_say_elective_slot():
+    """The lab notes name the thing the site has, an "elective slot"."""
+    for stem in ["ecology-behavior-and-evolution-bs", "general-biology-bs", "human-biology-bs", "microbiology-bs",
+                 "molecular-and-cell-biology-bs", "neurobiology-bs"]:
+        notes = [n.get("notes") or "" for n in program_nodes(stem)]
+        check("lab notes say elective slot in %s" % stem, any("elective slot" in t for t in notes)
+              and not any("elective place" in t or "keeps no list" in t for t in notes))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -464,5 +473,6 @@ if __name__ == "__main__":
     test_cogs_107c_or_psyc_108()
     test_ecology_electives_by_lab()
     test_se_notes_read_well()
+    test_biology_lab_notes_say_elective_slot()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
