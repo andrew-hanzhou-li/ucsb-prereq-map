@@ -522,6 +522,7 @@ CORRECTED_RULES = [
     ("biopsychology-bs", "lF1lsTE1", "choose 6 (most 3)"),
     ("music-minor", "RNiHTL4c", "units 18 (most 6 units)"),
     ("biochemistry-bs", "euAfQhUG", "units 5 (most 1)"),
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "units 10 (least 1)"),
 ]
 
 # Courses a program's notes say don't count.
@@ -599,6 +600,11 @@ ADDED = [
     # "From C above, or the following" and "from Area B above or from the additional list".
     ("biochemistry-bs", "euAfQhUG", "CHEM 141"),
     ("feminist-studies-ba", "aPb1X3VS", "FEMST 120"),
+    # Electives from other departments that the words name.
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "MATH 104A"),
+    ("earth-science-bs-geophysics-emphasis", "v60p7TDq", "ECE 130A"),
+    ("physics-ba", "v5sqvmOd", "ME 151A"),
+    ("physics-ba", "v5sqvmOd", "GEOG 115A"),
 ]
 
 # "At least 6 of the following" ensembles, where a list of six means six quarters,
