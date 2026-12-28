@@ -108,6 +108,52 @@ function examUsed(code, counted, choices) {
   });
 }
 
+/*
+  "Students may not receive credit for both CSE 151A and COGS 188": they are two
+  courses, but only one of them earns credit, so only one can count. The rules
+  are in the graph's `one_credit` (build_graph.py):
+    { codes: ["CSE 151A", "COGS 188"] }           whichever counts first
+    { codes: ["BILD 10"], after: ["BILD 1"] }     BILD 10 earns nothing after
+                                                  BILD 1; before it, both count
+    { codes: ["ECE 109"], after: [...], units: 1 }     1 unit then: only a note
+    withoutCredit()   the course among `others` that leaves this one without
+                      credit, or null
+    besidePlan()      the same, among everything done or planned
+*/
+function withoutCredit(code, others) {
+  const own = codesOf(code);
+  for (const rule of graph.one_credit || []) {
+    if (rule.units || !rule.codes.some(c => own.includes(c))) continue;
+    // (After a course: whether or not that one counts for this program.)
+    const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other))
+                             : others.find(other => !own.includes(other) && codesOf(other).some(c => rule.codes.includes(c)));
+    if (rival) return rival;
+  }
+  return null;
+}
+
+function besidePlan(code) {
+  if (!(graph.one_credit || []).length) return null;
+  return withoutCredit(code, Object.keys(nodesById).filter(c => inPlanOrDone(c)));
+}
+
+// Is `code` taken after `other`? (Without quarters for both, nobody can say: no.)
+function comesAfter(code, other) {
+  const at = c => plannedAs(c) ? slotIndex(plan.placed[plannedAs(c)]) : -1;
+  return at(code) >= 0 && at(code) > at(other) && (at(other) >= 0 || isDone(other));
+}
+
+// For a course's panel: "Only one of CSE 151A and COGS 188 earns credit."
+function oneCreditNote(code) {
+  const own = codesOf(code);
+  const listed = (codes, word) => codes.length > 1 ? codes.slice(0, -1).join(", ") + word + codes[codes.length - 1] : codes[0];
+  const lines = (graph.one_credit || []).filter(rule => rule.codes.concat(rule.after || []).some(c => own.includes(c))).map(rule =>
+    !rule.after ? "Only one of " + listed(rule.codes, " and ") + " earns credit."
+                : rule.codes[0] + (rule.units ? " earns only " + rule.units + (rule.units === 1 ? " unit" : " units") : " earns no credit") +
+                  " after " + listed(rule.after, " or ") + ".");
+  return lines.length ? '<p class="note">' + escapeHtml(Array.from(new Set(lines)).join(" ")) + "</p>" : "";
+}
+
 function plannedAgain(code, counted) {
   if (!plan.placed[code] || !hasCredit(code) || taken.has(code) || credit.transfer.includes(code) || passedCourse(code)) return false;
   const byExam = [...(counted.somewhere || [])].filter(c => c !== code && !plan.placed[c] && hasCredit(c));

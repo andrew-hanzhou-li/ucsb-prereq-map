@@ -138,7 +138,7 @@ def with_twins_joined(node, catalog):
         flat = []
         for item in node["items"]:
             nested = item.get("type") == "choose" and item.get("count") == 1 and \
-                not any(item.get(k) for k in ("label", "notes", "optional", "limits", "min_units"))
+                not any(item.get(k) for k in ("label", "notes", "optional", "limits", "min_units", "each_units"))
             flat += item["items"] if nested else [item]
         node["items"] = flat
         return node     # (twins in a "one of" are already one choice)
@@ -202,7 +202,7 @@ def without_single_option_choices(node):
     if only.get("type") == "choose" and only.get("count") == 1 and len(only.get("items") or []) >= node["count"]:
         merged = dict(only, **kept)
         merged["count"] = node["count"]
-        for key in ("limits", "min_units"):
+        for key in ("limits", "min_units", "each_units"):
             if node.get(key):
                 merged[key] = node[key]
         return merged

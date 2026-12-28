@@ -29,10 +29,10 @@ import sys
 
 # build_graph.py lives in pipeline/; tell Python to look there for it.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
-from build_graph import (CAMPUS_PATHS, OFFERING_OVERRIDES, POOL_LIMIT, SAME_COURSES, ColumnFinder,
+from build_graph import (CAMPUS_PATHS, OFFERING_OVERRIDES, ONE_CREDIT, POOL_LIMIT, SAME_COURSES, ColumnFinder,
                          add_outside_prerequisites, build_major, with_catalog_zeros,
                          collect_major_courses, describe_rule, is_upper_division, make_edges, offered_for,
-                         real_cycles, sort_key, upper_division_floor)
+                         real_cycles, sort_key, upper_division_floor, one_credit)
 
 passed = 0
 failed = 0
@@ -703,8 +703,11 @@ def test_other_codes():
         {"name": "Core", "requirement": {"type": "all", "items": [req_course("M 1")]}},
         {"name": "Electives", "requirement": {"type": "units", "units": 8, "items": long_list}}]}
     SAME_COURSES.update({"M 1": ["N 1"], "E 5": ["F 5"], "P 1": ["Q 1"], "Q 1": ["P 1"], "Z 9": ["Z 10"]})
-    graph = build_major(major, {}, {})
+    again = {"description": "May be repeated for credit with topic change."}
+    graph = build_major(major, {}, {"M 1": again, "E 5": again, "E 6": again, "P 1": {}})
     SAME_COURSES.clear()
+    check("other codes: which of them can be repeated is known on the map and off it",
+          [n["id"] for n in graph["nodes"] if n.get("repeats")] == ["M 1"] and graph.get("repeats") == ["E 5"], graph.get("repeats"))
     check("other codes: a course on the map has its own", [n.get("same_as") for n in graph["nodes"] if n["id"] == "M 1"] == [["N 1"]])
     check("other codes: those of a long list, and of an 'or' in it, are in the graph's table",
           graph.get("same_as") == {"E 5": ["F 5"], "P 1": ["Q 1"], "Q 1": ["P 1"]}, graph.get("same_as"))
@@ -745,6 +748,24 @@ def test_other_codes_read_by_hand():
                   here and all(set(codes) - {c} <= set(known.get(c) or []) for c in here), [(c, known.get(c)) for c in codes])
         for one, other in apart.get(campus, []):
             check("%s: %s and %s are two courses" % (campus, one, other), other not in (known.get(one) or []) and one not in (known.get(other) or []))
+
+
+def test_one_credit():
+    """Courses of which only one earns credit: a program gets the rules it can meet."""
+    tree = {"type": "all", "items": [req_course(code) for code in ("A 1", "B 1", "C 1", "D 1", "E 1")]}
+    major = {"id": "UCSD-MAJOR-x", "kind": "major", "sections": [{"name": "Core", "requirement": tree}]}
+    ONE_CREDIT.extend([
+        {"codes": ["A 1", "B 1", "Z 1"], "kind": "one_of"}, {"codes": ["A 1", "Z 1"], "kind": "one_of"},
+        {"codes": ["C 1", "A 1"], "kind": "not_after", "first": "A 1"}, {"codes": ["C 1", "B 1"], "kind": "not_after", "first": "B 1"},
+        {"codes": ["D 1", "A 1"], "kind": "partial", "first": "A 1", "units": 2}, {"codes": ["D 1", "E 1"], "kind": "one_of", "programs": ["y"]},
+        {"codes": ["E 1", "E 2"], "kind": "one_of"}])
+    SAME_COURSES.update({"E 1": ["E 2"], "E 2": ["E 1"]})
+    got, department = one_credit(major), one_credit(dict(major, kind="department"))
+    ONE_CREDIT.clear()
+    SAME_COURSES.clear()
+    check("one credit: the rules with two courses of the program", got == [
+        {"codes": ["A 1", "B 1"]}, {"codes": ["C 1"], "after": ["A 1", "B 1"]}, {"codes": ["D 1"], "after": ["A 1"], "units": 2}], got)
+    check("one credit: a department's list has none", department == [])
 
 
 def test_other_codes_everywhere():
@@ -804,6 +825,7 @@ if __name__ == "__main__":
     test_past_grades_files()
     test_other_codes()
     test_other_codes_read_by_hand()
+    test_one_credit()
     test_other_codes_everywhere()
     test_site_names()
     print("%d checks passed, %d failed" % (passed, failed))

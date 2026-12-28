@@ -86,8 +86,9 @@ function drawTransfer() {
   const short = campusName();
   const college = plan.college || "";
   const courses = transferCourses();
-  const done = courses.filter(c => isDone(c)).length;
-  const atCollegeCount = courses.filter(c => plannedAs(c) && atCollege(plan.placed[plannedAs(c)])).length;
+  const once = courses.filter((c, i) => courses.findIndex(other => codesOf(other).includes(c)) === i);     // (a course under two codes)
+  const done = once.filter(c => isDone(c)).length;
+  const atCollegeCount = once.filter(c => plannedAs(c) && atCollege(plan.placed[plannedAs(c)])).length;
 
   let html = '<div class="transfer-page">';
   html += "<h2>Transferring to " + escapeHtml(short) + "</h2>";
@@ -115,7 +116,7 @@ function drawTransfer() {
   if (!courses.length) {
     html += "<p>This program lists no lower-division courses.</p>";
   } else {
-    html += "<p>" + courses.length + " courses" + (done ? "; " + done + " done" : "") +
+    html += "<p>" + once.length + " courses" + (done ? "; " + done + " done" : "") +
             (atCollegeCount ? "; " + atCollegeCount + " planned at " + escapeHtml(college) : "") + ". " +
             'Look up each one\'s match in your college\'s agreement on ' +
             '<a href="https://assist.org/" target="_blank" rel="noopener">ASSIST.org</a>. Take any without a match at ' +
@@ -133,8 +134,9 @@ function drawTransfer() {
         if (college && state.kind !== "college") {
           actions += ' <button type="button" class="text-button" data-transfer-plan="' + escapeHtml(code) + '">plan at college</button>';
         }
-      } else if (creditFor(code) && credit.transfer.includes(code)) {
-        actions += '<button type="button" class="text-button" data-transfer-untake="' + escapeHtml(code) + '">undo</button>';
+      } else if (codesOf(code).some(c => credit.transfer.includes(c))) {
+        const as = codesOf(code).find(c => credit.transfer.includes(c));
+        actions += '<button type="button" class="text-button" data-transfer-untake="' + escapeHtml(as) + '">undo</button>';
       }
       html += '<tr class="state-' + state.kind + '"><th scope="row"><span class="transfer-code">' + escapeHtml(code) + "</span> " +
               '<span class="transfer-title">' + escapeHtml(node.title || "") + "</span>" + choice + outside + "</th>" +
