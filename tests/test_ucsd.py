@@ -425,6 +425,16 @@ def test_ecology_electives_by_lab():
     check("ecology: electives 10 or 12 units by lab", got == [("A four-unit lab", [12]), ("One six-unit lab", [10])], got)
 
 
+def test_se_notes_read_well():
+    """The SE 199 sentence added to the technical electives starts a new
+    sentence and isn't said twice (branch review, point 9)."""
+    for stem in ["structural-engineering-bs", "structural-engineering-bs-aerospace-structures",
+                 "structural-engineering-bs-civil-structures", "structural-engineering-bs-geotechnical-engineering",
+                 "structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation"]:
+        notes = program_nodes(stem, lambda n: n.get("label") == "Technical Electives (three courses)")[0]["notes"]
+        check("SE notes read well in %s" % stem, "TE SE 199" not in notes and notes.count("restrictive conditions") == 1, notes)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -453,5 +463,6 @@ if __name__ == "__main__":
     test_icam_vis_110_topics()
     test_cogs_107c_or_psyc_108()
     test_ecology_electives_by_lab()
+    test_se_notes_read_well()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
