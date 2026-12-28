@@ -374,7 +374,23 @@ def test_each_units():
     check("english-ba: the 5-unit maximum is shown", "4 or 5 units" in group("english-ba", "(3) Elective Courses").get("notes", ""))
 
 
+def test_note_sentences():
+    """Notes made of two parts read as sentences, not run together."""
+    cse = "computer-science-and-engineering-bs"
+    for label, start in [("Electrical and Computer Engineering Elective", "Minimum of 4 units. Credit is not"),
+                         ("Computer Science Elective", "Minimum of 12 units; up to 8 units of Computer Science 188. Credit is not")]:
+        notes = group(cse, label).get("notes", "")
+        check("%s: %s note reads in sentences" % (cse, label), notes.startswith(start), notes)
+    notes = group("public-affairs-ba", "Upper-Division Electives").get("notes", "")
+    check("public affairs electives note reads in sentences",
+          notes.startswith("Additional upper-division public affairs courses. Students may"), notes)
+    notes = group("american-literature-and-culture-ba", "Seminar").get("notes", "")
+    check("American literature seminar note reads in sentences",
+          notes.startswith("Choose one course. English 180,"), notes)
+
+
 if __name__ == "__main__":
+    test_note_sentences()
     test_each_units()
     test_older_open_points()
     test_substitutes_in_a_choice()
