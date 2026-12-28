@@ -269,6 +269,11 @@ def test_programs():
           topic is not None and topic["count"] == 2 and third is not None and third["count"] == 1 and third.get("open")
           and set(codes_in(topic)) <= set(codes_in(third)))
 
+    # Art History, Americas: "Art History 140" is ART HIS 140A and 140B in the catalogue.
+    node = labelled("art-history-b-a", "Departmental Requirements for the Major", "Americas")
+    check("art history: the Americas region takes ART HIS 140A and 140B",
+          node is not None and {"ART HIS 140A", "ART HIS 140B", "ART HIS 163"} <= set(codes_in(node)) and "ART HIS 140" not in codes_in(node))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
