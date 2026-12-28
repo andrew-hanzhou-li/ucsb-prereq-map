@@ -312,6 +312,12 @@ def test_programs():
           {"EDUC 143AW", "EDUC 143BW", "EDUC 148"} <= set(codes_in(cal_teach)) and
           two is not None and two["count"] == 2 and {"CHEM 125", "CHEM 153", "BIO SCI M114L"} <= set(codes_in(two)))
 
+    # Public Health minor: "Seven upper-division courses in Public Health with at least one
+    # course from four of the five areas": the other three may be any upper-division PUBHLTH course.
+    node = labelled("public-health-minor", "Requirements for the Minor", "Three more upper-division Public Health courses")
+    check("public health minor: the three more courses take PUBHLTH 100 and 190-199 too",
+          node is not None and {"PUBHLTH 100", "PUBHLTH 101", "PUBHLTH 189", "PUBHLTH 190", "PUBHLTH 199"} <= set(codes_in(node)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
