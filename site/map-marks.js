@@ -111,33 +111,70 @@ let twinOfBase = {};
   requirement that names another, and a list that names two counts it once.
     codesOf("DATA C100") -> ["COMPSCI C100", "DATA C100", "STAT C100"]
   The course's own code is among them, and so is its online twin.
+    timesHeld(code)  how many times the student has it: once, whatever its codes,
+                     except where it can be repeated ("with topic change") and the
+                     student has it under two of them. UCLA's ENGL M191D and
+                     GENDER M191D were two topics then, so they are two courses.
+    ownName(code)    one name for a course, for lists of what the student has;
+                     a course that can be repeated keeps the code it was taken under.
 */
 let codesOfCourse = {};
+let canRepeat = new Set();
 
 function codesOf(code) {
-  return codesOfCourse[code] || [code];
+  if (codesOfCourse[code]) return codesOfCourse[code];
+  // (An online course the map doesn't have: ECONW 1 beside its ECON 1.)
+  const base = onlineBase(code);
+  return base ? codesOf(base).concat(code) : [code];
+}
+
+function timesHeld(code) {
+  if (!canRepeat.has(code)) return 1;
+  const has = c => Boolean(taken.has(c) || credit.transfer.includes(c) || (plan.placed[c] && !failedCourse(c)));
+  return Math.max(1, codesOf(code).filter(has).length);
+}
+
+const ownName = code => canRepeat.has(code) ? code : codesOf(code)[0];
+
+// The code under which a student has this course: of an attempt that failed and
+// one that didn't, the one that didn't.
+function placedAs(code, has) {
+  const codes = [code].concat(codesOf(code));
+  return codes.find(c => has(c) && !failedCourse(c)) || codes.find(has) || null;
 }
 
 // The other code a student has this course under, taken or planned; null if
 // it's there under this one, or not at all.
 function heldAs(code) {
-  const has = c => Boolean(taken.has(c) || hasCredit(c) || plan.placed[c]);
-  return has(code) ? null : codesOf(code).find(has) || null;
+  const as = placedAs(code, c => Boolean(taken.has(c) || hasCredit(c) || plan.placed[c]));
+  return as === code ? null : as;
+}
+
+// The other code this planned course is planned under too, for the later of the
+// two (an old plan or a link can have both): it counts once. Null if there's none.
+function plannedTwice(code) {
+  if (!plan.placed[code] || canRepeat.has(code) || failedCourse(code)) return null;
+  const at = c => slotIndex(plan.placed[c]);
+  return codesOf(code).find(c => c !== code && plan.placed[c] && !failedCourse(c) &&
+                                 (at(c) < at(code) || (at(c) === at(code) && c < code))) || null;
 }
 
 // The code this course has in the plan: this one or another of its codes; null
 // if it isn't planned.
 function plannedAs(code) {
-  return plan.placed[code] ? code : codesOf(code).find(c => plan.placed[c]) || null;
+  return placedAs(code, c => Boolean(plan.placed[c]));
 }
 
 // "Same course as DATA C100 and STAT C100", for a course's panel. (Its online
 // twin has its own line on the map.)
 function otherCodesNote(code) {
-  const others = codesOf(code).filter(c => c !== code && c !== onlineTwin(code) && c !== onlineBase(code));
+  // (Nor the same code with other zeros, CHEM 01HLA.)
+  const plain = c => c.replace(/ 0+/, " ");
+  const others = codesOf(code).filter(c => c !== code && plain(c) !== plain(code) && c !== onlineTwin(code) && c !== onlineBase(code));
   if (!others.length) return "";
   const names = others.length > 1 ? others.slice(0, -1).join(", ") + " and " + others[others.length - 1] : others[0];
-  return '<p class="note">Same course as ' + escapeHtml(names) + ". It counts once, whichever code you took it under.</p>";
+  return '<p class="note">Same course as ' + escapeHtml(names) + ". It counts once, whichever code you took it under" +
+         (canRepeat.has(code) ? ", unless you took it again with another topic" : "") + ".</p>";
 }
 
 // (The codes joined so far are one array, shared by all of them.)
@@ -162,6 +199,7 @@ function onlineTwin(code) {
 function findTwins() {
   twinOfBase = {};
   codesOfCourse = {};
+  canRepeat = new Set((graph.repeats || []).concat(graph.nodes.filter(n => n.repeats).map(n => n.id)));
   for (const code of Object.keys(nodesById)) {
     const base = onlineBase(code);
     if (base) {
@@ -172,6 +210,7 @@ function findTwins() {
   }
   // (Courses of a long list have no node: their other codes are in the graph's own table.)
   for (const [code, others] of Object.entries(graph.same_as || {})) others.forEach(other => joinSameCourse(code, other));
+  canRepeat = new Set([...canRepeat].flatMap(codesOf));
 }
 
 /*

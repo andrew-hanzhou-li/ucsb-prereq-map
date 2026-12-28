@@ -71,7 +71,7 @@ import sys
 from collections import Counter
 
 from parser import all_courses
-from same_courses import same_courses
+from same_courses import repeats, same_courses
 
 # Where each campus's inputs and output are. UCSB's came first, so its
 # inputs sit at the top of data/.
@@ -125,6 +125,33 @@ def codes_named(major):
             codes.add(node["code"])
         waiting.extend(node.get("items") or [])
     return codes
+
+
+def one_credit(major):
+    """The rules "no credit for both CSE 151A and COGS 188" that this program can
+    meet: at least two different courses of the rule are in its tree. "No credit for
+    BILD 10 after BILD 1" is written {"codes": ["BILD 10"], "after": ["BILD 1"]}, and
+    with "units": 2 it earns 2 units then. (A department's list shows every course it
+    has and asks for all of them, so it gets no rules.)"""
+    stem = major["id"].removeprefix("UCSD-MAJOR-").removeprefix("UCSD-MINOR-")
+    if not ONE_CREDIT or major["kind"] == "department":
+        return []
+    named = codes_named(major)
+    named |= {other for code in named for other in SAME_COURSES.get(code, [])}
+    rules, after = [], {}
+    for rule in ONE_CREDIT:
+        if rule.get("programs") and stem not in rule["programs"]:
+            continue
+        codes = [code for code in rule["codes"] if code in named]
+        if len({min([code] + SAME_COURSES.get(code, [])) for code in codes}) < 2:
+            continue
+        if rule["kind"] == "one_of":
+            rules.append({"codes": codes})
+        elif rule["first"] in codes:
+            for code in codes:
+                if code != rule["first"]:
+                    after.setdefault((code, rule.get("units", 0)), []).append(rule["first"])
+    return rules + [{"codes": [code], "after": first, **({"units": units} if units else {})} for (code, units), first in after.items()]
 
 
 def collect_major_courses(major):
@@ -345,6 +372,7 @@ class ColumnFinder:
 QUARTER_ORDER = ["Fall", "Winter", "Spring", "Summer"]
 OFFERING_OVERRIDES = {}      # filled from offering_overrides.json in main()
 OLD_COURSES = {}            # retired courses from earlier catalogs (old_catalogs.py), filled in main()
+ONE_CREDIT = []             # courses of which only one earns credit (no_double_credit.json), filled in main()
 SAME_COURSES = {}           # code -> the other codes of that course (same_courses.py), filled in main()
 RETIRED_KNOWN = False       # True where old_courses.json exists: courses not in the catalog are retired
 
@@ -416,6 +444,8 @@ def build_major(major, prereqs, catalog):
             **({"retired": True} if RETIRED_KNOWN and not info else {}),
             # The course's other codes (cross-listed, or from before a department's new name).
             **({"same_as": SAME_COURSES[code]} if SAME_COURSES.get(code) else {}),
+            # (A topics course taken under two of its codes can be two courses.)
+            **({"repeats": True} if SAME_COURSES.get(code) and repeats(info) else {}),
         })
         edges.extend(make_edges(code, entry.get("requires")))
 
@@ -466,6 +496,9 @@ def build_major(major, prereqs, catalog):
         "pools": pools,
         # The other codes of the courses that are only in a pool (they have no node).
         **({"same_as": only_in_pools} if only_in_pools else {}),
+        **({"repeats": again} if (again := [c for c in only_in_pools if repeats(catalog.get(c, {}))]) else {}),
+        # Courses of which only one earns credit.
+        **({"one_credit": rules} if (rules := one_credit(major)) else {}),
         "loops": real_cycles(finder.cycles, prereqs),
         "stats": {
             "courses_in_major": len(major_courses),
@@ -542,6 +575,13 @@ def without_zeros(code):
     return re.sub(r"\b0+(?=\d)", "", code)
 
 
+def codes_in(node):
+    """Every course code a requisite names."""
+    if not node:
+        return set()
+    return ({node["code"]} if node.get("code") else set()).union(*[codes_in(i) for i in node.get("items") or []])
+
+
 def with_catalog_zeros(node, catalog, written):
     """A requisite that writes a course with other zeros than the catalog
     (Riverside's "CHEM 01HLA" is CHEM 1HLA) names the catalog's course.
@@ -616,6 +656,10 @@ def main():
     with open(paths["courses"], encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
     written = {without_zeros(code): code for code in catalog}
+    # (The site had a box for the other spelling, "CHEM 01HLA", which a student can
+    # have marked as taken: it's a second code of the course.)
+    spelled = {(code, written[without_zeros(code)]) for course in prereqs.values() for code in codes_in(course.get("requires"))
+               if code not in catalog and without_zeros(code) in written}
     for course in prereqs.values():
         course["requires"] = with_catalog_zeros(course.get("requires"), catalog, written)
     if paths.get("renumbered"):
@@ -631,11 +675,19 @@ def main():
             OLD_COURSES.update({c["code"]: c for c in json.load(f)["courses"]})
         global RETIRED_KNOWN
         RETIRED_KNOWN = True
-    more = []
+    more = sorted(spelled)
     if paths.get("other_codes"):
         with open(paths["other_codes"], encoding="utf-8") as f:
-            more = json.load(f)["pairs"]
+            more += json.load(f)["pairs"]
     SAME_COURSES.update(same_courses(catalog, more))
+    # (Two files a campus may have: courses of which only one earns credit, and
+    # courses its catalog marks as repeatable in a field and not in the text.)
+    for name, take in (("no_double_credit.json", lambda found: ONE_CREDIT.extend(found["rules"])),
+                       ("repeatable.json", lambda found: [catalog[c].update(repeats=True) for c in found["codes"] if c in catalog])):
+        path = os.path.join("data", campus, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                take(json.load(f))
     if paths["offering_overrides"]:
         with open(paths["offering_overrides"], encoding="utf-8") as f:
             OFFERING_OVERRIDES.update(json.load(f)["courses"])

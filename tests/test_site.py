@@ -4213,6 +4213,10 @@ def check_plans(p):
     check_plans_davis_online(page)
     check_plans_one_course(page)
     check_plans_davis_units(page)
+    check_plans_second_attempt(page)
+    check_plans_repeatable(page)
+    check_plans_one_credit(page)
+    check_plans_units_each(page)
     check_plans_older_slots(page)
     check("plans: no JavaScript errors", not page.errors, page.errors)
     browser.close()
@@ -4983,6 +4987,102 @@ def check_plans_one_course(page):
       return [codes.filter(c => codesOf(c).some(o => o !== c && plan.placed[o])), everyRequirementPlanned()]; }""")
     check("one course: Auto-fill never plans two codes of a course", got == [[], True], got)
     page.evaluate("() => { taken = new Set(); credit.ap = {}; plan = emptyPlan(); planChanged(); doneChanged(); }")
+
+
+def check_plans_second_attempt(page):
+    """A course failed under one code and planned again under another; and two codes of one course in a plan."""
+    open_empty_plan(page, "ucd", "human-development-minor")
+    row = "code => { const b = document.querySelector('#plan-reqs [data-plan-show=\"' + code + '\"]'); return b.closest('li').textContent.replace(/\\s+/g, ' '); }"
+    page.evaluate("""() => { taken = new Set(); plan.placed = { 'HDE 117': '1-F', 'ENT 117': '2-W' }; plan.grades = { 'HDE 117': 'F' }; openArea = 's0'; doneChanged(); planChanged(); }""")
+    got = page.evaluate(row, "HDE 117")
+    check("second attempt: the row shows the one planned under the other code", "as ENT 117" in got and "failed" not in got, got)
+    check("second attempt: so does the Transfer view", "(failed)" not in page.evaluate("transferState('HDE 117').text"))
+    got = page.evaluate("""() => { plan.grades = { 'HDE 117': 'F', 'ENT 117': 'A' }; planChanged(); const all = gpaOf();
+      const early = gpaOf(slotIndex('1-S')); plan.placed['HDE 117'] = '3-F'; return [all.gpa, all.units, early.gpa, gpaOf().gpa]; }""")
+    check("second attempt: the GPA has the later grade only", got == [4, 4, 0, 0], got)
+    got = page.evaluate("""() => { plan.grades = {}; plan.placed = { 'ENT 117': '1-F' }; plan.added = {}; planChanged(); moveTo('HDE 117', '2-W'); return plan.placed; }""")
+    check("two codes: dragging the other code moves the course that's in the plan", got == {"ENT 117": "2-W"}, got)
+    got = page.evaluate("""() => { plan.placed = { 'ENT 117': '1-F', 'HDE 117': '2-W' }; planChanged(); showPlanCourse('HDE 117');
+      return [document.getElementById('panel-body').textContent.includes('same course as ENT 117'), plannedTwice('ENT 117'),
+              [...document.querySelectorAll('.chip-needs')].map(e => e.textContent)]; }""")
+    check("two codes: an old plan with both says so on the later one", got == [True, None, ["same as ENT 117"]], got)
+
+
+    open_empty_plan(page, "ucb", "aerospace-engineering-minor")
+    page.evaluate("() => { plan.placed = { 'AEROENG C162': '1-F' }; plan.grades = { 'AEROENG C162': 'F' }; planChanged(); showPlanCourse('AEROENG C162'); }")
+    check("second attempt: the panel names the other code", "its other code, MECENG C162" in page.inner_text("#panel-body"))
+    page.evaluate("() => { plan = emptyPlan(); planChanged(); }")
+
+
+def check_plans_repeatable(page):
+    """A course that can be repeated with another topic: taken under two codes it's two courses."""
+    # (Planned, not marked as taken: that counts the courses before it as done too.)
+    have = """codes => { taken = new Set(); plan = emptyPlan(); codes.forEach((c, i) => { plan.placed[c] = planSlots()[3 + i].id; }); planChanged(); doneChanged();
+      const c = allocateCourses(); return graph.major.sections.reduce((sum, s, i) => sum + progressWith(s.requirement, 's' + i, c).have, 0); }"""
+    for campus, program, one, other, times, why in [
+            ("ucla", "english-ba", "ENGL M191D", "GENDER M191D", 2, "a seminar and an elective, though the lists name only the first code"),
+            ("ucla", "human-biology-and-society-ba", "DIS STD M121", "GENDER M121", 2, "one list names both codes"),
+            ("ucla", "english-ba", "ENGL M191D", "ENGL M191D", 1, "the same code"),
+            ("ucla", "english-ba", "ENGL M107A", "GENDER M107A", 2, "studies in gender and sexuality"),
+            ("ucb", "aerospace-engineering-minor", "AEROENG C162", "MECENG C162", 1, "it can't be repeated")]:
+        open_empty_plan(page, campus, program)
+        none, single, second, both = (page.evaluate(have, codes) for codes in ([], [one], [other], [one, other]))
+        check("repeatable: %s and %s count %d (%s)" % (one, other, times, why), (single, second, both) == (none + 1, none + 1, none + times), [none, single, second, both])
+    open_empty_plan(page, "ucla", "english-ba")
+    got = page.evaluate("""() => { const out = []; for (const codes of [['ENGL M191D'], ['ENGL M191D', 'GENDER M191D']]) { taken = new Set(codes); doneChanged(); out.push(unitTotals().earned); }
+      taken = new Set(); plan.placed = { 'ENGL M191D': '1-F', 'GENDER M191D': '1-W' }; planChanged(); return out.concat(unitTotals().planned, plannedTwice('GENDER M191D')); }""")
+    check("repeatable: the units of both count, and the plan doesn't call them one course", got[1] > got[0] and got[2] == got[1] and got[3] is None, got)
+    page.evaluate("() => { taken = new Set(); planChanged(); doneChanged(); }")
+
+
+def check_plans_units_each(page):
+    """UCLA: "three electives (minimum 4 graded units each)": a research course taken for 2 units isn't one."""
+    open_empty_plan(page, "ucla", "linguistics-ba")
+    # (Written into the loaded list here, so the test doesn't depend on the data.)
+    key = page.evaluate("""() => { let found; const visit = (node, key) => { if (node.type === 'choose' && node.items.some(i => i.code === 'LING 115')) { node.each_units = 4; found = key; }
+        (node.items || []).forEach((item, i) => visit(item, key + '.' + i)); };
+      graph.major.sections.forEach((s, i) => visit(s.requirement, 's' + i)); return found; }""")
+    have = """([key, units, planned]) => { taken = new Set(planned ? [] : ['LING 115']); plan = emptyPlan(); if (planned) plan.placed['LING 115'] = '3-F';
+      if (units) plan.units['LING 115'] = units; planChanged(); doneChanged(); return progressWith(nodeForKey(key), key, allocateCourses()).have; }"""
+    got = [page.evaluate(have, [key, units, planned]) for planned in (True, False) for units in (None, 2, 4)]
+    check("units each: LING 115 (2 to 4 units) counts when it's taken for 4", got == [0, 0, 1] * 2, got)
+    got = page.evaluate("key => { taken = new Set(['LING 115']); plan = emptyPlan(); planChanged(); doneChanged(); return [unitsNotSetHtml('LING 115', key + '.0').includes('set your units'), limitWords(nodeForKey(key)).endsWith('; each course for at least 4 units')]; }", key)
+    check("units each: the row asks for the units, and the list says the rule", got == [True, True], got)
+    got = page.evaluate("""key => { taken = new Set(); plan = emptyPlan(); doneChanged(); autoFill(true); const node = nodeForKey(key);
+      return [progress(node, key).have >= node.count, node.items.filter(i => plan.placed[i.code] && allocateCourses()[key + '.' + node.items.indexOf(i)] && unitsOf(i.code) < 4).map(i => i.code)]; }""", key)
+    check("units each: Auto-fill meets it", got == [True, []], got)
+    # A list with nothing but such courses: planned for the units it asks.
+    got = page.evaluate("""key => { const node = nodeForKey(key), all = node.items; node.items = all.filter(i => unitRange(i.code)[0] < 4).slice(0, 3); const need = node.count; node.count = 1;
+      taken = new Set(); plan = emptyPlan(); doneChanged(); plan.auto = {}; pickCourses(node, key, inPlanOrDone); planChanged();
+      const out = [progress(node, key).have, Object.keys(plan.placed).filter(c => node.items.some(i => i.code === c)).map(unitsOf)]; node.items = all; node.count = need; return out; }""", key)
+    check("units each: a course of 2 to 4 units is planned for 4", got == [1, [4]], got)
+    page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
+
+
+def check_plans_one_credit(page):
+    """San Diego: "Students may not receive credit for both CSE 151A and COGS 188"."""
+    have = """placed => { taken = new Set(); plan = emptyPlan(); placed.forEach(([c, slot]) => { plan.placed[c] = slot; }); planChanged(); doneChanged();
+      const c = allocateCourses(); return graph.major.sections.reduce((sum, s, i) => sum + progressWith(s.requirement, 's' + i, c).have, 0); }"""
+    cases = [  # (program, first course, second course, do both count?)
+        ("artificial-intelligence-bs", "CSE 151A", "COGS 188", False),
+        ("mathematics-and-economics-bs", "MATH 140A", "MATH 142A", False),
+        ("experimental-psychology-bs", "BILD 1", "BILD 10", False),
+        ("experimental-psychology-bs", "BILD 10", "BILD 1", True),
+        ("computer-engineering-bs", "MATH 174", "MAE 107", False),       # (only the CSE majors have this rule)
+        ("astrophysical-sciences-bs", "MATH 174", "MAE 107", True),
+    ]
+    for program, first, second, both in cases:
+        open_empty_plan(page, "ucsd", program)
+        one, two = page.evaluate(have, [[first, "1-F"]]), page.evaluate(have, [[first, "1-F"], [second, "1-W"]])
+        check("one credit: %s then %s in %s: %s" % (first, second, program, "both count" if both else "one counts"), two == one + (1 if both else 0) or (both and two > one), [one, two])
+    open_empty_plan(page, "ucsd", "artificial-intelligence-bs")
+    got = page.evaluate("""() => { plan.placed = { 'CSE 151A': '2-F', 'COGS 188': '2-W' }; planChanged(); showPlanCourse('COGS 188');
+      return [requirementCourse('COGS 188').includes('no credit beside CSE 151A'), document.getElementById('panel-body').textContent.includes('Only one of COGS 188 and CSE 151A earns credit.')]; }""")
+    check("one credit: the row and the panel say it", got == [True, True], got)
+    open_empty_plan(page, "ucsd", "mathematics-bs")
+    got = page.evaluate("""() => { autoFill(true); return [Object.keys(plan.placed).filter(c => withoutCredit(c, Object.keys(plan.placed))), everyRequirementPlanned()]; }""")
+    check("one credit: Auto-fill plans no course without credit", got == [[], True], got)
+    page.evaluate("() => { taken = new Set(); plan = emptyPlan(); planChanged(); doneChanged(); }")
 
 
 def check_plans_davis_units(page):

@@ -58,7 +58,14 @@ function failingGrade(code) {
 function failedNote(code) {
   return '<div class="flag"><p><strong>Failed (' + escapeHtml(plan.grades[code]) + ").</strong> It doesn't count toward your requirements, " +
          "and the courses that need it are marked !. The plan holds one attempt of each course: to plan the next one, set the grade " +
-         "below to “no grade yet” and move the course to the term you'll take it again. (This grade then leaves the GPA shown here.)</p></div>";
+         "below to “no grade yet” and move the course to the term you'll take it again. (This grade then leaves the GPA shown here.)" +
+         otherAttempt(code) + "</p></div>";
+}
+
+// A course with a second code can have its next attempt under that one.
+function otherAttempt(code) {
+  const other = codesOf(code).find(c => c !== code && nodesById[c] && !isRetired(c));
+  return other ? " Or plan it under its other code, " + escapeHtml(other) + "." : "";
 }
 
 /*
@@ -75,6 +82,7 @@ function gpaOf(untilSlotIndex) {
     const grade = plan.grades[code];
     if (!(grade in GRADE_POINTS)) continue;
     if (plan.placed[code] && atCollege(plan.placed[code])) continue;
+    if (repeatedLater(code, untilSlotIndex)) continue;
     if (untilSlotIndex !== undefined) {
       const slot = plan.placed[code];
       if (slot && slotIndex(slot) > untilSlotIndex) continue;
@@ -84,6 +92,14 @@ function gpaOf(untilSlotIndex) {
     points += GRADE_POINTS[grade] * u;
   }
   return { gpa: units ? points / units : null, units: units, points: points };
+}
+
+// Was this course taken again, for a letter grade, under another of its codes?
+// (The plan has one attempt for each code. Then only the later one counts.)
+function repeatedLater(code, untilSlotIndex) {
+  const at = c => plan.placed[c] ? slotIndex(plan.placed[c]) : -1;
+  return !canRepeat.has(code) && codesOf(code).some(c => c !== code && plan.grades[c] in GRADE_POINTS && at(c) > at(code) &&
+    (untilSlotIndex === undefined || at(c) <= untilSlotIndex));
 }
 
 function formatGpa(gpa) {

@@ -11,7 +11,7 @@ import re
 
 import build_majors as shared   # pipeline/build_majors.py: file names, summaries
 
-KEPT_KEYS = ("label", "notes", "may_share", "optional", "limits", "open", "min_units", "weight")
+KEPT_KEYS = ("label", "notes", "may_share", "optional", "limits", "open", "min_units", "each_units", "weight")
 
 
 def digits_of(code):
@@ -190,7 +190,7 @@ def with_edit(result, section, edit, catalog):
         return
     if edit.get("text"):
         # (A rule whose list the catalog record lost: its words, uncounted.)
-        for key in ("items", "count", "units", "limits", "min_units"):
+        for key in ("items", "count", "units", "limits", "min_units", "each_units"):
             node.pop(key, None)
         node.update(type="text", text=edit["text"])
         return
@@ -261,7 +261,7 @@ def with_edit(result, section, edit, catalog):
         twins = [i for i in node["items"] if set(course_codes(i)) <= set(edit["pair"])]
         rest = [i for i in node["items"] if not any(i is t for t in twins)]
         node["items"] = rest + [{"type": "choose", "count": 1, "items": twins}]
-    for key in ("limits", "min_units"):
+    for key in ("limits", "min_units", "each_units"):
         if key in edit:
             node[key] = edit[key]
     if edit.get("add_limits"):
