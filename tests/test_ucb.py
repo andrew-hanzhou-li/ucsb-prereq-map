@@ -247,6 +247,15 @@ def test_limits():
               set(rule["codes"]) <= have and rule["quote"] in page and rule["kind"] in ("one_of", "not_after", "partial"))
 
 
+
+def test_pairs():
+    # "EECS C191A and C191B" in a list of upper-division courses, with no "must
+    # take both": each is an option (ucb/electrical-and-computer-engineering-bs/1).
+    node = labelled("electrical-and-computer-engineering-bs", "Science Elective Option (One Course)")[0]
+    check("ECE science elective: EECS C191A and C191B each alone",
+          {"EECS C191A", "EECS C191B"} <= {i.get("code") for i in node["items"]})
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
@@ -255,6 +264,7 @@ def main():
     test_upper_division_only()
     test_rule_notes_shown()
     test_limits()
+    test_pairs()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
