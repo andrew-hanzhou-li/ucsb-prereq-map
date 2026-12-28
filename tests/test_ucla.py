@@ -186,7 +186,26 @@ def test_ruled_out():
         check("%s: courses the catalog rules out are in no list or limit" % program, not listed & set(courses), sorted(listed & set(courses)))
 
 
+# A list made of the courses of other lists of the program, and only those:
+# program, the list, the lists it takes from.
+FROM_LISTS = [
+    ("asian-american-studies-ba", "Additional Upper-Division Courses",
+     ["Asian American and Pacific Islander Communities and Social Movements", "Global and Transnational Perspectives",
+      "Comparative and Intersectional Ethnic Studies", "Methodology, Creative Production, and Community Engagement"]),
+    ("data-theory-bs", "Additional Electives", ["Mathematics Elective", "Statistics Elective"]),
+]
+
+
+def test_from_lists():
+    for program, label, sources in FROM_LISTS:
+        node = group(program, label, section_name="The Major")
+        wanted = set().union(*[codes(group(program, source, section_name="The Major")) for source in sources])
+        check("%s: %r has the courses of %s and no others" % (program, label, ", ".join(sources)),
+              wanted and codes(node) == wanted and not node.get("open"), sorted(codes(node) ^ wanted)[:8])
+
+
 if __name__ == "__main__":
+    test_from_lists()
     test_ruled_out()
     test_equivalent_credit()
     test_one_of_groups()

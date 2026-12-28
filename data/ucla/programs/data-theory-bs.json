@@ -398,31 +398,10 @@
      },
      {
       "type": "choose",
+      "count": 2,
+      "label": "Additional Electives",
+      "notes": "Select two additional electives from either of the preceding lists.",
       "items": [
-       {
-        "type": "text",
-        "text": "Select two additional electives from either of the preceding lists."
-       },
-       {
-        "type": "course",
-        "code": "MATH 170E",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "MATH 170S",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STATS 100A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "STATS 100B",
-        "status": "active"
-       },
        {
         "type": "course",
         "code": "MATH 151A",
@@ -608,10 +587,7 @@
         "code": "STATS 199",
         "status": "active"
        }
-      ],
-      "count": 2,
-      "label": "Additional Electives",
-      "open": true
+      ]
      },
      {
       "type": "choose",
@@ -637,7 +613,8 @@
  ],
  "narrative": [],
  "overrides_applied": [
+  "'Select two additional electives from either of the preceding lists': the Mathematics Elective and Statistics Elective lists, not the two-quarter sequences, and not an open list.",
   "'Courses 189 and 189HC may not be applied toward any of the major requirements.'",
-  "'Courses 189 and 189HC may not be applied toward any of the major requirements.'"
+  "The courses of the two elective lists before it."
  ]
 }
