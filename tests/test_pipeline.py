@@ -33,6 +33,7 @@ import build_ap
 import build_credit
 import build_majors
 import fetch
+from extra_courses import with_extra_courses
 from build_majors import Converter
 from convert import edits, prose, rows
 from same_courses import repeats, same_courses
@@ -262,6 +263,21 @@ def test_lists_without_a_number():
         {"name": "departments", "type": "is", "value": ["ANTH"]}, {"name": "code", "type": "is", "value": "WRIT109HU"}]}}
     check("... departments and codes without spaces are read",
           codes(c.rule(anth)) == ["ANTH 104AH", "SOC 108", "WRIT 109HU"], codes(c.rule(anth)))
+    c.facts["SOC 108"]["not_for_major"] = True
+    check("... and a course whose own entry keeps it out of the major is not added (COMM 190)",
+          codes(c.rule(anth)) == ["ANTH 104AH", "WRIT 109HU"], codes(c.rule(anth)))
+    del c.facts["SOC 108"]["not_for_major"]
+    said = {"Does NOT count towards UD Comm major requirements.": True,
+            "This course will not be applied to the Comparative Literature major or minor requirements.": True,
+            "Course cannot be used to satisfy any economics major requirements.": True,
+            "May be repeated for credit to a maximum of 5 units. May not be applied toward the major.": True,
+            "This course will not impact GPA, nor will count towards any major/minor requirements.": True,
+            "May be repeated for credit to a maximum of 12 units.": False,
+            "Not open for credit to students who have completed ECON 1. Open to majors only.": False,
+            "Not applicable to course requirements for PhD degree": False}
+    got = {words: build_majors.not_for_major({"comments": words}) for words in said}
+    check("not_for_major: a course's own words that keep it out of a major or minor", got == said,
+          [words for words in said if got[words] != said[words]])
 
     c.active.update(["MUS 101", "MUS 101A", "MUS 101ML", "MUS 168A", "MUS 168B", "MUS 168CC", "MUS 1010A"])
     topics = "<p>- MUS 101AA-ZZ</p><p>- MUS 168B-ZZ (max of 8 units)</p><p>MUS 101AA-ZZ counts once.</p>"
@@ -391,6 +407,26 @@ def test_fetch():
     url = fetch.build_url(2000)
     check("build_url asks for the right page and catalog",
           "skip=2000" in url and "limit=%d" % fetch.PAGE_SIZE in url and fetch.CATALOG_ID in url, url)
+
+
+def test_extra_courses():
+    """data/extra_courses.json: courses the catalog's search leaves out, added
+    after the fetched ones; a course a later fetch brings is taken from the fetch."""
+    import json
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "extra.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"courses": [{"code": "MUS 129", "v": "extra"}, {"code": "MUS 128B", "v": "extra"}]}, f)
+        got = with_extra_courses([{"code": "MUS 128B", "v": "fetched"}, {"code": "MUS 128A", "v": "fetched"}], path)
+    check("extra courses: added after the fetched ones, and a fetched copy wins",
+          got == [{"code": "MUS 128B", "v": "fetched"}, {"code": "MUS 128A", "v": "fetched"}, {"code": "MUS 129", "v": "extra"}], got)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "extra_courses.json"), encoding="utf-8") as f:
+        extra = json.load(f)["courses"]
+    fields = set(fetch.simplify({}))
+    check("extra courses: each has every field fetch.py writes", extra and all(fields <= set(c) for c in extra),
+          [c["code"] for c in extra if not fields <= set(c)])
+    check("extra courses: the four lessons", [c["code"] for c in extra] == ["MUS 126A", "MUS 128B", "MUS 128D", "MUS 129"])
 
 
 # ---------------------------------------------------------------------------
@@ -650,6 +686,7 @@ if __name__ == "__main__":
     test_lists_without_a_number()
     test_changed_rules()
     test_fetch()
+    test_extra_courses()
     test_build_credit()
     test_ucla_ap_names()
     test_claude_workflow()

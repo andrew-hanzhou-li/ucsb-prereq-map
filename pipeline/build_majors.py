@@ -63,6 +63,8 @@ import os
 import re
 import sys
 
+from extra_courses import with_extra_courses
+
 OUTPUT_DIR = os.path.join("data", "majors")
 
 # The catalog's rule types, and how each maps to ours.
@@ -93,7 +95,8 @@ class Converter:
         self.group_ids = data["course_group_ids"]
         self.active = active_codes
         self.units = units or {}          # code -> fewest units it can be taken for
-        self.facts = facts or {}          # code -> its "departments" and "college", for list tests
+        self.facts = facts or {}          # code -> its "departments" and "college", for list tests,
+                                          # and "not_for_major" (see not_for_major)
         self.overrides = overrides
         # The rules whose list a hand fix makes a choice of (their old type no longer counts).
         changes = [change["node"] for fix in overrides.values() for change in fix.get("change", {}).values() if "node" in change]
@@ -165,15 +168,17 @@ class Converter:
         """Current courses that a catalog list's rule takes ("ANTH, numbered
         100-199") but that its copy of the list doesn't have yet: courses newer
         than the copy. Only when every test of the rule can be read and every
-        current course of the copy passes it, so a rule read wrongly adds nothing."""
+        current course of the copy passes it, so a rule read wrongly adds nothing.
+        A course whose own entry keeps it out of a major or minor ("Does NOT
+        count towards UD Comm major requirements") isn't added."""
         structure = course_set.get("structure")
         if not course_set["courses"] or not structure:
             return []
         facts = lambda code: self.facts.get(code) or {}
         if any(admits(code, structure, facts(code)) is not True for code in listed):
             return []
-        return sorted((code for code in self.active if code not in listed and admits(code, structure, facts(code))),
-                      key=sort_key)
+        return sorted((code for code in self.active if code not in listed and not facts(code).get("not_for_major")
+                       and admits(code, structure, facts(code))), key=sort_key)
 
     def impossible_set(self, structure):
         """Two lists of the catalog ("Feminist Studies Electives") say a course
@@ -574,6 +579,20 @@ def passes(code, test):
     raise ValueError("a list test we don't know: %s" % test)
 
 
+# A course's own entry that keeps it out of a major or minor: "Does NOT count
+# towards UD Comm major requirements", "will not be applied to the Comparative
+# Literature major or minor requirements", "cannot be used to satisfy any
+# economics major requirements", "May not be applied toward the major".
+NOT_FOR_MAJOR = re.compile(r"\b(?:not|n't|never|cannot)\b[^.;]{0,40}?\b(?:count|counts|apply|applied|applicable|use|used|"
+                           r"satisfy|fulfill|credit)\b[^.;]{0,80}?\b(?:major|minor)s?\b", re.I)
+
+
+def not_for_major(course):
+    """Does the course's own entry (comments or description) say it doesn't
+    count toward a major or minor?"""
+    return bool(NOT_FOR_MAJOR.search("%s %s" % (course.get("comments") or "", course.get("description") or "")))
+
+
 def admits(code, structure, facts):
     """Does a catalog list's rule take this current course? True, False, or
     None when the rule has a test we can't read. "facts" are the course's
@@ -741,7 +760,7 @@ def main():
     with open("data/raw_programs.json", encoding="utf-8") as f:
         data = json.load(f)
     with open("data/raw_courses.json", encoding="utf-8") as f:
-        courses = json.load(f)["courses"]
+        courses = with_extra_courses(json.load(f)["courses"])
     active = {c["code"] for c in courses}
     units = {}
     for c in courses:
@@ -751,7 +770,8 @@ def main():
     with open("data/program_overrides.json", encoding="utf-8") as f:
         overrides = json.load(f)["programs"]
 
-    facts = {c["code"]: {"departments": c.get("departments") or [], "college": c.get("college")} for c in courses}
+    facts = {c["code"]: {"departments": c.get("departments") or [], "college": c.get("college"),
+                         "not_for_major": not_for_major(c)} for c in courses}
     converter = Converter(data, active, overrides, units, facts)
     dept_names = data.get("department_names") or {}
     os.makedirs(OUTPUT_DIR, exist_ok=True)

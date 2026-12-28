@@ -282,6 +282,22 @@
     "x46WIpe6": {
      "node": {"limits": [{"least": 8, "units": true, "codes": [{"numbered": "MATH 100-199"}]}]},
      "why": "\"40 UD units are required, at least 28 of which must be in Mathematics\". The other courses of this concentration give 20 units of Mathematics, so 8 more must be among the electives."
+    },
+    "JZDfKO0E": {
+     "node": {
+      "items": [
+       {"items_of": "JZDfKO0E"},
+       {
+        "label": "40 upper-division units in all, at least 28 of them in Mathematics",
+        "may_share": true,
+        "type": "units",
+        "units": 40,
+        "items": [{"courses_of": ["JZDfKO0E"]}],
+        "limits": [{"least": 28, "units": true, "codes": [{"numbered": "MATH 100-199"}]}]
+       }
+      ]
+     },
+     "why": "\"40 UD units are required, at least 28 of which must be in Mathematics\". PSTAT 120A-B as a sequence, a PSTAT course after MATH 108B and PSTAT electives could together leave fewer than 28 units of Mathematics. The courses of the other lists count here too. (After the change to the three sequences above, so their alternatives are among the courses.)"
     }
    },
    "one_of_sections": {
@@ -1663,6 +1679,11 @@
     "why": "\"The following courses do not count toward upper-division major credit: EEMB 182, 183, 184, and 189; MCDB 183, 184, 194D, 194KF, 194MO, 194MR\"."
    },
    "change": {
+    "BsJniSOK": {
+     "node": {"limits": [{"least": 2, "codes": ["EEMB 103A", "EEMB 106", "EEMB 111", "EEMB 112", "EEMB 113", "EEMB 116", "EEMB 119", "EEMB 127L", "EEMB 136L", "EARTH 111L", "EEMB 144L", "EEMB 150A", "EEMB 150B", "EEMB 162"]}]},
+     "note": "Both courses must be laboratory courses (EARTH 111L counts as EEMB 136L).",
+     "why": "\"Two courses required from the following, including at least two laboratory courses\", with the notes' list of lab courses: EEMB 103A, 106, 111, 112, 113, 116, 119, 127L, 136L, 144L, 150A, 150B, 162. EARTH 111L is the list's other choice beside EEMB 136L."
+    },
     "ZZ8aUaLJ": {
      "node": {
       "type": "all",
@@ -2623,8 +2644,9 @@
   "BATHTR": {
    "change": {
     "nl0gr3jW": {
-     "node": {"items": ["THTR 122", "THTR 123", "THTR 124", "THTR 125", "THTR 119", "THTR 127", "THTR 129", "THTR 130", "THTR 131A", "THTR 132", "THTR 133A", "THTR 133B", "THTR 134", "THTR 134P", "THTR 135", "THTR 152A", "THTR 153P", "THTR 190", "THTR 194D", "THTR 195P", "THTR 199"]},
-     "why": "The catalog stores one course of this list by an internal ID (bnBVM7PRAghvH4Mu0rsh) that its course list doesn't have. The words list \"... 134, 134P, 135, 152A ...\", and the ID stands between THTR 134P and 152A, so it is THTR 135."
+     "node": {"items": ["THTR 122", "THTR 123", "THTR 124", "THTR 125", "THTR 119", "THTR 127", "THTR 129", "THTR 130", "THTR 131A", "THTR 132", "THTR 133A", "THTR 133B", "THTR 134", "THTR 134P", "THTR 135", "THTR 152A", "THTR 153P", "THTR 190", "THTR 194D", "THTR 195P", "THTR 199"], "limits": [{"least": 10, "units": true, "codes": ["THTR 122", "THTR 123", "THTR 124", "THTR 125"]}, {"least": 2, "codes": ["THTR 122", "THTR 123", "THTR 124", "THTR 125"]}]},
+     "note": "At least 10 of the 18 units from two or more of Theater 122, 123, 124 and 125.",
+     "why": "The catalog stores one course of this list by an internal ID (bnBVM7PRAghvH4Mu0rsh) that its course list doesn't have. The words list \"... 134, 134P, 135, 152A ...\", and the ID stands between THTR 134P and 152A, so it is THTR 135. And \"Ten units from at least two of the following courses: Theater 122, 123, 124, 125. Eight additional units from at least two of the following courses: ...\": the 18 units need at least 10 units and two courses of THTR 122-125."
     },
     "fpQqhfUm": {
      "node": {"items": [{"items_of": "fpQqhfUm"}, "THTR 183", "THTR 184"]},

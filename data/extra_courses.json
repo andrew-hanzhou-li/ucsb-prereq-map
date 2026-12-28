@@ -1,0 +1,77 @@
+{
+ "about": "Courses that the catalog's course search leaves out but that programs require: the advanced lessons of four B.M. emphases (double bass, trombone, tuba, percussion). They are active courses in the catalog's database (Coursedog, catalog 2026-27, read 2026-12-28 with the columns fetch.py asks for), but the filter that fetch.py shares with the catalog website doesn't return them, so raw_courses.json lacks them and the planner couldn't plan their quarters. build_majors.py, build_prereqs.py and build_graph.py read this file beside raw_courses.json; a course here that a later fetch brings is taken from the fetch. 'repeats' and 'max_units' are the record's numberOfRepeats and numberOfCredits (may be repeated to 36 units).",
+ "courses": [
+  {
+   "code": "MUS 126A",
+   "subject": "MUS",
+   "number": "126A",
+   "level": "upper",
+   "title": "Advanced Double Bass",
+   "units": "1-4",
+   "offered": [],
+   "prereq_text": "Passing of double bass sophomore audition.",
+   "comments": "May be repeated for credit to a maximum of 36 units. Taken for 4 units per quarter by BM Double Bass emphasis majors, and for 1-2 units per quarter byall others.",
+   "description": "Advanced double bass lessons.",
+   "college": "College of Letters and Science",
+   "departments": [
+    "MUSIC"
+   ],
+   "repeats": 35,
+   "max_units": 36
+  },
+  {
+   "code": "MUS 128B",
+   "subject": "MUS",
+   "number": "128B",
+   "level": "upper",
+   "title": "Advanced Trombone",
+   "units": "1-4",
+   "offered": [],
+   "prereq_text": "Passing of trombone sophomore audition.",
+   "comments": "May be repeated for credit to a maximum of 36 units. Taken for 4 units perquarter by BM Trombone emphasis majors, and 1-2 units per quarter by all others.",
+   "description": "Advanced trombone lessons.",
+   "college": "College of Letters and Science",
+   "departments": [
+    "MUSIC"
+   ],
+   "repeats": 35,
+   "max_units": 36
+  },
+  {
+   "code": "MUS 128D",
+   "subject": "MUS",
+   "number": "128D",
+   "level": "upper",
+   "title": "Advanced Tuba",
+   "units": "1-4",
+   "offered": [],
+   "prereq_text": "Passing of tuba sophomore audition.",
+   "comments": "May be repeated for credit to a maximum of 36 units. Taken for 4 units perquarter by BM Tuba emphasis majors, and for 1-2 units per quarter by all others.",
+   "description": "Advanced tuba lessons.",
+   "college": "College of Letters and Science",
+   "departments": [
+    "MUSIC"
+   ],
+   "repeats": 35,
+   "max_units": 36
+  },
+  {
+   "code": "MUS 129",
+   "subject": "MUS",
+   "number": "129",
+   "level": "upper",
+   "title": "Advanced Percussion",
+   "units": "1-4",
+   "offered": [],
+   "prereq_text": "Passing of percussion sophomore audition.",
+   "comments": "May be repeated for credit to a maximum of 36 units. Taken for 4 units perquarter by BM Percussion emphasis majors, and for 1 unit per quarter by allothers.",
+   "description": "Advanced percussion lessons.",
+   "college": "College of Letters and Science",
+   "departments": [
+    "MUSIC"
+   ],
+   "repeats": 35,
+   "max_units": 36
+  }
+ ]
+}
