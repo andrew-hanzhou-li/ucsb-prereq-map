@@ -345,7 +345,48 @@ def test_current_courses_added():
           "ELENG 194" in courses(rules["RxZFGdWt"]) and "ELENG 194" not in courses(rules["Pss6cx3h"]))
 
 
+def test_listed_once_keeps_the_rest():
+    # POLSCI 138E, typed twice in the catalog's list, is shown once, and the
+    # list keeps its other courses.
+    codes = [i.get("code") for i in labelled("political-economy-minor", "Globalization")[0]["items"]]
+    check("Political Economy minor: Globalization keeps SOCIOL 127, POLSCI 138E once",
+          "SOCIOL 127" in codes and codes.count("POLSCI 138E") == 1, codes)
+
+
+def test_words_for_students():
+    for stem in ("aerospace-engineering-and-business-administration-bs", "bioengineering-and-business-administration-bs",
+                 "civil-engineering-and-business-administration-bs",
+                 "electrical-engineering-and-computer-sciences-and-business-administration-bs",
+                 "industrial-engineering-and-operations-research-and-business-bs",
+                 "materials-science-and-engineering-and-business-administration-bs",
+                 "mechanical-engineering-and-business-administration-bs"):
+        words = " ".join(n.get("notes") or "" for s in program(stem)["sections"] for n in nodes(s["requirement"]))
+        check("%s: UGBA 196 001 and 002 listed once" % stem,
+              words.count("UGBA 196 001") == 1 and words.count("UGBA 196 002") == 1, words)
+    for stem, gone, once in (
+            ("buddhist-studies-minor", "Both are required", None),
+            ("life-science-business-and-entrepreneurship-ba-bs", "not in the rule", None),
+            ("molecular-and-cell-biology-ba", "not in the rule", None),
+            ("environmental-engineering-science-bs", "not in the rule", None),
+            ("city-and-regional-planning-minor", "not in the rule", None),
+            ("music-minor", "the ensembles included. A maximum", "transfer"),
+            ("dutch-studies-ba", None, "Please see an advisor for course approval"),
+            ("south-and-southeast-asian-studies-ba", None, "A maximum of 2 courses is allowed outside")):
+        words = " ".join(n.get(k) or "" for s in program(stem)["sections"] for n in nodes(s["requirement"])
+                         for k in ("notes", "text"))
+        if gone:
+            check("%s: no %r" % (stem, gone), gone not in words)
+        if once:
+            check("%s: %r said once" % (stem, once), words.count(once) == 1, words.count(once))
+    for n in [n for s in program("life-science-business-and-entrepreneurship-ba-bs")["sections"] for n in nodes(s["requirement"])]:
+        for part in (n.get("notes") or "").split("List B")[1:]:
+            lines = [l for l in part.split("\n")[1:] if l.startswith("- ")]
+            check("Life Science Business: List B names each course once", len(lines) == len(set(lines)))
+
+
 def main():
+    test_words_for_students()
+    test_listed_once_keeps_the_rest()
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
     test_exclusions_stay_out()

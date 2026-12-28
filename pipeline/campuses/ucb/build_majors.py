@@ -198,8 +198,13 @@ def with_translations(node, catalog, hand, misses):
         for other in (node.get("description"), node.get("notes")):
             more = [line for line in (other or "").split("\n") if line.strip() and line.strip() not in words]
             words = "\n".join([words] + more).strip()
+        words = without_repeats(words)
+        if "UGBA 196 001" in words and "UGBA 196 002" in words:
+            words = MET_TOPICS
         if rule and rule in hand:
             made = resolved(hand[rule]["node"], catalog)
+            if words == MET_TOPICS and made.get("text"):
+                made["text"] = words
             return dict(made, label=node.get("label") or made.get("label"),
                         notes=words, catalog_rule_id=rule)
         made = translated(node.get("text") or "", catalog)
@@ -210,6 +215,31 @@ def with_translations(node, catalog, hand, misses):
     if node.get("items"):
         node = dict(node, items=[with_translations(i, catalog, hand, misses) for i in node["items"]])
     return node
+
+
+# (The M.E.T. programs' record says this list twice, in a sentence and as a
+# list: students read it once.)
+MET_TOPICS = ("Take both: UGBA 196 001, \u201cManaging Technological Innovation\u201d, and "
+              "UGBA 196 002, \u201cEntrepreneurship and Strategic Growth\u201d (4 units).")
+
+
+def without_repeats(words):
+    """A course the catalog's list names twice under one heading ("List B" of
+    a Life Science track is typed out twice) is shown once."""
+    lines, listed = [], set()
+    for line in words.split("\n"):
+        heading = re.match(r"List \w+", line)
+        course = line[heading.end() if heading else 0:].strip()
+        if heading:
+            listed = set()
+        elif not course.startswith("- "):
+            listed = set()
+            lines.append(line)
+            continue
+        if course not in listed:
+            lines.append(line)
+        listed.add(course)
+    return "\n".join(lines)
 
 
 SECTION_CHOICES = os.path.join("data", "ucb", "section_choices.json")
