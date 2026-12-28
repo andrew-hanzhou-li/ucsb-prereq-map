@@ -188,6 +188,145 @@ def test_regex_speed():
     check("'for' phrases are fast on a long run of digits", time.time() - start < 0.5, time.time() - start)
 
 
+# ---- Programs (data/ucsd/programs, built by build_majors.py from data/ucsd/majors) ----
+
+def program(stem):
+    with open(os.path.join("data", "ucsd", "programs", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def walk(node):
+    yield node
+    for item in node.get("items", []):
+        yield from walk(item)
+
+
+def program_nodes(stem, test=lambda n: True):
+    return [n for s in program(stem)["sections"] for n in walk(s["requirement"]) if test(n)]
+
+
+def codes_in(node):
+    return {n["code"] for n in walk(node) if n.get("type") == "course"}
+
+
+BIOLOGY_BS = ["ecology-behavior-and-evolution-bs", "general-biology-bs", "human-biology-bs", "microbiology-bs",
+              "molecular-and-cell-biology-bs", "neurobiology-bs"]
+
+
+def test_bisp_lab_or_elective():
+    """A BISP 196/197/199 used for the lab can't be followed by another as an
+    elective (BIOL-ug "Special Studies Courses"). The planner can't count
+    that across two lists, so the sentence is shown on the electives."""
+    for stem in BIOLOGY_BS:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("BISP lab sentence on %s electives" % stem,
+              electives and all("cannot also use subsequent quarters of BISP 196, 197, or 199" in (n.get("notes") or "")
+                                for n in electives), len(electives))
+
+
+def test_philosophy_emphasis_five_courses():
+    """Mind, Brain, and Cognitive Sciences: five emphasis courses (PHIL-ug
+    "Optional Areas of Emphasis"), not three that assume both core picks are
+    on the list; the total stays fifteen. (A shared list would be truer to the
+    page, but Auto-fill then plans five courses too many.)"""
+    stem = "philosophy-ba-mind-brain-and-cognitive-sciences"
+    emphasis = [s["requirement"] for s in program(stem)["sections"] if s["name"].startswith("Area of Emphasis")][0]
+    check("philosophy emphasis: five of the nine", emphasis.get("count") == 5 and len(emphasis["items"]) == 9, emphasis.get("count"))
+    total = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Total course requirement"][0]
+    core = [s["requirement"] for s in program(stem)["sections"] if s["name"].startswith("Core")][0]
+    core_count = sum(1 if n["type"] == "course" else n.get("count", len(n.get("items", []))) for n in core["items"])
+    check("philosophy: fifteen courses in all", core_count + emphasis["count"] + sum(n["count"] for n in total["items"]) == 15,
+          (core_count, [n["count"] for n in total["items"]]))
+
+
+def test_world_literature_language_shared():
+    """World Literature and Culture: the secondary-language terminal course
+    (LTFR 2C, ...) may also finish the lower-division language sequence."""
+    stem = "world-literature-and-culture-ba"
+    terminal = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Secondary Language and Literature"][0]
+    lower = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Lower Division"][0]
+    check("world literature: terminal course shared", terminal.get("may_share") is True)
+    check("world literature: LTFR 2C in both lists", "LTFR 2C" in codes_in(terminal) and "LTFR 2C" in codes_in(lower))
+
+
+def test_retired_code_soc_117():
+    """Linguistics, Speech and Language Sciences: the page's SOC 117 is now
+    SOCI 117 (same as EDS 117); the retired code alone matched nothing."""
+    stem = "linguistics-ba-speech-and-language-sciences"
+    codes = set().union(*[codes_in(s["requirement"]) for s in program(stem)["sections"]])
+    check("SOC 117 replaced by SOCI 117 and EDS 117", "SOC 117" not in codes and {"SOCI 117", "EDS 117"} <= codes)
+
+
+def test_physics_biophysics_electives():
+    """Physics B.S. restricted electives: the Biophysics focus area's
+    "BI** 100-185" is a course list, without BISP courses and BIEB 176."""
+    electives = [s["requirement"] for s in program("physics-bs")["sections"] if s["name"] == "Restricted Electives"][0]
+    codes = codes_in(electives)
+    check("physics: BI** 100-185 counted", {"BIBC 100", "BICD 100", "BIEB 102", "BIMM 100", "BIPN 100"} <= codes)
+    check("physics: not BISP, BIEB 176 or BIPN 194", not any(c.startswith("BISP") for c in codes)
+          and "BIEB 176" not in codes and "BIPN 194" not in codes)
+    check("physics: no BI** words left", not any(n.get("type") == "text" and "BI**" in n["text"] for n in walk(electives)))
+
+
+def test_series_read_as_choices():
+    """A series named in a list of single courses is a choice of its parts:
+    ICAM "Choose one interdisciplinary course: ... MUS 174A-C", and
+    Pharmacological Chemistry "Two quarters of physical chemistry (CHEM
+    126A-B recommended; CHEM 130, 131, and 132 acceptable)"."""
+    interdisciplinary = program_nodes("interdisciplinary-computing-and-the-arts-ba",
+                                      lambda n: n.get("label") == "Interdisciplinary" and "MUS 174A" in codes_in(n))[0]
+    check("ICAM: MUS 174A, B, C each one option", interdisciplinary["count"] == 1 and
+          {"MUS 174A", "MUS 174B", "MUS 174C"} <= {i.get("code") for i in interdisciplinary["items"]})
+    physical = program_nodes("pharmacological-chemistry-bs", lambda n: n.get("label") == "Physical chemistry")[0]
+    shapes = sorted((i["type"], i.get("count"), tuple(sorted(codes_in(i)))) for i in physical["items"])
+    check("pharmacological chemistry: 126A-B, or two of 130-132",
+          shapes == [("all", None, ("CHEM 126A", "CHEM 126B")), ("choose", 2, ("CHEM 130", "CHEM 131", "CHEM 132"))], shapes)
+
+
+def test_four_bieb_courses():
+    """Ecology, Behavior, and Evolution: "Four upper-division BIEB courses (at
+    least four units each)" is four courses, not 16 units that a two-unit
+    BIEB 194 could help fill."""
+    four = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "Four upper-division BIEB courses")[0]
+    check("EBE: four BIEB courses", four["type"] == "choose" and four["count"] == 4, (four["type"], four.get("count")))
+    check("EBE: no BIEB 194, 102 or 150 among them", not {"BIEB 194", "BIEB 102", "BIEB 150"} & codes_in(four)
+          and "BIEB 121" in codes_in(four))
+
+
+def test_at_most_four_194_seminars():
+    """"Students may receive credit for up to four Advanced Topics in Modern
+    Biology (194) courses" (BIOL-ug): a limit on each biology major's electives."""
+    seminars = {"BIBC 194", "BICD 194", "BIEB 194", "BIMM 194", "BIPN 194", "BISP 194"}
+    for stem in BIOLOGY_BS + ["biology-bs-bioinformatics"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("at most four 194 seminars in %s" % stem, electives and all(
+            any(l.get("most") == 4 and set(l["codes"]) == seminars for l in n.get("limits", [])) and "up to four" in n["notes"]
+            for n in electives))
+
+
+def test_se_199_four_units_shown():
+    """Structural Engineering: SE 199 is a technical elective only when taken
+    for four units with a petition (SE-ug). The planner can't count that
+    condition, so the technical electives show it."""
+    for stem in ["structural-engineering-bs", "structural-engineering-bs-aerospace-structures",
+                 "structural-engineering-bs-civil-structures", "structural-engineering-bs-geotechnical-engineering",
+                 "structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Technical Electives (three courses)")
+        check("SE 199 condition shown in %s" % stem, len(electives) == 1 and "SE 199" in codes_in(electives[0])
+              and "total of four units" in electives[0].get("notes", ""))
+
+
+def test_business_psychology_open_elective_units():
+    """Business Psychology: "PSYC 100-111, 122-193, 195P (four units)" is a
+    four-unit elective, so the one-unit PSYC 192 alone doesn't finish it."""
+    for stem in ["business-psychology-bs", "business-psychology-bs-marketing", "business-psychology-bs-operations",
+                 "business-psychology-bs-stem"]:
+        elective = program_nodes(stem, lambda n: n.get("label") == "One Open Elective in Psychology")
+        check("open psychology elective is four units in %s" % stem, len(elective) == 1 and elective[0]["type"] == "units"
+              and elective[0]["units"] == 4 and "(four units)" in elective[0].get("notes", "")
+              and {"PSYC 101", "PSYC 195P", "AIP 197"} <= codes_in(elective[0]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -198,5 +337,15 @@ if __name__ == "__main__":
     test_readings(ucsd_parser)
     test_grades_per_course()
     test_regex_speed()
+    test_bisp_lab_or_elective()
+    test_philosophy_emphasis_five_courses()
+    test_world_literature_language_shared()
+    test_retired_code_soc_117()
+    test_physics_biophysics_electives()
+    test_series_read_as_choices()
+    test_four_bieb_courses()
+    test_at_most_four_194_seminars()
+    test_se_199_four_units_shown()
+    test_business_psychology_open_elective_units()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
