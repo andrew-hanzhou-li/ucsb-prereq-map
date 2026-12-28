@@ -8,9 +8,11 @@ wrong once. Needs data/ucd/raw_courses.json (from extract.py) for Davis's
 subject codes. The last check scores the reader on tests/ucd_labels.json.
 """
 
+import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, "pipeline")
@@ -331,6 +333,66 @@ def test_missing_courses():
           any(i.get("type") == "text" and "East Asian language" in i["text"] for n in eas for i in n.get("items") or []))
 
 
+def test_unit_caps():
+    """A page's cap in units ("Only 4 units from JPN 192, 197T, 198, 199") is
+    a limit in units, not one course; "Choose one: PLS 120 or STA 100" inside
+    a list counted in units counts one of them; "Two quarters" of a course is
+    two of it."""
+    majors = davis_majors()
+    one = lambda code: {"type": "course", "code": code}
+    made = majors.with_one_of_limits({"type": "units", "units": 9, "items": [
+        one("PLS 100C"), {"type": "choose", "count": 1, "items": [one("PLS 120"), one("STA 100")]},
+        {"type": "choose", "count": 1, "items": [{"type": "all", "items": [one("A 1"), one("A 2")]}, one("B 1")]}]})
+    check("caps: a one-of row in a unit list gets a one-course limit",
+          made.get("limits") == [{"most": 1, "codes": ["PLS 120", "STA 100"]}], made.get("limits"))
+    made = majors.with_one_of_limits({"type": "choose", "count": 2, "items": [
+        {"type": "choose", "count": 1, "items": [one("PLS 120"), one("STA 100")]}, one("SSC 109")]})
+    check("caps: not in a list counted in courses", "limits" not in made, made)
+
+    def limits_on(stem, code):
+        found = []
+        for section in program(stem)["sections"]:
+            stack = [section["requirement"]]
+            while stack:
+                node = stack.pop()
+                stack.extend(node.get("items") or [])
+                found += [l for l in node.get("limits") or [] if code in l["codes"]]
+        return found
+
+    check("caps: Precision Agriculture counts PLS 120 or STA 100",
+          {"most": 1, "codes": ["PLS 120", "STA 100"]} in limits_on("precision-agriculture-minor", "PLS 120"))
+    check("caps: Genetics & Genomics counts BIS 027A or 027B",
+          any(l.get("most") == 1 and set(l["codes"]) == {"BIS 027A", "BIS 027B"} for l in limits_on("genetics-genomics-bs", "BIS 027A")))
+    for stem, code, most in [("japanese-minor", "JPN 192", 4), ("japanese-ab", "JPN 198", 4), ("japanese-ab", "JPN 194H", 4),
+                             ("chinese-minor", "CHN 192", 4), ("biological-systems-engineering-bs", "EBS 192", 4),
+                             ("biomedical-engineering-bs", "BIM 192", 4), ("molecular-medical-microbiology-bs", "MMG 199", 3),
+                             ("spanish-ab", "SPA 199", 6), ("materials-science-engineering-bs", "ENG 035", 5),
+                             ("materials-science-engineering-bs", "EMS 199", 4), ("education-minor", "EDU 199", 4)]:
+        check("caps: %s: at most %d units of %s" % (stem, most, code),
+              any(l.get("most") == most and l.get("units") is True for l in limits_on(stem, code)), limits_on(stem, code))
+    led = [n for n in in_program("landscape-architecture-bs", "LED 190")]
+    check("caps: Landscape Architecture asks two quarters of LED 190",
+          len(led) == 1 and led[0]["type"] == "choose" and led[0]["count"] == 2, led)
+
+    # (No limit in courses where the list's own words give the cap in units.)
+    cap = re.compile(r"\b(?:only|up to|no more than|a maximum of|max)\s+(\d+)\s+units?\b", re.I)
+    wrong = []
+    for path in sorted(glob.glob(os.path.join("data", "ucd", "programs", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            found = json.load(f)
+        stack = [s["requirement"] for s in found.get("sections") or []]
+        while stack:
+            node = stack.pop()
+            stack.extend(node.get("items") or [])
+            for limit in node.get("limits") or []:
+                for sentence in re.split(r"[.;]", node.get("notes") or ""):
+                    counted = any(l.get("units") and set(limit["codes"]) & set(l["codes"]) for l in node["limits"])
+                    if not limit.get("units") and not counted and cap.search(sentence) and \
+                            any(re.search(r"\b%s\b" % re.escape(c.split()[1]), sentence) for c in limit["codes"]):
+                        wrong.append((os.path.basename(path), limit["codes"][:3], sentence.strip()[:80]))
+    check("caps: no cap in units written as a cap in courses", not wrong, wrong)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -342,5 +404,6 @@ if __name__ == "__main__":
     test_printed_units()
     test_retired_codes()
     test_missing_courses()
+    test_unit_caps()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

@@ -696,6 +696,40 @@ def with_units_by_hand(result, spec):
 # 7. Programs
 # ---------------------------------------------------------------------------
 
+def with_one_of_limits(node):
+    """In a list counted in units every course counts ("Choose 9 or more
+    units"), so a row "Choose one: PLS 120 or STA 100" inside it would count
+    both: a limit keeps it to one (to N for "choose N"). Only where the row's
+    options are single courses."""
+    for item in node.get("items") or []:
+        with_one_of_limits(item)
+    if node.get("type") != "units":
+        return node
+    for item in node["items"]:
+        if item.get("type") == "choose" and all(i.get("type") == "course" for i in item["items"]):
+            codes = [i["code"] for i in item["items"]]
+            limit = {"most": item.get("count", 1), "codes": codes}
+            # (One course under two codes, "GEL 192 or EPS 192", counts once already.)
+            courses = {one_course(c) for c in codes}
+            if len(courses) > limit["most"] and limit not in node.get("limits", []):
+                node.setdefault("limits", []).append(limit)
+    return node
+
+
+def one_course(code):
+    """A name for the course a code is: the same for an old code and the one
+    that took its place, and for the codes of one row ("GEL/ESP/EPS 150A")."""
+    seen, todo = {code}, [code]
+    while todo:
+        here = todo.pop()
+        for a, b in REPLACED:
+            for other in ((b,) if a == here else (a,) if b == here else ()):
+                if other not in seen:
+                    seen.add(other)
+                    todo.append(other)
+    return min(seen)
+
+
 def with_page_codes(node):
     """A retired code stays as the page writes it where the page also names the
     course that took its place in the same list: "MMG 102 or MIC 102" is MMG
@@ -808,7 +842,7 @@ def main():
                 if requirement.get("notes"):
                     result["narrative"].append(requirement["notes"])
                 continue
-            requirement = section["requirement"] = with_printed_units(without_doubles(with_page_codes(requirement)), catalog)
+            requirement = section["requirement"] = with_printed_units(with_one_of_limits(without_doubles(with_page_codes(requirement))), catalog)
             without_text_only_choices({"items": [requirement]})
             without_text_ids(requirement)
             kept.append(section)
