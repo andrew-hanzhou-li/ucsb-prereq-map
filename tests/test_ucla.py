@@ -127,7 +127,23 @@ def test_notes_and_limits():
             check("%s: %r: a limit names courses of its list" % (program, label), set(l["codes"]) <= codes(node), sorted(set(l["codes"]) - codes(node))[:5])
 
 
+def test_one_of_groups():
+    """A rule over groups, of which the student completes one, is a choice
+    between the groups, not one list of all their courses."""
+    node = group("computer-engineering-bs", "Capstone Design")
+    ways = [(w["type"], w.get("units"), sorted(codes(w))) for w in node.get("items", [])]
+    check("computer-engineering-bs: Capstone Design is 8 units of Systems Design or of Robotic Systems",
+          node.get("type") == "choose" and node.get("count") == 1 and
+          ways == [("units", 8, ["EC ENGR 180DA", "EC ENGR 180DW"]), ("units", 8, ["EC ENGR 183DA", "EC ENGR 183DB"])], ways)
+    node = group("linguistics-and-anthropology-ba", "Upper-Division Electives")
+    sociology = [i for i in node.get("items", []) if "SOCIOL CM124A" in codes(i)]
+    check("linguistics-and-anthropology-ba: 'Sociology CM124A or CM125' is one of the three electives",
+          len(sociology) == 1 and sociology[0]["type"] == "choose" and sociology[0]["count"] == 1 and
+          codes(sociology[0]) == {"SOCIOL CM124A", "COMM M144A", "SOCIOL CM125", "COMM M125"}, sociology)
+
+
 if __name__ == "__main__":
+    test_one_of_groups()
     test_allowed_courses()
     test_notes_and_limits()
     print("%d checks passed, %d failed" % (passed, failed))

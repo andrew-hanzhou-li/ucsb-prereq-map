@@ -371,6 +371,14 @@ class Converter:
             if line:
                 self.prose.append({"major": major, "rule_id": rule_id, "title": title, "text": line})
                 node = self.text_range(line) or open_list(line) or {"type": "text", "text": line}
+        elif units and re.search(r"\bfrom one of the following (?:groups|options|lists)\b", line, re.IGNORECASE) and len(parts) > 1 \
+                and all(p["type"] in ("all", "choose", "units") for p in parts):
+            # "Complete eight units from one of the following groups": Systems Design
+            # (EC ENGR 180DA, 180DW) or Robotic Systems (183DA, 183DB), not a mix.
+            amount = float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1))
+            amount = int(amount) if amount.is_integer() else amount
+            node = {"type": "choose", "count": 1,
+                    "items": [{"type": "units", "units": amount, "items": p["items"], "label": p.get("label")} for p in parts]}
         elif units and re.search(r"\bfrom\b|\bof the following\b", line, re.IGNORECASE):
             node = {"type": "units", "units": float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1)),
                     "items": lists_joined(parts)}

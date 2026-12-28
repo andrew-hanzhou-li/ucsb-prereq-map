@@ -437,24 +437,30 @@
         "notes": "Only one course may apply."
        },
        {
-        "type": "course",
-        "code": "SOCIOL CM124A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMM M144A",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "SOCIOL CM125",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "COMM M125",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "SOCIOL CM124A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMM M144A",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "SOCIOL CM125",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "COMM M125",
+          "status": "active"
+         }
+        ]
        }
       ],
       "count": 3,
@@ -627,5 +633,8 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "The catalog's option 'Sociology CM124A or CM125' is one of the three choices (COMM M144A and M125 are the same courses under Communication codes), not two."
+ ]
 }

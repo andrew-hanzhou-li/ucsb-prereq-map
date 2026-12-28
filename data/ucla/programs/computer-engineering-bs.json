@@ -803,30 +803,44 @@
       "open": true
      },
      {
-      "type": "units",
+      "type": "choose",
       "items": [
        {
-        "type": "course",
-        "code": "EC ENGR 180DA",
-        "status": "active"
+        "type": "units",
+        "items": [
+         {
+          "type": "course",
+          "code": "EC ENGR 180DA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EC ENGR 180DW",
+          "status": "active"
+         }
+        ],
+        "units": 8,
+        "label": "Systems Design"
        },
        {
-        "type": "course",
-        "code": "EC ENGR 180DW",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EC ENGR 183DA",
-        "status": "active"
-       },
-       {
-        "type": "course",
-        "code": "EC ENGR 183DB",
-        "status": "active"
+        "type": "units",
+        "items": [
+         {
+          "type": "course",
+          "code": "EC ENGR 183DA",
+          "status": "active"
+         },
+         {
+          "type": "course",
+          "code": "EC ENGR 183DB",
+          "status": "active"
+         }
+        ],
+        "units": 8,
+        "label": "Design of Robotic Systems"
        }
       ],
-      "units": 8,
+      "count": 1,
       "label": "Capstone Design"
      }
     ],
