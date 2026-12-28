@@ -540,6 +540,17 @@ def test_waivers():
           len(waiver) == 1 and [i["code"] for i in waiver[0]["items"]] == ["PHY 102", "PHY 104B"], waiver)
 
 
+def test_series_as_courses():
+    """Asian American Studies AB: 'six upper division ASA courses: 24' with
+    the ASA 194 & ASA 195 series on one row: two of the six, not one; at most
+    6 units of ASA 198/199."""
+    six = [n for n in in_program("asian-american-studies-ab", "ASA 194") if n.get("count") == 6]
+    check("series: ASA 194 and ASA 195 are two of the six courses",
+          len(six) == 1 and any(i.get("code") == "ASA 195" for i in six[0]["items"]), six[:1])
+    check("series: at most 6 units of ASA 198/199",
+          six and {"most": 6, "units": True, "codes": ["ASA 198", "ASA 199"]} in six[0].get("limits", []))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -561,5 +572,6 @@ if __name__ == "__main__":
     test_one_row_across_groups()
     test_emphasis_totals()
     test_waivers()
+    test_series_as_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
