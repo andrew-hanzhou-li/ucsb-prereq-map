@@ -365,6 +365,14 @@ def test_catalog_corrections():
     advanced = labelled_in(built_program("robotics-engineering-b-s")).get("Advanced Robotics Elective") or {}
     check("Robotics Engineering B.S.: the Advanced Robotics Elective is counted",
           advanced.get("type") == "choose" and advanced.get("count") == 1 and advanced.get("open") is True and "ECE 215" in (advanced.get("notes") or ""), advanced)
+    # Earth Sciences/Anthropology: "Students may count courses either from the CHEM 3 series or the
+    # CHEM 4 series, but they may not count both": the five science courses are one of two lists.
+    science = labelled_in(built_program("earth-sciences-anthropology-combined-major-b-a")).get("Plus five lower-division science courses") or {}
+    ways = science.get("items") or []
+    check("Earth Sciences/Anthropology: CHEM 3 and CHEM 4 series don't count together",
+          science.get("type") == "choose" and science.get("count") == 1 and len(ways) == 2 and all(w.get("count") == 5 for w in ways)
+          and "CHEM 3A" in codes_in(ways[0]) and "CHEM 4A" not in codes_in(ways[0]) and "CHEM 4A" in codes_in(ways[1]) and "CHEM 3A" not in codes_in(ways[1])
+          and all("BIOL 20A" in codes_in(w) for w in ways), [w.get("label") for w in ways])
     # Western Music: "an additional MUSC 105-series course, not already taken, or ... MUSC 120":
     # the comprehensive course can't also be the history elective, so nothing in it may share.
     program = built_program("music-b-a-western-music-concentration")

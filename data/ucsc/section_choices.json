@@ -3067,82 +3067,134 @@
        },
        {
         "type": "choose",
-        "count": 5,
+        "count": 1,
         "label": "Plus five lower-division science courses",
         "items": [
          {
-          "type": "course",
-          "code": "BIOL 20A"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20B"
-         },
-         {
-          "type": "course",
-          "code": "BIOE 20C"
-         },
-         {
-          "type": "all",
+          "type": "choose",
+          "count": 5,
+          "label": "With the CHEM 3 series",
           "items": [
            {
             "type": "course",
-            "code": "PHYS 6A"
+            "code": "BIOL 20A"
            },
            {
             "type": "course",
-            "code": "PHYS 6L"
+            "code": "BIOE 20B"
+           },
+           {
+            "type": "course",
+            "code": "BIOE 20C"
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6A"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6L"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6B"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6M"
+             }
+            ]
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3A"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3B"
+           },
+           {
+            "type": "course",
+            "code": "CHEM 3C"
            }
           ]
          },
          {
-          "type": "all",
+          "type": "choose",
+          "count": 5,
+          "label": "With the CHEM 4 series",
           "items": [
            {
             "type": "course",
-            "code": "PHYS 6B"
+            "code": "BIOL 20A"
            },
            {
             "type": "course",
-            "code": "PHYS 6M"
-           }
-          ]
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3A"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3B"
-         },
-         {
-          "type": "course",
-          "code": "CHEM 3C"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4A"
+            "code": "BIOE 20B"
            },
            {
             "type": "course",
-            "code": "CHEM 4AL"
-           }
-          ]
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "CHEM 4B"
+            "code": "BIOE 20C"
            },
            {
-            "type": "course",
-            "code": "CHEM 4BL"
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6A"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6L"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "PHYS 6B"
+             },
+             {
+              "type": "course",
+              "code": "PHYS 6M"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 4A"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 4AL"
+             }
+            ]
+           },
+           {
+            "type": "all",
+            "items": [
+             {
+              "type": "course",
+              "code": "CHEM 4B"
+             },
+             {
+              "type": "course",
+              "code": "CHEM 4BL"
+             }
+            ]
            }
           ]
          }
@@ -3151,7 +3203,7 @@
        }
       ]
      },
-     "why": "The page pairs MATH 11A with 11B (OR MATH 19A with 19B), and says a lab with its lecture counts as one of the five science courses; the file let 11A or 11B alone count, listed PHYS 6A/6L separately, and merged CHEM 4A-4BL into one course."
+     "why": "The page pairs MATH 11A with 11B (OR MATH 19A with 19B), and says a lab with its lecture counts as one of the five science courses; the file let 11A or 11B alone count, listed PHYS 6A/6L separately, and merged CHEM 4A-4BL into one course. 'Students may count courses either from the CHEM 3 series or the CHEM 4 series, but they may not count both': the five courses are one of two lists, one with each series."
     },
     {
      "section": "Disciplinary Communication (DC) Requirement",
