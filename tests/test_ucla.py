@@ -229,7 +229,32 @@ def test_unit_totals():
           (node.get("type"), node.get("units"), sorted(codes(node) ^ lists)[:5]))
 
 
+# Courses that "must be taken together to satisfy" one place: program, list,
+# the pairs (each one option of the list, and neither course alone).
+TOGETHER = [
+    ("biology-bs", "Information Flow", [["MIMG 100L", "MIMG 101"]]),
+    ("biology-bs", "Structure Function", [["MIMG 100L", "MIMG 101"]]),
+    ("biology-bs", "Systems", [["MIMG 100L", "MIMG 101"]]),
+    ("disability-studies-ba", "Category 1: Health Humanities and Bioethics", [["DIS STD M172", "DIS STD M172XP"], ["NURSING M172", "NURSING M172XP"]]),
+    ("disability-studies-ba", "Category 2: Access and Social Change", [["DIS STD M172", "DIS STD M172XP"], ["NURSING M172", "NURSING M172XP"]]),
+]
+
+
+def test_together():
+    for program, label, pairs in TOGETHER:
+        node = group(program, label, section_name="The Major")
+        # (The list may be inside a group of the same name.)
+        while len(node.get("items", [])) == 1 and node["items"][0].get("label") == label:
+            node = node["items"][0]
+        for pair in pairs:
+            options = [i for i in node.get("items", []) if i["type"] == "all" and sorted(codes(i)) == sorted(pair)]
+            alone = [i for i in node.get("items", []) if i["type"] == "course" and i["code"] in pair]
+            check("%s: %r takes %s together, as one option" % (program, label, " and ".join(pair)),
+                  len(options) == 1 and not alone, (len(options), [i["code"] for i in alone]))
+
+
 if __name__ == "__main__":
+    test_together()
     test_unit_totals()
     test_from_lists()
     test_ruled_out()

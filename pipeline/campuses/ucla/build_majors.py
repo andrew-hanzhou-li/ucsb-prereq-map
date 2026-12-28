@@ -360,6 +360,7 @@ class Converter:
         parts = with_preceding(parts)
         parts = repeated(parts, line)
         parts = applied_together(parts, line)
+        parts = taken_together(parts, line)
         node = None
         units = UNITS_RULE.match(line)
         choose = CHOOSE_RULE.match(line)
@@ -1393,6 +1394,36 @@ def applied_together(parts, line):
     return out
 
 
+def taken_together(parts, line):
+    """"Microbiology, Immunology, and Molecular Genetics 100L and 101 must be
+    taken together to satisfy requirement", "Disability Studies M172 and
+    M172XP, or Nursing M172 and M172XP, must be taken together to satisfy one
+    course": each pair is one option ("all" of both), in whichever list of the
+    group holds both."""
+    found = re.search(r"([^.]*?),?\s+must be taken together\b", line)
+    if not found:
+        return parts
+
+    def codes_under(items):
+        return {n["code"] for item in items for n in courses_in(item) if n.get("code")}
+    have = codes_under(parts)
+    pairs = [set(named_courses(clause, have)) for clause in re.split(r",?\s+or\s+", found.group(1))]
+    pairs = [pair for pair in pairs if len(pair) > 1]
+
+    def regroup(items):
+        items = [dict(i, items=regroup(i["items"])) if i.get("items") is not None else i for i in items]
+        for pair in pairs:
+            members = [i for i in items if i["type"] == "course" and i.get("code") in pair]
+            if len(members) != len(pair):
+                continue
+            first = items.index(members[0])
+            items = [i for i in items if not any(i is m for m in members)]
+            items.insert(first, {"type": "all", "items": members, "_together": True,
+                                 "label": " and ".join([members[0]["code"]] + [m["code"].rsplit(" ", 1)[-1] for m in members[1:]])})
+        return items
+    return regroup(parts)
+
+
 def repeated(parts, line):
     """"Complete Music Industry 1 three times and the following six courses":
     that course three times (a "choose 3" of the one course, filled by repeats)."""
@@ -1424,7 +1455,7 @@ def lists_joined(parts, keep_series=True):
     joined = []
     for part in parts:
         series = keep_series and re.search(r"series|sequence|/", part.get("label") or "", re.IGNORECASE)
-        if part["type"] == "all" and not series and (not part.get("optional") or part.get("_plain")):
+        if part["type"] == "all" and not series and not part.get("_together") and (not part.get("optional") or part.get("_plain")):
             joined.extend(lists_joined(part["items"], keep_series))
         else:
             joined.append(part)
