@@ -168,6 +168,9 @@ def translated(text, catalog):
         if not re.search(r"\d", line) and re.search(r"(?i)\b(?:pass/fail|letter\s+grade|not\s+be\s+accepted|approval)\b", line):
             continue
         return None
+    # ("H195 ... excluded" where the catalog has H195A and H195B, a course of
+    # two terms: both parts are excluded.)
+    skip |= {c for s in skip if s not in catalog for c in catalog if re.fullmatch(re.escape(s) + r"[A-Z]", c)}
     codes = [c for c in dict.fromkeys(codes) if c not in skip]
     if not codes:
         return None

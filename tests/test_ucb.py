@@ -12,10 +12,21 @@ import json
 import os
 import sys
 
+import importlib.util
+
 sys.path.insert(0, "pipeline")
 sys.path.insert(0, os.path.join("pipeline", "campuses", "ucb"))
 
-import build_majors as ucb_majors   # noqa: E402  (pipeline/campuses/ucb/build_majors.py)
+
+def load(name, path):
+    # (Under its own name: the converter loads pipeline/build_majors.py as "build_majors".)
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+ucb_majors = load("ucb_build_majors", os.path.join("pipeline", "campuses", "ucb", "build_majors.py"))
 import check_translations           # noqa: E402
 
 passed = failed = 0
@@ -125,10 +136,24 @@ def test_exclusions_stay_out():
     check("no translated list offers a retired course its words exclude", wrong == [], wrong[:10])
 
 
+def test_excluded_courses():
+    # "AGRS, GREEK, and LATIN H195 and 195B are excluded": H195 is the honors
+    # course of two terms, H195A and H195B (ucb/ancient-greek-and-roman-studies-minor/1).
+    made = ucb_majors.translated("Complete at least 20 units from the following:\n- Any AGRS 100-196 course\n"
+                                 "AGRS, GREEK, and LATIN H195 and 195B are excluded.", CATALOG)
+    got = [i["code"] for i in made["items"]]
+    check("converter: an excluded number takes out both terms of its course", "AGRS H195A" not in got and "AGRS H195B" not in got
+          and "AGRS 121" in got, got)
+    have = courses(labelled("ancient-greek-and-roman-studies-minor", "Minor Coursework")[0])
+    check("Classics minor: no H195A/H195B honors course counts",
+          not {"AGRS H195A", "AGRS H195B", "GREEK H195A", "GREEK H195B", "LATIN H195A", "LATIN H195B"} & set(have), sorted(have)[:5])
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
     test_exclusions_stay_out()
+    test_excluded_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
