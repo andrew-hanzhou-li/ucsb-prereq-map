@@ -223,6 +223,12 @@ def test_programs():
     check("computational physics: three upper-division courses, MATH 105A, 105B and 107 one by one",
           singly(node, ["MATH 105A", "MATH 105B", "MATH 107", "COMPSCI 166"]))
 
+    # Chicano/Latino Studies C: "one comparative ethnic studies course selected from African
+    # American Studies, Asian American Studies, or CHC/LAT 183" sets no level.
+    node = next(s["requirement"] for s in program("chicano-latino-studies-b-a")["sections"] if s["name"].startswith("C."))
+    check("chicano/latino studies: lower-division AFAM and ASIANAM count for C",
+          {"AFAM 40A", "ASIANAM 50", "AFAM 111A", "CHC/LAT 183"} <= set(codes_in(node)) and node["count"] == 1)
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
