@@ -333,7 +333,17 @@
       ],
       "count": 1,
       "label": "Laboratory",
-      "notes": "Select one course from:"
+      "notes": "Select one course from:",
+      "limits": [
+       {
+        "most": 12,
+        "units": true,
+        "codes": [
+         "MCD BIO 196B",
+         "MCD BIO 198C"
+        ]
+       }
+      ]
      },
      {
       "type": "all",
@@ -563,7 +573,25 @@
          }
         ],
         "units": 5,
-        "label": "Molecular, Cell, and Developmental Biology Upper-Division"
+        "label": "Molecular, Cell, and Developmental Biology Upper-Division",
+        "limits": [
+         {
+          "most": 12,
+          "units": true,
+          "codes": [
+           "MCD BIO 196A",
+           "MCD BIO 196B",
+           "MCD BIO 198A",
+           "MCD BIO 198B",
+           "MCD BIO 198C",
+           "MCD BIO 198D",
+           "MCD BIO 199A",
+           "MCD BIO 199B",
+           "MCD BIO 199C",
+           "MCD BIO 199D"
+          ]
+         }
+        ]
        },
        {
         "type": "units",
@@ -881,7 +909,25 @@
         ],
         "units": 5,
         "label": "Additional Electives",
-        "notes": "Select five additional units from the preceding list or the following list:"
+        "notes": "Select five additional units from the preceding list or the following list:",
+        "limits": [
+         {
+          "most": 12,
+          "units": true,
+          "codes": [
+           "MCD BIO 196A",
+           "MCD BIO 196B",
+           "MCD BIO 198A",
+           "MCD BIO 198B",
+           "MCD BIO 198C",
+           "MCD BIO 198D",
+           "MCD BIO 199A",
+           "MCD BIO 199B",
+           "MCD BIO 199C",
+           "MCD BIO 199D"
+          ]
+         }
+        ]
        },
        {
         "type": "units",
@@ -1242,6 +1288,22 @@
            "BIOSTAT 100",
            "STATS 100A"
           ]
+         },
+         {
+          "most": 12,
+          "units": true,
+          "codes": [
+           "MCD BIO 196A",
+           "MCD BIO 196B",
+           "MCD BIO 198A",
+           "MCD BIO 198B",
+           "MCD BIO 198C",
+           "MCD BIO 198D",
+           "MCD BIO 199A",
+           "MCD BIO 199B",
+           "MCD BIO 199C",
+           "MCD BIO 199D"
+          ]
          }
         ]
        }
@@ -1250,7 +1312,8 @@
       "notes": "Credit for a maximum of two upper-division developmental biology courses from Molecular, Cell, and Developmental Biology 138, C141, and 143 may be applied toward the major (138 is required, so at most one of C141 and 143 counts). A maximum of 4 units of approved seminar course credit may be applied toward the electives requirement."
      }
     ],
-    "label": "The Major"
+    "label": "The Major",
+    "notes": "A maximum of 12 units of upper-division independent research courses from Molecular, Cell, and Developmental Biology 196A and 196B, 198A through 198D or 199A through 199D may be applied toward the major."
    }
   },
   {
@@ -1406,6 +1469,8 @@
  ],
  "narrative": [],
  "overrides_applied": [
-  "Two caps that span the three elective lists (developmental biology courses) or that the catalog doesn't tie to course numbers (seminars): shown as the catalog's sentences."
+  "Two caps that span the three elective lists (developmental biology courses) or that the catalog doesn't tie to course numbers (seminars): shown as the catalog's sentences.",
+  "'A maximum of 12 units of upper-division independent research courses from Molecular, Cell, and Developmental Biology 196A and 196B, 198A through 198D or 199A through 199D may be applied toward the major.'",
+  "The limit holds for the whole major; each list counts it alone, so the sentence is also shown."
  ]
 }

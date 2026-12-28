@@ -1224,7 +1224,17 @@
           ],
           "count": 1,
           "label": "Research project-based course",
-          "notes": "One research project-based upper-division EEB course, as determined by the undergraduate curriculum committee."
+          "notes": "One research project-based upper-division EEB course, as determined by the undergraduate curriculum committee.",
+          "limits": [
+           {
+            "most": 8,
+            "units": true,
+            "codes": [
+             "EE BIOL 198C",
+             "EE BIOL 198D"
+            ]
+           }
+          ]
          },
          {
           "type": "units",
@@ -1236,7 +1246,16 @@
            }
           ],
           "units": 4,
-          "label": "Mentored research"
+          "label": "Mentored research",
+          "limits": [
+           {
+            "most": 4,
+            "units": true,
+            "codes": [
+             "EE BIOL 199"
+            ]
+           }
+          ]
          }
         ],
         "label": "Project",
@@ -1789,7 +1808,26 @@
         "count": 3,
         "label": "Coursework",
         "notes": "minimum 12 units; specific options set by course plan petition to the undergraduate curriculum committee",
-        "min_units": 12
+        "min_units": 12,
+        "limits": [
+         {
+          "most": 8,
+          "units": true,
+          "codes": [
+           "EE BIOL 198A",
+           "EE BIOL 198B",
+           "EE BIOL 198C",
+           "EE BIOL 198D"
+          ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "EE BIOL 199"
+          ]
+         }
+        ]
        }
       ],
       "count": 1,
@@ -2846,7 +2884,26 @@
         ],
         "count": 1,
         "label": "Ecology and Evolutionary Biology",
-        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Ecology and Evolutionary Biology 188SA through 196"
+        "notes": "rule gives no count; it is one option list under its parent requirement, count set there; except Ecology and Evolutionary Biology 188SA through 196",
+        "limits": [
+         {
+          "most": 8,
+          "units": true,
+          "codes": [
+           "EE BIOL 198A",
+           "EE BIOL 198B",
+           "EE BIOL 198C",
+           "EE BIOL 198D"
+          ]
+         },
+         {
+          "most": 4,
+          "units": true,
+          "codes": [
+           "EE BIOL 199"
+          ]
+         }
+        ]
        },
        {
         "type": "choose",
@@ -3939,7 +3996,7 @@
      }
     ],
     "label": "The Major",
-    "notes": "Complete the following courses (36 to 44 units) as follows: 4 units of morphology and systematics, 4 units of physiology, 12 units of ecology, behavior, and evolution, 8 to 16 culminating experience units, and 8 units of electives."
+    "notes": "Complete the following courses (36 to 44 units) as follows: 4 units of morphology and systematics, 4 units of physiology, 12 units of ecology, behavior, and evolution, 8 to 16 culminating experience units, and 8 units of electives. A maximum of 8 units of the Ecology and Evolutionary Biology 198 series or 4 units of Ecology and Evolutionary Biology 199 may be applied toward the major."
    }
   },
   {
@@ -4119,5 +4176,9 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'A maximum of 8 units of the Ecology and Evolutionary Biology 198 series or 4 units of Ecology and Evolutionary Biology 199 may be applied toward the major.'",
+  "The limit holds for the whole major; each list counts it alone, so the sentence is also shown."
+ ]
 }

@@ -444,7 +444,16 @@
       ],
       "count": 8,
       "label": "Areas of Concentration",
-      "notes": "Select eight courses total, four in one area of concentration and two additional courses from each of the remaining two areas:"
+      "notes": "Select eight courses total, four in one area of concentration and two additional courses from each of the remaining two areas:",
+      "limits": [
+       {
+        "most": 8,
+        "units": true,
+        "codes": [
+         "AF AMER 195"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",
@@ -907,7 +916,19 @@
       ],
       "count": 2,
       "label": "Additional Upper-Division Electives",
-      "notes": "Select two additional upper-division elective courses in African American studies (minimum 4 units) excluding African American Studies 188SA, 188SB, 188SC, 189, 189HC, and 195."
+      "notes": "Select two additional upper-division elective courses in African American studies (minimum 4 units) excluding African American Studies 188SA, 188SB, 188SC, 189, 189HC, and 195.",
+      "limits": [
+       {
+        "most": 8,
+        "units": true,
+        "codes": [
+         "AF AMER 198A",
+         "AF AMER 198B",
+         "AF AMER 198C",
+         "AF AMER 199"
+        ]
+       }
+      ]
      },
      {
       "type": "all",
@@ -921,7 +942,8 @@
       "label": "Senior Capstone Seminar"
      }
     ],
-    "label": "The Major"
+    "label": "The Major",
+    "notes": "No more than 8 graded units of African American Studies 195, 198A, 198B, 198C, and 199 may be applied toward the major."
    }
   },
   {
@@ -936,6 +958,8 @@
  ],
  "narrative": [],
  "overrides_applied": [
-  "'excluding African American Studies 188SA, 188SB, 188SC, 189, 189HC, and 195': 188A (4 units) isn't excluded."
+  "'excluding African American Studies 188SA, 188SB, 188SC, 189, 189HC, and 195': 188A (4 units) isn't excluded.",
+  "'No more than 8 graded units of African American Studies 195, 198A, 198B, 198C, and 199 may be applied toward the major.'",
+  "The limit holds for the whole major; each list counts it alone, so the sentence is also shown."
  ]
 }
