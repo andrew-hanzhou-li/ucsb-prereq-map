@@ -281,6 +281,16 @@ def test_programs():
     check("classics: GREEK 120 counts in the Greek Focus, as a course not in the catalogue",
           units is not None and {"type": "course", "code": "GREEK 120", "status": "inactive"} in units["items"])
 
+    # Rules in words that students didn't see.
+    def notes_of(stem):
+        return " ".join(n.get("notes") or "" for s in program(stem)["sections"] for n in nodes_of(s["requirement"]))
+    check("biology/education: the U.S. Constitution course or exam is shown",
+          "POL SCI 21A satisfies this requirement" in notes_of("biology-education-b-s"))
+    check("chicano/latino studies: the study abroad in Mexico option is shown",
+          "study abroad program in Mexico" in notes_of("chicano-latino-studies-b-a"))
+    check("global health minor: the capstone symposium is shown",
+          "presented at a symposium" in notes_of("global-health-minor"))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
