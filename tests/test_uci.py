@@ -261,6 +261,14 @@ def test_programs():
           node is not None and sorted(codes_in(p) for p in pairs) == [["CHEM 133", "CHEM 133L"], ["CHEM 150", "CHEM 150L"], ["CHEM 177", "CHEM 177L"]]
           and all(p["type"] == "choose" and p["count"] == 1 for p in pairs))
 
+    # Public Health Sciences B: "Three additional upper-division courses with at least two
+    # courses chosen from the Public Health Sciences topic area."
+    stem, section = "public-health-sciences-b-s", "B. Upper-Division Requirements"
+    topic, third = labelled(stem, section, "Public Health Sciences topic area"), labelled(stem, section, "One more upper-division course")
+    check("public health sciences: two from the topic area and one more upper-division course",
+          topic is not None and topic["count"] == 2 and third is not None and third["count"] == 1 and third.get("open")
+          and set(codes_in(topic)) <= set(codes_in(third)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
