@@ -88,7 +88,7 @@ def page_parts(tab):
     """The tab as a list of parts, in order:
     ("heading", level, text), ("paragraph", text), ("row", row)."""
     parts = []
-    pattern = r'<h([2-6])[^>]*>(.*?)</h\1>|<table class="sc_courselist".*?</table>|<p\b[^>]*>(.*?)</p>'
+    pattern = r'<h([2-6])[^>]*>(.*?)</h\1>|<table class="sc_courselist".*?</table>|<p\b[^>]*>(.*?)</p>|<[uo]l\b[^>]*>(.*?)</[uo]l>'
     for match in re.finditer(pattern, tab, re.S):
         if match.group(1):
             parts.append(("heading", int(match.group(1)), plain_text(match.group(2))))
@@ -96,6 +96,19 @@ def page_parts(tab):
             text = plain_text(match.group(3))
             if text:
                 parts.append(("paragraph", text))
+        elif match.group(4) is not None:
+            # (A bulleted list, "Successful completion of the minor requires the
+            # following:" then "No more than one course can be counted towards
+            # both the student's major and the minor": one paragraph with the
+            # sentence it follows.)
+            items = [plain_text(i).rstrip(" .;") for i in re.findall(r"<li\b[^>]*>(.*?)</li>", match.group(4), re.S)]
+            text = "; ".join(i for i in items if i)
+            if not text:
+                continue
+            if parts and parts[-1][0] == "paragraph" and parts[-1][1].endswith(":"):
+                parts[-1] = ("paragraph", parts[-1][1] + " " + text + ".")
+            else:
+                parts.append(("paragraph", text + "."))
         else:
             parts.append(("table",))
             for row in table_rows(match.group(0)):

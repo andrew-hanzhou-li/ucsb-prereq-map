@@ -393,6 +393,27 @@ def test_unit_caps():
     check("caps: no cap in units written as a cap in courses", not wrong, wrong)
 
 
+def test_bulleted_lists():
+    """A bulleted list on the Requirements tab is read with the sentence it
+    follows ("Successful completion of the minor requires the following:"),
+    not dropped."""
+    majors = davis_majors()
+    parts = majors.page_parts('<p>Successful completion of the minor requires the following:</p>'
+                              '<ul><li>All courses must be taken for a letter grade.</li>'
+                              '<li>No more than one course can be counted towards both the major and the minor.</li></ul>'
+                              '<ul><li>Alone.</li></ul>')
+    check("lists: bullets join the sentence they follow", parts == [
+        ("paragraph", "Successful completion of the minor requires the following: All courses must be taken for a letter grade; "
+                      "No more than one course can be counted towards both the major and the minor."),
+        ("paragraph", "Alone.")], parts)
+    for stem in ("agricultural-systems-environment-minor", "biomedical-engineering-minor",
+                 "environmental-horticulture-minor", "landscape-restoration-minor"):
+        check("lists: %s shows its major/minor overlap rule" % stem,
+              any("counted towards both" in n for n in program(stem)["narrative"]))
+    check("lists: Plant Biology shows its organic chemistry combinations",
+          any("CHE 128A - CHE 128B - CHE 129A - CHE 118C" in n for n in program("plant-biology-bs")["narrative"]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -405,5 +426,6 @@ if __name__ == "__main__":
     test_retired_codes()
     test_missing_courses()
     test_unit_caps()
+    test_bulleted_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
