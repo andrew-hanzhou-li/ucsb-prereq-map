@@ -256,6 +256,17 @@ def test_retired_code_soc_117():
     check("SOC 117 replaced by SOCI 117 and EDS 117", "SOC 117" not in codes and {"SOCI 117", "EDS 117"} <= codes)
 
 
+def test_physics_biophysics_electives():
+    """Physics B.S. restricted electives: the Biophysics focus area's
+    "BI** 100-185" is a course list, without BISP courses and BIEB 176."""
+    electives = [s["requirement"] for s in program("physics-bs")["sections"] if s["name"] == "Restricted Electives"][0]
+    codes = codes_in(electives)
+    check("physics: BI** 100-185 counted", {"BIBC 100", "BICD 100", "BIEB 102", "BIMM 100", "BIPN 100"} <= codes)
+    check("physics: not BISP, BIEB 176 or BIPN 194", not any(c.startswith("BISP") for c in codes)
+          and "BIEB 176" not in codes and "BIPN 194" not in codes)
+    check("physics: no BI** words left", not any(n.get("type") == "text" and "BI**" in n["text"] for n in walk(electives)))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -270,5 +281,6 @@ if __name__ == "__main__":
     test_philosophy_emphasis_shares_core()
     test_world_literature_language_shared()
     test_retired_code_soc_117()
+    test_physics_biophysics_electives()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
