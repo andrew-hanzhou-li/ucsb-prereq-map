@@ -436,6 +436,8 @@ CORRECTED_RULES = [
     ("actuarial-science-bs", "hNCaHO5F", "units 4"),
     # "Two courses ..., including at least two laboratory courses".
     ("physiology-bs", "BsJniSOK", "choose 2 (least 2)"),
+    # "40 UD units are required, at least 28 of which must be in Mathematics".
+    ("mathematics-ba", "JZDfKO0E", "all: all, choose 3, units 12, units 40 (least 28 units)"),
     ("communication-ba", "ChtyZ6ug", "units 40 (most 8 units, most 16 units, most 12 units, most 8 units)"),
     ("electrical-engineering-bs", "GttsdMau", "units 36 (most 4 units, most 1)"),
     ("mechanical-engineering-bs", "GKROlYLA", "all: choose 1, choose 1"),
