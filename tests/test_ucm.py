@@ -302,6 +302,22 @@ def test_statics_either_code():
           {"ENGR 120", "ENGR 155"} <= {i.get("code") for i in rule["items"]}, rule)
 
 
+def test_philosophy_additional_courses():
+    """Philosophy B.A.: "Complete two additional upper division courses in
+    Philosophy." Any upper division PHIL course counts, also one from the
+    History, Core Areas or Applications lists (each course still counts
+    once); PHIL 191 is required by name."""
+    import re
+    with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
+        upper = {c["code"] for c in json.load(f)["courses"]
+                 if c["code"].startswith("PHIL ") and 100 <= int(re.search(r"\d+", c["code"][5:]).group(0)) < 200}
+    rule = program_rule("philosophy-b-a", "Upper Division Major Requirements", "Additional Elective Requirement")
+    have = set(rule_codes(rule))
+    check("Philosophy's additional electives are any upper division PHIL course",
+          rule["count"] == 2 and upper - {"PHIL 191"} <= have and "PHIL 191" not in have,
+          sorted(upper - {"PHIL 191"} - have))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -313,5 +329,6 @@ if __name__ == "__main__":
     test_or_rows_in_units_lists()
     test_limits_name_courses_of_their_list()
     test_statics_either_code()
+    test_philosophy_additional_courses()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
