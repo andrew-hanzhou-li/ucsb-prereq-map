@@ -224,6 +224,20 @@ def test_bisp_lab_or_elective():
                                 for n in electives), len(electives))
 
 
+def test_philosophy_emphasis_shares_core():
+    """Mind, Brain, and Cognitive Sciences: five emphasis courses, and a core
+    course on the list counts there too (PHIL-ug "Optional Areas of Emphasis")."""
+    stem = "philosophy-ba-mind-brain-and-cognitive-sciences"
+    emphasis = [s["requirement"] for s in program(stem)["sections"] if s["name"].startswith("Area of Emphasis")][0]
+    check("philosophy emphasis: five of the nine", emphasis.get("count") == 5 and len(emphasis["items"]) == 9, emphasis.get("count"))
+    check("philosophy emphasis: shared with the core", emphasis.get("may_share") is True)
+    total = [s["requirement"] for s in program(stem)["sections"] if s["name"] == "Total course requirement"][0]
+    core = [s["requirement"] for s in program(stem)["sections"] if s["name"].startswith("Core")][0]
+    core_count = sum(1 if n["type"] == "course" else n.get("count", len(n.get("items", []))) for n in core["items"])
+    check("philosophy: fifteen courses in all", core_count + sum(n["count"] for n in total["items"]) == 15,
+          (core_count, [n["count"] for n in total["items"]]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -235,5 +249,6 @@ if __name__ == "__main__":
     test_grades_per_course()
     test_regex_speed()
     test_bisp_lab_or_elective()
+    test_philosophy_emphasis_shares_core()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
