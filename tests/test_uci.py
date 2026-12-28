@@ -162,6 +162,16 @@ def test_programs():
     check("theoretical chemistry: further courses take honors research once",
           node is not None and set(honors) <= set(codes_in(node)) and {"most": 1, "codes": honors} in (node.get("limits") or []))
 
+    # Computational Physics: "Students in the computational track can use one of these
+    # courses [the programming list] to satisfy the major requirement" (PHYSICS 53).
+    stem = "physics-b-s-concentration-in-computational-physics"
+    node = labelled(stem, "Departmental Requirements", "Programming course")
+    check("computational physics: any listed programming course meets the major's PHYSICS 53",
+          node is not None and node["type"] == "choose" and node["count"] == 1 and
+          {"PHYSICS 53", "I&C SCI 31", "EECS 12", "MATH 9"} <= set(codes_in(node)))
+    top = [i for s in program(stem)["sections"] if s["name"] == "Departmental Requirements" for i in s["requirement"]["items"]]
+    check("computational physics: PHYSICS 53 is no longer required outright", not any(i.get("code") == "PHYSICS 53" for i in top))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")

@@ -125,10 +125,77 @@
       ]
      },
      {
-      "type": "course",
-      "code": "PHYSICS 53",
-      "status": "active",
-      "notes": "Or another programming course."
+      "type": "choose",
+      "count": 1,
+      "items": [
+       {
+        "type": "course",
+        "code": "I&C SCI 31",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI 32",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI H32",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "I&C SCI 33",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 10",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 12",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 20",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "EECS 22",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 20",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "ENGRCEE 21",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 9",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "MATH 10",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "PHYSICS 53",
+        "status": "active"
+       }
+      ],
+      "label": "Programming course",
+      "notes": "PHYSICS 53, or another programming course from the concentration's list. The page: 'Students in the computational track can use one of these courses to satisfy the major requirement.'"
      },
      {
       "type": "course",
@@ -338,7 +405,7 @@
      {
       "type": "choose",
       "count": 3,
-      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. Students in the computational track can use one of these courses to satisfy the major requirement.",
+      "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required.",
       "items": [
        {
         "type": "all",
@@ -585,7 +652,9 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division."
+  "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division.",
+  "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course.",
+  "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
  ],
  "courses": [
   {
@@ -601,22 +670,22 @@
   {
    "code": "EECS 10",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "EECS 12",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "EECS 20",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "EECS 22",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "ENGRCEE 11",
@@ -626,12 +695,12 @@
   {
    "code": "ENGRCEE 20",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "ENGRCEE 21",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "ENGRMAE 185",
@@ -641,22 +710,22 @@
   {
    "code": "I&C SCI 31",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "I&C SCI 32",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "I&C SCI 33",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "I&C SCI H32",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "MATH 2A",
@@ -696,12 +765,12 @@
   {
    "code": "MATH 9",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "MATH 10",
    "status": "active",
-   "section": "Computational Physics: lower-division electives"
+   "section": "Departmental Requirements"
   },
   {
    "code": "MATH 105A",

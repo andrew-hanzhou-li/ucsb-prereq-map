@@ -2998,7 +2998,7 @@
        {
         "type": "choose",
         "count": 3,
-        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required. Students in the computational track can use one of these courses to satisfy the major requirement.",
+        "notes": "Complete at least three courses from the following (Machine Learning: CHEM 239 and PHYSICS 223 are graduate courses, left out; Numerical Analysis; Data and Statistics; Other). A total of six elective courses are required.",
         "items": [
          {
           "type": "all",
@@ -3126,6 +3126,37 @@
       ]
      },
      "why": "The page says 'A total of six elective courses are required' with up to three lower-division courses (one programming) and at least three upper-division."
+    }
+   ],
+   "edits": [
+    {
+     "section": "Departmental Requirements",
+     "drop": [
+      "PHYSICS 53"
+     ],
+     "why": "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
+    },
+    {
+     "section": "Departmental Requirements",
+     "new": "Programming course",
+     "position": 9,
+     "add": [
+      "I&C SCI 31",
+      "I&C SCI 32",
+      "I&C SCI H32",
+      "I&C SCI 33",
+      "EECS 10",
+      "EECS 12",
+      "EECS 20",
+      "EECS 22",
+      "ENGRCEE 20",
+      "ENGRCEE 21",
+      "MATH 9",
+      "MATH 10",
+      "PHYSICS 53"
+     ],
+     "note": "PHYSICS 53, or another programming course from the concentration's list. The page: 'Students in the computational track can use one of these courses to satisfy the major requirement.'",
+     "why": "The major lists 'PHYSICS 53 (or another programming course)', and the concentration's footnote 1 on its programming list says 'Students in the computational track can use one of these courses to satisfy the major requirement.' So any course of that list meets the major's programming course."
     }
    ]
   },
