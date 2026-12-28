@@ -186,29 +186,30 @@
       ]
      },
      {
-      "type": "choose",
-      "count": 1,
+      "type": "all",
       "label": "d)",
+      "notes": "MATH 008B or MATH 009A, and then MATH 009B (or equivalent).",
       "items": [
        {
-        "type": "course",
-        "code": "MATH 008B",
-        "status": "inactive"
-       },
-       {
-        "type": "all",
+        "type": "choose",
+        "count": 1,
         "items": [
+         {
+          "type": "course",
+          "code": "MATH 008B",
+          "status": "inactive"
+         },
          {
           "type": "course",
           "code": "MATH 009A",
           "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "MATH 009B",
-          "status": "active"
          }
         ]
+       },
+       {
+        "type": "course",
+        "code": "MATH 009B",
+        "status": "active"
        }
       ]
      },
@@ -259,7 +260,7 @@
   }
  ],
  "overrides_applied": [
-  "Page text b) 'CHEM 112A, CHEM 112B, CHEM 112C or equivalent' and e) 'STAT 100A or equivalent': both codes are retired. The equivalents given are the catalog's current organic sequence (CHEM 008A-C with labs) and STAT 010, the course titled Introduction to Statistics."
+  "Page text b) 'CHEM 112A, CHEM 112B, CHEM 112C or equivalent' and e) 'STAT 100A or equivalent': both codes are retired. The equivalents given are the catalog's current organic sequence (CHEM 008A-C with labs) and STAT 010, the course titled Introduction to Statistics. d) 'MATH 008B or MATH 009A, MATH 009B' is (MATH 008B or 009A) and MATH 009B: MATH 008B alone does not finish it (p. 167)."
  ],
  "courses": [
   {

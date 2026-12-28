@@ -320,6 +320,16 @@ def test_versions_of_one_course_count_once():
                                                    {"type": "course", "code": "ANTH 127S", "status": "active"}]} in minor["items"], minor["label"])
 
 
+def test_biomedical_math_grouping():
+    """Biomedical Sciences d) "MATH 008B or MATH 009A, MATH 009B" (catalog
+    p. 167) is (MATH 008B or 009A) and MATH 009B: MATH 008B alone is not enough."""
+    def short(node):
+        return node["code"] if node["type"] == "course" else [node["type"], node.get("count")] + [short(i) for i in node["items"]]
+    d = next(i for i in program_node("biomedical-sciences-b-s", "Biological Sciences Core")["items"] if i.get("label") == "d)")
+    check("Riverside Biomedical Sciences d): (MATH 008B or 009A) and 009B",
+          short(d) == ["all", None, ["choose", 1, "MATH 008B", "MATH 009A"], "MATH 009B"], short(d))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -334,5 +344,6 @@ if __name__ == "__main__":
     test_courses_the_catalog_allows_are_in_lists()
     test_program_wide_rules_are_shown()
     test_versions_of_one_course_count_once()
+    test_biomedical_math_grouping()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
