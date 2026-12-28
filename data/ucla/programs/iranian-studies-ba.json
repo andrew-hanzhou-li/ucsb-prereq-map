@@ -542,16 +542,38 @@
         "type": "course",
         "code": "POL SCI 157",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IRANIAN 197",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "IRANIAN 199",
+        "status": "active"
        }
       ],
       "count": 4,
       "label": "Electives",
-      "notes": "Select four upper-division courses from the Iranian studies subject area or from the following list:"
+      "notes": "Select four upper-division courses from the Iranian studies subject area or from the following list: A maximum of two Iranian 197 or 199 courses (8 units total) may be applied toward the major.",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "IRANIAN 197",
+         "IRANIAN 199"
+        ]
+       }
+      ]
      }
     ],
     "label": "The Major"
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Select four upper-division courses from the Iranian studies subject area' and 'A maximum of two Iranian 197 or 199 courses (8 units total) may be applied toward the major.'"
+ ]
 }

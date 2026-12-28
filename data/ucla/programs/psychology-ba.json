@@ -20,9 +20,37 @@
         "status": "active"
        },
        {
-        "type": "course",
-        "code": "PSYCH 115",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "label": "PSYCH 115 or PSYCH M117A, PSYCH M117B, PSYCH M117C",
+        "items": [
+         {
+          "type": "course",
+          "code": "PSYCH 115",
+          "status": "active"
+         },
+         {
+          "type": "all",
+          "label": "PSYCH M117A, PSYCH M117B, PSYCH M117C",
+          "items": [
+           {
+            "type": "course",
+            "code": "PSYCH M117A",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M117B",
+            "status": "active"
+           },
+           {
+            "type": "course",
+            "code": "PSYCH M117C",
+            "status": "active"
+           }
+          ]
+         }
+        ]
        },
        {
         "type": "course",
@@ -73,28 +101,6 @@
         "type": "course",
         "code": "PSYCH 155B",
         "status": "active"
-       },
-       {
-        "type": "all",
-        "items": [
-         {
-          "type": "course",
-          "code": "PSYCH M117A",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSYCH M117B",
-          "status": "active"
-         },
-         {
-          "type": "course",
-          "code": "PSYCH M117C",
-          "status": "active"
-         }
-        ],
-        "label": "Substitution for Psych 115",
-        "notes": "Psychology 115 may be substituted with Psychology M117A, M117B, M117C. Students who complete Psychology M117A, M117B, M117C receive equivalent credit for course 115 and two upper-division psychology electives. All three courses must be completed to receive psychology elective credit."
        }
       ],
       "count": 5,

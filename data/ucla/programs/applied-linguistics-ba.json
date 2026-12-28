@@ -397,7 +397,17 @@
       ],
       "count": 2,
       "label": "Upper-Division Linguistics Electives",
-      "notes": "Select two upper-division elective courses taught in the Linguistics Department (minimum 4 graded units each) from:"
+      "notes": "Select two upper-division elective courses taught in the Linguistics Department (minimum 4 graded units each) from: No more than one course from 197, 198A, 198B, and 199 may be applied toward the major.",
+      "limits": [
+       {
+        "most": 1,
+        "codes": [
+         "LING 197",
+         "LING 198A",
+         "LING 199"
+        ]
+       }
+      ]
      },
      {
       "type": "choose",
@@ -748,5 +758,8 @@
    "optional": true
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'No more than one course from 197, 198A, 198B, and 199 may be applied toward the major.' (The same limit as Linguistics B.A.; 198B isn't in this list.)"
+ ]
 }

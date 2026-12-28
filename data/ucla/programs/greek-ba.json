@@ -31,34 +31,40 @@
           "type": "all",
           "items": [
            {
-            "type": "course",
-            "code": "GREEK 1",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GREEK 2",
-            "status": "active"
-           },
-           {
-            "type": "course",
-            "code": "GREEK 3",
-            "status": "active"
+            "type": "choose",
+            "count": 1,
+            "label": "GREEK 1, GREEK 2, GREEK 3 or GREEK 16",
+            "items": [
+             {
+              "type": "all",
+              "label": "GREEK 1, GREEK 2, GREEK 3",
+              "items": [
+               {
+                "type": "course",
+                "code": "GREEK 1",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "GREEK 2",
+                "status": "active"
+               },
+               {
+                "type": "course",
+                "code": "GREEK 3",
+                "status": "active"
+               }
+              ]
+             },
+             {
+              "type": "course",
+              "code": "GREEK 16",
+              "status": "active"
+             }
+            ]
            }
           ],
           "label": "Greek 1, 2, and 3"
-         },
-         {
-          "type": "all",
-          "items": [
-           {
-            "type": "course",
-            "code": "GREEK 16",
-            "status": "active"
-           }
-          ],
-          "label": "Greek 16",
-          "notes": "Greek 16 may be substituted for Greek 1, 2, 3."
          }
         ],
         "count": 1,
@@ -657,7 +663,8 @@
       "label": "Capstone Seminar"
      }
     ],
-    "label": "The Major"
+    "label": "The Major",
+    "notes": "Complete 11 courses as follows: seven upper-division Greek courses, including course 110; three upper-division courses in classical civilization and/or ancient history; and one capstone seminar."
    }
   },
   {

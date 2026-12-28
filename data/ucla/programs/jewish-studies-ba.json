@@ -738,16 +738,50 @@
         "type": "course",
         "code": "JEWISH M184C",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "JEWISH 197",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "JEWISH 199",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HEBREW 197",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "HEBREW 199",
+        "status": "active"
        }
       ],
       "count": 6,
       "label": "Electives",
-      "notes": "Select six upper-division elective courses from Hebrew subject area or Jewish studies subject area or from the following list:"
+      "notes": "Select six upper-division elective courses from Hebrew subject area or Jewish studies subject area or from the following list: A maximum of two 197 or 199 courses (8 units total) may be applied toward the major.",
+      "limits": [
+       {
+        "most": 2,
+        "codes": [
+         "JEWISH 197",
+         "JEWISH 199",
+         "HEBREW 197",
+         "HEBREW 199"
+        ]
+       }
+      ]
      }
     ],
     "label": "The Major"
    }
   }
  ],
- "narrative": []
+ "narrative": [],
+ "overrides_applied": [
+  "'Select six upper-division elective courses from Hebrew subject area or Jewish studies subject area' and 'A maximum of two 197 or 199 courses (8 units total) may be applied toward the major.'"
+ ]
 }

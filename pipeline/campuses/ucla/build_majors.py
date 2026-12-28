@@ -119,6 +119,17 @@ SPLIT_RULE = re.compile(r"^Select\b[^:]*?\b" + COUNT + r"\s+courses?\b[^:]*?\ban
 ALL_RULE = re.compile(r"^(?:Complete|Take)\b[^:]*\b(?:as follows|the following|all)\b", re.IGNORECASE)
 
 
+def says_more(line):
+    """A "complete all" line with a rule of its own after it: "Complete the
+    following course. All capstone projects ... take the form of an electronic
+    portfolio", "Complete the following two departmental breadth courses (if one
+    or both of these courses are taken as part of the technical breadth
+    requirement, students must select a replacement ...)". Its words are kept."""
+    first = re.match(r"[^.:(]*", line).group(0)
+    rest = line[len(first):].lstrip(".: ")
+    return len(re.sub(r"\s*\((?:or|and|see|e\.g\.)[^()]*\)", "", rest)) > 40
+
+
 def plain(markup):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", markup or "")).strip()
 
@@ -349,6 +360,7 @@ class Converter:
         parts = with_preceding(parts)
         parts = repeated(parts, line)
         parts = applied_together(parts, line)
+        parts = taken_together(parts, line)
         node = None
         units = UNITS_RULE.match(line)
         choose = CHOOSE_RULE.match(line)
@@ -360,6 +372,14 @@ class Converter:
             if line:
                 self.prose.append({"major": major, "rule_id": rule_id, "title": title, "text": line})
                 node = self.text_range(line) or open_list(line) or {"type": "text", "text": line}
+        elif units and re.search(r"\bfrom one of the following (?:groups|options|lists)\b", line, re.IGNORECASE) and len(parts) > 1 \
+                and all(p["type"] in ("all", "choose", "units") for p in parts):
+            # "Complete eight units from one of the following groups": Systems Design
+            # (EC ENGR 180DA, 180DW) or Robotic Systems (183DA, 183DB), not a mix.
+            amount = float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1))
+            amount = int(amount) if amount.is_integer() else amount
+            node = {"type": "choose", "count": 1,
+                    "items": [{"type": "units", "units": amount, "items": p["items"], "label": p.get("label")} for p in parts]}
         elif units and re.search(r"\bfrom\b|\bof the following\b", line, re.IGNORECASE):
             node = {"type": "units", "units": float(count_of(units.group(1)) if not re.match(r"[\d.]+$", units.group(1)) else units.group(1)),
                     "items": lists_joined(parts)}
@@ -563,8 +583,13 @@ class Converter:
         if node is not None and node["type"] in ("all", "choose", "units"):
             # Optional groups count only where the major requires them as a whole:
             # inside a choice, "the honors series" is one of the ways to meet it.
+            # (Not a substitution, "Earth, Planetary, and Space Sciences 1 may be
+            # substituted with ...": with_substitutes() makes it an option of the
+            # course it replaces, so the two don't count as two of the three.)
             for part in node["items"]:
-                if node["type"] != "all" and part.get("optional"):
+                own = (part.get("_line") or part.get("notes") or "").strip()
+                if node["type"] != "all" and part.get("optional") and \
+                        not (SUBSTITUTE_FOR.match(own) or SUBSTITUTE_WITH.match(own) or SUBSTITUTE_SERIES.search(own)):
                     del part["optional"]
         if node is not None and node["type"] != "text" and (OPTIONAL_TITLE.search(title) or
                                                        (not IMPERATIVE.match(line) and OPTIONAL_LINE.search(line)) or
@@ -574,7 +599,7 @@ class Converter:
             return None
         if node["type"] != "text" and title:
             node["label"] = title
-        if node["type"] != "text" and line and (not ALL_RULE.match(line) or (
+        if node["type"] != "text" and line and (not ALL_RULE.match(line) or says_more(line) or (
                 # ("Complete a total of 10 courses … Five courses must be from labor studies":
                 # a list with a limit keeps the rule that states it.)
                 node["type"] in ("choose", "units")
@@ -1080,6 +1105,11 @@ def pruned(node):
         inner = dict(items[0])
         if node.get("label") and not inner.get("label"):
             inner["label"] = node["label"]
+        # (The outer one's words stay: "Students must complete two quarters of
+        # Ethnomusicology 186. Additionally, ... 5 to 10 pages of writing" says
+        # more than the inner "taken two times".)
+        if node.get("notes") and (not inner.get("notes") or re.fullmatch(r"taken \w+ times", inner["notes"])):
+            inner["notes"] = node["notes"]
         return inner
     return dict(node, items=items)
 
@@ -1369,6 +1399,36 @@ def applied_together(parts, line):
     return out
 
 
+def taken_together(parts, line):
+    """"Microbiology, Immunology, and Molecular Genetics 100L and 101 must be
+    taken together to satisfy requirement", "Disability Studies M172 and
+    M172XP, or Nursing M172 and M172XP, must be taken together to satisfy one
+    course": each pair is one option ("all" of both), in whichever list of the
+    group holds both."""
+    found = re.search(r"([^.]*?),?\s+must be taken together\b", line)
+    if not found:
+        return parts
+
+    def codes_under(items):
+        return {n["code"] for item in items for n in courses_in(item) if n.get("code")}
+    have = codes_under(parts)
+    pairs = [set(named_courses(clause, have)) for clause in re.split(r",?\s+or\s+", found.group(1))]
+    pairs = [pair for pair in pairs if len(pair) > 1]
+
+    def regroup(items):
+        items = [dict(i, items=regroup(i["items"])) if i.get("items") is not None else i for i in items]
+        for pair in pairs:
+            members = [i for i in items if i["type"] == "course" and i.get("code") in pair]
+            if len(members) != len(pair):
+                continue
+            first = items.index(members[0])
+            items = [i for i in items if not any(i is m for m in members)]
+            items.insert(first, {"type": "all", "items": members, "_together": True,
+                                 "label": " and ".join([members[0]["code"]] + [m["code"].rsplit(" ", 1)[-1] for m in members[1:]])})
+        return items
+    return regroup(parts)
+
+
 def repeated(parts, line):
     """"Complete Music Industry 1 three times and the following six courses":
     that course three times (a "choose 3" of the one course, filled by repeats)."""
@@ -1400,7 +1460,7 @@ def lists_joined(parts, keep_series=True):
     joined = []
     for part in parts:
         series = keep_series and re.search(r"series|sequence|/", part.get("label") or "", re.IGNORECASE)
-        if part["type"] == "all" and not series and (not part.get("optional") or part.get("_plain")):
+        if part["type"] == "all" and not series and not part.get("_together") and (not part.get("optional") or part.get("_plain")):
             joined.extend(lists_joined(part["items"], keep_series))
         else:
             joined.append(part)

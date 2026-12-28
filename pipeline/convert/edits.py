@@ -212,6 +212,14 @@ def with_edit(result, section, edit, catalog):
     if edit.get("drop"):
         drop = set(edit["drop"])
         shared.remove_courses({"sections": [{"requirement": node}]}, drop)
+        # (A limit of the list names only courses still in it: "at least 8 units
+        # of EC ENGR courses" without the EC ENGR 100 the catalog rules out.)
+        for part in shared.walk(node):
+            if part.get("limits"):
+                part["limits"] = [dict(limit, codes=[c for c in limit["codes"] if c not in drop]) for limit in part["limits"]]
+                part["limits"] = [limit for limit in part["limits"] if limit["codes"]]
+                if not part["limits"]:
+                    del part["limits"]
 
         def without_empty(n):
             if n.get("items") is not None:
@@ -256,6 +264,10 @@ def with_edit(result, section, edit, catalog):
     for key in ("limits", "min_units", "each_units"):
         if key in edit:
             node[key] = edit[key]
+    if edit.get("add_limits"):
+        # (A limit beside the ones the list has: "up to three Spanish 197 or 199
+        # courses" beside "two of which must be in Spanish".)
+        node["limits"] = node.get("limits", []) + edit["add_limits"]
     for key in ("optional", "may_share", "open"):
         if edit.get(key):
             node[key] = True
