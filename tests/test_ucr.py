@@ -367,6 +367,65 @@ def test_japanese_mcs_134_misprint():
           node["label"] == "Japanese literature and culture" and "MCS 134" not in codes(node) and "JPN 134" in codes(node) and
           "MCS 114" in node["notes"], node["label"])
 
+def test_anthropology_concentration_units():
+    """Anthropology: "At least 6 courses (24 units) in one area of
+    concentration" (p. 114): the two courses in two subdisciplines (four, one
+    in each, for the four field approach) come on top of the concentration's
+    list, so they are counted, not only words: 24 units for the B.A., 28 for
+    the B.S. (one more course in the list). Also inside Anthropology/Law and
+    Society, which takes the B.A. requirements."""
+    def counted(node):
+        return sum(i["units"] for i in node["items"] if i["type"] == "units"), [i["type"] for i in node["items"] if i["type"] == "text"]
+    names = {"archeology": "Archeology", "medical-anthropology": "Medical Anthropology",
+             "black-and-black-diaspora-studies": "Black and Black Diaspora Studies", "four-field-approach": "Four field approach"}
+    for degree, units in (("b-a", 24), ("b-s", 28)):
+        for stem, name in names.items():
+            got = counted(program_node("anthropology-%s-%s-concentration" % (degree, stem), "3. At least 6 courses"))
+            check("Riverside Anthropology %s %s: the concentration counts %d units" % (degree.upper(), name, units), got == (units, []), got)
+    options = program_node("anthropology-law-and-society-b-a", "1. Anthropology requirements", 2)
+    for option in options["items"]:
+        got = counted(option)
+        check("Riverside Anthropology/Law and Society %s: the concentration counts 24 units" % option["label"], got == (24, []), got)
+
+def test_law_and_society_two_per_department():
+    """Law and Society majors: "For sections 2.d) and 2.e) combined, not more
+    than two courses may be taken from the same department" (pp. 115, 155,
+    ...). Lists d) and e) are one choice of five (three from d, two from e)
+    so the cap holds across both: History (HISA and HISE), Political Science
+    and Sociology are the departments with more than two courses in them.
+    The minor's page has no such sentence."""
+    d = {"ANTH 127", "ECON 119", "HISE 153", "PHIL 165", "POSC 167", "PSYC 175", "SOC 159"}
+    caps = [{"HISA 120A", "HISA 120B", "HISE 123", "HISE 153"}, {"POSC 111", "POSC 166", "POSC 167", "POSC 168", "POSC 186"},
+            {"SOC 147", "SOC 149", "SOC 159", "SOC 180"}]
+    for stem in ("anthropology", "economics", "history", "philosophy", "political-science", "psychology", "sociology", "sociology-b-s", None):
+        name = "law-and-society-b-a" if stem is None else stem.replace("-b-s", "") + "-law-and-society-" + ("b-s" if stem.endswith("-b-s") else "b-a")
+        with open(os.path.join("data", "ucr", "programs", name + ".json"), encoding="utf-8") as f:
+            section = next(s for s in json.load(f)["sections"] if "Law and Society" in s["name"] and "36 units" in s["name"])
+        both = [i for i in section["requirement"]["items"] if i.get("count") == 5]
+        limits = both[0].get("limits", []) if len(both) == 1 else []
+        got = (sorted(len(l["codes"]) for l in limits if l.get("least")), [set(l["codes"]) for l in limits if l.get("most") == 2],
+               {l["least"] for l in limits if set(l["codes"]) == d})
+        check("Riverside %s: at most two courses from one department across d) and e)" % name, got == ([7, 13], caps, {3}), got)
+    minor = program_node("law-and-society-minor", "Upper Division")
+    check("Riverside Law and Society minor: its lists stay apart (no department cap on its page)",
+          [i.get("count") for i in minor["items"]] == [None, 3, 2], [i.get("count") for i in minor["items"]])
+
+def test_creative_writing_minor_languages():
+    """Creative Writing minor 2.a: "Any upper-division course in English,
+    Comparative Literature and Foreign Languages, or Theatre (except ...
+    SPN 101A ...)" (p. 285): the exceptions name Spanish, so every foreign
+    language counts, not only French, German, Russian and Spanish; the
+    catalog's exceptions stay out."""
+    def codes(n):
+        return [n["code"]] if n.get("type") == "course" else [c for i in n.get("items") or [] for c in codes(i)]
+    node = program_node("creative-writing-minor", "2. Upper-division", 0)
+    have = set(codes(node))
+    wanted = {"CHN 101A", "JPN 116", "ITAL 139", "ARBC 101A", "KOR 110", "LATN 107", "GRK 107", "VNM 166", "PORT 101A", "SPN 110", "FREN 132"}
+    left_out = {"ENGL 101", "FREN 100", "GER 103A", "RUSN 103"}
+    check("Riverside Creative Writing minor: any foreign language's upper-division course counts, the listed exceptions don't",
+          node["type"] == "units" and node["units"] == 4 and wanted <= have and not (left_out & have) and "Every foreign language counts" in node["notes"],
+          (sorted(wanted - have), sorted(left_out & have)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
@@ -386,5 +445,8 @@ if __name__ == "__main__":
     test_tfdp_minor_production_units()
     test_latin_american_minor_old_codes()
     test_japanese_mcs_134_misprint()
+    test_anthropology_concentration_units()
+    test_law_and_society_two_per_department()
+    test_creative_writing_minor_languages()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
