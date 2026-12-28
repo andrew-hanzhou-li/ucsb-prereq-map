@@ -188,6 +188,44 @@ def test_unit_headings():
     check("a heading's units are the list's minimum", not wrong, wrong)
 
 
+def test_courses_in_lists():
+    """Courses the page offers that a list had left out: COGS 101 and 110
+    ("upper division courses in Cognitive Science"), the R courses HIST 108R
+    and 142R (the page's list is examples), MIST 132, ENGR 143 and 145
+    ("ENGR 170 or ENGR 170L or ENGR 143 or ENGR 145"), BIO 101 in
+    Neuroscience's Molecular, Cellular and System area, and BIOE 166 ("any
+    other letter-graded Upper Division BIOE course")."""
+    cogs = "Additional Upper Division Cognitive Science Requirement"
+    wanted = [
+        ("cognitive-science-b-a", cogs, cogs, ["COGS 101", "COGS 110"]),
+        ("cognitive-science-b-s", cogs, cogs, ["COGS 101", "COGS 110"]),
+        ("cognitive-science-minor", "Upper Division Minor Requirements", "Upper Division Minor Elective Courses", ["COGS 101", "COGS 110"]),
+        ("history-b-a", "Upper Division Major Core Courses", "Research Intensive Requirement", ["HIST 108R", "HIST 142R"]),
+        ("history-b-a-teaching-social-sciences-emphasis", "Upper Division Major Core Courses", "Research Intensive Requirement", ["HIST 108R", "HIST 142R"]),
+        ("management-of-innovation-sustainability-and-technology-b-a-technology-management-emphasis",
+         "Technology Management Emphasis Requirements", "MIST Core Elective Requirement", ["MIST 132"]),
+        ("materials-science-and-engineering-b-s", "Technical Elective Requirement", None, ["ENGR 143", "ENGR 145"]),
+        ("neuroscience-b-s", "Upper Division Elective Requirement", None, ["BIO 101"]),
+        ("bioengineering-b-s-biomedical-instrumentation-emphasis",
+         "Bioengineering Breadth Electives for the Biomedical Instrumentation Emphasis", None, ["BIOE 166"]),
+    ]
+    missing = []
+    for stem, section, label, codes in wanted:
+        rule = program_rule(stem, section, label)
+        have = rule_codes(rule) if rule else []
+        missing += [(stem, c) for c in codes if c not in have]
+    check("a course the page offers is in its list", not missing, missing)
+    # (COGS 110 is PHIL 110: one item, so it doesn't use up the one Philosophy course.)
+    rule = program_rule("cognitive-science-b-a", cogs, cogs)
+    twins = [i for i in rule["items"] if sorted(rule_codes(i)) == ["COGS 110", "PHIL 110"]]
+    check("COGS 110 and PHIL 110 are one item of the list", len(twins) == 1 and twins[0]["type"] == "choose", twins)
+    # (BIO 101 is CHEM 111: both count for the Molecular, Cellular and System area.)
+    rule = program_rule("neuroscience-b-s", "Upper Division Elective Requirement")
+    area = [l for l in rule.get("limits") or [] if "BIO 161" in l["codes"]]
+    check("BIO 101 counts for its area of Neuroscience B.S.",
+          len(area) == 1 and {"BIO 101", "CHEM 111"} <= set(area[0]["codes"]) and area[0].get("least") == 1, area)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -195,5 +233,6 @@ if __name__ == "__main__":
     test_readings(ucm_parser)
     test_labels(ucm_parser)
     test_unit_headings()
+    test_courses_in_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
