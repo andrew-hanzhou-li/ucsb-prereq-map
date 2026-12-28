@@ -585,7 +585,7 @@
     "type": "units",
     "units": 20,
     "label": "At least 20 units of electives from the list",
-    "notes": "With a minimum of 16 units from Environmental Sciences or Environmental Toxicology. BCH 100, or both BCH 110A/110HA and BCH 110B/110HB; BCH 110C/110HC or BIOL 107A; BIOL 102 or BIOL 121/MCBL 121 are separate list entries.",
+    "notes": "With a minimum of 16 units from Environmental Sciences or Environmental Toxicology. BCH 100, or both BCH 110A/110HA and BCH 110B/110HB; BCH 110C/110HC or BIOL 107A; BIOL 102 or BIOL 121/MCBL 121 are separate list entries. Only one of each entry counts: BCH 100 or BCH 110A-110B; BCH 110C or BIOL 107A; BIOL 102 or BIOL 121. BCH 110A counts only together with BCH 110B (or their honors versions); the plan doesn't check that.",
     "limits": [
      {
       "least": 16,
@@ -618,6 +618,38 @@
        "ENTX 150"
       ],
       "units": true
+     },
+     {
+      "most": 1,
+      "codes": [
+       "BCH 100",
+       "BCH 110A",
+       "BCH 110HA"
+      ]
+     },
+     {
+      "most": 1,
+      "codes": [
+       "BCH 100",
+       "BCH 110B",
+       "BCH 110HB"
+      ]
+     },
+     {
+      "most": 1,
+      "codes": [
+       "BCH 110C",
+       "BCH 110HC",
+       "BIOL 107A"
+      ]
+     },
+     {
+      "most": 1,
+      "codes": [
+       "BIOL 102",
+       "BIOL 121",
+       "MCBL 121"
+      ]
      }
     ],
     "items": [
@@ -1010,6 +1042,9 @@
     ]
    }
   }
+ ],
+ "overrides_applied": [
+  "Catalog p. 383-384: 'BCH 100 or both BCH 110A or BCH 110HA and BCH 110B or BCH 110HB; BCH 110C or BCH 110HC or BIOL 107A; BIOL 102 or BIOL 121/MCBL 121' are three entries of either-or courses. The 'at least 16 units' limit is kept as it was. A units list can't hold a pair, so 'BCH 110A only with 110B' is in words."
  ],
  "courses": [
   {

@@ -986,6 +986,40 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     got = ucsd.evaluate("""() => { plan.placed = {}; plan.electives = []; plan.auto = {}; autoFill(true);
         return graph.major.sections.map((s, i) => { const p = withAllocation(() => progress(s.requirement, 's' + i)); return p.have >= p.need; }); }""")
     check("ucr: Auto-fill completes Applied Mathematics (Chemistry option); the Natural Sciences sequence shares its courses", got and all(got), got)
+    # One MATH 005C fills both calculus rows "b) 005C or 007B or 009B or 09HB"
+    # and "c) 005C or 009C"; 005C alone leaves row a open.
+    got = ucsd.evaluate("""() => [['MATH 005A', 'MATH 005B', 'MATH 005C'], ['MATH 005C'], ['MATH 009A', 'MATH 009B']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWS'[i]]));
+        const i = graph.major.sections.findIndex(s => s.name.startsWith('Lower-division requirements for all programs'));
+        return graph.major.sections[i].requirement.items.slice(0, 3).map((row, j) => {
+            const p = withAllocation(() => progress(row, 's' + i + '.' + j)); return p.have >= p.need; }); })""")
+    check("ucr: MATH 005B and 005C fill Mathematics's three calculus rows; 005C alone not row a; 009A-B not row c",
+          got == [[True, True, True], [False, True, True], [True, True, False]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # "EDUC 171 or EDUC 172, EDUC 177 or EDUC 178" in a list of 16 units: one of each pair counts.
+    ucr_open("education-minor")
+    got = ucsd.evaluate("""() => [['EDUC 171', 'EDUC 172', 'EDUC 177', 'EDUC 178'], ['EDUC 171', 'EDUC 177', 'EDUC 104', 'EDUC 105']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWSF'[i]]));
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[1], 's0.1')); return [p.have, p.need]; })""")
+    check("ucr: Education minor counts EDUC 171 or 172 once, and 177 or 178 once", got == [[8, 16], [16, 16]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # Dance Making electives: movement practice courses past the 12 units of
+    # requirement 4 count, at most 4 units of them.
+    ucr_open("dance-b-a-dance-making-emphasis")
+    got = ucsd.evaluate("""() => [['DNCE 066A', 'DNCE 066B', 'DNCE 067A', 'DNCE 067B', 'DNCE 067C', 'DNCE 068', 'DNCE 069A', 'DNCE 167'],
+                                  ['DNCE 066A', 'DNCE 066B', 'DNCE 067A', 'DNCE 067B', 'DNCE 067C', 'DNCE 068', 'DNCE 069A', 'DNCE 069B', 'DNCE 070A', 'DNCE 070B']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, (1 + Math.floor(i / 3)) + '-' + 'FWS'[i % 3]]));
+        const i = graph.major.sections.findIndex(s => s.name === 'Dance Making Emphasis');
+        const p = withAllocation(() => progress(graph.major.sections[i].requirement.items[0], 's' + i + '.0')); return [p.have, p.need]; })""")
+    check("ucr: Dance Making electives take movement practice courses, 4 units at most", got == [[4, 8], [4, 8]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # "ANTH 127 or ANTH 127S" (its summer version) is one of the minor's two cultural courses.
+    ucr_open("anthropology-minor")
+    got = ucsd.evaluate("""() => [['ANTH 127', 'ANTH 127S'], ['ANTH 127S', 'ANTH 103']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWS'[i]]));
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[0], 's0.0')); return [p.have, p.need]; })""")
+    check("ucr: ANTH 127 and its summer version ANTH 127S count as one course", got == [[1, 2], [2, 2]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
     # A retired course (the program names it; the current catalog doesn't
     # list it): never planned, marked "Retired" with the last catalog that
     # listed it, and a student who took it can mark it taken, and it counts.

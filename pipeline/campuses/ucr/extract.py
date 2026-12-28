@@ -87,6 +87,15 @@ def head_of(lines, i):
     if match.group(2):
         after_code = after_code[len(match.group(2)) + 2:].lstrip()
     units = UNITS.match(after_code)
+    if units and re.search(r"(?:^|\s)(%s)$" % CODE, units.group("title") + " " + units.group("units")):
+        # The "units" is a course number. On a line of a program's list it is
+        # the next course ("PSYC 112 Neural Mechanisms of Animal Behavior" over
+        # "PSYC 117 Cognitive ..."): no entry. In one entry the catalog prints
+        # the code twice ("ECON 060 Engineering ECON 060 Engineering Economics
+        # 4 Lecture"): the title follows the second.
+        if not (units.group("title") + " " + units.group("units")).endswith(" " + match.group(1)):
+            return None
+        units = UNITS.match(after_code[units.end():])
     if not units or len(units.group("title")) > 110 or re.search(CODE, units.group("title")):
         return None
     return match.group(1), match.group(2) or "", units.group("title").strip(), units.group("units")
