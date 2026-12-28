@@ -297,6 +297,10 @@ def with_edit(result, section, edit, catalog):
     for key in ("optional", "may_share", "open"):
         if edit.get(key):
             node[key] = True
+    if edit.get("notes"):
+        # ("notes" replaces the rule's notes, where the catalog's own words are a
+        # lead-in, "Select one course from:", that a "note" would run into.)
+        node["notes"] = edit["notes"]
     if edit.get("note"):
         node["notes"] = ((node.get("notes") or "") + " " + edit["note"]).strip()
     if edit.get("apart"):

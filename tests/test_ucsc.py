@@ -450,6 +450,9 @@ def test_catalog_corrections():
           bool(dc) and "CSE 195" in codes_in(dc) and not shares(dc) and bool(lists_with(program, "Concentration Courses", "CSE 195")))
     check("... the capstone still shares, and its notes tell of CSE 195 and ECE 118",
           bool(exit_part and capstone) and shares(exit_part) and "CSE 195" in (capstone.get("notes") or "") and "ECE 118" in (capstone.get("notes") or ""))
+    check("... and the capstone note is whole sentences, with no list announced that isn't there",
+          capstone.get("notes", "").startswith("All computer engineering students complete one capstone sequence. CSE 195"),
+          capstone.get("notes"))
     # Global Economics B.A.: "No course may satisfy more than one requirement": ECON 104, the core's
     # DC course, is also in the fourth elective's ECON 100-189, so the core's DC group doesn't share.
     program = built_program("global-economics-b-a")
