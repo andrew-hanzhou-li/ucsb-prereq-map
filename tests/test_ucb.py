@@ -201,6 +201,43 @@ def test_rule_notes_shown():
           node and "may not use both EECS 151LA and 151LB" in node[0].get("notes", ""))
 
 
+
+def limits_of(stem, label):
+    return [(l.get("most"), l.get("least"), set(l["codes"]), bool(l.get("units"))) for n in labelled(stem, label) for l in n.get("limits") or []]
+
+
+def test_limits():
+    # Limits the page writes inside one list.
+    check("Chemical Engineering Energy & Environment: at most 4 units of lower-division engineering courses",
+          (4, None, {"CHMENG 90", "CIVENG 11"}, True) in limits_of("chemical-engineering-bs", "Engineering Course"))
+    node = [n for s in program("electrical-engineering-and-computer-sciences-bs")["sections"] for n in nodes(s["requirement"])
+            if n.get("catalog_rule_id") == "KitXFTJo"][0]
+    check("EECS: not both EECS 151LA and 151LB", any(l.get("most") == 1 and set(l["codes"]) == {"EECS 151LA", "EECS 151LB"} for l in node["limits"]))
+    check("Civil Engineering: at most 3 units of CIVENG H194 in CEE Extensions",
+          (3, None, {"CIVENG H194"}, True) in limits_of("civil-engineering-bs", "CEE Extensions"))
+    got = limits_of("statistics-ba", "Approved Cluster Courses")
+    check("Statistics cluster: one of COMPSCI 189 and INDENG 142; MATH 170 not with INDENG 160 or 162",
+          all((1, None, codes, False) in got for codes in ({"COMPSCI 189", "INDENG 142"}, {"MATH 170", "INDENG 160"}, {"MATH 170", "INDENG 162"})))
+    got = limits_of("ecosystem-management-and-forestry-bs-042e7u", "Choice B")
+    check("Forestry Choice B: ESPM 102B with 102BL counts for Measurement and Assessment",
+          any(least == 1 and {"ESPM 102B", "ESPM 102BL", "ESPM 157"} <= codes for _, least, codes, _ in got))
+    # Gender and Women's Studies: every elective outside GWS, LGBT and QTP is in the at-most-one limit.
+    node = [n for s in program("gender-and-women-s-studies-ba")["sections"] for n in nodes(s["requirement"]) if n.get("catalog_rule_id") == "yzYrcPD2"][0]
+    outside = {c for c in courses(node) if c.split()[0] not in ("GWS", "LGBT", "QTP")}
+    check("GWS: only one elective from outside the department, retired ones included",
+          any(l.get("most") == 1 and outside <= set(l["codes"]) and "AFRICAM 163" in l["codes"] for l in node["limits"]))
+    got = limits_of("molecular-and-cell-biology-ba", "Mathematics: Option 3")
+    check("MCB math option 3: MATH N53, W53, N54, W54, N55 are List A", any(least == 1 and {"MATH N53", "MATH W54", "MATH N55"} <= codes for _, least, codes, _ in got))
+    # Across lists: data/ucb/no_double_credit.json, with the page's words.
+    with open(os.path.join("data", "ucb", "no_double_credit.json"), encoding="utf-8") as f:
+        rules = json.load(f)["rules"]
+    page = json.dumps(program("statistics-ba"))
+    for rule in rules:
+        have = {c["code"] for c in program(rule["programs"][0])["courses"]} if rule["programs"] else set(CATALOG)
+        check("no double credit: %s are courses of the program, and the quote is the page's" % ", ".join(rule["codes"]),
+              set(rule["codes"]) <= have and rule["quote"] in page and rule["kind"] in ("one_of", "not_after", "partial"))
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
@@ -208,6 +245,7 @@ def main():
     test_excluded_courses()
     test_upper_division_only()
     test_rule_notes_shown()
+    test_limits()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
