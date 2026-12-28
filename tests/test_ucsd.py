@@ -400,6 +400,15 @@ def test_world_literature_twelve_upper_division():
     check("world literature: 6 + 3 + 3 = 12", 6 + len(breadth["items"]) + rest[0]["count"] == 12)
 
 
+def test_icam_vis_110_topics():
+    """ICAM advanced interdisciplinary list: "VIS 110A-K. Advanced-Various
+    Topics" are courses the planner counts (VIS 110J doesn't exist)."""
+    advanced = program_nodes("interdisciplinary-computing-and-the-arts-ba",
+                             lambda n: n.get("label") == "Interdisciplinary" and "VIS 108" in codes_in(n))
+    check("ICAM: VIS 110A-K listed", len(advanced) == 1 and {"VIS 110" + l for l in "ABCDEFGHIK"} <= codes_in(advanced[0])
+          and not any(i["type"] == "text" for i in advanced[0]["items"]))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -425,5 +434,6 @@ if __name__ == "__main__":
     test_bisp_lab_or_elective_counted()
     test_shm_capstone_elective_counted()
     test_world_literature_twelve_upper_division()
+    test_icam_vis_110_topics()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
