@@ -5698,6 +5698,17 @@
       }
      ],
      "why": "The record's Design group mixes the twins (EECS C106A, BIOENG C106A, MECENG C106B); the Technical Electives rule shows MECENG C106A pairs with C106A and MECENG C106B with C106B."
+    },
+    {
+     "section": "Advanced Subject Matter",
+     "add": [
+      {
+       "type": "course",
+       "code": "ELENG 194"
+      }
+     ],
+     "why": "The rule 'Technical Electives' (the section's third; a label would also find 'Technical Electives: Design'). Its words: 'ELENG 194: Special Topics (except section 100, must be 3+ units)'. The words stay in the notes.",
+     "item": 2
     }
    ]
   },
@@ -8110,6 +8121,17 @@
      "label": "Introduction to Comparative Literature",
      "count": 1,
      "why": "The catalog marks the list 'complete all', but its description says 'one course in the COMLIT 100 series OR HUM 100'."
+    },
+    {
+     "section": "Upper Division",
+     "label": "Introduction to Comparative Literature",
+     "add": [
+      {
+       "type": "course",
+       "code": "COMLIT 100B"
+      }
+     ],
+     "why": "'the three departmental core courses (COM LIT 100, 100A, B, C, or D; ...' and 'one course in the COMLIT 100 series OR HUM 100'."
     }
    ]
   },
@@ -9335,6 +9357,27 @@
       "Social Sciences",
       "Food and Community Health"
      ]
+    }
+   ],
+   "edits": [
+    {
+     "section": "Upper Division Electives",
+     "label": "Electives (two courses, 6 units)",
+     "add": [
+      {
+       "type": "course",
+       "code": "ESPM 121"
+      },
+      {
+       "type": "course",
+       "code": "ESPM 177A"
+      },
+      {
+       "type": "course",
+       "code": "PBHLTH 118"
+      }
+     ],
+     "why": "'Core course options not taken to fulfill the core requirement can be counted toward the elective requirement.' These three are core options only."
     }
    ]
   },
@@ -11118,10 +11161,18 @@
        {
         "type": "course",
         "code": "UGBA 192PF"
+       },
+       {
+        "type": "course",
+        "code": "HISTART 105"
+       },
+       {
+        "type": "course",
+        "code": "SOCIOL 139"
        }
       ]
      },
-     "why": "'Students must complete a total of 7 courses from Thematic Areas' with 'at least 12 units of ESPM courses from this list': 12 units and one more course finished it, four or five courses."
+     "why": "'Students must complete a total of 7 courses from Thematic Areas' with 'at least 12 units of ESPM courses from this list': 12 units and one more course finished it, four or five courses. HISTART 105 and SOCIOL 139 are named in the list's notes ('Only this specific topic meets the requirement': SOCIOL 139 Environmental Sociology)."
     }
    ]
   },
@@ -12119,6 +12170,73 @@
      ],
      "note": "If one course satisfies more than one requirement, the major still needs at least twelve courses, seven of them upper division.",
      "why": "'If one of your English courses is being used to satisfy more than one requirement, please make sure you have at least twelve courses for the major. Out of the twelve courses, seven must be upper-division courses that count toward the English BA.' The total over every list of the major, with may_share."
+    }
+   ]
+  },
+  "american-studies-ba": {
+   "edits": [
+    {
+     "section": "Lower Division",
+     "label": "Core",
+     "add": [
+      {
+       "type": "course",
+       "code": "AMERSTD C20"
+      }
+     ],
+     "why": "'Prior to declaring the major students must complete AMERSTD 10, AMERSTD 10AC, or AMERSTD C20 and one prerequisite course.'"
+    }
+   ]
+  },
+  "celtic-studies-ba": {
+   "edits": [
+    {
+     "section": "Upper Division",
+     "label": "Electives",
+     "add_from": [
+      "Celtic Culture",
+      "Irish Literature",
+      "Celtic Mythology",
+      "Celtic Languages",
+      "Celtic Literature"
+     ],
+     "why": "'Two elective courses from the courses listed above, additional Celtic Studies coursework, or approved courses outside the department...'"
+    }
+   ]
+  },
+  "disability-studies-minor": {
+   "edits": [
+    {
+     "section": "Upper Division Requirements",
+     "label": "Electives",
+     "add_from": [
+      "Core B: Additional Disability Studies Coursework"
+     ],
+     "why": "'Additional coursework from Core B may be used as electives.'"
+    }
+   ]
+  },
+  "energy-engineering-minor": {
+   "edits": [
+    {
+     "section": "Electives",
+     "label": "Electives",
+     "add": [
+      {
+       "type": "course",
+       "code": "STAT 134"
+      }
+     ],
+     "limits": [
+      {
+       "most": 1,
+       "codes": [
+        "INDENG 172",
+        "STAT 134"
+       ]
+      }
+     ],
+     "why": "'Students can not use both INDENG 172 and STAT 134 to fulfill this requirement.'"
     }
    ]
   }

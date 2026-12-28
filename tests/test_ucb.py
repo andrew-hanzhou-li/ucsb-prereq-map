@@ -319,6 +319,30 @@ def test_pairs():
         check("Microbial Biology %s: PLANTBI 120 with 120L is one course" % label, len(pairs) == 1 and not alone)
 
 
+def test_current_courses_added():
+    # Current courses the page's words name, missing from the counted list.
+    for stem, label, wanted in (
+            ("american-studies-ba", "Core", {"AMERSTD C20"}),
+            ("celtic-studies-ba", "Electives", {"CELTIC 102A", "CELTIC 126", "CELTIC 145A"}),
+            ("comparative-literature-minor", "Introduction to Comparative Literature", {"COMLIT 100B"}),
+            ("disability-studies-minor", "Electives", {"CYPLAN 120", "ENGLISH 100", "ENGLISH 175"}),
+            ("ecosystem-management-and-forestry-bs-042e7u", "Choice B", {"EPS 117", "CIVENG C103N"}),
+            ("ecosystem-management-and-forestry-bs-042e8u", "Choice B",
+             {"EPS 117", "CIVENG C103N", "ENVECON C175", "ENVECON 153", "ESPM 160AC"}),
+            ("energy-engineering-bs", "Upper Division Engineering Electives", {"DESINV 190E"}),
+            ("energy-engineering-minor", "Electives", {"STAT 134"}),
+            ("food-systems-minor", "Electives (two courses, 6 units)", {"ESPM 121", "ESPM 177A", "PBHLTH 118"}),
+            ("society-and-environment-bs", "Thematic Area courses (7 in all, at least 12 units of them ESPM)", {"HISTART 105", "SOCIOL 139"})):
+        found = labelled(stem, label)
+        check("%s %s has %s" % (stem, label, ", ".join(sorted(wanted))), found and wanted <= set(courses(found[0])))
+    check("Energy Engineering minor: not both INDENG 172 and STAT 134",
+          {"most": 1, "codes": ["INDENG 172", "STAT 134"]} in labelled("energy-engineering-minor", "Electives")[0].get("limits", []))
+    # ELENG 194 goes in "Technical Electives", not in "Technical Electives: Design".
+    rules = {n.get("catalog_rule_id"): n for s in program("electrical-and-computer-engineering-bs")["sections"] for n in nodes(s["requirement"])}
+    check("ECE: ELENG 194 is a technical elective, not a design course",
+          "ELENG 194" in courses(rules["RxZFGdWt"]) and "ELENG 194" not in courses(rules["Pss6cx3h"]))
+
+
 def main():
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
@@ -329,6 +353,7 @@ def main():
     test_limits()
     test_pairs()
     test_sharing()
+    test_current_courses_added()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
 
