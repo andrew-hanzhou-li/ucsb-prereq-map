@@ -274,6 +274,13 @@ def test_programs():
     check("art history: the Americas region takes ART HIS 140A and 140B",
           node is not None and {"ART HIS 140A", "ART HIS 140B", "ART HIS 163"} <= set(codes_in(node)) and "ART HIS 140" not in codes_in(node))
 
+    # Classics, Greek Focus: "six upper-division courses in GREEK 100-104, GREEK 120": GREEK 120
+    # isn't in the catalogue, but a student who has it can count it.
+    node = labelled("classics-b-a-emphasis-in-greek-and-latin-language-and-literature", "A. Greek Focus or Latin Focus", "Greek Focus")
+    units = next((i for i in (node or {}).get("items", []) if i.get("type") == "units"), None)
+    check("classics: GREEK 120 counts in the Greek Focus, as a course not in the catalogue",
+          units is not None and {"type": "course", "code": "GREEK 120", "status": "inactive"} in units["items"])
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
