@@ -352,6 +352,29 @@ def test_cse_175_as_cogs_125():
           "COGS 125" in (nodes.get("CSE 175") or {}).get("same_as", []), nodes.get("CSE 175", {}).get("same_as"))
 
 
+def test_more_unit_headings():
+    """The same heading units in three more lists (found beside the audit's
+    rows): Media Production's "Upper Division Electives (20 units)" holds
+    GASP 141A (2 units); History's "Additional History Courses Requirement
+    [8 units]" and Teaching Social Sciences' "Additional History Course
+    Requirement [4 units]" hold variable-unit and 2-unit HIST courses."""
+    wanted = [
+        ("communication-and-media-b-a-media-production-emphasis", "Upper Division Major Requirements", "Upper Division Electives", 5, 20),
+        ("history-b-a", "Additional Upper Division Courses in History", "Additional History Courses", 2, 8),
+        ("history-b-a-teaching-social-sciences-emphasis", "Upper Division History Elective Requirement", "Additional History Course", 1, 4),
+    ]
+    wrong = []
+    for stem, section, label, count, units in wanted:
+        rule = program_rule(stem, section, label)
+        if rule is None or rule.get("count") != count or rule.get("min_units") != units:
+            wrong.append((stem, label, rule and (rule.get("count"), rule.get("min_units"))))
+    # (History's lower division list keeps its own 12 units.)
+    lower = program_rule("history-b-a", "Lower Division Major Requirements", "Additional History Courses")
+    if lower is None or lower.get("min_units") != 12:
+        wrong.append(("history-b-a", "lower division", lower and lower.get("min_units")))
+    check("three more lists need their heading's units", not wrong, wrong)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucm", "raw_courses.json"), encoding="utf-8") as f:
@@ -367,5 +390,6 @@ if __name__ == "__main__":
     test_catalog_typo_his_123()
     test_nsed_constitution_note()
     test_cse_175_as_cogs_125()
+    test_more_unit_headings()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
