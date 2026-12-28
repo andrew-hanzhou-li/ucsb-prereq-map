@@ -263,6 +263,10 @@ def test_limits():
         check("no double credit: %s are courses of the program, and the quote is the page's" % ", ".join(rule["codes"]),
               set(rule["codes"]) <= have and rule["quote"] in page and rule["kind"] in ("one_of", "not_after", "partial"))
 
+    # Transnational Italian Studies minor: five electives with 20 units
+    # (ucb/transnational-italian-studies-minor/2).
+    node = labelled("transnational-italian-studies-minor", "Electives", "Upper Division")[0]
+    check("Transnational Italian Studies minor: 5 electives and at least 20 units", node.get("count") == 5 and node.get("min_units") == 20)
 
 
 def test_pairs():
