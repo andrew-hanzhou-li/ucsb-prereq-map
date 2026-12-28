@@ -301,6 +301,17 @@ def test_programs():
           all(o.get("type") != "course" for o in options) and
           {"JAPANSE 104A", "KOREAN 104A", "CHINESE 115", "CHINESE 2C", "CHINESE 103A"} <= set(codes_in(node)))
 
+    # Chemistry Education: EDUC 143AW-143BW and EDUC 148 "in lieu of three electives", and the
+    # remaining two in "any combination" of lectures and laboratories.
+    stem = "chemistry-b-s-concentration-in-chemistry-education"
+    top = next(s["requirement"] for s in program(stem)["sections"] if s["name"] == "Elective Requirements")
+    cal_teach = next((o for o in top.get("items", []) if (o.get("label") or "").startswith("With the Cal Teach")), None)
+    two = labelled(stem, "Elective Requirements", "Two more electives")
+    check("chemistry education: five electives, or the Cal Teach courses and any two",
+          top["type"] == "choose" and top["count"] == 1 and cal_teach is not None and
+          {"EDUC 143AW", "EDUC 143BW", "EDUC 148"} <= set(codes_in(cal_teach)) and
+          two is not None and two["count"] == 2 and {"CHEM 125", "CHEM 153", "BIO SCI M114L"} <= set(codes_in(two)))
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
