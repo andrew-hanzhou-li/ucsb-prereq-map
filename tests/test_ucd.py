@@ -501,6 +501,18 @@ def test_excluded_courses():
     check("excluded: Physics AB's fixed-unit course needs 3 units", len(physics) == 1 and physics[0].get("min_units") == 3, physics[:1])
 
 
+def test_course_in_two_categories():
+    """A course the page lists in two categories counts against the cap of the
+    one it's used for; a cap that would charge it to both leaves it out."""
+    caps = [l for n in in_program("film-studies-minor", "ART 150") for l in n.get("limits") or []]
+    check("two categories: Film Studies' (e) cap leaves out ART 150, (d) keeps it",
+          any("AMS 130" in l["codes"] and "ART 150" not in l["codes"] for l in caps) and
+          any(l["codes"] == ["ART 117", "ART 150"] for l in caps), caps)
+    fields = [n for n in in_program("political-science-ab", "POL 126") if n.get("count") == 9]
+    check("two categories: Political Science says POL 126 and POL 187 are in two fields",
+          len(fields) == 1 and "POL 126 under both Comparative Politics and International Relations" in fields[0].get("notes", ""), fields[:1])
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -518,5 +530,6 @@ if __name__ == "__main__":
     test_lists_can_be_filled()
     test_topic_conditions()
     test_excluded_courses()
+    test_course_in_two_categories()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
