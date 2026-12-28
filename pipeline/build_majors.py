@@ -63,6 +63,8 @@ import os
 import re
 import sys
 
+from extra_courses import with_extra_courses
+
 OUTPUT_DIR = os.path.join("data", "majors")
 
 # The catalog's rule types, and how each maps to ours.
@@ -741,7 +743,7 @@ def main():
     with open("data/raw_programs.json", encoding="utf-8") as f:
         data = json.load(f)
     with open("data/raw_courses.json", encoding="utf-8") as f:
-        courses = json.load(f)["courses"]
+        courses = with_extra_courses(json.load(f)["courses"])
     active = {c["code"] for c in courses}
     units = {}
     for c in courses:

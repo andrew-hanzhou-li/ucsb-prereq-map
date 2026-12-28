@@ -33,6 +33,7 @@ import build_ap
 import build_credit
 import build_majors
 import fetch
+from extra_courses import with_extra_courses
 from build_majors import Converter
 from convert import edits, prose, rows
 from same_courses import same_courses
@@ -393,6 +394,26 @@ def test_fetch():
           "skip=2000" in url and "limit=%d" % fetch.PAGE_SIZE in url and fetch.CATALOG_ID in url, url)
 
 
+def test_extra_courses():
+    """data/extra_courses.json: courses the catalog's search leaves out, added
+    after the fetched ones; a course a later fetch brings is taken from the fetch."""
+    import json
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "extra.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"courses": [{"code": "MUS 129", "v": "extra"}, {"code": "MUS 128B", "v": "extra"}]}, f)
+        got = with_extra_courses([{"code": "MUS 128B", "v": "fetched"}, {"code": "MUS 128A", "v": "fetched"}], path)
+    check("extra courses: added after the fetched ones, and a fetched copy wins",
+          got == [{"code": "MUS 128B", "v": "fetched"}, {"code": "MUS 128A", "v": "fetched"}, {"code": "MUS 129", "v": "extra"}], got)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "extra_courses.json"), encoding="utf-8") as f:
+        extra = json.load(f)["courses"]
+    fields = set(fetch.simplify({}))
+    check("extra courses: each has every field fetch.py writes", extra and all(fields <= set(c) for c in extra),
+          [c["code"] for c in extra if not fields <= set(c)])
+    check("extra courses: the four lessons", [c["code"] for c in extra] == ["MUS 126A", "MUS 128B", "MUS 128D", "MUS 129"])
+
+
 # ---------------------------------------------------------------------------
 # build_credit.py
 # ---------------------------------------------------------------------------
@@ -632,6 +653,7 @@ if __name__ == "__main__":
     test_lists_without_a_number()
     test_changed_rules()
     test_fetch()
+    test_extra_courses()
     test_build_credit()
     test_ucla_ap_names()
     test_claude_workflow()

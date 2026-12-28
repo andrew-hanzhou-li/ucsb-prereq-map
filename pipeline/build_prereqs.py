@@ -24,13 +24,14 @@ import sys
 
 from notation import from_notation
 from parser import Parser, all_courses, subject_of
+from extra_courses import with_extra_courses
 
 
 def main():
     # Windows consoles can't print every character the catalog uses; show "?" instead of crashing.
     sys.stdout.reconfigure(errors="replace")
     with open("data/raw_courses.json", encoding="utf-8") as f:
-        courses = json.load(f)["courses"]
+        courses = with_extra_courses(json.load(f)["courses"])
     with open("data/overrides.json", encoding="utf-8") as f:
         overrides = json.load(f)["overrides"]
 

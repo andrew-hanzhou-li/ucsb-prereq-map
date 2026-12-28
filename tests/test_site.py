@@ -699,6 +699,16 @@ AP EH3 English Lang & Comp 8.00 P SP19 LD BILD APC
     cello = ucsd.evaluate("[graph.major.sections.map((s, i) => { const p = progress(s.requirement, 's' + i); return p.have >= p.need; }), (plan.electives || []).filter(e => e.repeat).length]")
     check("ucsb: an ensemble taken six times is planned with repeats, and the plan is complete",
           all(cello[0]) and cello[1] > 0, cello)
+    # Four emphases' lessons (MUS 126A, 128B, 128D, 129) come from data/extra_courses.json;
+    # without them Auto-fill left these majors 5 units short.
+    for stem, lesson in (("double-bass", "MUS 126A"), ("trombone", "MUS 128B"), ("tuba", "MUS 128D"), ("percussion", "MUS 129")):
+        open_page(ucsd, "#ucsb/plan/music-bm-%s-emphasis" % stem)
+        ucsd.wait_for_function("currentView === 'plan' && graph.major.name.toLowerCase().includes('%s')" % stem.replace("-", " "), timeout=15000)
+        ucsd.wait_for_timeout(300)
+        ucsd.evaluate("plan.placed = {}; plan.electives = []; autoFill(true)")
+        got = ucsd.evaluate("""code => [graph.major.sections.every((s, i) => { const p = progress(s.requirement, 's' + i); return p.have >= p.need; }),
+                                        code in plan.placed, (plan.electives || []).filter(e => e.repeat).length]""", lesson)
+        check("ucsb: the %s B.M. plans %s with its repeats, and the plan is complete" % (stem, lesson), got[0] and got[1] and got[2] > 0, got)
     ucsd.evaluate("localStorage.removeItem('prereq.ucsb.plan')")
     # UCLA (preview): its transcript, printed in two columns. Lines laid out
     # like a real one (2021 format).

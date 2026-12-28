@@ -72,12 +72,13 @@ from collections import Counter
 
 from parser import all_courses
 from same_courses import same_courses
+from extra_courses import with_extra_courses
 
 # Where each campus's inputs and output are. UCSB's came first, so its
 # inputs sit at the top of data/.
 CAMPUS_PATHS = {
     "ucsb": {"programs": os.path.join("data", "majors"), "prereqs": os.path.join("data", "prereqs.json"),
-             "courses": os.path.join("data", "raw_courses.json"),
+             "courses": os.path.join("data", "raw_courses.json"), "extra_courses": os.path.join("data", "extra_courses.json"),
              "offering_overrides": os.path.join("data", "offering_overrides.json")},
     "ucsd": {"programs": os.path.join("data", "ucsd", "programs"), "prereqs": os.path.join("data", "ucsd", "prereqs.json"),
              "courses": os.path.join("data", "ucsd", "raw_courses.json"), "offering_overrides": None},
@@ -615,6 +616,8 @@ def main():
         prereqs = {c["code"]: c for c in json.load(f)["courses"]}
     with open(paths["courses"], encoding="utf-8") as f:
         catalog = {c["code"]: c for c in json.load(f)["courses"]}
+    if paths.get("extra_courses"):
+        catalog.update({c["code"]: c for c in with_extra_courses(list(catalog.values()), paths["extra_courses"])})
     written = {without_zeros(code): code for code in catalog}
     for course in prereqs.values():
         course["requires"] = with_catalog_zeros(course.get("requires"), catalog, written)

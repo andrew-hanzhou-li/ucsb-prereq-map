@@ -797,6 +797,46 @@ def test_ucsb_lists_once():
     check("UCSB: no list names a course twice", not twice, twice[:10])
 
 
+def test_ucsb_lessons():
+    """The advanced lessons of four B.M. emphases (double bass, trombone, tuba,
+    percussion) are active courses that the catalog's course search leaves out;
+    data/extra_courses.json brings them. Each is in its graph with the
+    catalog's title, units and requisite, and the major's "six quarters of
+    lessons" list holds it as an active course, so Auto-fill can plan the
+    repeats (it left these four majors 5 units short without them)."""
+    with open(os.path.join("data", "extra_courses.json"), encoding="utf-8") as f:
+        extra = {c["code"]: c for c in json.load(f)["courses"]}
+    with open(os.path.join("data", "prereqs.json"), encoding="utf-8") as f:
+        prereqs = {c["code"]: c for c in json.load(f)["courses"]}
+    lessons = {"MUS 126A": ("double-bass", "Advanced Double Bass"), "MUS 128B": ("trombone", "Advanced Trombone"),
+               "MUS 128D": ("tuba", "Advanced Tuba"), "MUS 129": ("percussion", "Advanced Percussion")}
+    for code, (emphasis, title) in lessons.items():
+        stem = "music-bm-%s-emphasis" % emphasis
+        check("UCSB %s: in extra_courses.json, 1-4 units, repeatable to 36" % code,
+              code in extra and extra[code]["title"] == title and extra[code]["units"] == "1-4" and extra[code]["max_units"] == 36,
+              extra.get(code))
+        check("UCSB %s: its requisite is read (the sophomore audition)" % code,
+              code in prereqs and "sophomore audition" in json.dumps(prereqs[code]["requires"]), prereqs.get(code))
+        with open(os.path.join("site", "data", "ucsb", stem + ".json"), encoding="utf-8") as f:
+            node = next((n for n in json.load(f)["nodes"] if n["id"] == code), {})
+        check("UCSB %s: in the %s graph, active, with its title and units" % (code, stem),
+              node.get("status") == "active" and node.get("in_major") and node.get("title") == title and node.get("units") == "1-4",
+              {k: node.get(k) for k in ("status", "in_major", "title", "units")})
+        with open(os.path.join("data", "majors", stem + ".json"), encoding="utf-8") as f:
+            program = json.load(f)
+        repeat_lists = []
+        def walk(n):
+            items = n.get("items") or []
+            if n["type"] == "choose" and n.get("count", 0) > len(items) and any(i.get("code") == code for i in items):
+                repeat_lists.append([(i.get("code"), i.get("status")) for i in items])
+            for i in items:
+                walk(i)
+        for section in program["sections"]:
+            walk(section["requirement"])
+        check("UCSB %s: %s's six quarters of lessons list it as an active course" % (code, stem),
+              repeat_lists == [[(code, "active")]], repeat_lists)
+
+
 def test_other_codes():
     """One course, several codes: build_graph.py writes them into `same_as`."""
     catalog = {"CHEM 1HLA": {}, "CHEM 001A": {}}
@@ -908,6 +948,7 @@ if __name__ == "__main__":
     test_condition_text(os.path.join("data", "ucsd", "prereqs.json"))
     test_ucsb_corrections()
     test_ucsb_lists_once()
+    test_ucsb_lessons()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()
