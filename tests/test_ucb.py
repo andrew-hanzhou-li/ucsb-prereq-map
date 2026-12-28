@@ -345,7 +345,16 @@ def test_current_courses_added():
           "ELENG 194" in courses(rules["RxZFGdWt"]) and "ELENG 194" not in courses(rules["Pss6cx3h"]))
 
 
+def test_listed_once_keeps_the_rest():
+    # POLSCI 138E, typed twice in the catalog's list, is shown once, and the
+    # list keeps its other courses.
+    codes = [i.get("code") for i in labelled("political-economy-minor", "Globalization")[0]["items"]]
+    check("Political Economy minor: Globalization keeps SOCIOL 127, POLSCI 138E once",
+          "SOCIOL 127" in codes and codes.count("POLSCI 138E") == 1, codes)
+
+
 def main():
+    test_listed_once_keeps_the_rest()
     test_retired_courses_kept()
     test_retired_courses_in_hand_translations()
     test_exclusions_stay_out()
