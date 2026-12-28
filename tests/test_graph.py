@@ -797,6 +797,20 @@ def test_ucsb_lists_once():
     check("UCSB: no list names a course twice", not twice, twice[:10])
 
 
+def test_ucsb_not_for_major():
+    """A course whose own entry keeps it out of the major stays out of the lists
+    that newer_courses() fills: COMM 190 ("Does NOT count towards UD Comm major
+    requirements"), C LIT 194, ARTHI 199H."""
+    out = {"communication-ba": "COMM 190", "comparative-literature-minor": "C LIT 194",
+           "comparative-literature-ba-interdisciplinary-emphasis": "C LIT 194",
+           "history-of-art-and-architecture-ba": "ARTHI 199H", "art-ba": "ARTHI 199H", "history-of-art-architecture-minor": "ARTHI 199H"}
+    for stem, code in out.items():
+        with open(os.path.join("data", "majors", stem + ".json"), encoding="utf-8") as f:
+            text = f.read()
+        check("UCSB %s: %s, which its own entry keeps out of the major, is not listed" % (stem, code),
+              '"code": "%s"' % code not in text)
+
+
 def test_ucsb_lessons():
     """The advanced lessons of four B.M. emphases (double bass, trombone, tuba,
     percussion) are active courses that the catalog's course search leaves out;
@@ -949,6 +963,7 @@ if __name__ == "__main__":
     test_ucsb_corrections()
     test_ucsb_lists_once()
     test_ucsb_lessons()
+    test_ucsb_not_for_major()
     test_requirement_index()
     test_ge_files()
     test_past_grades_files()
