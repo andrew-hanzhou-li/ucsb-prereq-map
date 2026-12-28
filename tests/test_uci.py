@@ -190,6 +190,17 @@ def test_programs():
     node = next(s["requirement"] for s in program("social-ecology-b-a")["sections"] if s["name"].startswith("B."))
     check("social ecology: list B takes PSY 196 and CRM/LAW C196", {"PSY 196", "CRM/LAW C196"} <= set(codes_in(node)))
 
+    # Civic and Community Engagement minor: part D's list ends with the Leadership and
+    # Public Policy theme, which the Poverty track and other students choose from too.
+    stem = "civic-and-community-engagement-minor"
+    leadership = {"UPPP 109", "MGMT 129", "SOC SCI 181A", "UNI STU 110", "UNI STU 85C", "INTL ST 152A"}
+    for label in ("Poverty track electives", "Other students"):
+        node = labelled(stem, "B-D. Track and electives", label)
+        check("civic engagement: %s take the Leadership and Public Policy theme" % label,
+              node is not None and leadership <= set(codes_in(node)) and "CRM/LAW C127" in codes_in(node))
+    node = labelled(stem, "B-D. Track and electives", "Poverty track electives")
+    check("civic engagement: the Poverty track still chooses four", node is not None and node["count"] == 4)
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
