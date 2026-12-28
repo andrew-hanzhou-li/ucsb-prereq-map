@@ -522,6 +522,15 @@ def test_one_row_across_groups():
           len(lists) == 2 and all("only one of them counts in the core groups" in n.get("notes", "") for n in lists), len(lists))
 
 
+def test_field_notes_plain():
+    """The notes on courses listed twice say what to do, in students' words."""
+    notes = [n.get("notes", "") for stem, code in [("political-science-ab", "POL 126"), ("psychology-ab", "HDE 100A")]
+             for n in in_program(stem, code)]
+    check("plain words: no 'cap here' or 'row on the page'; Political Science says to count each once",
+          not any("cap here" in t or "row on the page" in t for t in notes)
+          and any("Count each in one field only; check this yourself." in t for t in notes), notes)
+
+
 def test_emphasis_totals():
     """Animal Science minor's Animal Biology emphasis is 'additional units to
     complete the 20-unit total' (printed 8): with ANS 015 the three picks are
@@ -630,6 +639,7 @@ if __name__ == "__main__":
     test_excluded_courses()
     test_course_in_two_categories()
     test_one_row_across_groups()
+    test_field_notes_plain()
     test_emphasis_totals()
     test_waivers()
     test_series_as_courses()
