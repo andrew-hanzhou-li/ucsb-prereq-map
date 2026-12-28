@@ -416,6 +416,15 @@ def test_cogs_107c_or_psyc_108():
     check("linguistics SLS: only one of COGS 107C, PSYC 108", {"codes": ["COGS 107C", "PSYC 108"]} in rules, rules)
 
 
+def test_ecology_electives_by_lab():
+    """Ecology, Behavior, and Evolution: "Major electives totaling at least
+    ten to twelve units depending on the course options used" (48 units in
+    all): ten with a six-unit lab, twelve with a four-unit lab."""
+    option = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "Upper-division lab and major electives")
+    got = sorted((o["label"], [i.get("units") for i in o["items"] if i["type"] == "units"]) for o in option[0]["items"]) if option else None
+    check("ecology: electives 10 or 12 units by lab", got == [("A four-unit lab", [12]), ("One six-unit lab", [10])], got)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -443,5 +452,6 @@ if __name__ == "__main__":
     test_world_literature_twelve_upper_division()
     test_icam_vis_110_topics()
     test_cogs_107c_or_psyc_108()
+    test_ecology_electives_by_lab()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
