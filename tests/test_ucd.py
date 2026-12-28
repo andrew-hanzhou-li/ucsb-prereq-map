@@ -551,6 +551,22 @@ def test_series_as_courses():
           six and {"most": 6, "units": True, "codes": ["ASA 198", "ASA 199"]} in six[0].get("limits", []))
 
 
+def test_focus_area_math():
+    """Marine & Coastal Science: 'students in Marine Ecology & Organismal
+    Biology focus area must take MAT 017A-017C or MAT 021A-021B'; the other
+    focus areas need a full series."""
+    found = program("marine-coastal-science-bs")
+    focus = [s for s in found["sections"] if s["name"] == "Focus Area"][0]["requirement"]
+    rules = {o["label"]: [i for i in o["items"] if i.get("label", "").startswith("Mathematics for this focus area")] for o in focus["items"]}
+    meob = rules.get("Marine Ecology & Organismal Biology") or [{}]
+    check("focus math: Marine Ecology takes MAT 017A-C or MAT 021A-B, shared",
+          meob[0].get("may_share") and [[c["code"] for c in i["items"]] for i in meob[0].get("items", [])] ==
+          [["MAT 017A", "MAT 017B", "MAT 017C"], ["MAT 021A", "MAT 021B"]], meob)
+    check("focus math: the other focus areas need a full series",
+          all(len(r) == 1 and ["MAT 021A", "MAT 021B", "MAT 021C"] in [[c["code"] for c in i["items"]] for i in r[0]["items"]]
+              for label, r in rules.items() if label != "Marine Ecology & Organismal Biology") and len(rules) == 3, list(rules))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucd", "raw_courses.json"), encoding="utf-8") as f:
@@ -573,5 +589,6 @@ if __name__ == "__main__":
     test_emphasis_totals()
     test_waivers()
     test_series_as_courses()
+    test_focus_area_math()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
