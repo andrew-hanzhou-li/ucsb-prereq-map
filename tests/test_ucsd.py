@@ -388,6 +388,18 @@ def test_shm_capstone_elective_counted():
                   for i in capstone[0]["items"]))
 
 
+def test_world_literature_twelve_upper_division():
+    """World Literature and Culture: "Upper division (twelve courses)"; the
+    remaining electives "can be from any literature subject"."""
+    up = [s["requirement"] for s in program("world-literature-and-culture-ba")["sections"] if s["name"] == "Upper Division"][0]
+    rest = [i for i in up["items"] if i.get("label") == "Remaining upper-division electives"]
+    check("world literature: three remaining upper-division courses", len(rest) == 1 and rest[0]["count"] == 3
+          and {"LTEN 107", "LTWL 100", "LTWR 100"} & codes_in(rest[0]) and not any(i["type"] == "text" for i in up["items"]))
+    concentration = [i for i in up["items"] if i.get("label") == "Upper-Division Concentration"][0]
+    breadth = [i for i in up["items"] if i.get("label") == "Comparative breadth"][0]
+    check("world literature: 6 + 3 + 3 = 12", 6 + len(breadth["items"]) + rest[0]["count"] == 12)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -412,5 +424,6 @@ if __name__ == "__main__":
     test_one_special_studies_elective()
     test_bisp_lab_or_elective_counted()
     test_shm_capstone_elective_counted()
+    test_world_literature_twelve_upper_division()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)
