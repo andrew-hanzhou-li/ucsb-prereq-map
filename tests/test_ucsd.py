@@ -327,6 +327,114 @@ def test_business_psychology_open_elective_units():
               and {"PSYC 101", "PSYC 195P", "AIP 197"} <= codes_in(elective[0]))
 
 
+def test_biology_labs_counted():
+    """The biology majors' lab requirements are lists the planner counts
+    (open, since the catalog keeps no list), not words that never need a
+    course (branch review, points 1 and 5)."""
+    for stem in BIOLOGY_BS:
+        texts = program_nodes(stem, lambda n: n.get("type") == "text")
+        check("labs counted in %s: no lab left as words" % stem, not texts, [t["text"][:40] for t in texts])
+        six = program_nodes(stem, lambda n: n.get("label") == "Six-unit lab course")
+        labs = program_nodes(stem, lambda n: n.get("type") == "choose" and
+                             {"BIBC 103", "BIPN 145"} <= {i.get("code") for i in n["items"]})
+        check("labs counted in %s: lab lists" % stem, labs and all(n.get("open") for n in labs + six))
+        if stem != "ecology-behavior-and-evolution-bs":
+            check("labs counted in %s: six-unit lab option" % stem,
+                  len(six) == 1 and codes_in(six[0]) == {"BIPN 103", "BIPN 105"})
+    two = program_nodes("general-biology-bs", lambda n: n.get("label") == "Two upper-division lab courses")
+    check("general biology: two labs, at most one BISP", len(two) == 1 and two[0]["count"] == 2 and
+          two[0]["limits"] == [{"most": 1, "codes": ["BISP 196", "BISP 197", "BISP 199"]}])
+    bieb = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "BIEB lab or field course")
+    check("ecology: BIEB lab counted", len(bieb) == 1 and "BIEB 121" in codes_in(bieb[0]) and
+          all(c.startswith("BIEB") for c in codes_in(bieb[0])))
+
+
+def test_one_special_studies_elective():
+    """"One quarter of BISP 193, 196, 197, or 199 may count toward the
+    upper-division elective requirement for any biology major"; BISP 198 is
+    P/NP only, and only BISP 193, 195P, 196, 197 and 199 are excused from
+    letter grades (BIOL-ug)."""
+    cap = {"most": 1, "codes": ["BISP 193", "BISP 196", "BISP 197", "BISP 199"]}
+    for stem in BIOLOGY_BS + ["biology-bs-bioinformatics"]:
+        electives = program_nodes(stem, lambda n: n.get("label") == "Major electives")
+        check("one special-studies elective in %s" % stem, electives and all(
+            cap in n["limits"] and "BISP 198" not in codes_in(n) and "BISP 193" in codes_in(n) for n in electives))
+
+
+def site_graph(stem):
+    with open(os.path.join("site", "data", "ucsd", stem + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_bisp_lab_or_elective_counted():
+    """The BISP lab-or-elective rule (BIOL-ug) is counted now: in the six
+    majors whose lab takes BISP 196, 197 or 199, only one of them earns
+    credit (data/ucsd/no_double_credit.json)."""
+    for stem in BIOLOGY_BS:
+        rules = site_graph(stem).get("one_credit", [])
+        check("one BISP 196/197/199 in %s" % stem, {"codes": ["BISP 196", "BISP 197", "BISP 199"]} in rules)
+    check("no BISP lab rule outside those majors",
+          not any("BISP 196" in r["codes"] for r in site_graph("biology-bs-bioinformatics").get("one_credit", [])))
+
+
+def test_shm_capstone_elective_counted():
+    """SHM/NDE: "SE 165 as the capstone course and an additional technical
+    elective" (SE-ug). The additional elective is a list the planner counts."""
+    for stem in ["structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation", "structural-engineering-bs"]:
+        capstone = program_nodes(stem, lambda n: n.get("label") == "SHM/NDE Capstone")
+        check("SHM/NDE capstone elective counted in %s" % stem, len(capstone) == 1 and
+              not any(i["type"] == "text" for i in capstone[0]["items"]) and
+              any(i.get("label") == "Additional technical elective" and "SE 181" in codes_in(i) and "SE 165" not in codes_in(i)
+                  for i in capstone[0]["items"]))
+
+
+def test_world_literature_twelve_upper_division():
+    """World Literature and Culture: "Upper division (twelve courses)"; the
+    remaining electives "can be from any literature subject"."""
+    up = [s["requirement"] for s in program("world-literature-and-culture-ba")["sections"] if s["name"] == "Upper Division"][0]
+    rest = [i for i in up["items"] if i.get("label") == "Remaining upper-division electives"]
+    check("world literature: three remaining upper-division courses", len(rest) == 1 and rest[0]["count"] == 3
+          and {"LTEN 107", "LTWL 100", "LTWR 100"} & codes_in(rest[0]) and not any(i["type"] == "text" for i in up["items"]))
+    concentration = [i for i in up["items"] if i.get("label") == "Upper-Division Concentration"][0]
+    breadth = [i for i in up["items"] if i.get("label") == "Comparative breadth"][0]
+    check("world literature: 6 + 3 + 3 = 12", 6 + len(breadth["items"]) + rest[0]["count"] == 12)
+
+
+def test_icam_vis_110_topics():
+    """ICAM advanced interdisciplinary list: "VIS 110A-K. Advanced-Various
+    Topics" are courses the planner counts (VIS 110J doesn't exist)."""
+    advanced = program_nodes("interdisciplinary-computing-and-the-arts-ba",
+                             lambda n: n.get("label") == "Interdisciplinary" and "VIS 108" in codes_in(n))
+    check("ICAM: VIS 110A-K listed", len(advanced) == 1 and {"VIS 110" + l for l in "ABCDEFGHIK"} <= codes_in(advanced[0])
+          and not any(i["type"] == "text" for i in advanced[0]["items"]))
+
+
+def test_cogs_107c_or_psyc_108():
+    """Linguistics, Speech and Language Sciences: "COGS 107C and PSYC 108 may
+    not both be taken for credit toward the major" (LING-ug), across lists."""
+    rules = site_graph("linguistics-ba-speech-and-language-sciences").get("one_credit", [])
+    check("linguistics SLS: only one of COGS 107C, PSYC 108", {"codes": ["COGS 107C", "PSYC 108"]} in rules, rules)
+
+
+def test_ecology_electives_by_lab():
+    """Ecology, Behavior, and Evolution: "Major electives totaling at least
+    ten to twelve units depending on the course options used" (48 units in
+    all): ten with a six-unit lab, twelve with a four-unit lab."""
+    option = program_nodes("ecology-behavior-and-evolution-bs", lambda n: n.get("label") == "Upper-division lab and major electives")
+    got = sorted((o["label"], [i.get("units") for i in o["items"] if i["type"] == "units"]) for o in option[0]["items"]) if option else None
+    check("ecology: electives 10 or 12 units by lab", got == [("A four-unit lab", [12]), ("One six-unit lab", [10])], got)
+
+
+def test_se_notes_read_well():
+    """The SE 199 sentence added to the technical electives starts a new
+    sentence and isn't said twice (branch review, point 9)."""
+    for stem in ["structural-engineering-bs", "structural-engineering-bs-aerospace-structures",
+                 "structural-engineering-bs-civil-structures", "structural-engineering-bs-geotechnical-engineering",
+                 "structural-engineering-bs-structural-health-monitoring-non-destructive-evaluation"]:
+        notes = program_nodes(stem, lambda n: n.get("label") == "Technical Electives (three courses)")[0]["notes"]
+        check("SE notes read well in %s" % stem, "TE SE 199" not in notes and notes.count("restrictive conditions") == 1, notes)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucsd", "raw_courses.json"), encoding="utf-8") as f:
@@ -347,5 +455,14 @@ if __name__ == "__main__":
     test_at_most_four_194_seminars()
     test_se_199_four_units_shown()
     test_business_psychology_open_elective_units()
+    test_biology_labs_counted()
+    test_one_special_studies_elective()
+    test_bisp_lab_or_elective_counted()
+    test_shm_capstone_elective_counted()
+    test_world_literature_twelve_upper_division()
+    test_icam_vis_110_topics()
+    test_cogs_107c_or_psyc_108()
+    test_ecology_electives_by_lab()
+    test_se_notes_read_well()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

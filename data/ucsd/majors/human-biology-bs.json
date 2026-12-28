@@ -434,8 +434,21 @@
                 "label": "One six-unit lab",
                 "items": [
                   {
-                    "type": "text",
-                    "text": "Complete one upper-division six-unit lab (for example BIPN 105)."
+                    "type": "choose",
+                    "count": 1,
+                    "items": [
+                      {
+                        "type": "course",
+                        "code": "BIPN 103"
+                      },
+                      {
+                        "type": "course",
+                        "code": "BIPN 105"
+                      }
+                    ],
+                    "label": "Six-unit lab course",
+                    "notes": "\"Complete one upper-division six-unit lab.\" BIPN 103 and BIPN 105 are the six-unit lab courses in the catalog; another one counts too: add it with an elective place.",
+                    "open": true
                   },
                   {
                     "type": "units",
@@ -469,11 +482,14 @@
                       {
                         "type": "any",
                         "subject": "BISP",
-                        "level": "upper"
+                        "level": "upper",
+                        "except": [
+                          "BISP 198"
+                        ]
                       }
                     ],
                     "label": "Major electives",
-                    "notes": "\"Major electives totaling at least eight or ten units depending on the lab option used for requirement seven (a total of forty-eight upper-division units is required for completion of the major).\" \"A major elective is defined as an upper-division biology course taken through the UC San Diego School of Biological Sciences.\" The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\" The catalog: \"Students may receive credit for up to four Advanced Topics in Modern Biology (194) courses, as long as the content varies.\"",
+                    "notes": "\"Major electives totaling at least eight or ten units depending on the lab option used for requirement seven (a total of forty-eight upper-division units is required for completion of the major).\" \"A major elective is defined as an upper-division biology course taken through the UC San Diego School of Biological Sciences.\" The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\" The catalog: \"Students may receive credit for up to four Advanced Topics in Modern Biology (194) courses, as long as the content varies.\" The catalog: \"One quarter of BISP 193, 196, 197, or 199 may count toward the upper-division elective requirement for any biology major.\" BISP 198 is graded P/NP only, so it can't count: every course for the major needs a letter grade of C- or better, except BISP 193, 195P, 196, 197 and 199.",
                     "limits": [
                       {
                         "most": 4,
@@ -484,6 +500,15 @@
                           "BIMM 194",
                           "BIPN 194",
                           "BISP 194"
+                        ]
+                      },
+                      {
+                        "most": 1,
+                        "codes": [
+                          "BISP 193",
+                          "BISP 196",
+                          "BISP 197",
+                          "BISP 199"
                         ]
                       }
                     ]
@@ -528,8 +553,97 @@
                         ]
                       },
                       {
-                        "type": "text",
-                        "text": "The other lab can be any other upper-division lab course offered by the UC San Diego School of Biological Sciences or BISP 196/197/199 (at least four units)."
+                        "type": "choose",
+                        "count": 1,
+                        "items": [
+                          {
+                            "type": "course",
+                            "code": "BIBC 103"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BICD 101"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BICD 123"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BICD 145"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIEB 121"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIEB 123"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIEB 135"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIEB 141"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIEB 159"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 101"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 121"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 143"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 143R"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 170"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIMM 185"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIPN 103"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIPN 105"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BIPN 145"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BISP 196"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BISP 197"
+                          },
+                          {
+                            "type": "course",
+                            "code": "BISP 199"
+                          }
+                        ],
+                        "label": "The other lab course",
+                        "notes": "\"The other lab can be any other upper-division lab course offered by the UC San Diego School of Biological Sciences or BISP 196/197/199 (at least four units).\" The catalog keeps no list of lab courses: the courses here are the School of Biological Sciences courses its course descriptions call laboratory courses. Another lab course the school offers counts too: add it with an elective place.",
+                        "open": true
                       }
                     ],
                     "notes": "Complete two upper-division lab courses (at least four units each). The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\""
@@ -566,11 +680,14 @@
                       {
                         "type": "any",
                         "subject": "BISP",
-                        "level": "upper"
+                        "level": "upper",
+                        "except": [
+                          "BISP 198"
+                        ]
                       }
                     ],
                     "label": "Major electives",
-                    "notes": "\"Major electives totaling at least eight or ten units depending on the lab option used for requirement seven (a total of forty-eight upper-division units is required for completion of the major).\" \"A major elective is defined as an upper-division biology course taken through the UC San Diego School of Biological Sciences.\" The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\" The catalog: \"Students may receive credit for up to four Advanced Topics in Modern Biology (194) courses, as long as the content varies.\"",
+                    "notes": "\"Major electives totaling at least eight or ten units depending on the lab option used for requirement seven (a total of forty-eight upper-division units is required for completion of the major).\" \"A major elective is defined as an upper-division biology course taken through the UC San Diego School of Biological Sciences.\" The catalog: \"Students who use a BISP 196, 197, or 199 to satisfy a lab requirement cannot also use subsequent quarters of BISP 196, 197, or 199 to satisfy an upper-division elective requirement.\" The catalog: \"Students may receive credit for up to four Advanced Topics in Modern Biology (194) courses, as long as the content varies.\" The catalog: \"One quarter of BISP 193, 196, 197, or 199 may count toward the upper-division elective requirement for any biology major.\" BISP 198 is graded P/NP only, so it can't count: every course for the major needs a letter grade of C- or better, except BISP 193, 195P, 196, 197 and 199.",
                     "limits": [
                       {
                         "most": 4,
@@ -581,6 +698,15 @@
                           "BIMM 194",
                           "BIPN 194",
                           "BISP 194"
+                        ]
+                      },
+                      {
+                        "most": 1,
+                        "codes": [
+                          "BISP 193",
+                          "BISP 196",
+                          "BISP 197",
+                          "BISP 199"
                         ]
                       }
                     ]

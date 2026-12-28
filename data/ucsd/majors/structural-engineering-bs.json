@@ -308,8 +308,24 @@
                     "code": "SE 165"
                   },
                   {
-                    "type": "text",
-                    "text": "Additional Technical Elective"
+                    "type": "choose",
+                    "count": 1,
+                    "items": [
+                      {
+                        "type": "any",
+                        "subject": "SE",
+                        "level": "upper",
+                        "except": [
+                          "SE 165",
+                          "SE 195",
+                          "SE 197",
+                          "SE 198"
+                        ]
+                      }
+                    ],
+                    "label": "Additional technical elective",
+                    "open": true,
+                    "notes": "The catalog: \"SE 165 as the capstone course and an additional technical elective\". It is a fourth technical elective, besides the three below, chosen with the department's approval like them."
                   }
                 ],
                 "label": "SHM/NDE Capstone"
@@ -344,7 +360,7 @@
           }
         ],
         "label": "Technical Electives (three courses)",
-        "notes": "A course cannot be taken both as part of a focus sequence and as a TE. Courses such as SE 195, SE 197, and SE 198 are not allowed as technical electives; SE 199 can be used as a technical elective only under restrictive conditions (four units, approved petition). TE selections must have departmental approval. SE 199 counts as one technical elective only under restrictive conditions: the catalog says students \"must take the course(s) for a total of four units and must also submit a petition\", approved before the quarter begins."
+        "notes": "A course cannot be taken both as part of a focus sequence and as a TE. Courses such as SE 195, SE 197, and SE 198 are not allowed as technical electives; TE selections must have departmental approval. SE 199 counts as one technical elective only under restrictive conditions: the catalog says students \"must take the course(s) for a total of four units and must also submit a petition\", approved before the quarter begins."
       }
     }
   ]
