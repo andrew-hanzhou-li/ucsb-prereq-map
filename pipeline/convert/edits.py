@@ -197,7 +197,11 @@ def with_edit(result, section, edit, catalog):
     if node.get("type") == "text" and ("count" in edit or "units" in edit or edit.get("all")):
         # (A rule the catalog gives only in words, now counted: its words
         # stay as the rule's notes.)
-        node["notes"] = node.pop("text", "").replace(" (The list is on the program page.)", "")
+        words = node.pop("text", "").replace(" (The list is on the program page.)", "")
+        # (Notes the rule had beside its words, a list "- EAPITAL 132-118", stay.)
+        # (Only the lines not already in the words.)
+        more = [line for line in (node.get("notes") or "").split("\n") if line.strip() and line.strip() not in words]
+        node["notes"] = "\n".join([words] + more).strip()
         node["items"] = []
     if "count" in edit:
         node.pop("units", None)

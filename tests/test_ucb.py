@@ -208,6 +208,15 @@ def test_rule_notes_shown():
     check("EECS: 'may not use both EECS 151LA and 151LB' is shown",
           node and "may not use both EECS 151LA and 151LB" in node[0].get("notes", ""))
 
+    # A hand fix that counts a rule written in words keeps the rule's notes
+    # (ucb/italian-studies-ba/1: "- EAPITAL 132-118"); a translated rule keeps
+    # its description when its words are elsewhere (the Life Science lists).
+    node = labelled("italian-studies-ba", "Electives", "Upper Division")[0]
+    check("Italian Studies: the EAPITAL line is shown", "EAPITAL 132-118" in node.get("notes", ""))
+    node = [n for s in program("life-science-business-and-entrepreneurship-ba-bs")["sections"] for n in nodes(s["requirement"])
+            if n.get("catalog_rule_id") == "l3Zc7D5c"]
+    check("Life Science Genetics track 1: List A and List B are shown", node and "List B" in node[0].get("notes", "")
+          and node[0]["notes"].count("Student must complete one course from each list") == 1)
 
 
 def limits_of(stem, label):

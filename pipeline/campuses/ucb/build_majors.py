@@ -192,9 +192,12 @@ def with_translations(node, catalog, hand, misses):
         rule = node.get("catalog_rule_id")
         # (The rule's own notes, under its list, "A maximum of 4 units of lower
         # division coursework total ...", stay with its words.)
+        # (So do the rule's description, when its words are elsewhere: the lists
+        # "List A ... List B ..." of a rule whose words are one sentence.)
         words = node.get("text") or ""
-        if node.get("notes") and node["notes"] not in words:
-            words = (words + "\n" + node["notes"]).strip()
+        for other in (node.get("description"), node.get("notes")):
+            more = [line for line in (other or "").split("\n") if line.strip() and line.strip() not in words]
+            words = "\n".join([words] + more).strip()
         if rule and rule in hand:
             made = resolved(hand[rule]["node"], catalog)
             return dict(made, label=node.get("label") or made.get("label"),
