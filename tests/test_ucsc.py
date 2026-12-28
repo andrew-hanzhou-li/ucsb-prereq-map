@@ -372,6 +372,12 @@ def test_catalog_corrections():
     advanced = labelled_in(built_program("robotics-engineering-b-s")).get("Advanced Robotics Elective") or {}
     check("Robotics Engineering B.S.: the Advanced Robotics Elective is counted",
           advanced.get("type") == "choose" and advanced.get("count") == 1 and advanced.get("open") is True and "ECE 215" in (advanced.get("notes") or ""), advanced)
+    # East Asian Studies minor: six courses, "five of which must be 5-credit upper-division courses";
+    # "Additional lower-division coursework in Chinese or Japanese language may be needed": the language
+    # series is shown from the student's placement, not counted.
+    language = labelled_in(built_program("east-asian-studies-minor")).get("Language") or {}
+    check("East Asian Studies minor: the lower-division language series isn't required in full",
+          language.get("optional") is True and "placement exam" in (language.get("notes") or "") and "CHIN 1" in codes_in(language), language.get("optional"))
     # Earth Sciences/Anthropology: "Students may count courses either from the CHEM 3 series or the
     # CHEM 4 series, but they may not count both": the five science courses are one of two lists.
     science = labelled_in(built_program("earth-sciences-anthropology-combined-major-b-a")).get("Plus five lower-division science courses") or {}
