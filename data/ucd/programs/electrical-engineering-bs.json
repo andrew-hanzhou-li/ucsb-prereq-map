@@ -267,7 +267,7 @@
      {
       "type": "all",
       "label": "Electrical & Computer Engineering",
-      "notes": "The page says 'Choose one' of ENG 160/PHY 160 (discontinued winter 2026) or ENG 190; ENG 190 is the only current option.",
+      "notes": "The page says 'Choose one' of ENG 160/PHY 160 (discontinued for winter 2026, not offered now) or ENG 190.",
       "items": [
        {
         "type": "all",
@@ -322,9 +322,25 @@
         ]
        },
        {
-        "type": "course",
-        "code": "ENG 190",
-        "status": "active"
+        "type": "choose",
+        "count": 1,
+        "items": [
+         {
+          "type": "course",
+          "code": "ENG 160",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "PHY 160",
+          "status": "inactive"
+         },
+         {
+          "type": "course",
+          "code": "ENG 190",
+          "status": "active"
+         }
+        ]
        }
       ]
      },
@@ -4196,7 +4212,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says 'Choose one' (3 units): ENG 160/PHY 160 (discontinued) or ENG 190; the file required both.",
+  "The page says 'Choose one' (3 units): ENG 160/PHY 160 (discontinued) or ENG 190; the file required both. ENG 160/PHY 160 is kept as the other choice: a student who took it before it was discontinued has the requirement done.",
   "The page says 'Choose at least eight courses for a minimum of 32 units' (two core, two design lab, one senior design project, rest ECE or listed ECS); the node now needs eight courses totaling 32 units, not just 32 units, so seven 5-unit courses no longer look complete.",
   "The page says 'Choose 9 units' and that units in excess of 32 upper division elective units count toward Technical Electives, with a footnote allowing 'any upper division engineering course not used in satisfaction of core degree requirements'; the file counted no engineering courses at all. The other engineering subjects are listed too, and the maximum of 6 units of courses numbered 190C, 192, 198 and 199 is counted. ENG 100 and PHY 116A-C are 'restricted to 1 unit of technical elective' (they gave none), and PHY 198 is excluded."
  ],
@@ -6687,6 +6703,11 @@
    "section": "Upper Division Required Courses"
   },
   {
+   "code": "ENG 160",
+   "status": "inactive",
+   "section": "Upper Division Required Courses"
+  },
+  {
    "code": "ENG 180",
    "status": "active",
    "section": "Upper Division Required Courses"
@@ -7249,6 +7270,11 @@
   {
    "code": "PHY 158",
    "status": "active",
+   "section": "Upper Division Required Courses"
+  },
+  {
+   "code": "PHY 160",
+   "status": "inactive",
    "section": "Upper Division Required Courses"
   },
   {

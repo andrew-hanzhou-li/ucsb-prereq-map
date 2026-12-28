@@ -587,7 +587,8 @@
          "DRA 124E",
          "DRA 128",
          "DRA 130",
-         "DRA 170"
+         "DRA 170",
+         "LED 141"
         ]
        }
       ],
@@ -652,6 +653,11 @@
         "type": "course",
         "code": "DES 132A",
         "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "DES 132B",
+        "status": "inactive"
        },
        {
         "type": "course",
@@ -906,6 +912,11 @@
        {
         "type": "course",
         "code": "DRA 170",
+        "status": "active"
+       },
+       {
+        "type": "course",
+        "code": "LED 141",
         "status": "active"
        },
        {
@@ -1386,6 +1397,11 @@
        },
        {
         "type": "course",
+        "code": "DES 132B",
+        "status": "inactive"
+       },
+       {
+        "type": "course",
         "code": "DES 134A",
         "status": "active"
        },
@@ -1586,7 +1602,7 @@
   }
  ],
  "overrides_applied": [
-  "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C."
+  "The page says choose three from List A, five from Lists B and C (one may be non-DES) and two more from A, B or C; the file requires every course in Lists B and C. List B's discontinued courses are kept: DES 132B (not offered now) and LDA 141, which is LED 141 now (one of the approved non-DES courses)."
  ],
  "courses": [
   {
@@ -2040,6 +2056,11 @@
    "section": "Depth Subject Matter"
   },
   {
+   "code": "DES 132B",
+   "status": "inactive",
+   "section": "Depth Subject Matter"
+  },
+  {
    "code": "DES 134A",
    "status": "active",
    "section": "Depth Subject Matter"
@@ -2346,6 +2367,11 @@
   },
   {
    "code": "DRA 170",
+   "status": "active",
+   "section": "Depth Subject Matter"
+  },
+  {
+   "code": "LED 141",
    "status": "active",
    "section": "Depth Subject Matter"
   },

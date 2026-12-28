@@ -228,6 +228,32 @@ def test_retired_codes():
     got = [[c["code"] for c in n["items"]] for n in in_program("sexuality-studies-minor", "WMS 170")]
     check("retired: Sexuality Studies: WMS 170 or GSW 170, not GSW 170 twice", got == [["WMS 170", "GSW 170"]], got)
 
+    # Discontinued courses the pages list, kept in hand-written rules too
+    # (section_choices.json, majors_translated.json): each is an inactive option.
+    named = {"animal-science-minor": ["NUT 122", "NUT 123", "NUT 123L"], "anthropology-ab": ["ANT 001Y", "ANT 140A", "ANT 140B"],
+             "anthropology-minor": ["ANT 140A", "ANT 140B"], "biological-sciences-ab": ["EVE 105", "EVE 106", "EVE 110", "EVE 140"],
+             "community-regional-development-bs": ["HIS 109B", "ARE 171A", "SOC 154", "SOC 158", "SOC 180B", "HDE 101", "HDE 140L"],
+             "design-ab": ["DES 132B"], "electrical-engineering-bs": ["ENG 160", "PHY 160"],
+             "environmental-horticulture-urban-forestry-bs": ["ENH 150", "ESP 155", "ESP 155L"],
+             "environmental-science-management-bs": ["ESP 155", "EVE 149", "ESP 116N"],
+             "geophysics-minor": ["GEL 130", "GEL 142", "GEL 147", "GEL 149", "GEL 156", "HYD 146"],
+             "international-agricultural-development-bs": ["ENH 150"], "international-relations-ab": ["ANT 103", "PHY 160", "RST 170"],
+             "international-science-studies-minor": ["ANT 103", "EVE 138"], "marine-coastal-science-bs": ["GEL 182", "ESP 155", "ESP 155L", "EVE 106", "GEL 156", "HYD 146"],
+             "nutrition-science-bs": ["EXB 102"], "plant-biology-minor": ["EVE 140"], "psychology-bs": ["EXB 102"],
+             "religious-studies-ab": ["RST 001A", "RST 001D", "RST 001E"], "science-technology-studies-ab": ["STS 161"],
+             "entomology-bs": ["MIC 102", "MIC 162"], "global-disease-biology-minor": ["MIC 162"], "quantitative-biology-bioinformatics-minor": ["MIC 105"],
+             "cell-biology-bs": ["MIC 102", "MIC 170", "MIC 172", "MIC 175"]}
+    missing = [(stem, code) for stem, codes in named.items() for code in codes
+               if not any(c.get("code") == code and c["status"] == "inactive" for n in in_program(stem, code) for c in n["items"])]
+    check("retired: discontinued courses the pages list are inactive options", not missing, missing)
+    got = [[c.get("code") for c in n["items"]] for n in in_program("electrical-engineering-bs", "ENG 190")]
+    check("retired: Electrical Engineering: ENG 160, PHY 160 or ENG 190", ["ENG 160", "PHY 160", "ENG 190"] in got, got[:1])
+    limits = [l["codes"] for n in in_program("plant-biology-minor", "EVE 140") for l in n.get("limits", [])]
+    check("retired: Plant Biology minor: EVE 140 counts for group (a)", any("EVE 140" in l and "PLB 105" in l for l in limits), limits)
+    got = [[c.get("code") for c in n["items"]] for n in in_program("science-technology-studies-ab", "STS 162")]
+    got = [codes for codes in got if ("CRD 140" in codes or "STS 152" in codes) and "STS 100" not in codes]
+    check("retired: Science & Technology Studies: STS 162 in the Law and the Data emphasis lists (options 1-3)", len(got) == 6, len(got))
+
     # Exclusions: "any upper division ANT course except ANT 101 and ANT 140A".
     made = rows.resolved({"type": "any", "subject": "ANT", "level": "upper", "except": ["ANT 101", "ANT 140A"]}, catalog)
     check("retired: an excluded course is never an option", [c["code"] for c in made["items"]] == ["ANT 133"], made)
