@@ -187,6 +187,37 @@ def test_math_005c_fills_two_rows():
                       (["MATH 005C", "MATH 009C"], True)] and "MATH 005C" in rows[2].get("notes", ""), got)
 
 
+def program_node(stem, section_start, *path):
+    """A node of a Riverside program file: the section whose name starts
+    so, then the items at `path`."""
+    with open(os.path.join("data", "ucr", "programs", stem + ".json"), encoding="utf-8") as f:
+        node = next(s for s in json.load(f)["sections"] if s["name"].startswith(section_start))["requirement"]
+    for i in path:
+        node = node["items"][i]
+    return node
+
+
+def test_either_or_in_unit_lists():
+    """"CEE 125 or CEE 135", "EDUC 171 or EDUC 172", "BCH 110C or BCH 110HC
+    or BIOL 107A" inside a list counted in units: only one of each counts
+    (catalog pp. 204, 327, 384)."""
+    def caps(node):
+        return [sorted(limit["codes"]) for limit in node.get("limits") or [] if limit.get("most") == 1 and not limit.get("units")]
+    electives = next(i for i in program_node("chemical-engineering-b-s", "Option requirements")["items"]
+                     if i.get("label", "").startswith("Chemical Engineering option"))["items"][0]
+    check("Riverside Chemical Engineering option: CEE 125 or CEE 135 counts once", caps(electives) == [["CEE 125", "CEE 135"]], caps(electives))
+    upper = program_node("education-minor", "Requirements", 1)
+    check("Riverside Education minor: EDUC 171 or 172, EDUC 177 or 178 count once",
+          caps(upper) == [["EDUC 171", "EDUC 172"], ["EDUC 177", "EDUC 178"]] and
+          any(limit.get("most") == 4 and limit.get("units") and limit["codes"] == ["EDUC 197"] for limit in upper["limits"]), upper.get("limits"))
+    ensc = program_node("environmental-sciences-b-a-b-s", "2. Upper-division electives")
+    check("Riverside Environmental Sciences: one course of each either-or entry, 16 units of ENSC/ENTX kept",
+          caps(ensc) == [["BCH 100", "BCH 110A", "BCH 110HA"], ["BCH 100", "BCH 110B", "BCH 110HB"],
+                         ["BCH 110C", "BCH 110HC", "BIOL 107A"], ["BIOL 102", "BIOL 121", "MCBL 121"]] and
+          any(limit.get("least") == 16 and "ENSC 104" in limit["codes"] for limit in ensc["limits"]) and
+          "only together with BCH 110B" in ensc["notes"], ensc.get("limits"))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")
     with open(os.path.join("data", "ucr", "raw_courses.json"), encoding="utf-8") as f:
@@ -196,5 +227,6 @@ if __name__ == "__main__":
     test_links()
     test_programs_without_subject()
     test_math_005c_fills_two_rows()
+    test_either_or_in_unit_lists()
     print("%d checks passed, %d failed" % (passed, failed))
     sys.exit(1 if failed else 0)

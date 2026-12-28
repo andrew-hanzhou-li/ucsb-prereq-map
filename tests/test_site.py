@@ -996,6 +996,13 @@ ELECTRODYNMC&OPTICS   PHYSICS 1C    5.0   18.5   B+
     check("ucr: MATH 005B and 005C fill Mathematics's three calculus rows; 005C alone not row a; 009A-B not row c",
           got == [[True, True, True], [False, True, True], [True, True, False]], got)
     ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
+    # "EDUC 171 or EDUC 172, EDUC 177 or EDUC 178" in a list of 16 units: one of each pair counts.
+    ucr_open("education-minor")
+    got = ucsd.evaluate("""() => [['EDUC 171', 'EDUC 172', 'EDUC 177', 'EDUC 178'], ['EDUC 171', 'EDUC 177', 'EDUC 104', 'EDUC 105']].map(codes => {
+        plan.electives = []; plan.auto = {}; plan.placed = Object.fromEntries(codes.map((c, i) => [c, '1-' + 'FWSF'[i]]));
+        const p = withAllocation(() => progress(graph.major.sections[0].requirement.items[1], 's0.1')); return [p.have, p.need]; })""")
+    check("ucr: Education minor counts EDUC 171 or 172 once, and 177 or 178 once", got == [[8, 16], [16, 16]], got)
+    ucsd.evaluate("plan.placed = {}; plan.auto = {}; plan.electives = []")
     # A retired course (the program names it; the current catalog doesn't
     # list it): never planned, marked "Retired" with the last catalog that
     # listed it, and a student who took it can mark it taken, and it counts.
