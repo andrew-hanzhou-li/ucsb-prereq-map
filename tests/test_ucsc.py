@@ -338,6 +338,15 @@ def test_catalog_corrections():
     found = lists_with(built_program("robotics-engineering-b-s"), "Electives", "CSE 140")
     got = options_of(found[0]) if found else []
     check("Robotics Engineering B.S.: CSE 131 is an elective", "CSE 131" in got, got[-6:])
+    # Western Music: "an additional MUSC 105-series course, not already taken, or ... MUSC 120":
+    # the comprehensive course can't also be the history elective, so nothing in it may share.
+    program = built_program("music-b-a-western-music-concentration")
+    exit_part = [s["requirement"] for s in program["sections"] if s["name"] == "Comprehensive Requirement"]
+
+    def shares(node):
+        return bool(node.get("may_share")) or any(shares(i) for i in node.get("items") or [])
+    check("Western Music: the comprehensive MUSC 105 course is an additional one",
+          bool(exit_part) and not shares(exit_part[0]) and "MUSC 120" in codes_in(exit_part[0]) and "MUSC 105A" in codes_in(exit_part[0]))
 
 
 if __name__ == "__main__":
