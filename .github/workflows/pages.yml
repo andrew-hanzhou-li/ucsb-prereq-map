@@ -28,14 +28,14 @@ jobs:
       # github-pages" just after the upload. A second try a little later works,
       # so try once more before the run is marked failed.
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Wait before the second try
         if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - id: deploy_again
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # After the deploy: open the live site and check every campus's map draws
   # with no script error (tests/live_check.py).
