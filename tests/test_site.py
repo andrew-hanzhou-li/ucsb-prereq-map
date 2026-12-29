@@ -5314,6 +5314,10 @@ def check_plans_second_program(page):
     got = page.evaluate(state)
     check("second program: Auto-fill changes its own earlier choice of a series",
           first["calculus"] == ["MATH 5A", "MATH 5B"] and first["all"] and got == dict(clean, said=True), [first, got])
+    open_empty_plan(page, "ucsd", "psychology-bs-clinical-psychology+environmental-systems-bs-environmental-chemistry")
+    page.evaluate("autoFill(true)")
+    got = page.evaluate("Object.keys(plan.placed).filter(c => withoutCredit(c, []) || c === 'MATH 10A')")
+    check("two programs: 'MATH 10A or 20A' is the one the other program requires", got == [], got)
     # What the student chose or graded stays.
     open_empty_plan(page, "uci", "biological-sciences-b-s")
     page.evaluate("autoFill(false); delete plan.auto['MATH 5A']; plan.grades['MATH 5B'] = 'B'; planChanged()")

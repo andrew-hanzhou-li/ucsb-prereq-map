@@ -566,8 +566,10 @@ function ruledWithNeeds(codes) {
 }
 
 // ("No credit for SPAN 50 after SPAN 190" is no clash: 190 needs 50, so it comes after.)
+// (Only what it needs outright: MATH 20A takes MATH 10A or a placement, so nothing puts 10A first.)
+const neededBefore = (a, b) => andCourses((nodesById[b] || {}).requires).includes(a) && !earnsNothingAfter(b, a);
 const clash = ([a, countsA], [b, countsB]) =>
-  (countsA && earnsNothingAfter(a, b) && !comesBefore(a, b)) || (countsB && earnsNothingAfter(b, a) && !comesBefore(b, a));
+  (countsA && earnsNothingAfter(a, b) && !neededBefore(a, b)) || (countsB && earnsNothingAfter(b, a) && !neededBefore(b, a));
 const comesBefore = (a, b) => coursesIn((nodesById[b] || {}).requires).includes(a) && !earnsNothingAfter(b, a);
 
 function clashesBeside(option, others) {
@@ -1140,6 +1142,8 @@ function pickOneSets() {
   // (The lab that goes with the lecture the student has: with CHEM 002B, the lab 02LB,
   // because 01LB needs CHEM 001B, which earns nothing now.)
   const free = freeOfClashes([]);
+  // (And the courses required by name: with MATH 20A in one program, "MATH 10A or 20A" is 20A.)
+  const certain = ruledWithNeeds(graph.nodes.filter(n => n.role === "required" && n.status === "active").map(n => n.id));
   // An option's courses: one course, or a group of them; inside a group, a
   // "one of" list counts as the course the student has or planned, else as its
   // first course still offered ("POLI 5 or POLI 5D or ECON 5" -> POLI 5).
@@ -1178,7 +1182,7 @@ function pickOneSets() {
           sets.push({ options: options, others: others, required: required, share: shared });
           continue;
         }
-        const parts = node.items.map(item => optionParts(item));
+        const parts = node.items.map(item => optionParts(item, certain));
         node.items.forEach((item, i) => { if (isSmallExtra(node, item)) parts[i].open += 2; });
         if (required && node.items.length <= 4 && parts.some(p => p.codes.length)) {
           sets.push({ node: node, options: parts.map(p => p.codes), required: true, share: shared,
