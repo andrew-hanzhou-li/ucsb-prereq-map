@@ -123,7 +123,9 @@ function fillPlan(quiet, dropped) {
     const toTake = option => option.length || !set.open ? option.filter(code => !inPlanOrDone(code)).length : set.toChoose[options.indexOf(option)];
     // (An honors sequence such as MATH 31AH-BH-CH is shorter than the
     // regular one but isn't what most students take.)
-    const started = option => option.some(code => inPlanOrDone(code)) || Boolean(set.begun && set.begun[options.indexOf(option)]);
+    // (One course of an honors option doesn't start it: MATH 180A alone, of "MATH 31CH and 180A".)
+    const onlyBeside = option => option.some(code => isHonors(code) && !inPlanOrDone(code)) && !option.some(code => isHonors(code) && inPlanOrDone(code));
+    const started = option => (option.some(code => inPlanOrDone(code)) && !onlyBeside(option)) || Boolean(set.begun && set.begun[options.indexOf(option)]);
     const honors = option => option.filter(isHonors).length;
     // (And one taught in Fall, Winter or Spring: UCSD's POLI 30 ran only in
     // summer lately, while POLI 30D runs all year. Nor one whose place another
@@ -142,7 +144,9 @@ function fillPlan(quiet, dropped) {
     // of all an option that is only courses by name, with no list left to fill.
     // Before that, one whose courses all earn credit beside the rest of the plan.)
     const byCredit = (a, b) => clashes.get(a) === clashes.get(b) ? 0 : (onlyWords(a) - onlyWords(b)) || (clashes.get(a) - clashes.get(b));
-    const ranked = options.slice().sort((a, b) => (started(b) - started(a)) || byCredit(a, b) || (doesForBoth(set, b) - doesForBoth(set, a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
+    // (Before all others, an option the student has finished.)
+    const finishedAll = option => option.length > 0 && option.every(code => inPlanOrDone(code)) && !leftOpen(set, option);
+    const ranked = options.slice().sort((a, b) => (finishedAll(b) - finishedAll(a)) || (started(b) - started(a)) || byCredit(a, b) || (doesForBoth(set, b) - doesForBoth(set, a)) || (leftOpen(set, a) - leftOpen(set, b)) ||
                                                   (alsoChosen(set, a) - alsoChosen(set, b)) || (honors(a) - honors(b)) || (unready(a) - unready(b)) ||
                                                   (regular(b) - regular(a)) || (toTake(a) - toTake(b)) ||
                                                   (offered(b) - offered(a)));
@@ -165,14 +169,16 @@ function fillPlan(quiet, dropped) {
   // which the student isn't on? With AP Calculus BC, UCLA Biology goes on with MATH
   // 32A, so PHYSICS 5A (after LIFESCI 30A-B or MATH 3A-C) can't be taken, and PHYSICS
   // 1A can. (Only beside a series the student has begun: other choices can still change.)
+  const freeNow = freeOfClashes([]);
   const stuckIn = function (set, option) {
     const leftOut = new Set();
     for (const [other, chosen] of choices) {
       if (other !== set && chosen.some(inPlanOrDone)) other.options.flat().forEach(c => { if (!chosen.includes(c)) leftOut.add(c); });
     }
-    if (!leftOut.size) return 0;
+    // (Nor a course that earns nothing after one the student has: with Berkeley's MATH
+    // 16A, PHYSICS 8A and not 7A, which needs MATH 51.)
     const comes = c => inPlanOrDone(c) || option.includes(c) || (!!nodesById[c] && nodesById[c].status === "active" &&
-      (!leftOut.has(c) || nodesById[c].role === "required"));
+      (nodesById[c].role === "required" || (!leftOut.has(c) && !isHonors(c) && freeNow({ type: "course", code: c }))));
     // (Another way in words, "MATH 34B or 2B or a score of ...", leaves it open: UCSB's
     // ECON 5 goes with MATH 3A-B too.)
     const open = node => !node || node.type === "condition" ||
@@ -1128,8 +1134,11 @@ function optionParts(item, beside) {
     const old = p => p.codes.some(code => (nodesById[code] || {}).replaced_by) ? 1 : 0;
     parts.sort((a, b) => clashes.get(a) - clashes.get(b) || old(a) - old(b));
     const offered = p => p.codes.every(code => nodesById[code] && nodesById[code].status === "active");
+    // (The one whose prerequisites still earn credit: pickOneSets, "the lab that goes with".)
+    const free = freeOfClashes([]);
+    const goes = p => p.codes.every(code => free((nodesById[code] || {}).requires));
     return parts.find(p => p.codes.every(inPlanOrDone)) || parts.find(p => p.codes.some(inPlanOrDone)) ||
-      parts.find(p => offered(p) && !p.open) || parts.find(offered) || parts[0] || { codes: [], open: 1 };
+      parts.find(p => offered(p) && !p.open && goes(p)) || parts.find(p => offered(p) && !p.open) || parts.find(offered) || parts[0] || { codes: [], open: 1 };
   }
   // (A written rule is worse than any list: no slot in the plan stands for it.)
   return { codes: [], open: item.type === "text" ? 10 : 1 };

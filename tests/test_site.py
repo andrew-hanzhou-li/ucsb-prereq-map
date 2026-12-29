@@ -5337,6 +5337,18 @@ def check_plans_second_program(page):
     got = page.evaluate("""() => { taken = new Set(['MATH 3A', 'MATH 3B']); doneChanged(); planChanged(); autoFill(true);
       return ['ECON 5', 'PSTAT 120A', 'MATH 4A'].filter(c => plan.placed[c]); }""")
     check("a series taken: a choice with another way in words stays", got == ["ECON 5"], got)
+    taken = """codes => { taken = new Set(codes); doneChanged(); planChanged(); autoFill(true); const P = Object.keys(plan.placed);
+      return [P, P.filter(c => withoutCredit(c, []) || missingPrereqs(c).length)]; }"""
+    cases = [  # (campus, program, taken, not planned, why)
+        ("ucr", "neuroscience-b-s", ["PHYS 02HA", "PHYS 02HB", "PHYS 02HC"], ["PHYS 002A", "PHYS 02LA"], "the labs of the honors lectures"),
+        ("ucsd", "mathematics-and-economics-bs", ["MATH 180A", "ECON 120B", "ECON 120C"], ["MATH 31CH"], "one course doesn't start an honors option"),
+        ("ucb", "nutrition-and-metabolic-biology-bs", ["MATH 16A", "MATH 16B", "COMPSCI C8"], ["PHYSICS 7A", "MATH 52"], "the physics that MATH 16A-B is enough for"),
+        ("ucsb", "physics-minor", ["PHYS 7L", "PHYS 6AL", "PHYS 6CL"], ["PHYS 4L", "PHYS 5L"], "the labs are done"),
+    ]
+    for campus, program, codes, absent, why in cases:
+        open_empty_plan(page, campus, program)
+        got = page.evaluate(taken, codes)
+        check("a series taken: %s (%s)" % (program, why), not [c for c in absent if c in got[0]] and got[1] == [], got)
 
 
 def check_plans_davis_units(page):
