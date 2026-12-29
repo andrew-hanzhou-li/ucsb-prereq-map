@@ -5344,11 +5344,18 @@ def check_plans_second_program(page):
         ("ucsd", "mathematics-and-economics-bs", ["MATH 180A", "ECON 120B", "ECON 120C"], ["MATH 31CH"], "one course doesn't start an honors option"),
         ("ucb", "nutrition-and-metabolic-biology-bs", ["MATH 16A", "MATH 16B", "COMPSCI C8"], ["PHYSICS 7A", "MATH 52"], "the physics that MATH 16A-B is enough for"),
         ("ucsb", "physics-minor", ["PHYS 7L", "PHYS 6AL", "PHYS 6CL"], ["PHYS 4L", "PHYS 5L"], "the labs are done"),
+        ("ucsd", "mathematics-bs", ["MATH 103A", "MATH 103B", "MATH 102"], ["MATH 100A", "MATH 100C"], "no course after the other series"),
     ]
     for campus, program, codes, absent, why in cases:
         open_empty_plan(page, campus, program)
         got = page.evaluate(taken, codes)
         check("a series taken: %s (%s)" % (program, why), not [c for c in absent if c in got[0]] and got[1] == [], got)
+    open_empty_plan(page, "ucd", "human-biology-bs")
+    got = page.evaluate(taken, ["CHE 004A", "CHE 004B", "CHE 004C"])
+    check("a series taken: honors chemistry isn't the way round a credit rule", not [c for c in got[0] if c in ("CHE 002AH", "CHE 002BH")], got)
+    open_empty_plan(page, "ucr", "chemistry-b-s-chemical-physics-option")
+    got = page.evaluate(taken, [])
+    check("consent of instructor isn't another way in: PHYS 002A-C before CHEM 110A", "CHEM 110A" not in got[1] and "PHYS 041A" not in got[0], got)
 
 
 def check_plans_davis_units(page):

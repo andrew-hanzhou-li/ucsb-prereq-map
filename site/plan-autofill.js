@@ -179,10 +179,9 @@ function fillPlan(quiet, dropped) {
     // 16A, PHYSICS 8A and not 7A, which needs MATH 51.)
     const comes = c => inPlanOrDone(c) || option.includes(c) || (!!nodesById[c] && nodesById[c].status === "active" &&
       (nodesById[c].role === "required" || (!leftOut.has(c) && !isHonors(c) && freeNow({ type: "course", code: c }))));
-    // (Another way in words, "MATH 34B or 2B or a score of ...", leaves it open: UCSB's
-    // ECON 5 goes with MATH 3A-B too.)
     const open = node => !node || node.type === "condition" ||
-      (node.type === "course" ? comes(node.code) || retired(node.code) : node.type === "and" ? node.items.every(open) : node.items.some(open));
+      (node.type === "course" ? comes(node.code) || retired(node.code) : node.type === "and" ? node.items.every(open) :
+        node.items.some(item => item.type === "condition" ? anotherWay(item) : open(item)));
     return option.filter(code => !inPlanOrDone(code) && nodesById[code] && !open(nodesById[code].requires)).length;
   };
   for (let round = 0; round < 2; round++) {
@@ -466,7 +465,12 @@ function fillPlan(quiet, dropped) {
         // lists CHE 150, a new course, first; it brought the whole Chemical
         // Engineering chain to Electrical Engineering plans. Options with a
         // course Auto-fill chose against are left: they add nothing.)
-        const usable = options.filter(o => canBeMet(o, c => nodesById[c] && nodesById[c].status === "active") && free(o));
+        // (Honors courses aren't the way round a credit rule: after Davis's CHE 4A-B, CHE 2B
+        // earns nothing, and CHE 2AH-2BH would be the same chemistry again.)
+        const fits = options.filter(o => canBeMet(o, c => nodesById[c] && nodesById[c].status === "active"));
+        const newHonors = o => coursesIn(o).some(c => isHonors(c) && !inPlanOrDone(c));
+        const freeOnes = fits.filter(free);
+        const usable = freeOnes.every(newHonors) && !fits.every(newHonors) ? [] : freeOnes;
         let pick = usable[0];
         if (pick && addsUnscheduled(pick, 0, skip)) {
           let best = Infinity;
@@ -542,6 +546,14 @@ function fillPlan(quiet, dropped) {
     withPrerequisites()  `start` and the prerequisites it needs, of those in `wanted`
 */
 let ruledCache = { graph: null, codes: new Set() };
+// Is this option of an "or" a way in that a student can count on, though it names no
+// course? UCSB's ECON 5 wants "MATH 34B or 2B, or 3B can be taken simultaneously". Not
+// consent, an equivalent or an exam score: those the student would have to have.
+function anotherWay(item) {
+  if (item.type !== "condition" || item.kind === "consent") return false;
+  return hasPlacementOption({ type: "or", items: [item] }) || !/equivalent|exam|score|better|higher/i.test(item.text || "");
+}
+
 function ruledCourses() {
   if (ruledCache.graph !== graph) {
     const rules = (graph.one_credit || []).filter(rule => !rule.units);
@@ -563,8 +575,7 @@ function ruledWithNeeds(codes) {
     if (!node || node.type === "condition") return;
     if (node.type === "and") return node.items.forEach(visit);
     if (node.type === "or") {
-      // (Nor one with another way in words: "MATH 34B or 2B or ..." before ECON 5.)
-      if (node.items.every(hasCourses) && !canBeMet(node, inPlanOrDone) && coursesIn(node).some(code => ruled.has(code))) oneOf.push(node);
+      if (!node.items.some(anotherWay) && !canBeMet(node, inPlanOrDone) && coursesIn(node).some(code => ruled.has(code))) oneOf.push(node);
       return;
     }
     if (found.has(node.code) || inPlanOrDone(node.code) || !nodesById[node.code] || nodesById[node.code].status !== "active") return;
@@ -796,11 +807,16 @@ function pickCourses(node, key, there) {
   // Each course is an option; so is each course of a "one of" inside the
   // list; a group ("all of") is one option, taken whole. (With "MATH 100A, 100B
   // and one more" the one more isn't 100A or 100B again, though its list has them.)
+  // (Prerequisites that would earn no credit are missing too: San Diego's MATH 100C, after
+  // 100B, for a student who has taken 103A-B.)
+  const freeNow = freeOfClashes([]);
+  const canFollow = code => there(code) || freeNow(nodesById[code].requires);
   const oneMore = function (oneOf, group) {
     const named = group.items.filter(c => c.type === "course").map(c => c.code);
     const others = oneOf.items.filter(c => !named.includes(c.code) && nodesById[c.code] && nodesById[c.code].status === "active" &&
                                            !(besidePlan(c.code) && !there(c.code)));
-    return (others.length ? others : oneOf.items).map(c => c.code);
+    const codes = others.map(c => c.code);
+    return others.length ? codes.filter(canFollow).concat(codes.filter(code => !canFollow(code))) : oneOf.items.map(c => c.code);
   };
   const options = node.items.flatMap(function (item) {
     if (item.type === "course") return item.code ? [[item.code]] : [];
@@ -831,7 +847,7 @@ function pickCourses(node, key, there) {
   });
   const missing = option => option.reduce((n, code) => {
     const requires = (nodesById[code] || {}).requires;
-    if (!requires || hasPlacementOption(requires) || plannable(requires)) return n;
+    if (!requires || hasPlacementOption(requires) || (plannable(requires) && freeNow(requires))) return n;
     return n + 1;
   }, 0);
   // (A course that earns no credit beside the plan's isn't an option. One that would
