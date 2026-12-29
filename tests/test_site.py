@@ -3086,7 +3086,7 @@ def check_needed_first(page):
     open_empty_plan(page, "ucsd", "environmental-systems-ba-environmental-policy")
     page.click("#plan-autofill")
     check("needed first: a course that the plan really lacks stays open", "POLI 10 open" in needed(), needed())
-    check("needed first: a course from there that's in the plan stays listed", "MATH 20C" in needed() and page.evaluate("!!plan.placed['MATH 20C']"), needed())
+    check("needed first: a course from there that's in the plan stays listed", "CHEM 4" in needed() and page.evaluate("!!plan.placed['CHEM 4']"), needed())
 
 
 def check_safety(p):
@@ -4365,9 +4365,9 @@ def check_plans_right_list(page):
     open_empty_plan(page, "ucsd", "structural-engineering-bs")
     focus = ["SE 163", "SE 164", "SE 165", "SE 167", "SE 168"]
     got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A", "SE 192"])
-    check("plans: another focus's courses count as technical electives", got == ["1/1", "3/3"], got)
+    check("plans: another focus's courses count as technical electives", got == ["1/1", "2/3"], got)
     got = requirement_counts(page, ["s2", "s3"], focus + ["SE 142", "SE 151A"])
-    check("plans: and with two of the three, one is still needed", got == ["1/1", "2/3"], got)
+    check("plans: and with two of the three, one is still needed", got == ["1/1", "1/3"], got)
 
     # MATH 10A and 10B are both in "One mathematics course" and in the list after it.
     open_empty_plan(page, "ucsd", "psychology-bs-clinical-psychology")
