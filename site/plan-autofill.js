@@ -572,7 +572,8 @@ const comesBefore = (a, b) => coursesIn((nodesById[b] || {}).requires).includes(
 
 function clashesBeside(option, others) {
   const own = ruledWithNeeds(option);
-  const beside = others.courses.filter(([code]) => !own.courses.some(([c]) => c === code));
+  // (A course from an exam loses nothing beside them, and takes nothing away: besidePlan.)
+  const beside = others.courses.filter(([code]) => !own.courses.some(([c]) => c === code) && !examOnly(code));
   const forCredit = courses => courses.filter(([, counts]) => counts).map(([code]) => code);
   // (A "one of" prerequisite clashes when each of its options does: STAT 155 needs
   // MATH 9C or 9HC, and neither goes with MATH 5C.)
@@ -593,14 +594,15 @@ function creditClashes(needed, inSets, choices) {
   };
 }
 
-function freeOfClashes(planned) {
+function freeOfClashes(all) {
+  const planned = all.filter(code => !examOnly(code));
   // (Nor a course that earns nothing after one the student has: MATH 9C after MATH 5C.
   // What asks for it stays flagged.)
   const had = Array.from(ruledCourses()).filter(code => doneDirectly(code) && !examOnly(code));
   return function free(node) {
     if (!node || node.type === "condition") return true;
     if (node.type === "course") return inPlanOrDone(node.code) || !had.some(code => earnsNothingAfter(node.code, code)) && !planned.some(code => earnsNothingAfter(code, node.code) && !comesBefore(code, node.code));
-    return node.type === "and" ? node.items.every(free) : node.items.filter(hasCourses).some(free);
+    return node.type === "and" ? node.items.every(free) : !hasCourses(node) || node.items.filter(hasCourses).some(free);
   };
 }
 
@@ -629,10 +631,11 @@ function withPrerequisites(start, wanted) {
   // Of each, the first option that can be met whole (an honors course last); and
   // first those that leave no choice.
   const honors = item => coursesIn(item).filter(isHonors).length;
+  const old = item => coursesIn(item).filter(code => (nodesById[code] || {}).replaced_by).length;
   const optionsOf = function (node) {
     const some = node.items.filter(hasCourses).filter(item => free(item) && coursesIn(item).some(code => wanted.has(code)));
     const whole = some.filter(item => meets(item, code => inPlace(code) || wanted.has(code)));
-    return (whole.length ? whole : some).sort((a, b) => honors(a) - honors(b));
+    return (whole.length ? whole : some).sort((a, b) => honors(a) - honors(b) || old(a) - old(b));
   };
   while (choicesLeft.length) {
     choicesLeft = choicesLeft.filter(node => !meets(node, inPlace) && optionsOf(node).length);
@@ -1105,6 +1108,8 @@ function optionParts(item, beside) {
   if (item.type === "course" && item.code) return { codes: [item.code], open: 0 };
   if (item.items && isAllOf(item)) {
     const named = ruledWithNeeds(item.items.filter(i => !(i.items && isShortOneOf(i))).flatMap(i => optionParts(i).codes));
+    // (And those of the group around it: ARE 106 needs ARE 100A, and another part of its track has ECN 100A.)
+    if (beside) { named.courses = named.courses.concat(beside.courses); named.oneOf = named.oneOf.concat(beside.oneOf); }
     const parts = item.items.map(i => optionParts(i, named));
     return { codes: parts.flatMap(p => p.codes), open: parts.reduce((n, p) => n + p.open, 0) };
   }
@@ -1112,7 +1117,8 @@ function optionParts(item, beside) {
     const clashes = new Map();
     const parts = item.items.map(i => optionParts(i)).filter(p => p.codes.length);
     parts.forEach(p => clashes.set(p, beside ? clashesBeside(p.codes, beside) : 0));
-    parts.sort((a, b) => clashes.get(a) - clashes.get(b));
+    const old = p => p.codes.some(code => (nodesById[code] || {}).replaced_by) ? 1 : 0;
+    parts.sort((a, b) => clashes.get(a) - clashes.get(b) || old(a) - old(b));
     const offered = p => p.codes.every(code => nodesById[code] && nodesById[code].status === "active");
     return parts.find(p => p.codes.every(inPlanOrDone)) || parts.find(p => p.codes.some(inPlanOrDone)) ||
       parts.find(p => offered(p) && !p.open) || parts.find(offered) || parts[0] || { codes: [], open: 1 };
@@ -1131,16 +1137,20 @@ const leftOpen = (set, option) => set.open ? set.open[set.options.indexOf(option
 
 function pickOneSets() {
   const sets = [];
+  // (The lab that goes with the lecture the student has: with CHEM 002B, the lab 02LB,
+  // because 01LB needs CHEM 001B, which earns nothing now.)
+  const free = freeOfClashes([]);
   // An option's courses: one course, or a group of them; inside a group, a
-  // "one of" list counts as its first course still offered ("POLI 5 or
-  // POLI 5D or ECON 5" -> POLI 5).
+  // "one of" list counts as the course the student has or planned, else as its
+  // first course still offered ("POLI 5 or POLI 5D or ECON 5" -> POLI 5).
   function codesOf(item) {
     if (item.type === "course") return item.code ? [item.code] : null;
     if (item.type === "all") {
       const parts = item.items.map(function (i) {
         if (i.type === "course") return i.code ? [i.code] : null;
         if (i.type === "choose" && i.count === 1 && i.items.length && i.items.every(c => c.type === "course" && c.code)) {
-          const first = i.items.find(c => nodesById[c.code] && nodesById[c.code].status === "active") || i.items[0];
+          const first = i.items.find(c => inPlanOrDone(c.code)) ||
+            i.items.find(c => nodesById[c.code] && nodesById[c.code].status === "active" && free(nodesById[c.code].requires)) || i.items.find(c => nodesById[c.code] && nodesById[c.code].status === "active") || i.items[0];
           return [first.code];
         }
         return null;

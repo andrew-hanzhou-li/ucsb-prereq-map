@@ -124,8 +124,9 @@ function examUsed(code, counted, choices) {
                                                   the major
     withoutCredit()   the course among `others` that leaves this one without
                       credit, or null (`forUnits`: without units toward the degree).
-                      An exam takes no credit away: with PHYS 2A from AP Physics C
-                      and PHYS 40A taken, the exam gives way
+                      Of "only one of these", an exam gives way: with PHYS 2A from AP
+                      Physics C and PHYS 40A taken, 40A counts and 2A doesn't. But "no
+                      credit after MATH 10A" holds after an exam too: the exam came first
     besidePlan()      the same, among everything done or planned (`examToo`: also an
                       exam whose credit this course would take the place of)
     earnsNothingAfter()   does this course earn nothing once the other one was taken?
@@ -133,12 +134,15 @@ function examUsed(code, counted, choices) {
 */
 function withoutCredit(code, others, forUnits) {
   const own = codesOf(code);
+  const fromExam = examOnly(code);
+  const afterExam = other => !fromExam && examOnly(other) && Boolean(plannedAs(code) || doneDirectly(code));
+  const givesWay = other => fromExam && !examOnly(other) && Boolean(plannedAs(other) || doneDirectly(other));
   for (const rule of graph.one_credit || []) {
     if (rule.units || rule.outside || (forUnits && rule.major_only) || !rule.codes.some(c => own.includes(c))) continue;
     // (After a course: whether or not that one counts for this program.)
-    const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other))
-                             : rule.codes.find(other => !own.includes(other) && willBeDone(other) && comesAfter(code, other) && !withoutCredit(other, [], forUnits)) ||
-                               others.find(other => !own.includes(other) && !examOnly(other) && codesOf(other).some(c => rule.codes.includes(c)));
+    const rival = rule.after ? rule.after.find(other => !own.includes(other) && willBeDone(other) && (comesAfter(code, other) || afterExam(other)))
+                             : rule.codes.find(other => !own.includes(other) && willBeDone(other) && (comesAfter(code, other) || givesWay(other)) && !withoutCredit(other, [], forUnits)) ||
+                               others.find(other => !own.includes(other) && (fromExam || !examOnly(other)) && codesOf(other).some(c => rule.codes.includes(c)));
     if (rival) return rival;
   }
   return null;
@@ -148,10 +152,10 @@ function withoutCredit(code, others, forUnits) {
 // BILD 1" keeps BILD 10 out beside a planned BILD 1, and BILD 1 beside a planned BILD 10.)
 function besidePlan(code, examToo) {
   const own = codesOf(code);
-  const there = codes => codes.find(c => !own.includes(c) && inPlanOrDone(c) && (examToo || !examOnly(c)));
+  const there = (codes, exams) => codes.find(c => !own.includes(c) && inPlanOrDone(c) && (exams || !examOnly(c)));
   for (const rule of graph.one_credit || []) {
     if (rule.units) continue;
-    const rival = rule.codes.some(c => own.includes(c)) ? there(rule.after || rule.codes)
+    const rival = rule.codes.some(c => own.includes(c)) ? (rule.after ? there(rule.after, true) : there(rule.codes, examToo))
                 : rule.after && rule.after.some(c => own.includes(c)) ? rule.codes.find(c => plannedAs(c) && !isDone(c)) : null;
     if (rival) return rival;
   }
@@ -173,7 +177,7 @@ function comesAfter(code, other) {
 }
 
 // Is a course done through an exam alone, and not planned?
-const examOnly = code => hasCredit(code) && !plannedAs(code) && onlyFromExam(code);
+const examOnly = code => codesOf(code).some(hasCredit) && !plannedAs(code) && onlyFromExam(code);
 
 // For a course's panel: "Only one of CSE 151A and COGS 188 earns credit."
 function oneCreditNote(code) {

@@ -5196,6 +5196,9 @@ def check_plans_one_credit(page):
         open_empty_plan(page, campus, program)
         got = page.evaluate(fill, codes)
         check("one credit: Auto-fill in %s plans %s (%s)" % (program, " and ".join(planned), why), got == [[], True, planned], got)
+    open_empty_plan(page, "ucd", "sustainable-agriculture-food-systems-bs")
+    got = page.evaluate("() => { autoFill(true); return Object.keys(plan.placed).filter(c => missingPrereqs(c).length); }")
+    check("one credit: and no course there lacks a prerequisite", got == [], got)
     # A course the student has already stays, whatever the rest of the plan needs.
     open_empty_plan(page, "ucr", "mathematics-b-s-applied-mathematics-physics-option")
     got = page.evaluate("""() => { taken = new Set(['MATH 005A', 'MATH 005B', 'MATH 005C']); plan = emptyPlan(); doneChanged(); autoFill(true);
@@ -5208,8 +5211,31 @@ def check_plans_one_credit(page):
       const before = [have(), unitTotals().planned];
       credit = { ap: { 'Physics C: Mechanics': 5 }, transfer: [] }; creditChanged(); doneChanged(); planChanged();
       const after = [have(), unitTotals().planned, withoutCredit('PHYS 040A', []), besidePlan('PHYS 040A')]; autoFill(true);
-      return [hasCredit('PHYS 002A'), before[0] > 0 && after[0] >= before[0], before[1] === after[1], after[2], after[3], everyRequirementPlanned()]; }""")
+      return [hasCredit('PHYS 002A'), before[0] > 0 && after[0] === before[0], before[1] === after[1], after[2], after[3], everyRequirementPlanned()]; }""")
     check("one credit: an exam takes no credit away from a course taken here", got == [True, True, True, None, None, True], got)
+    page.evaluate("() => { credit = { ap: {}, transfer: [] }; creditChanged(); }")
+    # "Only one of": the exam's course gives way. "No credit after": the exam came first, so the course earns nothing.
+    exam = """([code, ap]) => { const have = () => { const c = allocateCourses(); return [progressWith(graph.major.sections[0].requirement, 's0', c).have, unitTotals().planned]; };
+      const set = exams => { credit = { ap: exams, transfer: [] }; creditChanged(); doneChanged(); planChanged(); };
+      taken = new Set(); plan = emptyPlan(); set(ap); const alone = have();
+      plan.placed[code] = '1-F'; doneChanged(); planChanged(); return [alone, have(), withoutCredit(code, []), besidePlan(code, true)]; }"""
+    open_empty_plan(page, "uci", "economics-b-a")
+    got = [page.evaluate(exam, [code, {"Microeconomics": 5}]) for code in ("ECON 1", "ECON 23")]
+    check("one credit: 'no credit after ECON 20A' holds after an exam, and of 'only one of' the exam gives way",
+          got == [[[1, 0], [1, 0], "ECON 20A", "ECON 20A"], [[1, 0], [1, 4], None, "ECON 20A"]], got)
+    page.evaluate("() => { credit = { ap: {}, transfer: [] }; creditChanged(); }")
+    # With the regular lectures taken, the plan goes on with them, not with the honors series.
+    open_empty_plan(page, "ucr", "chemistry-b-s")
+    got = page.evaluate("""() => { taken = new Set(['CHEM 002A', 'CHEM 002B', 'CHEM 002C']); plan = emptyPlan(); doneChanged(); planChanged(); autoFill(true);
+      return [Object.keys(plan.placed).filter(isHonors), everyRequirementPlanned(), Object.keys(plan.placed).filter(c => withoutCredit(c, []) || (c.startsWith('CHEM') && missingPrereqs(c).length))]; }""")
+    check("one credit: with CHEM 002A-C taken, Auto-fill plans no honors chemistry", got == [[], True, []], got)
+    # An exam's course takes nothing from the series the plan goes on with.
+    open_empty_plan(page, "ucd", "mathematical-scientific-computation-bs")
+    got = []
+    for score in (4, 5):
+        got.append(page.evaluate("""score => { taken = new Set(); plan = emptyPlan(); credit = { ap: { 'Calculus BC': score }, transfer: [] }; creditChanged(); doneChanged(); planChanged(); autoFill(true);
+          const all = Object.keys(plan.placed); return [all.filter(c => /^MAT 0(17|21)/.test(c)).sort(), all.filter(c => missingPrereqs(c).length), everyRequirementPlanned()]; }""", score))
+    check("one credit: with calculus from AP, Auto-fill goes on with one series", got == [[["MAT 021B", "MAT 021C", "MAT 021D"], [], True], [["MAT 021C", "MAT 021D"], [], True]], got)
     page.evaluate("() => { credit = { ap: {}, transfer: [] }; creditChanged(); }")
     # "Elective credit for only one of MATH 174, MAE 107" is about the major: both give units toward the degree.
     open_empty_plan(page, "ucsd", "computer-engineering-bs")
