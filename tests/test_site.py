@@ -5338,7 +5338,9 @@ def check_plans_second_program(page):
       return ['ECON 5', 'PSTAT 120A', 'MATH 4A'].filter(c => plan.placed[c]); }""")
     check("a series taken: a choice with another way in words stays", got == ["ECON 5"], got)
     taken = """codes => { taken = new Set(codes); doneChanged(); planChanged(); autoFill(true); const P = Object.keys(plan.placed);
-      return [P, P.filter(c => withoutCredit(c, []) || missingPrereqs(c).length)]; }"""
+      const counted = allocateCourses();
+      const open = graph.major.sections.filter((s, i) => { const p = progressWith(s.requirement, "s" + i, counted); return !s.optional && p.have < p.need; });
+      return [P, P.filter(c => withoutCredit(c, []) || missingPrereqs(c).length), open.map(s => s.title)]; }"""
     cases = [  # (campus, program, taken, not planned, why)
         ("ucr", "neuroscience-b-s", ["PHYS 02HA", "PHYS 02HB", "PHYS 02HC"], ["PHYS 002A", "PHYS 02LA"], "the labs of the honors lectures"),
         ("ucsd", "mathematics-and-economics-bs", ["MATH 180A", "ECON 120B", "ECON 120C"], ["MATH 31CH"], "one course doesn't start an honors option"),
@@ -5349,7 +5351,7 @@ def check_plans_second_program(page):
     for campus, program, codes, absent, why in cases:
         open_empty_plan(page, campus, program)
         got = page.evaluate(taken, codes)
-        check("a series taken: %s (%s)" % (program, why), not [c for c in absent if c in got[0]] and got[1] == [], got)
+        check("a series taken: %s (%s)" % (program, why), not [c for c in absent if c in got[0]] and got[1:] == [[], []], got)
     open_empty_plan(page, "ucd", "human-biology-bs")
     got = page.evaluate(taken, ["CHE 004A", "CHE 004B", "CHE 004C"])
     check("a series taken: honors chemistry isn't the way round a credit rule", not [c for c in got[0] if c in ("CHE 002AH", "CHE 002BH")], got)

@@ -832,8 +832,14 @@ function pickCourses(node, key, there) {
   // Last of all, such a group with a second "one more": the first can be missing in
   // another list too. (Mathematics B.S. asks for one with MATH 140A-B and for one with
   // 100A-B, so MATH 100C alone completes neither while the other has 100B.)
+  // (When the first is in the plan already, the second is a new one: the other list counts the first.)
+  const twoMore = function (oneOf, group) {
+    const codes = oneMore(oneOf, group);
+    const second = there(codes[0]) ? codes.find(code => !there(code)) : codes[1];
+    return second ? [codes[0], second] : codes.slice(0, 2);
+  };
   const withTwo = node.items.filter(item => item.type === "all" && item.items.some(c => oneOfCourses(c) && oneMore(c, item).length > 1))
-    .map(item => item.items.flatMap(c => oneOfCourses(c) ? oneMore(c, item).slice(0, 2) : [c.code]));
+    .map(item => item.items.flatMap(c => oneOfCourses(c) ? twoMore(c, item) : [c.code]));
   // ("A minimum of 4 units each": a research course of 1 to 4 units is planned for 4,
   // if the list has nothing else.)
   const each = node.each_units || 0;
