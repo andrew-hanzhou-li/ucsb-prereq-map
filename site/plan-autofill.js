@@ -566,8 +566,10 @@ function ruledWithNeeds(codes) {
 }
 
 // ("No credit for SPAN 50 after SPAN 190" is no clash: 190 needs 50, so it comes after.)
-// (Only what it needs outright: MATH 20A takes MATH 10A or a placement, so nothing puts 10A first.)
-const neededBefore = (a, b) => andCourses((nodesById[b] || {}).requires).includes(a) && !earnsNothingAfter(b, a);
+// (But MATH 20A takes MATH 10A or a placement test, so nothing puts 10A first.)
+const namesOutsidePlacement = (node, code) => !!node && (node.type === "course" ? node.code === code
+  : !hasPlacementOption(node) && (node.items || []).some(item => namesOutsidePlacement(item, code)));
+const neededBefore = (a, b) => namesOutsidePlacement((nodesById[b] || {}).requires, a) && !earnsNothingAfter(b, a);
 const clash = ([a, countsA], [b, countsB]) =>
   (countsA && earnsNothingAfter(a, b) && !neededBefore(a, b)) || (countsB && earnsNothingAfter(b, a) && !neededBefore(b, a));
 const comesBefore = (a, b) => coursesIn((nodesById[b] || {}).requires).includes(a) && !earnsNothingAfter(b, a);
