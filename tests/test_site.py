@@ -5332,6 +5332,11 @@ def check_plans_second_program(page):
       P.filter(c => missingPrereqs(c).length), everyRequirementPlanned()]; }""")
     check("AP Calculus at UCLA: a physics series the calculus fits, and no MATH 1", got == [["MATH 32A", "PHYSICS 1A", "STATS 13"], [], True], got)
     page.evaluate("credit = { ap: {}, transfer: [] }; creditChanged(); doneChanged(); planChanged()")
+    # But ECON 5 also takes another way in words beside MATH 34B or 2B, so MATH 3A-B is enough.
+    open_empty_plan(page, "ucsb", "economics-ba")
+    got = page.evaluate("""() => { taken = new Set(['MATH 3A', 'MATH 3B']); doneChanged(); planChanged(); autoFill(true);
+      return ['ECON 5', 'PSTAT 120A', 'MATH 4A'].filter(c => plan.placed[c]); }""")
+    check("a series taken: a choice with another way in words stays", got == ["ECON 5"], got)
 
 
 def check_plans_davis_units(page):

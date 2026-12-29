@@ -173,8 +173,11 @@ function fillPlan(quiet, dropped) {
     if (!leftOut.size) return 0;
     const comes = c => inPlanOrDone(c) || option.includes(c) || (!!nodesById[c] && nodesById[c].status === "active" &&
       (!leftOut.has(c) || nodesById[c].role === "required"));
-    return option.filter(code => !inPlanOrDone(code) && nodesById[code] && nodesById[code].requires &&
-      !hasPlacementOption(nodesById[code].requires) && !canBeMet(nodesById[code].requires, comes)).length;
+    // (Another way in words, "MATH 34B or 2B or a score of ...", leaves it open: UCSB's
+    // ECON 5 goes with MATH 3A-B too.)
+    const open = node => !node || node.type === "condition" ||
+      (node.type === "course" ? comes(node.code) || retired(node.code) : node.type === "and" ? node.items.every(open) : node.items.some(open));
+    return option.filter(code => !inPlanOrDone(code) && nodesById[code] && !open(nodesById[code].requires)).length;
   };
   for (let round = 0; round < 2; round++) {
     for (const set of sets) {
@@ -554,7 +557,8 @@ function ruledWithNeeds(codes) {
     if (!node || node.type === "condition") return;
     if (node.type === "and") return node.items.forEach(visit);
     if (node.type === "or") {
-      if (!hasPlacementOption(node) && !canBeMet(node, inPlanOrDone) && coursesIn(node).some(code => ruled.has(code))) oneOf.push(node);
+      // (Nor one with another way in words: "MATH 34B or 2B or ..." before ECON 5.)
+      if (node.items.every(hasCourses) && !canBeMet(node, inPlanOrDone) && coursesIn(node).some(code => ruled.has(code))) oneOf.push(node);
       return;
     }
     if (found.has(node.code) || inPlanOrDone(node.code) || !nodesById[node.code] || nodesById[node.code].status !== "active") return;
